@@ -17,6 +17,7 @@ const PLANTING = new Set(['tools/client/press-proof.cjs' /* plants a dead button
   'tools/truth/report-check.cjs', 'tools/truth/rules-check.cjs', 'tools/truth/mutants.cjs', 'tools/truth/sight-mutants.cjs',
   'tools/beta2/day-trips-check.cjs' /* plants 35 day-trip bugs on every run (R-37) */, 'tools/day-trips-helper-check.mjs' /* plants 7 helper bugs on every run (R-37) */,
   'tools/ui/stay-check.cjs' /* plants 12 where-you're-staying bugs on every run (R-38) */,
+  'tools/ui/part-fold-check.cjs' /* plants parts in every saved trip's grounds and runs the build with the fold switched off, where it must find them (R-16) */,
   'tools/ui/getthere-check.cjs' /* plants 4 get-there bugs on every run (R-40) */,
   'tools/ui/steady-sights-check.cjs' /* plants a re-sort after a tap on every run (R-28) */,
   'tools/steps-e2e.cjs' /* takes each of 15 trip details out in turn on every run and must find each asked by its own field (R-41) */,
@@ -28,6 +29,7 @@ const PLANTING = new Set(['tools/client/press-proof.cjs' /* plants a dead button
   'tools/ui/net-words-check.cjs' /* plants an unguarded "when you're online" message on every run (R-18) */,
   'tools/ui/saved-recheck.cjs' /* runs the build with the saved-content re-check switched off and must find problems (R-30) */,
   'tools/truth/name-mutants.cjs' /* plants 10 real name bugs in the planner on every run (R-11) */,
+  'tools/beta2/neighbours-check.cjs' /* plants the rule switched off in a copy of the engine, where it must find a split day (R-44) */,
   'tools/ui/screen-language-check.cjs' /* plants names in 7 scripts in every source and on the page itself, and runs the build with the names rules switched off, where it must find them (R-11) */]);
 const GATE = rd('.github/workflows/beta2-gate.yml');
 const DEFECTS = new Set(['mutants.cjs', 'sight-mutants.cjs'].flatMap(f => (fs.readFileSync(path.join(__dirname, f), 'utf8').match(/id: '([a-z-]+)'/g) || []).map(s => s.slice(5, -1))));

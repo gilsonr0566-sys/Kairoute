@@ -308,8 +308,9 @@
       const ca = withLunch(a, win, ctx, quick), cb = withLunch(b, win, ctx, quick);
       order = cost(ca) <= cost(cb) ? a : b;
     }
-    let cur = withLunch(order, win, ctx, quick), pen = cost(cur);
-    if (!quick && (cur.r.late || cur.r.over || cur.noLunch === "time" || (cur.r.lunchShort > 0 && win.endBy - cur.r.end >= cur.r.lunchShort))) {
+    // The move-by-move repair (skipped when quick): run when the order is late, over, short of lunch or lunch time.
+    const needs = c => !quick && (c.r.late || c.r.over || c.noLunch === "time" || (c.r.lunchShort > 0 && win.endBy - c.r.end >= c.r.lunchShort));
+    function repair(order, cur, together) { let pen = cost(cur);
       // Each pass tries every single move from the same order and takes the best one (Nov 19: the first move that fixed a
       // late museum was taken, a sight beside the first stop sent across town and back, when swapping two museums was better).
       // A day of more than 10 stops tries each stop up to 3 places either way, in one pass (Nov 22 odd-trips run: a leaving day
@@ -332,12 +333,28 @@
           const c = withLunch(o, win, ctx), p = cost(c);
           // A reversed run is taken only when it rides no more than the order it replaces (it is there to undo a zig-zag).
           if (ci >= nMoves && c.r.rideMin > cur.r.rideMin + 1) continue;
+          // Neighbours side by side (R-44): an order made to keep two picks a short walk apart together is repaired
+          // only by moves that keep them together (the day then weighs it against the cheapest order, below).
+          if (together && E.splitNeighbours(o)) continue;
           if (p < pen - 1e-6 && (!best || p < best.p - 1e-6)) best = { o, c, p };
         }
         if (!best) break;
         order = best.o; cur = best.c; pen = best.p;
       }
-    }
+      return { order, cur }; }
+    let cur = withLunch(order, win, ctx, quick);
+    if (needs(cur)) ({ order, cur } = repair(order, cur));
+    // Neighbours side by side (R-44): when the day still splits two picks a short walk apart by a stop well away from both,
+    // each order that keeps them together (60-route.js) is fitted and repaired the same way, and the best is taken when
+    // timing allows: nobody later, no lunch lost or shortened, ending in time wherever the chosen order does, riding at most
+    // E.SIDE_ALLOW_MIN more and ending at most E.SIDE_END_MIN later. Otherwise the order chosen above stands.
+    if (!(far.length && near.length) && E.sideOrders && E.splitNeighbours(order)) {
+      const worse = (a, b) => a.r.over > b.r.over || a.r.late > b.r.late || (!!a.noLunch && !b.noLunch) || (a.r.lunchShort || 0) > (b.r.lunchShort || 0) || (a.r.end > win.endBy && b.r.end <= win.endBy);
+      let pick = null;
+      for (const o0 of E.sideOrders(order, from, to, om)) { let o = o0, c = withLunch(o, win, ctx, quick); if (needs(c)) ({ order: o, cur: c } = repair(o, c, true));
+        if (E.splitNeighbours(o) || worse(c, cur) || c.r.rideMin > cur.r.rideMin + E.SIDE_ALLOW_MIN || c.r.end > cur.r.end + E.SIDE_END_MIN) continue;
+        if (!pick || cost(c) < cost(pick.c)) pick = { o, c }; }
+      if (pick) { order = pick.o; cur = pick.c; } }
     return cur;
   }
   // What gives way first: the app's own additions, then the traveler's picks in town, and last a day out of town the

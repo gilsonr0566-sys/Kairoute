@@ -52,6 +52,16 @@ const MUTANTS = [
     was: 'the Venus de Milo offered as a Paris stop of its own beside the Louvre (live, Nov 24)' },
   { id: 'name-as-printed', from: 'return t.replace(/^\\p{Ll}/u, c => c.toUpperCase());', to: 'return String(n || "").trim();',
     was: '"place de la Concorde", "Hôtel de Ville, Paris" on the live Paris list (Nov 24)' },
+  { id: 'part-of-any-origin-kept', from: 'const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;', to: 'const big = null; if (!big) continue;',
+    was: 'The Erechtheion (written in by an AI guide) and the Theatre of Dionysus (a written guide sight) offered beside the Acropolis (Richard, Nov 28)' },
+  { id: 'whole-by-other-name-missed', from: '(Wb !== W && sameSight(Wb, o)', to: '(false && sameSight(Wb, o)',
+    was: 'A part the encyclopedia files under "Acropolis of Athens" kept, because the guide calls it "Acropolis and Parthenon" (Nov 28)' },
+  { id: 'part-said-beside-folded', from: '(!SRC_PART_BESIDE.test(t) || SRC_PART_SLOPE.test(t))', to: 'true',
+    was: 'A place the visit\'s words put outside its walls (or below it) folded into it: a place beside a visit is its own stop (Nov 28)' },
+  { id: 'part-own-words-ignored', from: 'if (srcNamesPart(o, s) || srcSaysOn(s, o) ||', to: 'if (srcNamesPart(o, s) ||',
+    was: 'The Erechtheion card said "an ancient temple on the Acropolis" and was still its own sight (Nov 28)' },
+  { id: 'part-time-not-added', from: 'big.minutes = (big.minutes || 0) + add[k];', to: 'big.minutes = (big.minutes || 0);',
+    was: 'The Theatre of Dionysus, down the slope, folded into the Acropolis with no time for it (Nov 28)' },
 ];
 const html = fs.readFileSync(file, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sight-mutants-'));
 const real = spawnSync('node', [CHECK, file], { encoding: 'utf8' });
