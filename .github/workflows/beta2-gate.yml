@@ -371,6 +371,9 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - run: node tools/ui/screen-language-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: No part of a bigger visit offered or planned as a sight of its own, every saved trip, parts planted in every ground (R-16)
+        if: always()
+        run: node tools/ui/part-fold-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

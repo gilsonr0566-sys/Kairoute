@@ -3309,7 +3309,9 @@ const hasKey = n => !!n && keyOf(n).length >= 3;
 const sameSight = (x0, s0) => { const x = ownNamed(x0), s = ownNamed(s0); return nameMatch(x.name, s.name) || nameMatch(s.name, x.name) || !!(hasKey(x.local) && (nameMatch(x.local, s.name) || (hasKey(s.local) && keyOf(s.local) === keyOf(x.local)))) || !!(x.wd && s.wd && x.wd === s.wd); };
 function famousGaps(city, src) {
   const top = famousTop(city, src), bar = famousMustBar(top), all = allSites(city);
-  return { top, bar, missing: top.filter(x => !all.some(s => sameSight(x, s))), hidden: (city.sites || []).filter(s => s.quick && top.some(x => sameSight(x, s))) };
+  // A famous place that is part of a bigger visit on the list is not missing: it is seen there (R-16, the Erechtheion).
+  const inside = x => all.some(s => (s.merged || []).some(m => m && sameSight(x, m))) || !!(x.wd && KEngine.fin(x.lat) && srcWholeOf(Object.assign({}, x), src, all));
+  return { top, bar, missing: top.filter(x => !all.some(s => sameSight(x, s)) && !inside(x)), hidden: (city.sites || []).filter(s => s.quick && top.some(x => sameSight(x, s))) };
 }
 const famousFilling = {};
 function famousRepair(city, src) {
@@ -3382,7 +3384,9 @@ function fillsEarly(c) {
 }
 function restoreFills(city, list) {
   if (!Array.isArray(list)) return 0; let n = 0;
-  for (const st of list) if (st && st.name && st.id && !farUntimed(st) && !allSites(city).some(s => s.id === st.id || sameSight(st, s))) { (st.far ? (city.farther = city.farther || []) : city.sites).push(recheckSight(Object.assign({}, st), city)); n++; }
+  // A fill already seen inside a bigger visit (R-16) stays there: never back as a sight of its own.
+  const folded = st => allSites(city).some(s => (s.alias || []).includes(st.id) || (s.merged || []).some(m => m && (m.id === st.id || sameSight(st, m))));
+  for (const st of list) if (st && st.name && st.id && !farUntimed(st) && !allSites(city).some(s => s.id === st.id || sameSight(st, s)) && !folded(st)) { (st.far ? (city.farther = city.farther || []) : city.sites).push(recheckSight(Object.assign({}, st), city)); n++; }
   return n;
 }
 // Famous day trips the guide left out (Naples without Vesuvius or Amalfi, Messina without Etna): the writer lists only
@@ -4848,6 +4852,10 @@ function placeRel(a, b) { a = ownNamed(a); b = ownNamed(b);
 function samePlace(a, b) { return placeRel(a, b) === "same"; }
 if (typeof window !== "undefined") window.__kairoutePlaceRel = (a, b, city) => { const was = placeCity; placeCity = city ? new Set(placeWords0(city)) : null; try { return [placeRel(a, b), placeRel(b, a), placeWords(a.name), placeWords(b.name), placeKind(a), placeKind(b), placeWords(a.name).map(isFeat)]; } finally { placeCity = was; } };
 if (typeof window !== "undefined") window.__kairouteDedupe = (sites, farther) => { const c = { sites: JSON.parse(JSON.stringify(sites || [])), farther: JSON.parse(JSON.stringify(farther || [])) }; const n = dedupeSites(c); return { n, kept: allSites(c).map(x => ({ name: x.name, alias: x.alias || [], lookFor: x.lookFor || [] })) }; };
+// Check hook (R-16 inside a bigger visit): one city's whole list through the one end check, with its sources as the app
+// holds them; returns the city as the traveler's lists would show it.
+if (typeof window !== "undefined") window.__kairouteFoldCity = (c0, src) => { const c = JSON.parse(JSON.stringify(c0)), k = keyOf(c.city || ""), had = k in fameAsked, was = fameAsked[k];
+  if (src) fameAsked[k] = src; try { dedupeSites(c); } finally { if (had) fameAsked[k] = was; else delete fameAsked[k]; } return c; };
 // Every guide the app holds, checked for two sights that are one place (for the safety net).
 // Missing-sights audit (live check): for every guide the app holds, the sources' best-known places (the town's top 15
 // and the top 8 day trips) and where each is in the guide: its own sight, folded into another (and how far apart), or
@@ -4876,7 +4884,7 @@ if (typeof window !== "undefined") window.__kairouteTwins = () => { ensureBuilti
 if (typeof window !== "undefined") window.__kairouteDupScan = () => { ensureBuiltins(); const out = []; const seen = new Set(); for (const k in cities) { const c = cities[k]; if (!c || seen.has(c)) continue; seen.add(c); const all = allSites(c); for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const r = placeRel(all[i], all[j]) || placeRel(all[j], all[i]); if (r) out.push(c.city + ": " + all[i].name + " / " + all[j].name + " (" + r + ")"); } } return out; };
 // Removes repeats and parts from a guide: of two names for one place the better known (a must-see, then the one
 // with more written about it) stays; a part goes into the bigger place's "look for" list.
-const DEDUPE_V = 5; const dedupeLog = []; // 4: the city's own name tells nothing apart (Acropolis of Athens); 5: source ids and local names taken only from sure matches (old ones dropped, so wrong merges are undone); dedupeLog: what was folded, for the review tools
+const DEDUPE_V = 6; const dedupeLog = []; // 4: the city's own name tells nothing apart (Acropolis of Athens); 5: source ids and local names taken only from sure matches (old ones dropped, so wrong merges are undone); dedupeLog: what was folded, for the review tools
 // Ids and local names a saved guide took from a loose source match can't be told from good ones, so all are dropped
 // (folded copies too) and taken again, sure matches only, when the sources next load.
 function dropSourceIds(c) { for (const x of allSites(c)) { delete x.wd; delete x.local; for (const m of x.merged || []) { delete m.wd; delete m.local; } } }
@@ -4911,6 +4919,16 @@ function dedupeSites0(c) {
     if (small.id != null && small.id !== big.id) (c.folds = c.folds || []).push({ from: small.id, to: big.id, name: small.name, into: big.name, rel: r });
     gone.add(small); n++;
   }
+  // A sight inside a bigger visit's grounds, however it got on the list, is seen in that visit (R-16, Nov 28: the
+  // Erechtheion and the Theatre of Dionysus offered beside the Acropolis; source-sights.js, srcInsideOf).
+  { const src0 = typeof fameAsked !== "undefined" && c.city ? fameAsked[keyOf(c.city)] : null, src = src0 && src0 !== true ? src0 : null;
+    for (const small of (c.sites || []).slice()) { if (gone.has(small)) continue; const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;
+      try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: small.name, rel: "inside" }); } catch (e) {}
+      big.lookFor = [...new Set([...(big.lookFor || []), small.name])].slice(0, 8); big.alias = [...new Set([...(big.alias || []), small.id])];
+      big.mustSee = big.mustSee || small.mustSee; srcPartTime(big, small);
+      { const copy = Object.assign({}, small); delete copy.merged; copy.inside = true; big.merged = (big.merged || []).filter(x => x.id !== copy.id).concat([copy]); }
+      if (small.id != null && small.id !== big.id) (c.folds = c.folds || []).push({ from: small.id, to: big.id, name: small.name, into: big.name, rel: "part" });
+      gone.add(small); n++; } }
   if (n) { c.sites = (c.sites || []).filter(x => !gone.has(x)); c.farther = (c.farther || []).filter(x => !gone.has(x)); }
   return n;
 }
@@ -4920,6 +4938,8 @@ function undoMerges(c, key) {
   let back = 0;
   for (const list of [c.sites || [], c.farther || []]) for (const big of list.slice()) {
     for (const m of (big.merged || []).slice()) { if (placeRel(m, big) || placeRel(big, m)) continue;
+      if (m.inside && srcInsideOf(m, { city: c.city, sites: [big] }, null, null) === big) continue;   // still inside it (R-16)
+      if (m.inside) srcPartTime(big, m, true);
       big.merged = big.merged.filter(x => x !== m); big.alias = (big.alias || []).filter(x => x !== m.name && x !== m.id); big.lookFor = (big.lookFor || []).filter(x => x !== m.name);
       list.push(m); back++; try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: m.name, rel: "undone" }); } catch (e) {} }
     const copies = new Set((big.merged || []).map(x => x.name));
