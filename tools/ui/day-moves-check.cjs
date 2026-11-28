@@ -147,6 +147,52 @@ const PHONE = { width: 412, height: 915 }, TABLET = { width: 1280, height: 800 }
 async function runAll(file, shots, sizes = [PHONE, TABLET]) { const srv = await serve(file), b = await chromium.launch(); const out = { bad: [], checks: 0 };
   try { for (const size of sizes) { const r = await scenario(b, srv.url, size, shots); out.bad.push(...r.bad); out.checks += r.checks; } }
   finally { await b.close(); srv.close(); } return out; }
+// EVERY TEST TRIP (Richard, Nov 28: Swap on his Jul 2 2027 Athens day said "your tour of Fri Jul 2 has started" because
+// he had opened that day's tour to look ahead). A tour has started only on its own date. On every saved test trip, by
+// real taps: open the tour of a later sightseeing day, leave it without Exit, come back to the Trip screen and tap Swap:
+// it is never refused as started, and the other sightseeing days in that place are offered. On one trip the clock is set
+// to that day, and there the same taps must refuse it as started.
+const CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus');
+const appTrip = (name, c) => ({ trip: { id: 'moves-' + name, name: c.name || name, style: c.style || 'mix', active: 0, lodging: {}, journal: {}, prefs: c.prefs || {}, legModes: c.legModes || {},
+  days: c.days.map(d => { const x = Object.assign({}, d); ['i', 'sites', 'wx', 'missing', 'order'].forEach(k => delete x[k]); x.cityKey = d.city; x.destination = d.city && c.cities[d.city] ? c.cities[d.city].name : d.destination || ''; return x; }) }, cities: c.cities });
+const SEED = ([trip, cities]) => { try { const ls = localStorage; if (ls.getItem('b2:__copied')) return; ls.setItem('b2:__copied', '1'); ls.setItem('b2:__merged2', '1');
+  ls.setItem('b2:wayside.trip2', trip); ls.setItem('b2:wayside.cities', cities); ls.setItem('b2:kairoute.lobbySeen', '1');
+  ['intro1', 'sunprincess1', 'spread1', 'bible1', 'coach1', 'coachDone', 'tourTip'].forEach(k => ls.setItem('b2:kairoute.' + k, '1')); } catch (e) {} };
+async function sweepAll(file, max = 0) { // max: stop after that many trips (planted copies need only a few)
+  const srv = await serve(file), b = await chromium.launch(), bad = []; let checks = 0, tried = 0, today = 0; const t = (c, m) => { checks++; if (!c) bad.push(m); };
+  const files = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort();
+  try { for (const f of files.filter(f => !process.env.TRIPS || process.env.TRIPS.split(",").some(x => f.startsWith(x)))) {
+    if (max && tried >= max) break;
+    const name = f.replace(/\.json$/, ''); let c; try { c = JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')); } catch (e) { continue; } if (!c.days || !c.cities) continue;
+    const land = c.days.map((d, i) => ({ d, i })).filter(x => x.d.type === 'land' && x.d.date && x.d.date > new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10)); // later days only (a day already over is refused for that)
+    const pick = land.find(x => land.some(y => y !== x && y.d.city === x.d.city)); if (!pick) continue;
+    const onDay = today === 0; // the first trip that has one: the clock is that day
+    const a = appTrip(name, c), ctx = await b.newContext({ viewport: PHONE, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    await ctx.route(u => !/^http:\/\/localhost/.test(String(u)), r => r.fulfill({ status: 503, body: '' }));
+    await ctx.addInitScript(SEED, [JSON.stringify(a.trip), JSON.stringify(a.cities)]);
+    const p = await ctx.newPage();
+    try {
+      if (onDay) await p.clock.setFixedTime(new Date(pick.d.date + 'T12:00:00'));
+      await p.goto(srv.url); await p.waitForTimeout(2000);
+      const tap = async (sel, wait = 700) => { p.__step = sel; const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded({ timeout: 4000 }); await l.tap({ timeout: 4000 }); await p.waitForTimeout(wait); };
+      const nav = async n => tap(n === 'Trip' ? '#tab-trip' : '#tab-plan', 1000);
+      const sk = p.locator('[data-act=coachskip]'); if (await sk.first().isVisible().catch(() => false)) await sk.first().tap();
+      await tap('[data-act=continue]', 1200);
+      await nav('Trip'); await tap(`.itrow[data-day="${pick.i}"]`); await nav('Day plan');
+      if (!(await p.locator('[data-act=tourstart]').count())) { await ctx.close(); continue; }
+      // The tour is left the way a traveler leaves it without Exit: the app is closed, opened again, Edit itinerary.
+      await tap('[data-act=tourstart]', 1200); await p.reload(); await p.waitForTimeout(2000);
+      await tap('[data-goto=trip][data-act2=edit]', 1200); await tap(`.itrow[data-day="${pick.i}"]`); await tap('[data-act=dmswap]');
+      const box = await p.locator('.dmbox').first().innerText().catch(() => ''), offered = await p.locator('[data-act=dmswapto]').count();
+      tried++;
+      if (onDay) { today++; t(/has started/i.test(box) && !offered, `${name}: on ${pick.d.date} itself, with its tour open, Swap was not refused as started (box: "${box.slice(0, 120)}")`); }
+      else t(!/has started/i.test(box) && offered > 0, `${name}: ${pick.d.date} is a later day whose tour was only opened to look, but Swap said "${box.slice(0, 110)}"`);
+    } catch (e) { bad.push(`${name}: the check could not run to the end at ${p.__step}: ${String(e.message || e).split("\n")[0]}`); }
+    await ctx.close();
+  } } finally { await b.close(); srv.close(); }
+  if (!max) t(tried >= 10, `only ${tried} test trips could open a later day's tour (need 10)`); t(today === 1, 'no trip was checked on the tour\'s own day');
+  return { bad, checks, tried };
+}
 // Planted copies: one bug of this class each, in the built page. Each must be seen.
 const PLANTS = [
   ['a travel day swaps like a sightseeing day', 'const tw = dmTravelWhy(d); if (tw) return tw;', 'const tw = null;'],
@@ -157,17 +203,20 @@ const PLANTS = [
   ['a removed day\'s picks dropped unsaid', 'if (!put) back.push(id); });', '});'],
   ['a travel day removed without asking', 'if (act === "dmswap" || act === "dmremove") {', 'if (act === "dmremove") { removeDay(d); render(); return true; } if (act === "dmswap") {'],
   ['a sight closed on its new date not said in the swap note', 'return s.name + (shut ? " (closed that day)" : "");', 'return s.name;'],
+  ['a tour opened to look ahead counts as started (Nov 28)', '&& (!d.date || d.date === todayISO(d)));', ');', 'sweep'],
+  ['a tour running today does not stop the swap', 'const dmTourOn = d => !!(', 'const dmTourOn = d => false && !!(', 'sweep'],
 ];
 (async () => {
   const real = await runAll(FILE, SHOTS && (fs.mkdirSync(SHOTS, { recursive: true }), SHOTS));
+  if (!SHOTS) { const sw = await sweepAll(FILE); real.bad.push(...sw.bad); real.checks += sw.checks; console.log(`every test trip: a later day's tour opened to look on ${sw.tried} trips, Swap never refused as started; refused on the tour's own day`); }
   for (const m of real.bad) console.log('FAIL ' + m);
   let blind = 0; const html = fs.readFileSync(FILE, 'utf8');
   // Planted copies run at phone size, two at a time (the gate's part 5 has 45 minutes for everything; Nov 28 the
   // one-by-one run at two sizes took 25 of them). Every plant is a phone-visible bug, so the phone alone must see it.
-  const one = async ([name, want, to]) => {
+  const one = async ([name, want, to, kind]) => {
     if (!html.includes(want)) return `FAIL the planted copy "${name}" could not be made: the code it changes is gone`;
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'day-moves-plant-')), f = path.join(dir, 'index.html'); fs.writeFileSync(f, html.split(want).join(to));
-    const r = await runAll(f, null, [PHONE]); fs.rmSync(dir, { recursive: true, force: true });
+    const r = kind === 'sweep' ? await sweepAll(f, 3) : await runAll(f, null, [PHONE]); fs.rmSync(dir, { recursive: true, force: true });
     return `planted (${name}): ${r.bad.length} finding(s)${r.bad.length ? '' : ' - BLIND'}${r.bad.length ? ' e.g. ' + r.bad[0].slice(0, 140) : ''}`;
   };
   if (!SHOTS && !process.env.NO_PLANTS) for (let i = 0; i < PLANTS.length; i += 2) {
