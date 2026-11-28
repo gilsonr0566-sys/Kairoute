@@ -22,6 +22,8 @@ const PLANTING = new Set(['tools/client/press-proof.cjs' /* plants a dead button
   'tools/steps-e2e.cjs' /* takes each of 15 trip details out in turn on every run and must find each asked by its own field (R-41) */,
   'tools/ui/pinned-band-check.cjs' /* plants "no band behind pinned pieces" on every run (R-32) */,
   'tools/ui/day-moves-check.cjs' /* plants 7 swap and removal bugs in the built page on every run (R-39) */,
+  'tools/truth/lock-check.cjs' /* plants 5 lock bugs in engine copies on every run (R-43) */,
+  'tools/ui/heart-check.cjs' /* plants 5 lock bugs in the built page on every run (R-43) */,
   'tools/worker-cache-check.mjs' /* plants a hand-numbered helper key on every run (R-29) */,
   'tools/ui/net-words-check.cjs' /* plants an unguarded "when you're online" message on every run (R-18) */,
   'tools/ui/saved-recheck.cjs' /* runs the build with the saved-content re-check switched off and must find problems (R-30) */,

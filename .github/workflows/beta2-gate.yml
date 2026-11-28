@@ -102,6 +102,9 @@ jobs:
       - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
         run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
       - run: (node tools/beta2/engine-test.cjs && node tools/beta2/route-time-check.cjs && node tools/beta2/day-answers-check.cjs && node tools/beta2/own-boat-check.cjs && node tools/beta2/best-ride-check.cjs && node tools/truth/real-world-gate.cjs && node tools/truth/gtfs-times-test.mjs && node tools/truth/plan-ledger.cjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Locking a day never changes a plan (every saved trip, every heart tap, then new guide data; 5 planted lock bugs caught; R-43)
+        if: always()
+        run: node tools/truth/lock-check.cjs tools/beta2/snapshots 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
@@ -179,6 +182,9 @@ jobs:
         run: SIZES=phone,upright DAYS=all node tools/ui/pinned-band-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always() # R-39: swap two days, remove a day, with real taps on a phone and a tablet (plants 7 bugs every run)
         run: node tools/ui/day-moves-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Real taps on the heart of every day, phone and tablet; the Day plan and every other day unchanged; 5 planted lock bugs caught (R-43)
+        if: always()
+        run: node tools/ui/heart-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

@@ -202,6 +202,17 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     if (eat) out.buy = { name: eat.name, lat: +eat.lat, lng: +eat.lng };
     return out;
   }
+  // R-43: what a heart tapped now keeps (ready.js readyMark stores plan.lock): the plan exactly as shown. Stops in order,
+  // the sights folded into them, a visit the fit shortened (its length then and before), the places to eat by meal, and
+  // the day's times, so a later time change re-plans it and says why.
+  function lockOfPlan(d, city, ep, stops) {
+    const its = ep.items || [], st = its.filter(x => x.t === "stop" && x.id != null), real = x => !x.packed && !x.onBoard && x.name;
+    const mins = {}; st.forEach(x => { if (x.fitMin) mins[x.id] = [x.fitMin, x.trimmedFrom]; });
+    return { t: typeof lockTimesNow === "function" ? lockTimesNow(d, city) : null, seq: stops.map(s => s.place.id),
+      picks: [...new Set(st.map(x => x.id).concat(ep.folded || []))], order: st.map(x => x.id), mins,
+      meals: { Lunch: its.filter(x => x.t === "meal" && x.meal === "Lunch" && real(x)).map(x => x.name), Dinner: its.filter(x => (x.t === "evening" || (x.t === "meal" && x.meal === "Dinner")) && real(x)).map(x => x.name) },
+      late: 0, quick: false, eve: "" };
+  }
   function toApp(d, city, ep) {
     const w = dayWindow(d, city); if (w.error) return w;
     if (!ep) return { error: "The new engine has no plan for this day." };
@@ -265,8 +276,8 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const dropped = (ep.dropped || []).map(id => byId.get(String(id))).filter(Boolean);
     const walkKm = items.filter(i => i.type === "travel" && i.leg.mode === "walk").reduce((a, i) => a + (i.leg.km || 0), 0);
     return { city, w: Object.assign({}, w, { start: ep.start, endBy: ep.endBy }), items, stops, dropped, dropWhy: Object.assign({}, ep.dropWhy || {}), folded: (ep.folded || []).slice(), elsewhere: [], quickMeals: false, along: [], bonus: stops.filter(s => s.place.bonus).map(s => s.place), fill: [], noLunch: ep.noLunch || null, orderExtra: ep.orderExtra || 0, suggest: (ep.suggest || []).map(x => { const p = byId.get(String(x.id)); return p ? { place: p, minutes: x.minutes, far: x.far, rideMin: x.rideMin, must: !!x.must, voiced: !!x.voiced } : null; }).filter(Boolean),
-      meals, evening, swaps: [], closedToday: [], lock: { t: null, seq: stops.map(s => s.place.id), late: 0, quick: false, eve: "" }, locked: false, seen: false, seenBroke: false, seenSkipped: [],
-      lockBroken: false, routeX: null, start: ep.start, endBy: ep.endBy, end: ep.end, walkKm, over: !!ep.over,
+      meals, evening, swaps: [], closedToday: [], lock: lockOfPlan(d, city, ep, stops), locked: !!(ep.lockKept || ep.lockHeld), seen: false, seenBroke: false, seenSkipped: [],
+      lockBroken: (typeof lockWhyNow === "function" && lockWhyNow(d, city)) || false, routeX: null, start: ep.start, endBy: ep.endBy, end: ep.end, walkKm, over: !!ep.over,
       engine2: { leaveAt: ep.leaveAt || null, explain: ep.explain || [], explainKind: (ep.explain || []).map(E.explainKind), waysToFit: ep.waysToFit || null, leftOut: ep.leftOut || [], safe: !!ep.safe } };
   }
   // The engine chooses each untouched day's stops, so the old planner's late hand-out of a day trip stays off.
