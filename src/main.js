@@ -5266,6 +5266,7 @@ function touchSpot(pkey) {
   let pre = null, after = null;
   const scroller = holdScroller, at = holdAt;
   const run = again => {
+    if (again && (view === "trip" ? "trip" : view + "|" + trip.active) !== pkey) return 0; // the traveler is on another screen now: nothing of this one is held there
     if (holdOff === no) return 0; // the app has since scrolled on purpose (to the top, to what the tap opened)
     if (floatKey && !floatOver && shown(holdAll(floatKey[0])[floatKey[1]])) return 0;
     // The named things next to the finger, after a redraw that put the page in a new order (a ride changed, the
@@ -5305,6 +5306,10 @@ function touchSpot(pkey) {
   return { run, before: () => { pre = at(scroller(chain[0][3])); } };
 }
 function placeHoldRoom() {
+  // Only on the screen it was made for, and never on Choose sights (it keeps its own place): a hold made for the screen
+  // just left, finishing a frame later, put a spacer at the top of Choose sights that the next redraw took away (R-28,
+  // Nov 28 live upright check, Messina: 172 px).
+  const here = view === "trip" ? "trip" : view + "|" + trip.active; if (view === "sites" || holdRoom.key !== here) return;
   const host = holdRoom.pane && holdRoom.pane !== "view" ? document.querySelector(`#view .pane[data-pane="${CSS.escape(holdRoom.pane)}"]`) : document.getElementById("view"); if (!host) return;
   for (const [at, h] of [["top", holdRoom.top], ["end", holdRoom.end]]) {
     let sp = host.querySelector(`:scope > .holdroom[data-at="${at}"]`);
@@ -6576,6 +6581,9 @@ function cardSpotOf(id, self) {
   return () => { // returns how far the card is still off its place (0 when kept)
     const nx = [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(rid)}"]`)].find(cardShown); if (!nx) return 0;
     const dy = nx.getBoundingClientRect().top - top; if (Math.abs(dy) < 1) return 0;
+    // More than a screen away is not "the card moved a little": the card kept is not where the traveler is looking any
+    // more (a redraw put it elsewhere, or the traveler scrolled). Chasing it flung the list 870-2,200 px (R-28, Nov 28 live).
+    if (Math.abs(dy) > innerHeight) return 0;
     // The panel the card really scrolls in (on tablets the list's own pane); the page only when no panel scrolls.
     let pane = nx.parentElement; while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
     const scrollIt = d => { if (pane && pane !== document.body) pane.scrollTop += d; else window.scrollBy(0, d); };
