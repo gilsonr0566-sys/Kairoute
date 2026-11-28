@@ -442,7 +442,7 @@ function syncMerge(data, preferRemote) {
     if (!trip.prefs) trip.prefs = defaultPrefs();
     applyingSync = true; save(); applyingSync = false;
     bonusMemo = new Map(); mealMemo = new Map(); keptMemo = new Map(); eveMemo = new Map();
-    if (!wiz && view !== "tour" && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+    if (!wiz && view !== "tour" && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { redrawStill(); }
   }
   return changed;
 }
@@ -766,10 +766,11 @@ function transitFor(a, b) {
 // answer that came back with no lines is an answer: nothing is said then.
 function transitAsking(a, b) {
   if (!a || !b || !KEngine.fin(a.lat) || !KEngine.fin(b.lat) || hav(a, b) < 1.5) return "";
-  if (typeof freeAI === "undefined" || !freeAI) return "";
   const k = pairKey(a, b) + "|" + dayKind(planDow());
   if (transitMem[k] || transitMem[pairKey(a, b)]) return "";
-  return typeof navigator !== "undefined" && navigator.onLine === false ? "offline" : "waiting";
+  // No helper address (it couldn't be reached at start-up): the lines can't be asked for at all, and the day says so
+  // too (the gate's runners have no helper: the ride was silent there).
+  return typeof navigator !== "undefined" && navigator.onLine === false ? "offline" : typeof freeAI === "undefined" || !freeAI ? "unreached" : "waiting";
 }
 function transitDue(exact, hit) {
   if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
@@ -958,7 +959,8 @@ function rideExtra(leg) {
   // Each sentence once a day: the ride out and the ride back carry the same guide's words (UI check, Nov 20).
   const said = leg.note ? String(leg.note).split(/(?<=[.!?])\s+(?=[A-Z])/).map(rideOnce).filter(Boolean).join(" ") : "";
   const note = said ? `<span class="sub ridesub ridenoteguide">${esc(said)}</span>` : "";
-  const wait = leg.asking ? `<span class="sub ridesub ridewait">${leg.asking === "offline" ? "With no signal, trains, buses and boats for this ride can't be looked up, so for now it's planned by road. The day updates when you're back online." : "Trains, buses and boats for this ride haven't come in yet, so for now it's planned by road. The day updates on its own when they do."}</span>` : "";
+  const wait = leg.asking && leg.askingLines ? `<span class="sub ridesub ridewait">${leg.asking === "offline" ? "With no signal, timetables for this ride can't be looked up: other ways to go, a boat among them, may not be shown." : leg.asking === "unreached" ? "Kairoute can't reach its ride lookup right now: other ways to go, a boat among them, may not be shown. Check before you set out." : "Timetables for this ride haven't come in yet: more ways to go, a boat among them, may appear. The day updates on its own."}</span>`
+    : leg.asking ? `<span class="sub ridesub ridewait">${leg.asking === "offline" ? "With no signal, trains, buses and boats for this ride can't be looked up, so for now it's planned by road. The day updates when you're back online." : leg.asking === "unreached" ? "Kairoute can't reach its ride lookup right now, so trains, buses and boats for this ride aren't known and it's planned by road. Check other ways to go before you set out." : "Trains, buses and boats for this ride haven't come in yet, so for now it's planned by road. The day updates on its own when they do."}</span>` : "";
   return steps + lost + note + wait;
 }
 // The same general line under every ride ("By road, with time for traffic.") is said once a day, on the first ride
@@ -1345,7 +1347,7 @@ function lodgingFor(d, city) {
   const k = cityKeyFor(d) || keyOf(d.destination);
   const L = trip.lodging[k] || { idx: 0 };
   const real = v => v !== null && v !== "" && KEngine.fin(v) && +v !== 0;
-  if (L.idx === "custom" && L.ll && real(L.ll.lat) && real(L.ll.lng)) return { name: String(L.name || "").trim() || "Your hotel", lat: +L.ll.lat, lng: +L.ll.lng };
+  if (L.idx === "custom" && L.ll && real(L.ll.lat) && real(L.ll.lng)) return { name: L.how === "street" ? "your stay on " + String(L.name || "").trim() : String(L.name || "").trim() || "Your hotel", lat: +L.ll.lat, lng: +L.ll.lng };
   const list = pointList(city, "hotel");
   // A hotel typed in (or brought in with a trip) that the map hasn't placed yet never blanks the day (Richard's
   // boarding day, Nov 19: "Choose where you're staying" and nothing else). The day starts from the guide's first
@@ -3421,7 +3423,7 @@ Return ONLY JSON: {"places":[{"n":number,"minutes","travel","category","summary"
       city.farther.push(st); added++;
     }
     city.farFillV = FARFILL_V;
-    if (added) { keepFills(city); console.info("Kairoute added famous day trips the guide had left out in " + city.city); try { leadLate(city); } catch (e) {} save(); if (["plan", "sites", "guide"].includes(view)) { const y = window.scrollY; render(); window.scrollTo(0, y); } }
+    if (added) { keepFills(city); console.info("Kairoute added famous day trips the guide had left out in " + city.city); try { leadLate(city); } catch (e) {} save(); if (["plan", "sites", "guide"].includes(view)) { redrawStill(); } }
   } catch (e) {} finally { farFilling[k] = false; }
 }
 if (typeof window !== "undefined") window.__kairouteFarGaps = (city, src) => farGaps(city, src).map(x => x.name);
@@ -3442,7 +3444,7 @@ Return ONLY JSON: {"places":[{"n":number,"minutes","category","summary","guide",
       city.sites.push(st); added++; if (st.mustSee) tickOnOneDay(city, st);
     }
     if (added) keepFills(city);
-    if (added) { city.famousMissing = (city.famousMissing || []).filter(n => !city.sites.some(s => s.name === n)); console.info("Kairoute wrote in famous places the guide had left out in " + city.city); save(); if (["plan", "sites", "guide"].includes(view)) { const y = window.scrollY; render(); window.scrollTo(0, y); } }
+    if (added) { city.famousMissing = (city.famousMissing || []).filter(n => !city.sites.some(s => s.name === n)); console.info("Kairoute wrote in famous places the guide had left out in " + city.city); save(); if (["plan", "sites", "guide"].includes(view)) { redrawStill(); } }
   } catch (e) { famousFilling[k] = false; }
 }
 // ---------- Big stops, part by part ----------
@@ -4074,15 +4076,26 @@ async function buildAllGuides() {
   if (missed.length) aiError = notFoundMsg(missed, buildAgain(missed.length));
   busy = null; render();
 }
+// What the stay field says once the place is found (R-38): which place, and how sure: by its name, at its door, or
+// only its street (the number not on the map), never more than the map said.
+function stayFoundLine(L) {
+  if (L.how === "street") return "Found the street on the map, not number " + esc((L.nums || []).join(" ") || "you typed") + ": your days start from " + esc(L.name) + ". Add a nearby landmark for the exact door.";
+  if (L.how === "door") return "Found on the map: " + esc(L.name) + ".";
+  return "Found on the map: " + esc(L.name) + ".";
+}
 async function geocodeLodging(d) {
   const k = cityKeyFor(d) || keyOf(d.destination);
   const L = trip.lodging[k];
-  if (!L || !L.name) return;
+  if (!L) return;
+  // R-38: an empty box says what to type; a search that can't be reached says so (never "couldn't find").
+  if (!String(L.name || "").trim()) { if (window.__kairoutePlant === "stay-empty-silent") return; L.miss = "Type your hotel's name, or its street and house number, then tap Find it."; L.failed = false; render(); if (window.__kairoutePlant !== "stay-empty-nofocus") { const f = document.getElementById("f-lname"); if (f) f.focus(); } return; }
   if (!aiReady()) { // no AI: the map's own search finds the hotel by name
-    if (!freeAI) return;
     busy = { text: "Finding " + L.name + "…" }; render();
-    const h = await findHotelNoAI(L.name, d); busy = null;
-    if (h) { L.ll = { lat: h.lat, lng: h.lng }; L.name = h.name; save(); } else aiError = "Couldn't find that place on the map. Try the hotel's full name, or add the street.";
+    const typed = L.name, h = await findHotelNoAI(typed, d); busy = null;
+    // R-38: found by name, at its door, or (a short street only) on its street, and the screen says which; else said plainly.
+    L.failed = !!(!h || h.failed) && window.__kairoutePlant !== "stay-down-as-none";
+    if (h && KEngine.fin(h.lat)) { delete L.miss; L.ll = { lat: h.lat, lng: h.lng }; L.typed = typed; L.name = h.name; L.how = h.how; L.nums = h.nums || []; aiError = ""; save(); }
+    else { L.ll = null; L.how = ""; L.typed = typed; aiError = ""; L.miss = L.failed ? "The map search didn't answer" + (navigator.onLine === false ? " (no internet connection)" : " just now") + ", so " + (nonLatin(typed) ? "that address" : "\u201c" + typed + "\u201d") + " isn't placed on the map yet. Tap Find it again in a minute." : "I couldn't find " + (nonLatin(typed) && window.__kairoutePlant !== "stay-script-garble" ? "that address" : "\u201c" + typed + "\u201d") + " in " + bareName(d.destination) + " on the map. Try the name on your booking, or the street and house number. " + (() => { const f = lodgingFor(d, cityFor(d)); return f && f.name ? "Until then your days start from " + f.name + "." : ""; })(); }
     render(); return;
   }
   busy = { text: "Finding " + L.name + "…" }; render();
@@ -5148,19 +5161,23 @@ function drRun() {
   // A page that is drawn and right stays still: an answer that changed nothing the screen shows (another city's
   // guide, a ride on another day) doesn't redraw it. News that can't change a plan (events) always does.
   if (!k && viewFp() === shownFp) return;
-  const y = window.scrollY;
   // Answers are tracked by each plan's fingerprint (dayFp), so a redraw for them never throws away plans that
   // didn't use them.
-  renderKeep();
-  window.scrollTo(0, y);
+  redrawStill(true);
 }
 let planKeep = false;
 function renderKeep() { const was = planKeep; planKeep = true; try { render(); } finally { planKeep = was; } }
+// R-28, one rule for every redraw that isn't a tap (late answers, guides, classic day trips, the clock): the screen
+// stays put. On Choose sights, render() already keeps the card in view where it was on screen; putting the old page
+// position back afterwards undid that whenever something above the card had changed size, and the cards jumped
+// (Nov 27, Richard: "jumping again" once classic day trips and faster answers arrived while the page was open).
+let renderSpotted = false;
+function redrawStill(keep) { const y = window.scrollY; if (keep) renderKeep(); else render(); if (!renderSpotted && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y); }
 function render() {
   renderNo++; if (!planKeep) planGen++;
   // A won't-fit or closed box belongs to the day it was opened on: going to another day closes it,
   // never leaving it over that day's list (Nov 20 sweep: El Escorial's box from one Madrid day covered the next day).
-  { const box = document.querySelector(".fitbox"); if (box && box.dataset.day !== String(trip.active)) { box.remove(); if (typeof fitState !== "undefined") fitState = null; } }
+  { const box = document.querySelector(".fitbox"); if (box && (box.dataset.day !== String(trip.active) || (box.dataset.view && box.dataset.view !== view))) { box.remove(); if (typeof fitState !== "undefined") fitState = null; if (typeof closedState !== "undefined") closedState = null; } } // ...and to the screen it was opened on: going to another screen closes it (Nov 28 feel check: a box left open covered the journal and settings)
   if (trip.unopened && /^(plan|sites|trip|guide|tour|journal)$/.test(view)) { delete trip.unopened; save(); } // the traveler has opened it now
   if (view !== "sites") pickFrozen = null; // coming back to the sights list sorts it afresh
   if (faithPrefsTidy()) save();
@@ -5208,6 +5225,7 @@ function render() {
   centerChip(); shownFp = viewFp(); pinChip();
   // After the pinned strip has its spacer back, and once more just before the screen is drawn: pieces filled in right
   // after the redraw (answers already at hand, delivered a moment later) can still change what is above the card.
+  renderSpotted = !!spot;
   if (spot) { spot(); requestAnimationFrame(spot); }
   seedSoon();
 }
@@ -5230,7 +5248,7 @@ function seedStep() {
   save();
   if (seedNext()) seedSoon();
   // Every day has its picks: draw them once (never under the traveler's fingers while they type in a form).
-  else if (!FULL_VIEWS[view] && view !== "trip" && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+  else if (!FULL_VIEWS[view] && view !== "trip" && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) { redrawStill(); }
 }
 let chipCenter = false;
 function centerChip() {
@@ -5878,7 +5896,7 @@ function memCard() {
     : `<div class="actions"><button class="btn small" data-act="memmake">Try again</button></div>`}
     ${mem.err ? `<p class="banner warn" role="alert">${esc(mem.err)}</p>` : ""}</div>`;
 }
-function memRefresh() { if (view === "journal") { const y = window.scrollY; render(); window.scrollTo(0, y); } else if (view === "tour") render(); }
+function memRefresh() { if (view === "journal") { redrawStill(); } else if (view === "tour") render(); }
 const memImgCache = new Map();
 function loadImg(src) {
   return new Promise(res => { if (!src) return res(null); const im = new Image(); if (!/^data:/.test(src)) im.crossOrigin = "anonymous";
@@ -6152,6 +6170,7 @@ function renderTrip(d) {
       ${busyBlock()}${errBlock()}
       <form class="card" id="dayForm" autocomplete="off">
         <div class="eyebrow">${esc(fmtDow(d.date))} ${esc(fmtDate(d.date))}</div>
+        ${typeof dayMovesHTML === "function" ? dayMovesHTML(d) : ""}
         <div class="row2">
           <div class="field"><label for="f-dest">${t === "port" ? "Port" : "City"}</label><input type="text" id="f-dest" value="${esc(d.destination)}" placeholder="e.g. Rome, Nashville, Juneau"></div>
           <div class="field"><label for="f-date">Date</label><input type="date" id="f-date" value="${esc(d.date)}"></div>
@@ -6176,8 +6195,8 @@ function renderTrip(d) {
         ${d.estimated && t !== "land" && t !== "sea" ? `<label class="check"><input type="checkbox" id="f-confirm"><span>${t === "port" ? "These are the times on my cruise booking" : "This is the time on my booking"}</span></label><span class="hint">Not from your booking yet, so not confirmed. Type the real ${t === "port" ? "times" : "time"}, or tick this if ${t === "port" ? "they're" : "it's"} already right.</span>` : ""}
         ${needsLodging ? `<div class="field"><label for="f-lodging">Where you're staying in ${esc(d.destination || "this city")}</label>
           <select id="f-lodging">${opts(hotels, L.idx)}<option value="custom" ${L.idx === "custom" ? "selected" : ""}>My hotel or rental…</option></select>
-          ${L.idx === "custom" ? `<div class="ask"><input type="text" id="f-lname" value="${esc(L.name || "")}" placeholder="Hotel name or address"><button type="button" class="btn small" data-act="geo" ${aiReady() || freeAI ? "" : "disabled"}>Find it</button></div>
-          <span class="hint">${L.ll ? "Found on the map: " + esc(L.name) : aiReady() || freeAI ? "Type the name and tap Find it." : (typeof navigator !== "undefined" && navigator.onLine === false ? "Pick an area for now. Finding your exact hotel needs the internet." : "Pick an area for now. Finding your exact hotel isn't possible just now; try again in a few minutes.")}</span>` : `<span class="hint">Used for every day you're in ${esc(d.destination || "this city")}.</span>`}
+          ${L.idx === "custom" ? `<div class="ask"><input type="text" id="f-lname" value="${esc(L.typed || L.name || "")}" placeholder="Hotel name or address"><button type="button" class="btn small" data-act="geo" ${aiReady() || freeAI ? "" : "disabled"}>Find it</button></div>
+          <span class="hint" role="status" data-stay="${L.ll ? L.how || "place" : "none"}">${L.ll ? stayFoundLine(L) : L.miss ? esc(L.miss) : aiReady() || freeAI ? "Type the name and tap Find it." : (typeof navigator !== "undefined" && navigator.onLine === false ? "Pick an area for now. Finding your exact hotel needs the internet." : "Pick an area for now. Finding your exact hotel isn't possible just now; try again in a few minutes.")}</span>` : `<span class="hint">Used for every day you're in ${esc(d.destination || "this city")}.</span>`}
         </div>` : ""}
         <details class="more dayopts" ${d.event ? "open" : ""}><summary>More options for this day</summary>
         ${t === "port" ? `<label class="check"><input type="checkbox" id="f-stayaboard" ${d.aboard ? "checked" : ""}><span>Staying on board this day (not going ashore)</span></label>` : ""}
@@ -6359,9 +6378,12 @@ function siteCard(s, d, plan, nr) {
 // Tapping a card (anywhere but its tick box or a button) opens it and closes the one open before.
 function toggleCard(el) {
   const id = el.dataset.card, was = el.classList.contains("open"), keep = cardSpotOf(id, true); // the tapped card stays under the finger
-  document.querySelectorAll("#view .site.open").forEach(x => x.classList.remove("open"));
+  const prev = [...document.querySelectorAll("#view .site.open")]; prev.forEach(x => x.classList.remove("open"));
   if (!was) el.classList.add("open"); openCard = was ? null : id;
-  keep(); // a card above it closing would otherwise pull it up (Nov 23 feel check: 270 px)
+  // A card above it closing would otherwise pull it up (Nov 23 feel check: 270 px). Near the top of the list there is
+  // no room to scroll back up to make up for it: then the card open before stays open, and nothing moves (Nov 27, Kotor
+  // on a tablet: 37 px).
+  if (Math.abs(keep()) > 2) { prev.forEach(x => { if (x !== el) x.classList.add("open"); }); keep(); }
 }
 // Keeps what's on screen in place across a redraw: the first card in view stays where it was.
 const cardShown = x => !!(x && x.offsetParent && !x.closest("details:not([open]), .picksfold:not(.open) .anchorlist")); // closed folds still lay out in Chrome
@@ -6379,9 +6401,9 @@ function cardSpotOf(id, self) {
   const cards = [...document.querySelectorAll("#view .sitesmain [data-card]")].filter(cardShown), k = cards.indexOf(el);
   const ref = self ? el : cards[k + 1] || cards[k - 1] || el, rid = ref.dataset.card, top = ref.getBoundingClientRect().top;
   if (!self) spotRef = rid;
-  return () => {
-    const nx = [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(rid)}"]`)].find(cardShown); if (!nx) return;
-    const dy = nx.getBoundingClientRect().top - top; if (Math.abs(dy) < 1) return;
+  return () => { // returns how far the card is still off its place (0 when kept)
+    const nx = [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(rid)}"]`)].find(cardShown); if (!nx) return 0;
+    const dy = nx.getBoundingClientRect().top - top; if (Math.abs(dy) < 1) return 0;
     // The panel the card really scrolls in (on tablets the list's own pane); the page only when no panel scrolls.
     let pane = nx.parentElement; while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
     const scrollIt = d => { if (pane && pane !== document.body) pane.scrollTop += d; else window.scrollBy(0, d); };
@@ -6390,6 +6412,7 @@ function cardSpotOf(id, self) {
     // room at its end for the rest of the visit, so the card still stays under the finger (Nov 23, Nassau, 25 px).
     const left = nx.getBoundingClientRect().top - top;
     if (left > 1) { listRoom += Math.ceil(left); placeRoom(); scrollIt(nx.getBoundingClientRect().top - top); }
+    return nx.getBoundingClientRect().top - top;
   };
 }
 // Room kept at the end of Choose sights for this visit (see cardSpotOf); a new visit starts without it.
@@ -6518,7 +6541,18 @@ function nestMap(city) {
 // into its walk when both are planned (area-visit.js); in the list they stay their own cards.
 const DISTRICT = /old town|historic (centre|center|district)|quarter|district|neighbo|\bbarrio|\blanes\b|city centre|downtown|centro storico|altstadt/i;
 // The list uses the nesting as it was when the page opened (pickFrozen.nest), so it never changes under the traveler.
-const nestNow = city => (pickFrozen && pickFrozen.nest && pickFrozen.city === city ? pickFrozen.nest : nestMap(city));
+// It holds for the whole visit even when late data (a fuller guide, a town's own sights) hands the page a new copy
+// of the city: a sight already in the list keeps its place, inside or apart; only a sight new to the page takes the
+// nesting from the new data (Nov 27 live check, Athens: ticking a day trip folded Delphi's own sights into its card
+// and two cards vanished from mid-screen, because the frozen nesting was dropped for the new city copy).
+const nestNow = city => {
+  if (!pickFrozen || !pickFrozen.nest || !pickFrozen.city || keyOf(pickFrozen.city.city) !== keyOf(city.city)) return nestMap(city);
+  const F = pickFrozen.nest; if (pickFrozen.city === city) return F;
+  const L = nestMap(city); if (pickFrozen.mixOf === L) return pickFrozen.mix;
+  const ids = pickFrozen.nestIds, mix = { sig: F.sig, par: new Map(F.par), kids: new Map([...F.kids].map(([k, v]) => [k, v.slice()])) };
+  for (const [id, T] of L.par) if (!ids.has(id) && !mix.par.has(id)) { mix.par.set(id, T); if (!mix.kids.has(T.id)) mix.kids.set(T.id, []); mix.kids.get(T.id).push((L.kids.get(T.id) || []).find(k => k.id === id) || { id }); }
+  pickFrozen.mixOf = L; pickFrozen.mix = mix; return mix;
+};
 const parentOf = (x, city) => city ? nestNow(city).par.get(x.id) || null : null;
 const kidsOf = (x, city) => city ? nestNow(city).kids.get(x.id) || [] : [];
 if (typeof window !== "undefined") window.__kairoutePickerNest = i => { const c = cityFor(trip.days[i]); if (!c) return null; const m = nestMap(c); const all = allSites(c); return { withWd: all.filter(x => x.wd).length, n: all.length, partKnown: all.filter(x => x.wd && x.wd in partMem).length, nest: [...m.kids].map(([id, ks]) => ({ parent: (all.find(x => x.id === id) || {}).name, kids: ks.map(k => k.name) })) }; };
@@ -6547,7 +6581,7 @@ function renderSites(d) {
   const laterIds = new Set(cityBooked(city) ? laterList(city).map(x => x.id) : []); // shown once, in "If you come back"
   const nearbyOnly = x => x.quick || (my.size > 0 && !famousTrue(x, city) && !siteInts(x).some(k => my.has(k)));
   partScan(city);
-  if (!pickFrozen || pickFrozen.key !== frozenKey(d, city)) pickFrozen = { key: frozenKey(d, city), sec: new Map(), ord: new Map(), n: 0, city, nest: nestMap(city), fresh: true, secs: new Map(), settled: false, t0: Date.now() };
+  if (!pickFrozen || pickFrozen.key !== frozenKey(d, city)) pickFrozen = { key: frozenKey(d, city), sec: new Map(), ord: new Map(), n: 0, city, nest: nestMap(city), nestIds: new Set(allSites(city).map(x => x.id)), fresh: true, secs: new Map(), settled: false, t0: Date.now() };
   const kept = pickFrozen.fresh ? null : pickFrozen.sec; pickFrozen.fresh = false; // a sight already in the list stays in its place (one that stops fitting this visit too)
   const all = allSites(city).filter(x => (!laterIds.has(x.id) || (kept && kept.has(x.id))) && !parentOf(x, city) && (pass(x) || on(x)));
   const st = startOf(d, city), dist = x => st && KEngine.fin(x.lat) && KEngine.fin(x.lng) ? hav(st, x) : 1e9;
@@ -6574,7 +6608,7 @@ function renderSites(d) {
   if (!pickFrozen.settled) {
     const waiting = plan && !plan.error && all.some(x => ["main", "must", "more", "far"].includes(secLive.get(x.id)) && fsMap.get(x.id) === undefined);
     if (!waiting || Date.now() - pickFrozen.t0 >= SORT_HOLD_MS) { pickFrozen.settled = true; secLive.forEach((k, id) => pickFrozen.secs.set(id, k)); }
-    else if (!pickFrozen.timer) { const pf = pickFrozen; pf.timer = setTimeout(() => { if (pickFrozen === pf && !pf.settled && view === "sites") { const y = window.scrollY; renderKeep(); window.scrollTo(0, y); } }, SORT_HOLD_MS + 20); }
+    else if (!pickFrozen.timer) { const pf = pickFrozen; pf.timer = setTimeout(() => { if (pickFrozen === pf && !pf.settled && view === "sites") { redrawStill(true); } }, SORT_HOLD_MS + 20); }
   }
   // A sight that arrives later (a fuller guide) takes its section when it first shows, then keeps it like the rest.
   const secNow = new Map(all.map(x => { let k = pickFrozen.settled ? pickFrozen.secs.get(x.id) : secLive.get(x.id); if (pickFrozen.settled && !k) { k = secLive.get(x.id); pickFrozen.secs.set(x.id, k); } return [x.id, k]; }));
@@ -7267,7 +7301,7 @@ ${partsList(s, it.time)}${stopLiveNotes(it, d)}</div></div>`;
     <div><b>${stopsN}${optN ? " + " + optN : ""}</b><span>${stopsN === 1 ? "sight" : "sights"}${optN ? (added ? " + added by Kairoute" : " + optional") : ""}${plan.along.length && !optN ? ` · ${plan.along.length} on the way` : ""}</span></div>
     ${walkTile ? `<div><b>${distTxt(plan.walkKm)}</b><span>walking</span></div>` : ""}
     ${cdHTML ? "" : `<div><b>${fmt(plan.end)}</b><span>${d.type === "port" ? "back on board" : "last stop done"}</span></div>`}
-    <div class="daytools"><div class="toolrow"><button class="btn ghost small" data-goto="sites">Choose sights</button>
+    <div class="daytools"><div class="toolrow"><button class="btn ghost small" data-goto="sites">Choose sights</button>${gtBtnHTML()}
     <details class="moremenu planmore"><summary aria-label="More options for today">More</summary><div class="menupanel" role="menu">
       <div class="menugroup">Plan this day</div>
       <button class="menuitem" role="menuitem" data-act="suggesttour">✨ Suggest my tour</button>
@@ -7397,7 +7431,7 @@ function renderGuide(d) {
   const cards = cur ? stopCard(cur.s, cur.num, city, cur.t) + `<div class="stopnav">${navBtn(prv, "prev")}${navBtn(nxt, "next")}</div>` : "";
   const jumps = stops.map(x => `<button type="button" class="chip ${x === cur ? "on" : ""}" data-jump="${esc(x.s.id)}" aria-pressed="${x === cur}"><b>${x.num || (x.s.bonus ? "+" : "•")}</b> ${x.s.bonus ? "Optional: " : ""}${esc(x.s.name)}</button>`).join("");
   // Same head as the Day plan (docs/design-rules.md): day name, the ship countdown, one main action. The stop list is the picker.
-  return `${pageHead(d, plan, [camBtnHTML()], tourBtnHTML())}
+  return `${pageHead(d, plan, [gtBtnHTML(), camBtnHTML()], tourBtnHTML())}
     <div class="guidegrid"><div class="guideside pane" data-pane="side">
     ${jumps ? `<nav class="jumps" aria-label="Jump to a stop">${jumps}</nav>` : ""}</div>
     <div class="guidemain pane" data-pane="stories">${cards ? `<div class="stoplist">${cards}</div>` : guideNoStops(d, plan)}</div></div>`;
@@ -7485,7 +7519,7 @@ function renderTour(d) {
   // train and flight days (the same one as on the Day plan), and the two small tools. Follow me sits just below.
   const head = `<div class="tourhead"><div class="tourwhere"><div class="eyebrow">Tour · ${esc(dayName(d))} · ${esc(fmtDate(d.date))}</div>
       <div class="tourbar"><i style="width:${pct}%"></i></div><div class="lede small">Step ${T.i + 1} of ${steps.length} · planned for ${fmt(st.time)}</div></div>
-    ${countdownCard(d, plan)}${headActs([camBtnHTML(), `<button class="btn ghost small" data-act="tourexit">Exit tour</button>`])}</div>${followBar()}${groupBar()}`;
+    ${countdownCard(d, plan)}${headActs([gtBtnHTML(), camBtnHTML(), `<button class="btn ghost small" data-act="tourexit">Exit tour</button>`])}</div>${followBar()}${groupBar()}`;
   let body = "";
   if (T.phase === "walk" && st.type !== "start") {
     const nm = stepName(st);
@@ -7643,7 +7677,7 @@ function followBar() {
     <span class="lede">${geoState === "on" ? `The story starts by itself when you arrive. <b id="geoDist"></b>` : esc(geoMsg || "Turn on to start each story automatically when you arrive.")}</span></div>`;
 }
 function startTourTimer() { if (tourTimer) clearInterval(tourTimer); tickTour(); tourTimer = setInterval(tickTour, 15000); }
-function renderGuideOnly() { if (view === "guide" || view === "tour") { const y = window.scrollY; render(); window.scrollTo(0, y); } }
+function renderGuideOnly() { if (view === "guide" || view === "tour") { redrawStill(); } }
 
 // ---------- Events ----------
 function readForm() {
@@ -7676,7 +7710,8 @@ function readForm() {
     const sel = v("f-lodging"), cur = trip.lodging[lk] || {};
     if (sel === "custom") {
       const nm = g("f-lname") ? v("f-lname").trim() : (cur.name || "");
-      trip.lodging[lk] = { idx: "custom", name: nm, ll: cur.idx === "custom" && cur.name === nm ? cur.ll : null };
+      const same = cur.idx === "custom" && (cur.typed || cur.name) === nm;   // the found place stays while the words typed are unchanged
+      trip.lodging[lk] = same ? cur : { idx: "custom", name: nm, ll: null };
     } else trip.lodging[lk] = { idx: +sel };
   }
 }
@@ -7739,10 +7774,10 @@ document.addEventListener("click", e => {
   if (t.dataset.playAns) { const pa = allSites(cityFor(day())).find(x => x.id === t.dataset.playAns); if (pa && quietOn(pa) && speakingId !== "ans:" + t.dataset.playAns && Date.now() > earbudsOkUntil) { if (!window.confirm("Quiet place: earbuds in?")) return; earbudsOkUntil = Date.now() + 45 * 60000; }
     const a = answers[t.dataset.playAns]; if (a && a.text) speakText("ans:" + t.dataset.playAns, a.text); renderGuideOnly(); return; }
   if (t.dataset.act === "asknoticeok") { askNotice = ""; render(); return; }
-  if (t.dataset.ridekey) { if (!t.classList.contains("on")) switchRide(t.dataset.ridekey, t.dataset.rideval); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-  if (t.dataset.act === "rideforce" && rideNotice && rideNotice.force) { switchRide(rideNotice.key, rideNotice.force, true); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-  if (t.dataset.act === "ridechangeok") { const d = day(); if (d) { delete d.rideChange; save(); } const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-  if (t.dataset.act === "rideundo" && rideNotice) { if (rideNotice.undo === "") delete trip.legModes[rideNotice.key]; else trip.legModes[rideNotice.key] = rideNotice.undo; rideNotice = null; save(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (t.dataset.ridekey) { if (!t.classList.contains("on")) switchRide(t.dataset.ridekey, t.dataset.rideval); redrawStill(); return; }
+  if (t.dataset.act === "rideforce" && rideNotice && rideNotice.force) { switchRide(rideNotice.key, rideNotice.force, true); redrawStill(); return; }
+  if (t.dataset.act === "ridechangeok") { const d = day(); if (d) { delete d.rideChange; save(); } redrawStill(); return; }
+  if (t.dataset.act === "rideundo" && rideNotice) { if (rideNotice.undo === "") delete trip.legModes[rideNotice.key]; else trip.legModes[rideNotice.key] = rideNotice.undo; rideNotice = null; save(); redrawStill(); return; }
   if (t.dataset.act === "coachnext") { coachStep++; if (coachStep >= coachSlides().length) coachDone(); render(); return; }
   if (t.dataset.act === "coachskip") { coachDone(); render(); return; }
   if (t.dataset.act === "coachreplay") { coachStep = 0; view = "lobby"; render(); return; }
@@ -7857,6 +7892,7 @@ document.addEventListener("click", e => {
   if (act === "gen") { generateCity(day()); return; }
   if (act === "closedmove") { moveClosed(t.dataset.id, +t.dataset.to); return; }
   if (act === "closedswap") { swapClosed(t.dataset.id, t.dataset.alt); return; }
+  if (typeof dayMoveAct === "function" && dayMoveAct(act, t)) return; // swap two days, remove a day (features/day-moves.js, R-39)
   if (liveAct(act, t)) return;
   if (tixAct(act, t)) return;
   if (shipClick(t)) return;
@@ -7932,7 +7968,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target;
-  if (t.dataset && t.dataset.guidepick !== undefined) { stopAudio(); appSet.guide = t.value; saveAppSet(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (t.dataset && t.dataset.guidepick !== undefined) { stopAudio(); appSet.guide = t.value; saveAppSet(); redrawStill(); return; }
   if (t.dataset && t.dataset.site) {
     const d = day(), id = t.dataset.site;
     d.selected = d.selected || []; movedNote = "";

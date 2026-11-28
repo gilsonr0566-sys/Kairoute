@@ -177,7 +177,11 @@ function tripNeeds() {
     const stay = d.type === "land" || (d.type === "arrival" && !throughTo(d) && !(d.mode === "ship" && i === trip.days.length - 1)) || (d.type === "departure" && !throughFrom(d));
     const k = cityKeyFor(d) || keyOf(d.destination || "");
     if (stay && k && !seenHotel[k]) { seenHotel[k] = 1; const L = trip.lodging && trip.lodging[k];
+<<<<<<< HEAD
       if (!L || (L.idx === "custom" && !(L.ll && KEngine.fin(L.ll.lat)))) out.push({ i, f: "f-lodging", what: L && L.idx === "custom" && L.name ? `Where ${L.name} is in ${place} (not found on the map yet)` : `Your hotel in ${place}` }); }
+=======
+      if (!L || (L.idx === "custom" && !(L.ll && KEngine.fin(L.ll.lat)))) out.push({ i, f: "f-lodging", what: L && L.idx === "custom" && (L.typed || L.name) ? `Where ${KEngine.otherScript(L.typed || L.name) ? "your address" : L.typed || L.name} is in ${place} (${L.failed && window.__kairoutePlant !== "stay-down-label" ? "not placed on the map yet: the map search didn't answer" : L.miss ? "not found on the map" : "not placed on the map yet"})` : `Your hotel in ${place}` }); }
+>>>>>>> origin/claude/project-thread-xrdp7v
   });
   return out;
 }
@@ -353,7 +357,7 @@ function tsBuild() {
       const k = cityKeyFor(d) || keyOf(d.destination), was = trip.lodging[k];
       trip.lodging[k] = { idx: "custom", name: h.name, ll: null };
       await geocodeLodging(d);
-      if (!trip.lodging[k].ll) { trip.lodging[k] = was || { idx: 0 }; aiError = `I couldn't find "${h.name}" on the map, so ${bareName(h.place)} days start from the city centre. Tap a ${bareName(h.place)} day to try the full name or street.`; save(); render(); }
+      if (!trip.lodging[k].ll) { aiError = trip.lodging[k].failed ? `The map search didn't answer, so "${h.name}" isn't placed yet and ${bareName(h.place)} days start from the city centre. Tap a ${bareName(h.place)} day and Find it to try again.` : `I couldn't find "${h.name}" on the map, so ${bareName(h.place)} days start from the city centre. Tap a ${bareName(h.place)} day to try the full name or street.`; trip.lodging[k] = was || { idx: 0 };  save(); render(); }
     }
   })();
 }
@@ -373,7 +377,7 @@ document.addEventListener("click", e => {
   if (a === "set" && L[i]) L[i][b.dataset.key] = b.dataset.v;
   if (a === "addport" && L[i]) { const ps = L[i].ports, lastD = ps.length ? ps[ps.length - 1].date : L[i].date; ps.push(tsPort({ date: lastD ? addDays(lastD, 1) : "" })); if (L[i].endDate && lastD && addDays(lastD, 1) >= L[i].endDate) L[i].endDate = addDays(lastD, 2); }
   if (a === "delport" && L[i]) L[i].ports.splice(+b.dataset.j, 1);
-  const y = window.scrollY; render(); window.scrollTo(0, y);
+  redrawStill();
   if (a === "addstay" || a === "addcruise") { const el = document.querySelector(`[data-leg="${L.length - 1}"] input[type=text]`); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "center" }); } }
 });
 // Typing keeps the trip (a redraw never loses it); a finished field updates the day list below the form.
