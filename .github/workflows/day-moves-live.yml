@@ -6,7 +6,7 @@ on:
     branches: ["claude/project-thread-8d12ux"]
     paths: [".github/workflows/day-moves-live.yml"]
 env:
-  WANT: "493345dc-1795862302" # the build the live page must report
+  WANT: "183afd4c-1795892360" # the build the live page must report
 permissions:
   contents: read
 jobs:
