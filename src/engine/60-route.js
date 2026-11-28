@@ -48,8 +48,8 @@
     }
     return seq.map(k => stops[k]);
   }
-  // NEIGHBOURS SIDE BY SIDE (rule R-44, Nov 28 2026, Richard on his Athens day: the Acropolis Museum should sit right
-  // next to the Acropolis; the plan went Acropolis, Lycabettus Hill, then back to the museum). Two picked sights a short
+  // NEIGHBOURS SIDE BY SIDE (rule R-44, Nov 28 2026, Richard on a city day: a famous site's museum should sit right
+  // next to the site; the plan went site, a far hill, then back to the museum). Two picked sights a short
   // walk apart (E.NEIGHBOUR_KM) are never split by a stop well away from both (E.DETOUR_KM): the order that puts them
   // side by side is taken when it rides at most E.SIDE_ALLOW_MIN more and ends at most E.SIDE_END_MIN later. The cheapest
   // order can split them only through a quirk of the ride estimate (a 2 km ride walked at 27 min "costs" more than a
