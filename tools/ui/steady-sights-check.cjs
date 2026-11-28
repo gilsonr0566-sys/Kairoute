@@ -165,12 +165,12 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
       // 4. Next visit: what was ticked is sorted into "Your sights".
       await p.evaluate(() => window.__kairouteGo('plan')); await p.waitForTimeout(300); await p.evaluate(() => window.__kairouteGo('sites')); await settle();
       const notUp = await p.evaluate(ids => ids.filter(id => !document.querySelector(`.sitesmain .picksfold [data-card="${id}"]`)), ticked);
-      check(`${tag}: on the next visit the ticked sights are under Your sights`, !notUp.length, notUp.join(', '));
+      check(`${tag}: on the next visit the ticked sights are under Your sights`, !notUp.length, (await p.evaluate(ids => ids.map(id => id + ' (' + (window.__kairouteWhereSight ? window.__kairouteWhereSight(id) : '?') + ')'), notUp)).join(', '));
       // 3. Untick them again (from Your sights), with the same checks.
       await p.evaluate(() => { const b = document.querySelector('[data-act="picksfold"][aria-expanded="false"]'); if (b) b.click(); }); await p.waitForTimeout(300);
       for (const id of ticked) {
         const y0 = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); if (x) x.closest('[data-card]').scrollIntoView({ block: 'center' }); window.__scr = []; window.__rn0 = window.__kairoutePlanStat ? window.__kairoutePlanStat().renders : 0; return Math.round(scrollY) + ' / box at ' + (x ? Math.round(x.getBoundingClientRect().top) : '-'); }, id); await p.waitForTimeout(600);
-        const pt = await p.evaluate(id => { const all = document.querySelectorAll(`input[data-site="${id}"]`), x = all[0]; if (!x) return { why: 'no tick box for it on the page' }; const b = x.getBoundingClientRect(), at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        const pt = await p.evaluate(id => { const all = document.querySelectorAll(`input[data-site="${id}"]`), x = all[0]; if (!x) return { why: 'no tick box for it on the page (' + (window.__kairouteWhereSight ? window.__kairouteWhereSight(id) : '?') + ')' }; const b = x.getBoundingClientRect(), at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
           if (at && x.closest('[data-card]').contains(at)) return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
           const up = []; for (let a = x.parentElement; a && a.id !== 'view' && up.length < 5; a = a.parentElement) up.push(a.tagName.toLowerCase() + '.' + String(a.className).split(' ').filter(Boolean).slice(0, 2).join('.') + (a.hidden ? '[hidden]' : '') + (a.tagName === 'DETAILS' && !a.open ? '[closed]' : ''));
           return { why: `${all.length} tick box(es); box at ${Math.round(b.top)} of ${innerHeight}, ${Math.round(b.width)}x${Math.round(b.height)}, checked ${x.checked}; at that point: ${at ? at.tagName.toLowerCase() + '.' + String(at.className).split(' ').join('.') : 'nothing'}; in ${up.join(' < ')}` }; }, id);

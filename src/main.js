@@ -6736,6 +6736,7 @@ const nestNow = city => {
 };
 const parentOf = (x, city) => city ? nestNow(city).par.get(x.id) || null : null;
 const kidsOf = (x, city) => city ? nestNow(city).kids.get(x.id) || [] : [];
+if (typeof window !== "undefined") window.__kairouteWhereSight = id => { const d = day(), c = cityFor(d); if (!c) return "no city"; const x = allSites(c).find(s => s.id === id), par = x ? parentOf(x, c) : null; return `${x ? "in the guide" : "not in the guide"}; picked today ${(d.selected || []).includes(id)}; on days ${trip.days.map((o, i) => (o.selected || []).includes(id) ? i + 1 : 0).filter(Boolean).join(",") || "none"}; inside ${par ? par.id + " (picked " + (d.selected || []).includes(par.id) + ")" : "nothing"}`; }; // R-28 check: where a sight went
 if (typeof window !== "undefined") window.__kairoutePickerNest = i => { const c = cityFor(trip.days[i]); if (!c) return null; const m = nestMap(c); const all = allSites(c); return { withWd: all.filter(x => x.wd).length, n: all.length, partKnown: all.filter(x => x.wd && x.wd in partMem).length, nest: [...m.kids].map(([id, ks]) => ({ parent: (all.find(x => x.id === id) || {}).name, kids: ks.map(k => k.name) })) }; };
 function renderSites(d) {
   const city = cityFor(d);
