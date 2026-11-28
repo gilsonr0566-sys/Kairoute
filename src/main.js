@@ -6345,7 +6345,17 @@ function siteCard(s, d, plan, nr) {
   // A sight inside a bigger one that is picked while the bigger one is not is planned as a stop of its own under its own
   // name (round 7b: "Palace of Westminster" ticked while the plan had Big Ben; "Champ de Mars" and the Eiffel Tower), so it
   // shows its own tick too; the bigger one's tick is its own visit only.
-  const townKids = kids.filter(k => (k.town != null && String(k.town) === String(s.id)) || (sel.includes(k.id) && !sel.includes(s.id))), inclKids = kids.filter(k => !townKids.includes(k));
+  let townKids = kids.filter(k => (k.town != null && String(k.town) === String(s.id)) || (sel.includes(k.id) && !sel.includes(s.id))), inclKids = kids.filter(k => !townKids.includes(k));
+  // A card's own sights (a town's chips, the "Included" line) are the ones it showed when the page opened, for the whole
+  // visit: a town's sights arriving late, or a nesting answer changing, never adds or takes away a row of chips under the
+  // traveler's finger (R-28, Nov 28 live: Delphi's chips went from 3 rows to 5 and back after ticks above it, 80 px).
+  // Picks the traveler makes stay shown; the next visit shows the full list.
+  { const fz = pickFrozen && pickFrozen.key === frozenKey(d, city) ? (pickFrozen.chips = pickFrozen.chips || new Map()) : null;
+    if (fz) { const was = fz.get(s.id);
+      if (!was) fz.set(s.id, { town: townKids.slice(), incl: inclKids.slice() });
+      else { const cur = id => kids.find(k => k.id === id) || allSites(city).find(k => k.id === id);
+        const town = was.town.map(k => cur(k.id) || k).concat(townKids.filter(k => sel.includes(k.id) && !was.town.some(o => o.id === k.id)));
+        townKids = town; inclKids = was.incl.filter(k => !town.some(t => t.id === k.id)).map(k => cur(k.id) || k); } } }
   const tickOn = sel.includes(s.id);
   // How far from where the day starts (the list's order), so the line never changes as you tick.
   const st = nr && nr.st, near = st && KEngine.fin(s.lat) && KEngine.fin(s.lng) ? hav(st, s) : null, nearTo = st;
