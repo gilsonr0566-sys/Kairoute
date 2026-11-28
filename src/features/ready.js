@@ -127,7 +127,7 @@ if (typeof window !== "undefined") window.__kairouteReady = { state: i => readyS
   // the traveler's change of a day's start, and every day's plan with one day's heart off for a moment.
   drift: ix => { const done = new Set(); ix.forEach((i, k) => { const d = trip.days[i], c = cityFor(d); if (!c) return; const pl = buildPlan(d); if (!pl || pl.error || !pl.stops.length) return;
       const f = pl.stops[0].place; c.sites.unshift(Object.assign({}, f, { id: "heart-test-mustsee-" + k, name: "Heart Test Must-See " + (k + 1), mustSee: true, minutes: 20, quick: false, lat: +f.lat + 0.0005, lng: +f.lng + 0.0005, oh: null, hours: null, closed: null, alias: [] }));
-      const r0 = (c.restaurants || []).find(r => r && !r.generic && isFinite(+r.lat)); if (r0) pl.stops.forEach((s, n) => c.restaurants.unshift(Object.assign({}, r0, { name: "Heart Test Taverna " + (k + 1) + "-" + (n + 1), lat: +s.place.lat + 0.0002, lng: +s.place.lng + 0.0002 })));
+      const r0 = (c.restaurants || []).find(r => r && !r.generic && KEngine.fin(r.lat)); if (r0) pl.stops.forEach((s, n) => c.restaurants.unshift(Object.assign({}, r0, { name: "Heart Test Taverna " + (k + 1) + "-" + (n + 1), lat: +s.place.lat + 0.0002, lng: +s.place.lng + 0.0002 })));
       if (!done.has(c)) { done.add(c); (c.restaurants || []).forEach(r => { r.top = !r.top; r.recommended = !r.recommended; }); } });
     dataGen++; planGen++; render(); },
   oldHeart: i => { const d = trip.days[i], pl = buildPlan(d); if (!pl || pl.error) return null; const ids = pl.stops.map(s => s.place.id); if (ids.length < 2) return null;
