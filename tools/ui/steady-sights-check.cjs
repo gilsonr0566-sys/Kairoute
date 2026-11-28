@@ -36,10 +36,13 @@ function serve(file) { const dir = path.dirname(file), name = path.basename(file
     r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
     s.listen(0, () => r0({ url: 'http://localhost:' + s.address().port + '/' + name, close: () => s.close() })); }); }
 // Every card the traveler can see right now: id -> top on screen (px). Hidden (not yet sorted) or folded cards don't count.
-const SEEN = () => { const out = {}; for (const c of document.querySelectorAll('#view .sitesmain [data-card]')) {
-    if (!c.offsetParent || c.closest('.sorthold, details:not([open]), .picksfold:not(.open) .anchorlist')) continue;
-    const st = getComputedStyle(c); if (st.visibility === 'hidden') continue; const b = c.getBoundingClientRect();
-    if (b.bottom <= 0 || b.top >= innerHeight || b.height < 4) continue; out[c.dataset.card] = Math.round(b.top); }
+const SEEN = () => { const out = {}; window.__why = {}; for (const c of document.querySelectorAll('#view .sitesmain [data-card]')) {
+    // Why a card isn't counted, so a "gone" finding says where it went (Nov 28: cards vanished on the live app only).
+    const W = window.__why = window.__why || {}, hold = c.closest('.sorthold, details:not([open]), .picksfold:not(.open) .anchorlist');
+    if (!c.offsetParent || hold) { W[c.dataset.card] = !c.offsetParent ? 'hidden (' + (c.closest('[hidden], .nest, details') || c.parentElement || {}).className + ')' : 'inside a closed ' + String(hold.className || hold.tagName).split(' ')[0]; continue; }
+    const st = getComputedStyle(c); if (st.visibility === 'hidden') { W[c.dataset.card] = 'invisible'; continue; } const b = c.getBoundingClientRect();
+    if (b.bottom <= 0 || b.top >= innerHeight || b.height < 4) { W[c.dataset.card] = b.height < 4 ? 'squashed to ' + Math.round(b.height) + ' px' : 'off screen at ' + Math.round(b.top); continue; } out[c.dataset.card] = Math.round(b.top); delete W[c.dataset.card]; }
+  for (const id of Object.keys(window.__why || {})) { const all = document.querySelectorAll(`#view [data-card="${CSS.escape(id)}"]`); if (!all.length) window.__why[id] = 'no longer in the list'; else { const e = all[all.length - 1], up = []; for (let a = e.parentElement; a && a.id !== 'view' && up.length < 4; a = a.parentElement) up.push((a.tagName.toLowerCase()) + (a.className ? '.' + String(a.className).split(' ')[0] : '')); window.__why[id] += ` [${all.length} cop${all.length > 1 ? 'ies' : 'y'}; in ${up.join(' < ')}]`; } }
   if (window.__steadyDiag) for (const e of document.querySelectorAll('#view .sitesmain [data-card], #view .sitesmain > *, #view .sitesside, header.top, #dayRowSpace, #view > *')) { const b = e.getBoundingClientRect(); if (b.height) out['@ ' + (e.dataset.card || e.id || e.className.slice(0, 24))] = Math.round(b.top) + '/' + Math.round(b.height); }
   return out; };
 const moves = (a, b, tol = 2) => Object.keys(a).filter(id => id in b && (Math.abs(a[id] - b[id]) > tol || (id[0] === '@' && a[id] !== b[id]))).map(id => `${id} ${a[id]}→${b[id]}`);
@@ -51,13 +54,14 @@ const aboveMoved = (before, a, id) => Object.keys(before).filter(k => k[0] !== '
 // What changed height on screen between two looks (cards, section headings, notes): named in a failure so a live run
 // says which piece grew or shrank, not only that something moved.
 const HEIGHTS = () => { const out = {}, seen = new Map();
-  for (const e of document.querySelectorAll('#view .sitesmain [data-card], #view .sitesmain > *, #view .sitesmain .picksfold > *, #view .sitesmain [data-card] > .body > *')) {
+  for (const e of document.querySelectorAll('#view .sitesmain [data-card], #view .sitesmain > *, #view .sitesmain .picksfold > *, #view .sitesmain [data-card] > .body > *, #view .sitesside > *, #view > *, header.top, header.top > *')) { // the side pane and the header too: on one-column screens they sit above the list
     if (!e.offsetParent) continue; const b = e.getBoundingClientRect(); if (b.bottom <= 0 || b.top >= innerHeight) continue;
     const base = e.dataset.card ? 'card ' + e.dataset.card + ' (' + String(e.className).replace(/\s+/g, '.') + ')' : (e.closest('[data-card]') ? e.closest('[data-card]').dataset.card + ' .' : '') + (e.className || e.tagName).toString().split(' ')[0];
     const n = (seen.get(base) || 0) + 1; seen.set(base, n); out[n > 1 ? base + '#' + n : base] = Math.round(b.height) + ' "' + (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"'; }
   return out; };
 const grew = (a, b) => Object.keys(a).filter(k => k in b && parseInt(a[k]) !== parseInt(b[k])).map(k => `${k} ${a[k]} -> ${b[k]}`).slice(0, 8).join('; ') + (Object.keys(a).filter(k => !(k in b)).length ? ' | gone: ' + Object.keys(a).filter(k => !(k in b)).slice(0, 4).join(', ') : '') + (Object.keys(b).filter(k => !(k in a)).length ? ' | new: ' + Object.keys(b).filter(k => !(k in a)).slice(0, 4).join(', ') : '');
-const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a[id] < 700).map(id => `${id} (was at ${a[id]})`); // vanished from mid-screen
+let lastWhy = {}; const seenOf = async p => { const r = await p.evaluate(SEEN); lastWhy = await p.evaluate(() => window.__why || {}).catch(() => ({})); return r; };
+const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a[id] < 700).map(id => `${id} (was at ${a[id]}${lastWhy[id] ? ', now ' + lastWhy[id] : ''})`); // vanished from mid-screen
 (async () => {
   const browser = await chromium.launch(); const srv = LIVE ? { url: FILE, close: () => {} } : await serve(FILE);
   for (const size of PICK) for (const tripName of TRIPS) { const vp = SIZES[size]; if (!vp) continue;
@@ -71,7 +75,7 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
     await p.addInitScript(() => { window.__scr = []; const where = () => (new Error().stack || '').split('\n').slice(3, 6).map(l => l.trim().replace(/^at /, '').replace(/\(?https?:\/\/[^ )]*\/([^/ )]*)\)?/, '$1')).join(' < ');
       for (const n of ['scrollTo', 'scrollBy']) { const f = window[n].bind(window); window[n] = function (...a) { const y = scrollY; f(...a); if (Math.abs(scrollY - y) > 1) window.__scr.push(`${n} ${Math.round(y)}->${Math.round(scrollY)} from ${where()}`); }; }
       const E = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (...a) { const y = scrollY; E.apply(this, a); if (Math.abs(scrollY - y) > 1) window.__scr.push(`scrollIntoView ${Math.round(y)}->${Math.round(scrollY)} from ${where()}`); }; });
-    if (LIVE) await p.route(u => /\/sample$|anthropic\.com/.test(String(u)), r => r.abort());
+    if (LIVE || process.env.REALNET === '1') await p.route(u => /\/sample$|anthropic\.com/.test(String(u)), r => r.abort()); // REALNET=1: this build, served here, with the real internet (the helper allows localhost)
     else await p.route(u => !/^http:\/\/localhost/.test(String(u)), async r => { const u = r.request().url();
       if (slow) await new Promise(z => setTimeout(z, 1000 + Math.random() * 5000));
       try { if (slow && /\/route$/.test(u)) { let legs = []; try { legs = JSON.parse(r.request().postData()).legs || []; } catch (e) {}
@@ -90,10 +94,10 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
     for (const d of days) { if (tried >= NDAYS) break;
       const tag = `${size}${tripName === 'sample' ? '' : ' ' + tripName} day ${d.i + 1} ${d.dest}`;
       // 1. Opening: sample every 100 ms for 4 s (10 s on the live app, where answers keep arriving); from the first shown card on, nothing shown moves or vanishes by itself.
-      await open(d.i); let prev = null, first = -1; const bad1 = [];
-      for (let t = 0; t < (LIVE ? 100 : 40); t++) { const now = await p.evaluate(SEEN);
-        if (prev && Object.keys(prev).length) { const m = moves(prev, now), g = gone(prev, now); if (m.length || g.length) bad1.push(`at ${t * 100} ms: ${m.concat(g.map(x => 'gone ' + x)).slice(0, 3).join(', ')}`); }
-        if (first < 0 && Object.keys(now).length) first = t * 100; prev = now; await p.waitForTimeout(100); }
+      await open(d.i); let prev = null, prevH = null, first = -1; const bad1 = [];
+      for (let t = 0; t < (LIVE || process.env.REALNET === '1' ? 100 : 40); t++) { const now = await seenOf(p), nowH = await p.evaluate(HEIGHTS), sy = await p.evaluate(() => Math.round(scrollY));
+        if (prev && Object.keys(prev).length) { const m = moves(prev, now), g = gone(prev, now); if (m.length || g.length) bad1.push(`at ${t * 100} ms (page at ${sy}): ${m.concat(g.map(x => 'gone ' + x)).slice(0, 3).join(', ')} [changed size: ${grew(prevH, nowH)}]`); }
+        if (first < 0 && Object.keys(now).length) first = t * 100; prev = now; prevH = nowH; await p.waitForTimeout(100); }
       await settle();
       const free = await p.evaluate(() => [...document.querySelectorAll('#view .sitesmain label.site input[data-site]:not(:checked)')].filter(x => !x.closest('details:not([open]), .picksfold, .sorthold') && x.dataset.site === (x.closest('[data-card]') || {dataset:{}}).dataset.card).map(x => x.dataset.site));
       if (free.length < 2) continue; tried++;
@@ -104,13 +108,13 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
       for (const id of [free[Math.floor(free.length / 2)], free[free.length - 1], free[1]].filter((x, k, a) => x && a.indexOf(x) === k)) {
         const r = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); if (!x || x.checked) return null; x.closest('[data-card]').scrollIntoView({ block: 'center' }); return true; }, id); if (!r) continue;
         await p.waitForTimeout(600);
-        const pt = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`), b = x.getBoundingClientRect(), at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return at && x.closest('[data-card]').contains(at) ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; }, id);
-        if (!pt) { check(`${tag}: ${id} can be tapped`, false, 'something covers its tick box'); continue; }
-        const before = await p.evaluate(SEEN), hb = await p.evaluate(HEIGHTS); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y);
+        const pt = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`), b = x.getBoundingClientRect(), at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return at && x.closest('[data-card]').contains(at) ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : { cover: at ? at.tagName.toLowerCase() + '.' + String(at.className).split(' ').join('.') + ' in ' + String((at.closest('[data-card], .fitbox, .pickbar, header, [class]') || {}).className || '') : 'nothing', at: Math.round(b.top), h: innerHeight }; }, id);
+        if (pt.cover) { check(`${tag}: ${id} can be tapped`, false, `something covers its tick box: ${pt.cover} (box at ${pt.at} of ${pt.h})`); continue; }
+        const before = await seenOf(p), hb = await p.evaluate(HEIGHTS); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y);
         await p.waitForTimeout(300);
         if (await p.evaluate(() => !!document.querySelector('.fitbox, .closedbox'))) { await p.evaluate(() => { const c = document.querySelector('.fitbox [data-act="fitcancel"], .closedbox [data-act="fitcancel"]'); if (c) c.click(); }); await p.waitForTimeout(300); continue; }
         const on = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); return !!(x && x.checked); }, id); if (!on) continue; ticked.push(id);
-        const a = await p.evaluate(SEEN), ha = await p.evaluate(HEIGHTS), scrs = await p.evaluate(() => (window.__scr || []).slice(0, 4).join(' | ')); await p.waitForTimeout(2700); await settle(); const b = await p.evaluate(SEEN), hl = await p.evaluate(HEIGHTS);
+        const a = await seenOf(p), ha = await p.evaluate(HEIGHTS), scrs = await p.evaluate(() => (window.__scr || []).slice(0, 4).join(' | ')); await p.waitForTimeout(2700); await settle(); const b = await seenOf(p), hl = await p.evaluate(HEIGHTS);
         check(`${tag}: ticking ${id} keeps it under the finger`, id in a && Math.abs(a[id] - before[id]) <= 4, (id in a ? `moved ${before[id]}→${a[id]} px` : 'it left the screen') + (scrs ? ` (the app scrolled: ${scrs})` : '') + (process.env.DIAG ? ' DIAG ' + moves(before, a).slice(0, 30).join(' ; ') : ''));
         { const up = aboveMoved(before, a, id); check(`${tag}: ticking ${id} keeps the cards above it in place`, !up.length, up.slice(0, 3).join(', ') + (scrs ? ` (the app scrolled: ${scrs})` : '') + ` [changed size: ${grew(hb, ha) || 'none'}]`); }
         check(`${tag}: ticking ${id} keeps the cards around it in their order`, orderOf(before, a) === orderOf(a, before) && !gone(before, a).length, orderOf(before, a) !== orderOf(a, before) ? `order on screen was ${orderOf(before, a)}, now ${orderOf(a, before)}` : 'gone from the screen: ' + gone(before, a).slice(0, 3).join(', '));
@@ -123,10 +127,21 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
       { const nid = await p.evaluate(() => { const b = [...document.querySelectorAll('#view .sitesmain [data-act="fitask"]')].find(x => !x.closest('details:not([open]), .picksfold:not(.open), .sorthold') && x.closest('[data-card]')); if (!b) return null; b.closest('[data-card]').scrollIntoView({ block: 'center' }); return b.closest('[data-card]').dataset.card; });
         if (nid) { await p.waitForTimeout(600);
           const pt = await p.evaluate(id => { const b = document.querySelector(`[data-card="${id}"] [data-act="fitask"]`).getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, nid);
-          const before = await p.evaluate(SEEN); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y);
-          let box = false; for (let w = 0; w < 50 && !box; w++) { await p.waitForTimeout(100); box = await p.evaluate(() => !!document.querySelector('.fitbox')); }
-          await p.waitForTimeout(1500); const a = await p.evaluate(SEEN), s1 = await p.evaluate(() => (window.__scr || []).join(' | '));
-          const m1 = moves(before, a, 4); check(`${tag}: the "Needs" box opening moves nothing under it`, box && !m1.length, !box ? 'no box opened within 5 s' : m1.slice(0, 3).join(', ') + (s1 ? ` (the app scrolled: ${s1})` : ''));
+          const picks0 = await p.evaluate(() => window.__kairoutePicksAll ? window.__kairoutePicksAll() : null);
+          const before = await seenOf(p); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y);
+          const added = () => p.evaluate(id => { const i = document.querySelector(`input[data-site="${id}"]`); return !!(i && i.checked); }, nid);
+          let box = false, got = false; for (let w = 0; w < 50 && !box && !got; w++) { await p.waitForTimeout(100); box = await p.evaluate(() => !!document.querySelector('.fitbox')); if (!box) got = await added(); }
+          // One answer (R-28, Nov 28 press check): a "Needs ..." tap either opens the ways to fit it in, or the full plan
+          // finds it fits and the sight is added. A tap that does neither is a dead button.
+          const nowB = box || got ? '' : await p.evaluate(id => { const c = document.querySelectorAll(`[data-card="${id}"]`), b = document.querySelector(`[data-card="${id}"] [data-act="fitask"]`), i = document.querySelector(`input[data-site="${id}"]`); return `${c.length} card(s), badge ${b ? '"' + b.textContent + '"' + (b.dataset.checking ? ' checking' : '') : 'gone'}, tick box ${i ? (i.checked ? 'on' : 'off') : 'none'}, card ${c[0] ? c[0].className : '-'}`; }, nid);
+          // Trying a sight is only a look (R-28, Nov 28): while the box weighs it, no day's picks change, here or on any
+          // other day (trying one sight rewrote the app's picks on two other days, so their cards changed and every
+          // plan was made again: a slow tap and a list that moved).
+          if (box && picks0) { const picks1 = await p.evaluate(() => window.__kairoutePicksAll()), ch = picks0.map((x, i) => x === picks1[i] ? null : `day ${i + 1}: ${x} -> ${picks1[i]}`).filter(Boolean);
+            check(`${tag}: trying a sight changes no day's picks`, !ch.length, ch.slice(0, 2).join('; ')); }
+          check(`${tag}: tapping "Needs ..." opens the box or adds the sight`, box || got, `nothing happened within 5 s: no box, and the sight was not added (${nid}: ${nowB}; tapped at ${Math.round(pt.y)})`);
+          await p.waitForTimeout(1500); const a = await seenOf(p), s1 = await p.evaluate(() => (window.__scr || []).join(' | '));
+          const m1 = moves(before, a, 4); if (box) check(`${tag}: the "Needs" box opening moves nothing under it`, !m1.length, m1.slice(0, 3).join(', ') + (s1 ? ` (the app scrolled: ${s1})` : ''));
           // Inside the box: opening "Or choose what to untick yourself" keeps that line under the finger (the box grows
           // downward; Nov 27 press check: a centred box grew both ways and the line moved 158 px).
           if (box) { await p.waitForTimeout(1500); const sm = await p.evaluate(() => { const x = document.querySelector('.fitbox details.fitown:not([open]) > summary'); if (!x) return null; x.scrollIntoView({ block: 'center' }); /* a person scrolls the box to reach it */ const b = x.getBoundingClientRect(), sh = x.closest('.sheet').getBoundingClientRect(); const pt = { x: b.x + Math.min(40, b.width / 2), y: b.y + b.height / 2, top: b.top }; const h = document.elementFromPoint(pt.x, pt.y); return h && x.contains(h) ? pt : { hidden: true }; });
@@ -135,7 +150,7 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
               const t2 = await p.evaluate(() => { const x = document.querySelector('.fitbox details.fitown > summary'); return x ? x.getBoundingClientRect().top : null; });
               check(`${tag}: opening "choose what to untick yourself" keeps it under the finger`, t2 != null && Math.abs(t2 - sm.top) <= 4, t2 == null ? 'it went away' : `moved ${Math.round(sm.top)}→${Math.round(t2)} px`); } }
           if (box) { await p.evaluate(() => { window.__scr = []; const c = document.querySelector('.fitbox [data-act="fitcancel"]'); if (c) c.click(); else { const f = document.querySelector('.fitbox'); if (f) f.click(); } });
-            await p.waitForTimeout(2500); const c = await p.evaluate(SEEN), s2 = await p.evaluate(() => (window.__scr || []).join(' | '));
+            await p.waitForTimeout(2500); const c = await seenOf(p), s2 = await p.evaluate(() => (window.__scr || []).join(' | '));
             const m2 = moves(before, c, 4); check(`${tag}: closing the "Needs" box leaves the page where it was`, !m2.length, m2.slice(0, 3).join(', ') + (s2 ? ` (the app scrolled: ${s2})` : '')); } } }
       // 2b. Opening a card's details, then another card below it: the card tapped stays under the finger (the first
       //     one closing above it must not pull it up; Nov 23 feel check measured 270 px).
@@ -143,9 +158,9 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
         if (two.length >= 3) { const A = two[0], B = two[Math.min(2, two.length - 1)];
           const tapBody = async id => { await p.evaluate(id => document.querySelector(`[data-card="${id}"]`).scrollIntoView({ block: 'center' }), id); await p.waitForTimeout(400);
             const pt = await p.evaluate(id => { const n = document.querySelector(`[data-card="${id}"] .l2`); if (!n) return null; const b = n.getBoundingClientRect(); return { x: b.x + Math.min(b.width - 4, 60), y: b.y + b.height / 2 }; }, id); if (!pt) return null;
-            const before = await p.evaluate(SEEN); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(400); const after = await p.evaluate(SEEN); return [before[id], after[id]]; };
+            const before = await seenOf(p); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(400); const after = await seenOf(p); return [before[id], after[id]]; };
           await tapBody(A); const r = await tapBody(B);
-          if (r) check(`${tag}: opening a second card keeps it under the finger`, r[1] != null && Math.abs(r[1] - r[0]) <= 4, r[1] == null ? 'it left the screen' : `moved ${r[0]}→${r[1]} px`);
+          if (r) check(`${tag}: opening a second card keeps it under the finger`, r[1] != null && Math.abs(r[1] - r[0]) <= 4, r[1] == null ? `it left the screen (${B}: ${lastWhy[B] || 'no reason seen'}; the app scrolled: ${(await p.evaluate(() => (window.__scr || []).join(' | '))) || 'no'})` : `moved ${r[0]}→${r[1]} px`);
           await tapBody(B); } }
       // 4. Next visit: what was ticked is sorted into "Your sights".
       await p.evaluate(() => window.__kairouteGo('plan')); await p.waitForTimeout(300); await p.evaluate(() => window.__kairouteGo('sites')); await settle();
@@ -154,13 +169,17 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
       // 3. Untick them again (from Your sights), with the same checks.
       await p.evaluate(() => { const b = document.querySelector('[data-act="picksfold"][aria-expanded="false"]'); if (b) b.click(); }); await p.waitForTimeout(300);
       for (const id of ticked) {
-        await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); if (x) x.closest('[data-card]').scrollIntoView({ block: 'center' }); }, id); await p.waitForTimeout(600);
-        const pt = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); if (!x) return null; const b = x.getBoundingClientRect(), at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return at && x.closest('[data-card]').contains(at) ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; }, id);
-        if (!pt) { check(`${tag}: ${id} can be unticked`, false, 'its tick box is missing or covered'); continue; }
+        const y0 = await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); if (x) x.closest('[data-card]').scrollIntoView({ block: 'center' }); window.__scr = []; window.__rn0 = window.__kairoutePlanStat ? window.__kairoutePlanStat().renders : 0; return Math.round(scrollY) + ' / box at ' + (x ? Math.round(x.getBoundingClientRect().top) : '-'); }, id); await p.waitForTimeout(600);
+        const pt = await p.evaluate(id => { const all = document.querySelectorAll(`input[data-site="${id}"]`), x = all[0]; if (!x) return { why: 'no tick box for it on the page' }; const b = x.getBoundingClientRect(), at = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+          if (at && x.closest('[data-card]').contains(at)) return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+          const up = []; for (let a = x.parentElement; a && a.id !== 'view' && up.length < 5; a = a.parentElement) up.push(a.tagName.toLowerCase() + '.' + String(a.className).split(' ').filter(Boolean).slice(0, 2).join('.') + (a.hidden ? '[hidden]' : '') + (a.tagName === 'DETAILS' && !a.open ? '[closed]' : ''));
+          return { why: `${all.length} tick box(es); box at ${Math.round(b.top)} of ${innerHeight}, ${Math.round(b.width)}x${Math.round(b.height)}, checked ${x.checked}; at that point: ${at ? at.tagName.toLowerCase() + '.' + String(at.className).split(' ').join('.') : 'nothing'}; in ${up.join(' < ')}` }; }, id);
+        if (!pt || pt.why) { const after = await p.evaluate(() => `page ${Math.round(scrollY)}, ${(window.__kairoutePlanStat ? window.__kairoutePlanStat().renders : 0) - window.__rn0} redraw(s), app scrolls: ${(window.__scr || []).join(' ; ') || 'none'}`);
+          check(`${tag}: ${id} can be unticked`, false, 'its tick box is missing or covered: ' + (pt ? pt.why : '') + ` [scrolled to it: page ${y0}; 0.6 s later: ${after}]`); continue; }
         const SCR = () => [scrollY, ...[...document.querySelectorAll('#view .pane')].map(e => e.scrollTop + '/' + (e.scrollHeight - e.clientHeight))];
         const scr = [await p.evaluate(SCR)];
-        const before = await p.evaluate(SEEN), hb = await p.evaluate(HEIGHTS); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(300);
-        const ha = await p.evaluate(HEIGHTS), a = await p.evaluate(SEEN), scrs = await p.evaluate(() => (window.__scr || []).slice(0, 4).join(' | ')); scr.push(await p.evaluate(SCR)); await p.waitForTimeout(2700); await settle(); const b = await p.evaluate(SEEN);
+        const before = await seenOf(p), hb = await p.evaluate(HEIGHTS); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(300);
+        const ha = await p.evaluate(HEIGHTS), a = await seenOf(p), scrs = await p.evaluate(() => (window.__scr || []).slice(0, 4).join(' | ')); scr.push(await p.evaluate(SCR)); await p.waitForTimeout(2700); await settle(); const b = await seenOf(p);
         check(`${tag}: unticking ${id} keeps it under the finger`, id in a && Math.abs(a[id] - before[id]) <= 4, (id in a ? `moved ${before[id]}→${a[id]} px` : 'it left the screen') + (scrs ? ` (the app scrolled: ${scrs})` : '') + (process.env.DIAG ? ' DIAG ' + moves(before, a).join(' ; ') + ' DIAGSCROLL ' + JSON.stringify(scr) : ''));
         { const up = aboveMoved(before, a, id); check(`${tag}: unticking ${id} keeps the cards above it in place`, !up.length, up.slice(0, 3).join(', ') + (scrs ? ` (the app scrolled: ${scrs})` : '') + ` [changed size: ${grew(hb, ha) || 'none'}]`); }
         check(`${tag}: unticking ${id} keeps the cards around it in their order`, orderOf(before, a) === orderOf(a, before) && !gone(before, a).length, orderOf(before, a) !== orderOf(a, before) ? `order on screen was ${orderOf(before, a)}, now ${orderOf(a, before)}` : 'gone from the screen: ' + gone(before, a).slice(0, 3).join(', '));
@@ -182,10 +201,10 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
         const id = await p.evaluate(() => { const xs = [...document.querySelectorAll('#view .sitesmain label.site input[data-site]:not(:checked)')].filter(x => !x.closest('details:not([open]), .picksfold, .sorthold') && x.dataset.site === (x.closest('[data-card]') || {dataset:{}}).dataset.card); const x = xs[Math.floor(xs.length / 2)]; if (!x) return null; x.closest('[data-card]').scrollIntoView({ block: 'center' }); return x.dataset.site; });
         if (!id) continue; await p.waitForTimeout(600);
         const pt = await p.evaluate(id => { const b = document.querySelector(`input[data-site="${id}"]`).getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, id);
-        const before = await p.evaluate(SEEN); await p.evaluate(() => { window.__kairoutePlant = 'resort'; });
+        const before = await seenOf(p); await p.evaluate(() => { window.__kairoutePlant = 'resort'; });
         await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(300);
         if (await p.evaluate(() => !!document.querySelector('.fitbox, .closedbox'))) { await p.evaluate(() => { window.__kairoutePlant = ''; const c = document.querySelector('.fitbox [data-act="fitcancel"], .closedbox [data-act="fitcancel"]'); if (c) c.click(); }); continue; }
-        const a = await p.evaluate(SEEN), scrs = await p.evaluate(() => (window.__scr || []).slice(0, 4).join(' | ')); await p.evaluate(() => { window.__kairoutePlant = ''; });
+        const a = await seenOf(p), scrs = await p.evaluate(() => (window.__scr || []).slice(0, 4).join(' | ')); await p.evaluate(() => { window.__kairoutePlant = ''; });
         // A re-sort shows as the tapped card leaving the finger, or as the cards on screen changing order around it
         // (the app keeps the tapped card in place through any redraw, Nov 24, so the order is what gives a re-sort away).
         caught = !(id in a) || Math.abs(a[id] - before[id]) > 4 || orderOf(before, a) !== orderOf(a, before) || gone(before, a).length > 0;
