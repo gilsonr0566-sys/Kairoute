@@ -48,17 +48,44 @@
     }
     return seq.map(k => stops[k]);
   }
+  // NEIGHBOURS SIDE BY SIDE (rule R-44, Nov 28 2026, Richard on his Athens day: the Acropolis Museum should sit right
+  // next to the Acropolis; the plan went Acropolis, Lycabettus Hill, then back to the museum). Two picked sights a short
+  // walk apart (E.NEIGHBOUR_KM) are never split by a stop well away from both (E.DETOUR_KM): the order that puts them
+  // side by side is taken when it rides at most E.SIDE_ALLOW_MIN more and ends at most E.SIDE_END_MIN later. The cheapest
+  // order can split them only through a quirk of the ride estimate (a 2 km ride walked at 27 min "costs" more than a
+  // 2.5 km taxi at 17 min), not because the day is better for it. Timing still wins (70-day.js arrangeBy): each order that
+  // keeps them together is fitted to the day's hours, meals and end, and one is taken only when it is no later, keeps its
+  // lunch as well and ends in time as the cheapest order does; a repair that must move them apart still can.
+  E.NEIGHBOUR_KM = 0.5; E.DETOUR_KM = 1; E.SIDE_ALLOW_MIN = 10; E.SIDE_END_MIN = 15;
+  const split = seq => { for (let i = 0; i < seq.length; i++) for (let j = i + 2; j < seq.length; j++) {
+    const a = seq[i], b = seq[j]; if (a.far || b.far || !E.fin(a.lat) || !E.fin(b.lat) || E.hav(a, b) > E.NEIGHBOUR_KM) continue;
+    if (seq.slice(i + 1, j).some(x => E.fin(x.lat) && E.hav(x, a) > E.DETOUR_KM && E.hav(x, b) > E.DETOUR_KM)) return [i, j]; } return null; };
+  // Every order that keeps the neighbours together, made from the cheapest one by moving one of a split pair next to the
+  // other (both ways, a few times over), within a loose bound of the estimate: the day picks among them by its real rides
+  // and clock (70-day.js arrangeBy), at most E.SIDE_ALLOW_MIN more riding.
+  function sideOrders(seq0, from, to, cost) {
+    if (seq0.length < 3 || !split(seq0)) return [];
+    const base = pathCost(seq0, from, to, cost), allow = Math.max(25, base * 0.4), out = [], seen = new Set(); // loose here: the day judges by its real rides and clock
+    const go = (seq, depth) => { const sp = split(seq); if (!sp) { const k = seq.map(x => String(x.id)).join(">"); if (!seen.has(k)) { seen.add(k); out.push(seq); } return; }
+      if (depth >= 3) return; const [i, j] = sp;
+      for (const o of [seq.slice(0, i + 1).concat([seq[j]], seq.slice(i + 1, j), seq.slice(j + 1)), seq.slice(0, i).concat(seq.slice(i + 1, j), [seq[i]], seq.slice(j))])
+        if (pathCost(o, from, to, cost) <= base + allow + 1e-9) go(o, depth + 1); };
+    go(seq0, 0);
+    return out.sort((a, b) => pathCost(a, from, to, cost) - pathCost(b, from, to, cost)).slice(0, 6);
+  }
+  E.sideOrders = sideOrders; E.splitNeighbours = split;
   // Remembered per cost function: the same stops between the same ends always give the same order, so it is worked
   // out once (a day is re-checked many times while it is fitted and filled).
   const memo = new WeakMap(), at = p => p ? p.lat + "," + p.lng : "-";
-  E.bestOrder = (stops, from, to, cost) => {
+  const order = (stops, from, to, cost, raw) => {
     if (!stops.length) return [];
     const sorted = stops.slice().sort(E.byId);
     let m = memo.get(cost); if (!m) { m = new Map(); memo.set(cost, m); }
-    const k = at(from) + ">" + at(to) + ">" + sorted.map(s => String(s.id) + "@" + at(s)).join("|"), got = m.get(k);
+    const k = (raw ? "raw>" : "") + at(from) + ">" + at(to) + ">" + sorted.map(s => String(s.id) + "@" + at(s)).join("|"), got = m.get(k);
     if (got) { const byId = new Map(sorted.map(s => [String(s.id), s])); return got.map(id => byId.get(id)); }
     const best = sorted.length <= 10 ? exact(sorted, from, to, cost) : heuristic(sorted, from, to, cost);
     m.set(k, best.map(s => String(s.id)));
     return best;
   };
+  E.bestOrder = (stops, from, to, cost) => order(stops, from, to, cost, true);
 })(KEngine);
