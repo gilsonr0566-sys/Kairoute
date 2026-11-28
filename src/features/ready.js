@@ -63,7 +63,10 @@ function readyBanner(d) {
   const c = readyChange(d); if (!c) return "";
   const bits = [c.added.length ? `added ${c.added.map(esc).join(", ")}` : "", c.gone.length ? `took off ${c.gone.map(esc).join(", ")}` : ""].filter(Boolean).join(" and ");
   // Each sight taken off with the one reason known (it closed that day, or the numbers of the time), never an either/or.
-  const whys = c.gone.map(n => { const b = (d.bumped || []).find(x => x.name === n), w = b ? bumpWhy(d, b) : ""; return w ? `${esc(n)} ${esc(w)}` : ""; }).filter(Boolean);
+  // (Beta 2: the planner's own reason for each stop it gave up, R-43; never a guess.)
+  const pl = (() => { try { return buildPlan(d); } catch (e) { return null; } })(), dw = pl && !pl.error ? pl.dropWhy || {} : {};
+  const dropWhyOf = n => { const p = ((pl && pl.dropped) || []).find(x => x && x.name === n); return p && dw[p.id] ? String(dw[p.id]) : ""; };
+  const whys = c.gone.map(n => { const b = (d.bumped || []).find(x => x.name === n), w = b ? bumpWhy(d, b) : dropWhyOf(n); return w ? `${esc(n)} ${esc(w)}` : ""; }).filter(Boolean);
   const txt = c.why ? `Your locked day changed because ${esc(c.why)}${bits ? `: Kairoute ${bits}` : ", so Kairoute re-planned it"}.` : `You marked this day ready, then Kairoute ${bits || "changed it"}.${whys.length ? " " + whys.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(". ") + "." : ""}`;
   return `<div class="banner warn readychg" role="status"><span>${txt} Check the plan and tap the heart to lock it again.</span><button class="btn small" data-act="dayready">${heartSVG(true)} Lock again</button></div>`;
 }
@@ -117,6 +120,23 @@ if (typeof document !== "undefined") document.addEventListener("keydown", e => {
 if (typeof window !== "undefined") window.__kairouteReady = { state: i => readyState(trip.days[i]), mark: i => { readyMark(trip.days[i]); save(); readyCheckAll(); }, clear: i => { delete trip.days[i].ready; save(); }, count: readyCount, change: i => readyChange(trip.days[i]), days: () => readyDays().map(d => trip.days.indexOf(d)),
   // For the checks: the day's plan in short (stops and meals, in order), and new outside data the planner would use.
   shape: i => { const pl = buildPlan(trip.days[i]); return pl && !pl.error ? pl.items.filter(x => x.type === "stop" || x.type === "meal").map(x => (x.type === "meal" ? x.meal.label + ": " : "") + x.place.name).join(" > ") : "no plan"; },
+  // R-43 checks: the day's plan in full (every stop and meal with its time and length, and the notes), as the planner gives it.
+  full: i => { const d = trip.days[i]; if (!d || noShore(d) || !cityFor(d)) return ""; let pl; try { pl = buildPlan(d); } catch (e) { return "error " + e.message; } if (!pl || pl.error) return "no plan: " + ((pl && pl.error) || "");
+    return pl.items.filter(x => x.type === "stop" || x.type === "meal" || x.type === "evening").map(x => fmt(x.time) + " " + (x.type === "stop" ? "" : (x.meal && x.meal.label || x.type) + ": ") + (x.place && x.place.name) + " " + (x.type === "stop" ? x.place.minutes : x.meal ? x.meal.len : "") + "m").join(" > ") + " || " + ((pl.engine2 && pl.engine2.explain) || []).join(" / "); },
+  // R-43 checks (tools/ui/heart-check.cjs): new guide data on the locked days' places, a heart as an older build saved it,
+  // the traveler's change of a day's start, and every day's plan with one day's heart off for a moment.
+  drift: ix => { const done = new Set(); ix.forEach((i, k) => { const d = trip.days[i], c = cityFor(d); if (!c) return; const pl = buildPlan(d); if (!pl || pl.error || !pl.stops.length) return;
+      const f = pl.stops[0].place; c.sites.unshift(Object.assign({}, f, { id: "heart-test-mustsee-" + k, name: "Heart Test Must-See " + (k + 1), mustSee: true, minutes: 20, quick: false, lat: +f.lat + 0.0005, lng: +f.lng + 0.0005, oh: null, hours: null, closed: null, alias: [] }));
+      const r0 = (c.restaurants || []).find(r => r && !r.generic && KEngine.fin(r.lat)); if (r0) pl.stops.forEach((s, n) => c.restaurants.unshift(Object.assign({}, r0, { name: "Heart Test Taverna " + (k + 1) + "-" + (n + 1), lat: +s.place.lat + 0.0002, lng: +s.place.lng + 0.0002 })));
+      if (!done.has(c)) { done.add(c); (c.restaurants || []).forEach(r => { r.top = !r.top; r.recommended = !r.recommended; }); } });
+    dataGen++; planGen++; render(); },
+  oldHeart: i => { const d = trip.days[i], pl = buildPlan(d); if (!pl || pl.error) return null; const ids = pl.stops.map(s => s.place.id); if (ids.length < 2) return null;
+    d.ready = { at: Date.now(), sel: selKey(d), sig: readySig(pl), names: readyStops(pl).map(p => p.name), bonus: [], lock: { t: null, seq: ids, late: 0, quick: false, eve: "" } }; save();
+    const c = cityFor(d), f = pl.stops[0].place; c.sites.unshift(Object.assign({}, f, { id: "heart-test-old", name: "Heart Test Old Must-See", mustSee: true, minutes: 20, quick: false, lat: +f.lat - 0.0005, lng: +f.lng - 0.0005, oh: null, hours: null, closed: null, alias: [] }));
+    dataGen++; planGen++; render(); return ids.map(String); },
+  ids: i => { const pl = buildPlan(trip.days[i]); return pl && !pl.error ? pl.stops.map(s => String(s.place.id)) : []; },
+  setStart: (i, t) => { trip.days[i].startTime = t; save(); dataGen++; render(); },
+  without: i => { const d = trip.days[i], keep = d.ready; delete d.ready; dataGen++; const s = readyDays().map(x => window.__kairouteReady.shape(trip.days.indexOf(x))).join(" | "); d.ready = keep; dataGen++; render(); return s; },
   plan: i => { const pl = buildPlan(trip.days[i]); return pl && !pl.error ? { over: !!pl.over, locked: !!pl.locked, why: pl.lockBroken || "", lock: trip.days[i].ready && trip.days[i].ready.lock ? trip.days[i].ready.lock.t : null } : null; },
   newData: i => { const d = trip.days[i], c = cityFor(d), pl = buildPlan(d), first = pl.stops[0].place;
     c.sites.push(Object.assign({}, first, { id: "lock-test-mustsee", name: "Lock Test Must-See", mustSee: true, minutes: 15, quick: false, oh: null, hours: null, closed: null, bonus: false, lat: +first.lat + 0.0006, lng: +first.lng + 0.0006 }));
@@ -142,6 +162,24 @@ function lockTimes(d, city, w) {
     set: [!!d.rain, !!d.alongWay, d.fillTime !== false, trip.style || "mix", (trip.prefs && trip.prefs.pace) || "moderate"].join("|"),
     endBy: d.type === "arrival" ? null : Math.round(w.endBy) }; // an arrival day's end depends on the ride in, which isn't a time the traveler set
 }
+// ---------- R-43 (Nov 28, Richard's Jun 30: "I went to lock it and it took a site off") ----------
+// The Beta 2 planner plans the whole trip at once. A heart tap must change no plan, this day's or any other's: the
+// heart keeps the plan exactly as shown (plan.lock: its stops in order, the sights folded into them, a visit the fit
+// shortened, and where each meal is eaten), and the planner is sent that, only while it still holds: not when the
+// traveler changed the day's sights (theirs to lock again) or a time the day depends on (the screen then says which).
+// lockTimes' endBy is left out: in Beta 2 it comes from ride answers, not from a time the traveler set.
+function lockTimesNow(d, city) { const t = lockTimes(d, city, { endBy: 0 }); t.endBy = null; return t; }
+function lockForEngine(d, city) {
+  const R = d && d.ready, L = R && R.lock; if (!L || !city) return null;
+  if (R.sel != null && R.sel !== selKey(d)) return null;
+  if (L.t && lockTimeWhy(L.t, lockTimesNow(d, city), d)) return null;
+  // A heart from before Nov 28 kept only the stops' ids (seq): held as those stops, its places to eat not held.
+  const picks = Array.isArray(L.picks) ? L.picks : Array.isArray(L.seq) ? L.seq.filter(x => x != null && typeof x !== "object") : [];
+  if (!picks.length) return null;
+  return { picks: picks.slice(), order: (Array.isArray(L.order) ? L.order : picks).slice(), mins: L.mins || null, meals: L.meals || null };
+}
+// Why a locked day can't be held (a time it depends on changed), in plain words; "" while it holds.
+function lockWhyNow(d, city) { const R = d && d.ready, L = R && R.lock; if (!L || !L.t || !city || (R.sel != null && R.sel !== selKey(d))) return ""; return lockTimeWhy(L.t, lockTimesNow(d, city), d) || ""; }
 // The day's plan as it can be stored: stops by id with their minutes and what they are, meals with their place.
 function lockSeqOut(seq) {
   return seq.map(x => {

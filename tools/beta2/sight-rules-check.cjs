@@ -156,6 +156,43 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
     ok('a story goes to the one sight it is about, not to a sight its walk stops at (Chania old town and Etz Hayyim)', g(st.a, 'ol').story === 'test-walk1' && !g(st.a, 'syn').story && st.a.filter(x => x.story).length === 1, st.a);
     ok('a sight a story walk stops at, close by, is on that walk; one of the same name far away is not', JSON.stringify(g(st.a, 'syn').onWalk) === '["ol"]' && JSON.stringify(g(st.a, 'k').onWalk) === '["ol"]' && !g(st.a, 'kf').onWalk && !g(st.a, 'm').onWalk, st.a);
     ok('a chapter\'s sight alone never gets the whole walk, and a saved one that had it loses it', !st.b[0].story && !st.bParts, st.b); }
+  // R-16 inside a bigger visit, whatever way a sight got on the list (Nov 28, Richard's Athens screenshot: the Erechtheion,
+  // written in by an earlier AI guide, and the Theatre of Dionysus, a sight of the written guide, offered beside the
+  // Acropolis). Every origin goes through the one end check; evidence only from the facts or the places' own words.
+  { const W = (id, name, dx, dy, more) => Object.assign({ id, name, minutes: 30 }, at(dx, dy), more || {});
+    // Names kept apart on purpose: no two share a first five letters, so a loose name match can't stand in for the rule.
+    const city = { city: 'Mirathens', sites: [
+      W('acro', 'Highrock and Virgin Temple', 5, 5, { category: 'Ancient site', minutes: 120, fame: 139, builtin: true, guide: 'You are climbing the hill. Pass through the Propylon of Daros, the grand gateway. Five originals are in the Highrock Museum below.', lookFor: ['The Theater of Bacchon and the Odeon of Lirius on the south slope below.', 'From the top, look down at the Stoa of Kallos outside the walls.'] }),
+      W('ereq', 'Erekteon', 5.05, 5.03, { category: 'Archaeological Site', famousFix: true, wd: 'Q700', fame: 50, summary: 'An ancient temple on the Highrock dedicated to two gods.' }),
+      W('prop', 'Propylon of Daros', 4.9, 5.0, { category: 'Ancient site', famousFix: true, fame: 22 }),
+      W('theatre', 'Theatre of Bacchon', 5.1, 4.82, { category: 'Ancient theater', builtin: true }),
+      W('nike', 'Shrine of Velnike', 4.93, 5.03, { category: 'Sight', famousFix: true, wd: 'Q701', fame: 43 }),
+      W('stoa', 'Stoa of Kallos', 4.7, 4.85, { category: 'Ancient site', builtin: true }),
+      W('amus', 'Highrock Museum', 5.2, 4.7, { category: 'Museum', minutes: 90, builtin: true }),
+      W('areo', 'Ares Knoll (Mars Hill)', 4.75, 5.05, { category: 'Bible site', builtin: true, summary: 'A rocky hill northwest of the Highrock, where Paul spoke.' }),
+      W('church', 'Church of Saint Zoe', 5.25, 5.1, { category: 'Church', builtin: true, summary: 'A small church near the Highrock.' }),
+      W('far-temple', 'Temple of Orvieto', 7, 7, { category: 'Ancient site', summary: 'A temple on the Highrock of another town.' }),
+      W('walls', 'Walls of Ragusa', -5, -5, { category: 'Castle or fort', minutes: 120, builtin: true, guide: 'Walk the whole circuit. Below you, the Cathedral of Saint Biagio stands in the old town.' }),
+      W('cath', 'Cathedral of Saint Biagio', -5.1, -5.15, { category: 'Church', builtin: true, summary: 'The largest church within the Walls of Ragusa.' }) ] };
+    const src = { area: 'Mirathens, Testland', stops: [Object.assign({ name: 'Highrock of Mirathens', wd: 'Q702', sl: 97, kinds: ['archaeological'], src: SRC }, at(5, 5)),
+      Object.assign({ name: 'Shrine of Velnike', wd: 'Q701', sl: 43, kinds: ['building', 'temple'], partOf: ['Q702'], src: SRC }, at(4.93, 5.03))] };
+    const r = await pg.evaluate(a => { const c = window.__kairouteFoldCity(a.city, a.src), noSrc = window.__kairouteFoldCity(a.city, null);
+      const m = x => x.sites.map(s => s.name); return { names: m(c), noSrc: m(noSrc), acro: c.sites.find(s => s.id === 'acro') || {} }; }, { city, src });
+    const has = n => r.names.includes(n);
+    ok('a famous place an AI guide wrote in whose own words put it on a bigger visit ("an ancient temple on the Acropolis") is no sight of its own (Erechtheion, Richard Nov 28)', !has('Erekteon'), r.names);
+    ok('a sight the bigger visit\'s own words name as one of its things is no sight of its own (the Propylaea)', !has('Propylon of Daros'), r.names);
+    ok('a written guide\'s own sight its bigger visit names on its slope folds into that visit (Theatre of Dionysus; "Theater" spelt either way)', !has('Theatre of Bacchon'), r.names);
+    ok('a part the encyclopedia files under the bigger place folds into it though the guide calls that place by another name (Acropolis of Athens = Acropolis and Parthenon; Temple of Athena Nike)', !has('Shrine of Velnike') && r.noSrc.includes('Shrine of Velnike'), { withSources: r.names, without: r.noSrc });
+    ok('a place the visit\'s words put "outside the walls" stays its own stop', has('Stoa of Kallos'), r.names);
+    ok('a museum the visit\'s words put "below" stays its own stop (Acropolis Museum)', has('Highrock Museum'), r.names);
+    ok('a hill "northwest of" the bigger place stays its own stop (Areopagus)', has('Ares Knoll (Mars Hill)'), r.names);
+    ok('a church "near" the bigger place stays its own stop', has('Church of Saint Zoe'), r.names);
+    ok('a place whose words name the bigger place but stands far outside its grounds stays its own stop', has('Temple of Orvieto'), r.names);
+    ok('a church in the old town a town\'s walls go round is no part of the walls\' visit (Dubrovnik, Kotor)', has('Cathedral of Saint Biagio') && has('Walls of Ragusa'), r.names);
+    ok('the bigger visit itself stays, with what folded into it on its look-for list', has('Highrock and Virgin Temple') && ['Erekteon', 'Theatre of Bacchon'].every(n => (r.acro.lookFor || []).includes(n)), r.acro.lookFor);
+    ok('a part standing apart in the grounds (the theatre down the slope) adds its time to the visit once; parts beside the top add none', r.acro.minutes === 150, r.acro.minutes);
+    const again = await pg.evaluate(a => { const c1 = window.__kairouteFoldCity(a.city, a.src); return window.__kairouteFoldCity(c1, a.src).sites.find(s => s.id === 'acro').minutes; }, { city, src });
+    ok('checking a folded list again adds no more time', again === 150, again); }
   const rel = await pg.evaluate(() => window.__kairoutePlaceRel({ name: 'Holstentor', lat: 53.8662, lng: 10.6797 }, { name: 'Holstentor', lat: 53.55, lng: 9.99 })[0]);
   ok('the same name 59 km apart is two places (Holstentor in Lubeck is not one near Hamburg)', rel !== 'same', rel);
   ok('no source sight is called "Church" unless it is one', !sites.some(s => s.cat === 'Church' && /mosque|synagogue|shrine|-ji|-taisha/i.test(s.name)));

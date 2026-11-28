@@ -245,7 +245,10 @@ function srcWholeOf(s, src, all, depth) {
     const W = stops.find(y => y.wd === id); if (!W || W.lat == null || hav(W, s) > 1 || !srcKnown(W) || srcNotPlace(W)) continue;
     // A tower beside a church or palace (St Mark's Campanile, Big Ben) is climbed or seen on its own.
     if (!srcHas2(W, SRC_WHOLE_ANY) && !(srcHas2(W, SRC_WHOLE_LESSER) && (x.sl || 0) < (W.sl || 0) && !srcHas2(x, /^(tower|observation-deck|skyscraper)$/))) continue;
-    const on = all.find(o => o !== s && (o.wd === id || sameSight(o, W))); if (on) return on;
+    // The whole on the list under the guide's own name ("Acropolis of Athens" is the guide's "Acropolis and Parthenon":
+    // the city's own name tells nothing apart; R-16, Nov 28, Richard's Athens screenshot).
+    const Wb = srcBare(W, String((src && src.area) || "").split(",")[0].replace(/\s*\(.*\)/, "").trim());
+    const on = all.find(o => o !== s && (o.wd === id || sameSight(o, W) || (Wb !== W && sameSight(Wb, o) && KEngine.fin(o.lat) && hav(o, W) <= 1))); if (on) return on;
     // Its whole is itself seen inside a bigger visit (a fresco in a chapel that is seen in a museum): that visit.
     if (!(depth > 1)) { const up = srcWholeOf(Object.assign({}, W, { lat: W.lat, lng: W.lng }), src, all.filter(o => o !== s), (depth || 0) + 1); if (up) return up; }
   }
@@ -268,6 +271,70 @@ function srcWholeOf(s, src, all, depth) {
   return null;
 }
 if (typeof window !== "undefined") window.__kairouteWholeOf = (s, src, all) => srcWholeOf(s, src, all);
+// INSIDE A BIGGER VISIT, WHATEVER WAY A SIGHT GOT ON THE LIST (rule R-16, Nov 28 2026, Richard's Athens screenshot: the
+// Erechtheion offered in Choose sights as its own sight, "Right next to: Acropolis and Parthenon (its own stop)", and the
+// Theatre of Dionysus too). The fold above only ever looked at sights added from the sources: the Erechtheion had been
+// written in by an earlier AI guide as a "famous place it left out", and the Theatre of Dionysus is a sight of the written
+// guide, so neither was checked. Now every sight of a city (written guide, AI guide, famous places written in, sources,
+// travel-guide listings, a saved guide from before) is checked the same way, at the one place every list ends
+// (dedupeSites), and one inside a bigger visit's grounds is seen in that visit, never offered or planned on its own.
+// "Inside" is known from real evidence only, never from a list of places:
+//   1. the encyclopedia's own "part of" (srcWholeOf, when the sources have come), or
+//   2. the bigger visit's own words name it as one of its things (a sentence of its description, look-for list or story
+//      chapters that does not put it beside, below or outside: "To the left stands the Erechtheion"; on its slopes is in), or
+//   3. its own words say it stands on, in or within the bigger place ("an ancient temple on the Acropolis", "on the south
+//      slope of the Acropolis"), or
+//   4. the bigger place's story walk stops at it (onWalk).
+// The bigger visit is a ticketed ground (an ancient site, castle, fort, fortress, citadel, forum, monastery), never a
+// museum, a square, a park, a district, a walk or a town's walls (the old town inside Dubrovnik's or Kotor's walls is not
+// part of the walls' visit) (what faces a square is its own stop: rule 2 of the engine's groups), within its
+// grounds' reach, and the bigger of the two. A part standing apart inside the grounds (more than SRC_PART_APART away:
+// the theatre down the slope) adds its own time to the visit, once.
+const SRC_PART_APART = 0.12;
+const SRC_NOT_WHOLE = /\bwalls?\b|ramparts|fortifications|museum|museo|gallery|galleria|square|plaza|piazza|platz|park|garden|old town|quarter|district|street|promenade|walk|market|harbou?r|beach|village|neighbou?rhood/i;
+const SRC_NOT_PART = /museum|museo|gallery|galleria|square|plaza|piazza|platz|park|garden|old town|quarter|district|street|promenade|walk|market|harbou?r|beach|village|town|neighbou?rhood|restaurant|caf[eé]|viewpoint/i;
+const SRC_PART_BESIDE = /\b(below|beneath|under|underneath|beyond|outside|next to|near|nearby|opposite|across|beside|behind|facing|close to|walk(?:ing)? (?:to|from)|down the hill|at the foot|foot of|views? (?:of|over|to|across)|overlook(?:s|ing)?|in the distance|elsewhere|another|other side)\b/i;
+const SRC_PART_SLOPE = /\b(on|onto|up) (?:its|the) (?:\w+ )?slopes?\b|\bslopes? of\b/i;
+const srcPartKey = t => " " + keyOf(String(t || "")).replace(/\btheater\b/g, "theatre").replace(/\bcenter\b/g, "centre") + " ";
+const srcPartNames = s => [...new Set([s.name, s.srcName, s.local].concat([...String(s.name || "").matchAll(/\(([^)]+)\)/g)].map(m => m[1]))
+  .map(n => String(n || "").replace(/\([^)]*\)/g, " ").trim()).filter(n => { const k = keyOf(n); return k.length >= 6 && (/ /.test(k) || k.length >= 7) && !nonLatin(n); }))];
+const srcGroundsWhole = o => !!o && !o.far && KEngine.fin(o.lat) && (SRC_GROUNDS.test((o.category || "") + " " + o.name) || /\b(fort|forts|ruins|alc[aá]zar)\b/i.test((o.category || "") + " " + o.name)) && !SRC_NOT_WHOLE.test((o.category || "") + " " + o.name);
+const srcPartOk = s => !!s && !s.far && KEngine.fin(s.lat) && !SRC_NOT_PART.test((s.category || "") + " " + (s.srcName || s.name));
+// The whole is the bigger of the two: its visit at least as long. How well known each is does not decide it (a famous
+// temple inside a ticketed ground is still seen in that ground's visit, and a guide's own sight often has no fame yet).
+const srcBigger = (o, s) => (o.minutes || 0) >= (s.minutes || 0);
+function srcNamesPart(o, s) {
+  const text = [o.guide, o.summary, o.intro, o.wrap].concat(o.lookFor || [], (o.parts || []).map(p => p && (p.name || p)), (o.merged || []).map(m => m && m.name))
+    .filter(t => typeof t === "string" && t.trim()).join(". ");
+  if (!text) return false;
+  const sents = text.split(/(?<=[.!?;])\s+|\n+/), keys = srcPartNames(s).map(srcPartKey);
+  return sents.some(t => { const k = srcPartKey(t); return keys.some(n => k.includes(n)) && (!SRC_PART_BESIDE.test(t) || SRC_PART_SLOPE.test(t)); });
+}
+function srcSaysOn(s, o) {
+  const text = [s.summary, s.guide].filter(t => typeof t === "string").join(" ");
+  if (!text) return false;
+  const k = srcPartKey(text);
+  return [o.name, o.srcName].concat(String(o.name || "").split(/\s+(?:and|&)\s+/)).map(n => keyOf(String(n || "").replace(/\([^)]*\)/g, " "))).filter(n => n.length >= 6)
+    .some(n => new RegExp(" (?:on|in|inside|within|atop|part of|slopes? of) (?:the )?" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ").test(k));
+}
+function srcInsideOf(s, c, src, gone) {
+  if (!s || s.far || !KEngine.fin(s.lat)) return null;
+  const all = (c.sites || []).filter(o => o !== s && !(gone && gone.has(o)) && !o.far);
+  if (src && s.wd && Array.isArray(src.stops)) { const W = srcWholeOf(s, src, all); if (W && W !== s && !W.far) return W; }
+  if (!srcPartOk(s)) return null;
+  const near = all.filter(o => srcGroundsWhole(o) && hav(o, s) <= Math.max(srcReach(o), 0.45) && srcBigger(o, s)).sort((a, b) => hav(a, s) - hav(b, s));
+  for (const o of near) if (srcNamesPart(o, s) || srcSaysOn(s, o) || (s.onWalk || []).map(String).includes(String(o.id))) return o;
+  return null;
+}
+// A part that stands apart inside the grounds adds its own time to the visit, once (and gives it back if unfolded).
+function srcPartTime(big, small, back) {
+  if (!big || !small || small.quick || !KEngine.fin(big.lat) || !KEngine.fin(small.lat)) return;
+  const add = big.partAdd || (big.partAdd = {}), k = String(small.id || small.name);
+  if (back) { if (add[k]) { big.minutes = Math.max(10, (big.minutes || 0) - add[k]); delete add[k]; } return; }
+  if (add[k] || hav(big, small) <= SRC_PART_APART) return;
+  add[k] = Math.max(10, Math.min(60, +small.minutes || 30)); big.minutes = (big.minutes || 0) + add[k];
+}
+if (typeof window !== "undefined") window.__kairouteInsideOf = (s, c, src) => { const w = srcInsideOf(s, c, src || null, null); return w ? w.name : null; };
 const srcHas = (all, x, area, src) => { const b = srcBare(x, area || "");
   return all.some(s => sameSight(x, s) || placeRel(x, s) || placeRel(s, x) || (b !== x && (sameSight(b, s) || placeRel(b, s) || placeRel(s, b))) || srcPartOf(x, s, src)); };
 // The full stories written for source sights, kept on this device (built-in guides aren't saved with the trip).

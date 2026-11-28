@@ -119,7 +119,7 @@ function engineBucket(withOld) {
       // The traveler's say on each meal (Change lunch: the place, a time, skip). The engine reads it with the booked tables
       // as ONE meal input (E.mealInput; Nov 20 review: none of these reached the planner).
       mealPrefs: mealPrefsFor(d),
-      locked: d.ready && d.ready.lock && Array.isArray(d.ready.lock.seq) ? { t: d.ready.lock.t, seq: d.ready.lock.seq.filter(x => !x.meal).map(x => x.id).filter(Boolean) } : null,
+      locked: typeof lockForEngine === "function" ? lockForEngine(d, city) : null, // R-43: the heart's plan, held as it showed
       wx: city ? wxFor(d, city) : null, sites: {}, eats: {} };
     if (city && d.date) {
       let on = cm.dates.get(d.date);

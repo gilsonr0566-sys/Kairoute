@@ -62,6 +62,8 @@
       // Every stop on a plan is a pick: the traveler's, or the app's starting picks on a day they haven't touched (shown
       // ticked). Nothing is optional (Nov 18, Richard).
       const it = { t: x.t, id: x.t === "meal" ? null : x.id, name: x.name, at: x.at, min: x.min, bonus: false, along: false, meal: x.meal || null, late: x.late || 0 };
+      // A visit the fit shortened keeps, for a lock (R-43), its fitted length and the length it had before.
+      if (x.t === "stop") { const k = byId.get(String(x.id)); if (k && k.trimmed && E.fin(k.minutes)) { it.fitMin = k.minutes; it.trimmedFrom = k.trimmed; } }
       if (x.wait) it.wait = x.wait; if (x.freeBefore) it.freeBefore = x.freeBefore; if (x.early) it.early = x.early; if (x.chosen) it.chosen = true; if (x.pinned) it.pinned = true; if (x.booked) it.booked = true;
       // A fixed step of the day's start that takes the traveler somewhere (the cable car up from a tender landing): with no
       // stop after it, the free time is spent there and the way back starts there.
@@ -232,7 +234,7 @@
     }
     return out;
   };
-  const planAll = bucket => {
+  const planAllRaw = bucket => {
     const prefs = bucket.prefs || {}, style = bucket.style || "mix", tr = E.makeTravel(prefs, bucket.legModes, bucket.legs, bucket.transit, bucket.answers, E.piersOf(bucket), bucket.routes), ledger = E.makeLedger();
     // On a day with a time to be back (a ship, a train or a plane), a guide's ride time that may be about another spot than
     // the map's is kept on every ride to or from that place, not only the ride back (R-12; Nov 24 review of the rule: if the
@@ -246,26 +248,40 @@
     // A pick closed on its own day moves to another day in the same place when it's open then (never onto or off a
     // day the traveler locked, nor onto a day they made their own: a list they set, or emptied, stays theirs), and the
     // plan says so.
+    // R-43 (Nov 28, Richard's Jun 30: he tapped the heart and the app took a church off the day): a day the traveler
+    // locked (the heart) is planned from exactly what it showed when locked: its stops in their order (with the sights
+    // folded into them) and nothing added. Locking changes no plan, this day's or any other's: the days are still planned
+    // in date order, as before the tap, and a sight that moved onto the locked day before the tap still moves there. Its
+    // stops are kept for it, so no other day takes them later. Only safety can still take a stop off (closed that date, or
+    // the day would run past its time to be back), and the plan says why (dropWhy). A time change unlocks it (the app
+    // sends no lock then, and the screen says what changed).
+    const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;
+    const pins = days.map(pinOf), pinHas = (k, id) => !!(pins[k] && pins[k].picks.map(String).includes(String(id)));
+    const pinned = days.map((d, i) => { const p = pins[i]; if (!p) return d; const order = (p.order || []).map(String);
+      // (Its picks keep what they were: the traveler's own stay theirs, the app's stay the app's, so each is fitted as before.)
+      return Object.assign({}, d, { only: p.picks.slice(), order: order.length > 1 ? order : null, pinned: true }); });
     const sel = days.map(d => (d.selected || []).slice()), movedTo = new Map();
     const findSite = (city, id) => city && ((city.sites || []).find(s => String(s.id) === String(id)) || (city.farther || []).find(s => String(s.id) === String(id)));
     const openOn = (s, j) => wins[j] && !wins[j].error && E.allowed(s, prefs, (days[j].sites || {})[s.id] || null, wins[j]);
-    days.forEach((d, i) => { if (d.locked || !wins[i] || wins[i].error) return; const city = guides[d.city];
-      for (const id of (d.selected || []).slice().sort()) { const s = findSite(city, id); if (!s || openOn(s, i)) continue;
-        const j = days.findIndex((e, k) => k !== i && e.city === d.city && !e.locked && !e.own && openOn(s, k) && !sel[k].map(String).includes(String(id)));
+    // (A locked day gives up no stop of its own and takes only the ones it showed: R-43.)
+    days.forEach((d, i) => { if (!wins[i] || wins[i].error) return; const city = guides[d.city];
+      for (const id of (d.selected || []).slice().sort()) { if (pinHas(i, id)) continue; const s = findSite(city, id); if (!s || openOn(s, i)) continue;
+        const j = days.findIndex((e, k) => k !== i && e.city === d.city && (pins[k] ? pinHas(k, id) : !e.own) && openOn(s, k) && !sel[k].map(String).includes(String(id)));
         if (j < 0) continue; sel[i] = sel[i].filter(x => String(x) !== String(id)); sel[j].push(id); movedTo.set(String(id), { from: i, to: j, name: s.name }); } });
     // A pick that stands inside an area picked for another day (a temple on a hilltop site) moves to that day: one
     // walk, not two trips. Never onto or off a locked day; the plan says so.
-    days.forEach((d, i) => { if (d.locked || !wins[i] || wins[i].error) return; const city = guides[d.city]; if (!city) return;
+    days.forEach((d, i) => { if (!wins[i] || wins[i].error) return; const city = guides[d.city]; if (!city) return;
       const g = E.makeGroups((city.sites || []).concat((city.farther || []).map(x => Object.assign({}, x, { far: true }))));
-      for (const id of sel[i].slice().sort()) { const h = g.groupOf.get(String(id)); if (h == null || sel[i].map(String).includes(String(h))) continue;
-        const j = days.findIndex((e, k) => k !== i && e.city === d.city && !e.locked && sel[k].map(String).includes(String(h)) && wins[k] && !wins[k].error);
+      for (const id of sel[i].slice().sort()) { if (pinHas(i, id)) continue; const h = g.groupOf.get(String(id)); if (h == null || sel[i].map(String).includes(String(h))) continue;
+        const j = days.findIndex((e, k) => k !== i && e.city === d.city && (!pins[k] || pinHas(k, id)) && sel[k].map(String).includes(String(h)) && wins[k] && !wins[k].error);
         if (j < 0) continue;
         const s = findSite(city, id), hs = findSite(city, h); if (!s || !hs || !openOn(s, j)) continue;
         sel[i] = sel[i].filter(x => String(x) !== String(id)); if (!sel[j].map(String).includes(String(id))) sel[j].push(id);
         movedTo.set(String(id), { from: i, to: j, name: s.name, inside: hs.name }); } });
     const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dayWord = j => { const t = Date.parse(String(days[j].date || "") + "T12:00:00Z"); return E.fin(t) ? WEEKDAY[new Date(t).getUTCDay()] : "another day"; };
-    const order = days.map((d, i) => i).sort((a, b) => (days[b].locked ? 1 : 0) - (days[a].locked ? 1 : 0) || a - b);
+    // Days are planned in date order, locked or not (R-43: a lock never changes the order, so it changes no other day).
+    const order = days.map((d, i) => i);
     // A sight the traveler picked for a day is kept for that day: no other day adds it on its own.
     const wishDay = new Map();
     for (const i of order) for (const id of sel[i]) if (!wishDay.has(String(id))) wishDay.set(String(id), i);
@@ -300,9 +316,12 @@
       for (const [m, g] of groups.groupOf) { const gd = wishDay.has(String(g)) ? wishDay.get(String(g)) : areaDay.get(key + "|" + g);
         if (gd != null && !wishDay.has(String(m)) && E.ownStop(byId.get(String(m)), picked)) areaDay.set(key + "|" + m, gd); }
     }
+    // A locked day's stops are its own (R-43), set only now: the stay's areas above are shared out from the picks as they
+    // were before the lock, so locking one day moves no area onto or off another. No other day takes them or its places to eat.
+    pins.forEach((p, i) => { if (!p) return; p.picks.forEach(id => ledger.claimSight(id, i, "locked")); Object.values(p.meals || {}).forEach(ns => (ns || []).forEach(n => ledger.claimEat(E.eatKey(n), i, "locked"))); });
     // Plan one day. again: the day's stops from the first pass, now free to fill from any sight still unused.
     const planDay = (i, again) => {
-      const d = days[i];
+      const d = pinned[i];
       if (d.noShore || d.type === "sea") return { plan: { i, error: "At sea or staying aboard: no time ashore." } };
       const win = wins[i], tr = win && win.hard ? trHard() : trAll;
       if (win.error) return { plan: Object.assign({ i, error: win.error }, win.askNight ? { askNight: true, depAt: win.depAt } : {}, win.askArrive ? { askArrive: true } : {}, win.askLeaveTime ? { askLeaveTime: true } : {}) };
@@ -338,6 +357,7 @@
       // Opening hours of every place lunch can go to, a nearby town's too (Nov 23 gate: Komokieras in Sitges).
       const dayEats = (city.restaurants || []).concat(townLunch).filter(r => !E.genericEat(r.name)).sort((a, b) => E.eatKey(a.name).localeCompare(E.eatKey(b.name)));
       const ctx = { single: (byCity.get(d.city) || [i]).length === 1, tr, ledger, dayIdx: i, siteDay, eats: dayEats, eatFacts: E.eatFactsFor(d, dayEats), mealPrefs: E.mealInput(d) };
+      if (d.pinned && d.locked.meals) { ctx.eatHeld = {}; for (const m of ["Lunch", "Dinner"]) ctx.eatHeld[m] = new Set((d.locked.meals[m] || []).map(n => E.eatKey(n))); }
       // May this day add a sight on its own? Not one used on another day, picked for another day, or in another
       // day's area, unless that day is already planned and left it over.
       const doneDay = j => j == null || j === i || out[j] != null;
@@ -409,7 +429,9 @@
         // fewer sights than the owner's (Nov 23 outside test): every member must see the owner's stops. A stop that can't
         // be visited safely here still drops, as on any day; nothing is added.
         if (Array.isArray(d.only)) { const w = new Map(wishes.map(s => [String(s.id), s]));
-          picks = d.only.map(id => w.get(String(id)) || pool.find(s => String(s.id) === String(id))).filter(Boolean); }
+          picks = d.only.map(id => w.get(String(id)) || pool.find(s => String(s.id) === String(id))).filter(Boolean);
+          // A locked day keeps each visit's length as it showed (a town visit shortened to fit, a long one given the spare time).
+          const mins = d.pinned && d.locked && d.locked.mins; if (mins) picks = picks.map(s => { const m = mins[s.id]; return Array.isArray(m) && E.fin(m[0]) && m[0] > 0 && m[0] < (s.minutes || 0) ? Object.assign({}, s, { minutes: m[0], trimmed: E.fin(m[1]) ? m[1] : s.minutes }) : s; }); }
         autoIds = new Set(wishes.length ? [] : picks.map(s => String(s.id)));
       }
       // Straight from the plane to the ship (under 3 h left with a safe margin): no sightseeing at all, the app's or the
@@ -433,7 +455,9 @@
       else again.kept.forEach(k => (k.folded || []).forEach(x => foldedIds.add(String(x.id))));
       { const walks = new Map(); picks.forEach(p => { const w = (p.folded || []).filter(x => x.walk).map(x => String(x.id)); if (w.length) walks.set(String(p.id), w); });
         if (walks.size) { const base = ctx.siteDay; ctx.siteDay = id => E.walkHours(base(id), (walks.get(String(id)) || []).map(m => base(m))); } }
-      const fitOf = pk => E.fitDay(d.cleared ? Object.assign({}, d, { fillTime: false }) : d, win, pk, foldedIds.size ? pool.filter(s => !foldedIds.has(String(s.id))) : pool, ctx);
+      // A locked day adds no sight (R-43): nothing to add from but its own stops.
+      const fitPool = d.pinned ? pool.filter(s => d.only.map(String).includes(String(s.id))) : pool;
+      const fitOf = pk => E.fitDay(d.cleared ? Object.assign({}, d, { fillTime: false }) : d, win, pk, foldedIds.size ? fitPool.filter(s => !foldedIds.has(String(s.id))) : fitPool, ctx);
       let fit = fitOf(picks);
       // A walk shortened for sights inside it that are stops of their own gets its time back when those stops don't make the
       // day (Nov 24 review: "La Rambla gets 30 min, the walk between Plaça de Catalunya and Plaça Reial, which are stops of
@@ -604,8 +628,8 @@
       plan.folded = [].concat(...fit.kept.map(s => (s.folded || []).map(x => x.id)));
       // A visit that didn't fit takes what was folded into it along (never dropped silently).
       // Each sight the day gave up, with the one reason the planner knows (closed, opens too late, the numbers of the time).
-      plan.dropWhy = {}; if (!d.wantsOnly) fit.dropped.forEach(x => { plan.dropWhy[x.id] = x.needs && x.why === "didn't fit in the time" ? x.needs : x.why; });
-      plan.dropped = d.wantsOnly ? [] : [].concat(...fit.dropped.map(x => [x.id].concat(((picks.find(p => String(p.id) === String(x.id)) || {}).folded || []).map(f => f.id)))); if (Object.keys(ways).length) plan.waysToFit = ways; plan.explain = explain.concat(lunchNote ? [lunchNote] : []);
+      plan.dropWhy = {}; if (!d.wantsOnly || d.pinned) fit.dropped.forEach(x => { plan.dropWhy[x.id] = x.needs && x.why === "didn't fit in the time" ? x.needs : x.why; });
+      plan.dropped = d.wantsOnly && !d.pinned ? [] : [].concat(...fit.dropped.map(x => [x.id].concat(((picks.find(p => String(p.id) === String(x.id)) || {}).folded || []).map(f => f.id)))); if (Object.keys(ways).length) plan.waysToFit = ways; plan.explain = explain.concat(lunchNote ? [lunchNote] : []);
       // A day out over lunchtime with no lunch on it says so on the timeline too, on the visit lunchtime falls in (or the
       // first one after it), not only in the day's notes (Nov 23: a day trip to a town with no time for lunch).
       if (lunchNote && !(plan.items || []).some(x => x.t === "meal" && /lunch/i.test(String(x.label || x.meal || x.name || "")))) { const st = (plan.items || []).filter(x => x.t === "stop" && E.fin(x.at));
@@ -619,8 +643,8 @@
     for (const i of order) { if (skip(i)) { done[i] = { plan: null, sightIds: [], eatIds: [], kept: [] }; continue; } done[i] = planDay(i, null); out[i] = done[i].plan; }
     // Second pass: a day with spare time takes sights no day used (an area's leftovers, a later day's surplus).
     for (const i of order) {
-      const was = done[i], d = days[i];
-      if (skip(i) || !was.kept || was.win.straight || d.fillTime === false || d.cleared) continue;
+      const was = done[i], d = pinned[i];
+      if (skip(i) || pins[i] || !was.kept || was.win.straight || d.fillTime === false || d.cleared) continue;
       was.sightIds.forEach(id => ledger.release(id, i)); was.eatIds.forEach(k => ledger.releaseEat(k, i));
       const keepsAll = r => r.kept && was.kept.every(s => r.kept.some(k => String(k.id) === String(s.id)));
       const undo = r => { if (r.sightIds) { r.sightIds.forEach(id => ledger.release(id, i)); r.eatIds.forEach(k => ledger.releaseEat(k, i)); } };
@@ -739,6 +763,29 @@
     // Each line's kind, for the screens: "act" when the traveler has something to decide or do, "free" for the time left,
     // "info" for the rest. Read from the planner's own sentences, in one place.
     out.forEach(p => { if (p && p.explain) p.explainKind = p.explain.map(E.explainKind); });
+    return out;
+  };
+  // R-43: locking a day (the heart) changes no plan. The trip is first planned as if nothing were locked: a locked day
+  // whose plan is still what it showed when locked (the same stops in the same order, the same places to eat) is that
+  // plan, so the tap itself can never change a day. Only a locked day whose plan has drifted (new guide data, ride times,
+  // another day's change) is planned again from its lock (planAllRaw's pins), and then again for any locked day that pin
+  // moved, a few rounds at most. Each locked day's plan says whether it was kept as locked (lockKept) or held by its pins.
+  const lockSame = (p, L) => { if (!p || p.error || !p.items) return false;
+    const st = p.items.filter(x => x.t === "stop").map(x => String(x.id)), want = (L.order || []).map(String);
+    if (st.length !== want.length || st.some((x, k) => x !== want[k])) return false;
+    const eat = m => p.items.filter(x => (m === "Lunch" ? x.t === "meal" && x.meal === "Lunch" : x.t === "evening" || (x.t === "meal" && x.meal === "Dinner")) && !x.packed && !x.onBoard).map(x => E.eatKey(x.name || "")).sort().join("|");
+    const had = m => ((L.meals || {})[m] || []).map(n => E.eatKey(n)).sort().join("|");
+    return !L.meals || (eat("Lunch") === had("Lunch") && eat("Dinner") === had("Dinner")); };
+  const planAll = bucket => {
+    const days = bucket.days || [], lockOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;
+    if (!days.some(lockOf)) return planAllRaw(bucket);
+    const held = new Set(), run = () => planAllRaw(Object.assign({}, bucket, { days: days.map((d, i) => held.has(i) || !d.locked ? d : Object.assign({}, d, { locked: null })) }));
+    let out = run();
+    for (let round = 0; round < 4; round++) {
+      const drift = days.map((d, i) => i).filter(i => lockOf(days[i]) && !held.has(i) && !lockSame(out[i], days[i].locked));
+      if (!drift.length) break; drift.forEach(i => held.add(i)); out = run();
+    }
+    out.forEach((p, i) => { if (p && lockOf(days[i])) { p.lockKept = !held.has(i); p.lockHeld = held.has(i); } });
     return out;
   };
   // The whole trip, place by place. Days in different places share nothing (a sight, a place to eat and a day trip

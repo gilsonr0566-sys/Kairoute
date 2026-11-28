@@ -41,6 +41,10 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+/* R-28: one keeper of the traveler's place, the app's own (render keeps what was touched where it was). The browser's own
+   keeping (scroll anchoring) is off: it picked a piece below an opening fold and threw the page up by the fold's height
+   (Nov 27, every button pressed: Trip page, "More options for this day", 367 px from under the finger). */
+body { overflow-anchor: none; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
@@ -100,6 +104,13 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; b
 .tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
 .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 4px 9px; font-weight: 700; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--route); }
+/* R-41: the Trip button blinks while details are still needed (colour and a dot only, so nothing moves) */
+.tab.needs { position: relative; animation: tabNeed 1.1s ease-in-out infinite alternate; }
+.tab.needs::after { content: ""; position: absolute; top: 6px; right: calc(50% - 22px); width: 9px; height: 9px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--card); }
+@keyframes tabNeed { from { color: var(--muted); background-color: transparent; } to { color: var(--warn); background-color: color-mix(in srgb, var(--warn) 16%, transparent); } }
+.tab.needs[aria-selected="true"] { animation-name: tabNeedOn; }
+@keyframes tabNeedOn { from { color: var(--route); background-color: transparent; } to { color: var(--warn); background-color: color-mix(in srgb, var(--warn) 16%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .tab.needs { animation: none; color: var(--warn); } }
 
 main .wrap { padding-block: 20px 64px; display: grid; gap: 18px; }
 .lede { color: var(--muted); }
@@ -269,6 +280,9 @@ input[type=text], input[type=date], input[type=time], input[type=number], select
 /* Real street map (MapLibre). The route diagram underneath shows until the map has loaded. */
 .mapslot { position: relative; }
 .mapslot .kmap { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .25s; }
+/* Until the street map is shown its buttons are not there for anyone: not for a finger, a keyboard or a screen reader
+   (every button pressed, Nov 27: Zoom in, Zoom out and "Show where I am" sat unseen under the drawn map). */
+.mapslot:not(.live) .kmap { visibility: hidden; }
 .mapslot.live { aspect-ratio: 8 / 5; min-height: 260px; width: 100%; } /* width first: on a phone, the minimum height must not push the map wider than its card */
 .mapslot.live > svg { visibility: hidden; position: absolute; inset: 0; height: 100%; }
 .mapslot.live .kmap { opacity: 1; pointer-events: auto; }

@@ -136,29 +136,29 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:36 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  Taxi or car 35 min
-  09:50 stop: Oia village 120 min (hours not confirmed)
-  walk 2 min
-  11:52 meal Lunch: Terpsi 35 min
-  Taxi or car 47 min
-  13:14 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 30 min
-  14:59 stop: Pyrgos village 60 min (hours not confirmed)
-  Taxi or car 25 min
-  16:24 stop: Fira caldera path 60 min
   walk 7 min
-  17:31 fixed: Cable car down (the queue is longest when ships leave) 50 min
-  Cable car 15 min (15 kept)
-  18:36 end: Fira old port (tender landing) 0 min
-  says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 6:03 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
+  Taxi or car 24 min
+  10:42 stop: Pyrgos village 60 min (hours not confirmed)
+  walk 2 min
+  11:45 meal Lunch: Brusco 35 min
+  Taxi or car 30 min
+  12:50 stop: Akrotiri prehistoric town 75 min
+  Taxi or car 47 min
+  14:52 stop: Oia village 120 min (hours not confirmed)
+  Taxi or car 34 min
+  17:26 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  Cable car 25 min (25 kept)
+  18:41 end: Fira old port (tender landing) 0 min
+  says: Lunch at Brusco is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 5:26 pm.
+  says: Opening hours not confirmed for Pyrgos village and Oia village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 9 2027-07-08 port mykonos | 08:30 to 14:13 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   Taxi or car 17 min
@@ -524,29 +524,29 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:36 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  Taxi or car 35 min
-  09:50 stop: Oia village 120 min (hours not confirmed)
-  walk 2 min
-  11:52 meal Lunch: Terpsi 35 min
-  Taxi or car 47 min
-  13:14 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 30 min
-  14:59 stop: Pyrgos village 60 min (hours not confirmed)
-  Taxi or car 25 min
-  16:24 stop: Fira caldera path 60 min
   walk 7 min
-  17:31 fixed: Cable car down (the queue is longest when ships leave) 50 min
-  Cable car 15 min (15 kept)
-  18:36 end: Fira old port (tender landing) 0 min
-  says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 6:03 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
+  Taxi or car 24 min
+  10:42 stop: Pyrgos village 60 min (hours not confirmed)
+  walk 2 min
+  11:45 meal Lunch: Brusco 35 min
+  Taxi or car 30 min
+  12:50 stop: Akrotiri prehistoric town 75 min
+  Taxi or car 47 min
+  14:52 stop: Oia village 120 min (hours not confirmed)
+  Taxi or car 34 min
+  17:26 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  Cable car 25 min (25 kept)
+  18:41 end: Fira old port (tender landing) 0 min
+  says: Lunch at Brusco is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 5:26 pm.
+  says: Opening hours not confirmed for Pyrgos village and Oia village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 9 2027-07-08 port mykonos | 08:30 to 14:13 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   Taxi or car 17 min
@@ -906,29 +906,29 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:36 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  Taxi or car 35 min
-  09:50 stop: Oia village 120 min (hours not confirmed)
-  walk 2 min
-  11:52 meal Lunch: Terpsi 35 min
-  Taxi or car 47 min
-  13:14 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 30 min
-  14:59 stop: Pyrgos village 60 min (hours not confirmed)
-  Taxi or car 25 min
-  16:24 stop: Fira caldera path 60 min
   walk 7 min
-  17:31 fixed: Cable car down (the queue is longest when ships leave) 50 min
-  Cable car 15 min (15 kept)
-  18:36 end: Fira old port (tender landing) 0 min
-  says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 6:03 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
+  Taxi or car 24 min
+  10:42 stop: Pyrgos village 60 min (hours not confirmed)
+  walk 2 min
+  11:45 meal Lunch: Brusco 35 min
+  Taxi or car 30 min
+  12:50 stop: Akrotiri prehistoric town 75 min
+  Taxi or car 47 min
+  14:52 stop: Oia village 120 min (hours not confirmed)
+  Taxi or car 34 min
+  17:26 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  Cable car 25 min (25 kept)
+  18:41 end: Fira old port (tender landing) 0 min
+  says: Lunch at Brusco is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 5:26 pm.
+  says: Opening hours not confirmed for Pyrgos village and Oia village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 9 2027-07-08 port mykonos | 08:30 to 14:13 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   Taxi or car 17 min
@@ -1289,29 +1289,29 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:36 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  Taxi or car 35 min
-  09:50 stop: Oia village 120 min (hours not confirmed)
-  walk 2 min
-  11:52 meal Lunch: Terpsi 35 min
-  Taxi or car 47 min
-  13:14 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 30 min
-  14:59 stop: Pyrgos village 60 min (hours not confirmed)
-  Taxi or car 25 min
-  16:24 stop: Fira caldera path 60 min
   walk 7 min
-  17:31 fixed: Cable car down (the queue is longest when ships leave) 50 min
-  Cable car 15 min (15 kept)
-  18:36 end: Fira old port (tender landing) 0 min
-  says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 6:03 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
+  Taxi or car 24 min
+  10:42 stop: Pyrgos village 60 min (hours not confirmed)
+  walk 2 min
+  11:45 meal Lunch: Brusco 35 min
+  Taxi or car 30 min
+  12:50 stop: Akrotiri prehistoric town 75 min
+  Taxi or car 47 min
+  14:52 stop: Oia village 120 min (hours not confirmed)
+  Taxi or car 34 min
+  17:26 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  Cable car 25 min (25 kept)
+  18:41 end: Fira old port (tender landing) 0 min
+  says: Lunch at Brusco is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 5:26 pm.
+  says: Opening hours not confirmed for Pyrgos village and Oia village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 9 2027-07-08 port mykonos | 08:30 to 14:13 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   Taxi or car 17 min
@@ -1549,26 +1549,27 @@ day 1 2026-11-11 land corpus christi | 09:00 to 16:14
   18:30 evening Dinner: Thai Spice 75 min
   suggested: Mirador de la Flor; Corpus Christi Cathedral; Artesian Park
   says: Free time: about 1 h 46 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Nueces Bay needs about 2 h 56 min there and back with the visit, more than the time left. Also a trip of its own: Port Aransas, about 7 h 2 min.
-day 2 2026-11-12 land corpus christi | 09:00 to 16:04
-  09:00 start: Hotel near Bayfront
-  walk 0 min
-  09:00 stop: The Bayfront 70 min (hours not confirmed)
-  walk 7 min
-  11:00 stop: K Space Contemporary Gallery 45 min
-  walk 10 min
-  11:55 meal Lunch: Railroad Seafood Station & Brewing Co. 60 min
-  walk 14 min
-  13:09 stop: Art Museum of South Texas 90 min
+day 2 2026-11-12 land corpus christi | 09:00 to 16:01
+  09:31 start: Hotel near Bayfront
+  walk 29 min
+  10:00 stop: Art Museum of South Texas 90 min
   Taxi or car 18 min
-  14:57 stop: Art Center of Corpus Christi 60 min
+  11:48 meal Lunch: Gallery 41 60 min
+  walk 0 min
+  12:48 stop: Art Center of Corpus Christi 60 min
+  walk 11 min
+  13:59 stop: K Space Contemporary Gallery 45 min
   walk 7 min
-  16:04 end: Hotel near Bayfront 0 min
+  14:51 stop: The Bayfront 70 min (hours not confirmed)
+  walk 0 min
+  16:01 end: Hotel near Bayfront 0 min
   18:30 evening Dinner: Harrison's Landing 75 min
   folded in: mirador-de-la-flor
   suggested: Artesian Park; Corpus Christi Cathedral
   says: Mirador de la Flor is right beside The Bayfront: seen on that visit (10 min more), not a stop of its own.
+  says: Art Museum of South Texas opens at 10:00 am, so the day starts at 9:31 am.
   says: Opening hours not confirmed for The Bayfront on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 56 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Nueces Bay needs about 2 h 58 min there and back with the visit, more than the time left. Also a trip of its own: Port Aransas, about 7 h 2 min.
+  says: Free time: about 1 h 59 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Nueces Bay needs about 2 h 58 min there and back with the visit, more than the time left. Also a trip of its own: Port Aransas, about 7 h 2 min.
 day 3 2026-11-13 land corpus christi | 09:00 to 18:00
   09:00 start: Hotel near Bayfront
   Taxi or car 45 min
@@ -2227,29 +2228,29 @@ day 2 2027-05-16 land venice italy | 09:00 to 14:09
   says: Opening hours not confirmed for Ca' Pesaro on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## g20-dubai
-day 1 2027-07-20 land dubai uae | 09:00 to 16:25
+day 1 2027-07-20 land dubai uae | 09:00 to 16:26
   09:00 start: Hotel in central Dubai, UAE
   walk 11 min
   09:11 stop: Grand Mosque 30 min (hours not confirmed)
   walk 3 min
   09:44 stop: Dubai Museum 90 min (hours not confirmed)
-  Taxi or car 21 min
-  11:35 stop: Dubai Frame 40 min
-  Taxi or car 20 min
-  12:35 meal Lunch: Alfie's 60 min
+  walk 6 min
+  11:20 stop: Al Bastakiya 40 min (hours not confirmed)
+  Taxi or car 30 min
+  12:30 meal Lunch: Alfie's 60 min
   walk 0 min
-  13:35 stop: Emirates Towers 40 min (hours not confirmed)
+  13:30 stop: Emirates Towers 40 min (hours not confirmed)
   Taxi or car 19 min
-  14:34 stop: Jumeirah Mosque 30 min
-  Taxi or car 28 min
-  15:32 stop: Al Bastakiya 40 min (hours not confirmed)
-  walk 13 min
-  16:25 end: Hotel in central Dubai, UAE 0 min
+  14:29 stop: Jumeirah Mosque 30 min
+  Taxi or car 23 min
+  15:22 stop: Dubai Frame 40 min
+  Taxi or car 24 min
+  16:26 end: Hotel in central Dubai, UAE 0 min
   18:30 evening Dinner: Souk Parking 75 min
   suggested: Iranian Mosque, Bur Dubai; Zabeel Park; Heritage Village
   says: Museum of the Future is closed on this date.
-  says: Opening hours not confirmed for Grand Mosque, Dubai Museum and Emirates Towers and 1 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 35 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
+  says: Opening hours not confirmed for Grand Mosque, Dubai Museum and Al Bastakiya and 1 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 34 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
 day 2 2027-07-21 land dubai uae | 09:00 to 13:05
   09:00 start: Hotel in central Dubai, UAE
   Taxi or car 38 min
@@ -2503,34 +2504,35 @@ day 4 2027-01-14 port nassau bahamas | 10:30 to 12:58 | leave by --:--
   says: Leave for the ship by 1:32 pm.
 
 ## noai-prague
-day 1 2027-05-11 land prague | 09:00 to 17:11
+day 1 2027-05-11 land prague | 09:00 to 17:15
   09:00 start: Hotel in central Prague
-  walk 2 min
-  09:02 stop: National Library of the Czech Republic 40 min (hours not confirmed)
-  walk 9 min
-  09:51 stop: Church of Our Lady before Týn 30 min (hours not confirmed)
+  walk 6 min
+  09:06 stop: Church of Our Lady before Týn 30 min (hours not confirmed)
   walk 3 min
-  10:24 stop: Prague Astronomical Clock 40 min
+  09:39 stop: Prague Astronomical Clock 40 min
   walk 4 min
-  11:08 stop: Old Town 30 min
-  Taxi or car 18 min
-  11:56 stop: Vyšehrad 40 min (hours not confirmed)
-  walk 5 min
-  12:41 meal Lunch: Test Eatery 4-1 60 min
-  walk 18 min
-  13:59 stop: Dancing House 40 min (hours not confirmed)
-  Taxi or car 17 min
-  14:56 stop: St. Vitus Cathedral 30 min
-  walk 2 min
-  15:28 stop: Prague Castle 50 min
-  walk 16 min
-  16:34 stop: Charles Bridge 30 min
+  10:23 stop: Old Town 30 min
   walk 7 min
-  17:11 end: Hotel in central Prague 0 min
+  11:00 stop: National Library of the Czech Republic 40 min (hours not confirmed)
+  walk 5 min
+  11:45 stop: Charles Bridge 30 min
+  walk 2 min
+  12:17 meal Lunch: U Karlova Mostu 60 min
+  walk 19 min
+  13:36 stop: Dancing House 40 min (hours not confirmed)
+  Taxi or car 17 min
+  14:33 stop: St. Vitus Cathedral 30 min
+  walk 2 min
+  15:05 stop: Prague Castle 50 min
+  Taxi or car 21 min
+  16:16 stop: Vyšehrad 40 min (hours not confirmed)
+  Taxi or car 19 min
+  17:15 end: Hotel in central Prague 0 min
   18:30 evening Dinner: Test Eatery 2-1 75 min
   suggested: Wenceslas Square; Powder Tower; House of the Black Our Lady; Lennon Wall
   says: Old Town gets 30 min, the walk to Prague Astronomical Clock, which you picked as a stop of its own (on its own it gets 40 min).
-  says: Opening hours not confirmed for National Library of the Czech Republic, Church of Our Lady before Týn and Vyšehrad and 1 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Lunch at U Karlova Mostu is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Opening hours not confirmed for Church of Our Lady before Týn, National Library of the Czech Republic and Dancing House and 1 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-05-12 land prague | 09:00 to 12:50
   09:00 start: Hotel in central Prague
   walk 5 min
@@ -2681,29 +2683,29 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:36 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  Taxi or car 35 min
-  09:50 stop: Oia village 120 min (hours not confirmed)
-  walk 2 min
-  11:52 meal Lunch: Terpsi 35 min
-  Taxi or car 47 min
-  13:14 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 30 min
-  14:59 stop: Pyrgos village 60 min (hours not confirmed)
-  Taxi or car 25 min
-  16:24 stop: Fira caldera path 60 min
   walk 7 min
-  17:31 fixed: Cable car down (the queue is longest when ships leave) 50 min
-  Cable car 15 min (15 kept)
-  18:36 end: Fira old port (tender landing) 0 min
-  says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 6:03 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
+  Taxi or car 24 min
+  10:42 stop: Pyrgos village 60 min (hours not confirmed)
+  walk 2 min
+  11:45 meal Lunch: Brusco 35 min
+  Taxi or car 30 min
+  12:50 stop: Akrotiri prehistoric town 75 min
+  Taxi or car 47 min
+  14:52 stop: Oia village 120 min (hours not confirmed)
+  Taxi or car 34 min
+  17:26 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  Cable car 25 min (25 kept)
+  18:41 end: Fira old port (tender landing) 0 min
+  says: Lunch at Brusco is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 5:26 pm.
+  says: Opening hours not confirmed for Pyrgos village and Oia village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 9 2027-07-08 port mykonos | 08:30 to 14:13 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   Taxi or car 17 min
@@ -2965,11 +2967,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd035-hop 833cb87f3c
 #odd odd036-stay dd3287aa4d 6dfe2cca21
 #odd odd037-cruise c0861e69fd 3d1528c4d3 dfc262ab5a c3ea0a78fd e55b6d8fc5 67312544c6 4094d9a400 86d730f168
-#odd odd038-multicity 968d93075d d5a48c8d6c c226b3c5be b8fd29fdfa 3d831d6245 524cc7097b
+#odd odd038-multicity c4f33fc414 d5a48c8d6c c226b3c5be b8fd29fdfa 3d831d6245 524cc7097b
 #odd odd039-hop 2bd3da7f88
 #odd odd040-stay 9aa94c4839 62e3281c62 2b0302397f 702924c3a9
 #odd odd041-cruise 1e6b34923a a908b8be9c 76fd6604f6 64bcd5a0ec 20b8d920ef
-#odd odd042-multicity ffd4de1291 92635c9e38 a092381fa0 4ef7b0d17e 749137b024 b4b1bac1f0
+#odd odd042-multicity 8e158df3c4 92635c9e38 a092381fa0 64bf34e3d7 749137b024 b4b1bac1f0
 #odd odd043-hop cc83ec4def
 #odd odd044-stay 9a27fac343 8286f40195
 #odd odd045-cruise 37f489eb69 beee2aeb86 1b5763e758 f2183d1f0c c5b8ddcbe5 5a5d7e50ac 9e4fd7096b
@@ -2977,21 +2979,21 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd047-hop 51c18d61fe
 #odd odd048-stay 09e6381589 846ccda4b2 1680bff0f7
 #odd odd049-cruise ae97ccec1c 5f0475e92a 50e1b38588 f721550df4 80eafd0c27 ae8c0810ae 8db5eca4f5 42af076d7b
-#odd odd050-multicity d85a3ad2ab cb10517b74 72c8393b4e 9c8d93029f 639100fb4f c97f28c6bc
+#odd odd050-multicity f46d526f8c 691bf2cafd 72c8393b4e 9c8d93029f 639100fb4f c97f28c6bc
 #odd odd051-hop 463b2fb862
-#odd odd052-stay d003e13c4a 923d7d1b5e 984d1709eb 744a3e08d8
+#odd odd052-stay 3b6a80c3ea 923d7d1b5e 984d1709eb 7a6ce9dbc2
 #odd odd053-cruise d030347cc8 0f9a937b28 f42e3e7ab3 4217144cb9 918a26bda3 beee2f19ee
 #odd odd054-multicity b993b0107b 15c3d23352 2ef48d9ab1 2a42c6327a 689af67ecb 821557d553
 #odd odd055-hop 6ad288310a
 #odd odd056-stay 439b226990 ea0ddb1b51 7b2dc1b520
-#odd odd057-cruise ea506c5a78 cb166100bf 958063be9c 053aec2f79 a8d6f73b30 e245b399e0 212b9fa33b f04ac95ed9
+#odd odd057-cruise ea506c5a78 c115c1e3c0 958063be9c 053aec2f79 a8d6f73b30 e245b399e0 212b9fa33b f04ac95ed9
 #odd odd058-multicity c1d113170d 4a505ebd26 b13be5dbd1 a5bddcd200 e5a01d1a8b a2e36433ad
 #odd odd059-hop 797ab21613
 #odd odd060-stay b441b93491 4d2aa87858 d450246966 a09b883f23
-#odd odd061-cruise 97a202268a a5478d670a 7c8ce363f0 84202e87a9 7c248ca2fa 6d9ca7b584
+#odd odd061-cruise 690ecc27fb a5478d670a 7c8ce363f0 84202e87a9 7c248ca2fa 6d9ca7b584
 #odd odd062-multicity c8e49e46e5 7990a3284c 40b19ae28c 73b3ad307e 5aad0c3421 81574b6f52 ddb3a3dc74 f6f2c1efdb 04d968f134 42650e7a83
 #odd odd063-hop 8de8e92461
-#odd odd064-stay 37ccd66599 e093ca265d
+#odd odd064-stay 1903532ce4 e093ca265d
 #odd odd065-cruise 8023e0db2e d062999915 d3149bf953 1113181dfc 7d9304c3cd 01fe5b59ee
 #odd odd066-multicity 7fe7b2f7cc f76047352b c1f0564333 d00a289b3f c7607920b9 e01e293631 fa0fe06bf0 7f644328ef 59a48c1f12
 #odd odd067-hop 42dd9fc8ee
@@ -3009,12 +3011,12 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd079-hop abf7ca309b
 #odd odd080-stay 1c865419ac 187d0780c5
 #odd odd081-cruise 2bfe013c0d e0ca3f98c9 4c50372c35 289195d483 1bb9181519 63704993f1
-#odd odd082-multicity 8a0cd72be7 fb177de515 62b50830e1 d0fb8e0137 4d6fbc0c92 3a80e24a00 9630bc46e8 0b3ce7aea3
+#odd odd082-multicity 8a0cd72be7 fb177de515 9f88cb6f81 d0fb8e0137 4d6fbc0c92 3a80e24a00 9630bc46e8 0b3ce7aea3
 #odd odd083-hop 441a3598c6
 #odd odd084-stay 15f8591e83 87c8f557a2 2ab1603909 77c90d35d3
 #odd odd085-cruise 468e52af4a 6c445885b8 dbadc71147 65335b4d89 06ad234f72 e0aeeae655 f856b5d73c d5b2188c8b cc7fc2ac5b
 #odd odd086-multicity 063b7fe434 7ca113c9ec 19a454a35e 65ecb9498b e01001f90e 3e29f30b6a
-#odd odd087-hop aba548e7d1
+#odd odd087-hop 186a6cdf21
 #odd odd088-stay 245806afb3 63654eee04 96a1a94250 902878c7ba ac4e3ab002
 #odd odd089-cruise d547dd0751 17a70f0572 df237319b3 ac87a0b32c a1ab16e1df 3121467336 c55a04116c 60f2274902 9e939976c3
 #odd odd090-multicity 23b54ee5d5 8618b41ff1 6fe89abec0 aa5dd4bbef cdfdce0791 ffe357a7b8 ed54d544ed 7efddd2d48 1c5a6dee0b
@@ -3028,17 +3030,17 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd 7d8d9f98b6 c4ee8652f3 d6ae37b2a6
 #odd odd099-hop 33a8d870d8
 #odd odd100-stay 930d59b2d6 21781e73aa 1337b626ed
-#odd odd101-cruise a048a99bc4 e76e144bcd 844b619552 b5e90ea659 2d998442b9 6beb5b9b20 3440aee38b
+#odd odd101-cruise a048a99bc4 e76e144bcd 844b619552 b5e90ea659 2d998442b9 6beb5b9b20 1707a04ad5
 #odd odd102-multicity c23308e48a 23f355e463 dcdb782fb3 661d9893bb f73edb2862 41fa63df21
 #odd odd103-hop ae4cdb8ee7
 #odd odd104-stay 3f13de8f71 6e39c60c21 89249eb1fc
 #odd odd105-cruise 83a1ff286a 8700c1e50e f6245c053c f2183d1f0c 42235bd011 3de9ac2009 2da52a247d fc95a2a9d0 6b69a9b879 908ceb5a66
-#odd odd106-multicity ac1626ed2b f644146d3d 3d5ed49e4f e7c8106f18 4aade33aec b1e38a2e01
+#odd odd106-multicity 23ad9bc73c f644146d3d 3d5ed49e4f e7c8106f18 4aade33aec b1e38a2e01
 #odd odd107-hop 2ab442fbf8
 #odd odd108-stay 53654d3bfb a6179b8237 34038e9ae5 b269dd6969
 #odd odd109-cruise 4c95f52fc5 915ffdf704 a0b0725e97 57cb208a2f c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
 #odd odd110-multicity 441ee265f9 f58944ab17 dab5fc0755 436e759e69 2c4afe352f
-#odd odd111-hop db2caabde6
+#odd odd111-hop 7361aee2d9
 #odd odd112-stay 33e76b26cf 8ebd44eef4
 #odd odd113-cruise e30e165642 0865f5f1b4 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
 #odd odd114-multicity dd62128242 21f9612a38 7f7461792d 2a48f63f6a 85db1cabdb 6693394128 20bd34fc9b fe9564bcec 45004e8bfa 22a8fa32e3 af5c45d185
@@ -3048,11 +3050,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd118-multicity a784aab25a aefdc22cfd 74bf79ccfd fdf98ad20e 59bf026a08 450cc9ae87
 #odd odd119-hop 44963c7f44
 #odd odd120-stay 427ff8dc36 845e0bb961 f465b3e67d
-#odd odd121-cruise 459c7aa2aa b634daf7cb debec88f05 4217144cb9 2b1e0b170f 56deecf018 01f8479dfb 5ed5132b8a 6d1d14071f
+#odd odd121-cruise 459c7aa2aa b634daf7cb debec88f05 4217144cb9 2b1e0b170f d250eeb0d0 01f8479dfb 5ed5132b8a 6d1d14071f
 #odd odd122-multicity a4636775ee 5e8a56e3b8 5c96dacda7 3e34b66dee 5643dd62ea 299a89fc96 cf39dda94c 4fe76f9066 3ffa77f24d b3b13f9712
 #odd odd123-hop e5580320c0
-#odd odd124-stay a49b133cf9 b104681e84 f843c97c33
-#odd odd125-cruise 6e0d47e7b7 c991739629 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 9da114e8a4
+#odd odd124-stay a49b133cf9 c827780256 f843c97c33
+#odd odd125-cruise c1c64201be c991739629 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 9da114e8a4
 #odd odd126-multicity 08aa84ca3c fa5fa05862 c6b1ceac96 5fdcfef4ca 3d97d7c3f7 a91ae58b36 8e2f73d50a e4da00e825 eb7f0242b8
 #odd odd127-hop 9f46bd9f69
 #odd odd128-stay a97bdebcb3 62925b2fb8 e6ffb8491f b7f6bd34e2
@@ -3062,10 +3064,10 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd132-stay e5eeac4df7 bd05206bd1 b8830921d9
 #odd odd133-cruise cd561d5395 0634a56cff d5bb928aee fa0fe01295 82fed2c454
 #odd odd134-multicity 658481bbbd d909146db3 d8ee5fce9c bad2027fd8 b8f1b3aac4 5b7a2c597a f2a674f5b5 b0b7c4aac5
-#odd odd135-hop eaa78d8979
+#odd odd135-hop 25c88c5746
 #odd odd136-stay 7b0a915fab 497b95b2f0 9713903b18 52d67dd7c4
 #odd odd137-cruise 24cd83b864 3a724a548e 1f617e1ed0 aa610132d7 d2e4ab5fd9 111c3b834c 3a0103c3af
-#odd odd138-multicity b5cfc1458f d260b065df d901c34138 d6440b2d98 046773f884 0dbb6e670b 0286fd6d3a ec50fa7996 66bf919827 3ca9c44b5b 52bfa160a5
+#odd odd138-multicity b5cfc1458f 20226c7aa6 d901c34138 d6440b2d98 046773f884 0dbb6e670b 0286fd6d3a ec50fa7996 66bf919827 3ca9c44b5b 52bfa160a5
 #odd odd139-hop a23375154e
 #odd odd140-stay de72f6ea96 f1cbcf5327
 #odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 1bdb29e7ef 8b9547605f
@@ -3101,24 +3103,24 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd171-hop 420378d7c5
 #odd odd172-stay a895409ea4 3af21f5e00 e0ddfcadda 2430531077
 #odd odd173-cruise 72986d35d4 153dfe0e82 fdb02cf9ca 2fba3ff5f8 c5b8ddcbe5 d01286feef e9ce915cfa 53a4cbff3c
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 f148ed8db1 c821b310b8 f9845496b6 5ef285979c f13030e1fd cf9db359d7
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 f148ed8db1 74b08c600f f9845496b6 5ef285979c f13030e1fd cf9db359d7
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay f86c58ddbd 2157e3f26f
 #odd odd177-cruise 2759ffb807 31727ae466 1b5763e758 eaafdc7b2e a09e2b7c80 a78d08656a 58b7928be9 8ebb88fe9d
-#odd odd178-multicity b72d631bd3 f4f27cb6ff 133e27f4fa 7d7000399a 9956558198 906713e5e5 3d46e2b11a 39b308c964 9b4b6410cc b23f4e308f 9329c5c638 f69faa274e
+#odd odd178-multicity b72d631bd3 f4f27cb6ff 133e27f4fa 7d7000399a 9c26360f31 7507593421 431761f2a2 4ff0696a8e 9b4b6410cc b23f4e308f 9329c5c638 f69faa274e
 #odd odd179-hop 420378d7c5
 #odd odd180-stay 9c4a3dcdbc af0d39006c 3c7fce6cb4 45a554b302 af3200166d
 #odd odd181-cruise 00969798d5 59f34c0c45 27025d2485 f4ae56a51d fb37dc772c 984e8a4806 2b9152212e 055b1c5b93
 #odd odd182-multicity dfbda390ad 721d6dd6ac af07c99bc1 9d5f089c78 b2511ae06b 3474f8d106 314c4f3565 9960b2b52c
 #odd odd183-hop 8d80fba79d
-#odd odd184-stay 2c20e05c7b d27013f306
+#odd odd184-stay 2de1efb977 d27013f306
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
 #odd odd186-multicity 82de85c354 7fc8bf2222 6331d8c1ff c26de37565 238dbbdf0e 5a108668e7 7088fa41a6 def2896920 b52b3ed86d 8732006756 f4af6e5cb9
 #odd odd187-hop 71261a3000
 #odd odd188-stay 017104779b 26a734d5db 06d02cde2f 39ce1c5245
-#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 2c7e5aab44 03d4314570 a5e8ad0f17 2530950d3e 99e18835e6 d39be133d8
-#odd odd190-multicity df149c0313 af7a641f67 e3a6ba99aa 1f0b703f9b 6e9d62e530 fdf1a3aad5 f072acea37 477a5362dd 11ba48e57d
-#odd odd191-hop cc51732919
+#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 2c7e5aab44 03d4314570 a5e8ad0f17 2530950d3e 99e18835e6 1cd558e5c8
+#odd odd190-multicity 573b7c75e4 af7a641f67 7ac17b2b2e 1f0b703f9b 6e9d62e530 fdf1a3aad5 f072acea37 477a5362dd 11ba48e57d
+#odd odd191-hop a37a77ea0c
 #odd odd192-stay 6855adba57 ae323d23c9 7f984319da ac5cbbbf84
 #odd odd193-cruise db12a20c30 9a97d3e2e0 1b5763e758 1266bd23ed 2d869a3e62 d1f796681e
 #odd odd194-multicity b9fd3e78db d6ca5ad85d ee335977bf b911126eb0 6a3519c7aa f9e363ecaf
@@ -3130,14 +3132,14 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd200-stay 203d74de0c 8cb1471157 8ea3a9523d a4558b425a a910c246cf
 #odd odd201-cruise b889b70401 5f93b61422 5c4a153495 4db853e862 4c5ad77a3a dab344e03e 9aeba51c35 83538b1f3c e087860606
 #odd odd202-multicity 9588b436c8 1fd1966b9c 09d0bf1b23 8210662fd7 554a45a6e1 ae5f7cdf0f b6aa558850 97f605c239 664d5a4a8d 2233379e6d 3a41c5de1a
-#odd odd203-hop 764796c736
+#odd odd203-hop 7d070d29cd
 #odd odd204-stay b380fc6c55 f9eb02ee24 6c8a04e06c aa706953af
 #odd odd205-cruise f15ceb3d3d 99229fb4f3 e90660de2a 965f35ce0b c5b8ddcbe5 f4bd1e5592 cbef2c3a5b 257388da00
 #odd odd206-multicity 83656660f0 72f222eb93 7f16ff79b0 bf0ac951b2 5a4b4809d9
 #odd odd207-hop a1bfc59fa4
 #odd odd208-stay bd4149d610 a39034fa99 286e866797
 #odd odd209-cruise 1145fdea11 95d783438d 996e3eeee9 7fc43292d5 1721f77c54 9d10b68ef1
-#odd odd210-multicity e4d4a648a7 8b455100cf 866a5d81cd e83c9f715c decafc2186 4199647ed8 e478efc842 76a297bab8
+#odd odd210-multicity e4d4a648a7 8b455100cf 698412aeb3 e83c9f715c decafc2186 4199647ed8 e478efc842 76a297bab8
 #odd odd211-hop 84bd77d264
 #odd odd212-stay 9132a63466 a176e01ac2 93bc9bfb88
 #odd odd213-cruise 5281ef8796 601a370415 a1a25303c2 136e10bd89 c1cc06f443 68a9e4fb93
@@ -3145,15 +3147,15 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd215-hop 2f45052f6e
 #odd odd216-stay 3c147e9b9f f1e3708fba d974e17029 7803729150
 #odd odd217-cruise 7e01aeee8d 74b2ccfb0a 9230639401 295c89e858
-#odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 6ee23ff520 111d029fc4 9cc0890007 574ca18b89
+#odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 6ee23ff520 111d029fc4 0b74e9bf9c 574ca18b89
 #odd odd219-hop 2fadc1e87d
 #odd odd220-stay f4760c4a9c 37376af75d 83466a8d2a 98a1ec5f60
 #odd odd221-cruise d592d6e011 7bad84dc40 37f8949100 f2183d1f0c 918a26bda3 ac1ee709ac
-#odd odd222-multicity ad4ee8cbd7 6ed047ff6a c5a4527b64 b205827653 61e2046948
+#odd odd222-multicity ad4ee8cbd7 6ed047ff6a c5a4527b64 4e2bd2ed1e 61e2046948
 #odd odd223-hop 36507eff66
 #odd odd224-stay 1eb1b0482b 57ecea88fe 8db6c4b3b8 91b2f535fa
 #odd odd225-cruise bc7d364a25 ab6bf87cb5 f7caa60d9f 4217144cb9 fa3db673db d01286feef dfc8800aad
-#odd odd226-multicity b2b9ec2eeb d5d6fad044 3f689599f1 0f7ae9e598 c820abb432 e683c0c42b aa937361d6 22f78ade23 ee16aab0b5
+#odd odd226-multicity b2b9ec2eeb e69fc8ba4b 3f689599f1 0f7ae9e598 c820abb432 e683c0c42b aa937361d6 22f78ade23 ee16aab0b5
 #odd odd227-hop 7bdeb54b41
 #odd odd228-stay 02b17052e6 525bcfac82 2a696c2b61
 #odd odd229-cruise 26c2c402a0 22184c69dd 10bad6f7ac 4217144cb9 8a1f60efc0 1a37f8b0a6
@@ -3164,7 +3166,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd234-multicity e1cc543fe7 fc27c42792 71e37648fb 59883e7bfa
 #odd odd235-hop 420378d7c5
 #odd odd236-stay 36f1534fbf 5e91ec4483 d8d861d92d d9da1cd271
-#odd odd237-cruise 2b4279b766 8e21c5b1af 82014dcb39 8eb682654a 4afb7909bc 0d0fe840fb ca129bdc56
+#odd odd237-cruise 7e2723ff11 8e21c5b1af 82014dcb39 8eb682654a 4afb7909bc 0d0fe840fb ca129bdc56
 #odd odd238-multicity 6df140730f 1a37aeb836 068d2778f0 86b223478e 65da896c0b
 #odd odd239-hop 907cea1ea9
 #odd odd240-stay 9f7391abe0 9396ef088b c469bfa7b7 4844eaaf79
@@ -3173,7 +3175,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd243-hop 6d52f5d2cf
 #odd odd244-stay 47e9170a01 54f93f3d94 96180e5eed 2d8badb47b
 #odd odd245-cruise 1f4fc080d1 75c2503e7d 111d741d9a 4217144cb9 29f4370640 e7269e64a0 6fa1255939
-#odd odd246-multicity 70556c84ba 53895a2d66 5f98ca2910 29433ea1df 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 474b3029b9 494f1884b2
+#odd odd246-multicity 70556c84ba 53895a2d66 ebe097bad6 29433ea1df 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 474b3029b9 494f1884b2
 #odd odd247-hop 02cfee6300
 #odd odd248-stay 8e59001b3d 4a35f29f7d 9a1ebab6a8 3c67290162 f81219faf5
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 6ebb276e48 2e9a233cb1
@@ -3193,7 +3195,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd263-hop 78bb7cfd9d
 #odd odd264-stay e57dabc99e 3f26160a43 48e73ee654
 #odd odd265-cruise 2fbb6c16db ceb9b7641c 938b783c38 ef6bc54dee 788f13b968 fcb7d7ecdb 691749a6d8
-#odd odd266-multicity 3ee354dd18 54c39a8e6d 8ce94d84e9 4300f713c4 53fd3e8c22 eb7b6daab5
+#odd odd266-multicity 3ee354dd18 5afe73892a 8ce94d84e9 4300f713c4 53fd3e8c22 eb7b6daab5
 #odd odd267-hop c82e321674
 #odd odd268-stay 82194078a2 268e9f9379 b7bd586798
 #odd odd269-cruise 6361cdd467 2501d29166 1b5763e758 eb2f6f7079 8b48d490dd a813ef9134 01f8479dfb 38f05ed495 d4c66711d5
@@ -3202,7 +3204,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd272-stay 3ce708e11c be2e00a4c6
 #odd odd273-cruise dd1d870626 ec65b38769 bf92d6a169 074bed2a0a 599c78962f 786d5a3fbb
 #odd odd274-multicity de30c7bf81 9531798215 ccb633c8a8 a3554947ba aa544ac4ad c35b8cfd69 925ec2cbcf fbc76268fb 2a6c0c5fe1
-#odd odd275-hop 0246cce189
+#odd odd275-hop a5a0f22af9
 #odd odd276-stay 91706da664 7f3b5ca4d5 3a2b21ac78
 #odd odd277-cruise a03801189c f7fb35221b e0d2469566 973ceda283 918a26bda3 175e44ba1d bae7e4b994 589f0b4621 717ff7a4cf
 #odd odd278-multicity 7d44c19657 d999a4f518 11a556938c cee2c683f0 6a4a8bbfa5 14182c5d2c ea31d0b989
@@ -3211,12 +3213,12 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd281-cruise c62fc8cf9e 893aaf793f 9393707683 1ec06de0fe cdd2ccb026
 #odd odd282-multicity 37b3bde13d 4335daec87 2686b7b83d 04bf17733a 8553d577e9
 #odd odd283-hop b67747ea49
-#odd odd284-stay 5afc5c6bbf 1edf2a1aee f99a26c0c9 862044a062 d53666343c
+#odd odd284-stay d960bb83fc 1edf2a1aee f99a26c0c9 862044a062 d53666343c
 #odd odd285-cruise e7e3f9ed7c 3499243db6 719762b995 84399902bd c5b8ddcbe5 9285ed9947 d2206c821f
-#odd odd286-multicity 3e3d4013c5 4b4800a536 f26724002b 446d768311 05bfc8b20e 6304cef843 7f7b8b31c4 9e3d6d235a
+#odd odd286-multicity 3e3d4013c5 4b4800a536 c84d2bbbe3 446d768311 05bfc8b20e 6304cef843 7f7b8b31c4 9e3d6d235a
 #odd odd287-hop a4233ed864
 #odd odd288-stay 7be71e22af ce6ccb2098 62bf66adc4
-#odd odd289-cruise b1440ac9da d56c286bcf 10bad6f7ac f2183d1f0c 82ce741d3d a64e7024f9 902fd01812
+#odd odd289-cruise b1440ac9da d56c286bcf 10bad6f7ac f2183d1f0c 3df68490a5 a64e7024f9 902fd01812
 #odd odd290-multicity 1e1e98fa22 c66a6c9074 c05f55d7d1 0b1eab50e0 4f101deeeb 132842b5db
 #odd odd291-hop 0972a8d938
 #odd odd292-stay eec87429f2 684df78208 f4c0b087ed fabe52fc22 76b4857aba
@@ -3227,4 +3229,4 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd297-cruise 164c8509ef 9e4865592b 15e91bcaf8 a215a45d80 24866bc90b f0eb1b5052 d8883c3e6f b58cf09b13 db37f78cf0
 #odd odd298-multicity b43b2fc4fa 4b47d965db 32706b89c6 bcdbe19cce e4e2b9d1e8 4d315446a2 38ad59d372 dce5f6641e
 #odd odd299-hop 8fdf4a3fac
-#odd odd300-stay 2102795fbc b9df77f461 fa0cd8995e 212381bd58 6452ef6738
+#odd odd300-stay 2102795fbc e550d29bd2 fa0cd8995e 66a623fce7 6452ef6738

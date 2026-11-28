@@ -1069,7 +1069,7 @@ function suggestNow(d) {
   const c = cityFor(d); if (!suggestMsg || !suggestFor || !c || suggestFor.c !== c || suggestFor.sig !== citySig(c)) return "";
   return suggestMsg;
 }
-let movedNote = ""; // "Sorrento moved here from Mon Jul 12." after picking a sight planned on another day
+let movedNote = "", movedAt = ""; // "Sorrento moved here from Mon Jul 12." after picking a sight planned on another day
 // A pick that doesn't fit the day never stays ticked (Richard, Nov 14). When a pick stops fitting (the day's
 // hours, rides or opening times changed), it comes off, and the list and the Day plan say why, with a one-tap
 // way to fit it back in (swap it for a stop, or see it on another day).
@@ -3314,7 +3314,9 @@ const hasKey = n => !!n && keyOf(n).length >= 3;
 const sameSight = (x0, s0) => { const x = ownNamed(x0), s = ownNamed(s0); return nameMatch(x.name, s.name) || nameMatch(s.name, x.name) || !!(hasKey(x.local) && (nameMatch(x.local, s.name) || (hasKey(s.local) && keyOf(s.local) === keyOf(x.local)))) || !!(x.wd && s.wd && x.wd === s.wd); };
 function famousGaps(city, src) {
   const top = famousTop(city, src), bar = famousMustBar(top), all = allSites(city);
-  return { top, bar, missing: top.filter(x => !all.some(s => sameSight(x, s))), hidden: (city.sites || []).filter(s => s.quick && top.some(x => sameSight(x, s))) };
+  // A famous place that is part of a bigger visit on the list is not missing: it is seen there (R-16, the Erechtheion).
+  const inside = x => all.some(s => (s.merged || []).some(m => m && sameSight(x, m))) || !!(x.wd && KEngine.fin(x.lat) && srcWholeOf(Object.assign({}, x), src, all));
+  return { top, bar, missing: top.filter(x => !all.some(s => sameSight(x, s)) && !inside(x)), hidden: (city.sites || []).filter(s => s.quick && top.some(x => sameSight(x, s))) };
 }
 const famousFilling = {};
 function famousRepair(city, src) {
@@ -3387,7 +3389,9 @@ function fillsEarly(c) {
 }
 function restoreFills(city, list) {
   if (!Array.isArray(list)) return 0; let n = 0;
-  for (const st of list) if (st && st.name && st.id && !farUntimed(st) && !allSites(city).some(s => s.id === st.id || sameSight(st, s))) { (st.far ? (city.farther = city.farther || []) : city.sites).push(recheckSight(Object.assign({}, st), city)); n++; }
+  // A fill already seen inside a bigger visit (R-16) stays there: never back as a sight of its own.
+  const folded = st => allSites(city).some(s => (s.alias || []).includes(st.id) || (s.merged || []).some(m => m && (m.id === st.id || sameSight(st, m))));
+  for (const st of list) if (st && st.name && st.id && !farUntimed(st) && !allSites(city).some(s => s.id === st.id || sameSight(st, s)) && !folded(st)) { (st.far ? (city.farther = city.farther || []) : city.sites).push(recheckSight(Object.assign({}, st), city)); n++; }
   return n;
 }
 // Famous day trips the guide left out (Naples without Vesuvius or Amalfi, Messina without Etna): the writer lists only
@@ -4854,6 +4858,10 @@ function placeRel(a, b) { a = ownNamed(a); b = ownNamed(b);
 function samePlace(a, b) { return placeRel(a, b) === "same"; }
 if (typeof window !== "undefined") window.__kairoutePlaceRel = (a, b, city) => { const was = placeCity; placeCity = city ? new Set(placeWords0(city)) : null; try { return [placeRel(a, b), placeRel(b, a), placeWords(a.name), placeWords(b.name), placeKind(a), placeKind(b), placeWords(a.name).map(isFeat)]; } finally { placeCity = was; } };
 if (typeof window !== "undefined") window.__kairouteDedupe = (sites, farther) => { const c = { sites: JSON.parse(JSON.stringify(sites || [])), farther: JSON.parse(JSON.stringify(farther || [])) }; const n = dedupeSites(c); return { n, kept: allSites(c).map(x => ({ name: x.name, alias: x.alias || [], lookFor: x.lookFor || [] })) }; };
+// Check hook (R-16 inside a bigger visit): one city's whole list through the one end check, with its sources as the app
+// holds them; returns the city as the traveler's lists would show it.
+if (typeof window !== "undefined") window.__kairouteFoldCity = (c0, src) => { const c = JSON.parse(JSON.stringify(c0)), k = keyOf(c.city || ""), had = k in fameAsked, was = fameAsked[k];
+  if (src) fameAsked[k] = src; try { dedupeSites(c); } finally { if (had) fameAsked[k] = was; else delete fameAsked[k]; } return c; };
 // Every guide the app holds, checked for two sights that are one place (for the safety net).
 // Missing-sights audit (live check): for every guide the app holds, the sources' best-known places (the town's top 15
 // and the top 8 day trips) and where each is in the guide: its own sight, folded into another (and how far apart), or
@@ -4882,7 +4890,7 @@ if (typeof window !== "undefined") window.__kairouteTwins = () => { ensureBuilti
 if (typeof window !== "undefined") window.__kairouteDupScan = () => { ensureBuiltins(); const out = []; const seen = new Set(); for (const k in cities) { const c = cities[k]; if (!c || seen.has(c)) continue; seen.add(c); const all = allSites(c); for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const r = placeRel(all[i], all[j]) || placeRel(all[j], all[i]); if (r) out.push(c.city + ": " + all[i].name + " / " + all[j].name + " (" + r + ")"); } } return out; };
 // Removes repeats and parts from a guide: of two names for one place the better known (a must-see, then the one
 // with more written about it) stays; a part goes into the bigger place's "look for" list.
-const DEDUPE_V = 5; const dedupeLog = []; // 4: the city's own name tells nothing apart (Acropolis of Athens); 5: source ids and local names taken only from sure matches (old ones dropped, so wrong merges are undone); dedupeLog: what was folded, for the review tools
+const DEDUPE_V = 6; const dedupeLog = []; // 4: the city's own name tells nothing apart (Acropolis of Athens); 5: source ids and local names taken only from sure matches (old ones dropped, so wrong merges are undone); dedupeLog: what was folded, for the review tools
 // Ids and local names a saved guide took from a loose source match can't be told from good ones, so all are dropped
 // (folded copies too) and taken again, sure matches only, when the sources next load.
 function dropSourceIds(c) { for (const x of allSites(c)) { delete x.wd; delete x.local; for (const m of x.merged || []) { delete m.wd; delete m.local; } } }
@@ -4917,6 +4925,16 @@ function dedupeSites0(c) {
     if (small.id != null && small.id !== big.id) (c.folds = c.folds || []).push({ from: small.id, to: big.id, name: small.name, into: big.name, rel: r });
     gone.add(small); n++;
   }
+  // A sight inside a bigger visit's grounds, however it got on the list, is seen in that visit (R-16, Nov 28: the
+  // Erechtheion and the Theatre of Dionysus offered beside the Acropolis; source-sights.js, srcInsideOf).
+  { const src0 = typeof fameAsked !== "undefined" && c.city ? fameAsked[keyOf(c.city)] : null, src = src0 && src0 !== true ? src0 : null;
+    for (const small of (c.sites || []).slice()) { if (gone.has(small)) continue; const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;
+      try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: small.name, rel: "inside" }); } catch (e) {}
+      big.lookFor = [...new Set([...(big.lookFor || []), small.name])].slice(0, 8); big.alias = [...new Set([...(big.alias || []), small.id])];
+      big.mustSee = big.mustSee || small.mustSee; srcPartTime(big, small);
+      { const copy = Object.assign({}, small); delete copy.merged; copy.inside = true; big.merged = (big.merged || []).filter(x => x.id !== copy.id).concat([copy]); }
+      if (small.id != null && small.id !== big.id) (c.folds = c.folds || []).push({ from: small.id, to: big.id, name: small.name, into: big.name, rel: "part" });
+      gone.add(small); n++; } }
   if (n) { c.sites = (c.sites || []).filter(x => !gone.has(x)); c.farther = (c.farther || []).filter(x => !gone.has(x)); }
   return n;
 }
@@ -4926,6 +4944,8 @@ function undoMerges(c, key) {
   let back = 0;
   for (const list of [c.sites || [], c.farther || []]) for (const big of list.slice()) {
     for (const m of (big.merged || []).slice()) { if (placeRel(m, big) || placeRel(big, m)) continue;
+      if (m.inside && srcInsideOf(m, { city: c.city, sites: [big] }, null, null) === big) continue;   // still inside it (R-16)
+      if (m.inside) srcPartTime(big, m, true);
       big.merged = big.merged.filter(x => x !== m); big.alias = (big.alias || []).filter(x => x !== m.name && x !== m.id); big.lookFor = (big.lookFor || []).filter(x => x !== m.name);
       list.push(m); back++; try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: m.name, rel: "undone" }); } catch (e) {} }
     const copies = new Set((big.merged || []).map(x => x.name));
@@ -5138,7 +5158,7 @@ function coachDone() { coachStep = -1; try { localStorage.setItem("kairoute.intr
 // Re-renders of the same screen keep each panel where it was; toTop() sends them all back to the top.
 let paneMemo = { key: "", pos: {} };
 function panes() { return [document.getElementById("view"), ...document.querySelectorAll("#view .pane[data-pane]")].filter(Boolean); }
-function toTop() { window.scrollTo(0, 0); panes().forEach(el => { el.scrollTop = 0; }); }
+function toTop() { holdOff = renderNo; window.scrollTo(0, 0); panes().forEach(el => { el.scrollTop = 0; }); }
 // A redraw that only moves to another day or screen (or brings news that can't change a plan) keeps the plans
 // already made; any other redraw follows a change, so plans are made fresh (see planStore).
 // Speed: answers from the internet (rides, ratings, restaurants, weather, events, the guide's walk-throughs) often
@@ -5150,7 +5170,8 @@ if (typeof window !== "undefined") { const touched = () => { lastTouch = Date.no
   // The traveler's own hands only (a scroll the app makes itself after a redraw doesn't count).
   ["pointerdown", "touchstart", "touchmove", "wheel", "keydown", "click"].forEach(t => window.addEventListener(t, touched, { capture: true, passive: true }));
   // While a finger or the mouse button is down, a redraw would swap the button under it and the tap would be lost.
-  window.addEventListener("pointerdown", () => { pressing = true; }, { capture: true, passive: true });
+  window.addEventListener("pointerdown", e => { pressing = true; touchMark(e.target, true); }, { capture: true, passive: true });
+  ["change", "input"].forEach(t => window.addEventListener(t, e => touchMark(e.target), { capture: true, passive: true }));
   // A click also means the finger is up: a release the page never hears (the button under it redrawn away, a tap
   // the browser turned into a click on its own) must not leave every redraw and the offline check waiting forever.
   ["pointerup", "pointercancel", "click"].forEach(t => window.addEventListener(t, () => { pressing = false; lastTouch = Date.now(); }, { capture: true, passive: true })); }
@@ -5178,6 +5199,121 @@ function renderKeep() { const was = planKeep; planKeep = true; try { render(); }
 // position back afterwards undid that whenever something above the card had changed size, and the cards jumped
 // (Nov 27, Richard: "jumping again" once classic day trips and faster answers arrived while the page was open).
 let renderSpotted = false;
+// R-28 on every screen (Choose sights keeps its own card rule, viewSpot): the thing the traveler last touched stays
+// where it was on screen through every redraw of the same screen, the one its own tap causes and any later one. A
+// redraw swaps every piece of the page for a new one, so the thing is found again by what it is (its id, its data,
+// its name), else by the nearest piece around it that can be told apart. Where the page cannot scroll far enough to
+// make up for something above that went away or came in, the page keeps that much room until the screen is left
+// (Nov 27, every button pressed: the example trip's note went away on the first change to any day and every control
+// below it moved up 106 to 189 px from under the finger). A note at the top of a screen stays until the traveler
+// closes it or leaves the screen (tripNote): it never goes away as a side effect of a tap elsewhere.
+let touchEl = null, touchRef = null, touchWas = null, touchText = "", touchListy = false, touchNear = [], touchNearUp = 0, holdOn = "", tripNote = false, holdRoom = { key: "", pane: "", top: 0, end: 0 }, holdOff = -1;
+const holdKeyOf = el => { const ds = Object.keys(el.dataset).filter(k => !/^press/.test(k)).sort().map(k => k + "=" + el.dataset[k]).join(","); return el.tagName + "|" + (el.id || "") + "|" + ds + "|" + (el.getAttribute("name") || "") + (el.id || ds ? "" : "|" + (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)); };
+const holdAll = key => [...document.querySelectorAll("#view " + key.split("|")[0])].filter(o => holdKeyOf(o) === key);
+const holdScroller = nx => { let p = nx.parentElement; while (p && p !== document.body && !(p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement; return p && p !== document.body && p !== document.documentElement ? p : null; };
+const holdAt = p => (p ? p.scrollTop : window.scrollY);
+function touchMark(t, press) {
+  if (!t || !t.closest || !t.closest("#view")) return;
+  const el = t.closest("button, a, input, select, textarea, summary, label, [data-act], [role=button]") || t;
+  if (press || el !== touchEl) touchNear = touchNearOf(el);
+  { const names = o => Object.keys(o.dataset).filter(k => !/^press/.test(k)).sort().join(","), mine = names(el); touchListy = false;
+    if (mine) for (const o of document.querySelectorAll("#view " + el.tagName)) if (o !== el && names(o) === mine && holdKeyOf(o) !== holdKeyOf(el)) { touchListy = true; break; } }
+  // Where it was under the finger, for a press that changes the page before the redraw (text size, a setting).
+  try { touchWas = { top: el.getBoundingClientRect().top, at: holdAt(holdScroller(el)), t: performance.now() }; } catch (e) { touchWas = null; }
+  touchEl = el; touchRef = null; touchText = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  try { const chain = []; for (let a = el; a && a.id !== "view" && chain.length < 5; a = a.parentElement) if (a === el || a.id || Object.keys(a.dataset).some(k => !/^press/.test(k))) { const key = holdKeyOf(a); chain.push([key, holdAll(key).indexOf(a)]); } touchRef = chain; } catch (e) {}
+}
+// When the thing touched is gone after the redraw (a menu that closes, a choice that is taken, a card that shuts),
+// what was on the screen next to the finger stays where it was instead: the named things in sight, nearest first,
+// each the only one of its kind on the page. Things above the finger come first: when the thing pressed goes away,
+// what is below it closes up and what is above it stays.
+function touchNearOf(el) {
+  try {
+    const c0 = el.getBoundingClientRect(), mid = (c0.top + c0.bottom) / 2, cand = [], count = new Map();
+    for (const a of document.querySelectorAll("#view *")) {
+      if (!a.id && !Object.keys(a.dataset).some(k => !/^press/.test(k))) continue;
+      const key = holdKeyOf(a); count.set(key, (count.get(key) || 0) + 1);
+      if (a.contains(el) || el.contains(a)) continue;
+      const r = a.getBoundingClientRect(); if (!r.height || r.height > innerHeight * 0.4 || r.bottom < 0 || r.top > innerHeight) continue;
+      cand.push([key, Math.abs((r.top < mid && r.bottom > mid ? mid : r.top) - mid) + r.height / 1000 + (r.top > mid ? 1e5 : 0), a]);
+    }
+    const pinned = a => { for (; a && a.id !== "view"; a = a.parentElement) if (/sticky|fixed/.test(getComputedStyle(a).position)) return true; return false; };
+    const near = cand.filter(c => count.get(c[0]) === 1).sort((a, b) => a[1] - b[1]).slice(0, 60).filter(c => !pinned(c[2])).slice(0, 16);
+    touchNearUp = near.filter(c => c[1] < 1e5).length; return near.map(c => c[0]);
+  } catch (e) { return []; }
+}
+function touchSpot(pkey) {
+  if (!touchRef || !touchRef.length) return null;
+  const chain = [];
+  const shown = a => !!(a && a.getClientRects().length), pinnedAt = a => { for (; a && a.id !== "view"; a = a.parentElement) if (/sticky|fixed/.test(getComputedStyle(a).position)) return true; return false; };
+  touchRef.forEach(([key, n], i) => { const a = i === 0 && touchEl && touchEl.isConnected ? touchEl : holdAll(key)[n]; if (shown(a)) chain.push([key, n, a.getBoundingClientRect().top, a, 0, i === 0 ? touchText : "", i > 0]); });
+  // A pinned thing does not scroll. A bar pinned to the page that is still there after the redraw needs nothing; an
+  // open menu floats over the page, and the page behind it stays put through the things next to the finger.
+  if (chain.length && chain[0][0] === touchRef[0][0] && touchWas && performance.now() - touchWas.t < 1500 && Math.abs(holdAt(holdScroller(chain[0][3])) - touchWas.at) < 1) chain[0][2] = touchWas.top;
+  const floatKey = chain.length && chain[0][0] === touchRef[0][0] && pinnedAt(chain[0][3]) ? chain[0] : null;
+  const floatOver = !!floatKey && (() => { for (let a = floatKey[3]; a && a.id !== "view"; a = a.parentElement) if (getComputedStyle(a).position === "fixed") return true; return false; })();
+  if (floatKey) chain.length = 0;
+  else if (chain.length) { const r = chain[0][3].getBoundingClientRect(); if (!r.height || r.bottom < 0 || r.top > innerHeight) return null; } // scrolled out of sight: nothing to keep under the finger
+  // A box much taller than the screen says little about what is under the finger (its top can stay while its
+  // inside moves): such boxes come last, after the named things next to the finger. The card the finger is in
+  // comes before them.
+  const big = chain.filter((c, i) => i > 0 && c[3].getBoundingClientRect().height > innerHeight * 1.2);
+  big.forEach(c => chain.splice(chain.indexOf(c), 1));
+  touchNear.forEach((key, i) => { const same = holdAll(key), a = same[0]; if (same.length !== 1 || !shown(a)) return; const r = a.getBoundingClientRect(); if (r.height && r.height <= innerHeight * 0.4 && r.bottom > 0 && r.top < innerHeight) chain.push([key, 0, r.top, a, 1, "", false, i < touchNearUp]); });
+  chain.push(...big);
+  if (!chain.length) return null;
+  const no = renderNo;
+  let pre = null, after = null;
+  const scroller = holdScroller, at = holdAt;
+  const run = again => {
+    if (holdOff === no) return 0; // the app has since scrolled on purpose (to the top, to what the tap opened)
+    if (floatKey && !floatOver && shown(holdAll(floatKey[0])[floatKey[1]])) return 0;
+    // The named things next to the finger, after a redraw that put the page in a new order (a ride changed, the
+    // stops re-sorted): one of them may have moved with its card while the page around it stayed. The move most of
+    // them agree on is the page's; things above the finger are asked first, the nearest wins a tie.
+    if (!again) { const seen = up => chain.filter(c => c[4] && (!up || c[7])).map(c => { const o = holdAll(c[0]); return o.length === 1 && shown(o[0]) ? [c, o[0].getBoundingClientRect().top - c[2]] : null; }).filter(Boolean);
+      let v = seen(true); if (v.length < 2) v = seen(false);
+      let best = null, bn = 1; for (const [c, d] of v) { const k = v.filter(x => Math.abs(x[1] - d) <= 4).length; if (k > bn) { bn = k; best = c; } }
+      if (best) { const i = chain.indexOf(best), j = chain.findIndex(c => c[4]); if (i > j) { chain.splice(i, 1); chain.splice(j, 0, best); } } }
+    for (const [key, n, top, , near, text, box] of chain) {
+      // The thing touched, in a list that was put in a new order: the one that says the same, not the one in the same place.
+      const same = holdAll(key), said = text && same.length > 1 ? same.filter(o => (o.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80) === text) : [], nx = said.length === 1 ? said[0] : same[n]; if (!shown(nx)) continue;
+      // One of a list of alike things (choices, rows) that now says something else is another thing in its place.
+      if (text && touchListy && said.length !== 1 && (nx.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80) !== text) continue;
+      if (near && same.length !== 1) continue;
+      // A box around the thing touched that is one of several alike (a ride row among ride rows) is told apart only
+      // by its place in the line, and the redraw may have changed the line (a ride that became a walk): not used.
+      if (box && same.length !== 1) continue;
+      const p = scroller(nx);
+      // Later in the same frame: only when the page is where this left it, or where it was before the redraw (a
+      // caller that put the old position back); anywhere else, the app scrolled on purpose and that stands.
+      if (again && Math.abs(at(p) - after) > 1 && Math.abs(at(p) - pre) > 1) return 0;
+      let dy = nx.getBoundingClientRect().top - top; if (same.length > 1 && Math.abs(dy) > innerHeight * 2) return 0; // one of several alike, and far away: not the same thing any more
+      if (Math.abs(dy) >= 1) { if (p) p.scrollTop += dy; else window.scrollBy(0, dy); }
+      let left = nx.getBoundingClientRect().top - top;
+      if (Math.abs(left) >= 1) {
+        if (holdRoom.key !== pkey) holdRoom = { key: pkey, pane: "", top: 0, end: 0 };
+        holdRoom.pane = p ? p.dataset.pane || "view" : "";
+        if (left < 0) holdRoom.top += Math.ceil(-left); else holdRoom.end += Math.ceil(left);
+        placeHoldRoom(); if (left > 0) { if (p) p.scrollTop += left; else window.scrollBy(0, left); }
+        left = nx.getBoundingClientRect().top - top;
+      }
+      after = at(p); return left;
+    }
+    return 0;
+  };
+  return { run, before: () => { pre = at(scroller(chain[0][3])); } };
+}
+function placeHoldRoom() {
+  const host = holdRoom.pane && holdRoom.pane !== "view" ? document.querySelector(`#view .pane[data-pane="${CSS.escape(holdRoom.pane)}"]`) : document.getElementById("view"); if (!host) return;
+  for (const [at, h] of [["top", holdRoom.top], ["end", holdRoom.end]]) {
+    let sp = host.querySelector(`:scope > .holdroom[data-at="${at}"]`);
+    if (!h) { if (sp) sp.remove(); continue; }
+    if (!sp) { sp = document.createElement("div"); sp.className = "holdroom"; sp.dataset.at = at; sp.setAttribute("aria-hidden", "true"); sp.style.cssText = "flex:none;pointer-events:none"; }
+    sp.style.height = h + "px";
+    if (at === "top") { if (host.firstElementChild !== sp) host.insertBefore(sp, host.firstElementChild); } else if (host.lastElementChild !== sp) host.appendChild(sp);
+  }
+}
 function redrawStill(keep) { const y = window.scrollY; if (keep) renderKeep(); else render(); if (!renderSpotted && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y); }
 function render() {
   renderNo++; if (!planKeep) planGen++;
@@ -5208,7 +5344,16 @@ function render() {
   // to two lines 1-2 s after a tick and pushed the ticked card down 12 px).
   if (paneMemo.key !== pkey) spotRef = null; // the card kept in place belongs to one visit of one day (Nov 28: a card ticked on day 4 was "kept" on day 5)
   const spot = view === "sites" && paneMemo.key === pkey ? viewSpot() : null;
+  // Every other screen: what the traveler last touched stays where it was (R-28).
+  // The Trip page is one screen whichever day is open in it.
+  const hkey = view === "trip" ? "trip" : pkey, hold = view !== "sites" && holdOn === hkey ? touchSpot(hkey) : null; if (hold) hold.before(); holdOn = hkey;
+  touchWas = null; // the place at the touch counts for the first redraw after it only
+  if (holdRoom.key !== hkey) holdRoom = { key: "", pane: "", top: 0, end: 0 };
+  // A note about one day's picks belongs to that day's screen: it is gone on any other.
+  if (movedNote && movedAt && movedAt !== pkey) movedNote = ""; movedAt = movedNote ? pkey : "";
+  if (view !== "trip") tripNote = false;
   renderView();
+  if (holdRoom.key === hkey) placeHoldRoom();
   if (sideMin) { const sd = document.querySelector("#view .sitesside"); if (sd) sd.style.minHeight = sideMin + "px";
     // Side panel above the list (upright tablet): it doesn't grow either, so a note appearing there ("moved here", a
     // suggestion) can't push the list down (Nov 28, live answers: 58 px). The panel scrolls to show the note instead.
@@ -5236,8 +5381,9 @@ function render() {
   centerChip(); shownFp = viewFp(); pinChip();
   // After the pinned strip has its spacer back, and once more just before the screen is drawn: pieces filled in right
   // after the redraw (answers already at hand, delivered a moment later) can still change what is above the card.
-  renderSpotted = !!spot;
+  renderSpotted = !!spot || !!hold;
   if (spot) { spot(); requestAnimationFrame(spot); }
+  if (hold) { hold.run(); requestAnimationFrame(() => hold.run(true)); }
   seedSoon();
 }
 // Speed: a new trip's days get their starting picks in the background, one day at a time while the app is idle,
@@ -5292,6 +5438,7 @@ function renderView() {
     `<button class="daychip" data-day="${i}" aria-pressed="${i === trip.active}"><b>${esc(fmtDate(x.date) || "Day " + (i + 1))}</b> · ${esc(x.title && x.title.trim() ? x.title.trim() : placeLabel(x) || "New day")}${heartDot(x)}</button>`).join("");
     if (box._html !== html || box.children.length !== trip.days.length) { box.innerHTML = html; box._html = html; chipCenter = true; } }
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === (view === "sites" ? "plan" : view) ? "true" : "false"));
+  tripTabMark(); // R-41: the Trip button blinks while the trip still needs details from the traveler
   const d = day();
   document.getElementById("tripName").textContent = trip.name || tripName(trip);
   const tripScreens = view === "trips" || view === "wizard";
@@ -6155,7 +6302,7 @@ function renderTrip(d) {
   const points = pointList(city, listKey);
   const pointWord = t === "port" || t === "embark" ? "Cruise terminal" : t === "arrival" ? "Arriving at" : "Leaving from";
   return `
-  ${trip.sample && !trip.bannerSeen ? `<div class="banner"><span>${trip.example ? "This is an example trip, to show how Kairoute works: Athens, the 11-night Sun Princess cruise from Piraeus on July 4, 2027, then Barcelona and Madrid. Its flight, hotel and train times are examples. Tap a day to change it, or plan your own trip from Home." : `This is your Sun Princess trip: Athens, the 11-night cruise from Piraeus on July 4, 2027, then Barcelona and Madrid. Ports and times come from your booking; all-aboard is set 30 minutes before sailing. Flight, hotel and train times are my guesses, so tap a day to change them.`}</span><button class="btn ghost small" data-act="gotit" style="white-space:nowrap">Got it</button></div>` : ""}
+  ${!trip.bannerSeen && (trip.sample || tripNote) && (tripNote = true) ? `<div class="banner"><span>${trip.example ? "This is an example trip, to show how Kairoute works: Athens, the 11-night Sun Princess cruise from Piraeus on July 4, 2027, then Barcelona and Madrid. Its flight, hotel and train times are examples. Tap a day to change it, or plan your own trip from Home." : `This is your Sun Princess trip: Athens, the 11-night cruise from Piraeus on July 4, 2027, then Barcelona and Madrid. Ports and times come from your booking; all-aboard is set 30 minutes before sailing. Flight, hotel and train times are my guesses, so tap a day to change them.`}</span><button class="btn ghost small" data-act="gotit" style="white-space:nowrap">Got it</button></div>` : ""}
   ${stopsBanner()}
   ${tripNeedsHTML()}
   ${aiReady() || trip.sample || !tripNeeds().length ? shipTimesBanner() : ""}
@@ -6658,13 +6805,15 @@ function renderSites(d) {
   const avail = plan && !plan.error ? dur(plan.endBy - plan.start) : "";
   const nDays = trip.days.filter(o => cityFor(o) === city).length;
   setTimeout(() => { const h = document.querySelector("header.top"); document.documentElement.style.setProperty("--toph", (h && getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0) + "px"); }); // the time-left bar pins under the header
+  // R-28: what a tap in "Let your guide plan it" says ("These are already the fresh picks...", "... moved here") comes in
+  // under its buttons, never above the button tapped (Nov 28 press check: 93 px under the finger on a phone).
   return `${pageHead(d, plan, [], mainBtnHTML("toplan", "‹ Back to my day plan", "‹ Day plan"), "Choose sights")}<div class="sitesgrid"><div class="sitesside pane" data-pane="side">
   <div class="filters seg" role="group" aria-label="Filter">
     ${[["all", "All"], ["must", "Must-sees"], ["touristy", "Famous"], ["local", "Local favorites"]].map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}
   </div>
   ${timeMeter(plan, d)}${plan && !plan.error ? laterEndBanner(d, plan) + elsewhereNote(plan) : ""}
   <div class="card suggest"><div><h3>Let your guide plan it</h3><p class="lede small">The best stops for ${nDays > 1 ? `all ${nDays} days` : "today"} in ${esc(city.city)}, fitted to your hours, pace and interests. Nothing repeats.</p>${picksDaysHint(city)}</div>
-    ${suggestNow(d) ? `<p class="banner" id="suggestNote" role="status">${esc(suggestNow(d))}</p>` : ""}${movedNote ? `<p class="banner ok" id="movedNote" role="status">${esc(movedNote)}</p>` : ""}<div class="actions"><button class="btn small" data-act="suggesttour">Suggest my tour</button><button class="btn ghost small" data-act="freshpicks">Fresh sights for this day only</button></div></div>
+    <div class="actions"><button class="btn small" data-act="suggesttour">Suggest my tour</button><button class="btn ghost small" data-act="freshpicks">Fresh sights for this day only</button></div>${suggestNow(d) ? `<p class="banner" id="suggestNote" role="status">${esc(suggestNow(d))}</p>` : ""}${movedNote ? `<p class="banner ok" id="movedNote" role="status">${esc(movedNote)}</p>` : ""}</div>
   ${city.ai ? `<p class="ai-note">This guide was written by an earlier AI guide. Every place is on the map, but its descriptions are not confirmed, and the hours, tickets and prices it gave are left out because no source backs them. Check before you go.</p>` : city.builtin ? `<p class="ai-note">Kairoute guide. Hours and prices are typical: check before you go.</p>` : ""}${city.sites.some(x => x.srcOnly) ? `<p class="ai-note">More sights come from checked sources (Wikidata, Wikipedia, heritage registers); their short descriptions are from Wikivoyage (CC BY-SA). Each one's full story is written when you add it to a day.</p>` : ""}
   </div><div class="sitesmain pane" data-pane="sites">
   ${bumpedNote(d)}${pickbar}
@@ -7910,7 +8059,9 @@ document.addEventListener("click", e => {
     }, 40);
     return;
   }
-  if (act === "freshpicks") { const d = day(), city = cityFor(d); if (city) { const a = siteAnchor(d, city); d.selected = []; d.selected = defaultSelection(city, trip.style, d); if (a && !d.selected.includes(a.id)) d.selected.unshift(a.id); fitTrim(d, a ? [a.id] : []); save(); render(); } return; }
+  if (act === "freshpicks") { const d = day(), city = cityFor(d); if (city) { const a = siteAnchor(d, city), was = [...(d.selected || [])].sort().join("|"); d.selected = []; d.selected = defaultSelection(city, trip.style, d); if (a && !d.selected.includes(a.id)) d.selected.unshift(a.id); fitTrim(d, a ? [a.id] : []); movedNote = ""; save(); render();
+      // Said after the redraw, which takes off again what does not fit: the same picks as before means nothing changed on screen.
+      if ([...(d.selected || [])].sort().join("|") === was) { movedNote = "These are already the fresh picks for this day; nothing changed."; render(); } } return; }
   if (act === "clearanchor") { day().anchor = null; save(); render(); jumpToAnchor(); return; }
   if (act === "addplace") { const v = (document.getElementById("addPlace") || {}).value || ""; if (v.trim()) addPlaces(day(), v.trim()); return; }
   if (act === "moretrips") { addPlaces(day(), ""); return; }
