@@ -30,7 +30,7 @@ jobs:
   code:
     name: "1 Code: secrets, syntax, the engine's own rules, the helper's AI switch"
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30  # 14 min of checks on Nov 28 (rules registry, engine checks grew): 15 cut it off
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, filter: 'blob:none' }
