@@ -59,7 +59,7 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35  # the mutant step took 15 min after R-44 (Nov 28); 20 cut part 2 off
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
