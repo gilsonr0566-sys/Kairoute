@@ -43,7 +43,7 @@ jobs:
       matrix:
         size: [phone, tablet, upright]
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.url == 'sites-build' && 80 || 40 }} # the branch build runs 3 trips x 5 days with live answers: upright needs about 45 min
     steps:
       - uses: actions/checkout@v4
         # The tools live on the release branch, not on main: a scheduled run, or one started by hand on main, uses them
