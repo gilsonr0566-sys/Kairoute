@@ -5281,6 +5281,7 @@ function renderView() {
     `<button class="daychip" data-day="${i}" aria-pressed="${i === trip.active}"><b>${esc(fmtDate(x.date) || "Day " + (i + 1))}</b> · ${esc(x.title && x.title.trim() ? x.title.trim() : placeLabel(x) || "New day")}${heartDot(x)}</button>`).join("");
     if (box._html !== html || box.children.length !== trip.days.length) { box.innerHTML = html; box._html = html; chipCenter = true; } }
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === (view === "sites" ? "plan" : view) ? "true" : "false"));
+  tripTabMark(); // R-41: the Trip button blinks while the trip still needs details from the traveler
   const d = day();
   document.getElementById("tripName").textContent = trip.name || tripName(trip);
   const tripScreens = view === "trips" || view === "wizard";

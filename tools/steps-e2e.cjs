@@ -352,6 +352,20 @@ function helper(r, calls) {
       if (d2.err) bad(`${tag}: R-41 answered "late tonight" and the day still says: ${d2.err}`); else ok(`${tag}: R-41 small-hours time asked morning or night, then planned`); }
     const left = await p.evaluate(() => window.__kairouteTripNeeds());
     if (left.length !== 1 || !/hotel in Athens/.test(left[0])) bad(`${tag}: R-41 still needed after the times: ${JSON.stringify(left)}`); else ok(`${tag}: R-41 the still-needed list drops each detail once it's given`);
+    // R-41 (Richard, Nov 28): the Trip button blinks while anything is still needed, says how many, and stops once the
+    // list is empty. Read from the finished screen: the button's class, its words and the animation actually running.
+    { const tab = () => p.evaluate(() => { const t = document.getElementById('tab-trip'), cs = getComputedStyle(t);
+        return { on: t.classList.contains('needs'), label: t.getAttribute('aria-label') || '', anim: cs.animationName, dot: getComputedStyle(t, '::after').content, n: window.__kairouteTripNeeds().length }; });
+      const blinkBad = b => b.n ? (!b.on || !/^tabNeed/.test(b.anim) || b.dot === 'none' || !new RegExp('^Trip, ' + b.n + ' details? still needed$').test(b.label) ? 'not blinking or wrong count: ' + JSON.stringify(b) : '')
+                              : (b.on || /tabNeed/.test(b.anim) || /still needed/.test(b.label) ? 'still blinking with nothing needed: ' + JSON.stringify(b) : '');
+      for (const v of ['trip', 'plan']) { await p.evaluate(v => window.__kairouteGo(v), v); await p.waitForTimeout(300);
+        const b = await tab(), why = blinkBad(b); if (why) bad(`${tag}: R-41 Trip button on the ${v} screen ${why}`); else ok(`${tag}: R-41 the Trip button blinks on the ${v} screen while ${b.n} detail${b.n === 1 ? ' is' : 's are'} needed`); }
+      // Planted: the button left unmarked while the list has items must be caught by this same reading.
+      await p.evaluate(() => { const t = document.getElementById('tab-trip'); t.classList.remove('needs'); t.removeAttribute('aria-label'); });
+      if (!blinkBad(await tab())) bad(`${tag}: R-41 planted: an unmarked Trip button with details still needed was not caught`); else ok(`${tag}: R-41 planted: an unmarked Trip button is caught`);
+      // Once nothing is needed (here: the trip's dates have passed) the blinking stops.
+      await p.evaluate(() => window.__kairouteEdit('all', { date: '2020-01-01' })); await p.waitForTimeout(300);
+      { const b = await tab(), why = blinkBad(b); if (why || b.n) bad(`${tag}: R-41 Trip button with nothing needed ${why || JSON.stringify(b)}`); else ok(`${tag}: R-41 the Trip button stops blinking once nothing is needed`); } }
     // The airport named in setup: one the guide lists is used; one nobody can place is asked about with its name filled
     // in, never swapped for the city's other airport.
     await p.evaluate(() => window.__kairouteAt(0, 'trips')); await p.waitForTimeout(300);
