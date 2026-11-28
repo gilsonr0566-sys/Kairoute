@@ -36,11 +36,16 @@ function dmTravelWhy(d) {
   if (d.type === "sea") return `${dmWhen(d)} is a day at sea`;
   return null;
 }
+const dmTourOn = d => !!(trip.tour && trip.tour.dayId === d.id && !trip.tour.left && (!d.date || d.date === todayISO(d)));
+// A look-ahead tour of a day that moves or goes away is closed (Undo opens it again).
+const dmCloseLook = ids => { const t = trip.tour && ids.includes(trip.tour.dayId) ? trip.tour : null; if (t) trip.tour = null; return t; };
 function dmWhyNot(d) {
   if (!d) return "That day is no longer in the trip";
   const tw = dmTravelWhy(d); if (tw) return tw;
   if (d.date && d.date < todayISO(d)) return `${dmWhen(d)} is already over`;
-  if (trip.tour && trip.tour.dayId === d.id && !trip.tour.left) return `your tour of ${dmWhen(d)} has started`;
+  // A tour has started only on the day itself: a tour opened on a later date is a look ahead (Richard, Nov 28: Swap on
+  // his Jul 2 2027 Athens day said "your tour has started" because he had opened its tour to look). R-39.
+  if (dmTourOn(d)) return `your tour of ${dmWhen(d)} has started`;
   return null;
 }
 function swapWhyNot(a, b) {
@@ -56,6 +61,7 @@ function dmForget() { bonusMemo = new Map(); mealMemo = new Map(); keptMemo = ne
 function swapDays(a, b) {
   const why = swapWhyNot(a, b); if (why) return why;
   const snap = { a: dmPlanOf(a), b: dmPlanOf(b), ra: a.ready ? JSON.parse(JSON.stringify(a.ready)) : null, rb: b.ready ? JSON.parse(JSON.stringify(b.ready)) : null };
+  snap.tour = dmCloseLook([a.id, b.id]);
   dmSetPlan(a, snap.b); dmSetPlan(b, snap.a);
   // The plan moved is the traveler's choice for that date: it is kept as their own list (an app-chosen list would
   // otherwise be chosen again for the date and come back as it was).
@@ -94,7 +100,7 @@ function removeDay(d) {
   const snap = JSON.parse(JSON.stringify(d)), picks = dmPicks(d).slice(), names = {};
   picks.forEach(id => { names[id] = dmName(d, id) || id; });
   trip.days.splice(i, 1);
-  if (trip.tour && trip.tour.dayId === d.id) trip.tour = null;
+  const look = dmCloseLook([d.id]);
   if (trip.active >= trip.days.length || trip.active > i) trip.active = Math.max(0, Math.min(trip.days.length - 1, trip.active > i ? trip.active - 1 : trip.active));
   dmForget();
   // Picks go to another sightseeing day in the same place, only where they fit and never onto a hearted day. A pick
@@ -108,16 +114,16 @@ function removeDay(d) {
   const text = [`Removed ${dmWhen(d)} (${mainPlace(d) || "New day"}). The other days keep their dates${trip.days.length ? `: the trip now ends ${dmWhen(trip.days.map(x => x).sort((x, y) => String(x.date).localeCompare(String(y.date)))[trip.days.length - 1])}` : ""}.`];
   Object.entries(moved).forEach(([oid, ids]) => { const o = trip.days.find(x => x.id === oid); if (o) text.push(`Moved to ${dmWhen(o)}: ${ids.map(id => names[id]).join(", ")}.`); });
   if (back.length) text.push(`Back in the sights list: ${back.map(id => names[id]).join(", ")}.`);
-  dmNote = { text: text.join(" "), undo: { kind: "remove", day: snap, idx: i, moved, wasOwn } };
+  dmNote = { text: text.join(" "), undo: { kind: "remove", day: snap, idx: i, moved, wasOwn, tour: look } };
   return null;
 }
 function dmUndo() {
   const u = dmNote && dmNote.undo; dmNote = null; if (!u) return;
   if (u.kind === "swap") { const a = trip.days.find(x => x.id === u.a), b = trip.days.find(x => x.id === u.b);
-    if (a && b && u.snap) { dmSetPlan(a, u.snap.a); dmSetPlan(b, u.snap.b); if (u.snap.ra) a.ready = u.snap.ra; if (u.snap.rb) b.ready = u.snap.rb; dmForget(); edited(); save(); dmNote = { text: `Undone: ${dmWhen(a)} and ${dmWhen(b)} have their own plans back.` }; } return; }
+    if (a && b && u.snap) { dmSetPlan(a, u.snap.a); dmSetPlan(b, u.snap.b); if (u.snap.ra) a.ready = u.snap.ra; if (u.snap.rb) b.ready = u.snap.rb; if (u.snap.tour && !trip.tour) trip.tour = u.snap.tour; dmForget(); edited(); save(); dmNote = { text: `Undone: ${dmWhen(a)} and ${dmWhen(b)} have their own plans back.` }; } return; }
   if (u.kind === "remove" && !trip.days.some(x => x.id === u.day.id)) {
     Object.entries(u.moved || {}).forEach(([oid, ids]) => { const o = trip.days.find(x => x.id === oid); if (o && Array.isArray(o.selected)) { o.selected = o.selected.filter(id => !ids.includes(id)); if (Array.isArray(o.mine)) o.mine = o.mine.filter(id => !ids.includes(id)); if (u.wasOwn && u.wasOwn[oid] === false) delete o.ownList; } });
-    const at = Math.min(u.idx, trip.days.length); trip.days.splice(at, 0, u.day); trip.active = at; dmForget(); edited(); save();
+    const at = Math.min(u.idx, trip.days.length); trip.days.splice(at, 0, u.day); trip.active = at; if (u.tour && !trip.tour) trip.tour = u.tour; dmForget(); edited(); save();
     dmNote = { text: `Undone: ${dmWhen(u.day)} is back with its plan.` };
   }
 }
