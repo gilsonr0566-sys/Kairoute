@@ -181,6 +181,16 @@ function tripNeeds() {
   });
   return out;
 }
+// R-41 (Richard, Nov 28: "the trip button should blink when information is needed"): while the "Still needed" list
+// has anything in it, the Trip button blinks (a steady dot where the device asks for less motion) and says how many
+// details are missing to a screen reader. It stops the moment the last one is in. Same list as the Trip page, so the
+// button and the page never disagree.
+function tripTabMark() {
+  const t = document.getElementById("tab-trip"); if (!t) return;
+  let n = 0; try { n = trip && !trip.sample ? tripNeeds().length : 0; } catch (e) { n = 0; }
+  t.classList.toggle("needs", n > 0); t.dataset.needs = String(n);
+  if (n) t.setAttribute("aria-label", `Trip, ${n} detail${n === 1 ? "" : "s"} still needed`); else t.removeAttribute("aria-label");
+}
 function tripNeedsHTML() {
   if (!trip || trip.sample) return ""; const n = tripNeeds(); if (!n.length) return "";
   const first = trip.days.map(d => d.date).filter(Boolean).sort()[0], today = typeof todayISO === "function" ? todayISO() : "";
