@@ -216,6 +216,8 @@ jobs:
           git clone -q --depth 12 https://github.com/gilsonr0566-sys/Kairoute-Beta2 /tmp/b2pub
           OLD=""; for c in $(git -C /tmp/b2pub log --format='%h %s' -n 12 -- index.html | awk '{ id=$5; if (!(id in seen)) { seen[id]=1; print $1 } }' | sed -n '1p;2p'); do git -C /tmp/b2pub show $c:index.html > /tmp/old-$c.html; OLD="$OLD /tmp/old-$c.html"; done
           node tools/beta2/screen-gate.cjs beta2-site/index.html $OLD 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The build Home shows is the build running (R-45)
+        run: node tools/ui/build-stamp-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

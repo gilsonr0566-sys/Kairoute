@@ -20,6 +20,7 @@ const PLANTING = new Set(['tools/client/press-proof.cjs' /* plants a dead button
   'tools/ui/neighbours-screen-check.cjs' /* runs the build with the allowance back at 10 and with the rule off, where the Athens day must fail (R-44) */,
   'tools/ui/part-fold-check.cjs' /* plants parts in every saved trip's grounds and runs the build with the fold switched off, where it must find them (R-16) */,
   'tools/ui/getthere-check.cjs' /* plants 4 get-there bugs on every run (R-40) */,
+  'tools/ui/build-stamp-check.cjs' /* plants a stale typed stamp, a missing stamp, an upper-cased stamp and another build's version.txt on every run (R-45) */,
   'tools/ui/steady-sights-check.cjs' /* plants a re-sort after a tap on every run (R-28) */,
   'tools/steps-e2e.cjs' /* takes each of 15 trip details out in turn on every run and must find each asked by its own field (R-41) */,
   'tools/ui/pinned-band-check.cjs' /* plants "no band behind pinned pieces" on every run (R-32) */,

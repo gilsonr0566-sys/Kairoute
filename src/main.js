@@ -5554,6 +5554,10 @@ function needsCity(d) {
 function lobbySeen() { let was = false; try { was = !!localStorage.getItem("kairoute.lobbySeen"); localStorage.setItem("kairoute.lobbySeen", "1"); } catch (e) {} return was || !!(typeof library !== "undefined" && library.length > 1); }
 const TAGLINE = "Be your own guide.";
 const APP_VERSION = "Preview 0.9";
+// The build this page was made from (R-45, Richard Nov 28: "notate the version number at the top of home"): the commit
+// part of the one stamp build.sh writes into the page, version.txt and reports ("Beta 2 build 7313cbb0"). Never typed by
+// hand, so it can't go stale; a page built without git shows none rather than a made-up one.
+const APP_BUILD = (m => m ? m[1] : "")(/^([0-9a-f]{7,12})-\d+$/.exec(typeof KAIROUTE_BUILD === "string" ? KAIROUTE_BUILD : ""));
 let appSet = { theme: "system", text: "standard", natvoice: "on", voicefx: "on", guide: "clara" };
 try { Object.assign(appSet, JSON.parse(localStorage.getItem("kairoute.app") || "{}")); } catch (e) {}
 if (GUIDE_WAS[appSet.guide]) appSet.guide = GUIDE_WAS[appSet.guide];
@@ -5638,7 +5642,7 @@ function renderLobby() {
   return `<div class="lobby">
   <section class="hero${lobbySeen() ? " seen" : ""}">
     ${heroBg()}
-    <div class="herobar"><span class="pill">${esc(APP_VERSION)}</span><button class="iconbtn" data-act="settings">${ICON.gear}Settings</button></div>
+    <div class="herobar"><span class="pill">${esc(APP_VERSION)}${APP_BUILD ? ` · <span class="buildstamp">Build <b>${esc(APP_BUILD)}</b></span>` : ""}</span><button class="iconbtn" data-act="settings">${ICON.gear}Settings</button></div>
     <div class="herocore">
       ${markSVG(true)}
       <h1 class="wordmark">kairoute</h1>

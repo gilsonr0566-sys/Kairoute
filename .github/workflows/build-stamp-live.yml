@@ -1,0 +1,23 @@
+name: Build stamp on the live Home
+# R-45: the build Home shows on the live site is the build the live version.txt says was published.
+# Run by hand after each Beta 2 release (docs/beta-2/release.md step 5).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Live site"
+        default: "https://gilsonr0566-sys.github.io/Kairoute-Beta2/"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - env:
+          URL: ${{ inputs.url }}
+        run: node tools/ui/build-stamp-check.cjs --live "$URL"
