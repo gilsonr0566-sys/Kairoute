@@ -7,34 +7,10 @@
  },
  "findings": [
   {
-   "k": "POS",
-   "t": "Cavtat [day trip]: app is 0.55 km from Wikidata's point (not on the map by id)",
+   "k": "NAME",
+   "t": "Rector's Palace: shown under its local name; English name \"Rector's Palace, Dubrovnik\"",
    "x": {
-    "d": 0.5461907969503128,
-    "id": "cavtat-far",
-    "wd": "Q221350",
-    "app": [
-     42.5833,
-     18.2167
-    ],
-    "wdpt": [
-     42.579444444444,
-     18.220833333333
-    ]
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Bukovac House Museum [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "cavtat-far~0"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Mausoleum of the Račić family [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "cavtat-far~1"
+    "id": "src-q2497590"
    }
   },
   {
@@ -47,19 +23,14 @@
   },
   {
    "k": "INFO",
-   "t": "8 sights, 3 day trips/towns; must-see: Rector's Palace, Dubrovnik, Sponza Palace, Lovrijenac, Dubrovnik Cathedral, Lokrum, Walls of Dubrovnik; top by fame: Lokrum 28, Walls of Dubrovnik 28, Rector's Palace, Dubrovnik 27, Dubrovnik Cathedral 26, Sponza Palace 21, Lovrijenac 20, Dubrovnik Synagogue 18, St Blaise's Church 17",
-   "x": {}
-  },
-  {
-   "k": "INFO",
-   "t": "day trips: Cavtat, Bukovac House Museum, Mausoleum of the Račić family",
+   "t": "8 sights, 0 day trips/towns; must-see: Rector's Palace, Sponza Palace, Lovrijenac, Dubrovnik Cathedral, Lokrum, Walls of Dubrovnik; top by fame: Lokrum 28, Walls of Dubrovnik 28, Rector's Palace 27, Dubrovnik Cathedral 26, Sponza Palace 21, Lovrijenac 20, Dubrovnik Synagogue 18, St Blaise's Church 17",
    "x": {}
   }
  ],
  "sights": [
   {
    "id": "src-q2497590",
-   "name": "Rector's Palace, Dubrovnik",
+   "name": "Rector's Palace",
    "local": "Knežev dvor",
    "lat": 42.64028,
    "lng": 18.11083,
@@ -300,88 +271,6 @@
    "merged": [],
    "posDoubt": true,
    "summary": "This synagogue built by Sephardic Jews is supposed to be the second-oldest still in use synagogue in Europe today."
-  },
-  {
-   "id": "cavtat-far",
-   "name": "Cavtat",
-   "local": "",
-   "lat": 42.5833,
-   "lng": 18.2167,
-   "minutes": 180,
-   "category": "Day trip",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 36,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q221350",
-   "src": [
-    "Wikidata (Wikipedia in many languages)"
-   ],
-   "srcOnly": false,
-   "builtin": false,
-   "famousFix": true,
-   "far": true,
-   "travel": "Bus from Žičara, about 70 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "and the Konavle Valley, immediately to the south"
-  },
-  {
-   "id": "cavtat-far~0",
-   "name": "Bukovac House Museum",
-   "local": "",
-   "lat": 42.58314,
-   "lng": 18.21693,
-   "minutes": 60,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [
-    "Wikivoyage (English)"
-   ],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Bus from Žičara, about 70 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": ""
-  },
-  {
-   "id": "cavtat-far~1",
-   "name": "Mausoleum of the Račić family",
-   "local": "",
-   "lat": 42.584652,
-   "lng": 18.21382,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Bus from Žičara, about 70 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": ""
   }
  ]
 }

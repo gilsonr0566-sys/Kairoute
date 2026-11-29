@@ -79,12 +79,9 @@
 - INFO 9 sights, 0 day trips/towns; must-see: Burj Khalifa; top by fame: Burj Khalifa 140, Dubai Museum 26, Dubai Frame 22, Museum of the Future 22, Emirates Towers 21, Jumeirah Mosque 16, Grand Mosque 16, Al Bastakiya 12
 
 ## Dubrovnik, Croatia (Dubrovnik, Croatia, guide from sources)
-- POS Cavtat [day trip]: app is 0.55 km from Wikidata's point (not on the map by id)
-- NOID Bukovac House Museum [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
-- NOID Mausoleum of the Račić family [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
+- NAME Rector's Palace: shown under its local name; English name "Rector's Palace, Dubrovnik"
 - FAME #1 best known nearby, "Siege of Dubrovnik" (32 Wikipedia languages, Q815140), is not offered
-- INFO 8 sights, 3 day trips/towns; must-see: Rector's Palace, Dubrovnik, Sponza Palace, Lovrijenac, Dubrovnik Cathedral, Lokrum, Walls of Dubrovnik; top by fame: Lokrum 28, Walls of Dubrovnik 28, Rector's Palace, Dubrovnik 27, Dubrovnik Cathedral 26, Sponza Palace 21, Lovrijenac 20, Dubrovnik Synagogue 18, St Blaise's Church 17
-- INFO day trips: Cavtat, Bukovac House Museum, Mausoleum of the Račić family
+- INFO 8 sights, 0 day trips/towns; must-see: Rector's Palace, Sponza Palace, Lovrijenac, Dubrovnik Cathedral, Lokrum, Walls of Dubrovnik; top by fame: Lokrum 28, Walls of Dubrovnik 28, Rector's Palace 27, Dubrovnik Cathedral 26, Sponza Palace 21, Lovrijenac 20, Dubrovnik Synagogue 18, St Blaise's Church 17
 
 ## Edinburgh, Scotland (Edinburgh, Scotland, guide from sources)
 - POS Linlithgow [day trip]: app is 0.43 km from Wikidata's point (not on the map by id)
