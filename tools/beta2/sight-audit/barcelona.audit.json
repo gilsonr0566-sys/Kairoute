@@ -7,6 +7,13 @@
  },
  "findings": [
   {
+   "k": "NAME",
+   "t": "Sagrada Família {Q48435 by name}: shown under its local name; English name \"Basilica and Expiatory Church of the Holy Family\"",
+   "x": {
+    "id": "sagrada"
+   }
+  },
+  {
    "k": "NOID",
    "t": "Santa Maria del Mar: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
@@ -35,12 +42,26 @@
    }
   },
   {
+   "k": "NAME",
+   "t": "Mercat de Sant Antoni {Q3753734 by name}: shown under its local name; English name \"Sant Antoni Marketplace\"",
+   "x": {
+    "id": "santantoni"
+   }
+  },
+  {
    "k": "LEN",
    "t": "Barceloneta beach {Q1053014 by name}: 45 min, but a beach usually takes 60-300 min",
    "x": {
     "id": "barceloneta",
     "min": 45,
     "kind": "beach"
+   }
+  },
+  {
+   "k": "NAME",
+   "t": "Plaça Reial {Q1519964 by name}: shown under its local name; English name \"Royal Square\"",
+   "x": {
+    "id": "placareial"
    }
   },
   {
@@ -59,14 +80,18 @@
   },
   {
    "k": "POS",
-   "t": "Sitges [day trip] {Q15551 by name}: app is 0.38 km from Wikidata's point (not on the map by id)",
+   "t": "Sitges [day trip] {Q15551 by name}: app 41.23700,1.80590 is 0.50 km from the map's Sitges (node/1470839456, 41.23536,1.81141); Wikidata 0.63 km from the map",
    "x": {
-    "d": 0.37507600794870943,
+    "d": 0.4955460619676112,
     "id": "sitges",
     "wd": "Q15551",
     "app": [
      41.237,
      1.8059
+    ],
+    "map": [
+     41.2353596,
+     1.8114102
     ],
     "wdpt": [
      41.233888888889,
@@ -113,14 +138,6 @@
    }
   },
   {
-   "k": "FAME",
-   "t": "must-see \"La Rambla\" is offered (La Rambla & La Boqueria market) but not marked must-see",
-   "x": {
-    "want": "La Rambla",
-    "id": "rambla"
-   }
-  },
-  {
    "k": "INFO",
    "t": "25 sights, 6 day trips/towns; must-see: Sagrada Família, Park Güell, Casa Batlló, Gothic Quarter & Cathedral; top by fame: Sagrada Família 0, Park Güell 0, Casa Batlló 0, Casa Milà (La Pedrera) 0, Gothic Quarter & Cathedral 0, La Rambla & La Boqueria market 0, Museu Picasso 0, Santa Maria del Mar 0",
    "x": {}
@@ -153,7 +170,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "The Nativity façade",
+    "Inside",
+    "The Passion façade",
+    "Still being built",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Gaudí's unfinished basilica, under construction since 1882.",
@@ -180,7 +204,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The gate",
+    "The dragon stairway",
+    "The market hall and the terrace",
+    "The stone viaducts",
+    "Gaudí's house",
+    "The Three Crosses"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Gaudí's hillside garden city, with mosaic terraces and city views.",
@@ -234,7 +265,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Passeig de Gràcia",
+    "The stone façade",
+    "The courtyards",
+    "The attic",
+    "The roof",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A rippling stone apartment block with a rooftop of warrior chimneys.",
@@ -261,7 +299,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The square",
+    "Saint Eulalia",
+    "The choir and the chapels",
+    "The cloister",
+    "The Gothic Quarter",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Narrow medieval lanes around Barcelona's cathedral, on top of the Roman town.",
@@ -288,7 +333,15 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Plaça de Catalunya",
+    "The top of La Rambla",
+    "Flowers and the Boqueria",
+    "The Liceu",
+    "Plaça Reial",
+    "Down to the sea",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The famous boulevard and the city's great food market.",
@@ -368,7 +421,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The corner",
+    "The façade",
+    "The staircase",
+    "The concert hall",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A concert hall made of light, with a stained-glass sun in the ceiling.",
@@ -581,7 +640,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The Magic Fountain",
+    "The palace",
+    "The Oval Hall",
+    "The Romanesque rooms",
+    "Gothic to modern",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A palace of Catalan art above the fountain of the 1929 Expo.",
@@ -688,7 +754,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The Block of Discord",
+    "The façade",
+    "The dragon",
+    "Inside",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The stepped Flemish gable next door to Casa Batlló.",
@@ -796,7 +868,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The gates",
+    "Patron and architect",
+    "Coming in",
+    "The great hall",
+    "The roof"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "An early Gaudí mansion just off La Rambla.",
