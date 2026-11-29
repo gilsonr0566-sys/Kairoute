@@ -24,91 +24,6 @@
    }
   },
   {
-   "k": "POS",
-   "t": "Krems [day trip]: app is 0.80 km from Wikidata's point (not on the map by id)",
-   "x": {
-    "d": 0.8021224269378227,
-    "id": "krems-far",
-    "wd": "Q131266",
-    "app": [
-     48.41083,
-     15.61028
-    ],
-    "wdpt": [
-     48.416666666667,
-     15.616666666667
-    ]
-   }
-  },
-  {
-   "k": "POS",
-   "t": "Baden [day trip]: app is 0.53 km from Wikidata's point (not on the map by id)",
-   "x": {
-    "d": 0.5258710564437032,
-    "id": "baden-far",
-    "wd": "Q486450",
-    "app": [
-     48.00333,
-     16.23111
-    ],
-    "wdpt": [
-     48.0075,
-     16.234444444444
-    ]
-   }
-  },
-  {
-   "k": "POS",
-   "t": "Eisenstadt [day trip]: app is 0.69 km from Wikidata's point (not on the map by id)",
-   "x": {
-    "d": 0.6887959680453848,
-    "id": "eisenstadt-far",
-    "wd": "Q126321",
-    "app": [
-     47.85,
-     16.5167
-    ],
-    "wdpt": [
-     47.845649,
-     16.52327
-    ]
-   }
-  },
-  {
-   "k": "LEN",
-   "t": "Steiner Tor [day trip] {Q2340516 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
-   "x": {
-    "id": "krems-far~Q2340516",
-    "min": 30,
-    "kind": "castle or fortress"
-   }
-  },
-  {
-   "k": "LEN",
-   "t": "Kunsthalle Krems [day trip] {Q1792410 by name}: 30 min, but a art museum or gallery usually takes 45-240 min",
-   "x": {
-    "id": "krems-far~Q1792410",
-    "min": 30,
-    "kind": "art museum or gallery"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Karikatur Museum Krems [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "krems-far~Q1483375"
-   }
-  },
-  {
-   "k": "LEN",
-   "t": "Burgruine Rehberg [day trip] {Q19960786 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
-   "x": {
-    "id": "krems-far~Q19960786",
-    "min": 30,
-    "kind": "castle or fortress"
-   }
-  },
-  {
    "k": "FAME",
    "t": "#1 best known nearby, \"Battle of Vienna\" (65 Wikipedia languages, Q200855), is not offered",
    "x": {
@@ -214,12 +129,7 @@
   },
   {
    "k": "INFO",
-   "t": "47 sights, 11 day trips/towns; must-see: Schönbrunn Palace, Belvedere, St. Stephen's Cathedral, Kunsthistorisches Museum, Vienna State Opera house, Albertina, Hofburg Palace, Ernst-Happel-Stadion; top by fame: Schönbrunn Palace 65, Belvedere 62, St. Stephen's Cathedral 60, Vienna State Opera house 55, Hofburg Palace 55, Kunsthistorisches Museum 52, Ernst-Happel-Stadion 52, Albertina 47",
-   "x": {}
-  },
-  {
-   "k": "INFO",
-   "t": "day trips: Krems, Baden, Eisenstadt, Steiner Tor, Kunsthalle Krems, Karikatur Museum Krems, Museumkrems, Gozzoburg, Piaristenkirche, Burgruine Rehberg",
+   "t": "46 sights, 0 day trips/towns; must-see: Schönbrunn Palace, Belvedere, St. Stephen's Cathedral, Kunsthistorisches Museum, Vienna State Opera house, Albertina, Hofburg Palace, Ernst-Happel-Stadion; top by fame: Schönbrunn Palace 66, Belvedere 62, St. Stephen's Cathedral 60, Vienna State Opera house 55, Hofburg Palace 55, Kunsthistorisches Museum 52, Ernst-Happel-Stadion 52, Albertina 47",
    "x": {}
   }
  ],
@@ -235,7 +145,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 65,
+   "fame": 66,
    "unesco": false,
    "heritage": true,
    "wd": "Q131330",
@@ -385,7 +295,7 @@
   },
   {
    "id": "src-q688704",
-   "name": "Natural History Museum, Vienna",
+   "name": "Natural History Museum",
    "local": "Naturhistorisches Museum",
    "lat": 48.20519,
    "lng": 16.35996,
@@ -541,6 +451,37 @@
    "summary": "One of the most important Neo-Gothic religious architectural sites in the world, constructed between 1856 and 1879."
   },
   {
+   "id": "src-q46232",
+   "name": "Vienna Ring Road",
+   "local": "Ringstraße",
+   "lat": 48.2046,
+   "lng": 16.3627,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 45,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q46232",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikivoyage (German)",
+    "Wikipedia in German"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "The Ringstraße circles the very heart of Vienna."
+  },
+  {
    "id": "src-q304037",
    "name": "Austrian National Library",
    "local": "Österreichische Nationalbibliothek",
@@ -693,36 +634,6 @@
    "merged": [],
    "posDoubt": false,
    "summary": "A listed historic theatre in Vienna, Austria, named by 4 independent sources."
-  },
-  {
-   "id": "src-q46232",
-   "name": "Vienna Ring Road",
-   "local": "Wiener Ringstraße",
-   "lat": 48.2046,
-   "lng": 16.3627,
-   "minutes": 40,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 45,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q46232",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "Wikivoyage (English)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "The Ringstraße circles the very heart of Vienna."
   },
   {
    "id": "src-q264752",
@@ -1220,7 +1131,7 @@
   },
   {
    "id": "src-q129612",
-   "name": "tram transport in Vienna",
+   "name": "Tram transport in Vienna",
    "local": "Transkription",
    "lat": 48.2082,
    "lng": 16.3725,
@@ -1650,343 +1561,6 @@
    "merged": [],
    "posDoubt": false,
    "summary": "It was built to thank for the access to the fresh water pipeline going to the central imperial palace for Margareten in 1835/36. It features Saint Margarete kil"
-  },
-  {
-   "id": "src-q1516408",
-   "name": "Vergilius Chapel",
-   "local": "Virgilkapelle",
-   "lat": 48.20836,
-   "lng": 16.3724,
-   "minutes": 30,
-   "category": "Church",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 4,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q1516408",
-   "src": [
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "national heritage register",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "A 13th-century subterranean chapel beneath the former Chapel of St Mary Magdalene (no longer standing, but outlines have been traced on the pavement directly so"
-  },
-  {
-   "id": "krems-far",
-   "name": "Krems",
-   "local": "",
-   "lat": 48.41083,
-   "lng": 15.61028,
-   "minutes": 180,
-   "category": "Day trip",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 68,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q131266",
-   "src": [
-    "Wikidata (Wikipedia in many languages)"
-   ],
-   "srcOnly": false,
-   "builtin": false,
-   "famousFix": true,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [
-    "Jewish Cemetery Krems"
-   ],
-   "posDoubt": false,
-   "summary": "a smaller and historic town at the entrance of the Wachau valley about 80&nbsp;km east of Vienna. Reachable by rail from Wien Franz-Josefs-Bahnhof, Wien Spittel"
-  },
-  {
-   "id": "baden-far",
-   "name": "Baden",
-   "local": "",
-   "lat": 48.00333,
-   "lng": 16.23111,
-   "minutes": 180,
-   "category": "Day trip",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 68,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q486450",
-   "src": [
-    "Wikidata (Wikipedia in many languages)"
-   ],
-   "srcOnly": false,
-   "builtin": false,
-   "famousFix": true,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 75 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "bei Wien, is a smaller historic town 25 km south of Vienna. Famous for its bathes and thermal waters. It features many beautiful buildings and parks from the Bi"
-  },
-  {
-   "id": "eisenstadt-far",
-   "name": "Eisenstadt",
-   "local": "",
-   "lat": 47.85,
-   "lng": 16.5167,
-   "minutes": 180,
-   "category": "Day trip",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 102,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q126321",
-   "src": [
-    "Wikidata (Wikipedia in many languages)"
-   ],
-   "srcOnly": false,
-   "builtin": false,
-   "famousFix": true,
-   "far": true,
-   "travel": "Bus from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "the capital of Burgenland, hosts several large churches as well as the Esterházy castle which offers a wine cellar, gift shop, guided tours, and concerts in the"
-  },
-  {
-   "id": "krems-far~Q2340516",
-   "name": "Steiner Tor",
-   "local": "",
-   "lat": 48.409881,
-   "lng": 15.596559,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q2340516",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "krems-far~Q1792410",
-   "name": "Kunsthalle Krems",
-   "local": "",
-   "lat": 48.40462,
-   "lng": 15.587334,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 11,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q1792410",
-   "src": [
-    "Wikivoyage (German)",
-    "national heritage register",
-    "Wikipedia in German"
-   ],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "krems-far~Q1483375",
-   "name": "Karikatur Museum Krems",
-   "local": "",
-   "lat": 48.404691,
-   "lng": 15.588279,
-   "minutes": 60,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 27,
-   "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": ""
-  },
-  {
-   "id": "krems-far~Q1954788",
-   "name": "Museumkrems",
-   "local": "",
-   "lat": 48.411329,
-   "lng": 15.597168,
-   "minutes": 60,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 52,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q1954788",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "national heritage register",
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "krems-far~Q1540600",
-   "name": "Gozzoburg",
-   "local": "",
-   "lat": 48.411909,
-   "lng": 15.602037,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q1540600",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "krems-far~Q2091898",
-   "name": "Piaristenkirche",
-   "local": "",
-   "lat": 48.412621,
-   "lng": 15.599523,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 14,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q2091898",
-   "src": [
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "krems-far~Q19960786",
-   "name": "Burgruine Rehberg",
-   "local": "",
-   "lat": 48.43168,
-   "lng": 15.5845,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q19960786",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "Train from Wien Stephansplatz, about 105 min one way",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "krems-far~Q1716703",
-   "name": "Jewish Cemetery Krems",
-   "lat": 48.417417,
-   "lng": 15.623876,
-   "minutes": 30,
-   "category": "Sight",
-   "far": true,
-   "fromPlaces": true,
-   "wd": "Q1716703",
-   "fame": 2,
-   "mustSee": false,
-   "posDoubt": false,
-   "town": "Krems"
   }
  ]
 }
