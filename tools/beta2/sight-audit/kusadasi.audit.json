@@ -63,7 +63,15 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The upper city",
+    "Curetes Street",
+    "The Temple of Hadrian",
+    "The Terrace Houses",
+    "The Library of Celsus",
+    "The Great Theater",
+    "Harbor Street and farewell"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The great Roman city where Paul preached and the Ephesian church began."
@@ -89,7 +97,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival on the hill",
+    "John and Mary",
+    "Justinian's church",
+    "Legends of the tomb",
+    "The fortress and the later centuries",
+    "The İsa Bey Mosque"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The great church built over the tomb of the Apostle John."
@@ -169,7 +184,11 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The causeway",
+    "The castle",
+    "The view back"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A small fortress on an island linked to the town by a causeway."
