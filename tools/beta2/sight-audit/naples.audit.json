@@ -49,20 +49,6 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Certosa e Museo di San Martino: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q859732"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Royal Palace and National Museum of Capodimonte: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q4115652"
-   }
-  },
-  {
    "k": "LEN",
    "t": "Castel Capuano {Q858940 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
@@ -82,26 +68,11 @@
   },
   {
    "k": "LEN",
-   "t": "Catacombe di San Gaudioso {Q3663202 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "t": "Catacombs of Saint Gaudiosus {Q3663202 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
     "id": "wv~Q3663202",
     "min": 30,
     "kind": "archaeological site or ancient city"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "National railway Museum of Pietrarsa: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q832707"
-   }
-  },
-  {
-   "k": "NAME",
-   "t": "Museo Civico Filangieri {Q3867775 by name}: local name; Wikidata's English name is \"Filangieri Civic Museum\"",
-   "x": {
-    "id": "wv~Q3867775",
-    "en": "Filangieri Civic Museum"
    }
   },
   {
@@ -130,6 +101,13 @@
    }
   },
   {
+   "k": "NAME",
+   "t": "Napoli Sotteranea {Q721189 by name}: shown under its local name; English name \"Naples underground geothermal zone\"",
+   "x": {
+    "id": "wv~napoli-sotteranea"
+   }
+  },
+  {
    "k": "NOID",
    "t": "Neapolis Sotterrata: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
@@ -137,23 +115,19 @@
    }
   },
   {
-   "k": "NAME",
-   "t": "Palazzo delle Arti {Q1228306 by name}: local name; Wikidata's English name is \"Museo PAN\"",
-   "x": {
-    "id": "wv~palazzo-delle-arti",
-    "en": "Museo PAN"
-   }
-  },
-  {
    "k": "POS",
-   "t": "Pompeii [day trip] {Q43332 by name}: app is 0.45 km from Wikidata's point (not on the map by id)",
+   "t": "Pompeii [day trip] {Q43332 by name}: app 40.74890,14.48480 is 0.58 km from the map's Pompeii (node/4753980853, 40.75174,14.49056); Wikidata 0.15 km from the map",
    "x": {
-    "d": 0.4536657225936896,
+    "d": 0.5790236261504854,
     "id": "pompeii-far",
     "wd": "Q43332",
     "app": [
      40.7489,
      14.4848
+    ],
+    "map": [
+     40.7517375,
+     14.4905636
     ],
     "wdpt": [
      40.75055555555556,
@@ -179,17 +153,29 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Amphitheatre [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "LEN",
+   "t": "Amphitheatre of Pompeii [day trip] {Q2015116 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
-    "id": "pompeii-far~Q2015116"
+    "id": "pompeii-far~Q2015116",
+    "min": 30,
+    "kind": "archaeological site or ancient city"
    }
   },
   {
-   "k": "NOID",
-   "t": "Great Palaestra [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "POS",
+   "t": "Samnite Palaestra [day trip] {Q3891745 by name}: app is 0.53 km from Wikidata's point (not on the map by id)",
    "x": {
-    "id": "pompeii-far~Q3891745"
+    "d": 0.5323878190536144,
+    "id": "pompeii-far~Q3891745",
+    "wd": "Q3891745",
+    "app": [
+     40.750722,
+     14.493875
+    ],
+    "wdpt": [
+     40.749044444444,
+     14.487955555556
+    ]
    }
   },
   {
@@ -221,7 +207,7 @@
   },
   {
    "k": "LEN",
-   "t": "Villa dei Misteri [day trip] {Q1241298 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "t": "Villa of the Mysteries [day trip] {Q1241298 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
     "id": "pompeii-far~Q1241298",
     "min": 30,
@@ -251,38 +237,26 @@
   },
   {
    "k": "NOID",
-   "t": "Archeological Museum of the Sorrentine Peninsula [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "sorrento-far~Q16336782"
-   }
-  },
-  {
-   "k": "NOID",
    "t": "Museum of the Inlaid Wood [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "sorrento-far~4"
    }
   },
   {
-   "k": "NOID",
-   "t": "Duomo (Cathedral) [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "POS",
+   "t": "Chiesa di San Francesco [day trip] {Q121887603 by name}: app is 1.68 km from Wikidata's point (not on the map by id)",
    "x": {
-    "id": "sorrento-far~Q2068666"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Church of San Francesco [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "sorrento-far~Q111550322"
-   }
-  },
-  {
-   "k": "NAME",
-   "t": "Piazza Torquato Tasso [day trip] {Q2332531 by name}: local name; Wikidata's English name is \"Piazza Tasso\"",
-   "x": {
-    "id": "sorrento-far~Q2332531",
-    "en": "Piazza Tasso"
+    "d": 1.6767900455264,
+    "id": "sorrento-far~Q111550322",
+    "wd": "Q121887603",
+    "app": [
+     40.62777,
+     14.3733
+    ],
+    "wdpt": [
+     40.6325,
+     14.392167
+    ]
    }
   },
   {
@@ -290,6 +264,13 @@
    "t": "Via San Cesareo [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "sorrento-far~9"
+   }
+  },
+  {
+   "k": "NAME",
+   "t": "Sedil Dominova [day trip] {Q96177604 by name}: shown under its local name; English name \"Sedile Dominova (Sorrento)\"",
+   "x": {
+    "id": "sorrento-far~10"
    }
   },
   {
@@ -326,7 +307,7 @@
   },
   {
    "k": "FOLD",
-   "t": "Galleria Borbonica is part of Napoli Sotteranea (Wikidata) but is a separate stop",
+   "t": "Bourbon Tunnel is part of Napoli Sotteranea (Wikidata) but is a separate stop",
    "x": {
     "id": "wv~Q4000489",
     "of": "wv~napoli-sotteranea"
@@ -358,12 +339,12 @@
   },
   {
    "k": "INFO",
-   "t": "30 sights, 31 day trips/towns; must-see: Spaccanapoli and the historic center, Sansevero Chapel (Veiled Christ); top by fame: Spaccanapoli and the historic center 0, Sansevero Chapel (Veiled Christ) 0, Naples Cathedral and the Chapel of San Gennaro 0, Piazza del Plebiscito and the Royal Palace 0, National Archaeological Museum 0, Castel dell'Ovo 0, Certosa e Museo di San Martino 0, Royal Palace and National Museum of Capodimonte 0",
+   "t": "30 sights, 31 day trips/towns; must-see: Spaccanapoli and the historic center, Sansevero Chapel (Veiled Christ); top by fame: Spaccanapoli and the historic center 0, Sansevero Chapel (Veiled Christ) 0, Naples Cathedral and the Chapel of San Gennaro 0, Piazza del Plebiscito and the Royal Palace 0, National Archaeological Museum 0, Castel dell'Ovo 0, Certosa di San Martino 0, Palace of Capodimonte 0",
    "x": {}
   },
   {
    "k": "INFO",
-   "t": "day trips: Pompeii, Capri, Sorrento, Pozzuoli (ancient Puteoli), Amphitheatre, Great Palaestra, House of the Vettii, House of the Faun, Temple of Apollo, Lupanar, House of the Ancient Hunt, House of the Tragic Poet, Villa dei Misteri, Shrine of the Virgin of the Rosary of Pompei, Small Port, Villa Pollio, Hotel Tramontano, Archeological Museum of the Sorrentine Peninsula, Museum of the Inlaid Wood, Duomo (Cathedral), Church of San Francesco, Basilica di Sant'Antonino, Piazza Torquato Tasso, Via San Cesareo, Sedil Dominova, Villa Comunale, Piazza Vittoria, Flavian Amphitheater, Macellum of Pozzuoli, Rione Terra, Pozzuoli Cathedral",
+   "t": "day trips: Pompeii, Capri, Sorrento, Pozzuoli (ancient Puteoli), Amphitheatre of Pompeii, Samnite Palaestra, House of the Vettii, House of the Faun, Temple of Apollo, Lupanar, House of the Ancient Hunt, House of the Tragic Poet, Villa of the Mysteries, Shrine of the Virgin of the Rosary of Pompei, Small Port, Villa Pollio, Hotel Tramontano, Territorial Archaeological Museum of Penisola Sorrentina \"Georges Vallet\", Museum of the Inlaid Wood, Sorrento Cathedral, Chiesa di San Francesco, Basilica di Sant'Antonino, Piazza Tasso, Via San Cesareo, Sedil Dominova, Villa Comunale, Piazza Vittoria, Flavian Amphitheater, Macellum of Pozzuoli, Rione Terra, Pozzuoli Cathedral",
    "x": {}
   }
  ],
@@ -389,7 +370,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Piazza del Gesù Nuovo",
+    "Santa Chiara",
+    "Along Spaccanapoli",
+    "San Domenico Maggiore",
+    "Via Duomo"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The straight street that 'splits Naples', through the oldest living city in Europe.",
@@ -416,7 +403,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Outside the chapel",
+    "The Veiled Christ",
+    "Modesty and Disillusion",
+    "The prince's chapel",
+    "The anatomical machines",
+    "A last look"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A marble Christ under a veil so fine it looks transparent."
@@ -442,7 +436,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The front",
+    "Who was San Gennaro?",
+    "The Chapel of the Treasure",
+    "The blood",
+    "Santa Restituta and the baptistery",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Home of the blood of Saint Januarius, the city's beloved patron.",
@@ -469,7 +470,12 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The square",
+    "The Royal Palace",
+    "The opera house and the Galleria",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A grand square with the royal palace, near the port.",
@@ -531,7 +537,7 @@
   },
   {
    "id": "wv~Q859732",
-   "name": "Certosa e Museo di San Martino",
+   "name": "Certosa di San Martino",
    "local": "",
    "lat": 40.843333,
    "lng": 14.24124,
@@ -543,7 +549,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q859732",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -553,11 +559,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A former monastery complex, now a museum. It is the most visible landmark of the city, perched atop the Vomero hill that commands the gulf. A Carthusian monaste"
+   "summary": "A former monastery complex, now a museum. It is the most visible landmark of the city, perched atop the Vomero hill that commands the gulf. A Carthusian monaste",
+   "wdByName": true
   },
   {
    "id": "wv~Q4115652",
-   "name": "Royal Palace and National Museum of Capodimonte",
+   "name": "Palace of Capodimonte",
    "local": "",
    "lat": 40.867006,
    "lng": 14.250533,
@@ -569,7 +576,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q4115652",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -579,7 +586,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Hosts paintings from the 13th to 18th centuries, including major works by Simone Martini, Raphael, Titian, Caravaggio, Masaccio, Sandro Botticelli, Lorenzo Lott"
+   "summary": "Hosts paintings from the 13th to 18th centuries, including major works by Simone Martini, Raphael, Titian, Caravaggio, Masaccio, Sandro Botticelli, Lorenzo Lott",
+   "wdByName": true
   },
   {
    "id": "wv~Q858940",
@@ -610,7 +618,7 @@
   },
   {
    "id": "wv~Q717930",
-   "name": "Santa Maria del Carmine Maggiore",
+   "name": "Santa Maria del Carmine",
    "local": "",
    "lat": 40.8468,
    "lng": 14.2676,
@@ -637,7 +645,7 @@
   },
   {
    "id": "wv~Q221640",
-   "name": "Albergo dei Poveri",
+   "name": "Ospedale L'Albergo Reale dei Poveri",
    "local": "",
    "lat": 40.863465,
    "lng": 14.26546,
@@ -718,7 +726,7 @@
   },
   {
    "id": "wv~Q3663206",
-   "name": "Catacombe di San Gennaro",
+   "name": "Catacombs of San Gennaro",
    "local": "",
    "lat": 40.86418,
    "lng": 14.247624,
@@ -772,7 +780,7 @@
   },
   {
    "id": "wv~Q3663202",
-   "name": "Catacombe di San Gaudioso",
+   "name": "Catacombs of Saint Gaudiosus",
    "local": "",
    "lat": 40.8599,
    "lng": 14.249,
@@ -799,7 +807,7 @@
   },
   {
    "id": "wv~Q4000489",
-   "name": "Galleria Borbonica",
+   "name": "Bourbon Tunnel",
    "local": "",
    "lat": 40.8354,
    "lng": 14.2463,
@@ -826,7 +834,7 @@
   },
   {
    "id": "wv~Q3868424",
-   "name": "Villa Floridiana and Museo Nazionale della ceramica Duca di Martina",
+   "name": "Museo Nazionale della Ceramica Duca di Martina",
    "local": "",
    "lat": 40.8394,
    "lng": 14.23005,
@@ -838,7 +846,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "Q718315",
+   "wd": "Q3868424",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -853,7 +861,7 @@
   },
   {
    "id": "wv~Q832707",
-   "name": "National railway Museum of Pietrarsa",
+   "name": "Pietrarsa railway museum",
    "local": "",
    "lat": 40.8217,
    "lng": 14.3205,
@@ -865,7 +873,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q832707",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -875,11 +883,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A museum housed in the ancient 19th century's Bourbon Factories, along the route of the first railway in Italy: the Napoli-Portici line. Here is possible to adm"
+   "summary": "A museum housed in the ancient 19th century's Bourbon Factories, along the route of the first railway in Italy: the Napoli-Portici line. Here is possible to adm",
+   "wdByName": true
   },
   {
    "id": "wv~Q3867775",
-   "name": "Museo Civico Filangieri",
+   "name": "Filangieri Civic Museum",
    "local": "",
    "lat": 40.84901,
    "lng": 14.2607,
@@ -1282,7 +1291,7 @@
   },
   {
    "id": "pompeii-far~Q2015116",
-   "name": "Amphitheatre",
+   "name": "Amphitheatre of Pompeii",
    "local": "",
    "lat": 40.7515,
    "lng": 14.4947,
@@ -1294,7 +1303,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q2015116",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1304,11 +1313,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "pompeii-far~Q3891745",
-   "name": "Great Palaestra",
+   "name": "Samnite Palaestra",
    "local": "",
    "lat": 40.750722,
    "lng": 14.493875,
@@ -1320,7 +1330,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q3891745",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1330,7 +1340,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "pompeii-far~Q1590855",
@@ -1496,7 +1507,7 @@
   },
   {
    "id": "pompeii-far~Q1241298",
-   "name": "Villa dei Misteri",
+   "name": "Villa of the Mysteries",
    "local": "",
    "lat": 40.7537,
    "lng": 14.4774,
@@ -1628,7 +1639,7 @@
   },
   {
    "id": "sorrento-far~Q16336782",
-   "name": "Archeological Museum of the Sorrentine Peninsula",
+   "name": "Territorial Archaeological Museum of Penisola Sorrentina \"Georges Vallet\"",
    "local": "",
    "lat": 40.63798,
    "lng": 14.40209,
@@ -1640,7 +1651,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q16336782",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1650,7 +1661,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "sorrento-far~4",
@@ -1680,7 +1692,7 @@
   },
   {
    "id": "sorrento-far~Q2068666",
-   "name": "Duomo (Cathedral)",
+   "name": "Sorrento Cathedral",
    "local": "",
    "lat": 40.62524,
    "lng": 14.37297,
@@ -1692,7 +1704,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q2068666",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1702,11 +1714,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "sorrento-far~Q111550322",
-   "name": "Church of San Francesco",
+   "name": "Chiesa di San Francesco",
    "local": "",
    "lat": 40.62777,
    "lng": 14.3733,
@@ -1718,7 +1731,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q121887603",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1728,7 +1741,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "sorrento-far~Q17622423",
@@ -1759,7 +1773,7 @@
   },
   {
    "id": "sorrento-far~Q2332531",
-   "name": "Piazza Torquato Tasso",
+   "name": "Piazza Tasso",
    "local": "",
    "lat": 40.62628,
    "lng": 14.37586,
