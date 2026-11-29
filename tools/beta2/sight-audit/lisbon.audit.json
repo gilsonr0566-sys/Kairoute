@@ -25,18 +25,14 @@
   },
   {
    "k": "POS",
-   "t": "Águas Livres Aqueduct: app 38.72230,-9.15910 is 0.78 km from the map's Aqueduto das Águas Livres (node/13950436040, 38.72657,-9.16630); Wikidata 0.03 km from the map (app says not sure)",
+   "t": "Águas Livres Aqueduct: app is 0.82 km from Wikidata's point (not on the map by id)",
    "x": {
-    "d": 0.7844634895237397,
+    "d": 0.8164768390817123,
     "id": "src-q623228",
     "wd": "Q623228",
     "app": [
      38.7223,
      -9.1591
-    ],
-    "map": [
-     38.7265653,
-     -9.1663029
     ],
     "wdpt": [
      38.72666667,
@@ -79,7 +75,7 @@
   },
   {
    "k": "INFO",
-   "t": "29 sights, 0 day trips/towns; must-see: Jerónimos Monastery, Belém Tower; top by fame: Belém Tower 57, Jerónimos Monastery 53, 25 de Abril Bridge 34, Lisbon Cathedral 32, Praça do Comércio 32, Padrão dos Descobrimentos 32, Castle of Saint George 31, Santa Justa Lift 26",
+   "t": "28 sights, 0 day trips/towns; must-see: Jerónimos Monastery, Belém Tower; top by fame: Belém Tower 57, Jerónimos Monastery 53, 25 de Abril Bridge 34, Lisbon Cathedral 32, Praça do Comércio 32, Padrão dos Descobrimentos 32, Castle of Saint George 31, Santa Justa Lift 26",
    "x": {}
   }
  ],
@@ -485,37 +481,6 @@
    "summary": "Started in 1582, this Mannerist monastery wasn't completed until 1629, following the reconstruction of a 1147 church under royal decree."
   },
   {
-   "id": "src-q2657972",
-   "name": "Estrela Basilica",
-   "local": "Basílica da Estrela",
-   "lat": 38.71333,
-   "lng": -9.16056,
-   "minutes": 30,
-   "category": "Church",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 18,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q2657972",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "national heritage register",
-    "Wikivoyage (English)",
-    "Wikipedia in Portuguese"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "This Neoclassical and Baroque basilica, dedicated to the Sacred Heart of Jesus, was built in the late 1700s by Queen Maria I in fulfilment of a vow. The Queen i"
-  },
-  {
    "id": "src-q1470414",
    "name": "Carmo Convent",
    "local": "Convento do Carmo (Lisboa)",
@@ -545,6 +510,37 @@
    "merged": [],
    "posDoubt": false,
    "summary": "The hilltop church of the former convent of Carmo is a towering memorial of the 1755 earthquake, which made the roof of the church collapse, but the Gothic arch"
+  },
+  {
+   "id": "src-q2657972",
+   "name": "Estrela Basilica",
+   "local": "Basílica da Estrela",
+   "lat": 38.71333,
+   "lng": -9.16056,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 18,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q2657972",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Portuguese"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "This Neoclassical and Baroque basilica, dedicated to the Sacred Heart of Jesus, was built in the late 1700s by Queen Maria I in fulfilment of a vow. The Queen i"
   },
   {
    "id": "src-q211262",
@@ -727,6 +723,36 @@
    "summary": "Housed in the former riding school of the palace, don't miss the world's largest collection of horse-drawn coaches and other royal vehicles. One of Lisbon's man"
   },
   {
+   "id": "src-q959567",
+   "name": "Restauradores Square",
+   "local": "Praça dos Restauradores",
+   "lat": 38.71583,
+   "lng": -9.14167,
+   "minutes": 15,
+   "category": "Square",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 15,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q959567",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Portuguese"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "This major square lies at the southeast end of Avenida da Liberdade. The Monument to the Restorers, a obelisk commemorating the 1640 restoration of Portugal as "
+  },
+  {
    "id": "src-q976850",
    "name": "Prazeres Cemetery",
    "local": "Cemitério dos Prazeres",
@@ -875,65 +901,6 @@
    "merged": [],
    "posDoubt": false,
    "summary": "The collection has about 1,000 items of furniture and accessories and over 1,200 pieces of haute couture clothing."
-  },
-  {
-   "id": "src-q10343917",
-   "name": "Alverca Palace",
-   "local": "Palácio Alverca",
-   "lat": 38.71588,
-   "lng": -9.13986,
-   "minutes": 50,
-   "category": "Palace",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 3,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q10343917",
-   "src": [
-    "Wikivoyage (English)",
-    "national heritage register",
-    "Wikipedia in Portuguese"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "Unassuming from the outside, the interior combines neo-Gothic, neo-Arab, neo-Renaissance, neo-Rococo, Art Nouveau, and baroque elements."
-  },
-  {
-   "id": "src-q959567",
-   "name": "Restauradores Square",
-   "local": "Praça dos Restauradores",
-   "lat": 38.71583,
-   "lng": -9.14167,
-   "minutes": 15,
-   "category": "Square",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 15,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q959567",
-   "src": [
-    "Wikivoyage (English)",
-    "Wikipedia in Portuguese"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "This major square lies at the southeast end of Avenida da Liberdade. The Monument to the Restorers, a obelisk commemorating the 1640 restoration of Portugal as "
   },
   {
    "id": "src-q2034183",
