@@ -7,20 +7,19 @@
  },
  "findings": [
   {
-   "k": "NAME",
-   "t": "Plaza Mayor and Puerta del Sol {Q1123493 by name}: local name; Wikidata's English name is \"Main Square\"",
-   "x": {
-    "id": "mayor",
-    "en": "Main Square"
-   }
-  },
-  {
    "k": "LEN",
    "t": "Plaza Mayor and Puerta del Sol {Q1123493 by name}: 40 min, but a square usually takes 5-30 min",
    "x": {
     "id": "mayor",
     "min": 40,
     "kind": "square"
+   }
+  },
+  {
+   "k": "NAME",
+   "t": "Retiro Park {Q1131807 by name}: shown under its local name; English name \"El Retiro Park\"",
+   "x": {
+    "id": "retiro"
    }
   },
   {
@@ -32,35 +31,11 @@
   },
   {
    "k": "LEN",
-   "t": "Cuatro Torres {Q503109 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "t": "Cuatro Torres Business Area {Q503109 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
     "id": "wv~Q503109",
     "min": 30,
     "kind": "archaeological site or ancient city"
-   }
-  },
-  {
-   "k": "LEN",
-   "t": "Museo Nacional de Antropología {Q29538755 by name}: 60 min, but a fountain, statue or monument usually takes 5-30 min",
-   "x": {
-    "id": "wv~Q2917041",
-    "min": 60,
-    "kind": "fountain, statue or monument"
-   }
-  },
-  {
-   "k": "NAME",
-   "t": "Museo Nacional de Ciencias Naturales {Q1966699 by name}: local name; Wikidata's English name is \"National Museum of Natural Sciences\"",
-   "x": {
-    "id": "wv~Q1966699",
-    "en": "National Museum of Natural Sciences"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Real Ermita de San Antonio de la Florida: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q3109752"
    }
   },
   {
@@ -82,20 +57,6 @@
      40.446277777778,
      -3.6918138888889
     ]
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Parque Madrid Río: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q6062341"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Basílica La Milagrosa: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q16746780"
    }
   },
   {
@@ -158,59 +119,10 @@
    }
   },
   {
-   "k": "NAME",
-   "t": "Cathedral [day trip]: a bare name that says what, not which one",
-   "x": {
-    "id": "toledo-far~Q1123180"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Cathedral [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "toledo-far~Q1123180"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Iglesia de los Jesuitas [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "toledo-far~Q19360888"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Iglesia del Salvador [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "toledo-far~Q5116861"
-   }
-  },
-  {
    "k": "NOID",
    "t": "The Burial of the Count of Orgaz [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "toledo-far~Q94802"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Monastery of San Juan de los Reyes [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "toledo-far~Q1289106"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "The Alcazar [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "toledo-far~Q1326589"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Museum of the Army [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "toledo-far~Q6034428"
    }
   },
   {
@@ -319,12 +231,12 @@
   },
   {
    "k": "INFO",
-   "t": "30 sights, 13 day trips/towns; must-see: Prado Museum, Royal Palace, Plaza Mayor and Puerta del Sol; top by fame: Prado Museum 0, Royal Palace 0, Plaza Mayor and Puerta del Sol 0, Retiro Park 0, Reina Sofía Museum (Guernica) 0, Chocolatería San Ginés 0, Almudena Cathedral 0, Cuatro Torres 0",
+   "t": "30 sights, 13 day trips/towns; must-see: Prado Museum, Royal Palace, Plaza Mayor and Puerta del Sol; top by fame: Prado Museum 0, Royal Palace 0, Plaza Mayor and Puerta del Sol 0, Retiro Park 0, Reina Sofía Museum (Guernica) 0, Chocolatería San Ginés 0, Almudena Cathedral 0, Cuatro Torres Business Area 0",
    "x": {}
   },
   {
    "k": "INFO",
-   "t": "day trips: Toledo, El Escorial monastery, Cathedral, Iglesia de los Jesuitas, Mosque of Cristo de la Luz, Iglesia del Salvador, The Burial of the Count of Orgaz, Synagogue of Santa María la Blanca, Monastery of San Juan de los Reyes, Synagogue of El Tránsito, The Alcazar, El Greco Museum, Museum of the Army",
+   "t": "day trips: Toledo, El Escorial monastery, Toledo Cathedral, Church of San Ildefonso, Toledo, Mosque of Cristo de la Luz, Church of El Salvador, The Burial of the Count of Orgaz, Synagogue of Santa María la Blanca, Monasterio de San Juan de los Reyes, Synagogue of El Transito, Alcázar of Toledo, El Greco Museum, Army Museum",
    "x": {}
   }
  ],
@@ -519,7 +431,7 @@
   },
   {
    "id": "wv~Q503109",
-   "name": "Cuatro Torres",
+   "name": "Cuatro Torres Business Area",
    "local": "",
    "lat": 40.477778,
    "lng": -3.687778,
@@ -546,7 +458,7 @@
   },
   {
    "id": "wv~Q2917041",
-   "name": "Museo Nacional de Antropología",
+   "name": "National Museum of Anthropology",
    "local": "",
    "lat": 40.40778,
    "lng": -3.68902,
@@ -558,7 +470,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "Q29538755",
+   "wd": "Q2917041",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -573,7 +485,7 @@
   },
   {
    "id": "wv~Q1966699",
-   "name": "Museo Nacional de Ciencias Naturales",
+   "name": "National Museum of Natural Sciences",
    "local": "",
    "lat": 40.4411,
    "lng": -3.6897,
@@ -627,7 +539,7 @@
   },
   {
    "id": "wv~Q3109752",
-   "name": "Real Ermita de San Antonio de la Florida",
+   "name": "Royal Chapel of St. Anthony of La Florida",
    "local": "",
    "lat": 40.42536,
    "lng": -3.72555,
@@ -639,7 +551,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q3109752",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -649,7 +561,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "This small church is famous for its murals, painted by Goya. It's also the mausoleum of the painter."
+   "summary": "This small church is famous for its murals, painted by Goya. It's also the mausoleum of the painter.",
+   "wdByName": true
   },
   {
    "id": "wv~Q2919969",
@@ -734,7 +647,7 @@
   },
   {
    "id": "wv~Q6062341",
-   "name": "Parque Madrid Río",
+   "name": "Madrid Río",
    "local": "",
    "lat": 40.39592,
    "lng": -3.70579,
@@ -746,7 +659,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q115843138",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -756,11 +669,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The motorway that used to carve into the city and blight the banks of Río Manzanares, was banished into a tunnel, in a superlative urban landscaping project tha"
+   "summary": "The motorway that used to carve into the city and blight the banks of Río Manzanares, was banished into a tunnel, in a superlative urban landscaping project tha",
+   "wdByName": true
   },
   {
    "id": "wv~Q16746780",
-   "name": "Basílica La Milagrosa",
+   "name": "Basilica of St. Vincent de Paul",
    "local": "",
    "lat": 40.436836,
    "lng": -3.694903,
@@ -772,7 +686,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q16746780",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -782,7 +696,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Church from the 1900s in Neo-Mudéjar and Gothic revival style, dedicated to Our Lady of Miracles."
+   "summary": "Church from the 1900s in Neo-Mudéjar and Gothic revival style, dedicated to Our Lady of Miracles.",
+   "wdByName": true
   },
   {
    "id": "wv~Q8341607",
@@ -840,7 +755,7 @@
   },
   {
    "id": "wv~Q11682612",
-   "name": "Hospital de Maudes",
+   "name": "Maudes Hospital",
    "local": "",
    "lat": 40.44594,
    "lng": -3.70113,
@@ -1189,7 +1104,7 @@
   },
   {
    "id": "toledo-far~Q1123180",
-   "name": "Cathedral",
+   "name": "Toledo Cathedral",
    "local": "",
    "lat": 39.857083,
    "lng": -4.023889,
@@ -1201,7 +1116,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q1123180",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1211,11 +1126,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "toledo-far~Q19360888",
-   "name": "Iglesia de los Jesuitas",
+   "name": "Church of San Ildefonso, Toledo",
    "local": "",
    "lat": 39.8581,
    "lng": -4.0261,
@@ -1227,7 +1143,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q19360888",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1237,7 +1153,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "toledo-far~Q1324080",
@@ -1268,7 +1185,7 @@
   },
   {
    "id": "toledo-far~Q5116861",
-   "name": "Iglesia del Salvador",
+   "name": "Church of El Salvador",
    "local": "",
    "lat": 39.8566,
    "lng": -4.0267,
@@ -1280,7 +1197,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q5116861",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1290,7 +1207,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "toledo-far~Q94802",
@@ -1347,7 +1265,7 @@
   },
   {
    "id": "toledo-far~Q1289106",
-   "name": "Monastery of San Juan de los Reyes",
+   "name": "Monasterio de San Juan de los Reyes",
    "local": "",
    "lat": 39.857694,
    "lng": -4.031583,
@@ -1359,7 +1277,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q1289106",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1369,11 +1287,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "toledo-far~Q1811506",
-   "name": "Synagogue of El Tránsito",
+   "name": "Synagogue of El Transito",
    "local": "",
    "lat": 39.85572222,
    "lng": -4.02944444,
@@ -1400,7 +1319,7 @@
   },
   {
    "id": "toledo-far~Q1326589",
-   "name": "The Alcazar",
+   "name": "Alcázar of Toledo",
    "local": "",
    "lat": 39.858056,
    "lng": -4.020556,
@@ -1412,7 +1331,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q1326589",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1422,7 +1341,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "toledo-far~9",
@@ -1453,7 +1373,7 @@
   },
   {
    "id": "toledo-far~Q6034428",
-   "name": "Museum of the Army",
+   "name": "Army Museum",
    "local": "",
    "lat": 39.8587,
    "lng": -4.0205,
@@ -1465,7 +1385,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q6034428",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1475,7 +1395,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   }
  ]
 }
