@@ -43,14 +43,6 @@
    }
   },
   {
-   "k": "FAME",
-   "t": "must-see \"Akrotiri\" is offered (Akrotiri prehistoric town) but not marked must-see",
-   "x": {
-    "want": "Akrotiri",
-    "id": "akrotiri"
-   }
-  },
-  {
    "k": "INFO",
    "t": "5 sights, 0 day trips/towns; must-see: Fira caldera path, Oia village; top by fame: Fira caldera path 0, Oia village 0, Akrotiri prehistoric town 0, Pyrgos village 0, Museum of Prehistoric Thera 0",
    "x": {}
@@ -104,7 +96,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "The captains' village",
+    "Earthquake and rebirth",
+    "Cave houses and white walls",
+    "The castle and the sunset",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The famous blue domes and white houses at the island's tip."
@@ -130,7 +129,15 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "A town that traded",
+    "Walking the streets",
+    "Where did everyone go?",
+    "The painted walls",
+    "The man who found it",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A Bronze Age town buried by the eruption, the 'Pompeii of the Aegean'."
@@ -156,7 +163,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "The maze of lanes",
+    "The Kasteli at the top",
+    "The view",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A quiet medieval hill village with 360-degree views."
@@ -182,7 +195,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "The people who dug",
+    "From the first potters",
+    "The painted walls",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The frescoes and finds from Akrotiri, right in Fira.",
