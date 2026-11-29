@@ -42,14 +42,6 @@
    }
   },
   {
-   "k": "FAME",
-   "t": "must-see \"Paraportiani\" is offered (Panagia Paraportiani church) but not marked must-see",
-   "x": {
-    "want": "Paraportiani",
-    "id": "paraportiani"
-   }
-  },
-  {
    "k": "INFO",
    "t": "6 sights, 1 day trips/towns; must-see: Mykonos Town (Chora) lanes, Kato Mili windmills, Little Venice; top by fame: Mykonos Town (Chora) lanes 0, Kato Mili windmills 0, Little Venice 0, Panagia Paraportiani church 0, Archaeological Museum of Mykonos 0, Agricultural Museum 0",
    "x": {}
@@ -82,7 +74,12 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The harbor square",
+    "Looking for Petros",
+    "Into the lanes",
+    "The three wells"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A maze of whitewashed lanes, blue shutters and bougainvillea."
@@ -108,7 +105,11 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The row of mills",
+    "Wind and wheat",
+    "Looking down"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The row of white windmills on the ridge over Little Venice."
@@ -134,7 +135,11 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "On the waterfront",
+    "Captains and pirates",
+    "Sunset row"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Captains' houses with balconies hanging right over the sea."
@@ -160,7 +165,11 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The white church",
+    "Five churches in one",
+    "By the castle gate"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A sculpted white church made of five chapels joined together."
