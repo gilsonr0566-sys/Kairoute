@@ -59,6 +59,13 @@
    }
   },
   {
+   "k": "NAME",
+   "t": "Souda Bay War Cemetery [day trip] {Q22919952 by name}: shown under its local name; English name \"Suda Bay War Cemetery\"",
+   "x": {
+    "id": "souda-far"
+   }
+  },
+  {
    "k": "LEN",
    "t": "Souda Bay War Cemetery [day trip] {Q22919952 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
@@ -84,7 +91,7 @@
   },
   {
    "k": "INFO",
-   "t": "6 sights, 2 day trips/towns; must-see: Venetian harbor and lighthouse, Old town lanes and Topanas; top by fame: Venetian harbor and lighthouse 0, Old town lanes and Topanas 0, Municipal Market (Agora) 0, Church of Saint Nicholas, Splantzia 0, Firkas fortress and Maritime Museum 0, Etz Hayyim Synagogue 0",
+   "t": "6 sights, 2 day trips/towns; must-see: Venetian harbor and lighthouse, Old town lanes and Topanas, Etz Hayyim Synagogue; top by fame: Etz Hayyim Synagogue 11, Venetian harbor and lighthouse 0, Old town lanes and Topanas 0, Municipal Market (Agora) 0, Church of Saint Nicholas, Splantzia 0, Firkas fortress and Maritime Museum 0",
    "x": {}
   },
   {
@@ -128,7 +135,7 @@
    "lng": 24.015,
    "minutes": 60,
    "category": "Old town",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": true,
    "fame": 0,
@@ -141,7 +148,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The fountain square",
+    "Topanas",
+    "Etz Hayyim Synagogue",
+    "Kastelli hill",
+    "Before you go"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A maze of Venetian lanes with flowers, cafés and leather shops."
@@ -193,7 +206,12 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The square",
+    "A Venetian church",
+    "The Sultan's mosque",
+    "A church again"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A church with both a bell tower and a minaret."
@@ -219,7 +237,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "Walls on walls",
+    "The siege of 1645",
+    "The flag of 1913",
+    "The Maritime Museum",
+    "The Minoan ship"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The harbor fortress where the Greek flag was first raised over Crete."
@@ -227,19 +252,23 @@
   {
    "id": "wv~etz-hayyim-synagogue",
    "name": "Etz Hayyim Synagogue",
-   "local": "",
+   "local": "Συναγωγή Ετζ Χαγίμ",
    "lat": 35.51595,
    "lng": 24.01683,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 11,
    "unesco": false,
    "heritage": false,
    "wd": "Q1231296",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -248,8 +277,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Until 1999 Etz Hayyim was a house of prayer that remained the sole Jewish monument on Crete after the destruction of Crete's Jewish community in 1944. Essential",
-   "wdByName": true
+   "summary": "Until 1999 Etz Hayyim was a house of prayer that remained the sole Jewish monument on Crete after the destruction of Crete's Jewish community in 1944. Essential"
   },
   {
    "id": "balos-far",
