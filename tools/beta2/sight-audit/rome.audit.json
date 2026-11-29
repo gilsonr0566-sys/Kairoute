@@ -16,34 +16,12 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Olympic Stadium: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q159884"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "The Vatican Museum: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q182955"
-   }
-  },
-  {
    "k": "LEN",
    "t": "Palatine Hill {Q200642 by name}: 30 min, but a art museum or gallery usually takes 45-240 min",
    "x": {
     "id": "wv~Q200642",
     "min": 30,
     "kind": "art museum or gallery"
-   }
-  },
-  {
-   "k": "NAME",
-   "t": "Palazzo del Quirinale {Q223079 by name}: local name; Wikidata's English name is \"Quirinal Palace\"",
-   "x": {
-    "id": "wv~Q223079",
-    "en": "Quirinal Palace"
    }
   },
   {
@@ -56,15 +34,8 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "The Celio: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q216104"
-   }
-  },
-  {
    "k": "LEN",
-   "t": "Terme di Caracalla {Q502098 by name}: 30 min, but a art museum or gallery usually takes 45-240 min",
+   "t": "Baths of Caracalla {Q502098 by name}: 30 min, but a art museum or gallery usually takes 45-240 min",
    "x": {
     "id": "wv~Q502098",
     "min": 30,
@@ -72,10 +43,12 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Vittorio Emanuele Monument: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "LEN",
+   "t": "Altare della Patria {Q506234 by name}: 30 min, but a art museum or gallery usually takes 45-240 min",
    "x": {
-    "id": "wv~Q506234"
+    "id": "wv~Q506234",
+    "min": 30,
+    "kind": "art museum or gallery"
    }
   },
   {
@@ -88,26 +61,12 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Chiesa del Gesù: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q719794"
-   }
-  },
-  {
    "k": "LEN",
-   "t": "Mausoleo di Augusto {Q770847 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "t": "Mausoleum of Augustus {Q770847 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
     "id": "wv~Q770847",
     "min": 30,
     "kind": "archaeological site or ancient city"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "The Spanish Steps: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q848072"
    }
   },
   {
@@ -185,10 +144,10 @@
   },
   {
    "k": "FAME",
-   "t": "#10 best known nearby, \"Arch of Constantine\" (49 Wikipedia languages, Q5786), is not offered",
+   "t": "#10 best known nearby, \"Arch of Constantine\" (50 Wikipedia languages, Q5786), is not offered",
    "x": {
     "wd": "Q5786",
-    "sl": 49
+    "sl": 50
    }
   },
   {
@@ -224,23 +183,8 @@
    }
   },
   {
-   "k": "FAME",
-   "t": "must-see \"Trevi Fountain\" is offered (Trevi Fountain) but not marked must-see",
-   "x": {
-    "want": "Trevi Fountain",
-    "id": "trevi"
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "must-see \"Vatican Museums|Sistine Chapel\" is not offered",
-   "x": {
-    "want": "Vatican Museums|Sistine Chapel"
-   }
-  },
-  {
    "k": "INFO",
-   "t": "30 sights, 1 day trips/towns; must-see: St Peter's Basilica, Colosseum and Roman Forum, Pantheon; top by fame: St Peter's Basilica 0, Colosseum and Roman Forum 0, Pantheon 0, Trevi Fountain 0, Piazza Navona 0, San Giovanni in Laterano 0, Palazzo della Cancelleria 0, Olympic Stadium 0",
+   "t": "30 sights, 1 day trips/towns; must-see: St Peter's Basilica, Colosseum and Roman Forum, Pantheon; top by fame: St Peter's Basilica 0, Colosseum and Roman Forum 0, Pantheon 0, Trevi Fountain 0, Piazza Navona 0, Archbasilica of St. John Lateran 0, Palazzo della Cancelleria 0, Stadio Olimpico 0",
    "x": {}
   },
   {
@@ -325,7 +269,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The porch",
+    "Under the dome",
+    "A temple becomes a church",
+    "Raphael's tomb",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A 1,900-year-old temple with a perfect dome, now a church.",
@@ -352,7 +302,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arriving",
+    "Reading the fountain",
+    "How it was built",
+    "The coin",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Rome's most famous baroque fountain.",
@@ -379,7 +335,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The stadium",
+    "The Fountain of the Four Rivers",
+    "Sant'Agnese in Agone",
+    "The two end fountains",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A baroque square built on an ancient stadium.",
@@ -387,7 +349,7 @@
   },
   {
    "id": "wv~Q84090",
-   "name": "San Giovanni in Laterano",
+   "name": "Archbasilica of St. John Lateran",
    "local": "",
    "lat": 41.885906,
    "lng": 12.506156,
@@ -441,7 +403,7 @@
   },
   {
    "id": "wv~Q159884",
-   "name": "Olympic Stadium",
+   "name": "Stadio Olimpico",
    "local": "",
    "lat": 41.933872,
    "lng": 12.454714,
@@ -453,7 +415,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q159884",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -463,11 +425,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The stadium is on the west bank of River Tiber, about three km directly north of the Vatican. It is part of a sports complex that was built for the 1960 Olympic"
+   "summary": "The stadium is on the west bank of River Tiber, about three km directly north of the Vatican. It is part of a sports complex that was built for the 1960 Olympic",
+   "wdByName": true
   },
   {
    "id": "wv~Q83425",
-   "name": "St. Peter's Square",
+   "name": "Saint Peter's Square",
    "local": "",
    "lat": 41.902222,
    "lng": 12.457265,
@@ -486,7 +449,14 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The square",
+    "The basilica and the Pietà",
+    "Under the dome",
+    "Peter's tomb",
+    "The Vatican Museums and the Sistine Chapel",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Most of the ''Piazza di San Pietro'' is actually an oval. There is a small, almost rectangular section immediately in front of the St Peter's and an opening to ",
@@ -494,7 +464,7 @@
   },
   {
    "id": "wv~Q182955",
-   "name": "The Vatican Museum",
+   "name": "Vatican Museums",
    "local": "",
    "lat": 41.90655,
    "lng": 12.45363,
@@ -506,7 +476,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q182955",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -516,7 +486,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "One of the greatest art galleries in the world, the museum is most famous for its spiral staircase, the Raphael Rooms and the exquisitely decorated Sistine Chap"
+   "summary": "One of the greatest art galleries in the world, the museum is most famous for its spiral staircase, the Raphael Rooms and the exquisitely decorated Sistine Chap",
+   "wdByName": true
   },
   {
    "id": "wv~Q200642",
@@ -547,7 +518,7 @@
   },
   {
    "id": "wv~Q186282",
-   "name": "Santa Maria Maggiore",
+   "name": "Basilica di Santa Maria Maggiore",
    "local": "",
    "lat": 41.8975,
    "lng": 12.498611,
@@ -601,7 +572,7 @@
   },
   {
    "id": "wv~Q223079",
-   "name": "Palazzo del Quirinale",
+   "name": "Quirinal Palace",
    "local": "",
    "lat": 41.9,
    "lng": 12.486903,
@@ -655,7 +626,7 @@
   },
   {
    "id": "wv~Q333906",
-   "name": "Musei Capitolini",
+   "name": "Capitoline Museums",
    "local": "",
    "lat": 41.893056,
    "lng": 12.4825,
@@ -682,7 +653,7 @@
   },
   {
    "id": "wv~Q216104",
-   "name": "The Celio",
+   "name": "Caelian Hill",
    "local": "",
    "lat": 41.883587,
    "lng": 12.494992,
@@ -694,7 +665,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q216104",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -704,11 +675,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The Celian Hill is one of the seven hills of Rome. You immediately see the church of San Gregorio Magno. On this site monks were trained before setting off as m"
+   "summary": "The Celian Hill is one of the seven hills of Rome. You immediately see the church of San Gregorio Magno. On this site monks were trained before setting off as m",
+   "wdByName": true
   },
   {
    "id": "wv~Q502098",
-   "name": "Terme di Caracalla",
+   "name": "Baths of Caracalla",
    "local": "",
    "lat": 41.88044,
    "lng": 12.49236,
@@ -735,7 +707,7 @@
   },
   {
    "id": "wv~Q506234",
-   "name": "Vittorio Emanuele Monument",
+   "name": "Altare della Patria",
    "local": "",
    "lat": 41.89501,
    "lng": 12.48289,
@@ -747,7 +719,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q506234",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -757,7 +729,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Built in honour of Victor Emmanuel, the first king of a unified Italy, this vast structure may appear to be solid white marble but actually contains many rooms "
+   "summary": "Built in honour of Victor Emmanuel, the first king of a unified Italy, this vast structure may appear to be solid white marble but actually contains many rooms ",
+   "wdByName": true
   },
   {
    "id": "wv~Q723887",
@@ -815,7 +788,7 @@
   },
   {
    "id": "wv~Q719794",
-   "name": "Chiesa del Gesù",
+   "name": "Church of the Gesù",
    "local": "",
    "lat": 41.895833,
    "lng": 12.479722,
@@ -827,7 +800,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q719794",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -837,7 +810,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "This is one of the two main Jesuit churches in Rome, the other being the nearby Sant'Ignazio. The interior is Mannerist art on steroids. Simply astounding."
+   "summary": "This is one of the two main Jesuit churches in Rome, the other being the nearby Sant'Ignazio. The interior is Mannerist art on steroids. Simply astounding.",
+   "wdByName": true
   },
   {
    "id": "wv~Q623612",
@@ -895,7 +869,7 @@
   },
   {
    "id": "wv~Q770847",
-   "name": "Mausoleo di Augusto",
+   "name": "Mausoleum of Augustus",
    "local": "",
    "lat": 41.90611,
    "lng": 12.47639,
@@ -922,7 +896,7 @@
   },
   {
    "id": "wv~Q848072",
-   "name": "The Spanish Steps",
+   "name": "Spanish Steps",
    "local": "",
    "lat": 41.90611,
    "lng": 12.48278,
@@ -934,7 +908,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q848072",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -944,7 +918,8 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A truly monumental stairway of 135 steps (similar to climbing eight flights of stairs), built with French funds between 1721 and 1725 in order to link the Bourb"
+   "summary": "A truly monumental stairway of 135 steps (similar to climbing eight flights of stairs), built with French funds between 1721 and 1725 in order to link the Bourb",
+   "wdByName": true
   },
   {
    "id": "wv~Q265384",
