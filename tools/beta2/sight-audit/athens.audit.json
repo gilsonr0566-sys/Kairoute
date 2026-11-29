@@ -2,8 +2,8 @@
  "name": "athens",
  "label": "Athens",
  "centre": {
-  "lat": 37.9729,
-  "lng": 23.7285
+  "lat": 37.9744,
+  "lng": 23.7298
  },
  "findings": [
   {
@@ -20,15 +20,6 @@
     "id": "monastiraki",
     "min": 45,
     "kind": "square"
-   }
-  },
-  {
-   "k": "LEN",
-   "t": "Theatre of Dionysus {Q1227044 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
-   "x": {
-    "id": "theatre-dionysus",
-    "min": 30,
-    "kind": "archaeological site or ancient city"
    }
   },
   {
@@ -84,52 +75,44 @@
    }
   },
   {
-   "k": "NAME",
-   "t": "Museum [day trip]: a bare name that says what, not which one",
+   "k": "LEN",
+   "t": "Delphi Theater [day trip] {Q10378966 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
-    "id": "delphi-far~Q636928"
+    "id": "delphi-far~Q10378966",
+    "min": 30,
+    "kind": "archaeological site or ancient city"
+   }
+  },
+  {
+   "k": "LEN",
+   "t": "Stadium of Delphi [day trip] {Q21705214 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "x": {
+    "id": "delphi-far~Q21705214",
+    "min": 30,
+    "kind": "archaeological site or ancient city"
    }
   },
   {
    "k": "NOID",
-   "t": "Museum [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "delphi-far~Q636928"
-   }
-  },
-  {
-   "k": "NAME",
-   "t": "Ancient Theater [day trip]: a bare name that says what, not which one",
-   "x": {
-    "id": "delphi-far~Q10378966"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Ancient Theater [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "delphi-far~Q10378966"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Temple of Apollo [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "delphi-far~Q10751359"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Delphi Stadium [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "delphi-far~Q21705214"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Sanctuary of Athena with the Tholos [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "t": "Local sight [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "delphi-far~Q19753400"
+   }
+  },
+  {
+   "k": "DUP",
+   "t": "Delphi ~ Delphi Theater (50 m apart, same words)",
+   "x": {
+    "a": "delphi-far",
+    "b": "delphi-far~Q10378966"
+   }
+  },
+  {
+   "k": "DUP",
+   "t": "Delphi ~ Temple of Apollo in Delphi (20 m apart, same words)",
+   "x": {
+    "a": "delphi-far",
+    "b": "delphi-far~Q10751359"
    }
   },
   {
@@ -138,14 +121,6 @@
    "x": {
     "id": "agora",
     "of": "monastiraki"
-   }
-  },
-  {
-   "k": "FOLD",
-   "t": "Theatre of Dionysus is part of Acropolis and Parthenon (Wikidata) but is a separate stop",
-   "x": {
-    "id": "theatre-dionysus",
-    "of": "acropolis"
    }
   },
   {
@@ -182,12 +157,12 @@
   },
   {
    "k": "INFO",
-   "t": "19 sights, 10 day trips/towns; must-see: Acropolis and Parthenon, Areopagus (Mars Hill), Acropolis Museum, Plaka and Anafiotika; top by fame: Acropolis and Parthenon 0, Areopagus (Mars Hill) 0, Acropolis Museum 0, Ancient Agora 0, Plaka and Anafiotika 0, Syntagma Square and the changing of the guard 0, Athens Cathedral and the Little Metropolis 0, Monastiraki and the flea market 0",
+   "t": "18 sights, 10 day trips/towns; must-see: Acropolis and Parthenon, Areopagus (Mars Hill), Acropolis Museum, Plaka and Anafiotika; top by fame: Acropolis and Parthenon 0, Areopagus (Mars Hill) 0, Acropolis Museum 0, Ancient Agora 0, Plaka and Anafiotika 0, Syntagma Square and the changing of the guard 0, Athens Cathedral and the Little Metropolis 0, Monastiraki and the flea market 0",
    "x": {}
   },
   {
    "k": "INFO",
-   "t": "day trips: Ancient Corinth, Temple of Poseidon at Sounion, Delphi, Corinth Canal, Acrocorinth, Museum, Ancient Theater, Temple of Apollo, Delphi Stadium, Sanctuary of Athena with the Tholos",
+   "t": "day trips: Ancient Corinth, Temple of Poseidon at Sounion, Delphi, Corinth Canal, Acrocorinth, Delphi Archaeological Museum, Delphi Theater, Temple of Apollo in Delphi, Stadium of Delphi, Local sight",
    "x": {}
   }
  ],
@@ -198,7 +173,7 @@
    "local": "",
    "lat": 37.9715,
    "lng": 23.7257,
-   "minutes": 120,
+   "minutes": 150,
    "category": "Ancient site",
    "kind": "touristy",
    "quick": false,
@@ -214,7 +189,9 @@
    "far": false,
    "travel": "",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Theatre of Dionysus"
+   ],
    "posDoubt": false,
    "summary": "The rock of Athens, crowned by the Parthenon, the most famous temple in the world.",
    "wdByName": true
@@ -494,33 +471,6 @@
    "wdByName": true
   },
   {
-   "id": "theatre-dionysus",
-   "name": "Theatre of Dionysus",
-   "local": "",
-   "lat": 37.9703,
-   "lng": 23.7278,
-   "minutes": 30,
-   "category": "Ancient theater",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q1227044",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "The birthplace of Western theater, on the south slope of the Acropolis.",
-   "wdByName": true
-  },
-  {
    "id": "promenade",
    "name": "Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou)",
    "local": "",
@@ -542,12 +492,10 @@
    "far": false,
    "travel": "",
    "parts": [
-    "Arrival",
-    "The gateway",
-    "The Parthenon",
-    "The Parthenon's other lives",
-    "The Erechtheion and the Maidens",
-    "Closing"
+    "The start of the walk",
+    "Who the street is named for",
+    "Along the slope",
+    "Toward Philopappos Hill"
    ],
    "merged": [],
    "posDoubt": false,
@@ -600,7 +548,10 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The church in the street",
+    "Reading the building"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "An 11th-century Byzantine church standing in the middle of Ermou, Athens' busiest shopping street.",
@@ -627,7 +578,12 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The Roman gate",
+    "The market square",
+    "The Tower of the Winds",
+    "The tower's later lives"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The Roman-era marketplace, with an ancient weather station and water clock.",
@@ -654,7 +610,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "The Mask of Agamemnon",
+    "The god from the sea",
+    "The Antikythera mechanism",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Greece's greatest museum of ancient art, from gold masks to the world's oldest computer.",
@@ -681,7 +643,10 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "The villa",
+    "Before you go in"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "Icons, mosaics and frescoes telling the story of Christianity in Greece."
@@ -707,7 +672,13 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Queen Amalia's garden",
+    "Inside the garden",
+    "The monkey's bite",
+    "The Zappeion",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "A shady royal garden behind Parliament, with ponds, ruins and quiet paths.",
@@ -734,7 +705,12 @@
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "On the hill",
+    "The Philopappos Monument",
+    "The Pnyx",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
    "summary": "The pine-covered hill facing the Acropolis, with the city's best sunset view."
@@ -876,7 +852,7 @@
   },
   {
    "id": "delphi-far~Q636928",
-   "name": "Museum",
+   "name": "Delphi Archaeological Museum",
    "local": "",
    "lat": 38.48024,
    "lng": 22.49969,
@@ -888,7 +864,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q636928",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -898,11 +874,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "delphi-far~Q10378966",
-   "name": "Ancient Theater",
+   "name": "Delphi Theater",
    "local": "",
    "lat": 38.48255,
    "lng": 22.50046,
@@ -914,7 +891,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q10378966",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -924,11 +901,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "delphi-far~Q10751359",
-   "name": "Temple of Apollo",
+   "name": "Temple of Apollo in Delphi",
    "local": "",
    "lat": 38.48229,
    "lng": 22.50118,
@@ -940,7 +918,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q10751359",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -950,11 +928,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "delphi-far~Q21705214",
-   "name": "Delphi Stadium",
+   "name": "Stadium of Delphi",
    "local": "",
    "lat": 38.48246,
    "lng": 22.49766,
@@ -966,7 +945,7 @@
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "",
+   "wd": "Q21705214",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -976,11 +955,12 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": ""
+   "summary": "",
+   "wdByName": true
   },
   {
    "id": "delphi-far~Q19753400",
-   "name": "Sanctuary of Athena with the Tholos",
+   "name": "Local sight",
    "local": "",
    "lat": 38.48015,
    "lng": 22.50791,
