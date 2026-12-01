@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium webkit
       - name: Screen rules, the app's own copy (falls back to the snapshot in this branch)
         run: |
           for b in claude/project-thread-xrdp7v claude/project-thread-fr0v6m; do

@@ -1,10 +1,107 @@
 {
- "run": "round8d-2026-11-24",
+ "run": "weekly-2026-12-01",
  "dayWait": 20000,
  "stopShots": false,
  "tickCheck": true,
  "answerGates": true,
  "trips": [
+  {
+   "name": "a01-istanbul",
+   "label": "Istanbul Thu+Fri stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Istanbul, Turkey",
+     "date": "2027-05-12",
+     "nights": 3,
+     "inAt": "15:00",
+     "homeAt": "13:00"
+    }
+   ]
+  },
+  {
+   "name": "a02-vienna",
+   "label": "Vienna Mon+Tue stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "14:00",
+     "homeAt": "12:00"
+    }
+   ]
+  },
+  {
+   "name": "a03-lisbon",
+   "label": "Lisbon Mon+Tue stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "13:00",
+     "homeAt": "11:30"
+    }
+   ]
+  },
+  {
+   "name": "a04-barcelona-call",
+   "label": "Barcelona Sunday cruise call",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Marseille, France",
+     "date": "2027-05-15",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-16",
+       "place": "Barcelona, Spain",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Marseille, France",
+     "endDate": "2027-05-17",
+     "off": "07:00"
+    }
+   ]
+  },
+  {
+   "name": "a05-edinburgh",
+   "label": "Edinburgh August stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Edinburgh, Scotland",
+     "date": "2027-08-09",
+     "nights": 3,
+     "inBy": "train",
+     "inAt": "14:20",
+     "homeBy": "train",
+     "homeAt": "10:00"
+    }
+   ]
+  },
+  {
+   "name": "a06-kyoto",
+   "label": "Kyoto April stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Kyoto, Japan",
+     "date": "2027-04-05",
+     "nights": 3,
+     "inBy": "train",
+     "inAt": "13:15",
+     "homeBy": "train",
+     "homeAt": "11:00"
+    }
+   ]
+  },
   {
    "name": "a07-southampton-lehavre",
    "label": "Southampton fly in, board next day, Le Havre for Paris Saturday call",
@@ -33,6 +130,37 @@
      "endDate": "2027-06-13",
      "off": "07:00",
      "homeAt": "14:00"
+    }
+   ]
+  },
+  {
+   "name": "a09-kotor-dubrovnik",
+   "label": "Kotor tender call and Dubrovnik call",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Venice, Italy",
+     "date": "2027-07-06",
+     "aboard": "16:00",
+     "inAt": "10:30",
+     "ports": [
+      {
+       "date": "2027-07-08",
+       "place": "Kotor, Montenegro",
+       "arrive": "08:00",
+       "aboard": "17:00",
+       "tender": true
+      },
+      {
+       "date": "2027-07-09",
+       "place": "Dubrovnik, Croatia",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Venice, Italy",
+     "endDate": "2027-07-11",
+     "off": "07:00"
     }
    ]
   },
@@ -103,6 +231,60 @@
    ]
   },
   {
+   "name": "a14-mykonos-santorini",
+   "label": "Mykonos evening tender call and Santorini tender call",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Piraeus (Athens), Greece",
+     "date": "2027-07-01",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-07-02",
+       "place": "Mykonos, Greece",
+       "arrive": "10:00",
+       "aboard": "23:00",
+       "tender": true
+      },
+      {
+       "date": "2027-07-03",
+       "place": "Santorini, Greece",
+       "arrive": "07:00",
+       "aboard": "18:00",
+       "tender": true
+      }
+     ],
+     "end": "Piraeus (Athens), Greece",
+     "endDate": "2027-07-04",
+     "off": "07:00"
+    }
+   ]
+  },
+  {
+   "name": "a15-pontadelgada",
+   "label": "Ponta Delgada call",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Lisbon, Portugal",
+     "date": "2027-04-18",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-04-20",
+       "place": "Ponta Delgada, Azores",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      }
+     ],
+     "end": "Lisbon, Portugal",
+     "endDate": "2027-04-22",
+     "off": "07:00"
+    }
+   ]
+  },
+  {
    "name": "a17-haifa",
    "label": "Jerusalem from Haifa, Saturday call",
    "legs": [
@@ -122,6 +304,97 @@
      "end": "Limassol, Cyprus",
      "endDate": "2027-05-16",
      "off": "07:00"
+    }
+   ]
+  },
+  {
+   "name": "a18-reykjavik",
+   "label": "Reykjavik January stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Reykjavik, Iceland",
+     "date": "2027-01-18",
+     "nights": 3,
+     "inAt": "15:30",
+     "homeAt": "16:00"
+    }
+   ]
+  },
+  {
+   "name": "a19-venice",
+   "label": "Venice Sat+Sun stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Venice, Italy",
+     "date": "2027-05-14",
+     "nights": 3,
+     "inBy": "train",
+     "inAt": "12:30",
+     "homeBy": "train",
+     "homeAt": "10:30"
+    }
+   ]
+  },
+  {
+   "name": "a20-dubai",
+   "label": "Dubai July stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Dubai, UAE",
+     "date": "2027-07-19",
+     "nights": 3,
+     "inAt": "06:00",
+     "homeAt": "23:00"
+    }
+   ]
+  },
+  {
+   "name": "a21-hamburg",
+   "label": "Hamburg Tue to Thu stay (Lubeck day trip)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Hamburg, Germany",
+     "date": "2027-05-10",
+     "nights": 4,
+     "inBy": "train",
+     "inAt": "13:00",
+     "homeBy": "train",
+     "homeAt": "12:00"
+    }
+   ]
+  },
+  {
+   "name": "c01-bahamas",
+   "label": "Bahamas cruise field-test trip",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-01-11",
+     "aboard": "15:30",
+     "inAt": "11:25",
+     "ship": "Wonder of the Seas",
+     "ports": [
+      {
+       "date": "2027-01-13",
+       "place": "Nassau, Bahamas",
+       "arrive": "08:30",
+       "aboard": "16:30"
+      },
+      {
+       "date": "2027-01-14",
+       "place": "Perfect Day at CocoCay, Bahamas",
+       "arrive": "07:30",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-01-15",
+     "off": "06:00"
     }
    ]
   },
@@ -272,6 +545,20 @@
    ]
   },
   {
+   "name": "d08-capetown",
+   "label": "Cape Town stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Cape Town, South Africa",
+     "date": "2027-02-15",
+     "nights": 3,
+     "inAt": "10:00",
+     "homeAt": "19:00"
+    }
+   ]
+  },
+  {
    "name": "d09-buenosaires",
    "label": "Buenos Aires stay",
    "legs": [
@@ -328,6 +615,36 @@
      "inAt": "10:30",
      "homeBy": "train",
      "homeAt": "16:00"
+    }
+   ]
+  },
+  {
+   "name": "d13-cozumel-cartagena",
+   "label": "Cozumel and Cartagena calls",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-03-01",
+     "aboard": "15:30",
+     "ports": [
+      {
+       "date": "2027-03-03",
+       "place": "Cozumel, Mexico",
+       "arrive": "07:00",
+       "aboard": "16:00"
+      },
+      {
+       "date": "2027-03-05",
+       "place": "Cartagena, Colombia",
+       "arrive": "08:00",
+       "aboard": "15:00"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-03-08",
+     "off": "07:00",
+     "homeAt": "13:30"
     }
    ]
   },
@@ -451,6 +768,29 @@
    ]
   },
   {
+   "name": "d18-aqaba-petra",
+   "label": "Aqaba for Petra",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Piraeus (Athens), Greece",
+     "date": "2027-10-10",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-10-13",
+       "place": "Aqaba (Petra), Jordan",
+       "arrive": "07:00",
+       "aboard": "19:00"
+      }
+     ],
+     "end": "Piraeus (Athens), Greece",
+     "endDate": "2027-10-16",
+     "off": "07:00"
+    }
+   ]
+  },
+  {
    "name": "d19-honolulu",
    "label": "Honolulu stay",
    "legs": [
@@ -463,6 +803,654 @@
      "homeAt": "22:00"
     }
    ]
+  },
+  {
+   "name": "b01-greece",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Athens, Greece",
+     "date": "2027-06-30",
+     "nights": 4,
+     "inAt": "10:30"
+    },
+    {
+     "k": "cruise",
+     "board": "Piraeus (Athens), Greece",
+     "ship": "Sun Princess",
+     "date": "2027-07-04",
+     "aboard": "18:30",
+     "ports": [
+      {
+       "date": "2027-07-05",
+       "place": "Heraklion, Crete",
+       "arrive": "07:00",
+       "aboard": "16:30"
+      },
+      {
+       "date": "2027-07-06",
+       "place": "Kusadasi (Ephesus), Turkey",
+       "arrive": "09:00",
+       "aboard": "18:30"
+      },
+      {
+       "date": "2027-07-07",
+       "place": "Santorini, Greece",
+       "arrive": "07:00",
+       "aboard": "20:30",
+       "tender": true
+      },
+      {
+       "date": "2027-07-08",
+       "place": "Mykonos, Greece",
+       "arrive": "08:00",
+       "aboard": "20:30"
+      },
+      {
+       "date": "2027-07-09",
+       "place": "Chania, Crete",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-07-11",
+       "place": "Messina, Sicily",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-07-12",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:30"
+      },
+      {
+       "date": "2027-07-13",
+       "place": "Civitavecchia (Rome), Italy",
+       "arrive": "07:00",
+       "aboard": "20:30"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-07-15",
+     "off": "07:00"
+    },
+    {
+     "k": "stay",
+     "place": "Barcelona, Spain",
+     "nights": 3
+    },
+    {
+     "k": "stay",
+     "place": "Madrid, Spain",
+     "nights": 2,
+     "inBy": "train",
+     "leaveAt": "13:00",
+     "inAt": "15:45",
+     "homeAt": "16:00"
+    }
+   ]
+  },
+  {
+   "name": "b02-notfound-caribbean",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-03-01",
+     "aboard": "15:30",
+     "inAt": "09:00",
+     "ports": [
+      {
+       "date": "2027-03-02",
+       "place": "CocoCay, Bahamas",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      },
+      {
+       "date": "2027-03-03",
+       "place": "Half Moon Cay",
+       "arrive": "08:00",
+       "aboard": "16:00",
+       "tender": true
+      },
+      {
+       "date": "2027-03-05",
+       "place": "Cozumel",
+       "arrive": "07:00",
+       "aboard": "16:00"
+      },
+      {
+       "date": "2027-03-07",
+       "place": "Cartagena, Colombia",
+       "arrive": "08:00",
+       "aboard": "15:00"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-03-10",
+     "off": "07:00"
+    }
+   ]
+  },
+  {
+   "name": "b03-notfound-europe",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Southampton",
+     "date": "2027-06-11",
+     "aboard": "16:00",
+     "inBy": "train",
+     "inAt": "12:00",
+     "ports": [
+      {
+       "date": "2027-06-12",
+       "place": "Le Havre, France",
+       "arrive": "07:00",
+       "aboard": "19:00"
+      },
+      {
+       "date": "2027-06-13",
+       "place": "Zeebrugge, Belgium",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      },
+      {
+       "date": "2027-06-15",
+       "place": "Bergen, Norway",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      },
+      {
+       "date": "2027-06-19",
+       "place": "Ponta Delgada, Portugal",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      },
+      {
+       "date": "2027-06-23",
+       "place": "Kotor, Montenegro",
+       "arrive": "08:00",
+       "aboard": "17:00",
+       "tender": true
+      },
+      {
+       "date": "2027-06-24",
+       "place": "Limassol, Cyprus",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Southampton",
+     "endDate": "2027-06-30",
+     "off": "07:00"
+    }
+   ]
+  },
+  {
+   "name": "b04-notfound-cities",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Paris",
+     "date": "2027-05-20",
+     "nights": 1,
+     "inBy": "train",
+     "inAt": "12:47"
+    },
+    {
+     "k": "stay",
+     "place": "Florence",
+     "nights": 1,
+     "inBy": "train",
+     "leaveAt": "09:00",
+     "inAt": "16:00"
+    },
+    {
+     "k": "stay",
+     "place": "Buenos Aires",
+     "nights": 1,
+     "inAt": "09:00",
+     "leaveAt": "20:00",
+     "homeAt": "22:00"
+    }
+   ]
+  },
+  {
+   "name": "e01-vienna-actions",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "14:00",
+     "homeAt": "12:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-ticks-vs-plan",
+     "js": "(async()=>{const t=await __T.ticks(1);window.__kairouteAt(1,'plan');await __T.sleep(5000);return {on:t.filter(x=>x.on).map(x=>x.n),total:t.length}})()"
+    },
+    {
+     "name": "2-untick-one",
+     "js": "__T.tap(1,false,1)"
+    },
+    {
+     "name": "3-tick-one-more",
+     "js": "__T.tap(1,true,1)"
+    },
+    {
+     "name": "4-tick-six-more",
+     "js": "__T.tap(1,true,6)"
+    },
+    {
+     "name": "5-fit-in-one",
+     "js": "__T.fit(1)"
+    },
+    {
+     "name": "6-switch-a-ride",
+     "js": "__T.press(1,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle).* · /)"
+    },
+    {
+     "name": "7-change-lunch",
+     "js": "__T.press(1,/^Change lunch$/)"
+    },
+    {
+     "name": "8-shorter-day",
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(2000);window.__kairouteSetHours(4);await __T.sleep(6000);return 'hours 4'})()"
+    },
+    {
+     "name": "8b-shorten-anyway",
+     "js": "__T.act(1,'cutok')"
+    },
+    {
+     "name": "9-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(6000);return 'reloaded'})()"
+    },
+    {
+     "name": "10-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "e02-barcelona-port-actions",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Marseille, France",
+     "date": "2027-05-15",
+     "aboard": "17:00",
+     "inAt": "09:00",
+     "ports": [
+      {
+       "date": "2027-05-16",
+       "place": "Barcelona, Spain",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Marseille, France",
+     "endDate": "2027-05-17",
+     "off": "07:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-ticks-vs-plan",
+     "js": "(async()=>{const t=await __T.ticks(2);window.__kairouteAt(2,'plan');await __T.sleep(5000);return {on:t.filter(x=>x.on).map(x=>x.n),total:t.length}})()"
+    },
+    {
+     "name": "2-untick-one",
+     "js": "__T.tap(2,false,1)"
+    },
+    {
+     "name": "3-tick-one-more",
+     "js": "__T.tap(2,true,1)"
+    },
+    {
+     "name": "4-tick-six-more",
+     "js": "__T.tap(2,true,6)"
+    },
+    {
+     "name": "5-fit-in-one",
+     "js": "__T.fit(2)"
+    },
+    {
+     "name": "6-switch-a-ride",
+     "js": "__T.press(2,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle).* · /)"
+    },
+    {
+     "name": "7-change-lunch",
+     "js": "__T.press(2,/^Change lunch$/)"
+    },
+    {
+     "name": "8-shorter-day",
+     "js": "(async()=>{window.__kairouteAt(2,'plan');await __T.sleep(2000);window.__kairouteSetHours(4);await __T.sleep(6000);return 'hours 4'})()"
+    },
+    {
+     "name": "8b-shorten-anyway",
+     "js": "__T.act(2,'cutok')"
+    },
+    {
+     "name": "9-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt(2,'plan');await __T.sleep(6000);return 'reloaded'})()"
+    },
+    {
+     "name": "10-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt(2,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "e03-edinburgh-actions",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Edinburgh, Scotland",
+     "date": "2027-08-09",
+     "nights": 3,
+     "inBy": "train",
+     "inAt": "14:20",
+     "homeBy": "train",
+     "homeAt": "10:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-ticks-vs-plan",
+     "js": "(async()=>{const t=await __T.ticks(1);window.__kairouteAt(1,'plan');await __T.sleep(5000);return {on:t.filter(x=>x.on).map(x=>x.n),total:t.length}})()"
+    },
+    {
+     "name": "2-untick-one",
+     "js": "__T.tap(1,false,1)"
+    },
+    {
+     "name": "3-tick-one-more",
+     "js": "__T.tap(1,true,1)"
+    },
+    {
+     "name": "4-tick-six-more",
+     "js": "__T.tap(1,true,6)"
+    },
+    {
+     "name": "5-fit-in-one",
+     "js": "__T.fit(1)"
+    },
+    {
+     "name": "6-switch-a-ride",
+     "js": "__T.press(1,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle).* · /)"
+    },
+    {
+     "name": "7-change-lunch",
+     "js": "__T.press(1,/^Change lunch$/)"
+    },
+    {
+     "name": "8-shorter-day",
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(2000);window.__kairouteSetHours(4);await __T.sleep(6000);return 'hours 4'})()"
+    },
+    {
+     "name": "8b-shorten-anyway",
+     "js": "__T.act(1,'cutok')"
+    },
+    {
+     "name": "9-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(6000);return 'reloaded'})()"
+    },
+    {
+     "name": "10-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "e04-nassau-port-actions",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-01-11",
+     "aboard": "15:30",
+     "inAt": "09:00",
+     "ports": [
+      {
+       "date": "2027-01-13",
+       "place": "Nassau, Bahamas",
+       "arrive": "08:30",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-01-15",
+     "off": "06:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-ticks-vs-plan",
+     "js": "(async()=>{const t=await __T.ticks(3);window.__kairouteAt(3,'plan');await __T.sleep(5000);return {on:t.filter(x=>x.on).map(x=>x.n),total:t.length}})()"
+    },
+    {
+     "name": "2-untick-one",
+     "js": "__T.tap(3,false,1)"
+    },
+    {
+     "name": "3-tick-one-more",
+     "js": "__T.tap(3,true,1)"
+    },
+    {
+     "name": "4-tick-six-more",
+     "js": "__T.tap(3,true,6)"
+    },
+    {
+     "name": "5-fit-in-one",
+     "js": "__T.fit(3)"
+    },
+    {
+     "name": "6-switch-a-ride",
+     "js": "__T.press(3,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle).* · /)"
+    },
+    {
+     "name": "7-change-lunch",
+     "js": "__T.press(3,/^Change lunch$/)"
+    },
+    {
+     "name": "8-shorter-day",
+     "js": "(async()=>{window.__kairouteAt(3,'plan');await __T.sleep(2000);window.__kairouteSetHours(4);await __T.sleep(6000);return 'hours 4'})()"
+    },
+    {
+     "name": "8b-shorten-anyway",
+     "js": "__T.act(3,'cutok')"
+    },
+    {
+     "name": "9-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt(3,'plan');await __T.sleep(6000);return 'reloaded'})()"
+    },
+    {
+     "name": "10-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt(3,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "f01-dubrovnik-naples",
+   "label": "Dubrovnik (Lokrum) and Naples (Capri) ship days",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Venice, Italy",
+     "date": "2027-07-06",
+     "aboard": "16:00",
+     "inAt": "10:30",
+     "ports": [
+      {
+       "date": "2027-07-08",
+       "place": "Dubrovnik, Croatia",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-07-10",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Venice, Italy",
+     "endDate": "2027-07-12",
+     "off": "07:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "nap-1-fit-capri-as-is",
+     "js": "__T.fitName(5,'Capri')"
+    },
+    {
+     "name": "nap-2-untick-all",
+     "js": "__T.tap(5,false,25)"
+    },
+    {
+     "name": "nap-3-fit-capri-alone",
+     "js": "(async()=>{window.__kairouteAt(5,'sites');await __T.sleep(12000);let r=await __T.fitName(5,'Capri');if(!r.found){await __T.sleep(20000);r=await __T.fitName(5,'Capri')}return r})()"
+    },
+    {
+     "name": "nap-4-basis",
+     "js": "__T.basis(5)"
+    },
+    {
+     "name": "nap-5-plan",
+     "js": "(async()=>{window.__kairouteAt(5,'plan');await __T.sleep(15000);return __T.planText(12000)})()"
+    },
+    {
+     "name": "dbv-1-pier-gruz",
+     "js": "__T.pier(3,'Gruž')"
+    },
+    {
+     "name": "dbv-1b-ticks-after-pier",
+     "js": "(async()=>{const a=await __T.ticks(3);await __T.sleep(12000);const b=[...document.querySelectorAll('input[data-site]')].map(c=>({n:(c.getAttribute('aria-label')||'').replace(/^Pick /,''),on:c.checked}));const page=__T.planText(1500);window.__kairouteAt(3,'plan');await __T.sleep(8000);const plan=__T.planText(4000);return {t:new Date().toISOString(),onAt3s:a.filter(x=>x.on).map(x=>x.n),onAt15s:b.filter(x=>x.on).map(x=>x.n),total:b.length,page,planSights:(plan.match(/\\n(\\d+)\\nsights?\\n/)||[])[1]||null}})()"
+    },
+    {
+     "name": "dbv-2-lokrum",
+     "js": "(async()=>{const t=await __T.ticks(3);const was=t.filter(x=>x.on).map(x=>x.n);const has=t.find(x=>/Lokrum/i.test(x.n));if(!has)return {inList:false,was,fit:await __T.fitName(3,'Lokrum')};if(has.on)return {inList:true,alreadyOn:true,was};const c=[...document.querySelectorAll('input[data-site]')].find(x=>/Lokrum/i.test(x.getAttribute('aria-label')||''));c.click();await __T.sleep(3000);const box=(document.querySelector('.fitbox')||{}).innerText||null;const t2=await __T.ticks(3);return {inList:true,alreadyOn:false,was,box,on:t2.filter(x=>x.on).map(x=>x.n)}})()"
+    },
+    {
+     "name": "dbv-3-plan",
+     "js": "(async()=>{window.__kairouteAt(3,'plan');await __T.sleep(15000);return __T.planText(12000)})()"
+    },
+    {
+     "name": "dbv-4-basis",
+     "js": "__T.basis(3)"
+    }
+   ]
+  },
+  {
+   "name": "r01-naples-pompeii-sorrento-1800",
+   "label": "Naples ship day with Pompeii and Sorrento",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Civitavecchia (Rome), Italy",
+     "date": "2027-07-10",
+     "aboard": "17:00",
+     "inAt": "10:30",
+     "ports": [
+      {
+       "date": "2027-07-11",
+       "place": "Messina, Italy",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-07-12",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Civitavecchia (Rome), Italy",
+     "endDate": "2027-07-13",
+     "off": "07:00"
+    }
+   ],
+   "onlyDays": [
+    2,
+    3
+   ],
+   "steps": [
+    {
+     "name": "1-untick-all",
+     "js": "__T.tap(3,false,25)"
+    },
+    {
+     "name": "2-add-pompeii",
+     "js": "__T.addByName(3,'Pompeii')"
+    },
+    {
+     "name": "3-add-sorrento",
+     "js": "__T.addByName(3,'Sorrento')"
+    },
+    {
+     "name": "4-plan",
+     "js": "(async()=>{window.__kairouteAt(3,'plan');await __T.sleep(60000);return __T.planText(14000)})()"
+    },
+    {
+     "name": "5-basis",
+     "js": "__T.basis(3)"
+    },
+    {
+     "name": "6-plan-3min",
+     "js": "(async()=>{await __T.sleep(120000);window.__kairouteAt(3,'plan');await __T.sleep(5000);return __T.planText(14000)})()"
+    }
+   ]
+  },
+  {
+   "name": "g01-group-naples",
+   "label": "Group trip, Naples ship day",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Venice, Italy",
+     "date": "2027-07-06",
+     "aboard": "16:00",
+     "inAt": "10:30",
+     "ports": [
+      {
+       "date": "2027-07-08",
+       "place": "Dubrovnik, Croatia",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-07-10",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Venice, Italy",
+     "endDate": "2027-07-12",
+     "off": "07:00"
+    }
+   ],
+   "onlyDays": [
+    5
+   ],
+   "steps": [],
+   "group": {
+    "day": 5
+   }
   },
   {
    "name": "h01-prague-late-early",
@@ -520,6 +1508,61 @@
    ]
   },
   {
+   "name": "h02-athens-midnight",
+   "label": "Athens, flight lands near midnight",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Athens, Greece",
+     "nights": 2,
+     "date": "2027-09-14",
+     "inAt": "23:10",
+     "homeAt": "07:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "tz": "Europe/Athens"
+  },
+  {
    "name": "h08-dublin-one-night",
    "label": "Dublin, one short night",
    "legs": [
@@ -572,6 +1615,61 @@
      "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
+  },
+  {
+   "name": "h12-bangkok",
+   "label": "Bangkok",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Bangkok, Thailand",
+     "nights": 3,
+     "date": "2027-11-10",
+     "inAt": "06:00",
+     "homeAt": "23:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "tz": "Asia/Bangkok"
   },
   {
    "name": "h17-salzburg-hallstatt-vienna",
@@ -645,6 +1743,60 @@
    ]
   },
   {
+   "name": "h18-krakow",
+   "label": "Krakow",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Krakow, Poland",
+     "nights": 3,
+     "date": "2027-05-24",
+     "inAt": "12:00",
+     "homeAt": "14:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
    "name": "h24-zurich-no-day",
    "label": "Zurich, in at 20:00 and out at 08:00",
    "legs": [
@@ -655,6 +1807,89 @@
      "date": "2027-03-03",
      "inAt": "20:00",
      "homeAt": "08:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "h30-west-med-half-day",
+   "label": "West Mediterranean with a half-day call",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-09",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      },
+      {
+       "date": "2027-05-10",
+       "place": "Marseille, France",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-05-11",
+       "place": "Genoa, Italy",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-05-12",
+       "place": "Civitavecchia (Rome), Italy",
+       "arrive": "07:00",
+       "aboard": "13:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-14",
+     "off": "07:00",
+     "inAt": "11:00",
+     "homeAt": "12:30"
     }
    ],
    "steps": [
@@ -856,6 +2091,580 @@
    "tz": "Asia/Tokyo"
   },
   {
+   "name": "h44-tight-flight-home",
+   "label": "Off the ship at 7, flight at 9:30",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Fort Lauderdale, Florida",
+     "date": "2027-03-06",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-03-08",
+       "place": "Cozumel, Mexico",
+       "arrive": "10:00",
+       "aboard": "19:00"
+      },
+      {
+       "date": "2027-03-09",
+       "place": "George Town, Grand Cayman",
+       "arrive": "07:00",
+       "aboard": "15:00",
+       "tender": true
+      }
+     ],
+     "end": "Fort Lauderdale, Florida",
+     "endDate": "2027-03-11",
+     "off": "07:00",
+     "inAt": "10:00",
+     "homeAt": "09:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "tz": "America/New_York"
+  },
+  {
+   "name": "w01-lisbon-flight-0545",
+   "label": "Lisbon, flight home 05:45",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "nights": 2,
+     "date": "2027-05-11",
+     "inAt": "13:00",
+     "homeAt": "05:45"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w02-lisbon-flight-0730",
+   "label": "Lisbon, flight home 07:30",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "nights": 2,
+     "date": "2027-05-11",
+     "inAt": "13:00",
+     "homeAt": "07:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w03-lisbon-flight-0900",
+   "label": "Lisbon, flight home 09:00",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "nights": 2,
+     "date": "2027-05-11",
+     "inAt": "13:00",
+     "homeAt": "09:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w07-vienna-train-0610",
+   "label": "Vienna, train home 06:10",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2027-09-07",
+     "inBy": "train",
+     "inAt": "12:00",
+     "homeBy": "train",
+     "homeAt": "06:10"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w08-vienna-train-0800",
+   "label": "Vienna, train home 08:00",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2027-09-07",
+     "inBy": "train",
+     "inAt": "12:00",
+     "homeBy": "train",
+     "homeAt": "08:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w09-vienna-train-0930",
+   "label": "Vienna, train home 09:30",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2027-09-07",
+     "inBy": "train",
+     "inAt": "12:00",
+     "homeBy": "train",
+     "homeAt": "09:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w11-barcelona-arrive-1900",
+   "label": "Barcelona, arriving 19:00",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Barcelona, Spain",
+     "nights": 2,
+     "date": "2027-10-05",
+     "inAt": "19:00",
+     "homeAt": "17:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w15-barcelona-arrive-0040",
+   "label": "Barcelona, arriving 00:40",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Barcelona, Spain",
+     "nights": 2,
+     "date": "2027-10-05",
+     "inAt": "00:40",
+     "homeAt": "17:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "w17-two-city-train-0630",
+   "label": "Florence to Venice, train 06:30",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Florence, Italy",
+     "nights": 2,
+     "date": "2027-04-13",
+     "inBy": "train",
+     "inAt": "12:00"
+    },
+    {
+     "k": "stay",
+     "place": "Venice, Italy",
+     "nights": 2,
+     "inBy": "train",
+     "leaveAt": "06:30",
+     "inAt": "08:30",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
    "name": "w20-alaska-evening",
    "label": "Alaska, evening calls",
    "legs": [
@@ -1008,6 +2817,511 @@
    ]
   },
   {
+   "name": "w22-alaska-short",
+   "label": "Alaska, two-hour calls",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Vancouver, Canada",
+     "date": "2027-07-10",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-07-12",
+       "place": "Ketchikan, Alaska",
+       "arrive": "12:00",
+       "aboard": "14:00"
+      },
+      {
+       "date": "2027-07-13",
+       "place": "Juneau, Alaska",
+       "arrive": "13:00",
+       "aboard": "15:00"
+      },
+      {
+       "date": "2027-07-16",
+       "place": "Victoria, British Columbia",
+       "arrive": "14:00",
+       "aboard": "16:00"
+      }
+     ],
+     "end": "Vancouver, Canada",
+     "endDate": "2027-07-17",
+     "off": "07:00",
+     "homeAt": "10:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "n20-cruise-end-flight-0900",
+   "label": "Cruise ends 7:00 am, flight 09:00",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-02-01",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-02-03",
+       "place": "Cozumel, Mexico",
+       "arrive": "08:00",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-02-05",
+     "off": "07:00",
+     "homeAt": "09:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "n21-cruise-end-flight-1100",
+   "label": "Cruise ends 7:00 am, flight 11:00",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-02-02",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-02-04",
+       "place": "Cozumel, Mexico",
+       "arrive": "08:00",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-02-06",
+     "off": "07:00",
+     "homeAt": "11:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "n22-cruise-end-flight-1300",
+   "label": "Cruise ends 7:00 am, flight 13:00",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-02-03",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-02-05",
+       "place": "Cozumel, Mexico",
+       "arrive": "08:00",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-02-07",
+     "off": "07:00",
+     "homeAt": "13:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "n23-cruise-end-flight-1530",
+   "label": "Cruise ends 7:00 am, flight 15:30",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-02-04",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-02-06",
+       "place": "Cozumel, Mexico",
+       "arrive": "08:00",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-02-08",
+     "off": "07:00",
+     "homeAt": "15:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "n31-south-pacific",
+   "label": "Noumea, Lifou, Port Vila",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Sydney, Australia",
+     "date": "2027-10-02",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-10-05",
+       "place": "Noumea, New Caledonia",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      },
+      {
+       "date": "2027-10-06",
+       "place": "Lifou, New Caledonia",
+       "arrive": "08:00",
+       "aboard": "16:00"
+      },
+      {
+       "date": "2027-10-07",
+       "place": "Port Vila, Vanuatu",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      }
+     ],
+     "end": "Sydney, Australia",
+     "endDate": "2027-10-11",
+     "off": "07:00",
+     "homeAt": "12:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "n33-hawaii",
+   "label": "Hilo, Kona, Nawiliwili",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Honolulu, Hawaii",
+     "date": "2027-03-06",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-03-08",
+       "place": "Hilo, Hawaii",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-03-09",
+       "place": "Kailua-Kona, Hawaii",
+       "arrive": "07:00",
+       "aboard": "16:30"
+      },
+      {
+       "date": "2027-03-11",
+       "place": "Nawiliwili, Kauai",
+       "arrive": "08:00",
+       "aboard": "13:30"
+      }
+     ],
+     "end": "Honolulu, Hawaii",
+     "endDate": "2027-03-13",
+     "off": "07:00",
+     "homeAt": "12:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "g02-group-lisbon",
+   "label": "Group trip, Lisbon stay",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "nights": 2,
+     "date": "2027-05-18",
+     "inAt": "11:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "onlyDays": [
+    5
+   ],
+   "steps": [],
+   "group": {
+    "day": 1
+   }
+  },
+  {
    "name": "c01-ljubljana",
    "label": "Ljubljana, Slovenia, never opened",
    "legs": [
@@ -1128,18 +3442,16 @@
    ]
   },
   {
-   "name": "c05-bergen",
-   "label": "Bergen, Norway, never opened",
+   "name": "x01-rome-flight-0030",
+   "label": "Rome, flight home 00:30",
    "legs": [
     {
      "k": "stay",
-     "place": "Bergen, Norway",
+     "place": "Rome, Italy",
      "nights": 2,
-     "date": "2027-08-14",
-     "inBy": "train",
-     "inAt": "11:00",
-     "homeBy": "train",
-     "homeAt": "17:00"
+     "date": "2027-05-04",
+     "inAt": "12:00",
+     "homeAt": "00:30"
     }
    ],
    "steps": [
@@ -1154,22 +3466,46 @@
     {
      "name": "3-fit-in-one",
      "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
   },
   {
-   "name": "c06-santiago",
-   "label": "Santiago, Chile, never opened",
+   "name": "x02-rome-flight-0215",
+   "label": "Rome, flight home 02:15",
    "legs": [
     {
      "k": "stay",
-     "place": "Santiago, Chile",
+     "place": "Rome, Italy",
      "nights": 2,
-     "date": "2027-08-15",
-     "inBy": "train",
-     "inAt": "11:00",
-     "homeBy": "train",
-     "homeAt": "17:00"
+     "date": "2027-05-04",
+     "inAt": "12:00",
+     "homeAt": "02:15"
     }
    ],
    "steps": [
@@ -1184,22 +3520,46 @@
     {
      "name": "3-fit-in-one",
      "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
   },
   {
-   "name": "c07-savannah",
-   "label": "Savannah, Georgia, never opened",
+   "name": "x03-rome-flight-0340",
+   "label": "Rome, flight home 03:40",
    "legs": [
     {
      "k": "stay",
-     "place": "Savannah, Georgia",
+     "place": "Rome, Italy",
      "nights": 2,
-     "date": "2027-08-16",
-     "inBy": "train",
-     "inAt": "11:00",
-     "homeBy": "train",
-     "homeAt": "17:00"
+     "date": "2027-05-04",
+     "inAt": "12:00",
+     "homeAt": "03:40"
     }
    ],
    "steps": [
@@ -1214,22 +3574,46 @@
     {
      "name": "3-fit-in-one",
      "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
   },
   {
-   "name": "c08-riga",
-   "label": "Riga, Latvia, never opened",
+   "name": "x04-rome-flight-0455",
+   "label": "Rome, flight home 04:55",
    "legs": [
     {
      "k": "stay",
-     "place": "Riga, Latvia",
+     "place": "Rome, Italy",
      "nights": 2,
-     "date": "2027-08-17",
-     "inBy": "train",
-     "inAt": "11:00",
-     "homeBy": "train",
-     "homeAt": "17:00"
+     "date": "2027-05-04",
+     "inAt": "12:00",
+     "homeAt": "04:55"
     }
    ],
    "steps": [
@@ -1244,22 +3628,46 @@
     {
      "name": "3-fit-in-one",
      "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
   },
   {
-   "name": "c09-fes",
-   "label": "Fes, Morocco, never opened",
+   "name": "x05-rome-flight-0505",
+   "label": "Rome, flight home 05:05",
    "legs": [
     {
      "k": "stay",
-     "place": "Fes, Morocco",
+     "place": "Rome, Italy",
      "nights": 2,
-     "date": "2027-08-18",
-     "inBy": "train",
-     "inAt": "11:00",
-     "homeBy": "train",
-     "homeAt": "17:00"
+     "date": "2027-05-04",
+     "inAt": "12:00",
+     "homeAt": "05:05"
     }
    ],
    "steps": [
@@ -1274,21 +3682,213 @@
     {
      "name": "3-fit-in-one",
      "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
   },
   {
-   "name": "c10-hoi-an",
-   "label": "Hoi An, Vietnam, never opened",
+   "name": "x06-munich-train-0020",
+   "label": "Munich, train home 00:20",
    "legs": [
     {
      "k": "stay",
-     "place": "Hoi An, Vietnam",
+     "place": "Munich, Germany",
      "nights": 2,
-     "date": "2027-08-19",
+     "date": "2027-09-21",
      "inBy": "train",
-     "inAt": "11:00",
+     "inAt": "12:00",
      "homeBy": "train",
+     "homeAt": "00:20"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "x07-munich-train-0310",
+   "label": "Munich, train home 03:10",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Munich, Germany",
+     "nights": 2,
+     "date": "2027-09-21",
+     "inBy": "train",
+     "inAt": "12:00",
+     "homeBy": "train",
+     "homeAt": "03:10"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "x08-munich-train-0450",
+   "label": "Munich, train home 04:50",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Munich, Germany",
+     "nights": 2,
+     "date": "2027-09-21",
+     "inBy": "train",
+     "inAt": "12:00",
+     "homeBy": "train",
+     "homeAt": "04:50"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m01-time-2500",
+   "label": "Vienna, arrival typed 25:00",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2027-06-01",
+     "inAt": "25:00",
      "homeAt": "17:00"
     }
    ],
@@ -1304,8 +3904,1480 @@
     {
      "name": "3-fit-in-one",
      "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
     }
    ]
+  },
+  {
+   "name": "m02-zero-nights",
+   "label": "Vienna, 0 nights",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 0,
+     "date": "2027-06-01",
+     "inAt": "10:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m03-leave-before-arrive",
+   "label": "Vienna, 0 nights, leaves before it arrives",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 0,
+     "date": "2027-06-01",
+     "inAt": "15:00",
+     "homeAt": "09:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m04-past-date",
+   "label": "Vienna, date in 2020",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2020-06-01",
+     "inAt": "10:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m05-far-date",
+   "label": "Vienna, date in 2035",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2035-06-01",
+     "inAt": "10:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m06-feb-30",
+   "label": "Vienna, Feb 30",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 2,
+     "date": "2027-02-30",
+     "inAt": "10:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m07-odd-place",
+   "label": "A place that is not a place",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Qwertyuiop, Nowhere",
+     "nights": 2,
+     "date": "2027-06-01",
+     "inAt": "10:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m08-long-stay",
+   "label": "Vienna, 45 nights",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "nights": 45,
+     "date": "2027-06-01",
+     "inAt": "10:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "onlyDays": [
+    0,
+    1,
+    2,
+    44,
+    45
+   ]
+  },
+  {
+   "name": "m10-port-aboard-before-arrive",
+   "label": "Port: all aboard before arrival",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-09",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "18:00",
+       "aboard": "09:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-12",
+     "off": "07:00",
+     "homeAt": "14:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m11-ports-out-of-order",
+   "label": "Port dates out of order",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-10",
+       "place": "Marseille, France",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-05-09",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-12",
+     "off": "07:00",
+     "homeAt": "14:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m12-port-before-boarding",
+   "label": "Port date before the boarding date",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-06",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-12",
+     "off": "07:00",
+     "homeAt": "14:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m13-end-before-port",
+   "label": "Cruise ends before its last port",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-11",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-10",
+     "off": "07:00",
+     "homeAt": "14:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m14-same-minute",
+   "label": "Port: arrive and all aboard the same minute",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-09",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "12:00",
+       "aboard": "12:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-12",
+     "off": "07:00",
+     "homeAt": "14:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "m15-flight-before-ship",
+   "label": "Flight home before the ship is back",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Barcelona, Spain",
+     "date": "2027-05-08",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-05-09",
+       "place": "Palma de Mallorca, Spain",
+       "arrive": "08:00",
+       "aboard": "17:00"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-05-12",
+     "off": "07:00",
+     "homeAt": "05:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ]
+  },
+  {
+   "name": "o01-vienna-offline",
+   "label": "Vienna, connection cut while saving",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "14:00",
+     "homeAt": "12:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "o1-offline-untick",
+     "offline": true,
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "o2-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o3-offline-tick-six",
+     "offline": true,
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "o4-offline-reload",
+     "offlineReload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o5-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o6-offline-hours",
+     "offline": true,
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "o7-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    }
+   ]
+  },
+  {
+   "name": "o02-naples-port-offline",
+   "label": "Naples ship day, connection cut while saving",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Civitavecchia (Rome), Italy",
+     "date": "2027-07-10",
+     "aboard": "17:00",
+     "inAt": "10:30",
+     "ports": [
+      {
+       "date": "2027-07-11",
+       "place": "Messina, Italy",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-07-12",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Civitavecchia (Rome), Italy",
+     "endDate": "2027-07-13",
+     "off": "07:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "o1-offline-untick",
+     "offline": true,
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "o2-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o3-offline-tick-six",
+     "offline": true,
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "o4-offline-reload",
+     "offlineReload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o5-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o6-offline-hours",
+     "offline": true,
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "o7-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    }
+   ]
+  },
+  {
+   "name": "k-a02-vienna",
+   "label": "Vienna Mon+Tue stay (WebKit)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "14:00",
+     "homeAt": "12:00"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-a14-mykonos-santorini",
+   "label": "Mykonos evening tender call and Santorini tender call (WebKit)",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Piraeus (Athens), Greece",
+     "date": "2027-07-01",
+     "aboard": "17:00",
+     "ports": [
+      {
+       "date": "2027-07-02",
+       "place": "Mykonos, Greece",
+       "arrive": "10:00",
+       "aboard": "23:00",
+       "tender": true
+      },
+      {
+       "date": "2027-07-03",
+       "place": "Santorini, Greece",
+       "arrive": "07:00",
+       "aboard": "18:00",
+       "tender": true
+      }
+     ],
+     "end": "Piraeus (Athens), Greece",
+     "endDate": "2027-07-04",
+     "off": "07:00"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-b01-greece",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Athens, Greece",
+     "date": "2027-06-30",
+     "nights": 4,
+     "inAt": "10:30"
+    },
+    {
+     "k": "cruise",
+     "board": "Piraeus (Athens), Greece",
+     "ship": "Sun Princess",
+     "date": "2027-07-04",
+     "aboard": "18:30",
+     "ports": [
+      {
+       "date": "2027-07-05",
+       "place": "Heraklion, Crete",
+       "arrive": "07:00",
+       "aboard": "16:30"
+      },
+      {
+       "date": "2027-07-06",
+       "place": "Kusadasi (Ephesus), Turkey",
+       "arrive": "09:00",
+       "aboard": "18:30"
+      },
+      {
+       "date": "2027-07-07",
+       "place": "Santorini, Greece",
+       "arrive": "07:00",
+       "aboard": "20:30",
+       "tender": true
+      },
+      {
+       "date": "2027-07-08",
+       "place": "Mykonos, Greece",
+       "arrive": "08:00",
+       "aboard": "20:30"
+      },
+      {
+       "date": "2027-07-09",
+       "place": "Chania, Crete",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-07-11",
+       "place": "Messina, Sicily",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-07-12",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:30"
+      },
+      {
+       "date": "2027-07-13",
+       "place": "Civitavecchia (Rome), Italy",
+       "arrive": "07:00",
+       "aboard": "20:30"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-07-15",
+     "off": "07:00"
+    },
+    {
+     "k": "stay",
+     "place": "Barcelona, Spain",
+     "nights": 3
+    },
+    {
+     "k": "stay",
+     "place": "Madrid, Spain",
+     "nights": 2,
+     "inBy": "train",
+     "leaveAt": "13:00",
+     "inAt": "15:45",
+     "homeAt": "16:00"
+    }
+   ],
+   "label": "undefined (WebKit)",
+   "browser": "webkit"
+  },
+  {
+   "name": "k-d03-rome-florence-venice",
+   "label": "Rome, Florence, Venice by train (WebKit)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Rome, Italy",
+     "date": "2027-09-20",
+     "nights": 3,
+     "inAt": "09:00"
+    },
+    {
+     "k": "stay",
+     "place": "Florence, Italy",
+     "nights": 2,
+     "inBy": "train",
+     "leaveAt": "09:10",
+     "inAt": "10:46"
+    },
+    {
+     "k": "stay",
+     "place": "Venice, Italy",
+     "nights": 2,
+     "inBy": "train",
+     "leaveAt": "10:20",
+     "inAt": "12:34",
+     "homeAt": "13:00"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-f01-dubrovnik-naples",
+   "label": "Dubrovnik (Lokrum) and Naples (Capri) ship days (WebKit)",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Venice, Italy",
+     "date": "2027-07-06",
+     "aboard": "16:00",
+     "inAt": "10:30",
+     "ports": [
+      {
+       "date": "2027-07-08",
+       "place": "Dubrovnik, Croatia",
+       "arrive": "08:00",
+       "aboard": "18:00"
+      },
+      {
+       "date": "2027-07-10",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:00"
+      }
+     ],
+     "end": "Venice, Italy",
+     "endDate": "2027-07-12",
+     "off": "07:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "nap-1-fit-capri-as-is",
+     "js": "__T.fitName(5,'Capri')"
+    },
+    {
+     "name": "nap-2-untick-all",
+     "js": "__T.tap(5,false,25)"
+    },
+    {
+     "name": "nap-3-fit-capri-alone",
+     "js": "(async()=>{window.__kairouteAt(5,'sites');await __T.sleep(12000);let r=await __T.fitName(5,'Capri');if(!r.found){await __T.sleep(20000);r=await __T.fitName(5,'Capri')}return r})()"
+    },
+    {
+     "name": "nap-4-basis",
+     "js": "__T.basis(5)"
+    },
+    {
+     "name": "nap-5-plan",
+     "js": "(async()=>{window.__kairouteAt(5,'plan');await __T.sleep(15000);return __T.planText(12000)})()"
+    },
+    {
+     "name": "dbv-1-pier-gruz",
+     "js": "__T.pier(3,'Gruž')"
+    },
+    {
+     "name": "dbv-1b-ticks-after-pier",
+     "js": "(async()=>{const a=await __T.ticks(3);await __T.sleep(12000);const b=[...document.querySelectorAll('input[data-site]')].map(c=>({n:(c.getAttribute('aria-label')||'').replace(/^Pick /,''),on:c.checked}));const page=__T.planText(1500);window.__kairouteAt(3,'plan');await __T.sleep(8000);const plan=__T.planText(4000);return {t:new Date().toISOString(),onAt3s:a.filter(x=>x.on).map(x=>x.n),onAt15s:b.filter(x=>x.on).map(x=>x.n),total:b.length,page,planSights:(plan.match(/\\n(\\d+)\\nsights?\\n/)||[])[1]||null}})()"
+    },
+    {
+     "name": "dbv-2-lokrum",
+     "js": "(async()=>{const t=await __T.ticks(3);const was=t.filter(x=>x.on).map(x=>x.n);const has=t.find(x=>/Lokrum/i.test(x.n));if(!has)return {inList:false,was,fit:await __T.fitName(3,'Lokrum')};if(has.on)return {inList:true,alreadyOn:true,was};const c=[...document.querySelectorAll('input[data-site]')].find(x=>/Lokrum/i.test(x.getAttribute('aria-label')||''));c.click();await __T.sleep(3000);const box=(document.querySelector('.fitbox')||{}).innerText||null;const t2=await __T.ticks(3);return {inList:true,alreadyOn:false,was,box,on:t2.filter(x=>x.on).map(x=>x.n)}})()"
+    },
+    {
+     "name": "dbv-3-plan",
+     "js": "(async()=>{window.__kairouteAt(3,'plan');await __T.sleep(15000);return __T.planText(12000)})()"
+    },
+    {
+     "name": "dbv-4-basis",
+     "js": "__T.basis(3)"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-e01-vienna-actions",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "14:00",
+     "homeAt": "12:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-ticks-vs-plan",
+     "js": "(async()=>{const t=await __T.ticks(1);window.__kairouteAt(1,'plan');await __T.sleep(5000);return {on:t.filter(x=>x.on).map(x=>x.n),total:t.length}})()"
+    },
+    {
+     "name": "2-untick-one",
+     "js": "__T.tap(1,false,1)"
+    },
+    {
+     "name": "3-tick-one-more",
+     "js": "__T.tap(1,true,1)"
+    },
+    {
+     "name": "4-tick-six-more",
+     "js": "__T.tap(1,true,6)"
+    },
+    {
+     "name": "5-fit-in-one",
+     "js": "__T.fit(1)"
+    },
+    {
+     "name": "6-switch-a-ride",
+     "js": "__T.press(1,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle).* · /)"
+    },
+    {
+     "name": "7-change-lunch",
+     "js": "__T.press(1,/^Change lunch$/)"
+    },
+    {
+     "name": "8-shorter-day",
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(2000);window.__kairouteSetHours(4);await __T.sleep(6000);return 'hours 4'})()"
+    },
+    {
+     "name": "8b-shorten-anyway",
+     "js": "__T.act(1,'cutok')"
+    },
+    {
+     "name": "9-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(6000);return 'reloaded'})()"
+    },
+    {
+     "name": "10-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt(1,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "label": "undefined (WebKit)",
+   "browser": "webkit"
+  },
+  {
+   "name": "k-w01-lisbon-flight-0545",
+   "label": "Lisbon, flight home 05:45 (WebKit)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "nights": 2,
+     "date": "2027-05-11",
+     "inAt": "13:00",
+     "homeAt": "05:45"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-n20-cruise-end-flight-0900",
+   "label": "Cruise ends 7:00 am, flight 09:00 (WebKit)",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-02-01",
+     "aboard": "16:00",
+     "ports": [
+      {
+       "date": "2027-02-03",
+       "place": "Cozumel, Mexico",
+       "arrive": "08:00",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-02-05",
+     "off": "07:00",
+     "homeAt": "09:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-g02-group-lisbon",
+   "label": "Group trip, Lisbon stay (WebKit)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Lisbon, Portugal",
+     "nights": 2,
+     "date": "2027-05-18",
+     "inAt": "11:00",
+     "homeAt": "18:00"
+    }
+   ],
+   "onlyDays": [
+    5
+   ],
+   "steps": [],
+   "group": {
+    "day": 1
+   },
+   "browser": "webkit"
+  },
+  {
+   "name": "k-h01-prague-late-early",
+   "label": "Prague, late arrival and early flight home (WebKit)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Prague, Czechia",
+     "nights": 3,
+     "date": "2027-04-22",
+     "inBy": "train",
+     "inAt": "21:30",
+     "homeAt": "06:30"
+    }
+   ],
+   "steps": [
+    {
+     "name": "1-untick-one",
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "2-tick-six-more",
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "3-fit-in-one",
+     "js": "__T.fit($D)"
+    },
+    {
+     "name": "4-switch-a-ride",
+     "js": "__T.press($D,/^(Taxi or car|Walk|Metro|Train|Bus|Tram|Port shuttle|Ferry|Boat).* · /)"
+    },
+    {
+     "name": "5-change-lunch",
+     "js": "__T.press($D,/^Change lunch$/)"
+    },
+    {
+     "name": "6-half-day",
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "7-full-day",
+     "js": "__T.hours($D,'Full day')"
+    },
+    {
+     "name": "8-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "9-phone",
+     "phone": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(3000);return 'phone'})()"
+    }
+   ],
+   "browser": "webkit"
+  },
+  {
+   "name": "k-o01-vienna-offline",
+   "label": "Vienna, connection cut (WebKit)",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Vienna, Austria",
+     "date": "2027-05-09",
+     "nights": 3,
+     "inAt": "14:00",
+     "homeAt": "12:00"
+    }
+   ],
+   "steps": [
+    {
+     "name": "o1-offline-untick",
+     "offline": true,
+     "js": "__T.tap($D,false,1)"
+    },
+    {
+     "name": "o2-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o3-offline-tick-six",
+     "offline": true,
+     "js": "__T.tap($D,true,6)"
+    },
+    {
+     "name": "o4-offline-reload",
+     "offlineReload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o5-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    },
+    {
+     "name": "o6-offline-hours",
+     "offline": true,
+     "js": "__T.hours($D,'Half day')"
+    },
+    {
+     "name": "o7-online-reload",
+     "reload": true,
+     "js": "(async()=>{window.__kairouteAt($D,'plan');await __T.sleep(8000);return __T.planText(9000)})()"
+    }
+   ],
+   "browser": "webkit"
   }
  ]
 }
