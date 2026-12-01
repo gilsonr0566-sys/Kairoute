@@ -153,7 +153,11 @@ const PROBE = ([seed, first, plant]) => {
     // A dialog that fills the screen (the intro, a full-screen sheet): only what is in it can be pressed until it is
     // closed; what lies behind is pressed after the press that closes it.
     const top = [...document.querySelectorAll('.coach, dialog[open], .film, .sheet, .modal, [role=dialog]')].filter(o => { if (!vis(o)) return false; const r = o.getBoundingClientRect(); return r.width * r.height >= innerWidth * innerHeight * 0.8; }).pop();
-    return top ? els.filter(e => top.contains(e)) : els; };
+    // An open menu (the countdown's "Getting to the ship" panel, a "More" menu) takes the next tap: a tap anywhere else
+    // closes it first (the app's rule). Only what is in it is pressed while it is open; what lies behind is pressed
+    // with it closed (Dec 1 gate: badges behind the open countdown panel were reported as COVERED).
+    const menu = [...document.querySelectorAll('details.moremenu[open]')].filter(m => { const pn = m.querySelector('.menupanel'); return pn && vis(pn); }).pop();
+    return top ? els.filter(e => top.contains(e)) : menu ? els.filter(e => menu.contains(e)) : els; };
   // The empty fields a button belongs to (the same small form, row or card): a traveler fills them before pressing it.
   const TEXTY = 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]), textarea';
   P.beside = e => { let box = e.parentElement; for (let k = 0; k < 4 && box && box.id !== 'view' && box !== document.body; k++, box = box.parentElement) { const fs = [...box.querySelectorAll(TEXTY)].filter(f => vis(f) && !f.disabled && !f.readOnly); if (fs.length) return fs.length <= 6 ? fs.filter(f => !f.value) : []; if (/^(FORM|DIALOG|FIELDSET)$/.test(box.tagName) || /(^|\s)(card|sheet|modal|ask)(\s|$)/.test(typeof box.className === 'string' ? box.className : '')) break; } return []; };
