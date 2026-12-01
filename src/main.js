@@ -6555,6 +6555,7 @@ function siteCard(s, d, plan, nr) {
 // Tapping a card (anywhere but its tick box or a button) opens it and closes the one open before.
 function toggleCard(el) {
   const id = el.dataset.card, was = el.classList.contains("open"), keep = cardSpotOf(id, true); // the tapped card stays under the finger
+  spotRef = id; // and later redraws keep this card, the one last touched, in place, not a card ticked before it (R-28, Dec 1 live upright: 302 px)
   const prev = [...document.querySelectorAll("#view .site.open")]; prev.forEach(x => x.classList.remove("open"));
   if (!was) el.classList.add("open"); openCard = was ? null : id;
   // A card above it closing would otherwise pull it up (Nov 23 feel check: 270 px). Near the top of the list there is
