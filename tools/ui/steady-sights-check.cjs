@@ -158,9 +158,12 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
         if (two.length >= 3) { const A = two[0], B = two[Math.min(2, two.length - 1)];
           const tapBody = async id => { await p.evaluate(id => document.querySelector(`[data-card="${id}"]`).scrollIntoView({ block: 'center' }), id); await p.waitForTimeout(400);
             const pt = await p.evaluate(id => { const n = document.querySelector(`[data-card="${id}"] .l2`); if (!n) return null; const b = n.getBoundingClientRect(); return { x: b.x + Math.min(b.width - 4, 60), y: b.y + b.height / 2 }; }, id); if (!pt) return null;
-            const before = await seenOf(p); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(400); const after = await seenOf(p); return [before[id], after[id]]; };
+            const st = () => p.evaluate(() => ({ rn: window.__kairoutePlanStat ? window.__kairoutePlanStat().renders : 0, panes: [Math.round(scrollY), ...[...document.querySelectorAll('#view .pane, #view .sitesside')].map(e => (e.className.split(' ')[0]) + ' ' + Math.round(e.scrollTop) + '/' + Math.round(e.scrollHeight - e.clientHeight))].join(' '), open: [...document.querySelectorAll('#view .site.open')].map(x => x.dataset.card).join(',') }));
+            const before = await seenOf(p), hb = await p.evaluate(HEIGHTS), s0 = await st(); await p.evaluate(() => { window.__scr = []; }); await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(60); const s1 = await st(), m1 = await seenOf(p); await p.waitForTimeout(340); const after = await seenOf(p), s2 = await st(), ha = await p.evaluate(HEIGHTS);
+            const why = `[at 60 ms: ${m1[id] != null ? m1[id] : 'off'}; scrolls ${s0.panes} -> ${s1.panes} -> ${s2.panes}; open ${s0.open || '-'} -> ${s1.open || '-'} -> ${s2.open || '-'}; redraws ${s1.rn - s0.rn}/${s2.rn - s0.rn}; app scrolled: ${(await p.evaluate(() => (window.__scr || []).slice(0, 3).join(' | '))) || 'no'}; changed size: ${grew(hb, ha) || 'none'}]`;
+            return [before[id], after[id], why]; };
           await tapBody(A); const r = await tapBody(B);
-          if (r) check(`${tag}: opening a second card keeps it under the finger`, r[1] != null && Math.abs(r[1] - r[0]) <= 4, r[1] == null ? `it left the screen (${B}: ${lastWhy[B] || 'no reason seen'}; the app scrolled: ${(await p.evaluate(() => (window.__scr || []).join(' | '))) || 'no'})` : `moved ${r[0]}→${r[1]} px`);
+          if (r) check(`${tag}: opening a second card keeps it under the finger`, r[1] != null && Math.abs(r[1] - r[0]) <= 4, r[1] == null ? `it left the screen (${B}: ${lastWhy[B] || 'no reason seen'}) ${r[2]}` : `moved ${r[0]}→${r[1]} px ${r[2]}`);
           await tapBody(B); } }
       // 4. Next visit: what was ticked is sorted into "Your sights".
       await p.evaluate(() => window.__kairouteGo('plan')); await p.waitForTimeout(300); await p.evaluate(() => window.__kairouteGo('sites')); await settle();
