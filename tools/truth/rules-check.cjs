@@ -17,6 +17,7 @@ const PLANTING = new Set(['tools/client/press-proof.cjs' /* plants a dead button
   'tools/truth/report-check.cjs', 'tools/truth/rules-check.cjs', 'tools/truth/mutants.cjs', 'tools/truth/sight-mutants.cjs',
   'tools/beta2/day-trips-check.cjs' /* plants 35 day-trip bugs on every run (R-37) */, 'tools/day-trips-helper-check.mjs' /* plants 7 helper bugs on every run (R-37) */,
   'tools/ui/stay-check.cjs' /* plants 12 where-you're-staying bugs on every run (R-38) */,
+  'tools/ui/neighbours-screen-check.cjs' /* runs the build with the allowance back at 10 and with the rule off, where the Athens day must fail (R-44) */,
   'tools/ui/part-fold-check.cjs' /* plants parts in every saved trip's grounds and runs the build with the fold switched off, where it must find them (R-16) */,
   'tools/ui/getthere-check.cjs' /* plants 4 get-there bugs on every run (R-40) */,
   'tools/ui/steady-sights-check.cjs' /* plants a re-sort after a tap on every run (R-28) */,

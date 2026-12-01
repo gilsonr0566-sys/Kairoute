@@ -56,7 +56,7 @@
   // 2.5 km taxi at 17 min), not because the day is better for it. Timing still wins (70-day.js arrangeBy): each order that
   // keeps them together is fitted to the day's hours, meals and end, and one is taken only when it is no later, keeps its
   // lunch as well and ends in time as the cheapest order does; a repair that must move them apart still can.
-  E.NEIGHBOUR_KM = 0.5; E.DETOUR_KM = 1; E.SIDE_ALLOW_MIN = 10; E.SIDE_END_MIN = 15;
+  E.NEIGHBOUR_KM = 0.5; E.DETOUR_KM = 1; E.SIDE_ALLOW_MIN = 15; E.SIDE_QUICK_MIN = 10; E.SIDE_END_MIN = 15; E.SIDE_FIRST_COST = 5;
   const split = seq => { for (let i = 0; i < seq.length; i++) for (let j = i + 2; j < seq.length; j++) {
     const a = seq[i], b = seq[j]; if (a.far || b.far || !E.fin(a.lat) || !E.fin(b.lat) || E.hav(a, b) > E.NEIGHBOUR_KM) continue;
     if (seq.slice(i + 1, j).some(x => E.fin(x.lat) && E.hav(x, a) > E.DETOUR_KM && E.hav(x, b) > E.DETOUR_KM)) return [i, j]; } return null; };

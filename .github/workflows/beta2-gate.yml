@@ -59,7 +59,7 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35  # the mutant step took 15 min after R-44 (Nov 28); 20 cut part 2 off
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -92,7 +92,7 @@ jobs:
   engine:
     name: "3 Engine: engine rules, opening hours, reasons, lunch"
     runs-on: ubuntu-latest
-    timeout-minutes: 35  # day-answers-check plans every saved trip 6 times (5 plants), about 10 min (Nov 26)
+    timeout-minutes: 50  # 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -380,6 +380,9 @@ jobs:
       - name: No part of a bigger visit offered or planned as a sight of its own, every saved trip, parts planted in every ground (R-16)
         if: always()
         run: node tools/ui/part-fold-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Neighbours side by side on the Day plan, the app's own Athens guide, allowance and rule planted off (R-44)
+        if: always()
+        run: node tools/ui/neighbours-screen-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
