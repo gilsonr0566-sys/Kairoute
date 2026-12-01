@@ -6576,12 +6576,19 @@ function viewSpot() {
 }
 // Ticking keeps your place in the list: the card that followed the ticked one stays where it was on screen.
 function cardSpot(id) { spotRef = id; return cardSpotOf(id, true); } // the ticked card stays in its place (Nov 23), so it stays under the finger
+// A keeper made before the traveler touched the screen again is out of date: it would put back a card from before
+// that touch (R-28, Dec 1 live upright: a redraw just before a tap left a keeper for the card opened earlier; one frame
+// after the tap it scrolled that card back to its old place, and the card just tapped went up 402 px).
+let spotGen = 0;
+if (typeof document !== "undefined") for (const t of ["touchstart", "pointerdown", "wheel", "keydown"]) document.addEventListener(t, () => { spotGen++; }, { capture: true, passive: true });
 function cardSpotOf(id, self) {
+  const gen = spotGen;
   const el = [...document.querySelectorAll(`#view [data-card="${CSS.escape(id)}"]`)].find(cardShown); if (!el) return () => {};
   const cards = [...document.querySelectorAll("#view .sitesmain [data-card]")].filter(cardShown), k = cards.indexOf(el);
   const ref = self ? el : cards[k + 1] || cards[k - 1] || el, rid = ref.dataset.card, top = ref.getBoundingClientRect().top;
   if (!self) spotRef = rid;
   return () => { // returns how far the card is still off its place (0 when kept)
+    if (gen !== spotGen) return 0;
     const nx = [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(rid)}"]`)].find(cardShown); if (!nx) return 0;
     const dy = nx.getBoundingClientRect().top - top; if (Math.abs(dy) < 1) return 0;
     // More than a screen away is not "the card moved a little": the card kept is not where the traveler is looking any
