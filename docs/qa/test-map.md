@@ -46,6 +46,7 @@ a person checks it. **NOT TESTED** = nothing checks it yet.
 | AI-001..020 guide content | AI is off at runtime; stories are checked at build time | AI-runtime cases **NOT TESTED** (AI off by Richard's rule) |
 | UI-001..020 screens | first-run, dayplan, gate-ask, no-signal, tap-check, 5 screen sizes | Gate; screen-reader and keyboard: **NOT TESTED** |
 | UI: every control pressed (R-42) | press-all (real touch on every control and field of every screen, and on what each press reveals), press-proof (9 planted broken buttons) | Gate part 12 (first open and the example trip, phone, two presses deep); every trip, tablet, four deep and the live app with real lookups: nightly. The map itself (pan, pinch, pins), drag to reorder, the phone's Back key and system pickers (date wheel, share sheet, camera, print): **NOT TESTED** by this check |
+| UI: the build Home shows is the build running (R-45) | build-stamp-check (built page: phone, sideways, tablet; first open and with a trip open; 4 planted bugs), `--live` against the live version.txt | Gate part 6; live: by hand after each release (build-stamp-live.yml) |
 | DATA-001..004 saved trips | screen gate D (last two published builds); trip-copy-check | Gate |
 | DATA-002 interrupted save | none | **NOT TESTED** |
 | SEC-002 secrets in code | static-check | Gate |

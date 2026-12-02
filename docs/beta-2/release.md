@@ -15,7 +15,9 @@ site is checked.
    `gh api -X POST repos/gilsonr0566-sys/Kairoute-Beta2/actions/workflows/pages.yml/dispatches -f ref=main`, and wait
    for that run to succeed (a failed deploy step is usually GitHub's own; run it again).
 5. **Check it is live:** open the live site and confirm the page's version stamp is `$V` (the outside test's runner
-   prints it), then re-check the changed behavior there.
+   prints it, and Home shows its first part at the top: "Build 7313cbb0"); run the workflow "Build stamp on the live
+   Home" (build-stamp-live.yml, rule R-45), which checks Home's stamp against the live `version.txt` at phone, sideways
+   and tablet size; then re-check the changed behavior there.
 6. **Press every button on the live build** (rule R-42): start the workflow "Every button pressed" by hand
    (target `live`, trips `all`). It presses every control of every screen on eight trips at phone and tablet size
    with real lookups, and keeps its summary on the branch `press-all-results`. It also runs by itself every night.
