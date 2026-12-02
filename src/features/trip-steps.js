@@ -11,8 +11,14 @@ const TS_MOVE = [["flight", "Flight"], ["train", "Train"], ["ferry", "Ferry"], [
 // inGate: the airport or station you arrive at; fromGate: the one you leave the stop before from; homeGate: the one you
 // leave from to go home. leaveNight / homeNight: a leaving time in the small hours is "morning" (early that day) or
 // "night" (late that night, after midnight), asked as it is typed (R-01, R-41).
-const tsStay = o => Object.assign({ k: "stay", place: "", date: "", nights: 3, inBy: "flight", leaveAt: "", inAt: "", inGate: "", fromGate: "", leaveNight: "", hotel: "", homeBy: "flight", homeAt: "", homeGate: "", homeNight: "" }, o || {});
-const tsCruise = o => Object.assign({ k: "cruise", ship: "", board: "", date: "", aboard: "", inBy: "flight", leaveAt: "", inAt: "", inGate: "", fromGate: "", leaveNight: "", ports: [], end: "", endDate: "", off: "", homeBy: "flight", homeAt: "", homeGate: "", homeNight: "" }, o || {});
+const tsStay = o => Object.assign({ by: { inBy: false, homeBy: false }, k: "stay", place: "", date: "", nights: 3, inBy: "flight", leaveAt: "", inAt: "", inGate: "", fromGate: "", leaveNight: "", hotel: "", homeBy: "flight", homeAt: "", homeGate: "", homeNight: "" }, o || {});
+const tsCruise = o => Object.assign({ by: { inBy: false, homeBy: false }, k: "cruise", ship: "", board: "", date: "", aboard: "", inBy: "flight", leaveAt: "", inAt: "", inGate: "", fromGate: "", leaveNight: "", ports: [], end: "", endDate: "", off: "", homeBy: "flight", homeAt: "", homeGate: "", homeNight: "" }, o || {});
+// How the traveler gets somewhere is theirs to say (R-41, E77): the form's starting value is never read as their answer.
+// A stop the form opens starts with its ways unsaid (by.inBy / by.homeBy false) until the traveler presses one; until then
+// no button shows pressed, the list of missing details asks how, and a cruise's boarding day gets no flight in (they may
+// already be there, or come the day before). A stop given whole (a saved draft, a reading of the booking) is as given.
+const tsBy = (l, k) => !l ? "" : l.by && l.by[k] === false ? "" : l[k] || "";
+const TS_HERE = [["here", "Already there"]];
 const tsPort = o => Object.assign({ date: "", place: "", arrive: "", aboard: "", tender: false }, o || {});
 const tsEnd = l => l.k === "stay" ? (l.date ? addDays(l.date, Math.max(0, +l.nights || 0)) : "") : l.endDate;
 const tsWhere = l => l.k === "stay" ? l.place : l.end;
@@ -86,12 +92,17 @@ function tsNeeds(legs) {
   legs.forEach((l, i) => {
     const prev = legs[i - 1], here = nm(l.k === "stay" ? l.place : l.board), id = k => `ts-${i}-${k}`;
     if (!tsJoined(prev, l)) {
-      const r = tsRide(l.inBy), from = prev ? nm(tsWhere(prev)) : "";
+      const inBy = tsBy(l, "inBy"), r = tsRide(inBy), from = prev ? nm(tsWhere(prev)) : "";
+      if (!inBy) need(id("inBy"), l.k === "cruise" ? `How you get to ${here} for the ship, or that you're already there` : prev ? `How you travel from ${from} to ${here}` : `How you get to ${here}`);
+      // Already there for the ship, or a cruise whose way there isn't said yet: no ride to time (asked how, above).
+    }
+    if (!tsJoined(prev, l) && (l.k !== "cruise" || (tsBy(l, "inBy") && tsBy(l, "inBy") !== "here"))) {
+      const inBy = tsBy(l, "inBy"), r = tsRide(inBy), from = prev ? nm(tsWhere(prev)) : "";
       if (prev && !l.leaveAt) need(id("leaveAt"), r ? `When your ${r} leaves ${from}` : `When you leave ${from}`);
-      if (prev && TS_GATE[l.inBy] && !bareName(l.fromGate)) need(id("fromGate"), `Which ${TS_GATE[l.inBy]} you leave ${from} from`);
+      if (prev && TS_GATE[inBy] && !bareName(l.fromGate)) need(id("fromGate"), `Which ${TS_GATE[inBy]} you leave ${from} from`);
       if (prev && tsSmall(l.leaveAt) && !l.leaveNight) need(id("leaveNight"), `Whether your ${l.leaveAt} ${r || "departure"} is early in the morning or late at night`);
-      if (!l.inAt) need(id("inAt"), r ? `When your ${r} ${l.inBy === "flight" ? "lands" : "arrives"} in ${here}` : `When you arrive in ${here}`);
-      if (TS_GATE[l.inBy] && !bareName(l.inGate)) need(id("inGate"), `Which ${TS_GATE[l.inBy]} you arrive at in ${here}`);
+      if (!l.inAt) need(id("inAt"), r ? `When your ${r} ${inBy === "flight" ? "lands" : "arrives"} in ${here}` : `When you arrive in ${here}`);
+      if (TS_GATE[inBy] && !bareName(l.inGate)) need(id("inGate"), `Which ${TS_GATE[inBy]} you arrive at in ${here}`);
     }
     if (l.k === "stay") { if ((+l.nights || 0) > 0 && !bareName(l.hotel)) need(id("hotel"), `Your hotel in ${here}`); }
     else {
@@ -101,9 +112,10 @@ function tsNeeds(legs) {
         if (!p.aboard) need(id(`p${j}-aboard`), `All-aboard time in ${nm(p.place)}`); });
       if (!l.off) need(id("off"), `When you're off the ship in ${nm(l.end)}`);
     }
-    if (i === legs.length - 1) { const r = tsRide(l.homeBy), at = nm(tsWhere(l));
+    if (i === legs.length - 1) { const homeBy = tsBy(l, "homeBy"), r = tsRide(homeBy), at = nm(tsWhere(l));
+      if (!homeBy) need(id("homeBy"), `How you leave ${at} to go home`);
       if (!l.homeAt) need(id("homeAt"), r ? `When your ${r} home leaves ${at}` : `When you leave ${at} to go home`);
-      if (TS_GATE[l.homeBy] && !bareName(l.homeGate)) need(id("homeGate"), `Which ${TS_GATE[l.homeBy]} you leave ${at} from`);
+      if (TS_GATE[homeBy] && !bareName(l.homeGate)) need(id("homeGate"), `Which ${TS_GATE[l.homeBy]} you leave ${at} from`);
       if (tsSmall(l.homeAt) && !l.homeNight) need(id("homeNight"), `Whether your ${l.homeAt} ${r || "departure"} is early in the morning or late at night`); }
   });
   return out;
@@ -231,7 +243,9 @@ function tsDays(legs) {
       }
       if (bareName(l.hotel)) hotels.push({ place: l.place.trim(), name: l.hotel.trim() });
     } else {
-      if (!joinedIn) add(gw({ date: l.date, destination: l.board.trim(), type: "arrival", mode: l.inBy, time: l.inAt || "10:30", estimated: est(l.inAt) }, l.inGate));
+      // Boarding day starts with a flight, train or ferry in only when the traveler said so (a way pressed, or a time they
+      // arrive): a cruise typed with ship times alone is never planned as flying in (E77).
+      const cIn = tsBy(l, "inBy"); if (!joinedIn && cIn !== "here" && (cIn || l.inAt)) add(gw({ date: l.date, destination: l.board.trim(), type: "arrival", mode: cIn || l.inBy || "flight", time: l.inAt || "10:30", estimated: est(l.inAt) || !cIn }, l.inGate));
       add({ date: l.date, destination: l.board.trim(), type: "embark", allAboard: l.aboard || "17:00", estimated: est(l.aboard) });
       const ports = l.ports.filter(p => p.date && bareName(p.place)).sort((a, b) => a.date.localeCompare(b.date));
       for (let dt = addDays(l.date, 1); dt < l.endDate; dt = addDays(dt, 1)) {
@@ -263,22 +277,22 @@ function tsNightF(id, key, i, t, date, v) {
   const day = date ? `${fmtDow(date)} ${fmtDate(date)}` : "that day";
   return `<div class="field"><span class="lbl" id="${id}">${esc(t)} is in the small hours. Which is it?</span><div class="seg" role="group" aria-labelledby="${id}"${wiz && wiz.missAsk && !v ? ` aria-invalid="true"` : ""}><button type="button" data-ts="set" data-i="${i}" data-key="${key}" data-v="morning" aria-pressed="${v === "morning"}">Early on ${esc(day)}</button><button type="button" data-ts="set" data-i="${i}" data-key="${key}" data-v="night" aria-pressed="${v === "night"}">Late on ${esc(day)}, after midnight</button></div></div>`;
 }
-const tsSeg = (i, key, v, list) => `<div class="seg" role="group" aria-label="How you travel">${list.map(([k, l]) => `<button type="button" data-ts="set" data-i="${i}" data-key="${key}" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join("")}</div>`;
+const tsSeg = (i, key, v, list) => `<div class="seg" role="group" aria-label="How you travel" id="ts-${i}-${key}" tabindex="-1"${wiz && wiz.missAsk && !v ? ` aria-invalid="true"` : ""}>${list.map(([k, l]) => `<button type="button" data-ts="set" data-i="${i}" data-key="${key}" data-v="${k}" aria-pressed="${v === k}">${l}</button>`).join("")}</div>`;
 function tsGetHere(l, i, legs) {
   const prev = legs[i - 1]; if (tsJoined(prev, l)) return "";
   const from = prev ? tsWhere(prev) : "", word = l.k === "cruise" ? "Getting to the ship" : "Getting there", here = l.k === "cruise" ? l.board : l.place;
-  const kind = TS_GATE[l.inBy], K = kind ? kind[0].toUpperCase() + kind.slice(1) : "";
-  return `<div class="field"><span class="lbl">${word}${l.k === "cruise" ? " (if you arrive the same day)" : ""}</span>${tsSeg(i, "inBy", l.inBy, TS_MOVE)}</div>
-    ${prev && from ? `<div class="row2">${tsTimeF(`ts-${i}-leaveAt`, `Leave ${esc(bareName(from))} at`, l.leaveAt)}${tsGateF(`ts-${i}-fromGate`, `${K} in ${esc(bareName(from))}`, l.fromGate, from, l.inBy)}</div>${tsNightF(`ts-${i}-leaveNight`, "leaveNight", i, l.leaveAt, tsEnd(prev), l.leaveNight)}` : ""}
-    <div class="row2">${tsTimeF(`ts-${i}-inAt`, `Arrive in ${esc(bareName(here) || "town")} at`, l.inAt)}${tsGateF(`ts-${i}-inGate`, `${K} in ${esc(bareName(here) || "town")}`, l.inGate, here, l.inBy)}</div>`;
+  const kind = TS_GATE[tsBy(l, "inBy")], K = kind ? kind[0].toUpperCase() + kind.slice(1) : "";
+  return `<div class="field"><span class="lbl">${word}${l.k === "cruise" ? " (if you arrive the same day)" : ""}</span>${tsSeg(i, "inBy", tsBy(l, "inBy"), l.k === "cruise" && !prev ? TS_MOVE.concat(TS_HERE) : TS_MOVE)}</div>
+    ${prev && from ? `<div class="row2">${tsTimeF(`ts-${i}-leaveAt`, `Leave ${esc(bareName(from))} at`, l.leaveAt)}${tsGateF(`ts-${i}-fromGate`, `${K} in ${esc(bareName(from))}`, l.fromGate, from, tsBy(l, "inBy"))}</div>${tsNightF(`ts-${i}-leaveNight`, "leaveNight", i, l.leaveAt, tsEnd(prev), l.leaveNight)}` : ""}
+    <div class="row2">${tsTimeF(`ts-${i}-inAt`, `Arrive in ${esc(bareName(here) || "town")} at`, l.inAt)}${tsGateF(`ts-${i}-inGate`, `${K} in ${esc(bareName(here) || "town")}`, l.inGate, here, tsBy(l, "inBy"))}</div>`;
 }
 // How the trip ends is asked once, after the last stop and the buttons that add more (outside review, Nov 20: it was
 // asked on the first stop, before the traveler had said where else they were going).
 function tsGoHome(l, i, legs) {
   if (!l || i !== legs.length - 1) return "";
-  const at = tsWhere(l), kind = TS_GATE[l.homeBy];
-  return `<div class="tsleg tshome"><div class="field"><span class="lbl">Going home from ${esc(bareName(at) || "here")}</span>${tsSeg(i, "homeBy", l.homeBy, TS_MOVE)}</div>
-    <div class="row2">${tsTimeF(`ts-${i}-homeAt`, `${l.homeBy === "flight" ? "Flight" : l.homeBy === "train" ? "Train" : l.homeBy === "ferry" ? "Ferry" : "Leave"} at`, l.homeAt)}${tsGateF(`ts-${i}-homeGate`, `${kind ? kind[0].toUpperCase() + kind.slice(1) : ""} in ${esc(bareName(at) || "town")}`, l.homeGate, at, l.homeBy)}</div>
+  const at = tsWhere(l), kind = TS_GATE[tsBy(l, "homeBy")];
+  return `<div class="tsleg tshome"><div class="field"><span class="lbl">Going home from ${esc(bareName(at) || "here")}</span>${tsSeg(i, "homeBy", tsBy(l, "homeBy"), TS_MOVE)}</div>
+    <div class="row2">${tsTimeF(`ts-${i}-homeAt`, `${tsBy(l, "homeBy") === "flight" ? "Flight" : tsBy(l, "homeBy") === "train" ? "Train" : tsBy(l, "homeBy") === "ferry" ? "Ferry" : "Leave"} at`, l.homeAt)}${tsGateF(`ts-${i}-homeGate`, `${kind ? kind[0].toUpperCase() + kind.slice(1) : ""} in ${esc(bareName(at) || "town")}`, l.homeGate, at, tsBy(l, "homeBy"))}</div>
     ${tsNightF(`ts-${i}-homeNight`, "homeNight", i, l.homeAt, tsEnd(l), l.homeNight)}</div>`;
 }
 function tsLegHTML(l, i, legs) {
@@ -380,7 +394,7 @@ document.addEventListener("click", e => {
   if (a === "addcruise" && L.length === 1 && L[0].k === "stay" && !bareName(L[0].place) && !L[0].date && !bareName(L[0].hotel)) L.splice(0, 1);
   if (a === "addstay" || a === "addcruise") { tsFill(L); L.push(tsNext(a === "addcruise" ? "cruise" : "stay", L)); }
   if (a === "del" && L.length > 1) L.splice(i, 1);
-  if (a === "set" && L[i]) L[i][b.dataset.key] = b.dataset.v;
+  if (a === "set" && L[i]) { L[i][b.dataset.key] = b.dataset.v; if (/^(inBy|homeBy)$/.test(b.dataset.key)) L[i].by = Object.assign({}, L[i].by, { [b.dataset.key]: true }); }
   if (a === "addport" && L[i]) { const ps = L[i].ports, lastD = ps.length ? ps[ps.length - 1].date : L[i].date; ps.push(tsPort({ date: lastD ? addDays(lastD, 1) : "" })); if (L[i].endDate && lastD && addDays(lastD, 1) >= L[i].endDate) L[i].endDate = addDays(lastD, 2); }
   if (a === "delport" && L[i]) L[i].ports.splice(+b.dataset.j, 1);
   redrawStill();
@@ -400,5 +414,6 @@ document.addEventListener("change", e => {
 });
 if (typeof window !== "undefined") {
   // Test hook: the days a list of stops makes (the same rules the form uses).
-  window.__kairouteTripSteps = legs => { const L = legs.map(l => l.k === "cruise" ? tsCruise(Object.assign({}, l, { ports: (l.ports || []).map(tsPort) })) : tsStay(l)); tsFill(L); const err = tsCheck(L); if (err) return { err }; const needs = tsNeeds(L).map(x => x.f + " " + x.what); const r = tsDays(L); mergeBoarding(r.days); sequenceDates(r.days); return { needs, meta: r.days.map(d => [d.date, d.type, d.gateWant || "", d.nightDep || ""].join("|")), days: r.days.map(d => [d.date, d.type, d.destination, d.mode, d.time || "", d.type === "port" ? d.portArrive + "-" + d.allAboard : d.type === "embark" ? d.allAboard : "", d.estimated ? "est" : ""].join("|")), ship: r.ship }; };
+  window.__kairouteTripSteps = legs => { const said = l => ({ by: Object.assign({ inBy: "inBy" in l, homeBy: "homeBy" in l }, l.by) }); // a way given is a way said, as if pressed
+    const L = legs.map(l => l.k === "cruise" ? tsCruise(Object.assign({}, l, said(l), { ports: (l.ports || []).map(tsPort) })) : tsStay(Object.assign({}, l, said(l)))); tsFill(L); const err = tsCheck(L); if (err) return { err }; const needs = tsNeeds(L).map(x => x.f + " " + x.what); const r = tsDays(L); mergeBoarding(r.days); sequenceDates(r.days); return { needs, meta: r.days.map(d => [d.date, d.type, d.gateWant || "", d.nightDep || ""].join("|")), days: r.days.map(d => [d.date, d.type, d.destination, d.mode, d.time || "", d.type === "port" ? d.portArrive + "-" + d.allAboard : d.type === "embark" ? d.allAboard : "", d.estimated ? "est" : ""].join("|")), ship: r.ship }; };
 }

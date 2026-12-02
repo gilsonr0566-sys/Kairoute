@@ -15,6 +15,14 @@ const LIVE = process.env.URL || '';
 const HOTEL = LIVE ? 'Hotel Lutetia' : 'Grand Test Hotel';
 let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); }, ok = m => console.log('ok   ' + m);
 const RULES = [
+  // E77 (Fable weekly test 2, Dec 1: 21 trips): a cruise typed with the ship's times alone, the ways in and home left as
+  // the form opened them, is never planned as flying in on boarding day (no "When your flight lands in Marseille").
+  { name: 'a cruise with ship times only (ways left unsaid): no flight in on boarding day', legs: [
+      { k: 'cruise', board: 'Marseille, France', date: '2027-05-15', aboard: '17:00', by: { inBy: false, homeBy: false }, ports: [{ date: '2027-05-16', place: 'Barcelona, Spain', arrive: '08:00', aboard: '18:00' }], end: 'Marseille, France', endDate: '2027-05-17', off: '07:00' }],
+    want: ['2027-05-15|embark|Marseille, France|flight||17:00|', '2027-05-16|port|Barcelona, Spain|flight||08:00-18:00|', '2027-05-17|arrival|Marseille, France|ship|07:00||'] },
+  { name: 'a cruise whose traveler is already in town (Already there): no ride in on boarding day', legs: [
+      { k: 'cruise', board: 'Marseille, France', date: '2027-05-15', aboard: '17:00', inBy: 'here', ports: [], end: 'Marseille, France', endDate: '2027-05-17', off: '07:00' }],
+    want: ['2027-05-15|embark|Marseille, France|flight||17:00|', '2027-05-16|sea|At sea|flight|||', '2027-05-17|arrival|Marseille, France|ship|07:00||'] },
   { name: 'Greece-shaped trip: 4 nights, cruise, 4 nights, train, 3 nights', legs: [
       { k: 'stay', place: 'Athens', date: '2027-06-30', nights: 4, inBy: 'flight', inAt: '10:30' },
       { k: 'cruise', board: 'Athens', date: '2027-07-04', aboard: '18:30', ship: 'Sun Princess', ports: [
@@ -119,11 +127,12 @@ function helper(r, calls) {
       if (base.err || (base.needs || []).length) bad(`R-41: a trip with every detail given still asks: ${base.err || base.needs.join('; ')}`); else ok('R-41: a trip with every detail given asks nothing');
       const meta = (base.meta || []).join(' ');
       if (!/2027-03-01\|arrival\|LIS\|/.test(meta) || !/2027-03-06\|departure\|Barcelona Sants\|/.test(meta) || !/2027-03-06\|arrival\|Atocha\|/.test(meta) || !/2027-03-08\|departure\|MAD\|night/.test(meta)) bad(`R-41: the airport, station and small-hours answer don't reach the days: ${meta}`); else ok('R-41: the airports and stations named and the small-hours answer reach their days');
-      const drops = [[0, 'inAt', 'ts-0-inAt'], [0, 'inGate', 'ts-0-inGate'], [0, 'hotel', 'ts-0-hotel'], [1, 'aboard', 'ts-1-aboard'], [1, 'p0.arrive', 'ts-1-p0-arrive'], [1, 'p0.aboard', 'ts-1-p0-aboard'], [1, 'off', 'ts-1-off'],
+      const drops = [[0, 'inBy', 'ts-0-inBy'], [2, 'inBy', 'ts-2-inBy'], [0, 'inAt', 'ts-0-inAt'], [0, 'inGate', 'ts-0-inGate'], [0, 'hotel', 'ts-0-hotel'], [1, 'aboard', 'ts-1-aboard'], [1, 'p0.arrive', 'ts-1-p0-arrive'], [1, 'p0.aboard', 'ts-1-p0-aboard'], [1, 'off', 'ts-1-off'],
         [2, 'leaveAt', 'ts-2-leaveAt'], [2, 'fromGate', 'ts-2-fromGate'], [2, 'inAt', 'ts-2-inAt'], [2, 'inGate', 'ts-2-inGate'], [2, 'hotel', 'ts-2-hotel'], [2, 'homeAt', 'ts-2-homeAt'], [2, 'homeGate', 'ts-2-homeGate'], [2, 'homeNight', 'ts-2-homeNight']];
       let miss = [];
       for (const [i, key, f] of drops) { const l = JSON.parse(JSON.stringify(full)); if (key.startsWith('p0.')) l[i].ports[0][key.slice(3)] = ''; else l[i][key] = '';
         const g = await p.evaluate(l => window.__kairouteTripSteps(l), l), n = (g.needs || []).map(x => x.split(' ')[0]);
+        if (key === 'inBy') { if (n[0] !== f || n.some(x => /Gate$/.test(x))) miss.push(`${key}: asked ${n.join(',') || 'nothing'}`); continue; } // no way also takes the airport or station question away
         if (key === 'homeAt') { if (!n.includes(f)) miss.push(`${key}: not asked (${n.join(',')})`); continue; } // no time also takes the small-hours question away
         if (n.length !== 1 || n[0] !== f) miss.push(`${key}: asked ${n.join(',') || 'nothing'}`); }
       if (miss.length) bad(`R-41 planted: a detail taken out is not asked by its own field:\n   ${miss.join('\n   ')}`); else ok(`R-41 planted: each of ${drops.length} details taken out in turn is asked, by its own field`); }
@@ -236,7 +245,11 @@ function helper(r, calls) {
     if (disabled) bad(`${tag}: Build my trip is disabled with the AI off`);
     const fill = async (sel, v) => { await p.fill(sel, v); await p.dispatchEvent(sel, 'change'); };
     const tap = async (sel) => { await p.evaluate(s => { const el = document.querySelector(s); if (!el) throw new Error('no ' + s); el.click(); }, sel); await p.waitForTimeout(150); };
-    // Stop 1: Paris, 3 nights, flight in at 10:30, a hotel by name.
+    // Stop 1: Paris, 3 nights, flight in at 10:30, a hotel by name. E77: until a way is pressed none shows pressed and no
+    // airport is asked (the form's starting value is not the traveler's answer).
+    { const pre = await p.evaluate(() => ({ pressed: [...document.querySelectorAll('[data-ts="set"][data-key="inBy"][aria-pressed="true"]')].length, gate: !!document.getElementById('ts-0-inGate') }));
+      if (pre.pressed || pre.gate) bad(`${tag}: E77 a way in shows as chosen before the traveler picked one (${JSON.stringify(pre)})`); else ok(`${tag}: E77 no way in shows as chosen until the traveler picks one`); }
+    await tap('[data-ts="set"][data-i="0"][data-key="inBy"][data-v="flight"]');
     await fill('#ts-0-place', 'Paris'); await fill('#ts-0-date', '2027-05-03'); await fill('#ts-0-nights', '3'); await fill('#ts-0-inAt', '10:30'); await fill('#ts-0-hotel', HOTEL);
     // Stop 2: Athens by flight, offered the day Paris ends.
     await tap('[data-ts="addstay"]');
@@ -371,6 +384,7 @@ function helper(r, calls) {
     await p.evaluate(() => window.__kairouteAt(0, 'trips')); await p.waitForTimeout(300);
     await p.evaluate(() => document.querySelector('[data-act="newtrip"]').click()); await p.waitForTimeout(300);
     await fill('#ts-0-place', 'Athens'); await fill('#ts-0-date', '2027-04-01'); await fill('#ts-0-nights', '2'); await fill('#ts-0-hotel', 'Hotel Grande Bretagne');
+    await p.evaluate(() => { document.querySelector('[data-ts="set"][data-i="0"][data-key="inBy"][data-v="flight"]').click(); }); await p.waitForTimeout(150); await p.evaluate(() => { document.querySelector('[data-ts="set"][data-i="0"][data-key="homeBy"][data-v="flight"]').click(); }); await p.waitForTimeout(150);
     await fill('#ts-0-inAt', '10:00'); await fill('#ts-0-inGate', 'Eleftherios Venizelos'); await fill('#ts-0-homeAt', '15:00'); await fill('#ts-0-homeGate', 'Nowhere Field');
     await p.evaluate(() => [...document.querySelectorAll('#wizForm button[type=submit]')].find(x => /Build my trip/.test(x.innerText)).click()); await p.waitForTimeout(2000);
     const g = await p.evaluate(() => { const t = JSON.parse(localStorage.getItem('wayside.trip2')); return { v: window.__kairouteState().view, d0: t.days[0].pointPicked === true, want: t.days[2].gateWant, err: (window.__kairouteTruth(2) || {}).error || '', needs: window.__kairouteTripNeeds() }; });
