@@ -321,7 +321,7 @@ async function buildOpts(el, fWays, a, b) {
     opts.push(mk({ mode: "ferry", ref: w.tags.ref || "", name: w.tags.name || "", operator: w.tags.operator || "", from: nmFrom, to: nmTo, fromPt: from, toPt: to, km, ride: dur || km / ferryKmh(w.tags) * 60, every: mins(w.tags.interval), hours: w.tags.opening_hours || "", seasonal: w.tags.seasonal || "", fare: w.tags.charge || w.tags.fee || "", stops: 0, path, a, b, osm: "w" + w.id }));
   }
   // No ferry straight there: a ferry with one change (Naples to Capri, then Capri to Amalfi), from the map's courses.
-  if (!opts.some(o => o.mode === "ferry") && fWays.length) { try { opts.push(...await ferryChain(a, b, fWays)); } catch (e) {} }
+  if (!opts.some(o => o.mode === "ferry") && fWays.length) { try { opts.push(...await ferryChain(a, b, fWays, stopTag)); } catch (e) {} }
   // One option per line (the quickest way to ride it), quickest first.
   const best = new Map();
   for (const o of opts) { const k = o.mode + "|" + (o.ref || o.name || o.operator).toLowerCase(); if (!best.has(k) || best.get(k).min > o.min) best.set(k, o); }
@@ -332,10 +332,16 @@ async function buildOpts(el, fWays, a, b) {
 // calls on the way that the map does not list.
 // The name of the mapped ferry terminal or stop within 1 km of a point ("" when none).
 const pierName = (stopTag, p) => { let best = null; for (const s of stopTag.values()) if (s.name && isFinite(s.lat)) { const d = hav(s, p); if (d <= 1 && (!best || d < best.d)) best = { d, name: s.name }; } return best ? best.name : ""; };
-export function ferryByCourse(t, line, a, b, stopTag, osm) {
+// A boat is boarded and left only at a pier (rule R-06, E76): each end of the ride is the course's own end, a mapped
+// ferry terminal or stop within 1 km, or a pier given (the change point of a two-ferry trip). The point where a course
+// merely passes nearest a place is no pier (outside test, Dec 1: the Vienna-Bratislava catamaran "left" mid-Danube in
+// Vienna, 4 min after boarding, offered for rides across the city).
+export function ferryByCourse(t, line, a, b, stopTag, osm, piers = []) {
   if (line.length < 2) return null;
   const [ia, da] = nearestIdx(line, a), [ib, db] = nearestIdx(line, b);
   if (ia === ib || da * 1000 > R_FERRY * 1.5 || db * 1000 > R_FERRY * 1.5) return null;
+  const pier = i => i === 0 || i === line.length - 1 || !!pierName(stopTag, line[i]) || piers.some(p => hav(p, line[i]) <= 1);
+  if (!pier(ia) || !pier(ib)) return null;
   const path = ia < ib ? line.slice(ia, ib + 1) : line.slice(ib, ia + 1).reverse(), km = lineLen(path); if (km < 2) return null;
   const named = p => pierName(stopTag, p);
   const total = lineLen(line), dur = mins(t.duration);
@@ -346,7 +352,7 @@ export function ferryByCourse(t, line, a, b, stopTag, osm) {
 // Ferries with one change: a ferry from the pier by the start whose far end is a pier another ferry sails from to the
 // pier by the destination. Both are mapped ferry courses; the change gets a full gap between sailings plus boarding
 // (no timetable), and the pair runs only in the months both run. Kept only when it doesn't wander far off the way.
-export async function ferryChain(a, b, ways) {
+export async function ferryChain(a, b, ways, stopTag = new Map()) {
   if (!ways) { const d = await overpass(`[out:json][timeout:25];(way(around:${R_FERRY},${a.lat},${a.lng})[route=ferry];way(around:${R_FERRY},${b.lat},${b.lng})[route=ferry];);out geom 40;`); ways = (d.elements || []).filter(e => e.type === "way"); }
   const L = ways.map(w => ({ w, g: (w.geometry || []).map(p => ({ lat: p.lat, lng: p.lon ?? p.lng })) })).filter(x => x.g.length >= 2);
   const near = (x, p) => nearestIdx(x.g, p)[1] * 1000 <= R_FERRY * 1.5, fromA = L.filter(x => near(x, a)), toB = L.filter(x => near(x, b)), direct = hav(a, b), out = [];
@@ -358,7 +364,7 @@ export async function ferryChain(a, b, ways) {
       const [iy, dy] = nearestIdx(y.g, end); if (dy > 1) continue;
       const at = y.g[iy], t1 = Object.assign({}, x.w.tags), t2 = Object.assign({}, y.w.tags);
       const via = nm(t1.name).find(t => nm(t2.name).some(u => u.toLowerCase() === t.toLowerCase())) || "";
-      const l1 = ferryByCourse(t1, x.g, a, at, new Map(), "w" + x.w.id), l2 = ferryByCourse(t2, y.g, at, b, new Map(), "w" + y.w.id); if (!l1 || !l2) continue;
+      const l1 = ferryByCourse(t1, x.g, a, at, stopTag, "w" + x.w.id, [end]), l2 = ferryByCourse(t2, y.g, at, b, stopTag, "w" + y.w.id, [end]); if (!l1 || !l2) continue;
       if (l1.km + l2.km > direct * 3) continue;
       const months = l1.months && l2.months ? l1.months.filter(m => l2.months.includes(m)) : l1.months || l2.months;
       if (months && !months.length) continue;

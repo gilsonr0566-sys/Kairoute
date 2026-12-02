@@ -18,6 +18,18 @@ ok(f && JSON.stringify(f.months) === "[4,5,6,7,8,9,10]", `runs April to October 
 const back = ferryByCourse({ name: "Napoli - Amalfi" }, line, amalfi, ship, terminals, "r1");
 ok(back && back.from === "Porto di Amalfi" && back.to === "Molo Beverello", "the same course works the other way");
 ok(!ferryByCourse({}, line, ship, { lat: 40.75, lng: 14.48 }, terminals, "r1"), "no ferry offered to a place the course doesn't reach");
+// A boat is left only at a pier (R-06, E76): a long course passing through a city (Vienna to Bratislava down the
+// Danube, mapped only by its course) is not offered for a ride between two places in that city, where the course merely
+// passes nearest them; with a terminal mapped at those points it is.
+{ const danube = [[48.2124, 16.3775], [48.2033, 16.3990], [48.2008, 16.4075], [48.1935, 16.4158], [48.15, 16.55], [48.1405, 17.1077]].map(([lat, lng]) => ({ lat, lng }));
+  const city = { lat: 48.2087, lng: 16.3730 }, east = { lat: 48.2015, lng: 16.4100 };
+  ok(!ferryByCourse({ name: "Wien => Bratislava", to: "Bratislava" }, danube, east, { lat: 48.196, lng: 16.4130 }, new Map(), "r9"), "no boat offered between two points mid-course where no pier is (both ends cut)");
+  ok(!ferryByCourse({ name: "Wien => Bratislava", to: "Bratislava" }, danube, city, east, new Map(), "r9"), "no boat offered that leaves the course where no pier is (Vienna to mid-Danube, named Bratislava)");
+  const pierThere = new Map([["p", { name: "Reichsbrücke", lat: 48.2008, lng: 16.4075 }]]);
+  const f2 = ferryByCourse({ name: "Wien => Bratislava", to: "Bratislava" }, danube, city, east, pierThere, "r9");
+  ok(f2 && f2.to === "Reichsbrücke", `with a pier mapped there it is offered, to that pier (${f2 && f2.to})`);
+  const f3 = ferryByCourse({ name: "Wien => Bratislava", to: "Bratislava" }, danube, city, { lat: 48.1408, lng: 17.1070 }, new Map(), "r9");
+  ok(f3 && f3.to === "Bratislava", "from end to end of the course it is offered (its own ends are piers)"); }
 ok(JSON.stringify(runMonths("", "summer")) === "[6,7,8,9]", "seasonal=summer is June to September");
 ok(runMonths("Mo-Su 08:00-19:00", "") === null, "daily hours with no months: all year");
 ok(JSON.stringify(runMonths("May 15-Sep 30 08:00-18:00", "")) === "[5,6,7,8,9]", "May 15-Sep 30 read as May to September");
