@@ -25,6 +25,8 @@ const MUTANTS = [
     was: '"Café Central" was not a café to the lunch search (the word edge stopped at the é), so cafés were planned as restaurants' },
   { id: 'icons-as-script', file: '00-core.js', edits: [['const OTHER = /[^\\p{Script=Latin}\\p{Script=Common}\\p{Script=Inherited}\\p{Script=Braille}]/u;', 'const OTHER = /[^\\u0000-\\u024F\\u1E00-\\u1EFF\\u2000-\\u206F\\u20A0-\\u20CF]/;']],
     was: '"another script" was a list of code ranges that took an arrow, a trademark sign and the app\'s own icons for foreign letters' },
+  { id: 'same-name-stops', file: '05-places.js', edits: [['if (/^local sight$/i.test(s.name.trim()) || count.get(low(s.name)) > 1) s.name', 'if (false) s.name']],
+    was: 'George Town: stops 2 and 3 both called "Local sight", nothing on the plan to tell them apart (weekly outside test, Dec 1; escapes E81)' },
   { id: 'english-name-unused', file: '00-core.js', edits: [['if (typeof en === "string" && en.trim() && !E.otherScript(en)) return en.trim();', '']],
     was: 'a sight with an English name shown under the plain word or its transliteration instead' },
 ];

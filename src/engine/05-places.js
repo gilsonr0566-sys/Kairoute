@@ -199,6 +199,17 @@
   // their own name here (their saved opening hours are filed under it); the plan's last step writes the shown one.
   const PLAIN_AT = { point: d => d.type === "port" || d.type === "embark" || d.type === "disembark" ? "the cruise port" : d.mode === "train" ? "the station" : d.mode === "flight" ? "the airport" : "your starting point",
     lodging: () => "your hotel", hotel: () => "your hotel", pier: () => "the pier" };
+  // A stop is told apart by its name (R-11, E81; outside test Dec 1: George Town's stops 2 and 3 were both "Local
+  // sight"). A place shown by the word for what it is, when that word says nothing ("Local sight") or another stop of
+  // the city has the same name ("Beach" twice), carries its own name in Latin letters with it: "Local sight (Hog Sty
+  // Bay)". Its own name is the name on signs, beneath on its card already; now it is on every row too. One rule for the
+  // planner's names pass and the app's own sight list (src/features/source-sights.js), so every screen says the same.
+  E.namesApart = list => { const all = (list || []).filter(s => s && typeof s.name === "string"), low = n => String(n).trim().toLowerCase();
+    const count = new Map(); for (const s of all) count.set(low(s.name), (count.get(low(s.name)) || 0) + 1);
+    for (const s of all) { const own = typeof s.local === "string" ? E.say(s.local, "") : "";
+      if (!own || low(own) === low(s.name) || s.name.includes("(" + own + ")")) continue;
+      if (/^local sight$/i.test(s.name.trim()) || count.get(low(s.name)) > 1) s.name = s.name.trim() + " (" + own + ")"; }
+    return list; };
   E.namesIn = b => {
     const fix = (o, f, plain) => { if (o && typeof o[f] === "string" && E.otherScript(o[f])) o[f] = E.say(o[f], plain); };
     for (const city of Object.values((b && b.cities) || {})) for (const k of ["sites", "farther"]) for (const s of (city && city[k]) || []) {
@@ -210,6 +221,7 @@
       fix(s, "townName", "the town"); fix(s, "travelNote"); fix(s, "blurb");
       for (const x of s.townSights || []) fix(x, "name", "Local sight");
     }
+    for (const city of Object.values((b && b.cities) || {})) E.namesApart(["sites", "farther"].flatMap(k => (city && city[k]) || []));
     for (const d of (b && b.days) || []) if (d) for (const f of Object.keys(PLAIN_AT)) fix(d[f], "name", PLAIN_AT[f](d));
     for (const n of (b && b.placeNotes) || []) fix(n, "note");
     return b;

@@ -68,6 +68,10 @@ const stops = [
   // Names as a guide prints them: a capital first letter, no ", Testopolis" after them.
   stop('place de la Testcorde', ['square', 'structure'], 62, 3.6, -3.2),
   stop('Town Hall, Testopolis', ['building', 'structure'], 38, -3.6, 3.2),
+  // A way of getting about is no stop, whatever kinds it is filed under (outside test Dec 1: "Tram transport in Vienna").
+  stop('Tram transport in Testopolis', ['structure'], 64, -3.1, -2.2),
+  stop('Trams in Testopolis', [], 52, 3.3, 0.1),
+  stop('Testopolis Transport Museum', ['building', 'museum', 'structure'], 30, 2.9, 3.1),
 ];
 const guideSite = Object.assign({ id: 'wv~Q131', name: 'Musei Testolini', minutes: 30, category: 'Sight', fromGuide: true, tags: ['from-guide'] }, at(-0.3, -0.6));
 // The guide's own museum, and the travel guide's listing of it under its Italian name 400 m off (Messina, Nov 23).
@@ -119,7 +123,7 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
   ok('a travel-guide listing of a sight the guide already has, under its local name, is no second stop (Museo regionale / Regional Museum)', !get('Museo regionale di Testopolis') && sites.filter(s => /Regional Museum of Testopolis/i.test(s.name)).length === 1, sites.filter(s => /Testopolis/.test(s.name)));
   ok("a travel-guide listing shows the place's English name, whatever the listing's language (Palazzo Testi > Testi Palace)", !!get('Testi Palace') && !get('Palazzo Testi'), sites.filter(s => /Testi/.test(s.name)));
   { const loc = sites.filter(s => /Testkale|Plaj|Testesi|テスト/.test(s.local || '') || /Testkale|Plaj|Testesi|テスト/.test(s.name));
-    ok('a place with no English name in any source is shown by what it is in English, its own name beneath (Kusadasi, Nov 23)', loc.length >= 2 && loc.every(s => !/Testkale|Plaj|Testesi|テスト/.test(s.name) && /^(Museum|Beach|Local sight|[A-Z][a-z]+( or [a-z]+)?)$/.test(s.name) && s.local), loc.map(s => s.name + ' / ' + s.local));
+    ok('a place with no English name in any source is shown by what it is in English, its own name beneath; "Local sight" never alone, its own name with it (Kusadasi, Nov 23; George Town, Dec 1)', loc.length >= 2 && loc.every(s => s.local && (/^Local sight/.test(s.name) ? s.name === 'Local sight (' + s.local + ')' : !/Testkale|Plaj|Testesi|テスト/.test(s.name) && /^(Museum|Beach|[A-Z][a-z]+( or [a-z]+)?)$/.test(s.name))), loc.map(s => s.name + ' / ' + s.local));
     ok('a place known only by a name in another script and of no known kind is not offered (it could not be told apart)', !sites.some(s => /テスト/.test(s.local || s.name)), loc.map(s => s.name + ' / ' + s.local)); }
   ok('a chapel a museum\'s listing names as seen inside it is part of that museum visit, not its own stop (Sistine Chapel)', !get('Testine Chapel'), sites.map(s => s.name));
   ok('a fresco inside that chapel is no stop of its own either', !get('The Creation of Testam'));
@@ -195,6 +199,8 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
     ok('checking a folded list again adds no more time', again === 150, again); }
   const rel = await pg.evaluate(() => window.__kairoutePlaceRel({ name: 'Holstentor', lat: 53.8662, lng: 10.6797 }, { name: 'Holstentor', lat: 53.55, lng: 9.99 })[0]);
   ok('the same name 59 km apart is two places (Holstentor in Lubeck is not one near Hamburg)', rel !== 'same', rel);
+  ok('a city\'s tram or transport system is no stop, whatever kinds it is filed under (Tram transport in Vienna, Dec 1)', !sites.some(s => /^Trams? (transport )?in Testopolis$/.test(s.name)), sites.filter(s => /Tram/.test(s.name)).map(s => s.name));
+  ok('a transport museum stays a stop', !!get('Testopolis Transport Museum'), sites.filter(s => /Transport/.test(s.name)).map(s => s.name));
   ok('no source sight is called "Church" unless it is one', !sites.some(s => s.cat === 'Church' && /mosque|synagogue|shrine|-ji|-taisha/i.test(s.name)));
   await b.close();
   console.log(fails.length ? 'FAILED:\n- ' + fails.join('\n- ') : '');

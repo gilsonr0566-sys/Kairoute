@@ -36,6 +36,11 @@ const SRC_UNLESS_LISTED = /\b(stadium|stadion|stadio|stade|estadio|est[áa]dio|s
 // tower as a 40 min visit): a business or an office, or an event rather than a place (unless it names its memorial or museum).
 // An office building is no stop unless it is a listed monument (the Chrysler Building) or World Heritage.
 const SRC_BUSINESS = /\b(stock exchange|exchange|headquarters|head office|offices?|corporation|company|bank)\b/i;
+// A transport system is how one gets about, not a place to visit (outside test Dec 1: "Tram transport in Vienna", 40 min
+// "At your hotel", on 9 trips; a repeat of the non-places class, Nov 22). Whatever kinds the encyclopedia gives it (a
+// network is filed under "structure"), a system, network or "X in <city>" article about getting around is no stop; a
+// transport museum, a single bridge, lift or funicular still is (rule R-15, E80).
+const SRC_SYSTEM = /\b((public|urban|city|tram|rail|bus|metro|ferry|water)\s+)?(transport|transportation|transit)\s+(in|of|system|network|authority)\b|\b(tram|tramway|trolleybus|bus|metro|subway|rail|railway|ferry|transit|transport|cable car)\s+(network|system)s?\b|^(trams|tramways|buses|trolleybuses|ferries|public transport|transport)(\s+in\b|$)/i;
 const SRC_EVENT = /\b(disaster|crash|accident|bombing|shooting|attack|explosion|derailment|collision|fire of \d{4})\b/i, SRC_MEMORIAL = /\b(memorial|monument|museum|cenotaph)\b/i;
 // What a place IS, from the encyclopedia's facts (the helper's kinds, Nov 22 audit), never from words in its name:
 //  - a thing you can stand in or at (a building, ruin, park, square, monument, natural place) is a place;
@@ -90,7 +95,8 @@ const srcTypeName = x => { const cat = srcKindOf(x)[1]; return cat && cat !== "S
 // English words only (the traveler's language), whatever language the rest of the name is in.
 const SRC_EN_KIND = /\b(museum|gallery|collection|basilica|cathedral|church|chapel|monastery|convent|abbey|catacombs?|mosque|synagogue|forum|baths|mausoleum|tomb|amphitheat(re|er)|theat(re|er)|ruins|acropolis|agora|shrine|temple|castle|fortress|fort|citadel|bastion|palace|villa|opera house|park|gardens?|square|fountain|statue|obelisk|bridge|gate|arch|stairs|steps|monument|memorial|beach|island|lighthouse|tower|market|bazaar|harbou?r|lake|bay|cave|hill|viewpoint|old town|aquarium|zoo)\b/i;
 const srcSaysKind = x => !nonLatin(x.name) && SRC_EN_KIND.test(x.name);
-const srcNotSpot = x => srcNotPlace(x) || (!!x.localName && !srcTypeName(x)) || (SRC_NEVER.test(x.name) && !(SRC_OLD_TOWN.test(x.name) && !/\b(metro|station|line|airport|bank|school|hospital)\b/i.test(x.name))) || SRC_BUSINESS.test(x.name) || (SRC_EVENT.test(x.name) && !SRC_MEMORIAL.test(x.name)) || ((SRC_UNLESS_LISTED.test(x.name) || /\bbuilding\b/i.test(x.name)) && !x.heritage && !x.unesco);
+const srcSystem = x => SRC_SYSTEM.test((x && x.name) || "") && !SRC_MEMORIAL.test(x.name);
+const srcNotSpot = x => srcNotPlace(x) || srcSystem(x) || (!!x.localName && !srcTypeName(x)) || (SRC_NEVER.test(x.name) && !(SRC_OLD_TOWN.test(x.name) && !/\b(metro|station|line|airport|bank|school|hospital)\b/i.test(x.name))) || SRC_BUSINESS.test(x.name) || (SRC_EVENT.test(x.name) && !SRC_MEMORIAL.test(x.name)) || ((SRC_UNLESS_LISTED.test(x.name) || /\bbuilding\b/i.test(x.name)) && !x.heritage && !x.unesco);
 // What kind of stop a name describes: a typical visit length, a category and whether it is a walk-past stop.
 const SRC_KINDS = [
   [/museum|museo|musei|museu|mus[ée]e|gallery|galleria|galer[ií]a|pinacoteca|collection/i, "Museum", 90],
@@ -398,7 +404,7 @@ function sourceSights(city, src) {
   { const mine = new Set(((typeof trip !== "undefined" && trip && trip.days) || []).flatMap(d => (d.mine || []).map(String)));
     for (const k of ["sites", "farther"]) if (Array.isArray(city[k])) city[k] = city[k].filter(s => { if (!s.srcOnly || !s.wd || mine.has(String(s.id))) return true;
       const x = src.stops.find(y => y.wd === s.wd); if (x && x.localName && !s.localOnly && !s.srcName && !srcSaysKind(Object.assign({}, x, { name: s.name }))) { const t = srcTypeName(x); if (!t) return false; s.srcName = s.name; s.local = s.local || s.name; s.name = t; s.localOnly = true; }
-      return !(x && k === "sites" && srcNotPlace(x)); }); }
+      return !(srcSystem(s) || (x && k === "sites" && srcNotPlace(x))); }); }
   const centre = srcCentre(city, src); if (!centre) return 0;
   const area = String(src.area || city.city).replace(/\s*\(.*\)/, "");
   // Saved source sights take today's name rule too (R-30: saved content passes today's rules when opened).
@@ -442,6 +448,8 @@ function sourceSights(city, src) {
   // the Sistine Chapel apart from the Vatican Museums, the Temple of Athena Nike apart from the Acropolis).
   { const mine = new Set(((typeof trip !== "undefined" && trip && trip.days) || []).flatMap(d => (d.mine || []).map(String)));
     for (const st of city.sites.filter(s => s.srcOnly && s.wd && !mine.has(String(s.id)))) if (srcWholeOf(st, src, allSites(city))) { city.sites.splice(city.sites.indexOf(st), 1); if (n) n--; } }
+  // No two stops share a name, and "Local sight" never stands alone: the planner's one rule (R-11, E81).
+  if (typeof KEngine !== "undefined" && KEngine.namesApart) KEngine.namesApart(allSites(city));
   if (n) { try { console.info(`Kairoute added ${n} sights from the sources for ${city.city}`); } catch (e) {} }
   return n;
 }

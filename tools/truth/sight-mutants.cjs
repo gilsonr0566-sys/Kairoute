@@ -24,6 +24,8 @@ const MUTANTS = [
     was: 'A county or region on the map shown as a stop (sight check, Nov 23)' },
   { id: 'group-as-stop', from: 'if (x.isGroup) return true;', to: 'if (false) return true;',
     was: '"Historic Monuments of Ancient Kyoto", 17 temples across a city, as one stop (sight check, Nov 23)' },
+  { id: 'transport-system-as-stop', from: 'const srcSystem = x => SRC_SYSTEM.test(', to: 'const srcSystem = x => false && SRC_SYSTEM.test(',
+    was: '"Tram transport in Vienna", 40 min at the hotel, on 9 trips (weekly outside test, Dec 1; escapes E80)' },
   { id: 'mosque-as-church', from: '[/^mosque$/, "Mosque", 30]', to: '[/^mosque$/, "Church", 30]',
     was: 'Mosques labelled "Church" (Fable gap 11, Nov 22)' },
   { id: 'flat-visit-length', from: 'Sight: [[100, 90], [60, 60]]', to: 'Sight: []',
