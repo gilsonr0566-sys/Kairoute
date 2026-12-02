@@ -72,7 +72,33 @@ function tsCheck(legs) {
       const ds = l.ports.filter(p => p.date).map(p => p.date); if (new Set(ds).size < ds.length) return `${n}: two ports have the same date.`;
     }
     if (prev && tsEnd(prev) && l.date < tsEnd(prev)) return `${n} starts ${fmtDate(l.date)}, before the stop before it ends (${fmtDate(tsEnd(prev))}).`;
+    const clash = tsTimesClash(legs, i); if (clash) return `${n}: ${clash}`;
   }
+  const last = tsEnd(legs[legs.length - 1]), today = typeof todayISO === "function" ? todayISO() : "";
+  if (last && today && last < today) return `This trip ended on ${fmtDate(last)}, which has passed: check the dates.`;
+  return "";
+}
+// Times that can't both be true on one day (R-41, E78; Fable weekly test 2: a flight home at 5:00 am with the ship in at
+// 7:00 am, a flight out at 9:00 am before the flight in at 3:00 pm, both accepted and planned as "one plan"): on the day
+// a stop starts and the day it ends, what arrives comes before what leaves. A leaving time in the small hours said to be
+// "late that night" is after midnight, so after everything that day.
+const tsMin = t => /^\d\d:\d\d$/.test(t || "") ? +t.slice(0, 2) * 60 + +t.slice(3) : null;
+const tsClk = t => { const m = tsMin(t); return m == null ? t : typeof KEngine !== "undefined" && KEngine.clock ? KEngine.clock(m) : t; };
+function tsTimesClash(legs, i) {
+  const l = legs[i], prev = legs[i - 1], next = legs[i + 1], joinedIn = tsJoined(prev, l), joinedOut = !!next && tsJoined(l, next);
+  const here = bareName(l.k === "stay" ? l.place : l.board) || "there", end = bareName(tsWhere(l)) || "there";
+  // Arriving: the ride in (not when the stop starts straight from the one before), or off the ship into this stay.
+  const inT = joinedIn ? (l.k === "stay" && prev.k === "cruise" ? prev.off : "") : (l.k === "cruise" && tsBy(l, "inBy") === "here" ? "" : l.inAt);
+  const inWhat = joinedIn ? "you're off the ship" : "you arrive";
+  // Leaving at the end of this stop (not when the next starts straight from it): for the next stop or home.
+  const outT = joinedOut ? "" : next ? next.leaveAt : l.homeAt, outNight = (next ? next.leaveNight : l.homeNight) === "night" && tsSmall(outT);
+  const outWhat = (next ? "you leave " + end + " at " : "you leave " + end + " for home at ") + tsClk(outT);
+  if (l.k === "cruise") {
+    if (inT && l.aboard && tsMin(inT) >= tsMin(l.aboard)) return `you arrive in ${here} at ${tsClk(inT)}, after all aboard at ${tsClk(l.aboard)}. Check the times.`;
+    if (outT && l.off && !outNight && tsMin(outT) <= tsMin(l.off)) return `${outWhat}, before you're off the ship at ${tsClk(l.off)}. Check the times.`;
+    return "";
+  }
+  if ((+l.nights || 0) === 0 && inT && outT && !outNight && tsMin(outT) <= tsMin(inT)) return `${outWhat}, before ${inWhat} at ${tsClk(inT)} the same day. Check the times.`;
   return "";
 }
 // ---- R-41: every detail a day's plan depends on is asked here, up front (Richard, Nov 27: "all the information that has

@@ -20,6 +20,9 @@ const RULES = [
   { name: 'a cruise with ship times only (ways left unsaid): no flight in on boarding day', legs: [
       { k: 'cruise', board: 'Marseille, France', date: '2027-05-15', aboard: '17:00', by: { inBy: false, homeBy: false }, ports: [{ date: '2027-05-16', place: 'Barcelona, Spain', arrive: '08:00', aboard: '18:00' }], end: 'Marseille, France', endDate: '2027-05-17', off: '07:00' }],
     want: ['2027-05-15|embark|Marseille, France|flight||17:00|', '2027-05-16|port|Barcelona, Spain|flight||08:00-18:00|', '2027-05-17|arrival|Marseille, France|ship|07:00||'] },
+  { name: 'E78: leaving at 1:00 am "late that night" after arriving at 3:00 pm the same day is fine', legs: [
+      { k: 'stay', place: 'Vienna', date: '2027-06-01', nights: 0, inBy: 'flight', inAt: '15:00', homeBy: 'flight', homeAt: '01:00', homeNight: 'night' }],
+    want: ['2027-06-01|arrival|Vienna|flight|15:00||', '2027-06-01|departure|Vienna|flight|01:00||'] },
   { name: 'a cruise whose traveler is already in town (Already there): no ride in on boarding day', legs: [
       { k: 'cruise', board: 'Marseille, France', date: '2027-05-15', aboard: '17:00', inBy: 'here', ports: [], end: 'Marseille, France', endDate: '2027-05-17', off: '07:00' }],
     want: ['2027-05-15|embark|Marseille, France|flight||17:00|', '2027-05-16|sea|At sea|flight|||', '2027-05-17|arrival|Marseille, France|ship|07:00||'] },
@@ -51,7 +54,19 @@ const RULES = [
   { name: 'a port outside the cruise dates is caught', legs: [
       { k: 'cruise', board: 'Rome', date: '2027-05-01', ports: [{ date: '2027-05-09', place: 'Naples' }], end: 'Rome', endDate: '2027-05-04' }], err: /outside the cruise/ },
   { name: 'a stop that starts before the last one ends is caught', legs: [
-      { k: 'stay', place: 'Rome', date: '2027-05-01', nights: 3 }, { k: 'stay', place: 'Florence', date: '2027-05-02', nights: 2 }], err: /before the stop before it ends/ }
+      { k: 'stay', place: 'Rome', date: '2027-05-01', nights: 3 }, { k: 'stay', place: 'Florence', date: '2027-05-02', nights: 2 }], err: /before the stop before it ends/ },
+  // E78 (Fable weekly test 2, Dec 1): times that can't both be true on one day are refused, in plain words, never planned.
+  { name: 'E78: flight home at 5:00 am with the ship in at 7:00 am is refused', legs: [
+      { k: 'cruise', board: 'Barcelona', date: '2027-05-08', aboard: '17:00', ports: [], end: 'Barcelona', endDate: '2027-05-12', off: '07:00', homeBy: 'flight', homeAt: '05:00' }], err: /before you're off the ship/ },
+  { name: 'E78: leaving at 9:00 am the day you arrive at 3:00 pm (no nights) is refused', legs: [
+      { k: 'stay', place: 'Vienna', date: '2027-06-01', nights: 0, inBy: 'flight', inAt: '15:00', homeBy: 'flight', homeAt: '09:00' }], err: /before you arrive/ },
+  { name: 'E78: arriving after all aboard on boarding day is refused', legs: [
+      { k: 'cruise', board: 'Miami', date: '2027-01-11', aboard: '16:00', inBy: 'flight', inAt: '18:30', ports: [], end: 'Miami', endDate: '2027-01-14', off: '07:30' }], err: /after all aboard/ },
+  { name: 'E78: off the ship at 7:00 am into a no-night stop, leaving at 6:00 am, is refused', legs: [
+      { k: 'cruise', board: 'Rome', date: '2027-05-01', aboard: '17:00', ports: [], end: 'Rome', endDate: '2027-05-04', off: '07:00' },
+      { k: 'stay', place: 'Rome', date: '2027-05-04', nights: 0, homeBy: 'flight', homeAt: '06:00' }], err: /before you're off the ship/ },
+  { name: 'E78: a trip whose dates have all passed is refused', legs: [
+      { k: 'stay', place: 'Rome', date: '2020-05-01', nights: 3 }], err: /has passed/ }
 ];
 const MOCK = 'https://mock.test';
 const PARIS_NEXT = [
