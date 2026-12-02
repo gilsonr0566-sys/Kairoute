@@ -81,5 +81,25 @@ async function wdReads(worker) {
 { const n = await wdReads(await copy('w')); ok(n === 1, `R-34: a city's Wikidata read, back before the app stopped the ask, is kept: asked again it is not read again (read ${n} time(s))`);
   const p = await wdReads(await copy('q', null, ['if (r.ok) { const j = await r.json(); await env.USAGE.put(k, JSON.stringify(j), { expirationTtl: 30 * 86400 }).catch(() => {}); return j; } } catch (e) {} } return null; };\n  const T = {}', 'if (r.ok) { const j = await r.json(); return j; } } catch (e) {} } return null; };\n  const T = {}']));
   ok(p === 2, `planted: the helper without kept reads reads Wikidata again, and this check sees it (read ${p} time(s))`); if (p !== 2) console.log('worker-cache-check: BLIND on kept reads'); }
+// 5. R-18 (E79, outside test Dec 1): when the guides and maps refuse, the helper answered "Unknown place" (404) and the
+// app said "The travel guides and maps I use don't list sights for Vienna", an untrue statement. A place not found
+// while any lookup was refused must come back as not reached (503), so the app says it couldn't reach them; a place
+// every lookup answered for, and none knows, is still "Unknown place" (404). Planted on every run: the helper without
+// the refused count must be caught answering 404 to refused lookups.
+async function statusFor(worker, refuse) { const J = o => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json' } });
+  globalThis.fetch = async u => { if (refuse) return new Response('busy', { status: 429 }); u = String(u);
+    if (u.includes('wikivoyage.org')) return J({ query: { pages: { '-1': { title: 'Nowhereville', missing: '' } } } });
+    if (u.includes('photon.komoot.io')) return J({ features: [] });
+    if (u.includes('wikipedia.org')) return J({ query: { pages: {} } });
+    return J({}); };
+  const env = { AI_ON: '0', USAGE: { get: async () => null, put: async () => {}, delete: async () => {}, list: async () => ({ keys: [] }) } };
+  let st = 0; try { st = (await worker.fetch(new Request('https://helper.test/famous?city=Nowhereville', { headers: { Origin: 'https://gilsonr0566-sys.github.io' } }), env, { waitUntil: () => {} })).status; } catch (e) { st = -1; }
+  globalThis.fetch = async () => { throw new Error('no internet in this check'); };
+  return st; }
+{ const r = await copy('r'), a = await statusFor(r, true), b = await statusFor(r, false);
+  ok(a === 503, `R-18: guides and maps that refused give "not reached" (503), never "they list nothing" (got ${a})`);
+  ok(b === 404, `R-18: guides and maps that all answered and know no such place still give "Unknown place" (404) (got ${b})`);
+  const pl = await statusFor(await copy('r0', null, ['return refused ? { error: "Guides and maps not reached", status: 503 } : { error: "Unknown place", status: 404 };', 'return { error: "Unknown place", status: 404 };']), true);
+  ok(pl === 404, `planted: the helper without the refused count answers 404 to refused lookups, and this check sees it (got ${pl})`); if (pl !== 404) console.log('worker-cache-check: BLIND on refused lookups'); }
 console.log(`worker-cache-check: ${checks - fails} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

@@ -991,8 +991,12 @@ async function famousData(label, env, ctx) {
   // Each outside read kept as soon as it comes back, so a stopped ask loses nothing (R-34, see sourcesData).
   const sxKey = await codeKey("sx", []);
   const t0 = Date.now();
+  // refused: how many outside lookups never answered. A place not found while any lookup was refused is not known to
+  // be missing from the guides and maps: the helper says they were not reached (503), and the app says so, never that
+  // they list nothing (R-18, E79).
+  let refused = 0;
   const getJ = async (u, ms, tries) => { const k = sxKey + (await sha(u + "|")), hit = await env.USAGE.get(k); if (hit) return JSON.parse(hit);
-    for (let t = 0; t < (tries || 2); t++) { try { const r = await fetch(u, { headers: { ...UA, accept: "application/sparql-results+json" }, signal: AbortSignal.timeout(ms || 25000) }); if (r.ok) { const j = await r.json(); await env.USAGE.put(k, JSON.stringify(j), { expirationTtl: 30 * 86400 }).catch(() => {}); return j; } } catch (e) {} } return null; };
+    for (let t = 0; t < (tries || 2); t++) { try { const r = await fetch(u, { headers: { ...UA, accept: "application/sparql-results+json" }, signal: AbortSignal.timeout(ms || 25000) }); if (r.ok) { const j = await r.json(); await env.USAGE.put(k, JSON.stringify(j), { expirationTtl: 30 * 86400 }).catch(() => {}); return j; } } catch (e) {} } refused++; return null; };
   const centerOf = async name => {
     for (const t of [name, name.split(",")[0].trim()]) { const j = await getJ("https://en.wikivoyage.org/w/api.php?action=query&format=json&prop=coordinates&redirects=1&titles=" + encodeURIComponent(t), 9000);
       const pg = j && Object.values((j.query && j.query.pages) || {})[0], co = pg && pg.coordinates && pg.coordinates[0]; if (co) return { lat: co.lat, lng: co.lon }; }
@@ -1025,7 +1029,7 @@ async function famousData(label, env, ctx) {
   };
   const port = label.replace(/\s*\(.*?\)\s*/g, " ").trim(), inBr = ((/\(([^)]*)\)/.exec(label) || [])[1] || "").split(",").map(x => x.trim()).filter(Boolean);
   let area = port, center = await centerOf(port);
-  if (!center) return { error: "Unknown place", status: 404 };
+  if (!center) return refused ? { error: "Guides and maps not reached", status: 503 } : { error: "Unknown place", status: 404 };
   // The place itself (the island the encyclopedia found for the name) is where the day is spent, not a sight in it.
   const selfId = center.wd; center = { lat: center.lat, lng: center.lng };
   let main = await famous(center, 6, 8, NOT_SIGHT, 60, 20000);
