@@ -4929,13 +4929,14 @@ function dedupeSites0(c) {
   // A sight inside a bigger visit's grounds, however it got on the list, is seen in that visit (R-16, Nov 28: the
   // Erechtheion and the Theatre of Dionysus offered beside the Acropolis; source-sights.js, srcInsideOf).
   { const src0 = typeof fameAsked !== "undefined" && c.city ? fameAsked[keyOf(c.city)] : null, src = src0 && src0 !== true ? src0 : null;
-    for (const small of (c.sites || []).slice()) { if (gone.has(small)) continue; const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;
+    const into = new Map();
+    for (const small of (c.sites || []).slice()) { if (gone.has(small)) continue; const big = srcInsideOf(small, c, src, gone, into); if (!big || gone.has(big)) continue;
       try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: small.name, rel: "inside" }); } catch (e) {}
       big.lookFor = [...new Set([...(big.lookFor || []), small.name])].slice(0, 8); big.alias = [...new Set([...(big.alias || []), small.id])];
       big.mustSee = big.mustSee || small.mustSee; srcPartTime(big, small);
       { const copy = Object.assign({}, small); delete copy.merged; copy.inside = true; big.merged = (big.merged || []).filter(x => x.id !== copy.id).concat([copy]); }
       if (small.id != null && small.id !== big.id) (c.folds = c.folds || []).push({ from: small.id, to: big.id, name: small.name, into: big.name, rel: "part" });
-      gone.add(small); n++; } }
+      gone.add(small); into.set(small, big); n++; } }
   if (n) { c.sites = (c.sites || []).filter(x => !gone.has(x)); c.farther = (c.farther || []).filter(x => !gone.has(x)); }
   return n;
 }
@@ -4945,7 +4946,7 @@ function undoMerges(c, key) {
   let back = 0;
   for (const list of [c.sites || [], c.farther || []]) for (const big of list.slice()) {
     for (const m of (big.merged || []).slice()) { if (!judgedApart(m, big) && (placeRel(m, big) || placeRel(big, m))) continue;
-      if (m.inside && (judgedWholeOf(m, [big]) === big || srcInsideOf(m, { city: c.city, sites: [big] }, null, null) === big)) continue;   // still inside it (R-16, or judged so)
+      if (m.inside && (judgedWholeOf(m, [big]) === big || (sib => srcInsideOf(m, { city: c.city, sites: [big].concat(sib) }, null, new Set(sib), new Map(sib.map(x => [x, big]))) === big)((big.merged || []).filter(x => x !== m)))) continue;   // still inside it (R-16, or judged so)
       if (m.inside) srcPartTime(big, m, true);
       big.merged = big.merged.filter(x => x !== m); big.alias = (big.alias || []).filter(x => x !== m.name && x !== m.id); big.lookFor = (big.lookFor || []).filter(x => x !== m.name);
       list.push(m); back++; try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: m.name, rel: "undone" }); } catch (e) {} }
