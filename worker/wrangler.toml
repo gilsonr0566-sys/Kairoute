@@ -34,3 +34,12 @@ class_name = "Group"
 [[migrations]]
 tag = "v1-groups"
 new_sqlite_classes = ["Group"]
+
+# Free-only lock for Google lookups (paid.js, Richard Dec 2 2026): one counter object every Google call takes from first.
+[[durable_objects.bindings]]
+name = "PAIDMETER"
+class_name = "PaidMeter"
+
+[[migrations]]
+tag = "v2-paid-meter"
+new_sqlite_classes = ["PaidMeter"]
