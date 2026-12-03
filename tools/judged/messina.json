@@ -1,0 +1,55 @@
+{
+ "key": "messina",
+ "city": "Messina",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "duomo": {
+   "names": [
+    "Messina Cathedral and the astronomical clock",
+    "Duomo di Messina",
+    "Messina Cathedral"
+   ],
+   "lat": 38.1925,
+   "lng": 15.5545,
+   "wd": "Q733217"
+  },
+  "catalani": {
+   "names": [
+    "Santissima Annunziata dei Catalani",
+    "Chiesa dei Catalani",
+    "Church of the Santissima Annunziata dei Catalani"
+   ],
+   "lat": 38.1915,
+   "lng": 15.5555,
+   "wd": "Q3669197"
+  },
+  "montepieta": {
+   "names": [
+    "Palazzo del Monte di Pietà"
+   ],
+   "lat": 38.19481,
+   "lng": 15.55263,
+   "wd": "Q1423732"
+  }
+ },
+ "together": [
+  {
+   "a": "duomo",
+   "b": "catalani",
+   "why": "The Norman church is a short walk behind the cathedral."
+  }
+ ],
+ "tips": [
+  {
+   "at": "duomo",
+   "text": "The bell tower's moving figures play their show at midday each day; be in the cathedral square then."
+  }
+ ],
+ "top": [
+  {
+   "at": "duomo",
+   "why": "The cathedral's mechanical clock tower is the city's best-known sight."
+  }
+ ]
+}

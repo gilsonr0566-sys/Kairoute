@@ -566,7 +566,7 @@ function placeLabel(d) { return d.type === "sea" ? "At sea" : d.type === "port" 
 // say which guide to build) and every screen shows the plain name (mainPlace).
 function tidyDests(t) {
   let n = 0; const norm = x => String(x || "").toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]+/g, " ").trim();
-  try { if (typeof ensureBuiltins === "function") ensureBuiltins(); try { for (const k in cities) { const c = cities[k]; if (c && c.ddV !== DEDUPE_V) { if (c.ddV && c.ddV < 5) dropSourceIds(c); if (c.ddV && undoMerges(c, k)) n++; if (dedupeSites(c)) n++; c.ddV = DEDUPE_V; } } } catch (e) {} /* not yet set up while the app first loads: render does it */ (t && t.days || []).forEach(d => {
+  try { if (typeof ensureBuiltins === "function") ensureBuiltins(); try { for (const k in cities) { const c = cities[k]; if (c && (c.ddV !== DEDUPE_V || (c.jdV || "") !== judgedSig())) { if (c.ddV && c.ddV < 5) dropSourceIds(c); if (c.ddV && undoMerges(c, k)) n++; if (dedupeSites(c)) n++; c.ddV = DEDUPE_V; c.jdV = judgedSig(); } } } catch (e) {} /* not yet set up while the app first loads: render does it */ (t && t.days || []).forEach(d => {
     if (!d || d.type === "sea") return;
     // A day name that is just the place as the itinerary wrote it ("Naples, Amalfi, Pompeii") was never typed by
     // the traveler: it goes, so the day shows the plain destination. Names the traveler typed are kept.
@@ -4890,7 +4890,7 @@ if (typeof window !== "undefined") window.__kairouteTwins = () => { ensureBuilti
 if (typeof window !== "undefined") window.__kairouteDupScan = () => { ensureBuiltins(); const out = []; const seen = new Set(); for (const k in cities) { const c = cities[k]; if (!c || seen.has(c)) continue; seen.add(c); const all = allSites(c); for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const r = placeRel(all[i], all[j]) || placeRel(all[j], all[i]); if (r) out.push(c.city + ": " + all[i].name + " / " + all[j].name + " (" + r + ")"); } } return out; };
 // Removes repeats and parts from a guide: of two names for one place the better known (a must-see, then the one
 // with more written about it) stays; a part goes into the bigger place's "look for" list.
-const DEDUPE_V = 6; const dedupeLog = []; // 4: the city's own name tells nothing apart (Acropolis of Athens); 5: source ids and local names taken only from sure matches (old ones dropped, so wrong merges are undone); dedupeLog: what was folded, for the review tools
+const DEDUPE_V = 7; const dedupeLog = []; // 7: build-time guide judgments (src/features/judged.js) fold or keep apart; 4: the city's own name tells nothing apart (Acropolis of Athens); 5: source ids and local names taken only from sure matches (old ones dropped, so wrong merges are undone); dedupeLog: what was folded, for the review tools
 // Ids and local names a saved guide took from a loose source match can't be told from good ones, so all are dropped
 // (folded copies too) and taken again, sure matches only, when the sources next load.
 function dropSourceIds(c) { for (const x of allSites(c)) { delete x.wd; delete x.local; for (const m of x.merged || []) { delete m.wd; delete m.local; } } }
@@ -4910,6 +4910,7 @@ function dedupeSites0(c) {
   const rank = x => (x.mustSee ? 1000 : 0) + (x.unesco ? 100 : 0) + (x.quick ? -500 : 0) + (x.srcOnly ? -50 : 0) + String(x.guide || "").length / 100 + (x.builtin ? 0 : 1); // a written sight beats a bare one from the sources
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
     const a = all[i], b = all[j]; if (gone.has(a) || gone.has(b)) continue;
+    if (judgedApart(a, b)) continue; // judged two visits (own building and ticket), whatever the names say
     let r = placeRel(a, b), big = a, small = b;
     if (!r) { r = placeRel(b, a); if (r) { big = b; small = a; } }
     if (!r) continue;
@@ -4928,13 +4929,14 @@ function dedupeSites0(c) {
   // A sight inside a bigger visit's grounds, however it got on the list, is seen in that visit (R-16, Nov 28: the
   // Erechtheion and the Theatre of Dionysus offered beside the Acropolis; source-sights.js, srcInsideOf).
   { const src0 = typeof fameAsked !== "undefined" && c.city ? fameAsked[keyOf(c.city)] : null, src = src0 && src0 !== true ? src0 : null;
-    for (const small of (c.sites || []).slice()) { if (gone.has(small)) continue; const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;
+    const into = new Map();
+    for (const small of (c.sites || []).slice()) { if (gone.has(small)) continue; const big = srcInsideOf(small, c, src, gone, into); if (!big || gone.has(big)) continue;
       try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: small.name, rel: "inside" }); } catch (e) {}
       big.lookFor = [...new Set([...(big.lookFor || []), small.name])].slice(0, 8); big.alias = [...new Set([...(big.alias || []), small.id])];
       big.mustSee = big.mustSee || small.mustSee; srcPartTime(big, small);
       { const copy = Object.assign({}, small); delete copy.merged; copy.inside = true; big.merged = (big.merged || []).filter(x => x.id !== copy.id).concat([copy]); }
       if (small.id != null && small.id !== big.id) (c.folds = c.folds || []).push({ from: small.id, to: big.id, name: small.name, into: big.name, rel: "part" });
-      gone.add(small); n++; } }
+      gone.add(small); into.set(small, big); n++; } }
   if (n) { c.sites = (c.sites || []).filter(x => !gone.has(x)); c.farther = (c.farther || []).filter(x => !gone.has(x)); }
   return n;
 }
@@ -4943,8 +4945,8 @@ function dedupeSites0(c) {
 function undoMerges(c, key) {
   let back = 0;
   for (const list of [c.sites || [], c.farther || []]) for (const big of list.slice()) {
-    for (const m of (big.merged || []).slice()) { if (placeRel(m, big) || placeRel(big, m)) continue;
-      if (m.inside && srcInsideOf(m, { city: c.city, sites: [big] }, null, null) === big) continue;   // still inside it (R-16)
+    for (const m of (big.merged || []).slice()) { if (!judgedApart(m, big) && (placeRel(m, big) || placeRel(big, m))) continue;
+      if (m.inside && (judgedWholeOf(m, [big]) === big || (sib => srcInsideOf(m, { city: c.city, sites: [big].concat(sib) }, null, new Set(sib), new Map(sib.map(x => [x, big]))) === big)((big.merged || []).filter(x => x !== m)))) continue;   // still inside it (R-16, or judged so)
       if (m.inside) srcPartTime(big, m, true);
       big.merged = big.merged.filter(x => x !== m); big.alias = (big.alias || []).filter(x => x !== m.name && x !== m.id); big.lookFor = (big.lookFor || []).filter(x => x !== m.name);
       list.push(m); back++; try { dedupeLog.push({ city: c.city || "", kept: big.name, gone: m.name, rel: "undone" }); } catch (e) {} }
@@ -7590,18 +7592,18 @@ ${quietOn(s) ? quietLine(s) : ""}<div class="audio"><button class="btn" data-pla
       ${picksBlock(s)}
       ${gxStopExtras(s, city)}
       ${srcNote(s)}
-      ${s.photoTip || s.travelerTip || s.hours || s.tickets || s.crowds || s.priceNote || s.web || (s.sources && s.sources.length) ? `<details class="more scmore"><summary>Hours, tickets and photo tips</summary><div class="scmorein">
+      ${(sc => s.photoTip || s.travelerTip || s.hours || s.tickets || sc || s.priceNote || s.web || (s.sources && s.sources.length) ? `<details class="more scmore"><summary>Hours, tickets and photo tips</summary><div class="scmorein">
       ${s.photoTip || s.travelerTip ? `<div class="tipsgrid">${s.photoTip ? `<p class="phototip"><b>Photo spot</b> ${esc(s.photoTip)} <a href="${photos}" target="_blank" rel="noopener">See photos</a></p>` : ""}${s.travelerTip ? `<p class="phototip"><b>From travelers</b> ${esc(unitText(s.travelerTip))}</p>` : ""}</div>` : ""}
-      ${s.hours || s.tickets || s.crowds || s.priceNote || s.web ? `<div class="before"><span class="eyebrow">Before you go</span>
+      ${s.hours || s.tickets || sc || s.priceNote || s.web ? `<div class="before"><span class="eyebrow">Before you go</span>
         ${txt(s.hours) && txt(hoursText(s.hours)) ? `<div><b>Hours</b><span>${esc(hoursText(s.hours))}${txt(s.closed) ? " · " + esc(s.closed) : ""}</span></div>` : ""}
         ${s.priceNote ? `<div><b>Price</b><span>${esc(s.priceNote)}</span></div>` : ""}
         ${s.tickets ? `<div><b>Tickets</b><span>${esc(s.tickets)}${bookAhead(s) ? (L => L ? ` <a href="${esc(L.url)}" target="_blank" rel="noopener">${esc(L.label)} ↗</a>` : "")(tixFor(s, day())) : ""}</span></div>` : ""}
-        ${s.crowds ? `<div><b>Crowds</b><span>${esc(s.crowds)}</span></div>` : ""}
+        ${sc ? `<div><b>Crowds</b><span>${esc(sc)}${s.crowds ? "" : ` <i class="ai-note">(your guide's advice)</i>`}</span></div>` : ""}
         ${s.access && P().access !== "none" ? `<div><b>Access</b><span>${esc(s.access)}</span></div>` : ""}
         ${s.web ? `<div><b>Website</b><span><a href="${esc(s.web)}" target="_blank" rel="noopener">Official site ↗</a></span></div>` : ""}
       </div>` : ""}
       ${s.sources && s.sources.length ? `<p class="ai-note">Checked against: ${s.sources.filter(x => x !== "map").map(esc).join(", ") || "the map"}${s.sources.includes("map") && s.sources.length > 1 ? " and the map" : ""}.</p>` : ""}
-      </div></details>` : ""}
+      </div></details>` : "")(s.crowds || judgedTip(s))}
       ${(() => { const tr = translations[s.id + "|" + P().lang]; const need = P().lang !== "English" && city.lang !== P().lang;
         return need ? (tr ? `<div class="guidetext" id="tr-${esc(s.id)}">${tr.text ? paras(tr.text) : `<p class="ai-note"><span class="spinner"></span> Translating…</p>`}</div>${tr.error ? `<p class="ai-note">${esc(tr.error)}</p>` : ""}` : (ready ? `<div><button class="btn ghost small" data-translate="${esc(s.id)}">Read it in ${esc(P().lang)}</button></div>` : "")) : ""; })()}
       ${dp ? `<div class="guidetext" id="deep-${esc(s.id)}">${dp.text ? paras(dp.text) : `<p class="ai-note"><span class="spinner"></span> Your guide is thinking…</p>`}</div>${dp.error ? `<p class="ai-note">${esc(dp.error)}</p>` : ""}` : ""}
@@ -7672,7 +7674,7 @@ function walkText(st, next2) {
   if (st.type === "stop" && st.place.summary) t += " " + st.place.summary;
   if (st.type === "stop" && st.place.along) t += " It's a quick one, right on your way.";
   if (st.type === "meal") t += " " + (st.place.why || "") + " Plan on about " + dur(st.meal.len) + ".";
-  if (st.type === "stop" && st.place.crowds) t += "\n\nA tip: " + st.place.crowds;
+  if (st.type === "stop" && (st.place.crowds || judgedTip(st.place))) t += "\n\nA tip: " + (st.place.crowds || judgedTip(st.place));
   if (next2 && next2.type === "stop" && next2.place.along) t += `\n\nOn the way, keep an eye out for ${next2.place.name}.`;
   return t;
 }

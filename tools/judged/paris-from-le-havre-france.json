@@ -1,0 +1,270 @@
+{
+ "key": "paris from le havre france",
+ "city": "Paris (from Le Havre)",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "eiffel": {
+   "names": [
+    "Eiffel Tower"
+   ],
+   "lat": 48.858,
+   "lng": 2.2953,
+   "wd": "Q243"
+  },
+  "champ": {
+   "names": [
+    "Champ de Mars"
+   ],
+   "lat": 48.85613,
+   "lng": 2.29803
+  },
+  "louvre": {
+   "names": [
+    "Louvre Museum"
+   ],
+   "lat": 48.86111,
+   "lng": 2.33583
+  },
+  "tuileries": {
+   "names": [
+    "Tuileries Garden"
+   ],
+   "lat": 48.86389,
+   "lng": 2.32611
+  },
+  "concorde": {
+   "names": [
+    "place de la Concorde"
+   ],
+   "lat": 48.86563,
+   "lng": 2.32124
+  },
+  "notredame": {
+   "names": [
+    "Notre-Dame de Paris"
+   ],
+   "lat": 48.853,
+   "lng": 2.3498
+  },
+  "chapelle": {
+   "names": [
+    "Sainte Chapelle"
+   ],
+   "lat": 48.85537,
+   "lng": 2.34503
+  },
+  "conciergerie": {
+   "names": [
+    "Conciergerie"
+   ],
+   "lat": 48.85639,
+   "lng": 2.34556
+  },
+  "arc": {
+   "names": [
+    "Arc de Triomphe"
+   ],
+   "lat": 48.87378,
+   "lng": 2.29504
+  },
+  "champs": {
+   "names": [
+    "avenue des Champs-Élysées"
+   ],
+   "lat": 48.86967,
+   "lng": 2.30786
+  },
+  "orsay": {
+   "names": [
+    "Musée d'Orsay"
+   ],
+   "lat": 48.85997,
+   "lng": 2.32653
+  },
+  "grandp": {
+   "names": [
+    "Grand Palais"
+   ],
+   "lat": 48.86611,
+   "lng": 2.3125
+  },
+  "petitp": {
+   "names": [
+    "Petit Palais"
+   ],
+   "lat": 48.86603,
+   "lng": 2.31455
+  },
+  "alex": {
+   "names": [
+    "Pont Alexandre III"
+   ],
+   "lat": 48.86361,
+   "lng": 2.31361
+  },
+  "bnf": {
+   "names": [
+    "Bibliothèque nationale de France"
+   ],
+   "lat": 48.83361,
+   "lng": 2.37583
+  },
+  "assembly": {
+   "names": [
+    "National Assembly"
+   ],
+   "lat": 48.86194,
+   "lng": 2.31861
+  },
+  "sorbonne": {
+   "names": [
+    "Sorbonne"
+   ],
+   "lat": 48.84864,
+   "lng": 2.34356
+  },
+  "luxpalace": {
+   "names": [
+    "Luxembourg Palace"
+   ],
+   "lat": 48.84833,
+   "lng": 2.3375
+  },
+  "samaritaine": {
+   "names": [
+    "La Samaritaine"
+   ],
+   "lat": 48.85889,
+   "lng": 2.34208
+  },
+  "vincennes-bois": {
+   "names": [
+    "Bois de Vincennes"
+   ],
+   "lat": 48.82807,
+   "lng": 2.43292
+  },
+  "invalides": {
+   "names": [
+    "Les Invalides"
+   ],
+   "lat": 48.855,
+   "lng": 2.3125
+  },
+  "branly": {
+   "names": [
+    "Musée du quai Branly"
+   ],
+   "lat": 48.86098,
+   "lng": 2.29787
+  }
+ },
+ "apart": [
+  {
+   "a": "chapelle",
+   "b": "conciergerie",
+   "why": "Two monuments with their own entrances and tickets, side by side in the old palace."
+  }
+ ],
+ "together": [
+  {
+   "a": "eiffel",
+   "b": "champ",
+   "why": "The park stretches out from the tower's feet."
+  },
+  {
+   "a": "louvre",
+   "b": "tuileries",
+   "why": "The garden starts at the museum's west side."
+  },
+  {
+   "a": "notredame",
+   "b": "chapelle",
+   "why": "Both are on the Île de la Cité, a short walk apart."
+  },
+  {
+   "a": "chapelle",
+   "b": "conciergerie",
+   "why": "Side by side in the old royal palace."
+  },
+  {
+   "a": "arc",
+   "b": "champs",
+   "why": "The avenue runs straight down from the arch."
+  },
+  {
+   "a": "grandp",
+   "b": "petitp",
+   "why": "They face each other across one street."
+  },
+  {
+   "a": "petitp",
+   "b": "alex",
+   "why": "The bridge is at the end of the same street."
+  },
+  {
+   "a": "eiffel",
+   "b": "branly",
+   "why": "The museum is on the riverbank next to the tower."
+  }
+ ],
+ "tips": [
+  {
+   "at": "eiffel",
+   "text": "Timed tickets sell out; book ahead, and the summit lift has its own queue."
+  },
+  {
+   "at": "louvre",
+   "text": "Entry is by timed ticket; book ahead and enter by the less busy gates."
+  },
+  {
+   "at": "chapelle",
+   "text": "The stained glass is at its best on a sunny day, around midday."
+  }
+ ],
+ "top": [
+  {
+   "at": "eiffel",
+   "why": "The city's symbol."
+  },
+  {
+   "at": "louvre",
+   "why": "The world's most visited museum."
+  },
+  {
+   "at": "notredame",
+   "why": "The cathedral of Paris, reopened after the fire."
+  },
+  {
+   "at": "orsay",
+   "why": "The great Impressionist collection."
+  }
+ ],
+ "minor": [
+  {
+   "at": "bnf",
+   "why": "A research library; its towers are seen from outside."
+  },
+  {
+   "at": "assembly",
+   "why": "The parliament, seen from outside; visits are rare."
+  },
+  {
+   "at": "sorbonne",
+   "why": "A university, seen from outside."
+  },
+  {
+   "at": "luxpalace",
+   "why": "The Senate building, seen from its garden."
+  },
+  {
+   "at": "samaritaine",
+   "why": "A department store, for shopping."
+  },
+  {
+   "at": "vincennes-bois",
+   "why": "A large park on the edge of the city, for a long walk."
+  }
+ ]
+}

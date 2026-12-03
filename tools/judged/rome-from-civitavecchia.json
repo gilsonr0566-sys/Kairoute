@@ -1,0 +1,358 @@
+{
+ "key": "rome from civitavecchia",
+ "city": "Rome (from Civitavecchia)",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "colosseum": {
+   "names": [
+    "Colosseum"
+   ],
+   "lat": 41.89059,
+   "lng": 12.49156,
+   "wd": "Q10285"
+  },
+  "colforum": {
+   "names": [
+    "Colosseum and Roman Forum"
+   ],
+   "lat": 41.8902,
+   "lng": 12.4922
+  },
+  "forum": {
+   "names": [
+    "The Roman Forum",
+    "Roman Forum"
+   ],
+   "lat": 41.8922,
+   "lng": 12.4852,
+   "wd": "Q180212"
+  },
+  "palatine": {
+   "names": [
+    "Palatine Hill"
+   ],
+   "lat": 41.88833,
+   "lng": 12.48694,
+   "wd": "Q200642"
+  },
+  "titus": {
+   "names": [
+    "Arch of Titus"
+   ],
+   "lat": 41.89072,
+   "lng": 12.48859,
+   "wd": "Q723887"
+  },
+  "constantine": {
+   "names": [
+    "Arch of Constantine"
+   ],
+   "lat": 41.88977,
+   "lng": 12.49066,
+   "wd": "Q5786"
+  },
+  "circus": {
+   "names": [
+    "Circus Maximus"
+   ],
+   "lat": 41.8859,
+   "lng": 12.4857,
+   "wd": "Q207808"
+  },
+  "stpeter": {
+   "names": [
+    "St Peter's Basilica",
+    "St. Peter's Basilica"
+   ],
+   "lat": 41.9022,
+   "lng": 12.4539,
+   "wd": "Q12512"
+  },
+  "square": {
+   "names": [
+    "St. Peter's Square",
+    "Saint Peter's Square"
+   ],
+   "lat": 41.90222,
+   "lng": 12.45726,
+   "wd": "Q83425"
+  },
+  "vatmus": {
+   "names": [
+    "The Vatican Museum",
+    "Vatican Museums"
+   ],
+   "lat": 41.90655,
+   "lng": 12.45363,
+   "wd": "Q182955"
+  },
+  "steps": {
+   "names": [
+    "The Spanish Steps",
+    "Spanish Steps"
+   ],
+   "lat": 41.90611,
+   "lng": 12.48278,
+   "wd": "Q848072"
+  },
+  "pspagna": {
+   "names": [
+    "Piazza di Spagna"
+   ],
+   "lat": 41.90595,
+   "lng": 12.48206,
+   "wd": "Q15124814"
+  },
+  "navona": {
+   "names": [
+    "Piazza Navona"
+   ],
+   "lat": 41.89889,
+   "lng": 12.47306,
+   "wd": "Q463400"
+  },
+  "fiumi": {
+   "names": [
+    "Fontana dei Quattro Fiumi",
+    "Four Rivers Fountain"
+   ],
+   "lat": 41.89895,
+   "lng": 12.47307,
+   "wd": "Q655470"
+  },
+  "angelo": {
+   "names": [
+    "Castel Sant'Angelo"
+   ],
+   "lat": 41.90306,
+   "lng": 12.46636,
+   "wd": "Q486382"
+  },
+  "ponte-angelo": {
+   "names": [
+    "Ponte Sant'Angelo"
+   ],
+   "lat": 41.9018,
+   "lng": 12.46645,
+   "wd": "Q870476"
+  },
+  "pantheon": {
+   "names": [
+    "Pantheon",
+    "The Pantheon"
+   ],
+   "lat": 41.89856,
+   "lng": 12.47685,
+   "wd": "Q99309"
+  },
+  "minerva": {
+   "names": [
+    "Santa Maria sopra Minerva"
+   ],
+   "lat": 41.89806,
+   "lng": 12.47833,
+   "wd": "Q823685"
+  },
+  "aracoeli": {
+   "names": [
+    "Santa Maria in Aracoeli"
+   ],
+   "lat": 41.89398,
+   "lng": 12.48279,
+   "wd": "Q318660"
+  },
+  "capitoline": {
+   "names": [
+    "Musei Capitolini",
+    "Capitoline Museums"
+   ],
+   "lat": 41.89306,
+   "lng": 12.4825,
+   "wd": "Q333906"
+  },
+  "vittoriano": {
+   "names": [
+    "Vittorio Emanuele Monument",
+    "Altare della Patria"
+   ],
+   "lat": 41.89501,
+   "lng": 12.48289,
+   "wd": "Q506234"
+  },
+  "venezia": {
+   "names": [
+    "Piazza Venezia"
+   ],
+   "lat": 41.896,
+   "lng": 12.48244,
+   "wd": "Q874832"
+  },
+  "olympic": {
+   "names": [
+    "Olympic Stadium",
+    "Stadio Olimpico"
+   ],
+   "lat": 41.93387,
+   "lng": 12.45471,
+   "wd": "Q159884"
+  },
+  "servian": {
+   "names": [
+    "Servian walls",
+    "Servian Wall"
+   ],
+   "lat": 41.90167,
+   "lng": 12.50167,
+   "wd": "Q281330"
+  },
+  "quirinal": {
+   "names": [
+    "Palazzo del Quirinale",
+    "Quirinal Palace"
+   ],
+   "lat": 41.9,
+   "lng": 12.4869,
+   "wd": "Q223079"
+  },
+  "civitavecchia": {
+   "names": [
+    "Civitavecchia"
+   ],
+   "r": 2.5,
+   "lat": 42.0882,
+   "lng": 11.79855
+  },
+  "sanpietro-st": {
+   "names": [
+    "Roma San Pietro"
+   ],
+   "r": 0.4,
+   "lat": 41.89614,
+   "lng": 12.45458
+  }
+ },
+ "parts": [
+  {
+   "part": "titus",
+   "of": "forum",
+   "why": "The arch stands on the Sacred Way inside the Forum's grounds."
+  },
+  {
+   "part": "palatine",
+   "of": "forum",
+   "why": "The Palatine and the Forum are one fenced site on one ticket, walked in one visit."
+  },
+  {
+   "part": "constantine",
+   "of": "colosseum",
+   "why": "The arch stands beside the Colosseum and is seen on the way in."
+  },
+  {
+   "part": "titus",
+   "of": "colforum",
+   "why": "The arch stands on the Sacred Way inside the Forum's grounds."
+  },
+  {
+   "part": "palatine",
+   "of": "colforum",
+   "why": "The Palatine and the Forum are one fenced site on the same ticket as the Colosseum."
+  },
+  {
+   "part": "constantine",
+   "of": "colforum",
+   "why": "The arch stands beside the Colosseum and is seen on the way in."
+  },
+  {
+   "part": "square",
+   "of": "stpeter",
+   "why": "You cross the square to enter the basilica."
+  },
+  {
+   "part": "pspagna",
+   "of": "steps",
+   "why": "The steps rise from this square: they are one place."
+  },
+  {
+   "part": "fiumi",
+   "of": "navona",
+   "why": "The fountain stands in the middle of the square."
+  },
+  {
+   "part": "ponte-angelo",
+   "of": "angelo",
+   "why": "The angel bridge leads straight to the castle's gate."
+  }
+ ],
+ "apart": [
+  {
+   "a": "vatmus",
+   "b": "stpeter",
+   "why": "The Vatican Museums have their own entrance and ticket, a long visit apart from the free basilica."
+  }
+ ],
+ "together": [
+  {
+   "a": "vatmus",
+   "b": "stpeter",
+   "why": "The Sistine Chapel and the basilica are a short walk apart inside the Vatican: one half day."
+  },
+  {
+   "a": "circus",
+   "b": "palatine",
+   "why": "The Circus is seen from the Palatine's edge and lies just below it."
+  },
+  {
+   "a": "pantheon",
+   "b": "minerva",
+   "why": "The church with Bernini's elephant is a minute behind the Pantheon."
+  },
+  {
+   "a": "aracoeli",
+   "b": "capitoline",
+   "why": "Both stand on the Capitoline Hill, up the same steps."
+  },
+  {
+   "a": "vittoriano",
+   "b": "capitoline",
+   "why": "The monument and the Capitoline Hill are side by side above Piazza Venezia."
+  }
+ ],
+ "rides": [
+  {
+   "from": "civitavecchia",
+   "to": "sanpietro-st",
+   "way": "train",
+   "why": "The regional train from Civitavecchia runs on a timetable to Roma San Pietro, beside the Vatican, and avoids the motorway traffic into Rome.",
+   "both": true
+  }
+ ],
+ "tips": [
+  {
+   "at": "vatmus",
+   "text": "Timed tickets sell out in busy months; book ahead and go early, before the tour groups."
+  },
+  {
+   "at": "stpeter",
+   "text": "The security line grows through the morning; it is shortest at opening."
+  },
+  {
+   "at": "colosseum",
+   "text": "Entry is by timed ticket; book ahead, and allow time for the security check."
+  }
+ ],
+ "minor": [
+  {
+   "at": "olympic",
+   "why": "A football stadium, visited for a match rather than as a sight."
+  },
+  {
+   "at": "servian",
+   "why": "Only fragments of the old wall remain, seen in passing near Termini station."
+  },
+  {
+   "at": "quirinal",
+   "why": "The president's palace opens only for booked tours on some days; seen from its square otherwise."
+  }
+ ]
+}

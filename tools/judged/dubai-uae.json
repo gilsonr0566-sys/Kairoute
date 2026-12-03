@@ -1,0 +1,80 @@
+{
+ "key": "dubai uae",
+ "city": "Dubai",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "bastakiya": {
+   "names": [
+    "Al Bastakiya"
+   ],
+   "lat": 25.26389,
+   "lng": 55.3,
+   "wd": "Q2094764"
+  },
+  "museum": {
+   "names": [
+    "Dubai Museum"
+   ],
+   "lat": 25.26306,
+   "lng": 55.29722
+  },
+  "towers": {
+   "names": [
+    "Emirates Towers"
+   ],
+   "lat": 25.21758,
+   "lng": 55.28306,
+   "wd": "Q1332229"
+  },
+  "jumeirah": {
+   "names": [
+    "Jumeirah Mosque"
+   ],
+   "lat": 25.23397,
+   "lng": 55.2655,
+   "wd": "Q2298717"
+  },
+  "frame": {
+   "names": [
+    "Dubai Frame"
+   ],
+   "lat": 25.23553,
+   "lng": 55.30032,
+   "wd": "Q20386392"
+  },
+  "future": {
+   "names": [
+    "Museum of the Future"
+   ],
+   "lat": 25.21912,
+   "lng": 55.2821,
+   "wd": "Q22948398"
+  }
+ },
+ "together": [
+  {
+   "a": "bastakiya",
+   "b": "museum",
+   "why": "The old fort and the wind-tower lanes are side by side by the creek."
+  }
+ ],
+ "tips": [
+  {
+   "at": "future",
+   "text": "Entry is by timed ticket that often sells out; book ahead."
+  }
+ ],
+ "minor": [
+  {
+   "at": "towers",
+   "why": "Office and hotel towers, seen from outside."
+  }
+ ],
+ "missing": [
+  {
+   "name": "Burj Khalifa",
+   "why": "The world's tallest building is the sight most visitors come to see, and the app's list for the city doesn't have it."
+  }
+ ]
+}

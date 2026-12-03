@@ -1,0 +1,57 @@
+{
+ "key": "ketchikan alaska",
+ "city": "Ketchikan",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "saxman": {
+   "names": [
+    "Saxman Totem Park"
+   ],
+   "lat": 55.3197,
+   "lng": -131.595
+  },
+  "totem": {
+   "names": [
+    "Totem Heritage Center"
+   ],
+   "lat": 55.3426,
+   "lng": -131.634,
+   "wd": "Q3532720"
+  },
+  "discovery": {
+   "names": [
+    "Southeast Alaska Discovery Center"
+   ],
+   "lat": 55.3406,
+   "lng": -131.644,
+   "wd": "Q16946986"
+  },
+  "tongass": {
+   "names": [
+    "Tongass Historical Museum"
+   ],
+   "lat": 55.34251,
+   "lng": -131.64357
+  }
+ },
+ "together": [
+  {
+   "a": "totem",
+   "b": "tongass",
+   "why": "A short walk apart along the creek."
+  }
+ ],
+ "top": [
+  {
+   "at": "saxman",
+   "why": "One of the largest collections of standing totem poles."
+  }
+ ],
+ "missing": [
+  {
+   "name": "Creek Street",
+   "why": "The boardwalk on stilts over the creek is the town's best-known walk, and the app's list doesn't have it."
+  }
+ ]
+}

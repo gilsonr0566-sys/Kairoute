@@ -57,8 +57,12 @@
   // keeps them together is fitted to the day's hours, meals and end, and one is taken only when it is no later, keeps its
   // lunch as well and ends in time as the cheapest order does; a repair that must move them apart still can.
   E.NEIGHBOUR_KM = 0.5; E.DETOUR_KM = 1; E.SIDE_ALLOW_MIN = 15; E.SIDE_QUICK_MIN = 10; E.SIDE_END_MIN = 15; E.SIDE_FIRST_COST = 5;
+  // Two sights a build-time guide judgment puts on the same walk (E.judgedTogether, set by the app from its judged data;
+  // absent in Node) count as neighbours up to E.TOGETHER_KM apart: the day's clock still decides (70-day.js arrangeBy).
+  E.TOGETHER_KM = 2;
+  const together = (a, b) => typeof E.judgedTogether === "function" && E.hav(a, b) <= E.TOGETHER_KM && !!E.judgedTogether(a, b);
   const split = seq => { for (let i = 0; i < seq.length; i++) for (let j = i + 2; j < seq.length; j++) {
-    const a = seq[i], b = seq[j]; if (a.far || b.far || !E.fin(a.lat) || !E.fin(b.lat) || E.hav(a, b) > E.NEIGHBOUR_KM) continue;
+    const a = seq[i], b = seq[j]; if (a.far || b.far || !E.fin(a.lat) || !E.fin(b.lat) || (E.hav(a, b) > E.NEIGHBOUR_KM && !together(a, b))) continue;
     if (seq.slice(i + 1, j).some(x => E.fin(x.lat) && E.hav(x, a) > E.DETOUR_KM && E.hav(x, b) > E.DETOUR_KM)) return [i, j]; } return null; };
   // Every order that keeps the neighbours together, made from the cheapest one by moving one of a split pair next to the
   // other (both ways, a few times over), within a loose bound of the estimate: the day picks among them by its real rides

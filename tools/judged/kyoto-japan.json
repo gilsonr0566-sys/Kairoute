@@ -1,0 +1,157 @@
+{
+ "key": "kyoto japan",
+ "city": "Kyoto",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "kiyomizu": {
+   "names": [
+    "Kiyomizu-dera"
+   ],
+   "lat": 34.99483,
+   "lng": 135.785,
+   "wd": "Q221716"
+  },
+  "hokanji": {
+   "names": [
+    "Hōkan-ji Temple"
+   ],
+   "lat": 34.99855,
+   "lng": 135.77924,
+   "wd": "Q11555353"
+  },
+  "kodaiji": {
+   "names": [
+    "Kōdai-ji Temple"
+   ],
+   "lat": 35.00076,
+   "lng": 135.78111,
+   "wd": "Q2702064"
+  },
+  "kinkaku": {
+   "names": [
+    "Kinkaku-ji Temple"
+   ],
+   "lat": 35.0395,
+   "lng": 135.7285,
+   "wd": "Q270983"
+  },
+  "ryoanji": {
+   "names": [
+    "Ryōan-ji Temple"
+   ],
+   "lat": 35.03444,
+   "lng": 135.71833,
+   "wd": "Q587371"
+  },
+  "ginkaku": {
+   "names": [
+    "Ginkaku-ji Temple"
+   ],
+   "lat": 35.02667,
+   "lng": 135.79833,
+   "wd": "Q257473"
+  },
+  "nanzen": {
+   "names": [
+    "Nanzen-ji Temple"
+   ],
+   "lat": 35.01127,
+   "lng": 135.79308,
+   "wd": "Q1089767"
+  },
+  "fushimi": {
+   "names": [
+    "Fushimi Inari-taisha"
+   ],
+   "lat": 34.96722,
+   "lng": 135.77278,
+   "wd": "Q714828"
+  },
+  "umbrella": {
+   "names": [
+    "Historic Monuments of Ancient Kyoto"
+   ],
+   "lat": 35.06028,
+   "lng": 135.75278
+  },
+  "kyoto-st": {
+   "names": [
+    "Kyoto Tower"
+   ],
+   "r": 0.6,
+   "lat": 34.9875,
+   "lng": 135.75917,
+   "wd": "Q1201304"
+  },
+  "inari-st": {
+   "names": [
+    "Fushimi Inari-taisha"
+   ],
+   "r": 0.6,
+   "lat": 34.96722,
+   "lng": 135.77278,
+   "wd": "Q714828"
+  }
+ },
+ "together": [
+  {
+   "a": "kiyomizu",
+   "b": "hokanji",
+   "why": "The old lanes run down from the temple to the pagoda."
+  },
+  {
+   "a": "kinkaku",
+   "b": "ryoanji",
+   "why": "A short walk between the golden pavilion and the rock garden."
+  },
+  {
+   "a": "ginkaku",
+   "b": "nanzen",
+   "why": "The Philosopher's Path joins them along a canal."
+  }
+ ],
+ "rides": [
+  {
+   "from": "kyoto-st",
+   "to": "inari-st",
+   "way": "train",
+   "why": "The JR Nara line runs from Kyoto Station to Inari station, at the shrine's gate.",
+   "both": true
+  }
+ ],
+ "tips": [
+  {
+   "at": "fushimi",
+   "text": "The gates are crowded from mid-morning; at opening or late afternoon they are far quieter, and the shrine never closes."
+  },
+  {
+   "at": "kinkaku",
+   "text": "Tour buses crowd it from mid-morning; come at opening."
+  },
+  {
+   "at": "kiyomizu",
+   "text": "The lanes below it fill by late morning; go early."
+  }
+ ],
+ "top": [
+  {
+   "at": "kiyomizu",
+   "why": "The wooden stage temple above the city."
+  },
+  {
+   "at": "fushimi",
+   "why": "The tunnels of red gates up the mountain."
+  },
+  {
+   "at": "kinkaku",
+   "why": "The golden pavilion on its pond."
+  }
+ ],
+ "skip": [
+  {
+   "at": "umbrella",
+   "why": "The name of the whole group of World Heritage sites, not one place to visit; its temples are planned one by one."
+  }
+ ]
+}

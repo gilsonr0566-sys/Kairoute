@@ -323,9 +323,18 @@ function srcSaysOn(s, o) {
   return [o.name, o.srcName].concat(String(o.name || "").split(/\s+(?:and|&)\s+/)).map(n => keyOf(String(n || "").replace(/\([^)]*\)/g, " "))).filter(n => n.length >= 6)
     .some(n => new RegExp(" (?:on|in|inside|within|atop|part of|slopes? of) (?:the )?" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ").test(k));
 }
-function srcInsideOf(s, c, src, gone) {
+// into (optional): the places already folded into a bigger visit, each with the visit it went to. A part of such a place
+// is seen in that bigger visit (the Castle of San Giovanni folded into Kotor's walls takes its own parts with it).
+function srcInsideOf(s, c, src, gone, into) {
   if (!s || s.far || !KEngine.fin(s.lat)) return null;
-  const all = (c.sites || []).filter(o => o !== s && !(gone && gone.has(o)) && !o.far);
+  const all = (c.sites || []).filter(o => o !== s && !o.far && (!(gone && gone.has(o)) || (into && into.has(o))));
+  const live = W => { const seen = new Set(); while (W && into && into.has(W) && !seen.has(W)) { seen.add(W); W = into.get(W); } return W && W !== s && !(gone && gone.has(W)) ? W : null; };
+  // A build-time judgment (src/features/judged.js) decides first: judged part of a bigger visit on the list, it is folded;
+  // judged its own visit, no name rule below folds it into that place.
+  { const J = judgedWholeOf(s, all); if (J) return live(J); }
+  const W0 = srcInsideOf0(s, all, src); return W0 && !judgedApart(s, W0) ? live(W0) : null;
+}
+function srcInsideOf0(s, all, src) {
   if (src && s.wd && Array.isArray(src.stops)) { const W = srcWholeOf(s, src, all); if (W && W !== s && !W.far) return W; }
   if (!srcPartOk(s)) return null;
   const near = all.filter(o => srcGroundsWhole(o) && hav(o, s) <= Math.max(srcReach(o), 0.45) && srcBigger(o, s)).sort((a, b) => hav(a, s) - hav(b, s));

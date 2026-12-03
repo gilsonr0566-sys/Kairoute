@@ -15,6 +15,11 @@
     if (s.unesco || has(s, "unesco")) w += 20;
     w += 30 * fameN(s);
     if (s.recommended) w += 10;
+    // A guide's judgment made ahead of time (tags from the app's judged data): a highlight a guide would never leave out,
+    // or a sight a guide would not plan on its own. Either stays the traveler's to pick or drop.
+    if (has(s, "guide-top")) w += 30;
+    if (has(s, "guide-minor")) w -= 25;
+    if (has(s, "guide-skip")) w -= 60;   // not a visit at all (an office, an archive, a whole region's name)
     if (s.far && s.dayTripListed) w += 25;   // travelers' guides send people there for the day
     if (style && style !== "mix" && s.kind === style) w += 12;
     if (interests.some(k => has(s, "interest:" + k))) w += 25;

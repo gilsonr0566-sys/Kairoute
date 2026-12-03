@@ -25,6 +25,9 @@ AI_ON = "0"
 AI_MODE = "minimal"
 VOICE_LIVE = "0"          # live voice for travelers; "1" only with Richard's go-ahead
 MONTH_EXTRA_NEURONS = "0" # paid AI past the free daily allowance: none
+# Usage safeguards when AI_ON is "1" (Richard, Dec 2: "safeguards that we don't go crazy with usage"):
+TRAVELER_DAILY = "12"     # new AI answers per traveler (network address) per day; kept answers are free
+MONTH_CAP = "60000"       # neurons a month, hard stop (about 6 days of the free allowance; $0 while inside it)
 
 # Group tours: one small Durable Object per group code (see extras.js).
 [[durable_objects.bindings]]

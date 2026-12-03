@@ -1,0 +1,280 @@
+{
+ "key": "athens",
+ "city": "Athens",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "acropolis": {
+   "names": [
+    "Acropolis and Parthenon",
+    "Acropolis of Athens"
+   ],
+   "lat": 37.9715,
+   "lng": 23.7257,
+   "wd": "Q131013"
+  },
+  "dionysus": {
+   "names": [
+    "Theatre of Dionysus"
+   ],
+   "lat": 37.97067,
+   "lng": 23.72764,
+   "wd": "Q1227044"
+  },
+  "odeon": {
+   "names": [
+    "Odeon of Herodes Atticus"
+   ],
+   "lat": 37.9709,
+   "lng": 23.72457,
+   "wd": "Q1328165"
+  },
+  "acro-museum": {
+   "names": [
+    "Acropolis Museum"
+   ],
+   "lat": 37.9685,
+   "lng": 23.7285
+  },
+  "areopagus": {
+   "names": [
+    "Areopagus (Mars Hill)"
+   ],
+   "lat": 37.9722,
+   "lng": 23.7232
+  },
+  "agora": {
+   "names": [
+    "Ancient Agora",
+    "Ancient Agora of Athens"
+   ],
+   "lat": 37.9751,
+   "lng": 23.7224,
+   "wd": "Q395367"
+  },
+  "hephaestus": {
+   "names": [
+    "Temple of Hephaestus"
+   ],
+   "lat": 37.9757,
+   "lng": 23.7215,
+   "wd": "Q756824"
+  },
+  "attalus": {
+   "names": [
+    "Stoa of Attalus",
+    "Stoa of Attalos"
+   ],
+   "lat": 37.9752,
+   "lng": 23.7242,
+   "wd": "Q1263335"
+  },
+  "holy-apostles": {
+   "names": [
+    "Church of the Holy Apostles"
+   ],
+   "lat": 37.974,
+   "lng": 23.7239,
+   "wd": "Q2615369"
+  },
+  "syntagma": {
+   "names": [
+    "Syntagma Square and the changing of the guard",
+    "Syntagma Square"
+   ],
+   "lat": 37.97555,
+   "lng": 23.73484,
+   "wd": "Q1137997"
+  },
+  "unknown-soldier": {
+   "names": [
+    "Tomb of the Unknown Soldier",
+    "Tomb of the Unknown Soldier, Athens"
+   ],
+   "lat": 37.97553,
+   "lng": 23.73641,
+   "wd": "Q3531128"
+  },
+  "parliament": {
+   "names": [
+    "Hellenic Parliament Building"
+   ],
+   "lat": 37.97529,
+   "lng": 23.73707
+  },
+  "pnyx": {
+   "names": [
+    "Pnyx"
+   ],
+   "lat": 37.97167,
+   "lng": 23.71944
+  },
+  "philopappos": {
+   "names": [
+    "Philopappos Hill"
+   ],
+   "lat": 37.9677,
+   "lng": 23.7196
+  },
+  "nam": {
+   "names": [
+    "National Archaeological Museum",
+    "National Archaeological Museum of Athens"
+   ],
+   "lat": 37.989,
+   "lng": 23.7327,
+   "wd": "Q637187"
+  },
+  "epigraphical": {
+   "names": [
+    "Epigraphical Museum"
+   ],
+   "lat": 37.9883,
+   "lng": 23.73132,
+   "wd": "Q2732854"
+  },
+  "olympian-zeus": {
+   "names": [
+    "Temple of Olympian Zeus and Hadrian's Arch",
+    "Temple of Olympian Zeus"
+   ],
+   "lat": 37.9695,
+   "lng": 23.7331,
+   "wd": "Q1123019"
+  },
+  "panathenaic": {
+   "names": [
+    "Panathinaiko Stadium",
+    "Panathenaic Stadium"
+   ],
+   "lat": 37.96835,
+   "lng": 23.74111,
+   "wd": "Q208811"
+  },
+  "piraeus": {
+   "names": [
+    "Piraeus cruise terminals",
+    "Piraeus"
+   ],
+   "r": 2,
+   "lat": 37.94909,
+   "lng": 23.64342
+  },
+  "monastiraki": {
+   "names": [
+    "Monastiraki and the flea market",
+    "Monastiraki"
+   ],
+   "r": 0.6,
+   "lat": 37.97666,
+   "lng": 23.72632
+  },
+  "plato": {
+   "names": [
+    "Plato's Academy",
+    "Platonic Academy"
+   ],
+   "lat": 37.99236,
+   "lng": 23.70806,
+   "wd": "Q193093"
+  }
+ },
+ "parts": [
+  {
+   "part": "dionysus",
+   "of": "acropolis",
+   "why": "It sits on the Acropolis's south slope, inside the same ticketed site: you pass it on the way up or down."
+  },
+  {
+   "part": "odeon",
+   "of": "acropolis",
+   "why": "It stands on the south slope inside the Acropolis site and is seen from the path above; inside it opens only for performances."
+  },
+  {
+   "part": "hephaestus",
+   "of": "agora",
+   "why": "The temple stands inside the Ancient Agora's grounds and is seen on the same ticket and walk."
+  },
+  {
+   "part": "attalus",
+   "of": "agora",
+   "why": "The rebuilt stoa is the Agora's own museum, inside its grounds."
+  },
+  {
+   "part": "holy-apostles",
+   "of": "agora",
+   "why": "The little Byzantine church stands inside the Ancient Agora's fence."
+  },
+  {
+   "part": "unknown-soldier",
+   "of": "syntagma",
+   "why": "The changing of the guard happens at this tomb, at the top of Syntagma Square."
+  },
+  {
+   "part": "parliament",
+   "of": "syntagma",
+   "why": "The parliament is the building behind the guards; it is seen from the square, not visited inside."
+  }
+ ],
+ "apart": [
+  {
+   "a": "acro-museum",
+   "b": "acropolis",
+   "why": "The museum is its own building with its own ticket, below the rock."
+  },
+  {
+   "a": "areopagus",
+   "b": "acropolis",
+   "why": "The rock is outside the Acropolis fence, free and open, by the entrance path."
+  }
+ ],
+ "together": [
+  {
+   "a": "acro-museum",
+   "b": "acropolis",
+   "why": "The museum holds what was found on the rock: see them one after the other."
+  },
+  {
+   "a": "areopagus",
+   "b": "acropolis",
+   "why": "It is just below the Acropolis entrance, on the same walk."
+  },
+  {
+   "a": "pnyx",
+   "b": "philopappos",
+   "why": "The two hills are next to each other, on one walk with views of the Acropolis."
+  },
+  {
+   "a": "nam",
+   "b": "epigraphical",
+   "why": "The two museums share one building."
+  },
+  {
+   "a": "panathenaic",
+   "b": "olympian-zeus",
+   "why": "A short walk apart along the National Garden."
+  }
+ ],
+ "rides": [
+  {
+   "from": "piraeus",
+   "to": "monastiraki",
+   "way": "metro",
+   "why": "Metro line 1 runs from Piraeus straight to Monastiraki and Thiseio, below the Acropolis, with no road traffic.",
+   "line": "Μ1",
+   "both": true
+  }
+ ],
+ "tips": [
+  {
+   "at": "odeon",
+   "text": "It is seen from the south slope path; look down into it on your way up the Acropolis."
+  }
+ ],
+ "minor": [
+  {
+   "at": "plato",
+   "why": "Only low ruins in a public park remain; a guide plans it only for someone keen on philosophy."
+  }
+ ]
+}

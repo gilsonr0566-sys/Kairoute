@@ -1,0 +1,164 @@
+{
+ "key": "lisbon portugal",
+ "city": "Lisbon",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "jeronimos": {
+   "names": [
+    "Jerónimos Monastery",
+    "Mosteiro dos Jerónimos"
+   ],
+   "lat": 38.69832,
+   "lng": -9.20665
+  },
+  "belem": {
+   "names": [
+    "Belém Tower"
+   ],
+   "lat": 38.69139,
+   "lng": -9.21583
+  },
+  "padrao": {
+   "names": [
+    "Padrão dos Descobrimentos",
+    "Monument to the Discoveries"
+   ],
+   "lat": 38.69361,
+   "lng": -9.20556
+  },
+  "coach": {
+   "names": [
+    "National Coach Museum",
+    "Museu Nacional dos Coches"
+   ],
+   "lat": 38.69778,
+   "lng": -9.19972,
+   "wd": "Q1659559"
+  },
+  "comercio": {
+   "names": [
+    "Praça do Comércio"
+   ],
+   "lat": 38.7075,
+   "lng": -9.13639
+  },
+  "justa": {
+   "names": [
+    "Santa Justa Lift"
+   ],
+   "lat": 38.71194,
+   "lng": -9.13917
+  },
+  "carmo": {
+   "names": [
+    "Carmo Convent",
+    "Igreja do Carmo"
+   ],
+   "lat": 38.712,
+   "lng": -9.14057
+  },
+  "castle": {
+   "names": [
+    "Castle of Saint George"
+   ],
+   "lat": 38.71389,
+   "lng": -9.13333
+  },
+  "cathedral": {
+   "names": [
+    "Lisbon Cathedral"
+   ],
+   "lat": 38.70985,
+   "lng": -9.13298
+  },
+  "zoo": {
+   "names": [
+    "Lisbon Zoo",
+    "Jardim Zoológico"
+   ],
+   "lat": 38.7437,
+   "lng": -9.1703,
+   "wd": "Q220063"
+  },
+  "bridge": {
+   "names": [
+    "25 de Abril Bridge",
+    "Ponte 25 de Abril"
+   ],
+   "lat": 38.69418,
+   "lng": -9.17815,
+   "wd": "Q721152"
+  },
+  "saobento": {
+   "names": [
+    "São Bento Palace"
+   ],
+   "lat": 38.7125,
+   "lng": -9.15361
+  }
+ },
+ "together": [
+  {
+   "a": "belem",
+   "b": "padrao",
+   "why": "Both stand on the riverside in Belém, on one walk."
+  },
+  {
+   "a": "justa",
+   "b": "carmo",
+   "why": "The lift's top walkway leads to the Carmo ruins."
+  }
+ ],
+ "rides": [
+  {
+   "from": "comercio",
+   "to": "jeronimos",
+   "way": "tram",
+   "why": "Tram 15 runs along the river from Praça do Comércio to Belém and stops by the monastery.",
+   "both": true
+  }
+ ],
+ "tips": [
+  {
+   "at": "jeronimos",
+   "text": "The church is free; the cloister needs a ticket and its line grows through the morning, so come at opening."
+  },
+  {
+   "at": "justa",
+   "text": "The queue for the lift is often long; the top walkway can also be reached on foot from the Carmo side."
+  },
+  {
+   "at": "castle",
+   "text": "Its line is shortest at opening; the climb up the Alfama is steep, so a tram or taxi up and a walk down is easier."
+  }
+ ],
+ "top": [
+  {
+   "at": "jeronimos",
+   "why": "Lisbon's great monastery of the age of discovery."
+  },
+  {
+   "at": "belem",
+   "why": "The riverside tower is the symbol of Lisbon's seafarers."
+  },
+  {
+   "at": "castle",
+   "why": "The castle above the Alfama, with the best views over the city."
+  }
+ ],
+ "minor": [
+  {
+   "at": "zoo",
+   "why": "A city zoo, mostly for families with children."
+  },
+  {
+   "at": "bridge",
+   "why": "Seen from Belém's riverside; not a visit of its own."
+  },
+  {
+   "at": "saobento",
+   "why": "The parliament, seen from outside; tours are rare."
+  }
+ ]
+}

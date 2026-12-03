@@ -30,6 +30,12 @@ const FREE_DAILY = KAI_DAILY, LAB_DAILY = TEST_DAILY;
 // recorder, drip, tests) is refused before the AI is reached. One hard total of MIN_DAILY a day, well under the free
 // 10,000, and every answer is kept (sp1:) so the same ask is never paid for twice.
 const MIN_DAILY = 3000, MIN_JOBS = new Set(["trip", "guide"]);
+// USAGE SAFEGUARDS FOR THE LIVE FALLBACK (Richard, Dec 2 2026: "putting AI back in place with safeguards that we don't
+// go crazy with usage"). The app's guide judgments are made ahead of time and shipped as data (src/features/judged.js),
+// so live AI is only a fallback for places not covered yet, and stays off (AI_ON) until Richard has its cost. When on:
+// one traveler (one network address) gets at most TRAVELER_DAILY new AI answers a day (kept answers are free and not
+// counted), and the month's AI stops at MONTH_CAP neurons whatever the daily totals (both settable in wrangler.toml).
+const TRAVELER_DAILY = 12, MONTH_CAP = 60000;
 const minimal = env => env.AI_MODE !== "full";
 const IN_RATE = 9091 / 1e6, OUT_RATE = 27273 / 1e6;
 const ALLOWED = [/^https:\/\/gilsonr0566-sys\.github\.io$/, /^https?:\/\/localhost(:\d+)?$/, /^capacitor:\/\/localhost$/, /^https?:\/\/127\.0\.0\.1(:\d+)?$/, /\.claudeusercontent\.com$/, /^https:\/\/claude\.ai$/];
@@ -901,6 +907,10 @@ Written text:
     const kept = await env.USAGE.get(ck);
     if (kept) { try { const k = JSON.parse(kept); return Response.json({ ...k, kept: true }, { headers: { ...h, "cache-control": "no-store" } }); } catch (e) {} }
     if (aiOn(env) && minimal(env) && !MIN_JOBS.has(job)) return Response.json({ error: "Kairoute is saving its AI for building trips and guides for now.", minimal: true }, { status: 403, headers: h });
+    // One traveler's share of the day, and the month's hard total (see TRAVELER_DAILY, MONTH_CAP).
+    const pk = "pt:" + today() + ":" + (await sha(req.headers.get("cf-connecting-ip") || "x")).slice(0, 16), mine = aiOn(env) ? +(await env.USAGE.get(pk)) || 0 : 0;
+    if (aiOn(env) && mine >= (+env.TRAVELER_DAILY || TRAVELER_DAILY)) return Response.json({ error: "You've used today's AI answers on this connection. Saved guides still work, and it resets at 6 pm Central time (7 pm in summer).", disabled: true, why: "traveler's daily share used" }, { status: 429, headers: h });
+    if (aiOn(env) && (+(await env.USAGE.get("nm:" + month())) || 0) >= (+env.MONTH_CAP || MONTH_CAP)) return Response.json({ error: "The AI allowance for this month is used up.", disabled: true, why: "month's AI allowance used up" }, { status: 429, headers: h });
     const inTok = Math.ceil(prompt.length / 4) + images.length * 1200;
     const u = await used(env);
     if (u + inTok * IN_RATE + 500 > (await lim()).DAILY_NEURONS) return Response.json({ error: aiOn(env) ? "The AI allowance for today is used up. It resets at 6 pm Central time (7 pm in summer)." : "The AI guide writer is switched off for now." }, { status: 429, headers: h });
@@ -919,7 +929,7 @@ Written text:
     const finish = (ch && ch.finish_reason) || null;
     const u2 = (out && out.usage) || {};
     const pin = +u2.prompt_tokens || inTok, pout = +u2.completion_tokens || Math.ceil(text.length / 3);
-    ctx.waitUntil(Promise.all([addUse(env, pin * IN_RATE + pout * OUT_RATE, test), text.trim() && finish !== "length" ? env.USAGE.put(ck, JSON.stringify({ text, finish }), { expirationTtl: 60 * 86400 }) : null]));
+    ctx.waitUntil(Promise.all([addUse(env, pin * IN_RATE + pout * OUT_RATE, test), env.USAGE.put(pk, String(mine + 1), { expirationTtl: 2 * 86400 }), text.trim() && finish !== "length" ? env.USAGE.put(ck, JSON.stringify({ text, finish }), { expirationTtl: 60 * 86400 }) : null]));
     return Response.json({ text, finish, usage: { in: pin, out: pout } }, { headers: { ...h, "cache-control": "no-store" } });
   }
 };
