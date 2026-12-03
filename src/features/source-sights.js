@@ -326,6 +326,12 @@ function srcSaysOn(s, o) {
 function srcInsideOf(s, c, src, gone) {
   if (!s || s.far || !KEngine.fin(s.lat)) return null;
   const all = (c.sites || []).filter(o => o !== s && !(gone && gone.has(o)) && !o.far);
+  // A build-time judgment (src/features/judged.js) decides first: judged part of a bigger visit on the list, it is folded;
+  // judged its own visit, no name rule below folds it into that place.
+  { const J = judgedWholeOf(s, all); if (J) return J; }
+  const W0 = srcInsideOf0(s, all, src); return W0 && judgedApart(s, W0) ? null : W0;
+}
+function srcInsideOf0(s, all, src) {
   if (src && s.wd && Array.isArray(src.stops)) { const W = srcWholeOf(s, src, all); if (W && W !== s && !W.far) return W; }
   if (!srcPartOk(s)) return null;
   const near = all.filter(o => srcGroundsWhole(o) && hav(o, s) <= Math.max(srcReach(o), 0.45) && srcBigger(o, s)).sort((a, b) => hav(a, s) - hav(b, s));

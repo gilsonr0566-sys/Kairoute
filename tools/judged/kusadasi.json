@@ -1,0 +1,52 @@
+{
+ "key": "kusadasi",
+ "city": "Kusadasi",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "ephesus": {
+   "names": [
+    "Ancient Ephesus"
+   ],
+   "lat": 37.9395,
+   "lng": 27.341
+  },
+  "st-john": {
+   "names": [
+    "Basilica of Saint John"
+   ],
+   "lat": 37.953,
+   "lng": 27.368
+  },
+  "artemis": {
+   "names": [
+    "Temple of Artemis"
+   ],
+   "lat": 37.9497,
+   "lng": 27.3639
+  },
+  "mary": {
+   "names": [
+    "House of the Virgin Mary"
+   ],
+   "lat": 37.9118,
+   "lng": 27.3333
+  }
+ },
+ "tips": [
+  {
+   "at": "ephesus",
+   "text": "Cruise coaches arrive together in the morning; walking from the upper gate down to the lower gate keeps the whole route downhill."
+  },
+  {
+   "at": "artemis",
+   "text": "Only a single rebuilt column stands; it is a short stop on the way to the Basilica of Saint John."
+  }
+ ],
+ "top": [
+  {
+   "at": "ephesus",
+   "why": "One of the best-kept ancient cities in the Mediterranean: the reason most visitors come here."
+  }
+ ]
+}

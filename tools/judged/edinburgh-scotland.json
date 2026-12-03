@@ -1,0 +1,144 @@
+{
+ "key": "edinburgh scotland",
+ "city": "Edinburgh",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "castle": {
+   "names": [
+    "Edinburgh Castle"
+   ],
+   "lat": 55.9485,
+   "lng": -3.2004,
+   "wd": "Q212065"
+  },
+  "giles": {
+   "names": [
+    "St Giles' Cathedral"
+   ],
+   "lat": 55.94944,
+   "lng": -3.19083,
+   "wd": "Q1547466"
+  },
+  "holyrood": {
+   "names": [
+    "Holyrood Palace"
+   ],
+   "lat": 55.9527,
+   "lng": -3.17229,
+   "wd": "Q505950"
+  },
+  "arthur": {
+   "names": [
+    "Arthur's Seat"
+   ],
+   "lat": 55.94417,
+   "lng": -3.16194
+  },
+  "nms": {
+   "names": [
+    "National Museum of Scotland"
+   ],
+   "lat": 55.94694,
+   "lng": -3.19,
+   "wd": "Q1633842"
+  },
+  "library": {
+   "names": [
+    "National Library of Scotland"
+   ],
+   "lat": 55.9487,
+   "lng": -3.19173,
+   "wd": "Q1670994"
+  },
+  "observatory": {
+   "names": [
+    "Royal Observatory"
+   ],
+   "lat": 55.92319,
+   "lng": -3.18788,
+   "wd": "Q3106882"
+  },
+  "mosque": {
+   "names": [
+    "Edinburgh Central Mosque"
+   ],
+   "lat": 55.9451,
+   "lng": -3.186
+  },
+  "britannia": {
+   "names": [
+    "HMY Britannia"
+   ],
+   "lat": 55.98213,
+   "lng": -3.1773,
+   "wd": "Q1529544"
+  },
+  "calton": {
+   "names": [
+    "Calton Hill"
+   ],
+   "lat": 55.95528,
+   "lng": -3.18222
+  },
+  "scott": {
+   "names": [
+    "Scott Monument"
+   ],
+   "lat": 55.9524,
+   "lng": -3.1933,
+   "wd": "Q2502213"
+  }
+ },
+ "together": [
+  {
+   "a": "castle",
+   "b": "giles",
+   "why": "Both are on the Royal Mile, downhill from one another."
+  },
+  {
+   "a": "holyrood",
+   "b": "arthur",
+   "why": "The hill rises right behind the palace."
+  },
+  {
+   "a": "scott",
+   "b": "calton",
+   "why": "Along Princes Street to the hill's steps."
+  }
+ ],
+ "tips": [
+  {
+   "at": "castle",
+   "text": "Timed tickets often sell out in summer; book ahead and come at opening."
+  },
+  {
+   "at": "arthur",
+   "text": "The paths are steep and windy at the top; wear good shoes."
+  }
+ ],
+ "top": [
+  {
+   "at": "castle",
+   "why": "The castle on its rock is the city's landmark."
+  },
+  {
+   "at": "holyrood",
+   "why": "The King's official residence in Scotland, at the foot of the Royal Mile."
+  }
+ ],
+ "minor": [
+  {
+   "at": "library",
+   "why": "A research library; its small exhibitions are a short stop."
+  },
+  {
+   "at": "observatory",
+   "why": "A working research site, open only on some evenings."
+  },
+  {
+   "at": "mosque",
+   "why": "A place of worship rather than a sight."
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "key": "reykjavik iceland",
+ "city": "Reykjavik",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "hallgrims": {
+   "names": [
+    "Hallgrímskirkja"
+   ],
+   "lat": 64.14194,
+   "lng": -21.92694,
+   "wd": "Q271466"
+  },
+  "videy": {
+   "names": [
+    "Viðey"
+   ],
+   "lat": 64.16106,
+   "lng": -21.85537,
+   "wd": "Q116492"
+  },
+  "peace": {
+   "names": [
+    "Imagine Peace Tower"
+   ],
+   "lat": 64.16324,
+   "lng": -21.85947,
+   "wd": "Q116484"
+  },
+  "althing": {
+   "names": [
+    "Alþingishúsið"
+   ],
+   "lat": 64.14667,
+   "lng": -21.94028,
+   "wd": "Q451045"
+  },
+  "cathedral": {
+   "names": [
+    "Reykjavík Cathedral"
+   ],
+   "lat": 64.14666,
+   "lng": -21.93936,
+   "wd": "Q1270853"
+  },
+  "harpa": {
+   "names": [
+    "Harpa"
+   ],
+   "lat": 64.15028,
+   "lng": -21.9325,
+   "wd": "Q1783706"
+  },
+  "perlan": {
+   "names": [
+    "Perlan"
+   ],
+   "lat": 64.1292,
+   "lng": -21.9189,
+   "wd": "Q1367886"
+  }
+ },
+ "parts": [
+  {
+   "part": "peace",
+   "of": "videy",
+   "why": "The light tower stands on Viðey island, seen on the island visit."
+  }
+ ],
+ "together": [
+  {
+   "a": "althing",
+   "b": "cathedral",
+   "why": "The parliament house and the cathedral stand side by side on one square."
+  }
+ ],
+ "tips": [
+  {
+   "at": "hallgrims",
+   "text": "The tower's lift can have a queue at midday; mornings are calmer."
+  },
+  {
+   "at": "videy",
+   "text": "The island is reached only by a short ferry; check the sailings first."
+  }
+ ],
+ "top": [
+  {
+   "at": "hallgrims",
+   "why": "The church whose tower overlooks the whole city."
+  }
+ ]
+}

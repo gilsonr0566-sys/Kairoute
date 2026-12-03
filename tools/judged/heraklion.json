@@ -1,0 +1,80 @@
+{
+ "key": "heraklion",
+ "city": "Heraklion",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "knossos": {
+   "names": [
+    "Palace of Knossos",
+    "Knossos"
+   ],
+   "lat": 35.29806,
+   "lng": 25.16306,
+   "wd": "Q173527"
+  },
+  "museum": {
+   "names": [
+    "Heraklion Archaeological Museum"
+   ],
+   "lat": 35.339,
+   "lng": 25.137,
+   "wd": "Q636972"
+  },
+  "lions": {
+   "names": [
+    "Lions Square and 25th August Street",
+    "Morosini Fountain",
+    "Lions Square"
+   ],
+   "lat": 35.3392,
+   "lng": 25.1336,
+   "wd": "Q6555912"
+  },
+  "loggia": {
+   "names": [
+    "Loggia",
+    "Loggia of Heraklion"
+   ],
+   "lat": 35.33983,
+   "lng": 25.134,
+   "wd": "Q14175781"
+  },
+  "st-mark": {
+   "names": [
+    "St Mark's Basilica",
+    "Agios Marcos"
+   ],
+   "lat": 35.3392,
+   "lng": 25.13369,
+   "wd": "Q4425986"
+  }
+ },
+ "parts": [
+  {
+   "part": "loggia",
+   "of": "lions",
+   "why": "The Venetian loggia (the town hall) is on the same short street as the Lions fountain."
+  }
+ ],
+ "tips": [
+  {
+   "at": "knossos",
+   "text": "Tour coaches crowd it from mid-morning and there is little shade; come at opening or later in the afternoon."
+  },
+  {
+   "at": "museum",
+   "text": "The museum is a cool indoor visit, a good choice for the hottest part of the day."
+  }
+ ],
+ "top": [
+  {
+   "at": "knossos",
+   "why": "The palace of the Minoans is the one sight most visitors come to Crete for."
+  },
+  {
+   "at": "museum",
+   "why": "It holds the Minoan finds from Knossos and the island; a guide would pair it with the palace."
+  }
+ ]
+}

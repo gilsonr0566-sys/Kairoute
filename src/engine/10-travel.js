@@ -104,6 +104,7 @@
     if (!o || !o.noTimetable || toDeadline || (Array.isArray(o.deps) && o.deps.length) || !(+o.every > 0) || !E.fin(o.wait)) return o;
     const w = Math.round(Math.min(+o.every, 60) / 2) + (o.mode === "ferry" ? 10 : 3);
     return w < +o.wait ? Object.assign({}, o, { wait: w, min: o.min - (+o.wait - w), waitMax: +o.wait, minMax: o.min }) : o; };
+  E.JUDGED_EXTRA = 15; // most minutes a guide-judged ride may take over the way the rules would pick (see estimate)
   E.UNKNOWN_RIDE = 45; // minutes for a ride to or from a place not on the map: a guess, said as one
   E.modeOfKind = k => k === "walk" ? "walk" : k === "taxi" ? "ride" : k === "ferry" ? "boat" : "transit";
   // A choice saved before the kinds were named (the app kept "transit", "boat", "ride" or a timetable row's own id).
@@ -390,12 +391,21 @@
         // with none, the walk) is the way (odd-trips stress test, Nov 22: "walks little" got a 28 min bus for a 16 min walk).
         const quick = auto.filter(o => !w || o.min < w.min);
         pick = w && dw <= lim && !(b.bags && w.min > E.BAGS_WALK) ? w : quick.length && (!t || E.publicWins(quick[0].min, t.min)) ? quick[0] : t || quick[0] || (w && !(b.bags && w.min > E.BAGS_WALK) ? w : null) || auto[0] || pubs[0] || w || opts[0]; }
+      // A build-time guide judgment for this way (E.judgedWay, set by the app from its judged data; absent in Node) picks
+      // among the ways found, never a new one: only one the app may take on its own here (on the way to a ship, train or
+      // plane, from the same list as above), a boat only on a timetable, and never more than E.JUDGED_EXTRA min slower
+      // than the way it replaces. The traveler's own choice always wins.
+      let judged = null;
+      if (want == null && !ansPick && pick && typeof E.judgedWay === "function") { const j = E.judgedWay(a, b);
+        if (j && j.way && j.way !== "walk") { const c = j.way === "taxi" ? byKind("taxi") : auto.find(o => o.kind === j.way && (o.kind !== "ferry" || o.ans));
+          if (c && (c === pick || c.min <= pick.min + E.JUDGED_EXTRA)) { pick = c; judged = j; } } }
       // A way the guide names that the data doesn't have: said plainly, never planned as if it were known.
       const missing = d > 5 && note ? E.noteKinds(note).filter(k => !opts.some(o => o.kind === k || (k === "train" && (o.kind === "metro" || o.kind === "tram")))) : [];
       // Where each way's time comes from (Nov 19 review: an estimate must never read as a timetable): the timetable, a line
       // on the map (no timetable), the map's roads, the guide's words, or an estimate from the distance.
       for (const o of opts) if (!o.source) o.source = o.ans ? "timetable" : o.mapped ? "map" : "estimate";
       const notes = [];
+      if (judged && judged.why) notes.push("Your guide's pick: " + String(judged.why).trim());
       if (note && d > 5) notes.push(E.unconfirmedNote(note) ? "An earlier AI guide said (not confirmed, not a timetable): " + note.trim().replace(/^\s*not confirmed:?\s*/i, "").replace(/\s+/g, " ") : "The guide says: " + note.trim().replace(/\s+/g, " "));
       if (offMap) notes.push("The guide gives about " + offMap.said + " min for this ride, but the map puts the place only " + Math.round(offMap.km) + " km away (about " + offMap.road + " min by road), so the guide may mean another spot: check where you are going." + (offMap.kept ? " The guide's longer time is kept today, a day with a time to be back." : ""));
       if (missing.length) notes.push("The guide names " + missing.map(k => k === "ferry" ? "a ferry" : "a " + k).join(" and ") + ", but no timetable for it is known here, so this ride is planned " + (pick.kind === "taxi" ? "by taxi" : "as " + pick.how) + ": check at the " + (missing.includes("ferry") && missing.length === 1 ? "pier" : "station") + " or with your hotel.");

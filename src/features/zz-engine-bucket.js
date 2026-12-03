@@ -12,6 +12,7 @@ function sightTags(city, s) {
   INTERESTS.forEach(([k]) => { if ((INTEREST_WORDS[k] || []).some(w => t.includes(w))) out.push("interest:" + k); });
   if (s.mustSee) out.push("must-see");
   if (s.unesco) out.push("unesco");
+  try { judgedMarks(s).forEach(t => out.push(t)); } catch (e) {} // a guide's build-time judgment (judged.js)
   out.push(sightKind(s, city) === "local" ? "local-favorite" : "famous");
   if (isReligious(s)) out.push("religious"); if (bibleSite(s)) out.push("bible");
   out.push(isOpenAir(s) ? "open-air" : s.indoor ? "indoor" : "inside-or-out");

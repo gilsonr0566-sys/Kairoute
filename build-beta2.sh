@@ -8,6 +8,7 @@
 set -e
 cd "$(dirname "$0")"
 sh build.sh
+node tools/judged/check.cjs --quiet
 mkdir -p beta2-site
 PRE=beta2-site/prelude.js
 {
@@ -76,6 +77,9 @@ EOF
   for f in src/engine/*.js; do case "$f" in */22-ohours.js|*/23-dayrules.js) ;; *) cat "$f" ;; esac; done
   printf '\nvar PLACES2 = {};\n'
   for f in tools/places/data/*.json; do node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]));process.stdout.write("PLACES2["+JSON.stringify(p.key)+"]="+JSON.stringify(p)+";\n")' "$f"; done
+  # Build-time guide judgments (src/features/judged.js), each checked against real data first (tools/judged/check.cjs).
+  printf '\nvar JUDGED = {};\n'
+  for f in tools/judged/*.json; do node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]));process.stdout.write("JUDGED["+JSON.stringify(p.key)+"]="+JSON.stringify(p)+";\n")' "$f"; done
 } > "$PRE"
 node -e '
 const fs = require("fs"); let h = fs.readFileSync("index.html", "utf8"); const pre = fs.readFileSync(process.argv[1], "utf8");

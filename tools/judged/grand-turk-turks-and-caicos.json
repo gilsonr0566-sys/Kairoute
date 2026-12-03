@@ -1,0 +1,48 @@
+{
+ "key": "grand turk turks and caicos",
+ "city": "Grand Turk",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "island": {
+   "names": [
+    "Grand Turk"
+   ],
+   "lat": 21.47222,
+   "lng": -71.13889
+  },
+  "museum": {
+   "names": [
+    "Turks and Caicos National Museum"
+   ],
+   "lat": 21.47133,
+   "lng": -71.1474
+  },
+  "prison": {
+   "names": [
+    "Her Majesty's Prison"
+   ],
+   "lat": 21.46847,
+   "lng": -71.14604
+  }
+ },
+ "together": [
+  {
+   "a": "museum",
+   "b": "prison",
+   "why": "Both are in Cockburn Town, a short walk apart."
+  }
+ ],
+ "skip": [
+  {
+   "at": "island",
+   "why": "The name of the whole island, not one place to visit."
+  }
+ ],
+ "missing": [
+  {
+   "name": "Grand Turk Lighthouse",
+   "why": "The island's best-known landmark is not on the app's list."
+  }
+ ]
+}

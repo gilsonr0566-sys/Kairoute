@@ -1,0 +1,51 @@
+{
+ "key": "nassau bahamas",
+ "city": "Nassau",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "fincastle": {
+   "names": [
+    "Fort Fincastle"
+   ],
+   "lat": 25.07361,
+   "lng": -77.33861,
+   "wd": "Q5471144"
+  },
+  "paradise": {
+   "names": [
+    "Paradise Island"
+   ],
+   "lat": 25.08333,
+   "lng": -77.33333
+  },
+  "pirates": {
+   "names": [
+    "Pirates of Nassau"
+   ],
+   "lat": 25.07739,
+   "lng": -77.34458,
+   "wd": "Q67142794"
+  },
+  "gallery": {
+   "names": [
+    "National Art Gallery of The Bahamas"
+   ],
+   "lat": 25.0754,
+   "lng": -77.3473,
+   "wd": "Q2912593"
+  }
+ },
+ "tips": [
+  {
+   "at": "fincastle",
+   "text": "The Queen's Staircase climbs up to the fort; go before midday, when the steps and the fort are in full sun."
+  }
+ ],
+ "minor": [
+  {
+   "at": "paradise",
+   "why": "The name of a whole island; a guide plans it for its beaches, not as one sight."
+  }
+ ]
+}

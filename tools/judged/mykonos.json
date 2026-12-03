@@ -1,0 +1,62 @@
+{
+ "key": "mykonos",
+ "city": "Mykonos",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "little-venice": {
+   "names": [
+    "Little Venice"
+   ],
+   "lat": 37.4455,
+   "lng": 25.3255
+  },
+  "windmills": {
+   "names": [
+    "Kato Mili windmills"
+   ],
+   "lat": 37.444,
+   "lng": 25.326
+  },
+  "paraportiani": {
+   "names": [
+    "Panagia Paraportiani church",
+    "Panagia Paraportiani",
+    "Paraportiani"
+   ],
+   "lat": 37.4471,
+   "lng": 25.3257,
+   "wd": "Q3669454"
+  },
+  "chora": {
+   "names": [
+    "Mykonos Town (Chora) lanes"
+   ],
+   "lat": 37.4455,
+   "lng": 25.327
+  }
+ },
+ "together": [
+  {
+   "a": "little-venice",
+   "b": "windmills",
+   "why": "Little Venice and the windmills face each other across a small bay, on one walk."
+  }
+ ],
+ "tips": [
+  {
+   "at": "little-venice",
+   "text": "It fills at sunset when the waterfront bars are busiest; earlier in the day it is easy to walk."
+  },
+  {
+   "at": "windmills",
+   "text": "Busiest at sunset; in the morning the light is softer and the hill is quiet."
+  }
+ ],
+ "top": [
+  {
+   "at": "chora",
+   "why": "The lanes of the old town are the heart of a visit to Mykonos."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "key": "southampton england",
+ "city": "Southampton",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "bargate": {
+   "names": [
+    "Bargate"
+   ],
+   "lat": 50.9027,
+   "lng": -1.4042,
+   "wd": "Q4860547"
+  },
+  "tudor": {
+   "names": [
+    "Southampton Tudor House and Garden"
+   ],
+   "lat": 50.8996,
+   "lng": -1.4059,
+   "wd": "Q7569167"
+  },
+  "sailing": {
+   "names": [
+    "World Sailing"
+   ],
+   "lat": 50.8955,
+   "lng": -1.40506
+  },
+  "carnival": {
+   "names": [
+    "Carnival Corporation"
+   ],
+   "lat": 50.90153,
+   "lng": -1.40947
+  },
+  "seacity": {
+   "names": [
+    "SeaCity Museum"
+   ],
+   "lat": 50.908,
+   "lng": -1.408,
+   "wd": "Q7439809"
+  },
+  "castle": {
+   "names": [
+    "Southampton Castle"
+   ],
+   "lat": 50.9012,
+   "lng": -1.4055
+  }
+ },
+ "together": [
+  {
+   "a": "bargate",
+   "b": "tudor",
+   "why": "Along the old town walls, a short walk apart."
+  }
+ ],
+ "top": [
+  {
+   "at": "seacity",
+   "why": "Tells the story of the Titanic's crew, most of whom came from Southampton."
+  }
+ ],
+ "skip": [
+  {
+   "at": "sailing",
+   "why": "The office of a sports body, not open to visitors."
+  },
+  {
+   "at": "carnival",
+   "why": "A cruise company's office, not open to visitors."
+  }
+ ]
+}
