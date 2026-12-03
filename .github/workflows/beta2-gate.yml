@@ -164,7 +164,7 @@ jobs:
   phone:
     name: "5 Phone flow on the Beta 2 build"
     runs-on: ubuntu-latest
-    timeout-minutes: 45  # + the steady sights check at 3 screen sizes (Nov 23)
+    timeout-minutes: 60  # + the steady sights check at 3 screen sizes (Nov 23); Dec 3 every step passed in 45.5 min and 45 cut it off (run 47159238231)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
