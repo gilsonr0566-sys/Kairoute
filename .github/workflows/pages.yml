@@ -98,6 +98,8 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_API_TOKEN repository secret found; skipping the AI helper."; exit 0; fi
           echo "Cloudflare token found (${#CLOUDFLARE_API_TOKEN} characters)."
+          # Free-only lock for Google (Richard, Dec 2 2026): the helper is never deployed if the lock check fails.
+          node tools/paid-lock-check.mjs || { echo "Free-only lock check failed: helper NOT deployed."; exit 0; }
           cd worker && npx -y wrangler@4 deploy 2>&1 | tee deploy.log
           # Local events: the Ticketmaster key lives only in GitHub secrets and the Worker's secret store.
           if [ -n "$TICKETMASTER_KEY" ]; then printf '%s' "$TICKETMASTER_KEY" | npx -y wrangler@4 secret put TM_KEY >/dev/null && echo "Events key set."; else echo "No TICKETMASTER_KEY secret yet; events use Wikivoyage only."; fi

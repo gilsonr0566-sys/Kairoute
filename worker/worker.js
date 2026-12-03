@@ -3,7 +3,8 @@ import { allOptions, ferriesNear, keptFerries, ferryKey, topRides } from "./tran
 import { departures } from "./departures.js";
 import { islandsData, landingData, roadWay } from "./islands.js";
 import { climbOf, along, upDown } from "./climb.js";
-export { Group };
+import { PaidMeter, google, meterStatus, placeDetails, transitRide, sameName as gSameName, _metres } from "./paid.js";
+export { Group, PaidMeter };
 // Kairoute AI helper. The website sends a prompt (and optional photos); this Worker asks Workers AI
 // and answers. Usage is counted from real token counts.
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -179,10 +180,12 @@ const HANDLER = {
       const g = k => env.USAGE.get(k).then(v => +v || 0), d0 = new Date(), days = [];
       for (let i = 13; i >= 0; i--) { const x = new Date(d0.getTime() - i * 86400000).toISOString().slice(0, 10); days.push(x); }
       const [aiToday, aiMonth, extraMonth, labToday, voiceToday, gDay, gMonth, ...hist] = await Promise.all([used(env), g("nm:" + month()), g("x:" + month()), g("t:" + today()), g("v:" + today()), g("gqd:" + today()), g("gqm:" + month()), ...days.map(x => g("nd:" + x))]);
+      // Google counts now live in the free-only lock (paid.js); the old gqd:/gqm: counters are no longer written.
+      const lock = await meterStatus(env).catch(() => ({ error: "meter unreachable" })), gt = (lock.counts || {})["places-text-ent"] || {};
       return Response.json({ at: new Date().toISOString(), month: month(), paid: env.PAID === "1",
         ai: { today: Math.round(aiToday), freeShare: FREE_DAILY, limitToday: Math.round((await lim()).DAILY_NEURONS), month: Math.round(aiMonth), extraMonth: Math.round(extraMonth), extraCap: (await lim()).MONTH_EXTRA, usdPer1000: 0.011, on: aiOn(env), real: Math.round(+(await env.USAGE.get("r:" + today())) || 0) },
         voice: { today: Math.round(voiceToday), freeDaily: 0, paidOn: voiceLive(env) }, lab: { today: Math.round(labToday), daily: LAB_DAILY },
-        google: { today: gDay, month: gMonth, cap: 900, free: 1000, usdEach: 0.035, keyOn: !!env.GPLACES_KEY },
+        google: { today: gt.today ?? gDay, month: gt.month ?? gMonth, cap: 900, free: 1000, usdEach: 0.035, keyOn: !!env.GPLACES_KEY, lock },
         history: days.map((x, i) => ({ date: x, neurons: Math.round(hist[i]) })) }, { headers: { ...h, "cache-control": "no-store" } });
     }
     // /realuse: Cloudflare's real neuron count for the account today (from the hourly "AI spend check" workflow,
@@ -346,28 +349,40 @@ const HANDLER = {
       const out = {}, todo = [];
       for (const x of list) { const k = (await codeKey("gq", HCODE())) + (await sha(String(x.name).toLowerCase() + "|" + (+x.lat).toFixed(3) + "|" + (+x.lng).toFixed(3))); const hit = await env.USAGE.get(k, "json"); if (hit) out[x.name] = hit; else todo.push([x, k]); }
       if (!env.GPLACES_KEY) { todo.forEach(([x]) => out[x.name] = { state: "nokey" }); return Response.json({ ratings: out }, { headers: h }); }
-      // Rating lookups use Google's "Enterprise" Text Search, which is free for 1,000 calls a month: stay under
-      // that with 900 a month (up to 150 in one day, so a whole new trip can be rated at once). Every answer is kept 30 days, so each restaurant is looked up about once a month.
-      const dk = "gqd:" + today(), mk = "gqm:" + month(); let usedToday = +(await env.USAGE.get(dk)) || 0, usedMonth = +(await env.USAGE.get(mk)) || 0; const used0 = usedToday, CAP = 150, MCAP = 900;
-      const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9Ͱ-ϿЀ-ӿ]+/g, " ").trim();
-      const near = (a, c) => Math.hypot((a.lat - c.latitude) * 111000, (a.lng - c.longitude) * 111000 * Math.cos(a.lat * Math.PI / 180));
+      // Rating lookups use Google's "Enterprise" Text Search (1,000 free a month). Each one goes through the free-only
+      // lock (paid.js): at most 29 a day and 900 a month, so the free amount is never passed. Every answer is kept
+      // 30 days, so each restaurant is looked up about once a month; past the day's limit a place shows "not yet rated".
+      const near = (a, c) => _metres(a, c);
+      let stop = false; // once the lock says "later", the rest of this list waits too (no more asks today)
       for (const [x, k] of todo) {
-        if (usedToday >= CAP || usedMonth >= MCAP) { out[x.name] = { state: "later" }; continue; }
-        usedToday++; usedMonth++;
-        let res = null;
-        try {
-          const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST", signal: AbortSignal.timeout(9000),
-            headers: { "content-type": "application/json", "X-Goog-Api-Key": env.GPLACES_KEY, "X-Goog-FieldMask": "places.id,places.displayName,places.location,places.rating,places.userRatingCount,places.googleMapsUri,places.businessStatus" },
-            body: JSON.stringify({ textQuery: String(x.name), maxResultCount: 5, locationBias: { circle: { center: { latitude: +x.lat, longitude: +x.lng }, radius: 200 } } }) });
-          if (r.ok) { const j = await r.json(); const n = norm(x.name);
-            const m = (j.places || []).filter(p => p.location && near(x, p.location) <= 150).find(p => { const g = norm(p.displayName && p.displayName.text); return g && (g === n || g.includes(n) || n.includes(g) || g.split(" ").filter(w => w.length > 3 && n.split(" ").includes(w)).length); });
-            res = m ? { state: "ok", rating: m.rating || null, count: m.userRatingCount || 0, url: m.googleMapsUri || "", closed: m.businessStatus === "CLOSED_PERMANENTLY" } : { state: "notfound" }; }
-        } catch (e) {}
+        if (stop) { out[x.name] = { state: "later" }; continue; }
+        const g = await google(env, "places-text-ent", "https://places.googleapis.com/v1/places:searchText", "places.id,places.displayName,places.location,places.rating,places.userRatingCount,places.googleMapsUri,places.businessStatus",
+          { textQuery: String(x.name), maxResultCount: 5, locationBias: { circle: { center: { latitude: +x.lat, longitude: +x.lng }, radius: 200 } } });
+        let res = null; if (g.state === "later") stop = true;
+        if (g.state === "ok") { const m = (g.json.places || []).filter(p => p.location && near(x, p.location) <= 150).find(p => gSameName(x.name, p.displayName && p.displayName.text));
+          res = m ? { state: "ok", rating: m.rating || null, count: m.userRatingCount || 0, url: m.googleMapsUri || "", closed: m.businessStatus === "CLOSED_PERMANENTLY" } : { state: "notfound" }; }
         if (res) { out[x.name] = res; ctx.waitUntil(env.USAGE.put(k, JSON.stringify(res), { expirationTtl: 30 * 86400 })); } else out[x.name] = { state: "later" };
       }
-      // The two counters are written only when this request looked something up (they were 2 writes on every call).
-      if (usedToday !== used0) { ctx.waitUntil(env.USAGE.put(dk, String(usedToday), { expirationTtl: 3 * 86400 })); ctx.waitUntil(env.USAGE.put(mk, String(usedMonth), { expirationTtl: 40 * 86400 })); }
       return Response.json({ ratings: out }, { headers: h });
+    }
+    // FREE-ONLY GOOGLE LOOKUPS (paid.js). Each answer says where it came from (src "google") and when it was checked,
+    // and "later" when today's free share is used up: the app then keeps saying "not confirmed", never guesses.
+    // /gride POST { a:[lat,lng], b:[lat,lng], at:"2027-07-01T10:00:00+03:00", arrive?:true, lang?:"en" }: public
+    // transport leaving (or arriving) at that time. /gplace POST { name, lat, lng, lang? }: opening hours, website,
+    // open or closed for good, and the bigger place it sits in. /paidstatus: today's and this month's counts against
+    // the free-only limits (counts only).
+    if (url.pathname === "/paidstatus") return Response.json(await meterStatus(env).catch(() => ({ error: "meter unreachable" })), { headers: { ...h, "cache-control": "no-store" } });
+    if ((url.pathname === "/gride" || url.pathname === "/gplace") && req.method === "POST") {
+      if (origin && !ALLOWED.some(r => r.test(origin))) return Response.json({ error: "Not allowed" }, { status: 403, headers: h });
+      let b; try { b = await req.json(); } catch (e) { return Response.json({ error: "Bad request" }, { status: 400, headers: h }); }
+      const lang = /^[a-z]{2}(-[A-Z]{2})?$/.test(String(b.lang || "")) ? b.lang : "en";
+      const pt = v => Array.isArray(v) && v.length === 2 && v.every(n => typeof n === "number" && isFinite(n)) && Math.abs(v[0]) <= 90 && Math.abs(v[1]) <= 180;
+      if (url.pathname === "/gride") {
+        const at = String(b.at || ""); if (!pt(b.a) || !pt(b.b) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(at) || !isFinite(Date.parse(at))) return Response.json({ error: "Bad request" }, { status: 400, headers: h });
+        return Response.json(await transitRide(env, b.a, b.b, at, !!b.arrive, lang), { headers: h });
+      }
+      const name = String(b.name || "").slice(0, 120).trim(); if (!name || !pt([+b.lat, +b.lng])) return Response.json({ error: "Bad request" }, { status: 400, headers: h });
+      return Response.json(await placeDetails(env, { name, lat: +b.lat, lng: +b.lng }, lang), { headers: h });
     }
     // /famous?city=: the best-known places in and around a city, ranked by how many Wikipedia languages write
     // about them (Wikidata "sitelinks"), an outside measure of fame that no AI can make up. "main" are within the
