@@ -394,11 +394,12 @@
       // A build-time guide judgment for this way (E.judgedWay, set by the app from its judged data; absent in Node) picks
       // among the ways found, never a new one: only one the app may take on its own here (on the way to a ship, train or
       // plane, from the same list as above), a boat only on a timetable, and never more than E.JUDGED_EXTRA min slower
-      // than the way it replaces. The traveler's own choice always wins.
+      // than the way it replaces, and never slower than walking. The traveler's own choice always wins.
       let judged = null;
       if (want == null && !ansPick && pick && typeof E.judgedWay === "function") { const j = E.judgedWay(a, b);
         if (j && j.way && j.way !== "walk") { const c = j.way === "taxi" ? byKind("taxi") : auto.find(o => o.kind === j.way && (o.kind !== "ferry" || o.ans));
-          if (c && (c === pick || c.min <= pick.min + E.JUDGED_EXTRA)) { pick = c; judged = j; } } }
+          const wk = byKind("walk"); // never a ride slower than walking the same way (the Nov 22 rule above, as quick)
+          if (c && (c === pick || ((!wk || c.min < wk.min) && c.min <= pick.min + E.JUDGED_EXTRA))) { pick = c; judged = j; } } }
       // A way the guide names that the data doesn't have: said plainly, never planned as if it were known.
       const missing = d > 5 && note ? E.noteKinds(note).filter(k => !opts.some(o => o.kind === k || (k === "train" && (o.kind === "metro" || o.kind === "tram")))) : [];
       // Where each way's time comes from (Nov 19 review: an estimate must never read as a timetable): the timetable, a line

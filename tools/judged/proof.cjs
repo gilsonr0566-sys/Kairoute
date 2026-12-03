@@ -7,8 +7,8 @@
 //     both ways, a name 50 km away is not the place, a ride judged both ways, marks, tips), then planted copies of
 //     judged.js (reach ignored, apart one way only, ride ends ignored) that must fail them;
 //  C. the engine's ride pick (10-travel.js): a judged way is taken only among the ways found, never more than
-//     E.JUDGED_EXTRA min slower, never over the traveler's own choice, never a boat with no timetable; then an engine copy
-//     with the slower-limit removed must fail;
+//     E.JUDGED_EXTRA min slower, never slower than walking, never over the traveler's own choice, never a boat with no timetable;
+//     then engine copies with the slower-limit or the walk limit removed must fail;
 //  D. the built page (beta2-site/index.html) carries the judged data and the hooks in the fold, ride and worth code.
 // Usage: node tools/judged/proof.cjs [beta2-site/index.html]   (exit 1 on any failure)
 const fs = require("fs"), path = require("path"), vm = require("vm"), os = require("os");
@@ -71,17 +71,22 @@ function engineChecks(srcDir) { process.env.ENGINE_SRC = srcDir; delete require.
   E.JUDGED_EXTRA = -100; t(T().estimate(A, B).kind === plain.kind, "a judged way slower than the limit is not taken"); E.JUDGED_EXTRA = 15;
   t(T({ [E.pairKey(A, B)]: "walk" }).estimate(A, B).kind === "walk", "the traveler's own choice wins over a judgment");
   E.judgedWay = () => ({ way: "ferry", why: "x" }); t(T().estimate(A, B).kind === plain.kind, "a judged boat with no timetable is not taken");
+  { const C = { lat: 37.976, lng: 23.72 }; delete E.judgedWay; const w = T().estimate(A, C); E.judgedWay = () => ({ way: "taxi", why: "x" });
+    t(w.kind === "walk" && T().estimate(A, C).kind === "walk", "a judged ride slower than walking the same way is not taken (rides review, Dec 3)"); }
   delete E.judgedWay; return out; }
 engineChecks(path.join(ROOT, "src")).forEach(m => ok(false, "engine: " + m));
 { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "judged-")); fs.cpSync(path.join(ROOT, "src"), tmp, { recursive: true });
-  const f = path.join(tmp, "engine", "10-travel.js"), t0 = fs.readFileSync(f, "utf8"), t1 = t0.replace("(c === pick || c.min <= pick.min + E.JUDGED_EXTRA)", "true");
+  const f = path.join(tmp, "engine", "10-travel.js"), t0 = fs.readFileSync(f, "utf8"), t1 = t0.replace("(c === pick || ((!wk || c.min < wk.min) && c.min <= pick.min + E.JUDGED_EXTRA))", "true");
   ok(t1 !== t0, "planted engine copy could not be made"); fs.writeFileSync(f, t1);
-  ok(engineChecks(tmp).length > 0, "planted engine bug not caught: the slower-limit removed"); fs.rmSync(tmp, { recursive: true, force: true }); }
+  ok(engineChecks(tmp).length > 0, "planted engine bug not caught: the slower-limit removed");
+  const t2 = t0.replace("((!wk || c.min < wk.min) && c.min <= pick.min + E.JUDGED_EXTRA)", "(c.min <= pick.min + E.JUDGED_EXTRA)");
+  ok(t2 !== t0, "planted engine copy could not be made (walk limit)"); fs.writeFileSync(f, t2);
+  ok(engineChecks(tmp).length > 0, "planted engine bug not caught: a judged ride slower than walking allowed"); fs.rmSync(tmp, { recursive: true, force: true }); }
 
 // D. The built page carries the data and the hooks.
 const page = process.argv[2] && fs.existsSync(process.argv[2]) ? fs.readFileSync(process.argv[2], "utf8") : null;
 if (page) { ok(Object.keys(JUDGED).every(k => page.includes("JUDGED[" + JSON.stringify(k) + "]")), "built page: every judged place file is in it");
   for (const h of ["judgedWholeOf(s, all)", "judgedApart(a, b)", "E.judgedWay(a, b)", "E.judgedTogether", "\"guide-top\"", "judgedTip(s)", "judgedSig()"]) ok(page.includes(h), "built page: hook missing: " + h); }
 else console.log("NOT TESTED built page (no beta2-site/index.html given)");
-console.log("Guide judgments proof (R-46): " + n + " checks, " + fails + " failed; " + Object.keys(plants).length + " bad judgments, " + Object.keys(copies).length + " lookup bugs and 1 engine bug planted");
+console.log("Guide judgments proof (R-46): " + n + " checks, " + fails + " failed; " + Object.keys(plants).length + " bad judgments, " + Object.keys(copies).length + " lookup bugs and 2 engine bugs planted");
 process.exit(fails ? 1 : 0);
