@@ -20,3 +20,8 @@ jobs:
             -H 'content-type: application/json' -H "X-Goog-Api-Key: $K" -H 'X-Goog-FieldMask: routes.duration' \
             -d '{"origin":{"location":{"latLng":{"latitude":37.9756,"longitude":23.7348}}},"destination":{"location":{"latLng":{"latitude":37.9420,"longitude":23.6465}}},"travelMode":"TRANSIT"}')
           echo "HTTP $code"; jq -c '{routes: (.routes|length?), error: .error}' out.json
+          # Same key on Places (IDs-only search: no charge at any amount), to tell a key problem from a Routes-only one.
+          pc=$(curl -s -o p.json -w '%{http_code}' -X POST https://places.googleapis.com/v1/places:searchText \
+            -H 'content-type: application/json' -H "X-Goog-Api-Key: $K" -H 'X-Goog-FieldMask: places.id' -d '{"textQuery":"Acropolis Museum Athens","maxResultCount":1}')
+          echo "PLACES HTTP $pc"; jq -c '{places: (.places|length?), error: .error.message}' p.json
+          echo "KEY length ${#K}, starts AIza: $([ "${K#AIza}" != "$K" ] && echo yes || echo no), trailing space or newline: $(printf '%s' "$K" | grep -c '[[:space:]]$')"
