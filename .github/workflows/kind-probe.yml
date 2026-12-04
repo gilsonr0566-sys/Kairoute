@@ -1,0 +1,19 @@
+name: Kind probe (one-off Wikidata lookup, not a test)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/places/kind-probe.mjs
+      - name: Save the answer on the branch (artifact downloads are blocked from the cloud machine)
+        run: |
+          mkdir -p tools/places/probe && mv kind-probe-out.json tools/places/probe/kind-probe-out.json
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/places/probe/kind-probe-out.json && git commit -m "Kind probe answer [skip ci]" && git push

@@ -68,6 +68,14 @@ const MUTANTS = [
     was: 'The Erechtheion card said "an ancient temple on the Acropolis" and was still its own sight (Nov 28)' },
   { id: 'part-time-not-added', from: 'big.minutes = (big.minutes || 0) + add[k];', to: 'big.minutes = (big.minutes || 0);',
     was: 'The Theatre of Dionysus, down the slope, folded into the Acropolis with no time for it (Nov 28)' },
+  { id: 'home-offered', from: '  if (x.home && !x.unesco && !srcGuideListed(x)) return true;', to: '  if (false) return true;',
+    was: 'Netley Castle, nine private flats today, planned as a must-see near Southampton (progress score, Dec 3; escapes E82)' },
+  { id: 'university-kept-for-listing', from: 'if (srcHas2(x, /^(university|school)$/) && !srcVisit(x)', to: 'if (false && srcHas2(x, /^(university|school)$/) && !srcVisit(x)',
+    was: 'The Sorbonne, a listed building still teaching, a must-see stop in Paris (Dec 4)' },
+  { id: 'rail-line-as-stop', from: 'if (srcHas2(x, /^transport-line$/) &&', to: 'if (false && srcHas2(x, /^transport-line$/) &&',
+    was: 'Marmaray, a rail line under the Bosphorus, a stop in Istanbul (Dec 4)' },
+  { id: 'guide-listed-business-dropped', from: '!(srcGuideListed(x) && !srcHas2(x, /^(office-building|hotel)$/))', to: 'true',
+    was: "The Maiden's Tower, the Burgtheater and the Spanish Riding School dropped as businesses though travel guides list them (Dec 4)" },
 ];
 const html = fs.readFileSync(file, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sight-mutants-'));
 const real = spawnSync('node', [CHECK, file], { encoding: 'utf8' });

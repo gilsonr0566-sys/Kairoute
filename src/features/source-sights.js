@@ -57,10 +57,14 @@ const SRC_SIGHT_KINDS = /^(old-town|archaeological|ancient-city|amphitheatre|mau
 const SRC_OLD_TOWN = /\b(old town|old city|historic (centre|center|quarter)|quarter|medina|altstadt|centro storico|vieille ville|casco antiguo|ciutat vella|plaka|kaleici)\b/i;
 const srcKnown = x => Array.isArray(x && x.kinds) && x.kinds.length > 0;
 const srcHas2 = (x, re) => (x.kinds || []).some(k => re.test(k));
-const srcListed = x => !!(x.unesco || x.heritage || (x.src || []).some(t => /Wikivoyage/.test(t)));
+const srcGuideListed = x => Array.isArray(x.src) && x.src.some(t => /Wikivoyage/.test(t));
+const srcListed = x => !!(x.unesco || x.heritage || srcGuideListed(x));
 function srcNotPlace(x) {
   // Gone: demolished or destroyed (the Bastille fortress, whose square is what is left to see).
   if (x.gone) return true;
+  // A home now: the encyclopedia's own words say it was made into private flats or a private house and say nothing of
+  // visits (Netley Castle, a Tudor fort, nine flats today; Dec 4). A travel guide's listing or World Heritage outweighs it.
+  if (x.home && !x.unesco && !srcGuideListed(x)) return true;
   // A listing of places, not a place: a whole whose parts are on the list themselves and lie kilometres apart
   // ("Historic Monuments of Ancient Kyoto", 17 temples across the city; Nov 23 sight check). See srcMarkGroups.
   if (x.isGroup) return true;
@@ -75,7 +79,19 @@ function srcNotPlace(x) {
   if (srcHas2(x, /^region$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^(building|structure)$/) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
   if (srcHas2(x, /^(stadium|arena|sports-venue)$/) && !srcHas2(x, /^(archaeological|ancient-city|amphitheatre)$/) && !srcListed(x)) return true;
   if (srcHas2(x, /^(settlement|admin-area)$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
-  if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological)$/) && !x.unesco && !x.heritage) return true;
+  // A tower block of offices is a stop when it has a viewing deck, or as a skyscraper a travel guide lists (The Shard).
+  const srcVisit = x => srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological|observation-deck)$/) || (srcHas2(x, /^skyscraper$/) && srcGuideListed(x));
+  // A place a travel guide lists for visitors stays, unless it is an office block or a hotel: the Spanish Riding School,
+  // the Burgtheater and the Maiden's Tower are businesses or organisations on paper and had been dropped (Dec 4).
+  if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcVisit(x) && !x.unesco && !x.heritage && !(srcGuideListed(x) && !srcHas2(x, /^(office-building|hotel)$/))) return true;
+  // A school or university still teaching: a listed building is not enough, because its doors are closed to visitors
+  // (the Sorbonne, a listed monument and a university, was a must-see in Paris, Dec 4). It is a stop when a travel guide
+  // lists it, it is World Heritage, or it is also a museum, church, castle or other place one can visit.
+  if (srcHas2(x, /^(university|school)$/) && !srcVisit(x) && !x.unesco && !srcGuideListed(x)) return true;
+  // A railway line, train service or transport network is a way to get around, not a stop (Marmaray, a rail tunnel
+  // under the Bosphorus, Dec 4), unless it is a funicular or lift one rides for itself, a listed monument, World
+  // Heritage, or a travel guide lists it.
+  if (srcHas2(x, /^transport-line$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^funicular$/) && !srcListed(x)) return true;
   return false;
 }
 if (typeof window !== "undefined") window.__kairouteNotPlace = x => srcNotPlace(x);
@@ -444,7 +460,7 @@ function sourceSights(city, src) {
   const make = (x, extra) => {
     const [, cat, min0] = srcKindOf(x), q = !extra.far && cat === "Landmark" && (x.sl || 0) < SRC_WIDE, min = srcMinutes(cat, min0, x.sl);
     const st = normSite({ id: "src-" + (x.wd || keyOf(x.name).replace(/ /g, "-")), name: showN(x.name), lat: x.lat, lng: x.lng, minutes: q ? 10 : min, category: cat, summary: srcSummary(x, cat, area), web: x.web, kind: "touristy", quick: q }, 0);
-    Object.assign(st, { srcOnly: true, fame: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, src: x.src || [], local: x.local, wd: x.wd, srcFacts: { kinds: srcKnown(x) ? x.kinds.slice() : [], area: !!x.area, gone: !!x.gone } }, extra);
+    Object.assign(st, { srcOnly: true, fame: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, src: x.src || [], local: x.local, wd: x.wd, srcFacts: { kinds: srcKnown(x) ? x.kinds.slice() : [], area: !!x.area, gone: !!x.gone, home: !!x.home } }, extra);
     // The helper's sources disagree on where it is and nothing settles it: said so on its card and on rides to it.
     if (x.posDoubt) st.posDoubt = true;
     const en = enSight(x, cat); if (en) Object.assign(st, en); st.enN = 1;
