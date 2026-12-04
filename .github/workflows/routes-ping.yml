@@ -1,5 +1,5 @@
 name: Google Routes on? (one call)
-# One Routes API call with the Kairoute key, to check Richard's step 1 (Dec 4 2026). Prints only the status and
+# One Routes API call with the Kairoute key, to check Richard's steps 1-2 (Dec 4 2026, recheck after step 2).
 # Google's error message, never the key. Well inside the free amount.
 on:
   push:
