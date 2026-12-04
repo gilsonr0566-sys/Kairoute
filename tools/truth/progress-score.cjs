@@ -43,7 +43,7 @@ require('./real-world-gate.cjs').compare(path.join(ROOT, 'tools', 'beta2', 'engi
     trip.days.forEach((d, i) => { const p = places[keyOf(d.city)], pl = plans[i]; if (!p || !pl || !pl.items) return;
       for (const x of pl.items) { if (x.t !== 'stop' || !x.hours || !x.hours.need) continue;
         const id = p.key + '|' + x.name; if (seenSight.has(id)) continue; seenSight.add(id);
-        p.sights++; if (E.checkedHoursFor({ name: x.name, lat: x.lat, lng: x.lng }, d.city) || E.checkedHoursFor({ name: x.name, lat: x.lat, lng: x.lng }, p.name)) p.sightsOk++; else p.noHours.push(x.name); } });
+        p.sights++; if (E.checkedHoursFor({ name: x.name, lat: x.lat, lng: x.lng }, d.city) || E.checkedHoursFor({ name: x.name, lat: x.lat, lng: x.lng }, p.name)) p.sightsOk++; else p.noHours.push({ name: x.name, lat: x.lat, lng: x.lng, area: !!(E.isOpenArea(x) || E.isAreaKind(x)) }); } });
   },
 });
 

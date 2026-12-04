@@ -601,7 +601,8 @@
   "aliases": [
    "Royal Palace of Naples",
    "Palazzo Reale",
-   "Royal Palace (Naples)"
+   "Royal Palace (Naples)",
+   "Piazza del Plebiscito and the Royal Palace"
   ],
   "lat": null,
   "lng": null,
@@ -866,7 +867,8 @@
   "aliases": [
    "Barcelona Cathedral",
    "Cathedral of Barcelona",
-   "Cathedral of the Holy Cross and Saint Eulalia"
+   "Cathedral of the Holy Cross and Saint Eulalia",
+   "Gothic Quarter & Cathedral"
   ],
   "lat": null,
   "lng": null,
@@ -3013,5 +3015,462 @@
   "checked": "2026-11-22",
   "kind": "other",
   "holidays_known": false
+ },
+ {
+  "place": "Paris",
+  "name": "Centre Georges Pompidou",
+  "aliases": [
+   "Centre Pompidou"
+  ],
+  "lat": 48.86064,
+  "lng": 2.35224,
+  "opening_hours": "off",
+  "notes": "Building closed to visitors from 22 Sep 2025 for renovation, reopening planned in 2030 (official closure page).",
+  "source_url": "https://www.centrepompidou.fr/en/temporary-closure-for-works",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Paris",
+  "name": "Palais Garnier",
+  "aliases": [
+   "Opéra Garnier",
+   "Palais Garnier opera house"
+  ],
+  "lat": 48.87194,
+  "lng": 2.33167,
+  "opening_hours": "Mo-Su 10:00-17:00",
+  "last_entry": "1 hour before closing",
+  "notes": "Visits daily 10:00-17:00 (18:00 in summer, dates not stated, so the shorter hours are used); closed on days of daytime performances and occasional closure days; the auditorium is often not accessible.",
+  "source_url": "https://www.operadeparis.fr/en/useful-information/access-opening-times-and-contacts",
+  "source_kind": "official",
+  "kind": "theatre",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Vienna",
+  "name": "Karlskirche",
+  "aliases": [
+   "St. Charles Church",
+   "St Charles's Church"
+  ],
+  "lat": 48.19828,
+  "lng": 16.37188,
+  "opening_hours": "Mo-Sa 09:00-18:00; Su,PH 11:45-19:00",
+  "notes": "Ticketed visit Mo-Sa 9-18, Sundays and holidays 11:45-19:15 (general church hours on the same page say 11:30-19:00; the overlap is used).",
+  "source_url": "https://www.karlskirche.at/en/visitor-information/",
+  "source_kind": "official",
+  "kind": "church",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Venice",
+  "name": "Santa Maria della Salute",
+  "aliases": [
+   "Basilica di Santa Maria della Salute"
+  ],
+  "lat": 45.43057,
+  "lng": 12.33473,
+  "opening_hours": "Mo-Su 09:00-12:00,15:00-17:30",
+  "notes": "Sunday hours reduced for Mass (times not given); subject to change.",
+  "source_url": "https://www.veneziaunica.it/it/node/298",
+  "source_kind": "official",
+  "kind": "church",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Venice",
+  "name": "Ca' Pesaro",
+  "aliases": [
+   "Ca' Pesaro International Gallery of Modern Art"
+  ],
+  "lat": 45.441,
+  "lng": 12.33146,
+  "opening_hours": "Apr 01-Oct 31: Tu-Su 10:00-18:00; Nov 01-Mar 31: Tu-Su 10:00-17:00",
+  "last_entry": "1 hour before closing",
+  "notes": "Closed Mondays (some holiday Mondays open, announced each year).",
+  "source_url": "https://capesaro.visitmuve.it/en/visitor-information/",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Venice",
+  "name": "Santi Giovanni e Paolo Church",
+  "aliases": [
+   "Basilica dei Santi Giovanni e Paolo",
+   "Santi Giovanni e Paolo"
+  ],
+  "lat": 45.43922,
+  "lng": 12.3424,
+  "opening_hours": "Mo-Sa 09:00-17:45; Su,PH 12:00-17:45",
+  "notes": "No visits during services. Jan 1, Christmas and Easter: closed 12:30-17:30.",
+  "source_url": "https://santigiovanniepaolo.it/en/general-informations/",
+  "source_kind": "official",
+  "kind": "church",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Prague",
+  "name": "Church of Our Lady before Týn",
+  "aliases": [
+   "Týn Church"
+  ],
+  "lat": 50.08771,
+  "lng": 14.4227,
+  "opening_hours": "Mar-Nov: Tu-Sa 10:00-13:00,15:00-17:00; Dec-Feb: Tu-Th 10:00-13:00,15:00-17:00; Dec-Feb: Fr 10:00-13:00,15:30-17:00; Dec-Feb: Sa 10:00-13:00,15:00-17:00; Dec-Feb: Su 10:30-12:00",
+  "notes": "No sightseeing during Mass. Closed Mondays all year and Sundays Mar-Nov.",
+  "source_url": "https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem/",
+  "source_kind": "official",
+  "kind": "church",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Prague",
+  "name": "Dancing House",
+  "aliases": [
+   "Dancing House Gallery",
+   "Tančící dům"
+  ],
+  "lat": 50.07556,
+  "lng": 14.41417,
+  "opening_hours": "Mo-Su 09:00-20:00",
+  "notes": "Hours are for the gallery and rooftop terrace visit; the building is offices.",
+  "source_url": "https://prague.eu/en/objevujte/galerie-tancici-dum-dancing-house-gallery/",
+  "source_kind": "official",
+  "kind": "gallery",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Naples",
+  "name": "Certosa di San Martino",
+  "aliases": [
+   "Certosa e Museo di San Martino"
+  ],
+  "lat": 40.843333,
+  "lng": 14.24124,
+  "opening_hours": "Mo,We-Su 08:30-18:30; Tu off",
+  "last_entry": "17:30",
+  "notes": "Closed Tuesdays (extra openings on some holidays, announced). Some sections open 9:30; gardens close an hour earlier.",
+  "source_url": "https://cultura.gov.it/luogo/certosa-e-museo-di-san-martino",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Corpus Christi",
+  "name": "Texas State Aquarium",
+  "aliases": [],
+  "lat": 27.81388,
+  "lng": -97.39262,
+  "opening_hours": "Mo-Su 10:00-17:00",
+  "notes": "Open daily; occasional maintenance closures announced on the hours page.",
+  "source_url": "https://www.texasstateaquarium.org/plan-your-visit/visitor-information/aquarium-hours/",
+  "source_kind": "official",
+  "kind": "aquarium",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Corpus Christi",
+  "name": "Art Museum of South Texas",
+  "aliases": [],
+  "lat": 27.81039,
+  "lng": -97.39299,
+  "opening_hours": "Tu-Sa 10:00-17:00; Su 13:00-17:00; Mo off",
+  "source_url": "https://artmuseumofsouthtexas.org/",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04",
+  "notes": ""
+ },
+ {
+  "place": "Corpus Christi",
+  "name": "K Space Contemporary Gallery",
+  "aliases": [
+   "K Space Contemporary"
+  ],
+  "lat": 27.7977,
+  "lng": -97.3941,
+  "opening_hours": "We-Sa 11:00-17:00; Su 12:00-16:00",
+  "notes": "Closed Monday and Tuesday.",
+  "source_url": "https://kspacecontemporary.org/",
+  "source_kind": "official",
+  "kind": "gallery",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Edinburgh",
+  "name": "Scottish National Portrait Gallery",
+  "aliases": [],
+  "lat": 55.9555,
+  "lng": -3.19354,
+  "opening_hours": "Mo-Su 10:00-17:00; Dec 25,Dec 26 off; Jan 01 12:00-17:00",
+  "notes": "Open daily 10-5; closed 25-26 Dec; 1 Jan 12-5.",
+  "source_url": "https://www.nationalgalleries.org/visit/festive-opening-hours",
+  "source_kind": "official",
+  "kind": "gallery",
+  "holidays_known": true,
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Barcelona",
+  "name": "El Born Centre de Cultura",
+  "aliases": [
+   "El Born Centre de Cultura i Memòria",
+   "El Born CCM"
+  ],
+  "lat": 41.3856,
+  "lng": 2.184,
+  "opening_hours": "Mar-Oct: Tu-Su,PH 10:00-20:00; Nov-Feb: Tu-Sa 10:00-19:00; Nov-Feb: Su,PH 10:00-20:00; Dec 26 10:00-14:30",
+  "notes": "Closed Mondays (no Monday hours in any period). Entry to the centre free; exhibitions paid.",
+  "source_url": "https://barcelona.cat/gaudirmes/en/detall/92086008839",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Barcelona",
+  "name": "Sant Pau Recinte Modernista",
+  "aliases": [
+   "Sant Pau Art Nouveau Site",
+   "Hospital de la Santa Creu i Sant Pau"
+  ],
+  "lat": 41.4116,
+  "lng": 2.1744,
+  "opening_hours": "Apr 01-Oct 31: Mo-Su 09:30-18:30; Nov 01-Mar 31: Mo-Su 09:30-17:00; Dec 25 off",
+  "last_entry": "30 min before closing",
+  "source_url": "https://santpaubarcelona.org/en/prepara-la-teva-visita/",
+  "source_kind": "official",
+  "kind": "historic site",
+  "holidays_known": true,
+  "checked": "2026-12-04",
+  "notes": ""
+ },
+ {
+  "place": "Madrid",
+  "name": "Royal Chapel of St. Anthony of La Florida",
+  "aliases": [
+   "Ermita de San Antonio de la Florida",
+   "San Antonio de la Florida Chapel"
+  ],
+  "lat": 40.42536,
+  "lng": -3.72555,
+  "opening_hours": "Tu-Su 09:30-20:00; Jun 15-Sep 15: Tu-Fr 09:30-14:00,15:00-19:00; Jun 15-Sep 15: Sa,Su 09:30-19:00; Jan 01,Jan 06,May 01,Dec 24,Dec 25,Dec 31 off",
+  "last_entry": "20 min before closing",
+  "notes": "Closed Mondays including holidays. Free entry.",
+  "source_url": "https://www.esmadrid.com/en/tourist-information/ermita-de-san-antonio-de-la-florida",
+  "source_kind": "official",
+  "kind": "church",
+  "holidays_known": true,
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Madrid",
+  "name": "Chocolatería San Ginés",
+  "aliases": [
+   "Chocolatería de San Ginés"
+  ],
+  "lat": 40.417,
+  "lng": -3.7068,
+  "opening_hours": "Mo-We 08:00-24:00; Th-Su 00:00-24:00",
+  "notes": "Open 24 h Thursday to Sunday and on the eve of public holidays.",
+  "source_url": "https://www.esmadrid.com/en/nightlife/chocolateria-de-san-gines",
+  "source_kind": "official",
+  "kind": "cafe",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Hamburg",
+  "name": "Museum of Art and Crafts Hamburg",
+  "aliases": [
+   "Museum für Kunst und Gewerbe",
+   "MKG"
+  ],
+  "lat": 53.55111,
+  "lng": 10.00944,
+  "opening_hours": "Tu-Su 10:00-18:00; Th 10:00-21:00; Mo off; PH 10:00-18:00; Jan 01,Dec 26 12:00-18:00; Dec 24,Dec 25,Dec 31 off",
+  "last_entry": "30 min before closing",
+  "source_url": "https://www.mkg-hamburg.de/en/visit",
+  "source_kind": "official",
+  "kind": "museum",
+  "holidays_known": true,
+  "checked": "2026-12-04",
+  "notes": ""
+ },
+ {
+  "place": "Hamburg",
+  "name": "International Maritime Museum Hamburg",
+  "aliases": [
+   "Internationales Maritimes Museum"
+  ],
+  "lat": 53.54341,
+  "lng": 9.99993,
+  "opening_hours": "Mo-Su 10:00-18:00; Dec 24,Dec 31 off",
+  "notes": "Open 25 Dec and 1 Jan.",
+  "source_url": "https://www.imm-hamburg.de/international/en",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Hamburg",
+  "name": "St. Catherine's Church, Hamburg",
+  "aliases": [
+   "Hauptkirche St. Katharinen",
+   "St. Katharinen"
+  ],
+  "lat": 53.546,
+  "lng": 9.99437,
+  "opening_hours": "Mo-Sa 10:00-17:00; Su 11:00-17:00",
+  "notes": "Sunday service at 11:00.",
+  "source_url": "https://www.hamburg-tourism.de/sehen-erleben/historisches-hamburg/st-katharinen",
+  "source_kind": "official",
+  "kind": "church",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Istanbul",
+  "name": "Chora Church",
+  "aliases": [
+   "Kariye Mosque",
+   "Chora Museum"
+  ],
+  "lat": 41.03111,
+  "lng": 28.93917,
+  "opening_hours": "Mo-Th,Sa,Su 09:00-18:00; Fr off",
+  "notes": "Closed to visitors all day Friday; short pauses around the five daily prayers. Two secondary sources agree (no official page found).",
+  "source_url": "https://istanbul.com/kariye-mosque",
+  "source_kind": "secondary",
+  "kind": "mosque",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Jerusalem",
+  "name": "The Temple Institute",
+  "aliases": [
+   "Holy Temple Museum",
+   "Temple Institute"
+  ],
+  "lat": 31.77548,
+  "lng": 35.2331,
+  "opening_hours": "Su-Th 09:30-16:00; Fr 09:30-11:00; Sa off",
+  "notes": "All visits need advance booking and prepayment. Saturday not listed (closed).",
+  "source_url": "https://templeinstitute.org/holy-temple-museum/",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Chania",
+  "name": "Firkas fortress and Maritime Museum",
+  "aliases": [
+   "Maritime Museum of Crete",
+   "Firkas fortress"
+  ],
+  "lat": 35.5195,
+  "lng": 24.0155,
+  "opening_hours": "Nov 01-Apr 30: Mo-Fr 09:00-14:00; May 01-Oct 31: Mo-Fr 09:00-18:00",
+  "notes": "Weekend hours not listed. Run by the Hellenic Navy; hours from a travel directory.",
+  "source_url": "https://www.gtp.gr/directory/maritimemuseumofcrete",
+  "source_kind": "secondary",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Heraklion",
+  "name": "Venetian harbor and Koules fortress",
+  "aliases": [
+   "Koules fortress",
+   "Rocca a Mare",
+   "Koules"
+  ],
+  "lat": 35.3436,
+  "lng": 25.1376,
+  "opening_hours": "Apr 01-Aug 31: Mo,We-Su 08:00-20:00; Sep 01-Sep 15: Mo,We-Su 08:00-19:30; Sep 16-Sep 30: Mo,We-Su 08:00-19:00; Oct 01-Oct 15: Mo,We-Su 08:00-18:30; Oct 16-Oct 31: Mo,We-Su 08:00-18:00; Nov 01-Mar 31: Mo,We-Su 08:30-15:30; Tu off; Jan 01,Mar 25,May 01,Dec 25,Dec 26 off; 2026 Apr 12 off; 2027 May 02 off; 2028 Apr 16 off",
+  "last_entry": "20 min before closing",
+  "notes": "Closed Tuesdays all year and on Orthodox Easter Sunday. The harbour itself is open all day.",
+  "source_url": "https://www.hh.gr/en/destinations/koules-fortress/",
+  "source_kind": "official",
+  "kind": "castle",
+  "holidays_known": true,
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Mykonos",
+  "name": "Agricultural Museum",
+  "aliases": [
+   "Boni's windmill",
+   "Bonis Windmill"
+  ],
+  "lat": 37.446613,
+  "lng": 25.33079,
+  "opening_hours": "Jun-Sep: Mo-Su 16:00-20:00",
+  "notes": "Visits June to September only, daily 4-8 pm (municipal island site; text may be old).",
+  "source_url": "https://mykonos.gr/en/the-island/mousia",
+  "source_kind": "secondary",
+  "kind": "museum",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Athens",
+  "name": "Theatre of Dionysus",
+  "aliases": [
+   "Acropolis south slope",
+   "Theatre of Dionysos"
+  ],
+  "lat": 37.9703,
+  "lng": 23.7278,
+  "opening_hours": "Nov 01-Mar 31: Mo-Su 08:00-15:00; Apr 01-Oct 31: Mo-Su 08:00-20:00",
+  "notes": "South slope closes earlier than the Acropolis in winter. From a travel directory.",
+  "source_url": "https://www.gtp.gr/directory/acropolis-southslope",
+  "source_kind": "secondary",
+  "kind": "ruins",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Reykjavik",
+  "name": "Icelandic Phallological Museum",
+  "aliases": [],
+  "lat": 64.1485,
+  "lng": -21.93578,
+  "opening_hours": "Mo-Su 10:00-19:00",
+  "source_url": "https://visitreykjavik.is/service/icelandic-phallological-museum",
+  "source_kind": "official",
+  "kind": "museum",
+  "checked": "2026-12-04",
+  "notes": ""
+ },
+ {
+  "place": "Dubai",
+  "name": "Dubai Aquarium and Underwater Zoo",
+  "aliases": [
+   "Dubai Aquarium & Underwater Zoo"
+  ],
+  "lat": 25.1977,
+  "lng": 55.2788,
+  "opening_hours": "Mo-Fr 10:00-23:00; Sa,Su 10:00-24:00",
+  "last_entry": "45 min before closing",
+  "notes": "Timings subject to change.",
+  "source_url": "https://thedubaiaquarium.com/visit/plan-your-visit",
+  "source_kind": "official",
+  "kind": "aquarium",
+  "checked": "2026-12-04"
+ },
+ {
+  "place": "Dubai",
+  "name": "Dubai Museum",
+  "aliases": [
+   "Al Fahidi Fort Museum",
+   "Al Fahidi Fort"
+  ],
+  "lat": 25.26306,
+  "lng": 55.29722,
+  "opening_hours": "Mo-Su 10:00-20:00",
+  "notes": "Reopened 26 Nov 2026 after restoration as Al Fahidi Fort Museum (news report; official page not found).",
+  "source_url": "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/",
+  "source_kind": "secondary",
+  "kind": "museum",
+  "checked": "2026-12-04"
  }
 ]
