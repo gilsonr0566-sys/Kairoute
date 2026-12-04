@@ -21,3 +21,4 @@ One line per commit: the start of its sha (8 or more characters), the rule(s), a
 | 2922b2da | R-28, R-42 | Picking a lunch or dinner place no longer moves the page; Fresh sights note decided after the redraw: its commit line says R-40 for the same reason; the press rule is R-42 |
 | e9685521 | R-46 | Guide judgments made at build time: the commit went in before the rule was written (added in the next commit) |
 | 54926b9d | R-16 | A part of a place folded into a bigger visit follows it there (the subject names R-16/R-46, not in the "Rule: R-xx" form) |
+| 4b27b873 | R-14 | Progress score (PR 269, squash merge): its commits named no rule; its one app change is official opening hours for 30 more planned sights (stops never planned while shut) |
