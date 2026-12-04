@@ -1,0 +1,260 @@
+{
+ "Southampton, England": {
+  "stops": [
+   {
+    "name": "Netley Castle",
+    "kinds": [
+     "admin-area",
+     "castle",
+     "feature",
+     "fortification",
+     "region",
+     "structure"
+    ],
+    "home": true,
+    "heritage": true,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "national heritage register"
+    ]
+   }
+  ]
+ },
+ "Paris, France": {
+  "stops": [
+   {
+    "name": "Eiffel Tower",
+    "kinds": [
+     "admin-area",
+     "building",
+     "creative-work",
+     "feature",
+     "region",
+     "structure",
+     "tower",
+     "viewpoint"
+    ],
+    "heritage": true,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "national heritage register",
+     "Wikivoyage (English)",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "Louvre Museum",
+    "kinds": [
+     "art-museum",
+     "building",
+     "feature",
+     "museum",
+     "organization",
+     "structure"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikivoyage (English)",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "Sorbonne",
+    "kinds": [
+     "building",
+     "business",
+     "feature",
+     "organization",
+     "school",
+     "structure"
+    ],
+    "heritage": true,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "national heritage register",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "École Normale Supérieure",
+    "kinds": [
+     "business",
+     "organization",
+     "school"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "1st arrondissement of Paris",
+    "kinds": [
+     "admin-area",
+     "feature",
+     "organization",
+     "region",
+     "settlement"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "Mines ParisTech",
+    "kinds": [
+     "business",
+     "organization",
+     "school"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "2nd arrondissement of Paris",
+    "kinds": [
+     "admin-area",
+     "feature",
+     "organization",
+     "region",
+     "settlement"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikipedia in French"
+    ]
+   },
+   {
+    "name": "University of Paris 1 Pantheon-Sorbonne",
+    "kinds": [
+     "business",
+     "organization",
+     "school",
+     "university"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikipedia in French"
+    ]
+   }
+  ]
+ },
+ "Istanbul, Turkey": {
+  "stops": [
+   {
+    "name": "Little Hagia Sophia",
+    "kinds": [
+     "building",
+     "church",
+     "feature",
+     "mosque",
+     "organization",
+     "structure",
+     "temple"
+    ],
+    "heritage": true,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "national heritage register",
+     "Wikivoyage (English)",
+     "Wikipedia in Turkish"
+    ]
+   },
+   {
+    "name": "Hagia Sophia",
+    "kinds": [
+     "building",
+     "feature",
+     "mosque",
+     "museum",
+     "organization",
+     "structure"
+    ],
+    "heritage": true,
+    "src": [
+     "Wikivoyage (English)",
+     "national heritage register",
+     "Wikipedia in Turkish"
+    ]
+   },
+   {
+    "name": "Maiden's Tower",
+    "kinds": [
+     "building",
+     "business",
+     "creative-work",
+     "feature",
+     "monument",
+     "organization",
+     "structure"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikivoyage (English)",
+     "Wikipedia in Turkish"
+    ]
+   },
+   {
+    "name": "Marmaray",
+    "kinds": [
+     "feature",
+     "occurrence",
+     "transport-line"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikipedia in Turkish"
+    ]
+   }
+  ]
+ },
+ "Vienna, Austria": {
+  "stops": [
+   {
+    "name": "Spanish Riding School",
+    "kinds": [
+     "business",
+     "feature",
+     "organization",
+     "school",
+     "sports-venue",
+     "structure"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikivoyage (English)",
+     "Wikivoyage (German)",
+     "Wikipedia in German"
+    ]
+   },
+   {
+    "name": "Burgtheater",
+    "kinds": [
+     "building",
+     "business",
+     "feature",
+     "organization",
+     "structure",
+     "theatre"
+    ],
+    "heritage": false,
+    "src": [
+     "Wikidata (Wikipedia in many languages)",
+     "Wikivoyage (German)",
+     "Wikipedia in German"
+    ]
+   }
+  ]
+ }
+}
