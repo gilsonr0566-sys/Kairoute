@@ -229,6 +229,23 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
   ok('the same name 59 km apart is two places (Holstentor in Lubeck is not one near Hamburg)', rel !== 'same', rel);
   ok('a city\'s tram or transport system is no stop, whatever kinds it is filed under (Tram transport in Vienna, Dec 1)', !sites.some(s => /^Trams? (transport )?in Testopolis$/.test(s.name)), sites.filter(s => /Tram/.test(s.name)).map(s => s.name));
   ok('a transport museum stays a stop', !!get('Testopolis Transport Museum'), sites.filter(s => /Transport/.test(s.name)).map(s => s.name));
+  // A saved guide's source sights opened later (R-15 and R-30, E82, Dec 4: "Carnival Corporation", "World Sailing" and
+  // "UNESCO" planned as must-see stops on saved trips). Facts saved with a stop are read when the helper sends none; the
+  // id names the encyclopedia entry when a stop was saved without it; the name rules apply with no facts at all.
+  { const sv = (id, name, more) => Object.assign({ id, name, minutes: 40, category: 'Sight', srcOnly: true, mustSee: true }, at(0.9, -0.9), more || {});
+    const saved = [sv('src-q900', 'Test Sailing', { wd: 'Q900', srcFacts: { kinds: ['organization'], area: false, gone: false } }),
+      sv('src-q901', 'Testival Corporation'), sv('src-q902', 'TESTCO'), sv('src-q903', 'Old Test Bridge', { wd: 'Q903', srcFacts: { kinds: ['bridge', 'structure'], area: false, gone: false } }),
+      sv('src-q904', 'Test Harbour Lighthouse'), sv('src-q905', 'Testley Castle', { wd: 'Q905', srcFacts: { kinds: ['castle', 'fortification', 'structure'], area: false, gone: false, home: true } })];
+    const got = await pg.evaluate(a => { const c = { city: 'Testopolis', country: 'Testland', sites: JSON.parse(JSON.stringify(a.saved)), farther: [], starts: {}, restaurants: [] };
+      window.__kairouteSourceSights(c, a.src); return c.sites.map(s => s.name); }, { saved, src: { area: 'Testopolis', center: C, stops: [{ name: 'TESTCO', wd: 'Q902', sl: 90, src: SRC.slice(1, 2), kinds: ['organization'], lat: C.lat, lng: C.lng }] } });
+    ok('a saved stop whose saved facts say organisation leaves the list when the guide opens, with no facts sent (World Sailing, E82)', !got.includes('Test Sailing'), got);
+    ok('a saved stop named as a company leaves the list with no facts at all (Carnival Corporation, E82)', !got.includes('Testival Corporation'), got);
+    ok('a saved stop with no encyclopedia id of its own is matched by the id it was saved under (UNESCO, E82)', !got.includes('TESTCO'), got);
+    ok('a saved stop whose saved facts say it is a home now leaves the list with no facts sent (Netley Castle, Dec 4)', !got.includes('Testley Castle'), got);
+    ok('saved stops that are places stay (a bridge with its facts, a lighthouse with none)', got.includes('Old Test Bridge') && got.includes('Test Harbour Lighthouse'), got);
+    const made = await pg.evaluate(a => { const c = { city: 'Testopolis', country: 'Testland', sites: [], farther: [], starts: {}, restaurants: [] }; window.__kairouteSourceSights(c, a.src);
+      const s = c.sites.find(x => x.name === 'Grand Museum'); return s && s.srcFacts; }, { src: { area: 'Testopolis', center: C, stops } });
+    ok('a source sight keeps the facts it was chosen on, so a saved guide can be checked offline', !!made && Array.isArray(made.kinds) && made.kinds.includes('museum'), made); }
   ok('no source sight is called "Church" unless it is one', !sites.some(s => s.cat === 'Church' && /mosque|synagogue|shrine|-ji|-taisha/i.test(s.name)));
   await b.close();
   console.log(fails.length ? 'FAILED:\n- ' + fails.join('\n- ') : '');

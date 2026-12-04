@@ -112,7 +112,14 @@ const srcTypeName = x => { const cat = srcKindOf(x)[1]; return cat && cat !== "S
 const SRC_EN_KIND = /\b(museum|gallery|collection|basilica|cathedral|church|chapel|monastery|convent|abbey|catacombs?|mosque|synagogue|forum|baths|mausoleum|tomb|amphitheat(re|er)|theat(re|er)|ruins|acropolis|agora|shrine|temple|castle|fortress|fort|citadel|bastion|palace|villa|opera house|park|gardens?|square|fountain|statue|obelisk|bridge|gate|arch|stairs|steps|monument|memorial|beach|island|lighthouse|tower|market|bazaar|harbou?r|lake|bay|cave|hill|viewpoint|old town|aquarium|zoo)\b/i;
 const srcSaysKind = x => !nonLatin(x.name) && SRC_EN_KIND.test(x.name);
 const srcSystem = x => SRC_SYSTEM.test((x && x.name) || "") && !SRC_MEMORIAL.test(x.name);
-const srcNotSpot = x => srcNotPlace(x) || srcSystem(x) || (!!x.localName && !srcTypeName(x)) || (SRC_NEVER.test(x.name) && !(SRC_OLD_TOWN.test(x.name) && !/\b(metro|station|line|airport|bank|school|hospital)\b/i.test(x.name))) || SRC_BUSINESS.test(x.name) || (SRC_EVENT.test(x.name) && !SRC_MEMORIAL.test(x.name)) || ((SRC_UNLESS_LISTED.test(x.name) || /\bbuilding\b/i.test(x.name)) && !x.heritage && !x.unesco);
+// What a name alone shows is no place to visit (an organisation, a company's offices, a district, a transport system, an
+// event): read on the sources' facts and, when a saved guide opens with no facts to hand, on the saved stop itself.
+const srcNameNotSpot = x => srcSystem(x) || (SRC_NEVER.test(x.name) && !(SRC_OLD_TOWN.test(x.name) && !/\b(metro|station|line|airport|bank|school|hospital)\b/i.test(x.name))) || SRC_BUSINESS.test(x.name) || (SRC_EVENT.test(x.name) && !SRC_MEMORIAL.test(x.name)) || ((SRC_UNLESS_LISTED.test(x.name) || /\bbuilding\b/i.test(x.name)) && !x.heritage && !x.unesco);
+const srcNotSpot = x => srcNotPlace(x) || srcNameNotSpot(x) || (!!x.localName && !srcTypeName(x));
+// A source sight keeps the facts it was chosen on (rule R-15, E82, Dec 4): a saved guide that opens offline, or while the
+// helper refuses, still knows an organisation from a place, and today's rules read them (R-30).
+const srcSavedFacts = s => s && s.srcFacts ? Object.assign({}, s, s.srcFacts) : s;
+const srcWdOf = s => s.wd || ((/^src-(q\d+)$/i.exec(String(s.id)) || [])[1] || "").toUpperCase();
 // What kind of stop a name describes: a typical visit length, a category and whether it is a walk-past stop.
 const SRC_KINDS = [
   [/museum|museo|musei|museu|mus[ée]e|gallery|galleria|galer[ií]a|pinacoteca|collection/i, "Museum", 90],
@@ -427,9 +434,11 @@ function sourceSights(city, src) {
   // A sight a saved guide got from the sources that the facts now show is no place to visit (an organisation, an event, a
   // region, a village) leaves the list, unless the traveler chose it themselves.
   { const mine = new Set(((typeof trip !== "undefined" && trip && trip.days) || []).flatMap(d => (d.mine || []).map(String)));
-    for (const k of ["sites", "farther"]) if (Array.isArray(city[k])) city[k] = city[k].filter(s => { if (!s.srcOnly || !s.wd || mine.has(String(s.id))) return true;
-      const x = src.stops.find(y => y.wd === s.wd); if (x && x.localName && !s.localOnly && !s.srcName && !srcSaysKind(Object.assign({}, x, { name: s.name }))) { const t = srcTypeName(x); if (!t) return false; s.srcName = s.name; s.local = s.local || s.name; s.name = t; s.localOnly = true; }
-      return !(srcSystem(s) || (x && k === "sites" && srcNotPlace(x))); }); }
+    for (const k of ["sites", "farther"]) if (Array.isArray(city[k])) city[k] = city[k].filter(s => { if (!s.srcOnly || mine.has(String(s.id))) return true;
+      const wd = srcWdOf(s), x = wd ? src.stops.find(y => y.wd === wd) : null; if (x && x.localName && !s.localOnly && !s.srcName && !srcSaysKind(Object.assign({}, x, { name: s.name }))) { const t = srcTypeName(x); if (!t) return false; s.srcName = s.name; s.local = s.local || s.name; s.name = t; s.localOnly = true; }
+      // The facts the helper sends now, else those saved with the stop; the name rules on the saved stop either way.
+      const f = x || (s.srcFacts ? srcSavedFacts(s) : null);
+      return !(srcSystem(s) || (k === "sites" && (srcNameNotSpot(Object.assign({}, s, { name: s.srcName || s.name })) || (f && srcNotPlace(f))))); }); }
   const centre = srcCentre(city, src); if (!centre) return 0;
   const area = String(src.area || city.city).replace(/\s*\(.*\)/, "");
   // Saved source sights take today's name rule too (R-30: saved content passes today's rules when opened).
@@ -451,7 +460,7 @@ function sourceSights(city, src) {
   const make = (x, extra) => {
     const [, cat, min0] = srcKindOf(x), q = !extra.far && cat === "Landmark" && (x.sl || 0) < SRC_WIDE, min = srcMinutes(cat, min0, x.sl);
     const st = normSite({ id: "src-" + (x.wd || keyOf(x.name).replace(/ /g, "-")), name: showN(x.name), lat: x.lat, lng: x.lng, minutes: q ? 10 : min, category: cat, summary: srcSummary(x, cat, area), web: x.web, kind: "touristy", quick: q }, 0);
-    Object.assign(st, { srcOnly: true, fame: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, src: x.src || [], local: x.local, wd: x.wd }, extra);
+    Object.assign(st, { srcOnly: true, fame: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, src: x.src || [], local: x.local, wd: x.wd, srcFacts: { kinds: srcKnown(x) ? x.kinds.slice() : [], area: !!x.area, gone: !!x.gone, home: !!x.home } }, extra);
     // The helper's sources disagree on where it is and nothing settles it: said so on its card and on rides to it.
     if (x.posDoubt) st.posDoubt = true;
     const en = enSight(x, cat); if (en) Object.assign(st, en); st.enN = 1;
