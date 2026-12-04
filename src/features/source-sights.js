@@ -57,7 +57,8 @@ const SRC_SIGHT_KINDS = /^(old-town|archaeological|ancient-city|amphitheatre|mau
 const SRC_OLD_TOWN = /\b(old town|old city|historic (centre|center|quarter)|quarter|medina|altstadt|centro storico|vieille ville|casco antiguo|ciutat vella|plaka|kaleici)\b/i;
 const srcKnown = x => Array.isArray(x && x.kinds) && x.kinds.length > 0;
 const srcHas2 = (x, re) => (x.kinds || []).some(k => re.test(k));
-const srcListed = x => !!(x.unesco || x.heritage || (x.src || []).some(t => /Wikivoyage/.test(t)));
+const srcGuideListed = x => (x.src || []).some(t => /Wikivoyage/.test(t));
+const srcListed = x => !!(x.unesco || x.heritage || srcGuideListed(x));
 function srcNotPlace(x) {
   // Gone: demolished or destroyed (the Bastille fortress, whose square is what is left to see).
   if (x.gone) return true;
@@ -75,7 +76,17 @@ function srcNotPlace(x) {
   if (srcHas2(x, /^region$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^(building|structure)$/) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
   if (srcHas2(x, /^(stadium|arena|sports-venue)$/) && !srcHas2(x, /^(archaeological|ancient-city|amphitheatre)$/) && !srcListed(x)) return true;
   if (srcHas2(x, /^(settlement|admin-area)$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
-  if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological)$/) && !x.unesco && !x.heritage) return true;
+  // A tower block of offices is a stop when it has a viewing deck, or as a skyscraper a travel guide lists (The Shard).
+  const srcVisit = x => srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological|observation-deck)$/) || (srcHas2(x, /^skyscraper$/) && srcGuideListed(x));
+  if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcVisit(x) && !x.unesco && !x.heritage) return true;
+  // A school or university still teaching: a listed building is not enough, because its doors are closed to visitors
+  // (the Sorbonne, a listed monument and a university, was a must-see in Paris, Dec 4). It is a stop when a travel guide
+  // lists it, it is World Heritage, or it is also a museum, church, castle or other place one can visit.
+  if (srcHas2(x, /^(university|school)$/) && !srcVisit(x) && !x.unesco && !srcGuideListed(x)) return true;
+  // A railway line, train service or transport network is a way to get around, not a stop (Marmaray, a rail tunnel
+  // under the Bosphorus, Dec 4), unless it is a funicular or lift one rides for itself, a listed monument, World
+  // Heritage, or a travel guide lists it.
+  if (srcHas2(x, /^transport-line$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^funicular$/) && !srcListed(x)) return true;
   return false;
 }
 if (typeof window !== "undefined") window.__kairouteNotPlace = x => srcNotPlace(x);
