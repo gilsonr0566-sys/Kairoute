@@ -5,14 +5,15 @@ Read by `tools/places/kind-probe.mjs` on GitHub run 47244276372 (the cloud machi
 ## Codes added to the helper (worker/worker.js SIGHT_KINDS)
 - Q2385804 = educational institution
 - Q1244442 = school building
-- Q19844914 = university building
-- Q38723 = higher education institution
 - Q728937 = railway line
 - Q2516436 = transportation system
 - Q2806437 = transport service
 - Q142031 = funicular
-- Q12284 = canal
-- Q924286 = transport network
+
+## Looked at, covered or not used
+- Q19844914 = university building (under Q1244442 school building)
+- Q38723 = higher education institution (under Q2385804 educational institution)
+- Q12284 = canal and Q924286 = transport network (not used, see below)
 
 ## The known cases
 
@@ -28,3 +29,5 @@ Read by `tools/places/kind-probe.mjs` on GitHub run 47244276372 (the cloud machi
 Netley Castle: Wikidata says only castle and fort (no state of use, no use). The English encyclopedia opening lines say it was "converted into nine residential flats". Of 2,207 saved places with English articles, the home-now words match Netley Castle alone.
 
 Canals are a transport network in Wikidata (Q12284 canal is under Q924286), so the network code is NOT used: the Grand Canal stays a sight.
+
+The Ecole Normale Superieure, Mines ParisTech, Sciences Po, Paris 1 and the 1st arrondissement were already refused by the app's rules whenever the helper sent their facts; they reached saved test trips because those guides were saved without facts (PR 270 keeps the facts with saved guides).
