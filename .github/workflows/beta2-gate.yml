@@ -111,6 +111,9 @@ jobs:
         run: node tools/beta2/reason-numbers-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: PLACES_DIR=tools/places/data node tools/beta2/lunch-during-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Lunch by 2:30 pm unless the traveler's own picks keep it later, and then said (rules registry R-13, E83)
+        if: always()
+        run: node tools/beta2/late-lunch-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Everything on screen in the traveler's language, from every source (rules registry R-11)
         if: always()
         run: PLACES_DIR=tools/places/data node tools/truth/language-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"

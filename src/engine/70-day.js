@@ -18,6 +18,12 @@
   // another order of the same picks had it before 1:30): each minute lunch starts after E.LUNCH_BY weighs a little less than a
   // minute riding, so the order and the gap for lunch keep it near midday unless that costs a lot of travel.
   E.LUNCH_BY = 14 * 60;
+  // Lunch never starts after 2:30 pm because of a stop the traveler didn't add themselves (Dec 3 2026, E83: with a museum's
+  // real opening time, a Dubai day kept all seven ticked sights and moved lunch to 3:10 pm). Past this, a stop gives way
+  // (the same order as for a day with no room for lunch) when giving it up brings lunch earlier; a late lunch stays only when
+  // nothing the app may move would help (a ship in at 1 pm, a day of the traveler's own picks).
+  E.LUNCH_LATEST = 14 * 60 + 30;
+  E.lunchLateBy = c => { const m = c && c.r && c.r.items.find(x => x.t === "meal" && x.meal === "Lunch" && !x.pinned && !x.chosen && E.fin(x.at)); return m ? Math.max(0, m.at - E.LUNCH_LATEST) : 0; };
   const penalty = E.dayCost = r => r.over * 1000 + r.late * 500 + (r.mealPen || 0) * 4 + r.waits * 0.5 + r.end * 0.01 + r.rideMin * 0.5 + (r.lunchLate || 0) * 0.4 + (r.lunchShort || 0) * 0.45 + (r.visitCut || 0);
   function walk(seq, win, ctx, from) {
     // A sight's hours for the day are read once and kept for the day's other tries (the timeline only reads them; planning time, Nov 23).
@@ -474,7 +480,9 @@
     ctx.lunchAt = d.mealAt && d.mealAt.Lunch != null ? String(d.mealAt.Lunch) : null;
     let keep = stops.slice(), dropped = [];
     let cur = arrange(keep, win, ctx), guard = 0;
-    const needsLunchRoom = () => cur.noLunch === "time" && keep.some(s => !s.wish);
+    // For a late lunch, a stop the guide only suggested (the traveler ticked nothing) gives way too: it is not their choice.
+    const appStop = s => !s.wish || !!s.guideWish;
+    const needsLunchRoom = () => (cur.noLunch === "time" && keep.some(s => !s.wish)) || (!cur.noLunch && E.lunchLateBy(cur) > 0 && keep.some(appStop));
     while ((cur.r.over || cur.r.late || needsLunchRoom()) && keep.length && guard++ < 40) {
       const why = cur.r.over ? "over" : cur.r.late ? "late" : "lunch";
       // A town visited for the day has no fixed length: before giving up a pick, its time there shrinks (to half at most).
@@ -487,7 +495,12 @@
       }
       const lateIds = new Set(cur.r.items.filter(x => x.late || x.noBoat).map(x => String(x.id))), noBoat = new Map(cur.r.items.filter(x => x.noBoat).map(x => [String(x.id), x.noBoat]));
       const pickFrom = why === "over" ? keep : why === "late" ? keep.filter(s => lateIds.has(String(s.id))) : keep.filter(s => !s.wish);
-      const out = toDrop(keep, pickFrom.length ? pickFrom : keep, win, ctx, why);
+      const lateLunch = why === "lunch" && cur.noLunch !== "time", lateWas0 = lateLunch ? E.lunchLateBy(cur) : 0;
+      // Lunch too late: the stop given up is the one whose loss brings lunch on time (or earliest), the least worth first.
+      const out = lateLunch ? (() => { const tries = keep.filter(appStop).map(s => { const c = arrange(keep.filter(k => k !== s), win, ctx, true); return { s, late: c.noLunch === "time" ? Infinity : E.lunchLateBy(c) }; })
+        .filter(t => t.late < lateWas0).sort((a, b) => (a.late > 0) - (b.late > 0) || (a.s.worth || 0) - (b.s.worth || 0) || a.late - b.late || E.byId(a.s, b.s));
+        return tries.length ? tries[0].s : null; })() : toDrop(keep, pickFrom.length ? pickFrom : keep, win, ctx, why);
+      if (!out) break; // nothing the app may give up brings lunch earlier: the late lunch stays, and the day says so
       if (why === "over" && wanted(out)) {
         const t = trimToFit(keep, win, ctx); if (t) { keep = t.keep; cur = t.cur; continue; }
       }
@@ -496,6 +509,7 @@
       const overWas = cur.r.over, lateWas = (cur.r.items.find(x => x.t === "stop" && String(x.id) === String(out.id)) || {}).late || 0;
       const far = why === "over" && cur.r.over > 60, next = keep.filter(s => s !== out), c = Object.assign(arrange(next, win, ctx, far), far ? { roughly: true } : {});
       if (why === "lunch" && c.noLunch === "time") break; // giving it up wouldn't make room for lunch: keep it
+      if (lateLunch && (c.noLunch === "time" || E.lunchLateBy(c) >= lateWas0 || c.r.over || c.r.late)) break; // no earlier lunch without it: keep it
       const endWith = cur.r.end; keep = next; cur = c;
       // The time it needs and the time there is, in numbers (Nov 22, Richard asked how a day trip was "closed" when the note said
       // "closed, or no longer fits the time safely"): with today's other stops, what it adds to the day, and what is left.
@@ -509,7 +523,7 @@
       // opens too late to be seen before the day's end says so.
       const sd = ctx.siteDay ? ctx.siteDay(out.id) : null, opens = sd && sd.oh && sd.oh.spans && sd.oh.spans.length ? sd.oh.spans[0][0] : null;
       // Given up to make room for lunch: said so, with the numbers of the shortest lunch the day would plan.
-      const LM = E.MEALS[0], lunchWhy = "with it, today has no room for lunch (even a quick lunch takes " + LM.quick + " min)";
+      const LM = E.MEALS[0], lunchWhy = lateLunch ? "with it, lunch would start at " + E.clock(E.LUNCH_LATEST + lateWas0) + ", after " + E.clock(E.LUNCH_LATEST) : "with it, today has no room for lunch (even a quick lunch takes " + LM.quick + " min)";
       const tooLate = opens != null && E.fin(win.endBy) && opens + Math.min(out.minutes || 60, 60) > win.endBy;
       dropped.push({ id: out.id, name: out.name, wish: !!out.wish, wanted: wanted(out), stop: out, why: noBoat.has(String(out.id)) ? "is reached only by boat, and " + noBoat.get(String(out.id)) + ": on a day with a time to be back, the way back is planned only on a sailing a timetable confirms" : tooLate ? "opens at " + E.clock(opens) + ", too late to see before " + E.clock(win.endBy) : why === "late" ? (lateWas > 0 ? "would arrive " + hm(lateWas, up) + " after its last entry" : "would arrive after its last entry") : why === "lunch" ? lunchWhy : "didn't fit in the time", needs: timeWhy || (why === "over" && overWas > 0 ? "with it, today's plan runs " + hm(overWas, up) + " past " + E.clock(win.endBy) : null) });
     }
@@ -530,7 +544,7 @@
       // stops tried back on a full Vienna day, each a full repair of the day with its lunches, 3 of the 6 seconds it took).
       if (!ctx.ownOrder && keep.length + 1 > 10 && !someOrderFits(keep.concat([x.stop]), win, ctx)) continue;
       const next = keep.concat([x.stop]), c = arrange(next, win, ctx);
-      if (!c.r.over && !c.r.late && !(win.hard && win.endBy - c.r.end < E.FILL_MARGIN) && (c.noLunch !== "time" || cur.noLunch === "time" || wanted(x.stop))) { keep = next; cur = c; dropped = dropped.filter(y => y !== x); }
+      if (!c.r.over && !c.r.late && !(win.hard && win.endBy - c.r.end < E.FILL_MARGIN) && (c.noLunch !== "time" || cur.noLunch === "time" || wanted(x.stop)) && (!appStop(x.stop) || E.lunchLateBy(c) <= E.lunchLateBy(cur))) { keep = next; cur = c; dropped = dropped.filter(y => y !== x); }
       // Not back only because a stop would then be reached after its last entry, with the day not over: that is the reason
       // said, never "the other stops fill the time" (odd-trips roomleft, Nov 24: a museum given up "for time" on a day with
       // 2 h 12 min free at its end; with it in any order a cathedral was reached 2 min after its last entry).
@@ -564,7 +578,7 @@
         const rough = E.walkDay(E.bestOrder(next, start, win.tail.length ? win.tail[0] : null, ctx.tr.min), win, ctx.tr.estimate, ctx.siteDay);
         if (rough.over || rough.late || win.endBy - rough.end < room) continue;
         tries++;
-        const fitsDay = x => E.roomFor(x, win) && E.keepsDay(x, cur);
+        const fitsDay = x => E.roomFor(x, win) && E.keepsDay(x, cur) && E.lunchLateBy(x) <= E.lunchLateBy(cur);
         let c = arrange(next, win, ctx, true);
         if (!fitsDay(c) && tries <= 4) c = arrange(next, win, ctx); // the first few also get the full repair
         if (fitsDay(c)) suggest.push({ id: s.id, name: s.name, minutes: s.minutes || 0, far: !!s.far, must: !!(s.mustSee || E.has(s, "must-see")), voiced: !!s.hasGuide });
@@ -579,7 +593,20 @@
         if (extra >= Math.max(15, cur.r.rideMin / 10) && !b.r.over && !b.r.late && b.r.end <= cur.r.end + 1 && !(b.noLunch && !cur.noLunch)) orderExtra = extra;
       } finally { ctx.ownOrder = own; }
     }
-    return { seq: cur.seq, r: cur.r, kept: keep, dropped, suggest, noLunch: lunchWanted(win) ? cur.noLunch || null : null, orderExtra };
+    // Lunch still after 2:30 pm with the traveler's own picks kept: never silent (the lunch rule, Nov 19; E83). The day says
+    // when lunch is and which one pick, left out, would bring it on time (the least worth of those that would), as the
+    // picker does for a tick that doesn't fit.
+    let lateLunch = null;
+    // Only when a sight comes before it: a day that starts at 2 pm has its lunch late for no sight's sake, and says nothing.
+    const lunchIx = cur.r.items.findIndex(x => x.t === "meal" && x.meal === "Lunch");
+    if (lunchWanted(win) && !cur.noLunch && E.lunchLateBy(cur) > 0 && cur.r.items.slice(0, lunchIx).some(x => x.t === "stop")) {
+      const at = E.LUNCH_LATEST + E.lunchLateBy(cur), meal = cur.r.items[lunchIx];
+      const tries = keep.filter(s => !s.far || !E.has(s, "day-trip")).map(s => { const c = arrange(keep.filter(k => k !== s), win, ctx, true); const m = c.r.items.find(x => x.t === "meal" && x.meal === "Lunch");
+        return { s, ok: !c.noLunch && !c.r.over && !c.r.late && m && E.fin(m.at) && E.lunchLateBy(c) === 0, at: m && m.at }; }).filter(t => t.ok)
+        .sort((a, b) => (a.s.worth || 0) - (b.s.worth || 0) || a.at - b.at || E.byId(a.s, b.s));
+      lateLunch = { at, place: meal ? meal.name : null, without: tries.length ? tries[0].s.name : null, then: tries.length ? tries[0].at : null };
+    }
+    return { seq: cur.seq, r: cur.r, kept: keep, dropped, suggest, noLunch: lunchWanted(win) ? cur.noLunch || null : null, orderExtra, lateLunch };
   }
   // A dinner suggestion after a land day: the nearest open place to eat not used on another day.
   // The traveler's dinner choice wins: skipped means none; a chosen place is used at its set time (or 6:30 pm), never
