@@ -404,6 +404,21 @@ body.dragging-on { user-select: none; -webkit-user-select: none; }
 .partchk { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: var(--card); }
 .partchk small { color: var(--muted); }
 ol.parts { margin: 4px 0 6px; padding-left: 1.3em; font-size: .9rem; }
+/* Simpler pages (Dec 4): the Day plan's glance strip never squeezes its buttons over the figures (tablet, Barcelona arriving
+   day: "Choose sights" was drawn on top of the walking tile). When the strip is too narrow, the buttons take their own row. */
+.plantop { container-type: inline-size; }
+@container (max-width: 680px) {
+  .daysum.n3, .daysum.n4 { grid-template-columns: repeat(var(--cells, 3), max-content) minmax(0, 1fr) !important; }
+  .daysum.n4 { --cells: 4; }
+  .daysum.n3 > .daytools, .daysum.n4 > .daytools { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--line) !important; justify-content: flex-start; }
+}
+/* Simpler pages (Dec 4): on the Day plan a visit's places sit side by side, each with its time, instead of one per line.
+   Flex items stay separate lines in the page's text, so the screen check reads them as before. The Guide keeps the list. */
+.tl .what ol.parts { display: flex; flex-wrap: wrap; gap: 2px 14px; list-style: none; padding-left: 0; margin: 4px 0 4px; font-size: .86rem; }
+.tl .what ol.parts li { margin: 0; }
+.tl .what ol.parts li small { white-space: nowrap; }
+.tl .what ol.parts li b { font-weight: 600; }
+.tl .what ol.parts li::before { content: counter(list-item) ". "; color: var(--muted); font-weight: 600; }
 ol.parts li { margin: 2px 0; }
 ol.parts small { color: var(--muted); }
 ol.parts .cue { display: block; color: var(--muted); font-style: italic; }
@@ -1301,9 +1316,14 @@ details.morefold:not([open]) { padding-bottom: 0 !important; }
 @media (max-width: 640px) {
   .dayhead { flex-wrap: wrap; gap: 8px; }
   .dayhead > div:first-child { flex-basis: 100%; }
-  .dayhead .cdchip { flex: 1 1 auto; min-width: 0; }
-  .dayhead .cdchip > summary { justify-content: center; min-height: 46px; }
+  .dayhead .cdchip { flex: 1 1 0; min-width: 0; }
+  .dayhead .cdchip > summary { justify-content: center; min-height: 46px; padding: 4px 10px; }
   .cdchip .cdbig { font-size: 1.5rem; }
+  /* Simpler pages (Richard, Dec 4: "a lot to take in"): on phones the countdown and the main action share one row, so the
+     first stop comes a row sooner. The ship icon steps aside when room is short; the words and the time stay. */
+  .dayhead .cdchip:not(.pinned) .cdico { display: none; }
+  .dayhead .cdchip:not(.pinned) .cdwords { min-width: 0; }
+  .dayhead .cdchip:not(.pinned) .cdlbl, .dayhead .cdchip:not(.pinned) .cdto { white-space: nowrap; }
 }
 /* Offline: "Ready for offline" card (Trip screen, Settings) and the one-line banner on the Day plan and Guide */
 /* Partner offer (demo): mobile data for the trip. Card on the Trip screen + a sheet over the page. */
@@ -1597,6 +1617,14 @@ html.clock12 .tl { grid-template-columns: 70px 30px 1fr; }
 }
 .hero.seen .heroacts, .hero.seen .wordmark, .hero.seen .tagline, .hero.seen .herosub, .hero.seen .k-anim * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; transform: none !important; }
 .engine2why > summary .cnt { color: var(--muted); font-weight: 500; margin-left: 6px; }
+/* Simpler pages (Dec 4): a day head with a countdown and several tools (Guide on a ship day, tablet upright or a phone
+   sideways) takes a second row instead of squeezing the day's name to nothing and running off the screen. On a wide
+   tablet it stays one row. */
+@media (min-width: 641px) {
+  html .pagehead.dayhead:has(.cdchip) { flex-wrap: wrap; }
+  html .pagehead.dayhead:has(.cdchip) > div:first-child { flex: 1 1 300px; min-width: 0; }
+  html .pagehead.dayhead:has(.cdchip) > .headacts { margin-left: auto; }
+}
 </style>
 
 <header class="top" hidden><!-- shown by the first render when the screen needs it: opening on Home it stayed on screen for the 1-2 s the app takes to start, then vanished and Home jumped up 178px (client feel test, Nov 23 2026) -->
