@@ -1,0 +1,19 @@
+name: Kind probe (one-off Wikidata lookup, not a test)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-2jvaev"]
+    paths: ["tools/places/kind-probe.mjs", "tools/places/kind-probe-ids.json", ".github/workflows/kind-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/places/kind-probe.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: kind-probe-out, path: kind-probe-out.json }
