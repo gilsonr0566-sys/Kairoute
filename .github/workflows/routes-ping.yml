@@ -19,4 +19,4 @@ jobs:
           code=$(curl -s -o out.json -w '%{http_code}' -X POST https://routes.googleapis.com/directions/v2:computeRoutes \
             -H 'content-type: application/json' -H "X-Goog-Api-Key: $K" -H 'X-Goog-FieldMask: routes.duration' \
             -d '{"origin":{"location":{"latLng":{"latitude":37.9756,"longitude":23.7348}}},"destination":{"location":{"latLng":{"latitude":37.9420,"longitude":23.6465}}},"travelMode":"TRANSIT"}')
-          echo "HTTP $code"; jq -c '{routes: (.routes|length?), error: .error.message, reason: (.error.details[0].reason? // null)}' out.json
+          echo "HTTP $code"; jq -c '{routes: (.routes|length?), error: .error}' out.json
