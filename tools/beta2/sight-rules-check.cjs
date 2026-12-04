@@ -105,6 +105,30 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
     window.__kairouteNotPlace({ name: 'Old Testopolis Stadium', kinds: ['archaeological', 'stadium'], sl: 40, src: ['Wikidata (Wikipedia in many languages)'] })]);
   ok('a famous football stadium no guide lists is no sight (first-timer walk, Nov 22)', np[0] === true, np);
   ok('an ancient stadium is a sight', np[1] === false, np);
+  // Dec 4 (thread "Drop former sights that are homes now"): a school or university still teaching is no stop for its
+  // listed building alone (the Sorbonne); a railway line or transport network is a way to get around (Marmaray); a
+  // funicular, a listed lift, a guide-listed university and a skyscraper a guide lists stay.
+  const np2 = await pg.evaluate(() => { const W = ['Wikidata (Wikipedia in many languages)'], V = ['Wikivoyage (English)'].concat(W), N = window.__kairouteNotPlace;
+    return { sorb: N({ name: 'Testbonne', kinds: ['building', 'business', 'feature', 'organization', 'school', 'structure'], heritage: true, sl: 59, src: W }),
+      college: N({ name: 'Testes College', kinds: ['building', 'business', 'organization', 'school', 'structure'], heritage: true, sl: 20, src: V }),
+      riding: N({ name: 'Testish Riding School', kinds: ['business', 'feature', 'organization', 'school', 'sports-venue', 'structure'], sl: 40, src: V }),
+      uniWH: N({ name: 'University of Testimbra', kinds: ['building', 'organization', 'university'], unesco: true, sl: 50, src: W }),
+      line: N({ name: 'Testaray', kinds: ['feature', 'occurrence', 'transport-line'], sl: 44, src: W }),
+      metro: N({ name: 'Testopolis Metro', kinds: ['feature', 'occurrence', 'transport-line'], sl: 50, src: W }),
+      funi: N({ name: 'Ascensor da Testa', kinds: ['feature', 'funicular', 'occurrence', 'structure', 'transport-line'], sl: 24, src: W }),
+      canal: N({ name: 'Grand Testal', kinds: ['feature', 'region', 'structure'], sl: 54, src: W }),
+      shard: N({ name: 'The Testard', kinds: ['building', 'feature', 'office-building', 'skyscraper', 'structure'], sl: 61, src: V }),
+      tower: N({ name: "Testen's Tower", kinds: ['building', 'business', 'creative-work', 'feature', 'monument', 'organization', 'structure'], sl: 45, src: V }),
+      hotel: N({ name: 'Hotel Testjestic', kinds: ['building', 'business', 'feature', 'hotel', 'organization', 'structure'], sl: 5, src: V }),
+      offices: N({ name: 'Testirates Towers', kinds: ['building', 'feature', 'office-building', 'skyscraper', 'structure'], sl: 30, src: W }) }; });
+  ok('a university or school still teaching is no stop for its listed building alone (the Sorbonne, Dec 4)', np2.sorb === true, np2);
+  ok('a school a travel guide lists stays (Fettes College, the Spanish Riding School)', np2.college === false && np2.riding === false, np2);
+  ok("a place a travel guide lists stays though the encyclopedia files it as a business (the Maiden's Tower, Dec 4); a hotel it lists is still no stop", np2.tower === false && np2.hotel === true, np2);
+  ok('a World Heritage university stays', np2.uniWH === false, np2);
+  ok('a railway line or metro network is no stop (Marmaray, Dubai Metro, Dec 4)', np2.line === true && np2.metro === true, np2);
+  ok('a funicular one rides for itself stays (Ascensor da Gloria)', np2.funi === false, np2);
+  ok('a canal stays (the Grand Canal)', np2.canal === false, np2);
+  ok('a skyscraper of offices a travel guide lists stays (The Shard); one no guide lists is still no stop', np2.shard === false && np2.offices === true, np2);
   ok('a village is no sight in a city list', !get('Fishing Village'));
   ok('a demolished building is no sight', !get('Demolished Gate'));
   ok('a world heritage listing of places kilometres apart is no stop of its own', !get('Historic Monuments of Testopolis'));

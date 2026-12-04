@@ -1225,7 +1225,11 @@ const SIGHT_KINDS = { Q811979: "structure", Q618123: "feature", Q41176: "buildin
   Q23413: "castle", Q57821: "fortification", Q16560: "palace", Q174782: "square", Q12280: "bridge", Q4989906: "monument", Q179700: "statue", Q483453: "fountain", Q12518: "tower", Q11303: "skyscraper", Q2105463: "observation-deck",
   Q24354: "theatre", Q153562: "opera-house", Q1060829: "concert-hall", Q483110: "stadium", Q641226: "arena", Q1076486: "sports-venue", Q37654: "market", Q43501: "zoo", Q2281788: "aquarium", Q194195: "amusement-park",
   Q43229: "organization", Q1656682: "event", Q1190554: "occurrence", Q34770: "language", Q17537576: "creative-work", Q82794: "region", Q1620908: "region", Q3024240: "region", Q6256: "region", Q34763: "region", Q1969448: "term", Q19860854: "destroyed", Q676050: "old-town", Q15243209: "old-town", Q5107: "continent", Q56061: "admin-area", Q486972: "settlement",
-  Q3918: "university", Q3914: "school", Q16917: "hospital", Q55488: "station", Q1248784: "airport", Q27686: "hotel", Q79007: "street", Q34442: "road", Q1021645: "office-building", Q4830453: "business" };
+  Q3918: "university", Q3914: "school", Q16917: "hospital", Q55488: "station", Q1248784: "airport", Q27686: "hotel", Q79007: "street", Q34442: "road", Q1021645: "office-building", Q4830453: "business",
+  // Dec 4 (codes read from Wikidata on a GitHub run, labels checked): a school or university as a body or as a building
+  // (the Sorbonne is "higher education institution" and "school building"), and a railway line, train service or
+  // transport network (Marmaray), told apart from a funicular one rides for itself.
+  Q2385804: "school", Q1244442: "school", Q728937: "transport-line", Q2516436: "transport-line", Q2806437: "transport-line", Q142031: "funicular" };
 // Where a sight is when its sources disagree: the SAME rule as tools/places/where.cjs (where-check.cjs runs both copies
 // through the same cases). listing = the travel guide's point (or the encyclopedia's when no guide lists it), wd = the
 // encyclopedia's, map = OpenStreetMap's element for the same item, wholes = the bigger places it is part of.

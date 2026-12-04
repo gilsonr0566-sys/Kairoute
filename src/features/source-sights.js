@@ -57,7 +57,7 @@ const SRC_SIGHT_KINDS = /^(old-town|archaeological|ancient-city|amphitheatre|mau
 const SRC_OLD_TOWN = /\b(old town|old city|historic (centre|center|quarter)|quarter|medina|altstadt|centro storico|vieille ville|casco antiguo|ciutat vella|plaka|kaleici)\b/i;
 const srcKnown = x => Array.isArray(x && x.kinds) && x.kinds.length > 0;
 const srcHas2 = (x, re) => (x.kinds || []).some(k => re.test(k));
-const srcGuideListed = x => (x.src || []).some(t => /Wikivoyage/.test(t));
+const srcGuideListed = x => Array.isArray(x.src) && x.src.some(t => /Wikivoyage/.test(t));
 const srcListed = x => !!(x.unesco || x.heritage || srcGuideListed(x));
 function srcNotPlace(x) {
   // Gone: demolished or destroyed (the Bastille fortress, whose square is what is left to see).
@@ -78,7 +78,9 @@ function srcNotPlace(x) {
   if (srcHas2(x, /^(settlement|admin-area)$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
   // A tower block of offices is a stop when it has a viewing deck, or as a skyscraper a travel guide lists (The Shard).
   const srcVisit = x => srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological|observation-deck)$/) || (srcHas2(x, /^skyscraper$/) && srcGuideListed(x));
-  if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcVisit(x) && !x.unesco && !x.heritage) return true;
+  // A place a travel guide lists for visitors stays, unless it is an office block or a hotel: the Spanish Riding School,
+  // the Burgtheater and the Maiden's Tower are businesses or organisations on paper and had been dropped (Dec 4).
+  if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcVisit(x) && !x.unesco && !x.heritage && !(srcGuideListed(x) && !srcHas2(x, /^(office-building|hotel)$/))) return true;
   // A school or university still teaching: a listed building is not enough, because its doors are closed to visitors
   // (the Sorbonne, a listed monument and a university, was a must-see in Paris, Dec 4). It is a stop when a travel guide
   // lists it, it is World Heritage, or it is also a museum, church, castle or other place one can visit.
