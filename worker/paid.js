@@ -80,6 +80,7 @@ const GHOST = /^https:\/\/(places|routes)\.googleapis\.com\//;
 export async function google(env, sku, url, fieldMask, body) {
   if (!env.GPLACES_KEY) return { state: "nokey" };
   if (!GHOST.test(url)) return { state: "error" };
+  if (env.PAID_TEST) return { state: "later" }; // test traffic (lab header, ?auto=1, headless browser, localhost)
   if (!(await take(env, sku))) return { state: "later" };
   try {
     const r = await fetch(url, { method: body == null ? "GET" : "POST", signal: AbortSignal.timeout(9000), body: body == null ? undefined : JSON.stringify(body),

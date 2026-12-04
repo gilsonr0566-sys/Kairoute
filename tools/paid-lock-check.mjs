@@ -81,6 +81,12 @@ for (const [name, m] of [['missing', undefined], ['broken', { idFromName: () => 
 }
 // No key: says so, no call.
 { const e = baseEnv({ GPLACES_KEY: '', PAIDMETER: meterEnv() }), p0 = calls.places; const r = await post(e, '/gplace', { name: 'X', lat: 1, lng: 1 }); ok(r.state === 'nokey' && calls.places === p0, 'no key: not "nokey" or a call was made'); }
+// Test traffic gets no Google lookups at all (lab header, ?auto=1, headless browser, localhost).
+{ const e = baseEnv({ PAIDMETER: meterEnv() }), p0 = calls.places, r0 = calls.routes;
+  const ways = [{ h: { 'x-kairoute-lab': '1' } }, { q: '?auto=1' }, { h: { 'user-agent': 'Mozilla/5.0 HeadlessChrome/120' } }, { o: 'http://localhost:8080' }];
+  for (const w of ways) for (const [p, b] of [['/grating', { places: [{ name: 'T' + Math.random(), lat: 1, lng: 1 }] }], ['/gplace', { name: 'X', lat: 1, lng: 1 }], ['/gride', { a: [1, 1], b: [1.1, 1.1], at: '2027-01-15T10:00:00Z' }]])
+    await worker.fetch(new Request('https://h' + p + (w.q || ''), { method: 'POST', headers: { origin: w.o || ORI, 'content-type': 'application/json', ...(w.h || {}) }, body: JSON.stringify(b) }), e, ctx);
+  ok(calls.places === p0 && calls.routes === r0, `test traffic made ${calls.places - p0 + calls.routes - r0} Google lookups`); }
 // Another website gets nothing.
 { const e = baseEnv({ PAIDMETER: meterEnv() }), r0 = calls.routes; const r = await worker.fetch(new Request('https://h/gride', { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{"a":[1,1],"b":[2,2],"at":"2027-01-15T10:00:00Z"}' }), e, ctx); ok(r.status === 403 && calls.routes === r0, 'another website could spend lookups'); }
 

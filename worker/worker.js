@@ -179,6 +179,9 @@ const HANDLER = {
     // so the same page asking again (test runs ask the same trip many times) costs no storage read. Counters and
     // travelers' own data are never remembered here.
     env = { ...env, USAGE: memoStore(env.USAGE) };
+    // Test traffic never spends Google lookups (Dec 4 2026: test runs used most of November's free amount); the
+    // free-only lock (paid.js) answers it "later", as for a traveler on a day whose share is used up.
+    env = { ...env, PAID_TEST: test };
     // Guide extras (viewpoints, restrooms, local know-how, kids' stories, city primers, theme links, film locations, group tours): see extras.js.
     if (url.pathname.startsWith("/x/")) return extras(req, env, ctx, url, h, { origin, ALLOWED, MODEL, IN_RATE, OUT_RATE, DAILY_NEURONS: (await lim()).DAILY_NEURONS, used, addUse: (e, n) => addUse(e, n, test), sha, codeKey });
     // /usage: the numbers behind the owner's "Usage & cost" page. Counts only, nothing about travelers.
