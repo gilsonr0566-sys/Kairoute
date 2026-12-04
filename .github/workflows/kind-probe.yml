@@ -1,9 +1,6 @@
 name: Kind probe (one-off Wikidata lookup, not a test)
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-2jvaev"]
-    paths: ["tools/places/kind-probe.mjs", "tools/places/kind-probe-ids.json", ".github/workflows/kind-probe.yml"]
 permissions:
   contents: write
 jobs:
