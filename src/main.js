@@ -7399,10 +7399,12 @@ function renderPlan(d) {
   // After the free time the way back follows on the clock: its rides and fixed steps start when the free time ends.
   const freeShift = freeOn && plan.items[freeAt] && KEngine.fin(plan.items[freeAt].time) && F.leaveBy > plan.items[freeAt].time ? F.leaveBy - plan.items[freeAt].time : 0;
   // Free time before a meal: the wait sits where it is spent, after the stop before it and before the way there.
+  // On a ship, train or flight day every free-time row also names the day's leave-by (rule R-47, Dec 4: Mykonos free time
+  // before lunch said only when to leave for lunch, not when to leave for the ship).
   const mealFree = (mi, it) => { const m = plan.items[mi]; if (!m || m.type !== "meal" || !(m.early >= MEAL_FREE) || m.place.onBoard || m.place.packed) return "";
     const lg = it && it.type === "travel" ? it.leg.min || 0 : 0, go = m.time - lg, from = plan.items.slice(0, mi).reverse().find(x => x.type !== "travel");
     const near = from && from.type !== "start" && from.place && from.place.name ? " near " + from.place.name : "";
-    return `<div class="tl freetime"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(go)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(m.early)}</div><div class="sub">${esc(`Yours to spend as you like${near}. Leave by ${fmt(go)} for ${m.meal.label.toLowerCase()} at ${m.place.name} at ${fmt(m.time)}.`)} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>`; };
+    return `<div class="tl freetime mealwait"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(go)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(m.early)}</div><div class="sub">${esc(`Yours to spend as you like${near}. Leave by ${fmt(go)} for ${m.meal.label.toLowerCase()} at ${m.place.name} at ${fmt(m.time)}.`)}${F && F.fixed && KEngine.fin(F.leaveBy) ? ` <b>${esc(`Leave for ${deadlineWord(d)} by ${fmt(F.leaveBy)} at the latest.`)}</b>` : ""} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>`; };
   const rows = plan.items.map((it0, idx) => {
     const it = freeShift && idx >= freeAt && it0.type !== "end" && it0.type !== "evening" ? Object.assign({}, it0, { time: it0.time + freeShift }) : it0;
     const pv = plan.items[idx - 1], nx = plan.items[idx + 1], rideIn = pv && pv.type === "travel" && pv.leg.mode !== "walk" && legKind(pv.leg), rideOut = nx && nx.type === "travel" && nx.leg.mode !== "walk" && legKind(nx.leg);

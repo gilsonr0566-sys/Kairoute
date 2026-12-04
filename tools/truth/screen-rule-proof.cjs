@@ -31,6 +31,7 @@ const P = {
   'one time to head back': ['naples', add('From the cruise port: Rome is about 1 hour 15 minutes by train. Leave Rome by mid-afternoon.')],
   'terminals asked as terminals': ['leave', add('Which airport do you leave from? There is more than one here (Big City Airport, Terminal 1 or Big City Airport, Terminal 2). Choose yours')],
   'free time fits its clock': ['arrive', t => { const m = /\nUNTIL\n(\d{1,2}:\d\d [ap]m)\n\+\nFree time: /.exec(t); if (!m) throw new Error('fixture has no free time'); return t.replace(/\nFree time: [^\n]*/, '\nFree time: 9 h 59 min'); }],
+  'free time names the leave-by': ['naples', rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20 pm\n+\nFree time: 22 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Leave by 12:20 pm for lunch at Sorbillo at 12:56 pm. See what fits\nWalk · 16 min · 0.7 mi')],
   'times go forward': ['naples', rep('ARRIVE\n9:58 am', 'ARRIVE\n8:00 am')],
   'ride time matches the clock': ['naples', rep('ARRIVE\n12:14 pm', 'ARRIVE\n12:05 pm')],
   'ride of no time': ['naples', rep('Walk · 16 min · 0.7 mi', 'Walk · 0 min · 0.7 mi')],
@@ -88,6 +89,15 @@ const MORE = [
 for (const [rule, f, plant] of MORE) {
   const fx = FX[f]; let txt; try { txt = plant(fx.text); } catch (e) { bad++; console.log(`BROKEN      ${rule}: ${e.message}`); continue; }
   if (!R.rules(txt, { type: fx.type, date: fx.date }).some(x => x.rule === rule)) { bad++; console.log(`MISSED      ${rule}: a planted word went through`); }
+}
+// And pages that keep a rule must pass it: no false alarm on the fixed form of a planted page.
+const KEEP = [
+  ['free time names the leave-by', 'naples', rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20 pm\n+\nFree time: 22 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Leave by 12:20 pm for lunch at Sorbillo at 12:56 pm. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')],
+  ['free time names the leave-by', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20\n+\nFree time: 22 min\nYours to spend as you like. Leave by 12:20 for lunch at Sorbillo at 12:56. Leave for the ship by 17:18 at the latest.\nWalk · 16 min · 0.7 mi')(t).replace('\nestimate\n5:18 pm\n', '\nestimate\n17:18\n')],
+];
+for (const [rule, f, plant] of KEEP) {
+  const fx = FX[f]; let txt; try { txt = plant(fx.text); } catch (e) { bad++; console.log(`BROKEN      ${rule}: ${e.message}`); continue; }
+  const hit = R.rules(txt, { type: fx.type, date: fx.date }).filter(x => x.rule === rule); if (hit.length) { bad++; console.log(`FALSE ALARM ${rule}: fires on a page that keeps it: ${hit[0].msg}`); }
 }
 for (const k of Object.keys(P)) if (!all.includes(k)) { bad++; console.log(`STALE       ${k}: no such rule in screen-rules.js`); }
 console.log(`Screen-rule proof: ${ok} of ${all.length} screen rules caught their planted bug, ${bad} failed`);

@@ -119,6 +119,13 @@ function rules(text, info = {}) {
   P.rows.forEach(r => { if (r.until == null || r.leave == null) return; const n = r.notes.find(x => /^Free time: /.test(x)), m = n && dur(n.replace(/^Free time: /, ''));
     if (m != null && m > r.until - r.leave + 2) add('S2', 'free time fits its clock', `"${n}" until ${clock(r.until)}, but ${r.name} is left at ${clock(r.leave)}`); });
   // ---- S2: what the screen says must add up
+  // Every free-time row on a ship, train or flight day names the day's leave-by, in its "until" or its words (R-47, Dec 4:
+  // free time before lunch on Mykonos said when to leave for lunch, never when to leave for the ship). A traveler reading
+  // only that row must still see the time that counts.
+  if (P.leaveBy != null) P.rows.forEach(r => { if (r.until == null) return; const k = r.notes.findIndex(x => /^Free time: /.test(x)); if (k < 0) return;
+    const said = r.notes.slice(k).join(' '), ts = [r.until].concat([...said.matchAll(/\b\d{1,2}:\d\d(?:\s*[ap]m)?/gi)].map(m => T(m[0])).filter(t => t != null));
+    if (!ts.some(t => Math.abs(((t - P.leaveBy) % 1440 + 1440) % 1440) <= 1 || Math.abs(((t - P.leaveBy) % 1440 + 1440) % 1440 - 1440) <= 1))
+      add('S1', 'free time names the leave-by', `free time until ${clock(r.until)} after ${r.name} doesn't say the day's LEAVE BY ${clock(P.leaveBy)}`); });
   // Free time comes after the day's own first steps (bags left in storage, the hotel check-in), never before them at the
   // airport or the pier (Nov 23: "Free time 1 h 16 min" at the airport, then the ride to the hotel).
   { const fi = P.rows.findIndex(r => r.until != null), hi = P.rows.findIndex(r => /^(Leave your bags in luggage storage|Check in or drop bags)$/.test(r.name || ''));
