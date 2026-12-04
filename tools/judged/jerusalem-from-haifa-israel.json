@@ -1,0 +1,198 @@
+{
+ "key": "jerusalem from haifa israel",
+ "city": "Jerusalem (from Haifa)",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "dome": {
+   "names": [
+    "Dome of the Rock"
+   ],
+   "lat": 31.77806,
+   "lng": 35.23528,
+   "wd": "Q172077"
+  },
+  "aqsa": {
+   "names": [
+    "Al-Aqsa Mosque"
+   ],
+   "lat": 31.77639,
+   "lng": 35.23556,
+   "wd": "Q425281"
+  },
+  "wall": {
+   "names": [
+    "Western Wall"
+   ],
+   "lat": 31.77667,
+   "lng": 35.23425,
+   "wd": "Q134821"
+  },
+  "sepulchre": {
+   "names": [
+    "Church of the Holy Sepulchre"
+   ],
+   "lat": 31.77844,
+   "lng": 35.22975,
+   "wd": "Q187702"
+  },
+  "muristan": {
+   "names": [
+    "Muristan"
+   ],
+   "lat": 31.77731,
+   "lng": 35.22978,
+   "wd": "Q1936208"
+  },
+  "gehenna": {
+   "names": [
+    "Gehenna"
+   ],
+   "lat": 31.76956,
+   "lng": 35.22683,
+   "wd": "Q558093"
+  },
+  "temple-inst": {
+   "names": [
+    "The Temple Institute"
+   ],
+   "lat": 31.77548,
+   "lng": 35.2331,
+   "wd": "Q2909160"
+  },
+  "patriarchate": {
+   "names": [
+    "Greek Orthodox Patriarchate of Jerusalem"
+   ],
+   "lat": 31.77844,
+   "lng": 35.22863
+  },
+  "lifta": {
+   "names": [
+    "Lifta"
+   ],
+   "lat": 31.79657,
+   "lng": 35.19613,
+   "wd": "Q2599091"
+  },
+  "yadvashem": {
+   "names": [
+    "Yad Vashem"
+   ],
+   "lat": 31.77442,
+   "lng": 35.17725,
+   "wd": "Q156591"
+  },
+  "herzl": {
+   "names": [
+    "Mount Herzl"
+   ],
+   "lat": 31.77412,
+   "lng": 35.18057,
+   "wd": "Q206161"
+  },
+  "knesset": {
+   "names": [
+    "The Knesset"
+   ],
+   "lat": 31.77667,
+   "lng": 35.20528,
+   "wd": "Q133396"
+  },
+  "israelmus": {
+   "names": [
+    "Israel Museum"
+   ],
+   "lat": 31.77236,
+   "lng": 35.2045,
+   "wd": "Q46815"
+  },
+  "bible": {
+   "names": [
+    "Bible Lands Museum"
+   ],
+   "lat": 31.7749,
+   "lng": 35.2025,
+   "wd": "Q126130"
+  },
+  "david": {
+   "names": [
+    "Tower of David"
+   ],
+   "lat": 31.77611,
+   "lng": 35.22778,
+   "wd": "Q1177765"
+  }
+ },
+ "parts": [
+  {
+   "part": "aqsa",
+   "of": "dome",
+   "why": "Both stand on the same esplanade, entered through one visitors' gate; visitors who are not Muslim see them from outside."
+  }
+ ],
+ "together": [
+  {
+   "a": "wall",
+   "b": "dome",
+   "why": "The Western Wall plaza is beside the visitors' gate up to the esplanade."
+  },
+  {
+   "a": "sepulchre",
+   "b": "muristan",
+   "why": "The Muristan lanes are next to the church."
+  },
+  {
+   "a": "yadvashem",
+   "b": "herzl",
+   "why": "Mount Herzl and Yad Vashem share one hill."
+  },
+  {
+   "a": "israelmus",
+   "b": "bible",
+   "why": "The two museums face each other."
+  }
+ ],
+ "tips": [
+  {
+   "at": "dome",
+   "text": "Visitors who are not Muslim may go up only at set hours through one gate, never on Fridays or Saturdays; check the hours before you go."
+  },
+  {
+   "at": "sepulchre",
+   "text": "The line to enter the tomb is shortest at opening."
+  }
+ ],
+ "top": [
+  {
+   "at": "sepulchre",
+   "why": "The church of Christ's tomb."
+  },
+  {
+   "at": "wall",
+   "why": "The holiest place where Jews pray."
+  },
+  {
+   "at": "dome",
+   "why": "The golden dome over the old city."
+  }
+ ],
+ "minor": [
+  {
+   "at": "gehenna",
+   "why": "A valley below the walls, seen from above."
+  },
+  {
+   "at": "temple-inst",
+   "why": "A small private exhibition."
+  },
+  {
+   "at": "patriarchate",
+   "why": "Church offices; its library and small museum open rarely."
+  },
+  {
+   "at": "lifta",
+   "why": "An abandoned village at the city's edge, reached on foot."
+  }
+ ]
+}

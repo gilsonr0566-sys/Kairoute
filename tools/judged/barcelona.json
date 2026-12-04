@@ -1,0 +1,284 @@
+{
+ "key": "barcelona",
+ "city": "Barcelona",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "sagrada": {
+   "names": [
+    "Sagrada Família"
+   ],
+   "lat": 41.4036,
+   "lng": 2.1744
+  },
+  "guell": {
+   "names": [
+    "Park Güell"
+   ],
+   "lat": 41.41424,
+   "lng": 2.15218,
+   "wd": "Q212867"
+  },
+  "gaudi-house": {
+   "names": [
+    "Gaudi House Museum"
+   ],
+   "lat": 41.41355,
+   "lng": 2.15216,
+   "wd": "Q1968399"
+  },
+  "batllo": {
+   "names": [
+    "Casa Batlló"
+   ],
+   "lat": 41.39164,
+   "lng": 2.16477
+  },
+  "pedrera": {
+   "names": [
+    "Casa Milà (La Pedrera)",
+    "La Pedrera"
+   ],
+   "lat": 41.39528,
+   "lng": 2.16167
+  },
+  "gothic": {
+   "names": [
+    "Gothic Quarter & Cathedral"
+   ],
+   "lat": 41.384,
+   "lng": 2.1762
+  },
+  "cathedral": {
+   "names": [
+    "Cathedral of the Holy Cross and Saint Eulalia",
+    "Cathedral of Santa Eulàlia"
+   ],
+   "lat": 41.38389,
+   "lng": 2.17639,
+   "wd": "Q17155"
+  },
+  "bisbe": {
+   "names": [
+    "Pont del Bisbe"
+   ],
+   "lat": 41.3833,
+   "lng": 2.1767
+  },
+  "reial": {
+   "names": [
+    "Plaça Reial"
+   ],
+   "lat": 41.38,
+   "lng": 2.175,
+   "wd": "Q1519964"
+  },
+  "royal-sq": {
+   "names": [
+    "Royal Square"
+   ],
+   "lat": 41.38,
+   "lng": 2.175,
+   "wd": "Q1519964"
+  },
+  "campnou": {
+   "names": [
+    "Camp Nou"
+   ],
+   "lat": 41.38083,
+   "lng": 2.12278,
+   "wd": "Q159848"
+  },
+  "fcmus": {
+   "names": [
+    "FC Barcelona Museum",
+    "Futbol Club Barcelona Museum"
+   ],
+   "lat": 41.38039,
+   "lng": 2.12064,
+   "wd": "Q616238"
+  },
+  "mnac-fountain": {
+   "names": [
+    "MNAC & Magic Fountain"
+   ],
+   "lat": 41.3685,
+   "lng": 2.1534
+  },
+  "mnac": {
+   "names": [
+    "Museu Nacional d'Art de Catalunya",
+    "National Art Museum of Catalonia"
+   ],
+   "lat": 41.36833,
+   "lng": 2.15331,
+   "wd": "Q861252"
+  },
+  "pavilion": {
+   "names": [
+    "German Pavilion, Barcelona"
+   ],
+   "lat": 41.37056,
+   "lng": 2.15
+  },
+  "espanya": {
+   "names": [
+    "Plaça d'Espanya"
+   ],
+   "lat": 41.375,
+   "lng": 2.14917,
+   "wd": "Q2013874"
+  },
+  "santpau": {
+   "names": [
+    "Sant Pau Recinte Modernista",
+    "Hospital de la Santa Creu i Sant Pau",
+    "Hospital de Sant Pau"
+   ],
+   "lat": 41.4116,
+   "lng": 2.1744,
+   "wd": "Q507282"
+  },
+  "amatller": {
+   "names": [
+    "Amatller House"
+   ],
+   "lat": 41.3916,
+   "lng": 2.1648
+  },
+  "lleo": {
+   "names": [
+    "Lleó Morera House",
+    "Casa Lleó-Morera"
+   ],
+   "lat": 41.39124,
+   "lng": 2.16553,
+   "wd": "Q2330791"
+  },
+  "glories": {
+   "names": [
+    "Torre Glòries"
+   ],
+   "lat": 41.40333,
+   "lng": 2.18944,
+   "wd": "Q336246"
+  },
+  "collserola": {
+   "names": [
+    "Tower of Collserola"
+   ],
+   "lat": 41.41722,
+   "lng": 2.11417
+  },
+  "stadium": {
+   "names": [
+    "Lluís Companys Olympic Stadium"
+   ],
+   "lat": 41.36472,
+   "lng": 2.15556
+  },
+  "bunkers": {
+   "names": [
+    "Bunkers del Carmel"
+   ],
+   "lat": 41.4192,
+   "lng": 2.1617
+  }
+ },
+ "parts": [
+  {
+   "part": "gaudi-house",
+   "of": "guell",
+   "why": "Gaudí's house stands inside Park Güell's grounds; its ticket is separate but the visit is part of the park."
+  },
+  {
+   "part": "cathedral",
+   "of": "gothic",
+   "why": "The cathedral is the heart of the Gothic Quarter's visit."
+  },
+  {
+   "part": "bisbe",
+   "of": "gothic",
+   "why": "The bridge spans a lane beside the cathedral."
+  },
+  {
+   "part": "royal-sq",
+   "of": "reial",
+   "why": "The same square, under its English name."
+  },
+  {
+   "part": "fcmus",
+   "of": "campnou",
+   "why": "The club's museum is visited with the stadium tour."
+  },
+  {
+   "part": "mnac",
+   "of": "mnac-fountain",
+   "why": "The same museum, with the fountain at the foot of its steps."
+  }
+ ],
+ "together": [
+  {
+   "a": "sagrada",
+   "b": "santpau",
+   "why": "A straight walk up one avenue joins the basilica and the modernist hospital."
+  },
+  {
+   "a": "batllo",
+   "b": "pedrera",
+   "why": "Both Gaudí houses are on the Passeig de Gràcia, a short walk apart."
+  },
+  {
+   "a": "espanya",
+   "b": "mnac",
+   "why": "The avenue from the square climbs past the fountain to the museum."
+  },
+  {
+   "a": "pavilion",
+   "b": "mnac",
+   "why": "The pavilion is on the slope below the museum."
+  }
+ ],
+ "tips": [
+  {
+   "at": "sagrada",
+   "text": "Entry is only by timed ticket, which often sells out; book ahead."
+  },
+  {
+   "at": "guell",
+   "text": "The monument zone has timed tickets that sell out; book ahead and go early."
+  },
+  {
+   "at": "bunkers",
+   "text": "It is crowded at sunset; mornings are quiet."
+  }
+ ],
+ "top": [
+  {
+   "at": "sagrada",
+   "why": "Gaudí's basilica, Barcelona's defining sight."
+  },
+  {
+   "at": "gothic",
+   "why": "The old town's medieval lanes and cathedral."
+  },
+  {
+   "at": "guell",
+   "why": "Gaudí's park above the city."
+  }
+ ],
+ "minor": [
+  {
+   "at": "glories",
+   "why": "An office tower, seen from outside."
+  },
+  {
+   "at": "collserola",
+   "why": "A broadcasting tower on the hills, far from the centre."
+  },
+  {
+   "at": "stadium",
+   "why": "An Olympic stadium, mostly for sports fans."
+  }
+ ]
+}

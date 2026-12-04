@@ -1,0 +1,174 @@
+{
+ "key": "venice italy",
+ "city": "Venice",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "basilica": {
+   "names": [
+    "St Mark's Basilica"
+   ],
+   "lat": 45.43453,
+   "lng": 12.33969,
+   "wd": "Q172988"
+  },
+  "doge": {
+   "names": [
+    "Doge's Palace"
+   ],
+   "lat": 45.4337,
+   "lng": 12.3404,
+   "wd": "Q189883"
+  },
+  "correr": {
+   "names": [
+    "Correr Museum"
+   ],
+   "lat": 45.43361,
+   "lng": 12.33716,
+   "wd": "Q1470912"
+  },
+  "archmus": {
+   "names": [
+    "National Archaeological Museum, Venice"
+   ],
+   "lat": 45.4338,
+   "lng": 12.3391
+  },
+  "rialto": {
+   "names": [
+    "Rialto Bridge"
+   ],
+   "lat": 45.438,
+   "lng": 12.3359,
+   "wd": "Q52505"
+  },
+  "giacomo": {
+   "names": [
+    "San Giacomo di Rialto Church"
+   ],
+   "lat": 45.43851,
+   "lng": 12.33547
+  },
+  "salute": {
+   "names": [
+    "Santa Maria della Salute"
+   ],
+   "lat": 45.43083,
+   "lng": 12.33444,
+   "wd": "Q52531"
+  },
+  "dogana": {
+   "names": [
+    "Punta della Dogana"
+   ],
+   "lat": 45.4308,
+   "lng": 12.3361,
+   "wd": "Q2931413"
+  },
+  "zanipolo": {
+   "names": [
+    "Santi Giovanni e Paolo Church"
+   ],
+   "lat": 45.43922,
+   "lng": 12.3424
+  },
+  "colleoni": {
+   "names": [
+    "Statue of Bartolomeo Colleoni"
+   ],
+   "lat": 45.4392,
+   "lng": 12.3414
+  },
+  "archives": {
+   "names": [
+    "State Archives of Venice"
+   ],
+   "lat": 45.43846,
+   "lng": 12.32662
+  },
+  "accademia": {
+   "names": [
+    "Gallerie dell'Accademia"
+   ],
+   "lat": 45.4313,
+   "lng": 12.3284,
+   "wd": "Q338330"
+  },
+  "guggenheim": {
+   "names": [
+    "Peggy Guggenheim Collection"
+   ],
+   "lat": 45.43082,
+   "lng": 12.33154,
+   "wd": "Q1049033"
+  }
+ },
+ "parts": [
+  {
+   "part": "archmus",
+   "of": "correr",
+   "why": "The archaeological rooms are entered through the Correr Museum, on the same ticket."
+  },
+  {
+   "part": "colleoni",
+   "of": "zanipolo",
+   "why": "The statue stands in the square in front of the church."
+  }
+ ],
+ "apart": [
+  {
+   "a": "doge",
+   "b": "basilica",
+   "why": "The palace and the basilica have separate entrances, tickets and lines."
+  }
+ ],
+ "together": [
+  {
+   "a": "doge",
+   "b": "basilica",
+   "why": "They stand side by side on St Mark's Square."
+  },
+  {
+   "a": "salute",
+   "b": "dogana",
+   "why": "The church and the point are next to each other at the end of the island."
+  },
+  {
+   "a": "rialto",
+   "b": "giacomo",
+   "why": "The little church is at the market end of the bridge."
+  },
+  {
+   "a": "accademia",
+   "b": "guggenheim",
+   "why": "A short walk apart in Dorsoduro."
+  }
+ ],
+ "tips": [
+  {
+   "at": "basilica",
+   "text": "The line is shortest at opening; bags must be left nearby, and shoulders and knees covered."
+  },
+  {
+   "at": "rialto",
+   "text": "The bridge is packed from mid-morning; cross early or in the evening for photos."
+  }
+ ],
+ "top": [
+  {
+   "at": "basilica",
+   "why": "The golden basilica of Venice."
+  },
+  {
+   "at": "doge",
+   "why": "The palace of the Venetian Republic, with the Bridge of Sighs."
+  }
+ ],
+ "skip": [
+  {
+   "at": "archives",
+   "why": "A working archive for researchers."
+  }
+ ]
+}

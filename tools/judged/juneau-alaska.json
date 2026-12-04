@@ -1,0 +1,71 @@
+{
+ "key": "juneau alaska",
+ "city": "Juneau",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "tram": {
+   "names": [
+    "Goldbelt Tram"
+   ],
+   "lat": 58.2968,
+   "lng": -134.401,
+   "wd": "Q1263944"
+  },
+  "capitol": {
+   "names": [
+    "Alaska State Capitol"
+   ],
+   "lat": 58.30219,
+   "lng": -134.41047,
+   "wd": "Q2095370"
+  },
+  "museum": {
+   "names": [
+    "Alaska State Centennial Museum"
+   ],
+   "lat": 58.30025,
+   "lng": -134.41528,
+   "wd": "Q1426502"
+  },
+  "arts": {
+   "names": [
+    "Juneau Arts & Humanities Council"
+   ],
+   "lat": 58.29983,
+   "lng": -134.41356
+  },
+  "nicholas": {
+   "names": [
+    "St. Nicholas Russian Orthodox Church"
+   ],
+   "lat": 58.30322,
+   "lng": -134.40898,
+   "wd": "Q421512"
+  }
+ },
+ "tips": [
+  {
+   "at": "tram",
+   "text": "Lines are longest when several ships are in; ride up early and check the cloud: on a cloudy day the view is hidden."
+  }
+ ],
+ "top": [
+  {
+   "at": "tram",
+   "why": "The tram climbs from the cruise dock to the mountain trails and views."
+  }
+ ],
+ "minor": [
+  {
+   "at": "arts",
+   "why": "An arts centre with a small gallery, a short stop."
+  }
+ ],
+ "missing": [
+  {
+   "name": "Mendenhall Glacier",
+   "why": "The glacier is the sight most Juneau visitors come for, and the app's list for the city doesn't have it."
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "key": "vienna austria",
+ "city": "Vienna",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "schonbrunn": {
+   "names": [
+    "Schönbrunn Palace"
+   ],
+   "lat": 48.18479,
+   "lng": 16.31227
+  },
+  "zoo": {
+   "names": [
+    "Schönbrunn Zoo"
+   ],
+   "lat": 48.18222,
+   "lng": 16.3025
+  },
+  "stephan": {
+   "names": [
+    "St. Stephen's Cathedral",
+    "Stephansdom"
+   ],
+   "lat": 48.20843,
+   "lng": 16.37326,
+   "wd": "Q5943"
+  },
+  "hofburg": {
+   "names": [
+    "Hofburg Palace"
+   ],
+   "lat": 48.20639,
+   "lng": 16.36528
+  },
+  "khm": {
+   "names": [
+    "Kunsthistorisches Museum"
+   ],
+   "lat": 48.20379,
+   "lng": 16.3618,
+   "wd": "Q95569"
+  },
+  "nhm": {
+   "names": [
+    "Natural History Museum, Vienna",
+    "Naturhistorisches Museum"
+   ],
+   "lat": 48.20519,
+   "lng": 16.35996,
+   "wd": "Q688704"
+  },
+  "belvedere": {
+   "names": [
+    "Belvedere",
+    "Österreichische Galerie Belvedere"
+   ],
+   "lat": 48.1934,
+   "lng": 16.38052,
+   "wd": "Q303139"
+  },
+  "tu": {
+   "names": [
+    "TU Wien"
+   ],
+   "lat": 48.19862,
+   "lng": 16.37077
+  },
+  "stadion": {
+   "names": [
+    "Ernst-Happel-Stadion"
+   ],
+   "lat": 48.20722,
+   "lng": 16.42083
+  },
+  "gasometer": {
+   "names": [
+    "Gasometer"
+   ],
+   "lat": 48.18519,
+   "lng": 16.4184
+  },
+  "auersperg": {
+   "names": [
+    "Auersperg Palace"
+   ],
+   "lat": 48.20739,
+   "lng": 16.35519
+  },
+  "strozzi": {
+   "names": [
+    "Strozzi Palace"
+   ],
+   "lat": 48.20931,
+   "lng": 16.34795
+  },
+  "innere": {
+   "names": [
+    "Innere Stadt"
+   ],
+   "lat": 48.20972,
+   "lng": 16.37
+  },
+  "prater": {
+   "names": [
+    "Prater"
+   ],
+   "lat": 48.21611,
+   "lng": 16.39556
+  },
+  "riesenrad": {
+   "names": [
+    "Wiener Riesenrad",
+    "Riesenrad"
+   ],
+   "lat": 48.21663,
+   "lng": 16.39587,
+   "wd": "Q697578"
+  },
+  "rathauspark": {
+   "names": [
+    "Rathauspark"
+   ],
+   "lat": 48.21055,
+   "lng": 16.3595,
+   "wd": "Q19971400"
+  },
+  "burgtheater": {
+   "names": [
+    "Burgtheater"
+   ],
+   "lat": 48.21028,
+   "lng": 16.36139
+  },
+  "spanish": {
+   "names": [
+    "Spanish Riding School"
+   ],
+   "lat": 48.20759,
+   "lng": 16.36674,
+   "wd": "Q269273"
+  },
+  "albertina": {
+   "names": [
+    "Albertina"
+   ],
+   "lat": 48.20472,
+   "lng": 16.36833,
+   "wd": "Q371908"
+  },
+  "opera": {
+   "names": [
+    "Vienna State Opera house"
+   ],
+   "lat": 48.20333,
+   "lng": 16.36917
+  }
+ },
+ "parts": [
+  {
+   "part": "riesenrad",
+   "of": "prater",
+   "why": "The giant wheel stands at the entrance of the Prater park."
+  }
+ ],
+ "apart": [
+  {
+   "a": "zoo",
+   "b": "schonbrunn",
+   "why": "The zoo is in the palace park but has its own ticket and is a visit of its own."
+  },
+  {
+   "a": "spanish",
+   "b": "hofburg",
+   "why": "The riding school's shows and tours have their own tickets."
+  }
+ ],
+ "together": [
+  {
+   "a": "zoo",
+   "b": "schonbrunn",
+   "why": "Both are in the same palace park."
+  },
+  {
+   "a": "burgtheater",
+   "b": "rathauspark",
+   "why": "The theatre faces the park on the Ring."
+  },
+  {
+   "a": "albertina",
+   "b": "opera",
+   "why": "The Albertina stands just behind the opera house."
+  }
+ ],
+ "tips": [
+  {
+   "at": "schonbrunn",
+   "text": "Palace tours run on timed tickets that sell out in summer; book ahead and walk the gardens after."
+  },
+  {
+   "at": "stephan",
+   "text": "The south tower's stairs and the north tower's lift have separate tickets and lines."
+  }
+ ],
+ "top": [
+  {
+   "at": "schonbrunn",
+   "why": "The Habsburgs' summer palace, Vienna's most visited sight."
+  },
+  {
+   "at": "stephan",
+   "why": "The cathedral at the heart of the old town."
+  },
+  {
+   "at": "hofburg",
+   "why": "The Habsburg winter palace, with the imperial apartments and treasury."
+  },
+  {
+   "at": "belvedere",
+   "why": "Klimt's The Kiss hangs here."
+  }
+ ],
+ "minor": [
+  {
+   "at": "tu",
+   "why": "A university building, seen from outside."
+  },
+  {
+   "at": "stadion",
+   "why": "A football stadium, visited for a match."
+  },
+  {
+   "at": "gasometer",
+   "why": "Gas holders turned into flats and shops, for architecture lovers."
+  },
+  {
+   "at": "auersperg",
+   "why": "A palace used for events, seen from outside."
+  },
+  {
+   "at": "strozzi",
+   "why": "A palace now holding offices, seen from outside."
+  },
+  {
+   "at": "innere",
+   "why": "The whole old town district; its sights are planned one by one."
+  }
+ ]
+}

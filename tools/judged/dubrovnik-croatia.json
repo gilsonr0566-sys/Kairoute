@@ -1,0 +1,67 @@
+{
+ "key": "dubrovnik croatia",
+ "city": "Dubrovnik",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "rector": {
+   "names": [
+    "Rector's Palace, Dubrovnik"
+   ],
+   "lat": 42.64028,
+   "lng": 18.11083
+  },
+  "sponza": {
+   "names": [
+    "Sponza Palace"
+   ],
+   "lat": 42.64111,
+   "lng": 18.11056,
+   "wd": "Q2986276"
+  },
+  "blaise": {
+   "names": [
+    "St Blaise's Church"
+   ],
+   "lat": 42.64056,
+   "lng": 18.11028
+  },
+  "cathedral": {
+   "names": [
+    "Dubrovnik Cathedral"
+   ],
+   "lat": 42.6399,
+   "lng": 18.1104
+  },
+  "lovrijenac": {
+   "names": [
+    "Lovrijenac"
+   ],
+   "lat": 42.64073,
+   "lng": 18.10441
+  },
+  "franciscan": {
+   "names": [
+    "Franciscan Church and Monastery"
+   ],
+   "lat": 42.6418,
+   "lng": 18.1078
+  }
+ },
+ "tips": [
+  {
+   "at": "rector",
+   "text": "The old town is most crowded when several ships are in; early morning and evening are calmer."
+  },
+  {
+   "at": "lovrijenac",
+   "text": "The city walls ticket also opens this fort; keep the ticket."
+  }
+ ],
+ "top": [
+  {
+   "at": "rector",
+   "why": "The old republic's palace, in the heart of the walled town."
+  }
+ ]
+}

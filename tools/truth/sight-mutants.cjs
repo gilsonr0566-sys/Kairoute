@@ -54,7 +54,7 @@ const MUTANTS = [
     was: 'the Venus de Milo offered as a Paris stop of its own beside the Louvre (live, Nov 24)' },
   { id: 'name-as-printed', from: 'return t.replace(/^\\p{Ll}/u, c => c.toUpperCase());', to: 'return String(n || "").trim();',
     was: '"place de la Concorde", "Hôtel de Ville, Paris" on the live Paris list (Nov 24)' },
-  { id: 'part-of-any-origin-kept', from: 'const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;', to: 'const big = null; if (!big) continue;',
+  { id: 'part-of-any-origin-kept', from: 'const big = srcInsideOf(small, c, src, gone, into); if (!big || gone.has(big)) continue;', to: 'const big = null; if (!big) continue;',
     was: 'The Erechtheion (written in by an AI guide) and the Theatre of Dionysus (a written guide sight) offered beside the Acropolis (Richard, Nov 28)' },
   { id: 'whole-by-other-name-missed', from: '(Wb !== W && sameSight(Wb, o)', to: '(false && sameSight(Wb, o)',
     was: 'A part the encyclopedia files under "Acropolis of Athens" kept, because the guide calls it "Acropolis and Parthenon" (Nov 28)' },

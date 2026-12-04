@@ -1,0 +1,134 @@
+{
+ "key": "kotor montenegro",
+ "city": "Kotor",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "walls": {
+   "names": [
+    "Fortifications of Kotor"
+   ],
+   "lat": 42.42489,
+   "lng": 18.77104
+  },
+  "giovanni": {
+   "names": [
+    "Castle of San Giovanni"
+   ],
+   "lat": 42.42212,
+   "lng": 18.77482
+  },
+  "remedy": {
+   "names": [
+    "Church of Our Lady of Remedy"
+   ],
+   "lat": 42.42429,
+   "lng": 18.7732,
+   "wd": "Q4981066"
+  },
+  "cathedral": {
+   "names": [
+    "Kotor Cathedral"
+   ],
+   "lat": 42.42431,
+   "lng": 18.77142,
+   "wd": "Q966429"
+  },
+  "dobrota": {
+   "names": [
+    "Dobrota"
+   ],
+   "lat": 42.45417,
+   "lng": 18.76833
+  },
+  "prcanj": {
+   "names": [
+    "Prčanj"
+   ],
+   "lat": 42.4575,
+   "lng": 18.74222
+  },
+  "skaljari": {
+   "names": [
+    "Škaljari"
+   ],
+   "lat": 42.41861,
+   "lng": 18.76639
+  },
+  "muo": {
+   "names": [
+    "Muo"
+   ],
+   "lat": 42.43167,
+   "lng": 18.7575
+  },
+  "kavac": {
+   "names": [
+    "Kavač"
+   ],
+   "lat": 42.41222,
+   "lng": 18.74472
+  },
+  "mrcevac": {
+   "names": [
+    "Mrčevac"
+   ],
+   "lat": 42.41861,
+   "lng": 18.7175
+  }
+ },
+ "parts": [
+  {
+   "part": "giovanni",
+   "of": "walls",
+   "why": "The castle is the top of the walls' climb, on the same ticket and path."
+  },
+  {
+   "part": "remedy",
+   "of": "walls",
+   "why": "The church stands on the path up the walls, halfway to the castle."
+  }
+ ],
+ "tips": [
+  {
+   "at": "walls",
+   "text": "The climb is steep, on uneven steps with no shade; start early in the day, before the heat and the crowds."
+  }
+ ],
+ "top": [
+  {
+   "at": "walls",
+   "why": "The climb up the walls to the castle is Kotor's great view."
+  },
+  {
+   "at": "cathedral",
+   "why": "The Romanesque cathedral at the heart of the old town."
+  }
+ ],
+ "minor": [
+  {
+   "at": "dobrota",
+   "why": "A village along the bay, seen on a drive."
+  },
+  {
+   "at": "prcanj",
+   "why": "A village along the bay, seen on a drive."
+  },
+  {
+   "at": "skaljari",
+   "why": "A suburb of the town."
+  },
+  {
+   "at": "muo",
+   "why": "A village across the bay."
+  },
+  {
+   "at": "kavac",
+   "why": "A village inland."
+  },
+  {
+   "at": "mrcevac",
+   "why": "A village inland."
+  }
+ ]
+}

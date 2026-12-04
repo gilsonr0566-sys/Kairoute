@@ -1,0 +1,176 @@
+{
+ "key": "naples",
+ "city": "Naples",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "spacca": {
+   "names": [
+    "Spaccanapoli and the historic center"
+   ],
+   "lat": 40.849,
+   "lng": 14.255
+  },
+  "sansevero": {
+   "names": [
+    "Sansevero Chapel (Veiled Christ)",
+    "Cappella Sansevero"
+   ],
+   "lat": 40.84928,
+   "lng": 14.25489,
+   "wd": "Q897839"
+  },
+  "plebiscito": {
+   "names": [
+    "Piazza del Plebiscito and the Royal Palace"
+   ],
+   "lat": 40.8359,
+   "lng": 14.2488
+  },
+  "royal": {
+   "names": [
+    "Royal Palace"
+   ],
+   "lat": 40.83619,
+   "lng": 14.24957
+  },
+  "paola": {
+   "names": [
+    "San Francesco di Paola"
+   ],
+   "lat": 40.8353,
+   "lng": 14.2475
+  },
+  "galleria": {
+   "names": [
+    "Galleria Umberto I"
+   ],
+   "lat": 40.83844,
+   "lng": 14.24948
+  },
+  "elmo": {
+   "names": [
+    "Castel Sant'Elmo"
+   ],
+   "lat": 40.8438,
+   "lng": 14.239
+  },
+  "martino": {
+   "names": [
+    "Certosa e Museo di San Martino",
+    "Certosa di San Martino"
+   ],
+   "lat": 40.84333,
+   "lng": 14.24124,
+   "wd": "Q859732"
+  },
+  "ovo": {
+   "names": [
+    "Castel dell'Ovo"
+   ],
+   "lat": 40.82803,
+   "lng": 14.2478,
+   "wd": "Q645041"
+  },
+  "gigante": {
+   "names": [
+    "Fontana del Gigante"
+   ],
+   "lat": 40.82967,
+   "lng": 14.25008,
+   "wd": "Q1002734"
+  },
+  "mann": {
+   "names": [
+    "National Archaeological Museum",
+    "Naples National Archeological Museum"
+   ],
+   "lat": 40.85338,
+   "lng": 14.25049
+  },
+  "nuovo": {
+   "names": [
+    "Castel Nuovo"
+   ],
+   "lat": 40.8383,
+   "lng": 14.2532
+  },
+  "cathedral": {
+   "names": [
+    "Naples Cathedral and the Chapel of San Gennaro",
+    "Naples Cathedral"
+   ],
+   "lat": 40.85257,
+   "lng": 14.25951
+  },
+  "sott1": {
+   "names": [
+    "Napoli Sotteranea",
+    "Napoli sotterranea"
+   ],
+   "lat": 40.85127,
+   "lng": 14.25671
+  }
+ },
+ "parts": [
+  {
+   "part": "royal",
+   "of": "plebiscito",
+   "why": "The palace fills one side of the square: the square and the palace are one visit."
+  },
+  {
+   "part": "paola",
+   "of": "plebiscito",
+   "why": "The domed church closes the other side of the same square."
+  }
+ ],
+ "apart": [
+  {
+   "a": "elmo",
+   "b": "martino",
+   "why": "Two separate monuments with their own tickets, side by side on the hill."
+  }
+ ],
+ "together": [
+  {
+   "a": "elmo",
+   "b": "martino",
+   "why": "Side by side on the Vomero hill: one trip up by funicular for both."
+  },
+  {
+   "a": "ovo",
+   "b": "gigante",
+   "why": "The fountain stands on the seafront at the castle's causeway."
+  },
+  {
+   "a": "galleria",
+   "b": "plebiscito",
+   "why": "The arcade opens onto the square by the opera house."
+  },
+  {
+   "a": "nuovo",
+   "b": "plebiscito",
+   "why": "The castle is a short walk from the square along the harbour road."
+  }
+ ],
+ "tips": [
+  {
+   "at": "sansevero",
+   "text": "Entry is by timed ticket and slots often sell out; book ahead."
+  },
+  {
+   "at": "mann",
+   "text": "The Pompeii mosaics and frescoes are here; seeing it before Pompeii makes the ruins easier to read."
+  }
+ ],
+ "top": [
+  {
+   "at": "mann",
+   "why": "It holds the finest finds from Pompeii and Herculaneum."
+  },
+  {
+   "at": "sansevero",
+   "why": "The Veiled Christ is the city's most famous sculpture."
+  }
+ ]
+}

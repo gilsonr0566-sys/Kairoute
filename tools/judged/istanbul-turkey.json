@@ -1,0 +1,202 @@
+{
+ "key": "istanbul turkey",
+ "city": "Istanbul",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "sophia": {
+   "names": [
+    "Hagia Sophia"
+   ],
+   "lat": 41.0085,
+   "lng": 28.9799,
+   "wd": "Q12506"
+  },
+  "blue": {
+   "names": [
+    "Sultan Ahmed Mosque",
+    "Sultanahmet Mosque"
+   ],
+   "lat": 41.0054,
+   "lng": 28.9768,
+   "wd": "Q80541"
+  },
+  "cistern": {
+   "names": [
+    "Basilica Cistern"
+   ],
+   "lat": 41.0084,
+   "lng": 28.97792,
+   "wd": "Q216511"
+  },
+  "topkapi": {
+   "names": [
+    "Topkapı Palace"
+   ],
+   "lat": 41.013,
+   "lng": 28.984,
+   "wd": "Q170495"
+  },
+  "archmus": {
+   "names": [
+    "Istanbul Archaeology Museums",
+    "Museum of Archaeology"
+   ],
+   "lat": 41.01167,
+   "lng": 28.98139,
+   "wd": "Q636978"
+  },
+  "galata": {
+   "names": [
+    "Galata Tower"
+   ],
+   "lat": 41.02556,
+   "lng": 28.97417,
+   "wd": "Q91274"
+  },
+  "suleymaniye": {
+   "names": [
+    "Süleymaniye Mosque"
+   ],
+   "lat": 41.01611,
+   "lng": 28.96389,
+   "wd": "Q178643"
+  },
+  "rustem": {
+   "names": [
+    "Rüstem Pasha Mosque"
+   ],
+   "lat": 41.0176,
+   "lng": 28.9688,
+   "wd": "Q1137511"
+  },
+  "dolmabahce": {
+   "names": [
+    "Dolmabahçe Palace"
+   ],
+   "lat": 41.03944,
+   "lng": 29.00167,
+   "wd": "Q274141"
+  },
+  "santral": {
+   "names": [
+    "santralistanbul"
+   ],
+   "lat": 41.0665,
+   "lng": 28.9461,
+   "wd": "Q2797197"
+  },
+  "nisantasi": {
+   "names": [
+    "Nişantaşı"
+   ],
+   "lat": 41.05167,
+   "lng": 28.99139,
+   "wd": "Q251601"
+  },
+  "opera": {
+   "names": [
+    "Süreyya Opera House"
+   ],
+   "lat": 40.98796,
+   "lng": 29.02898
+  },
+  "miniaturk": {
+   "names": [
+    "Miniatürk",
+    "Miniaturk"
+   ],
+   "lat": 41.06,
+   "lng": 28.94861,
+   "wd": "Q1085952"
+  },
+  "patriarchate": {
+   "names": [
+    "Ecumenical Patriarchate of Constantinople",
+    "St George's Cathedral"
+   ],
+   "lat": 41.0292,
+   "lng": 28.9517,
+   "wd": "Q211004"
+  },
+  "sultanahmet": {
+   "names": [
+    "Sultan Ahmed Mosque",
+    "Hagia Sophia"
+   ],
+   "r": 0.6,
+   "lat": 41.0085,
+   "lng": 28.9799,
+   "wd": "Q12506"
+  }
+ },
+ "apart": [
+  {
+   "a": "archmus",
+   "b": "topkapi",
+   "why": "The museums have their own gate and ticket in the palace's outer garden."
+  }
+ ],
+ "together": [
+  {
+   "a": "archmus",
+   "b": "topkapi",
+   "why": "The museums sit just inside the palace's outer walls: one walk."
+  },
+  {
+   "a": "suleymaniye",
+   "b": "rustem",
+   "why": "Both are by the Spice Bazaar, downhill from one another."
+  }
+ ],
+ "tips": [
+  {
+   "at": "sophia",
+   "text": "Queues are shortest at opening; it closes to visitors at prayer times, so a visit can pause."
+  },
+  {
+   "at": "blue",
+   "text": "It closes to visitors during the five daily prayers; plan around them, and dress covering shoulders and knees."
+  },
+  {
+   "at": "galata",
+   "text": "The queue to climb is longest from late morning to sunset; go at opening."
+  }
+ ],
+ "top": [
+  {
+   "at": "sophia",
+   "why": "The city's defining monument."
+  },
+  {
+   "at": "topkapi",
+   "why": "The Ottoman sultans' palace, with its treasury and harem."
+  },
+  {
+   "at": "blue",
+   "why": "The great mosque of Sultanahmet, beside Hagia Sophia."
+  },
+  {
+   "at": "cistern",
+   "why": "The vast Roman underground cistern, a few steps from Hagia Sophia."
+  }
+ ],
+ "minor": [
+  {
+   "at": "santral",
+   "why": "A university arts campus and energy museum, far from the centre."
+  },
+  {
+   "at": "nisantasi",
+   "why": "A shopping district, for shopping rather than sightseeing."
+  },
+  {
+   "at": "opera",
+   "why": "A theatre on the Asian side, visited for a performance."
+  },
+  {
+   "at": "miniaturk",
+   "why": "A park of models, mostly for families with children."
+  }
+ ]
+}

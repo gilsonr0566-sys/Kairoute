@@ -1,0 +1,51 @@
+{
+ "key": "ponta delgada azores",
+ "city": "Ponta Delgada",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "fort": {
+   "names": [
+    "Fort Saint Blaise"
+   ],
+   "lat": 37.73624,
+   "lng": -25.67267,
+   "wd": "Q10283959"
+  },
+  "church": {
+   "names": [
+    "Parish Church of São Sebastiao"
+   ],
+   "lat": 37.74011,
+   "lng": -25.66823
+  },
+  "hall": {
+   "names": [
+    "Municipal Palace/Hall of Ponta Delgada"
+   ],
+   "lat": 37.7391,
+   "lng": -25.6691,
+   "wd": "Q28226113"
+  },
+  "museum": {
+   "names": [
+    "Carlos Machado Museum"
+   ],
+   "lat": 37.7433,
+   "lng": -25.6675
+  }
+ },
+ "together": [
+  {
+   "a": "church",
+   "b": "hall",
+   "why": "The main church and the town hall are a short walk apart on the old town's square."
+  }
+ ],
+ "missing": [
+  {
+   "name": "Sete Cidades",
+   "why": "The twin crater lakes are the island's great sight, and no day trip to them is on the app's list."
+  }
+ ]
+}

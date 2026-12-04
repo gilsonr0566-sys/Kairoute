@@ -12,12 +12,15 @@
 //               and a church whose words say "near" it (must stay its own sight). No planted part may show as a card or
 //               as a stop of a Day plan; the church must still be offered.
 //   3 NOT BLIND the same planted trips on a copy of the app with the fold switched off: the check must find the parts.
-// Usage: node tools/ui/part-fold-check.cjs [beta2-site/index.html]   TRIPS=g06,athens (name prefixes)  LANES=4  PARTS=123
+//   4 CHAINED   a ground that is itself judged part of a bigger visit (Kotor: the Castle of San Giovanni, folded into the
+//               walls) takes its planted parts with it; on a copy that forgets where a folded ground went, the check must
+//               find them (gate run, Dec 3 2026: the parts of the folded castle came back as sights of their own).
+// Usage: node tools/ui/part-fold-check.cjs [beta2-site/index.html]   TRIPS=g06,athens (name prefixes)  LANES=4  PARTS=1234
 'use strict';
 const { chromium } = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..'), FILE = path.resolve(process.argv[2] || path.join(ROOT, 'beta2-site', 'index.html'));
 const CORPUS = process.env.CORPUS || path.join(ROOT, 'tools', 'beta2', 'corpus');
-const ONLY = (process.env.TRIPS || '').split(',').filter(Boolean), LANES = +(process.env.LANES || 4), PARTS = process.env.PARTS || '123';
+const ONLY = (process.env.TRIPS || '').split(',').filter(Boolean), LANES = +(process.env.LANES || 4), PARTS = process.env.PARTS || '1234';
 const R = require('../beta2/screen-rules.cjs');
 // The kinds of place that are a ticketed ground, by the words a card shows (its kind tag or name). This check's own copy.
 const GROUND = /\b(ancient|archaeolog\w*|castle|citadel|fortress|fort|kremlin|acropolis|ruins|forum|monaster\w*|abbey|alc[aá]zar)\b/i;
@@ -26,7 +29,8 @@ const ON = name => new RegExp('\\b(?:on|in|inside|within|atop|part of|slopes? of
 const fails = [], notTested = [], log = s => console.log(s);
 const fail = (part, why) => { fails.push(part + ': ' + why); log(`FAIL ${part}: ${why}`); };
 // The fold switched off, for part 3 (the same switch as the planted defect part-of-any-origin-kept).
-const FOLD = 'const big = srcInsideOf(small, c, src, gone); if (!big || gone.has(big)) continue;';
+const FOLD = 'const big = srcInsideOf(small, c, src, gone, into); if (!big || gone.has(big)) continue;';
+const CHAIN = 'srcInsideOf(small, c, src, gone, into)', CHAIN_TRIP = 'g09-kotor';
 function serve(file) { return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
   const f = u === '/' || u === '/index.html' ? file : path.join(path.dirname(FILE), u);
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
@@ -134,6 +138,12 @@ function keyOf(s) { return String(s || '').toLowerCase().normalize('NFD').replac
       log(`3 NOT BLIND  ${r.trips} trips, the fold switched off`);
       if (r.found.filter(x => /Choose sights/.test(x)).length < 2) fail('3 not blind', `MISSED: with the fold off the check found only ${r.found.length} parts; it must see the planted parts on Choose sights`);
       else log(`ok   with the fold off the check sees the parts: ${r.found.length} found`); } }
+  if (PARTS.includes('4')) { const html = fs.readFileSync(FILE, 'utf8'), trip = files.filter(f => f.startsWith(CHAIN_TRIP));
+    if (html.split(CHAIN).length !== 2 || !trip.length) fail('4 chained', 'NOT TESTED: ' + (trip.length ? 'the chained fold\'s text is not in the build once (update this check)' : 'no ' + CHAIN_TRIP + ' trip'));
+    else { const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'part-chain-')), 'index.html'); fs.writeFileSync(tmp, html.replace(CHAIN, 'srcInsideOf(small, c, src, gone, null)'));
+      const s2 = await serve(tmp), r = await runTrips(browser, s2.url, trip, { part: '4 chained', plant: true, blind: true }); s2.close();
+      if (r.found.filter(x => /Choose sights/.test(x)).length < 1) fail('4 chained', 'MISSED: with a folded ground forgotten the check found no planted part on ' + CHAIN_TRIP + ' (is its ground still judged part of a bigger visit?)');
+      else log(`4 CHAINED   ok   a folded ground's parts follow it: forgetting it is caught (${r.found.length} found on ${CHAIN_TRIP})`); } }
   await browser.close(); srv.close();
   if (notTested.length) { log(`NOT TESTED (${notTested.length}):`); show(notTested); }
   log(`part-fold-check: ${fails.length ? fails.length + ' failed' : 'passed'}${notTested.length ? ', ' + notTested.length + ' not tested' : ''}`);

@@ -1,0 +1,57 @@
+{
+ "key": "santorini",
+ "city": "Santorini",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "oia": {
+   "names": [
+    "Oia village"
+   ],
+   "lat": 36.4618,
+   "lng": 25.3753
+  },
+  "akrotiri": {
+   "names": [
+    "Akrotiri prehistoric town"
+   ],
+   "lat": 36.3517,
+   "lng": 25.4033
+  },
+  "fira": {
+   "names": [
+    "Fira caldera path"
+   ],
+   "lat": 36.417,
+   "lng": 25.431
+  },
+  "thera": {
+   "names": [
+    "Museum of Prehistoric Thera"
+   ],
+   "lat": 36.4155,
+   "lng": 25.432
+  }
+ },
+ "together": [
+  {
+   "a": "fira",
+   "b": "thera",
+   "why": "The museum is in Fira, a few steps from the caldera path."
+  }
+ ],
+ "tips": [
+  {
+   "at": "oia",
+   "text": "Sunset brings the island's biggest crowds to Oia; on a port day go earlier and leave time for the cable car queue back in Fira."
+  },
+  {
+   "at": "akrotiri",
+   "text": "The whole site is under a roof, so it is a good choice for the hottest part of the day."
+  },
+  {
+   "at": "fira",
+   "text": "The caldera path is busiest when the tender boats unload; walk it early or toward evening."
+  }
+ ]
+}

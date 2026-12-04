@@ -1,0 +1,155 @@
+{
+ "key": "madrid",
+ "city": "Madrid",
+ "judged": "2026-12-03",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "prado": {
+   "names": [
+    "Prado Museum",
+    "Museo del Prado"
+   ],
+   "lat": 40.41381,
+   "lng": -3.69224
+  },
+  "palace": {
+   "names": [
+    "Royal Palace"
+   ],
+   "lat": 40.418,
+   "lng": -3.7143
+  },
+  "almudena": {
+   "names": [
+    "Almudena Cathedral"
+   ],
+   "lat": 40.4157,
+   "lng": -3.7146
+  },
+  "cuatro": {
+   "names": [
+    "Cuatro Torres",
+    "Cuatro Torres Business Area"
+   ],
+   "lat": 40.47778,
+   "lng": -3.68778,
+   "wd": "Q503109"
+  },
+  "colon": {
+   "names": [
+    "Torres de Colón"
+   ],
+   "lat": 40.42583,
+   "lng": -3.69111,
+   "wd": "Q2919969"
+  },
+  "nuevos": {
+   "names": [
+    "Nuevos Ministerios"
+   ],
+   "lat": 40.44396,
+   "lng": -3.69346,
+   "wd": "Q2919276"
+  },
+  "castilla": {
+   "names": [
+    "Plaza de Castilla"
+   ],
+   "lat": 40.46602,
+   "lng": -3.68926,
+   "wd": "Q786291"
+  },
+  "tribunal": {
+   "names": [
+    "Constitutional Tribunal"
+   ],
+   "lat": 40.4415,
+   "lng": -3.7176
+  },
+  "moncloa": {
+   "names": [
+    "Palacio de la Moncloa"
+   ],
+   "lat": 40.44361,
+   "lng": -3.73694
+  },
+  "maudes": {
+   "names": [
+    "Hospital de Maudes",
+    "Maudes Hospital"
+   ],
+   "lat": 40.44594,
+   "lng": -3.70113,
+   "wd": "Q11682612"
+  },
+  "debod": {
+   "names": [
+    "Templo de Debod"
+   ],
+   "lat": 40.42403,
+   "lng": -3.71779
+  },
+  "plaza-espana": {
+   "names": [
+    "Plaza de España"
+   ],
+   "lat": 40.42407,
+   "lng": -3.70973
+  }
+ },
+ "together": [
+  {
+   "a": "palace",
+   "b": "almudena",
+   "why": "The cathedral faces the palace across one square."
+  }
+ ],
+ "tips": [
+  {
+   "at": "debod",
+   "text": "Its terrace is the city's favourite sunset spot and fills up then; earlier it is quiet."
+  }
+ ],
+ "top": [
+  {
+   "at": "prado",
+   "why": "One of the world's great painting collections; a guide never leaves it out of a first visit."
+  },
+  {
+   "at": "palace",
+   "why": "The royal palace is the city's grandest building and is open to visitors."
+  }
+ ],
+ "minor": [
+  {
+   "at": "cuatro",
+   "why": "Office towers seen from outside; a guide plans them only for architecture lovers."
+  },
+  {
+   "at": "colon",
+   "why": "Office towers on a busy square, seen in passing."
+  },
+  {
+   "at": "castilla",
+   "why": "A traffic square with two leaning office towers, seen from a bus or taxi."
+  },
+  {
+   "at": "maudes",
+   "why": "A government building now; its old hospital chapel is only rarely open."
+  }
+ ],
+ "skip": [
+  {
+   "at": "nuevos",
+   "why": "A government office complex and a railway station, not a place visitors go."
+  },
+  {
+   "at": "tribunal",
+   "why": "A court building, not open to visitors."
+  },
+  {
+   "at": "moncloa",
+   "why": "The prime minister's residence, not open to visitors."
+  }
+ ]
+}
