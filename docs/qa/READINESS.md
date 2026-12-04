@@ -1,5 +1,8 @@
 # When is Kairoute ready? Measured by escapes, not by passes
 
+**Retired Dec 3 2026.** Richard agreed to replace this percentage with the progress score in `docs/qa/PROGRESS.md`, which
+counts what a traveler gets instead of how well we test. The measures below stay for reference.
+
 Richard, Nov 24 2026: "I don't feel we are close to being ready for prime time. With that said, you did 6998 passes with
 0 errors. Either that means we are ready or there is fault in our pass testing."
 
