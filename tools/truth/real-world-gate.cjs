@@ -14,7 +14,9 @@ const MIN = +((process.argv.indexOf('--min') > 0 && process.argv[process.argv.in
 const kindOf = x => { const k = String(x.kind || x.mode || '').toLowerCase(); return x.mode === 'lift' || /^(cable car|funicular|lift)\b/i.test(x.how || '') ? 'lift' : /walk/.test(k) ? 'walk' : /taxi|car|drive/.test(k) ? 'taxi' : /ferry|boat|tender|water/.test(k) ? 'ferry' : /train|rail/.test(k) ? 'train' : /metro|subway|tram|light/.test(k) ? 'metro' : /bus/.test(k) ? 'bus' : /lift|cable|funic/.test(k) ? 'lift' : k || 'other'; };
 const ck = (kind, a, b) => `${kind}|${(+a.lat).toFixed(4)},${(+a.lng).toFixed(4)}|${(+b.lat).toFixed(4)},${(+b.lng).toFixed(4)}`;
 
-function compare(engineFile) {
+function compare(engineFile, hook) {
+  // hook (optional, tools/truth/progress-score.cjs): hook.plan(name, trip, plans) once per trip, hook.ride({...}) once per
+  // different ride, so the progress score counts by place from the same comparison the gate makes.
   const E = require(engineFile), PD = path.join(ROOT, 'tools', 'places', 'data'), places = {};
   for (const f of fs.readdirSync(PD).filter(f => f.endsWith('.json'))) { const p = JSON.parse(fs.readFileSync(path.join(PD, f))); places[p.key] = p; }
   const cache = new Map((JSON.parse(fs.readFileSync(path.join(__dirname, 'real-world-cache.json'), 'utf8')).rides || []).map(r => [ck(r.kind, r.from, r.to), r]));
@@ -29,6 +31,7 @@ function compare(engineFile) {
     // All the measured routes, as the app hands the engine every route it knows (a ride near a timed one is timed from it).
     bb.routes.known = () => [...route.values()].filter(r => r.realKm && /walk|taxi/.test(r.kind)).map(r => ({ a: r.from, b: r.to, car: r.kind === 'taxi' ? { km: r.realKm, min: r.real } : null, foot: r.kind === 'walk' ? { km: r.realKm, up: r.up } : null }));
     try { plans = E.planTrip(bb); } catch (e) { out.bad.push(`${name}: does not plan (${e.message})`); continue; }
+    if (hook && hook.plan) hook.plan(name, b, plans);
     b.days.forEach((d, i) => { const p = plans[i]; if (!p || !p.items) return; const its = p.items, lastRide = its.map(x => x.t).lastIndexOf('ride'), hard = /port|departure|embark/.test(d.type);
       its.forEach((x, j) => { if (x.t !== 'ride' || !x.from || !x.to || !(x.min > 0)) return;
         const kind = kindOf(x), k = ck(kind, x.from, x.to), m = cache.get(k);
@@ -37,9 +40,11 @@ function compare(engineFile) {
         // Tallies for the readiness score (tools/truth/readiness-score.cjs): every different ride on the plans, by kind,
         // how many have a real-world time, how many of those are right, and rides back with no real-world time.
         const t = out.kinds[kind] = out.kinds[kind] || { rides: 0, compared: 0, right: 0 }; t.rides++;
-        if (!m) { if (back) out.backUnchecked.push(`${name} day ${i + 1} ${d.city || ''}: ${kind} ride back`); return; }
+        if (!m) { if (hook && hook.ride) hook.ride({ trip: name, day: i, city: d.city, kind, back, measured: false, right: false }); if (back) out.backUnchecked.push(`${name} day ${i + 1} ${d.city || ''}: ${kind} ride back`); return; }
         out.compared++; t.compared++;
-        if (!(m.real - planned >= 5 && planned < m.real * 0.75) && !(!back && planned > m.real * 2.5 && planned - m.real > 15)) t.right++;
+        const ok = !(m.real - planned >= 5 && planned < m.real * 0.75) && !(!back && planned > m.real * 2.5 && planned - m.real > 15);
+        if (ok) t.right++;
+        if (hook && hook.ride) hook.ride({ trip: name, day: i, city: d.city, kind, back, measured: true, right: ok });
         if (m.real - planned >= 5 && planned < m.real * 0.75) out.bad.push(`${back ? 'S1 ' : ''}${name} day ${i + 1} ${d.city || ''}: ${kind} ${(its[j - 1] && its[j - 1].name) || '?'} > ${(its[j + 1] && its[j + 1].name) || '?'} planned ${planned} min, real least ${m.real} min (${m.src}, measured ${m.measured})${back ? ' RIDE BACK' : ''}`); }); });
   }
   return out;
