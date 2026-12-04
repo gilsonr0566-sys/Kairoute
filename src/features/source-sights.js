@@ -62,6 +62,9 @@ const srcListed = x => !!(x.unesco || x.heritage || srcGuideListed(x));
 function srcNotPlace(x) {
   // Gone: demolished or destroyed (the Bastille fortress, whose square is what is left to see).
   if (x.gone) return true;
+  // A home now: the encyclopedia's own words say it was made into private flats or a private house and say nothing of
+  // visits (Netley Castle, a Tudor fort, nine flats today; Dec 4). A travel guide's listing or World Heritage outweighs it.
+  if (x.home && !x.unesco && !srcGuideListed(x)) return true;
   // A listing of places, not a place: a whole whose parts are on the list themselves and lie kilometres apart
   // ("Historic Monuments of Ancient Kyoto", 17 temples across the city; Nov 23 sight check). See srcMarkGroups.
   if (x.isGroup) return true;

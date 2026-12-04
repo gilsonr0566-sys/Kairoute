@@ -1230,6 +1230,13 @@ const SIGHT_KINDS = { Q811979: "structure", Q618123: "feature", Q41176: "buildin
   // (the Sorbonne is "higher education institution" and "school building"), and a railway line, train service or
   // transport network (Marmaray), told apart from a funicular one rides for itself.
   Q2385804: "school", Q1244442: "school", Q728937: "transport-line", Q2516436: "transport-line", Q2806437: "transport-line", Q142031: "funicular" };
+// A sight that is a home now (Dec 4, thread "Drop former sights that are homes now"): Netley Castle, a Tudor fort, is
+// nine private flats today, and the encyclopedia's facts still call it only a castle. The English encyclopedia's own
+// opening lines say so ("converted into nine residential flats"), so those words decide, and only when nothing in them
+// says it can still be visited (a museum, open to the public, guided tours). Read on 2,207 saved places: Netley alone.
+const HOME_NOW = /\b(converted|turned|divided|made)\s+(back\s+)?into\s+([\w'-]+\s+){0,3}(flats|apartments|private (houses?|homes?|residences?)|residences|homes|housing)\b|\b(is|are) now (used as )?(a |an )?(private (house|home|residence|dwelling)|((private|residential) )?(flats|apartments)|housing)\b|\bnow (houses|contains) ([\w'-]+\s+){0,2}(flats|apartments)\b/i;
+const STILL_OPEN = /\b(museums?|open to (the )?(public|visitors)|visitor cent(re|er)|guided tours?|can be visited|open for visits|tourist attraction)\b/i;
+function homeNow(text) { return !!text && HOME_NOW.test(text) && !STILL_OPEN.test(text); }
 // Where a sight is when its sources disagree: the SAME rule as tools/places/where.cjs (where-check.cjs runs both copies
 // through the same cases). listing = the travel guide's point (or the encyclopedia's when no guide lists it), wd = the
 // encyclopedia's, map = OpenStreetMap's element for the same item, wholes = the bigger places it is part of.
@@ -1251,7 +1258,7 @@ function placeOf(listing, wd, map, wholes) {
   return out("listing", listing, true);
 }
 async function sourcesData(label, env, ctx) {
-  const key = (await codeKey("sr", [sourcesData, placeOf, SIGHT_KINDS, mapSights, MAP_SIGHT, parseListings, voyagePages, voyageNext, voyageNextPlaces, voyageLinks, farSaid, farWithin, regionsOf, voyRegions, voyKind, voyTypes, sameName, LANG_NAME])) + (await sha(label.toLowerCase())), hit = await env.USAGE.get(key); if (hit) return JSON.parse(hit);
+  const key = (await codeKey("sr", [sourcesData, placeOf, homeNow, HOME_NOW, STILL_OPEN, SIGHT_KINDS, mapSights, MAP_SIGHT, parseListings, voyagePages, voyageNext, voyageNextPlaces, voyageLinks, farSaid, farWithin, regionsOf, voyRegions, voyKind, voyTypes, sameName, LANG_NAME])) + (await sha(label.toLowerCase())), hit = await env.USAGE.get(key); if (hit) return JSON.parse(hit);
   const UA = { "user-agent": "Kairoute/1.0 (travel guide; https://gilsonr0566-sys.github.io/Kairoute/)" };
   // Every outside read here (Wikidata, its query service, the map server) is kept on its own as soon as it comes back
   // (R-34): a city nobody has opened takes 55 to 220 s to gather, longer than the app waits for one ask (60 s), and an
@@ -1353,6 +1360,20 @@ async function sourcesData(label, env, ctx) {
   } catch (e) {}
   factsMissed = ids.some(id => { const x = byId.get(id) || farById.get(id); return !!x && !Array.isArray(x.kinds); }); if (factsMissed) factsWhy = lastFail || "no answer in time, or the connection was refused";
   lap("kinds");
+  // Homes now: for each building, castle or palace that is not also a museum, church or ancient site, the English
+  // encyclopedia's opening lines (see homeNow). One ask for the article names, then 20 articles an ask, side by side.
+  // A failed ask leaves the place as it was (never dropped on no evidence).
+  try { const cand = ids.map(id => byId.get(id) || farById.get(id)).filter(x => x && Array.isArray(x.kinds) && x.kinds.some(k => /^(building|structure|castle|fortification|palace|tower)$/.test(k)) && !x.kinds.some(k => /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|archaeological|ancient-city)$/.test(k)));
+    if (cand.length) { const H3 = { headers: { ...UA, accept: "application/sparql-results+json" } }, title = new Map();
+      const tq = `SELECT ?item ?t WHERE { VALUES ?item { ${cand.map(x => "wd:" + x.wd).join(" ")} } ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t }`;
+      const tj = await getJ("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(tq), 15000, H3);
+      for (const b of (tj && tj.results && tj.results.bindings) || []) title.set(b.t.value, b.item.value.split("/").pop());
+      const tl = [...title.keys()], parts = []; for (let k = 0; k < tl.length; k += 20) parts.push(tl.slice(k, k + 20));
+      const got = await Promise.all(parts.map(p => getJ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&exintro=1&explaintext=1&exlimit=20&redirects=1&titles=" + encodeURIComponent(p.join("|")), 12000, { headers: UA })));
+      for (const j of got) { if (!j || !j.query) continue; const back = new Map(); for (const r of [...(j.query.normalized || []), ...(j.query.redirects || [])]) back.set(r.to, back.get(r.from) || r.from);
+        for (const pg of Object.values(j.query.pages || {})) { const id = title.get(back.get(pg.title) || pg.title); const x = id && (byId.get(id) || farById.get(id)); if (x && homeNow(pg.extract)) x.home = true; } } }
+  } catch (e) {}
+  lap("homes");
   for (const j of answers) {
     for (const b of (j && j.results && j.results.bindings) || []) {
       const x = byId.get(b.item.value.split("/").pop()); if (!x) continue;
@@ -1393,7 +1414,7 @@ async function sourcesData(label, env, ctx) {
     x.lat = at.lat; x.lng = at.lng; if (at.posDoubt) x.posDoubt = true; if (at.from !== "listing") x.posFrom = at.from; }
   const near = x => x.lat == null || kmOf(x, center) <= 12;
   const stops = [...byId.values(), ...noId].filter(x => x.name && !/^Q\d+$/.test(x.name) && near(x) && fold(x.name) !== fold(area))
-    .map(x => ({ name: x.name, local: x.local && x.local !== x.name ? x.local : undefined, localName: x.en1 ? undefined : true, wd: x.wd || undefined, lat: x.lat != null ? +(+x.lat).toFixed(5) : undefined, lng: x.lng != null ? +(+x.lng).toFixed(5) : undefined, sl: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, web: x.web, src: [...x.src], en: x.en || undefined, lc: x.lc || undefined, posDoubt: x.posDoubt || undefined, posFrom: x.posFrom || undefined, kinds: x.kinds, gone: x.gone || undefined, partOf: x.partOf && x.partOf.length ? x.partOf.slice(0, 6) : undefined, area: x.area || undefined }))
+    .map(x => ({ name: x.name, local: x.local && x.local !== x.name ? x.local : undefined, localName: x.en1 ? undefined : true, wd: x.wd || undefined, lat: x.lat != null ? +(+x.lat).toFixed(5) : undefined, lng: x.lng != null ? +(+x.lng).toFixed(5) : undefined, sl: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, web: x.web, src: [...x.src], en: x.en || undefined, lc: x.lc || undefined, posDoubt: x.posDoubt || undefined, posFrom: x.posFrom || undefined, kinds: x.kinds, gone: x.gone || undefined, home: x.home || undefined, partOf: x.partOf && x.partOf.length ? x.partOf.slice(0, 6) : undefined, area: x.area || undefined }))
     .sort((a, b) => b.src.length - a.src.length || b.sl - a.sl).slice(0, 160);
   // A small place the guidebooks and the encyclopedia barely cover (a small island, a cruise line's private island,
   // a resort port): add the named tourist places the map knows nearby (beaches, attractions, water parks,

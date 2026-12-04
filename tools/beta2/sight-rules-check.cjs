@@ -120,10 +120,14 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
       shard: N({ name: 'The Testard', kinds: ['building', 'feature', 'office-building', 'skyscraper', 'structure'], sl: 61, src: V }),
       tower: N({ name: "Testen's Tower", kinds: ['building', 'business', 'creative-work', 'feature', 'monument', 'organization', 'structure'], sl: 45, src: V }),
       hotel: N({ name: 'Hotel Testjestic', kinds: ['building', 'business', 'feature', 'hotel', 'organization', 'structure'], sl: 5, src: V }),
+      home: N({ name: 'Testley Castle', kinds: ['castle', 'fortification', 'structure'], home: true, heritage: true, sl: 8, src: W }),
+      homeListed: N({ name: 'Testa Milà', kinds: ['building', 'structure'], home: true, sl: 52, src: V }),
       offices: N({ name: 'Testirates Towers', kinds: ['building', 'feature', 'office-building', 'skyscraper', 'structure'], sl: 30, src: W }) }; });
   ok('a university or school still teaching is no stop for its listed building alone (the Sorbonne, Dec 4)', np2.sorb === true, np2);
   ok('a school a travel guide lists stays (Fettes College, the Spanish Riding School)', np2.college === false && np2.riding === false, np2);
   ok("a place a travel guide lists stays though the encyclopedia files it as a business (the Maiden's Tower, Dec 4); a hotel it lists is still no stop", np2.tower === false && np2.hotel === true, np2);
+  ok('a castle the encyclopedia says is private flats now is no stop, listed building or not (Netley Castle, Dec 4)', np2.home === true, np2);
+  ok('a place a travel guide lists stays though its words say homes were made in it', np2.homeListed === false, np2);
   ok('a World Heritage university stays', np2.uniWH === false, np2);
   ok('a railway line or metro network is no stop (Marmaray, Dubai Metro, Dec 4)', np2.line === true && np2.metro === true, np2);
   ok('a funicular one rides for itself stays (Ascensor da Gloria)', np2.funi === false, np2);

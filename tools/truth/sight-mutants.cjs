@@ -64,6 +64,8 @@ const MUTANTS = [
     was: 'The Erechtheion card said "an ancient temple on the Acropolis" and was still its own sight (Nov 28)' },
   { id: 'part-time-not-added', from: 'big.minutes = (big.minutes || 0) + add[k];', to: 'big.minutes = (big.minutes || 0);',
     was: 'The Theatre of Dionysus, down the slope, folded into the Acropolis with no time for it (Nov 28)' },
+  { id: 'home-offered', from: '  if (x.home && !x.unesco && !srcGuideListed(x)) return true;', to: '  if (false) return true;',
+    was: 'Netley Castle, nine private flats today, planned as a must-see near Southampton (progress score, Dec 3; escapes E82)' },
   { id: 'university-kept-for-listing', from: 'if (srcHas2(x, /^(university|school)$/) && !srcVisit(x)', to: 'if (false && srcHas2(x, /^(university|school)$/) && !srcVisit(x)',
     was: 'The Sorbonne, a listed building still teaching, a must-see stop in Paris (Dec 4)' },
   { id: 'rail-line-as-stop', from: 'if (srcHas2(x, /^transport-line$/) &&', to: 'if (false && srcHas2(x, /^transport-line$/) &&',
