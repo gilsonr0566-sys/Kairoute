@@ -1,0 +1,22 @@
+name: Google Routes on? (one call)
+# One Routes API call with the Kairoute key, to check Richard's step 1 (Dec 4 2026). Prints only the status and
+# Google's error message, never the key. Well inside the free amount.
+on:
+  push:
+    branches: [claude/routes-ping]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: One transit directions call
+        env:
+          K: ${{ secrets.GOOGLE_PLACES_KEY }}
+        run: |
+          [ -n "$K" ] || { echo "NO KEY SECRET"; exit 1; }
+          code=$(curl -s -o out.json -w '%{http_code}' -X POST https://routes.googleapis.com/directions/v2:computeRoutes \
+            -H 'content-type: application/json' -H "X-Goog-Api-Key: $K" -H 'X-Goog-FieldMask: routes.duration' \
+            -d '{"origin":{"location":{"latLng":{"latitude":37.9756,"longitude":23.7348}}},"destination":{"location":{"latLng":{"latitude":37.9420,"longitude":23.6465}}},"travelMode":"TRANSIT"}')
+          echo "HTTP $code"; jq -c '{routes: (.routes|length?), error: .error.message, reason: (.error.details[0].reason? // null)}' out.json
