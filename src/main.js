@@ -4212,7 +4212,7 @@ function picksBlock(s, compact) {
   const pk = s.picks || [];
   if (!pk.length) return s.quick ? "" : (aiReady() ? `<div class="picks"><div class="pickhead"><span class="badge">PRO</span><b>Pro guide's tips</b></div><button class="btn ghost small" data-act="picks" data-id="${esc(s.id)}" ${pickPromise[s.id] ? "disabled" : ""}>${pickPromise[s.id] ? "Asking the guide…" : "Get the pro guide's tips"}</button></div>` : "");
   const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d.split("|").map(x => `<path d="${x}"/>`).join("")}</svg>`;
-  return `<div class="picks"><div class="pickhead"><span class="badge">PRO</span><b>Pro guide's tips</b><span class="lede">What a private guide would show you here</span></div>
+  return `<div class="picks"><div class="pickhead"><span class="badge">PRO</span><b>Pro guide's tips</b></div>
     <ul>${pk.map(x => `<li><span class="pic">${ic(PICK_KINDS[x.k][1])}</span><span><span class="pk">${PICK_KINDS[x.k][0]}</span>${esc(x.t)}</span></li>`).join("")}</ul></div>`;
 }
 async function goDeeper(site, city) {
@@ -6833,8 +6833,8 @@ function renderSites(d) {
     ${[["all", "All"], ["must", "Must-sees"], ["touristy", "Famous"], ["local", "Local favorites"]].map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}
   </div>
   ${timeMeter(plan, d)}${plan && !plan.error ? laterEndBanner(d, plan) + elsewhereNote(plan) : ""}
-  <div class="card suggest"><div><h3>Let your guide plan it</h3><p class="lede small">The best stops for ${nDays > 1 ? `all ${nDays} days` : "today"} in ${esc(city.city)}, fitted to your hours, pace and interests. Nothing repeats.</p>${picksDaysHint(city)}</div>
-    <div class="actions"><button class="btn small" data-act="suggesttour">Suggest my tour</button><button class="btn ghost small" data-act="freshpicks">Fresh sights for this day only</button></div>${suggestNow(d) ? `<p class="banner" id="suggestNote" role="status">${esc(suggestNow(d))}</p>` : ""}${movedNote ? `<p class="banner ok" id="movedNote" role="status">${esc(movedNote)}</p>` : ""}</div>
+  <div class="card suggest"><div><h3>Let your guide plan it</h3><p class="lede small">${nDays > 1 ? `All ${nDays} days` : "Today"} in ${esc(city.city)}, fitted to your hours and interests.</p>${picksDaysHint(city)}</div>
+    <div class="actions"><button class="btn small" data-act="suggesttour">Suggest my tour</button><button class="btn ghost small" data-act="freshpicks" title="Fresh sights for this day only">Just this day</button></div>${suggestNow(d) ? `<p class="banner" id="suggestNote" role="status">${esc(suggestNow(d))}</p>` : ""}${movedNote ? `<p class="banner ok" id="movedNote" role="status">${esc(movedNote)}</p>` : ""}</div>
   ${city.ai ? `<p class="ai-note">This guide was written by an earlier AI guide. Every place is on the map, but its descriptions are not confirmed, and the hours, tickets and prices it gave are left out because no source backs them. Check before you go.</p>` : city.builtin ? `<p class="ai-note">Kairoute guide. Hours and prices are typical: check before you go.</p>` : ""}${city.sites.some(x => x.srcOnly) ? `<p class="ai-note">More sights come from checked sources (Wikidata, Wikipedia, heritage registers); their short descriptions are from Wikivoyage (CC BY-SA). Each one's full story is written when you add it to a day.</p>` : ""}
   </div><div class="sitesmain pane" data-pane="sites">
   ${bumpedNote(d)}${pickbar}
@@ -7404,7 +7404,7 @@ function renderPlan(d) {
   const mealFree = (mi, it) => { const m = plan.items[mi]; if (!m || m.type !== "meal" || !(m.early >= MEAL_FREE) || m.place.onBoard || m.place.packed) return "";
     const lg = it && it.type === "travel" ? it.leg.min || 0 : 0, go = m.time - lg, from = plan.items.slice(0, mi).reverse().find(x => x.type !== "travel");
     const near = from && from.type !== "start" && from.place && from.place.name ? " near " + from.place.name : "";
-    return `<div class="tl freetime mealwait"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(go)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(m.early)}</div><div class="sub">${esc(`Yours to spend as you like${near}. Leave by ${fmt(go)} for ${m.meal.label.toLowerCase()} at ${m.place.name} at ${fmt(m.time)}.`)}${F && F.fixed && KEngine.fin(F.leaveBy) ? ` <b>${esc(`Leave for ${deadlineWord(d)} by ${fmt(F.leaveBy)} at the latest.`)}</b>` : ""} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>`; };
+    return `<div class="tl freetime mealwait"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(go)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(m.early)}</div><div class="sub">${esc(`Yours to spend as you like${near}. Leave by ${fmt(go)} for ${m.meal.label.toLowerCase()} at ${m.place.name}.`)}${F && F.fixed && KEngine.fin(F.leaveBy) ? ` <b>${esc(`Leave for ${deadlineWord(d)} by ${fmt(F.leaveBy)} at the latest.`)}</b>` : ""} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>`; };
   const rows = plan.items.map((it0, idx) => {
     const it = freeShift && idx >= freeAt && it0.type !== "end" && it0.type !== "evening" ? Object.assign({}, it0, { time: it0.time + freeShift }) : it0;
     const pv = plan.items[idx - 1], nx = plan.items[idx + 1], rideIn = pv && pv.type === "travel" && pv.leg.mode !== "walk" && legKind(pv.leg), rideOut = nx && nx.type === "travel" && nx.leg.mode !== "walk" && legKind(nx.leg);
@@ -7491,14 +7491,17 @@ ${partsList(s, it.time)}${stopLiveNotes(it, d)}</div></div>`;
   // The map key lists only what today's map really shows (no "Hotel" on a cruise day).
 // One deadline clock only: when the countdown shows, the "back on board" tile is left out (Richard, Nov 13).
   const cdHTML = countdownCard(d, plan), walkTile = plan.walkKm >= 0.15; // under about 0.1 mi of walking says nothing
+  // Say it once (Richard, Dec 4: "a lot to take in"): when the last stop is done is the timeline's own last row, so the
+  // strip shows it only as "back on board" on a ship day with no countdown in the head (the one deadline clock).
+  const endTile = !cdHTML && d.type === "port";
   return `
   ${pageHead(d, plan, [], tourBtnHTML())}
   <div class="plangrid"><div class="plantop">
-  ${fixedLine(d, plan)}${timedDay(d) ? backNoticeHTML() : ""}<div class="daysum n${(F.fixed ? 1 : 2) + (walkTile ? 1 : 0) + (cdHTML ? 0 : 1)}" role="group" aria-label="Today at a glance">
+  ${fixedLine(d, plan)}${timedDay(d) ? backNoticeHTML() : ""}<div class="daysum n${(F.fixed ? 1 : 2) + (walkTile ? 1 : 0) + (endTile ? 1 : 0)}" role="group" aria-label="Today at a glance">
     ${F.fixed ? "" : canLen && hoursLimits(d, plan) ? `<div class="hrscell">${hoursTileHTML(d, plan, dur(F.len))}</div>` : `<div><b>${dayHoursText(F)}</b><span>${dur(F.len)}</span></div>`}
     <div><b>${stopsN}${optN ? " + " + optN : ""}</b><span>${stopsN === 1 ? "sight" : "sights"}${optN ? (added ? " + added by Kairoute" : " + optional") : ""}${plan.along.length && !optN ? ` · ${plan.along.length} on the way` : ""}</span></div>
     ${walkTile ? `<div><b>${distTxt(plan.walkKm)}</b><span>walking</span></div>` : ""}
-    ${cdHTML ? "" : `<div><b>${fmt(plan.end)}</b><span>${d.type === "port" ? "back on board" : "last stop done"}</span></div>`}
+    ${endTile ? `<div><b>${fmt(plan.end)}</b><span>back on board</span></div>` : ""}
     <div class="daytools"><div class="toolrow"><button class="btn ghost small" data-goto="sites">Choose sights</button>${gtBtnHTML()}
     <details class="moremenu planmore"><summary aria-label="More options for today">More</summary><div class="menupanel" role="menu">
       <div class="menugroup">Plan this day</div>
@@ -7717,7 +7720,7 @@ function renderTour(d) {
   // train and flight days (the same one as on the Day plan), and the two small tools. Follow me sits just below.
   const head = `<div class="tourhead"><div class="tourwhere"><div class="eyebrow">Tour · ${esc(dayName(d))} · ${esc(fmtDate(d.date))}</div>
       <div class="tourbar"><i style="width:${pct}%"></i></div><div class="lede small">Step ${T.i + 1} of ${steps.length} · planned for ${fmt(st.time)}</div></div>
-    ${countdownCard(d, plan)}${headActs([gtBtnHTML(), camBtnHTML(), `<button class="btn ghost small" data-act="tourexit">Exit tour</button>`])}</div>${followBar()}${groupBar()}`;
+    ${countdownCard(d, plan)}${headActs([followBtn(), gtBtnHTML(), camBtnHTML(), `<button class="btn ghost small" data-act="tourexit">Exit tour</button>`])}</div>${followBar()}${groupBar()}`;
   let body = "";
   if (T.phase === "walk" && st.type !== "start") {
     const nm = stepName(st);
@@ -7869,10 +7872,15 @@ function tourPart(auto) {
   stopAudio(); T.part = (T.part || 0) + 1; save(); render(); if (!auto) toTop();
   const x = pp[T.part]; if (quietHold(st.place)) return; speakText("part:" + st.place.id + ":" + x.k, partSpeech(st.place, x.k, false));
 }
-function followBar() {
+// Follow me is a tool in the tour's head (simpler pages, Dec 4: its own row only explained the button). The row under the
+// head shows only when there is something to say: the distance while it follows you, or why it can't.
+function followBtn() {
   const on = geoState === "on" || geoState === "asking";
-  return `<div class="follow"><button class="btn ${on ? "" : "ghost"} small" data-act="follow" aria-pressed="${on}">📍 Follow me: ${on ? "On" : "Off"}</button>
-    <span class="lede">${geoState === "on" ? `The story starts by itself when you arrive. <b id="geoDist"></b>` : esc(geoMsg || "Turn on to start each story automatically when you arrive.")}</span></div>`;
+  return `<button class="btn ${on ? "" : "ghost"} small" data-act="follow" aria-pressed="${on}" title="Starts each story by itself when you arrive">📍 Follow me: ${on ? "On" : "Off"}</button>`;
+}
+function followBar() {
+  if (geoState !== "on" && !geoMsg) return "";
+  return `<div class="follow"><span class="lede">${geoState === "on" ? `The story starts by itself when you arrive. <b id="geoDist"></b>` : esc(geoMsg)}</span></div>`;
 }
 function startTourTimer() { if (tourTimer) clearInterval(tourTimer); tickTour(); tourTimer = setInterval(tickTour, 15000); }
 function renderGuideOnly() { if (view === "guide" || view === "tour") { redrawStill(); } }

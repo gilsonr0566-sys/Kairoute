@@ -19,6 +19,14 @@ on every page, at tablet and phone sizes in both orientations, before anything i
 - Ship, train and flight days say their times once, in one line under the head: "Ashore 8:30 am · All aboard
   8:30 pm · Back at the ship by 7:45 pm".
 
+- **Simpler pages** (Richard, Dec 4: "a lot to take in on the pages"). The Day plan's glance strip shows the day's hours,
+  sights and walking; when the last stop ends is the timeline's own last row, so the strip says it only as "back on board"
+  on a ship day without a countdown. A visit's places sit side by side under its stop on the Day plan (the Guide keeps the
+  full list). The tour's Follow me is a head tool; its row shows only while it follows you or can't. On phones the
+  countdown and the main action share one row. A head with a countdown and several tools takes a second row rather than
+  squeezing the day's name. Never trimmed: the countdown, the "Official all aboard" line, "not confirmed" notes and the
+  one-time "Getting back on time is up to you" notice.
+
 ## 2. One screen on a tablet
 - On a tablet (sideways or upright) every page fits the window. The page itself never scrolls; panels scroll
   on their own (Day plan: map on the left, timeline on the right; Guide: stop list and story; Choose sights:

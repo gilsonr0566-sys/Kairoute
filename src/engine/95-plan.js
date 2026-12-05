@@ -255,7 +255,9 @@
     // stops are kept for it, so no other day takes them later. Only safety can still take a stop off (closed that date, or
     // the day would run past its time to be back), and the plan says why (dropWhy). A time change unlocks it (the app
     // sends no lock then, and the screen says what changed).
-    const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;
+    // A locked day with no stops is locked too: it stays empty (Dec 4 gate: an arrival day locked empty took a chapel
+    // when new guide data made it fit).
+    const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;
     const pins = days.map(pinOf), pinHas = (k, id) => !!(pins[k] && pins[k].picks.map(String).includes(String(id)));
     const pinned = days.map((d, i) => { const p = pins[i]; if (!p) return d; const order = (p.order || []).map(String);
       // (Its picks keep what they were: the traveler's own stay theirs, the app's stay the app's, so each is fitted as before.)
@@ -779,7 +781,7 @@
     const had = m => ((L.meals || {})[m] || []).map(n => E.eatKey(n)).sort().join("|");
     return !L.meals || (eat("Lunch") === had("Lunch") && eat("Dinner") === had("Dinner")); };
   const planAll = bucket => {
-    const days = bucket.days || [], lockOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;
+    const days = bucket.days || [], lockOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;
     if (!days.some(lockOf)) return planAllRaw(bucket);
     const held = new Set(), run = () => planAllRaw(Object.assign({}, bucket, { days: days.map((d, i) => held.has(i) || !d.locked ? d : Object.assign({}, d, { locked: null })) }));
     let out = run();
