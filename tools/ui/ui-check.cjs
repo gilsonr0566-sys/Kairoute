@@ -59,7 +59,9 @@ function repeats(text) {
       const clk = m => p.evaluate(m => window.__kairouteClock.of(m), m);
       const dom = await p.evaluate(() => ({
         cd: (document.getElementById('cdBig') || {}).textContent || '', fact: (document.querySelector('.factline') || {}).innerText || '',
-        free: (() => { const f = document.querySelector('.tl.freetime'); return f ? f.innerText : ''; })(), freeN: document.querySelectorAll('.tl.freetime').length,
+        // The day's own free time (its time left) is the one row that isn't a wait before a meal (R-13 makes those).
+        free: (() => { const f = document.querySelector('.tl.freetime:not(.mealwait)'); return f ? f.innerText : ''; })(), freeN: document.querySelectorAll('.tl.freetime:not(.mealwait)').length,
+        frees: [...document.querySelectorAll('.tl.freetime')].map(f => f.innerText),
         endBy: (() => { const e = [...document.querySelectorAll('.timeline .tl.last .time')].pop(); return e ? e.innerText : ''; })(),
         hours: (document.querySelector('.daysum > div:first-child') || {}).innerText || '',
         tzWarn: !!document.querySelector('.tzline.warn, .banner.warn .tzline'), tz: (document.querySelector('.tzline') || {}).innerText || '',
@@ -90,7 +92,9 @@ function repeats(text) {
       if (dom.freeN) { ok(`free time = the day's time left (${dn})`, new RegExp('Free time: ' + (await p.evaluate(m => { const d = Math.round(m); return d < 60 ? d + ' min' : Math.floor(d / 60) + ' h' + (d % 60 ? ' ' + d % 60 + ' min' : ''); }, F.left)).replace(/ /g, '\\s')).test(dom.free), `free time row "${dom.free.replace(/\n/g, ' ')}" vs ${F.left} min left`);
         ok(`free time ends at the leave-by time (${dn})`, dom.free.includes(await clk(F.leaveBy)), `free row "${dom.free.replace(/\n/g, ' ')}" lacks ${await clk(F.leaveBy)}`);
         ok(`back by the day's back-by time after free time (${dn})`, dom.endBy.includes(await clk(F.endBy)), `end row "${dom.endBy}" vs ${await clk(F.endBy)}`); }
-      ok(`only one free time row (${dn})`, dom.freeN <= 1, `${dom.freeN} free time rows`);
+      ok(`only one free time row for the day's time left (${dn})`, dom.freeN <= 1, `${dom.freeN} free time rows`);
+      // R-47: on a ship, train or flight day EVERY free-time row (the day's own and each wait before a meal) names the leave-by.
+      if (F.fixed) { const lb = await clk(F.leaveBy); for (const f of dom.frees) ok(`every free-time row names the leave-by (${dn})`, f.includes(lb), `free row "${f.replace(/\n/g, ' ')}" lacks the day's leave-by ${lb}`); }
       // 3. The time zone is quiet grey text, never a warning.
       ok(`time zone note is quiet (${dn})`, !dom.tzWarn, `time zone note styled as a warning: "${dom.tz}"`);
       // 4. Plan first: notes start folded unless one needs a decision; on a phone the first stop is on the first screen.
