@@ -1,0 +1,11 @@
+name: Live version look (one-off, not a test)
+on:
+  push:
+    branches: ["claude/project-thread-2jvaev"]
+    paths: [".github/workflows/live-version-look.yml"]
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in 1 2 3 4 5 6; do v=$(curl -s "https://gilsonr0566-sys.github.io/Kairoute-Beta2/version.txt?x=$RANDOM"); p=$(curl -s "https://gilsonr0566-sys.github.io/Kairoute-Beta2/?x=$RANDOM" | grep -o 'var B="[^"]*"' | head -1); echo "version.txt=$v page=$p"; [ "$v" = "b0390605-1796434862" ] && echo "$p" | grep -q b0390605-1796434862 && echo LIVE-OK && exit 0; sleep 30; done; exit 1
