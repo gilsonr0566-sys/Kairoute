@@ -7720,7 +7720,7 @@ function renderTour(d) {
   // train and flight days (the same one as on the Day plan), and the two small tools. Follow me sits just below.
   const head = `<div class="tourhead"><div class="tourwhere"><div class="eyebrow">Tour · ${esc(dayName(d))} · ${esc(fmtDate(d.date))}</div>
       <div class="tourbar"><i style="width:${pct}%"></i></div><div class="lede small">Step ${T.i + 1} of ${steps.length} · planned for ${fmt(st.time)}</div></div>
-    ${countdownCard(d, plan)}${headActs([followBtn(), gtBtnHTML(), camBtnHTML(), `<button class="btn ghost small" data-act="tourexit">Exit tour</button>`])}</div>${followBar()}${groupBar()}`;
+    ${countdownCard(d, plan)}${headActs([gtBtnHTML(), camBtnHTML(), `<button class="btn ghost small" data-act="tourexit">Exit tour</button>`])}</div>${followBar()}${groupBar()}`;
   let body = "";
   if (T.phase === "walk" && st.type !== "start") {
     const nm = stepName(st);
@@ -7872,15 +7872,13 @@ function tourPart(auto) {
   stopAudio(); T.part = (T.part || 0) + 1; save(); render(); if (!auto) toTop();
   const x = pp[T.part]; if (quietHold(st.place)) return; speakText("part:" + st.place.id + ":" + x.k, partSpeech(st.place, x.k, false));
 }
-// Follow me is a tool in the tour's head (simpler pages, Dec 4: its own row only explained the button). The row under the
-// head shows only when there is something to say: the distance while it follows you, or why it can't.
-function followBtn() {
-  const on = geoState === "on" || geoState === "asking";
-  return `<button class="btn ${on ? "" : "ghost"} small" data-act="follow" aria-pressed="${on}" title="Starts each story by itself when you arrive">📍 Follow me: ${on ? "On" : "Off"}</button>`;
-}
+// Follow me keeps its own row under the tour's head, always there, so its message (asking, no signal, the distance) never
+// makes a row appear while the traveler is reading (rule R-28). Dec 5: with Follow me moved into the head, the release
+// gate's every-button walk saw the Tour jump under the finger after "Hear what's next"; the row is back as before.
 function followBar() {
-  if (geoState !== "on" && !geoMsg) return "";
-  return `<div class="follow"><span class="lede">${geoState === "on" ? `The story starts by itself when you arrive. <b id="geoDist"></b>` : esc(geoMsg)}</span></div>`;
+  const on = geoState === "on" || geoState === "asking";
+  return `<div class="follow"><button class="btn ${on ? "" : "ghost"} small" data-act="follow" aria-pressed="${on}">📍 Follow me: ${on ? "On" : "Off"}</button>
+    <span class="lede">${geoState === "on" ? `The story starts by itself when you arrive. <b id="geoDist"></b>` : esc(geoMsg || "Turn on to start each story automatically when you arrive.")}</span></div>`;
 }
 function startTourTimer() { if (tourTimer) clearInterval(tourTimer); tickTour(); tourTimer = setInterval(tickTour, 15000); }
 function renderGuideOnly() { if (view === "guide" || view === "tour") { redrawStill(); } }

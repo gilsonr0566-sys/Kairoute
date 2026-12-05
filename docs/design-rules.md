@@ -22,7 +22,7 @@ on every page, at tablet and phone sizes in both orientations, before anything i
 - **Simpler pages** (Richard, Dec 4: "a lot to take in on the pages"). The Day plan's glance strip shows the day's hours,
   sights and walking; when the last stop ends is the timeline's own last row, so the strip says it only as "back on board"
   on a ship day without a countdown. A visit's places sit side by side under its stop on the Day plan (the Guide keeps the
-  full list). The tour's Follow me is a head tool; its row shows only while it follows you or can't. On phones the
+  full list). The tour's Follow me keeps its own row, always there, so its messages never push the page (R-28). On phones the
   countdown and the main action share one row. A head with a countdown and several tools takes a second row rather than
   squeezing the day's name. Never trimmed: the countdown, the "Official all aboard" line, "not confirmed" notes and the
   one-time "Getting back on time is up to you" notice.

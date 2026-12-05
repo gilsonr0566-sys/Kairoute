@@ -24,3 +24,5 @@ One line per commit: the start of its sha (8 or more characters), the rule(s), a
 | d69bcd96 | R-15 | Universities still teaching and rail lines are no stops; guide-listed places filed as businesses stay (app part went in with the probe commit) |
 | 283cd94f | R-15 | Same rule: helper kinds for schools and rail lines, sight checks and planted bugs |
 | 4b27b873 | R-14 | Progress score (PR 269, squash merge): its commits named no rule; its one app change is official opening hours for 30 more planned sights (stops never planned while shut) |
+| 7ba2559f | R-17, R-28 | Simpler pages (PR 273, squash merge): the screen says each thing once and fits (strip tile, parts side by side, heads that wrap); its commits named no rule |
+| e3ee8f35 | R-47 | Every free-time row on a ship, train or flight day names the leave-by (PR 274, squash merge): the rule is named in the subject line, not in the "Rule: R-xx" form |
