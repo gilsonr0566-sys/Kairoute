@@ -110,16 +110,19 @@ const PLANTS = [
   ['the app never sends the heart to the planner', [['function lockForEngine(d, city) {', 'function lockForEngine(d, city) { return null;']]],
   ['a locked day not held when new data comes', [['if (!drift.length) break; drift.forEach(i => held.add(i)); out = run();', 'break;']]],
   ['a locked day takes new sights', [['const fitPool = d.pinned ? pool.filter(s => d.only.map(String).includes(String(s.id))) : pool;', 'const fitPool = pool;'], ['only: p.picks.slice(), order:', 'only: null, order:']]],
+  // Dec 4 gate: a day locked with no stops (an arrival day) was never sent as locked, so new guide data gave it a chapel.
+  ['a day locked empty is not held', [['  return { picks: picks.slice(), order:', '  if (!picks.length) return null; return { picks: picks.slice(), order:']], true],
+  ['the planner reads a lock with no stops as no lock', [['const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;', 'const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;'], ['lockOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;', 'lockOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;']], true],
   ['a time change not said', [['function lockWhyNow(d, city) {', 'function lockWhyNow(d, city) { return "";']]],
 ];
 (async () => {
   const real = await runAll(FILE);
   for (const m of real.bad) console.log('FAIL ' + m);
   let blind = 0; const html = fs.readFileSync(FILE, 'utf8');
-  const one = async ([name, edits]) => {
+  const one = async ([name, edits, full]) => {
     let h = html; for (const [want, to] of edits) { if (!h.includes(want)) return `FAIL the planted copy "${name}" could not be made: the code it changes is gone ("${want.slice(0, 60)}")`; h = h.split(want).join(to); }
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'heart-plant-')), f = path.join(dir, 'index.html'); fs.writeFileSync(f, h);
-    const r = await runAll(f, [PHONE], { quick: true }); fs.rmSync(dir, { recursive: true, force: true });
+    const r = await runAll(f, [PHONE], { quick: !full }); fs.rmSync(dir, { recursive: true, force: true });
     return `planted (${name}): ${r.bad.length} finding(s)${r.bad.length ? '' : ' - BLIND'}${r.bad.length ? ' e.g. ' + r.bad[0].slice(0, 160) : ''}`;
   };
   if (!process.env.NO_PLANTS) for (let i = 0; i < PLANTS.length; i += 2) for (const line of await Promise.all(PLANTS.slice(i, i + 2).map(one))) { console.log(line); if (/BLIND$|^FAIL/.test(line)) blind++; }
