@@ -914,7 +914,7 @@ function switchRide(key, val, force) {
     // choice would do nothing (and vanish from the menu), so the plan keeps the ride it had and says so.
     // A ride the traveler picks is kept as their choice. If today's plan then doesn't make that ride (the day goes
     // another way round), the choice stays saved for it and the app says so plainly; it is never quietly refused.
-    if (!lost.length && !(used && used.leg.choice === val)) rideNotice = { key, text: used ? `${esc(label(val))} isn't planned for this ride${used.leg.swapWhy ? ": " + esc(used.leg.swapWhy.replace(/\s*,?\s*so this ride is planned by taxi[^.]*\./i, ".")) : "."} The plan uses ${esc(label(used.leg.choice))}. Your choice is saved and used whenever it can be.` : `Saved: ${esc(label(val))} for this ride. Today's plan now goes another way round and doesn't make this ride.` };
+    if (!lost.length && !(used && used.leg.choice === val)) rideNotice = { key, text: used ? `You picked ${esc(label(val))}. ${used.leg.swapWhy ? esc(used.leg.swapWhy) : `The plan uses ${esc(label(used.leg.choice))} for this ride.`}` : `Saved: ${esc(label(val))} for this ride. Today's plan now goes another way round and doesn't make this ride.` };
     else if (lost.length && !force) { back(); const a = choice(val), b = choice(nowId), more = a && b ? a.min - b.min : 0;
       rideNotice = { key, force: val, text: `${esc(label(val))} takes ${a ? dur(a.min) : "longer"}${more > 0 ? `, ${dur(more)} longer than ${esc(label(nowId))}` : ""}. With it, ${esc(lost.join(" and "))} wouldn't fit before ${d.type === "port" ? "the ship" : "the day ends"}, so the plan keeps ${esc(label(nowId))} and every stop.`, forceText: `Take ${label(val)} and leave out ${lost.join(" and ")}` }; }
     else rideNotice = lost.length ? { key, undo: was === undefined ? "" : was, text: `You chose ${esc(label(val))}: ${esc(lost.join(" and "))} ${lost.length > 1 ? "are" : "is"} left out today.` } : null; }
@@ -989,7 +989,9 @@ function rideDetail(leg, start, endBy) {
   const chip = c => `${esc(c.label)} · ${c.est ? "about " : ""}${dur(c.min)}${c.fare ? " · " + esc(c.fare) : ""}`;
   const pick = !leg.choices ? "" : leg.choices.length > 1 ? `<div class="ridechips" role="group" aria-label="How to go">${leg.choices.map(c => `<button type="button" class="ridechip k-${c.kind}${c.id === leg.choice ? " on" : ""}" aria-pressed="${c.id === leg.choice}" data-ridekey="${esc(leg.key)}" data-rideval="${esc(c.id)}">${chip(c)}</button>`).join("")}</div>`
     : `<div class="ridechips"><span class="ridechip k-${leg.choices[0].kind} on">${chip(leg.choices[0])}</span></div>`;
-  return `${how || fall ? `<span class="sub ridesub">${how}${fall}</span>` : ""}${rideExtra(leg)}${note}${pick}`;
+  // R-48: one message per ride. When the notice says why the pick isn't planned, the ride's note doesn't say it again.
+  const own = note && leg.swapWhy && leg.note ? Object.assign({}, leg, { note: String(leg.note).replace(leg.swapWhy, "").trim() }) : leg;
+  return `${how || fall ? `<span class="sub ridesub">${how}${fall}</span>` : ""}${rideExtra(own)}${note}${pick}`;
 }
 // One option for each way of going (the Athens airport ride came back as three metro rows): the quickest of each
 // mode, or one with fewer changes that is at most 10 min slower, or the one the traveler chose.

@@ -596,7 +596,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
         const l = q.items.find(x => x.t === 'ride' && x.lost); if (l) { lostN++; if (lostN <= 3) ok(false, `${f} day ${i + 1}: picking ${o.how} on one ride made another say "${l.lost} not known"`); }
         // and the way picked is the way planned (Nov 19: the train picked was planned as a taxi, with no word why)
         const same = q.items.find(x => x.t === 'ride' && x.from && x.to && E.pairKey(x.from, x.to) === E.pairKey(r.from, r.to));
-        if (sameSet && same && same.choice !== o.id && !same.lost && !/isn't planned on a day with a time to be back|shows no departure near|aren't known yet|couldn't be read yet/.test(same.note || '')) { notTaken++; if (notTaken <= 3) ok(false, `${f} day ${i + 1}: picked ${o.how}, the plan took ${same.how}`); } } }); }
+        if (sameSet && same && same.choice !== o.id && !same.lost && !/isn't planned on a day with a time to be back|is confirmed near/.test(same.note || '')) { notTaken++; if (notTaken <= 3) ok(false, `${f} day ${i + 1}: picked ${o.how}, the plan took ${same.how}`); } } }); }
   ok(tried > 30 && !moved && !lostN && !notTaken, `a ride choice is the way planned, never moves the stops or turns into "not known" (${tried} choices tried)`); }
 // The ride home from Acrocorinth by train, picked: the stops stay, the train is the ride home, nothing says "no train".
 { const s = JSON.parse(fs.readFileSync(path.join(dir, 'corinth-day.json'))), i = 3, hotel = { lat: 37.9725, lng: 23.73 }, acro = s.cities.athens.farther.find(x => x.id === 'acrocorinth-far');
@@ -1122,7 +1122,7 @@ ok(E.readable('Café Ñandú') && E.readable("Joe's Bar & Grill") && !E.readable
     const vv = tw.estimate(v1, v2); ok(!(vv.options || [vv]).some(o => o.kind === 'taxi'), `two stops far from any road within a walk: no taxi (got ${JSON.stringify((vv.options || [vv]).map(o => o.kind + o.min))})`);
     const plain = E.makeTravel({ walk: 'low' }, {}).estimate({ lat: 45.434, lng: 12.338 }, { lat: 45.48, lng: 12.36 }), vr = E.makeTravel({ walk: 'low' }, {}).estimate(v1, { lat: 45.48, lng: 12.36 });
     const tx = (vr.options || [vr]).find(o => o.kind === 'taxi'), tp = (plain.options || [plain]).find(o => o.kind === 'taxi');
-    ok(tx && tp && tx.min > tp.min + 10 && /Walk to the road/.test(tx.how), `a taxi from a stop far from the road starts at the road, the walk to it counted (got ${tx && tx.how} ${tx && tx.min} vs ${tp && tp.min})`);
+    ok(tx && tp && tx.min > tp.min + 10 && /^Taxi, after a \d+-min walk to the road$/.test(tx.how), `a taxi from a stop far from the road starts at the road, the walk to it counted (got ${tx && tx.how} ${tx && tx.min} vs ${tp && tp.min})`);
     void road; }
   // Nov 22 outside test: the boat to an island off an old town was planned from the cruise pier 4 km away ("Off the ship",
   // then "Boat 35 min"). The map's ferry routes say which pier sails to the island: the boat leaves from there, with a
@@ -1327,7 +1327,7 @@ ok(E.readable('Café Ñandú') && E.readable("Joe's Bar & Grill") && !E.readable
   const D = ts => ts.map(t => ({ t, lead: 5, dur: 171 }));
   const late = E.walkDay([S], win, mk(D([1038, 1068, 1098])), null), soon = E.walkDay([S], win, mk(D([410, 470, 530])), null);
   const r1 = late.items.find(x => x.t === 'ride'), r2 = soon.items.find(x => x.t === 'ride');
-  ok(r1.kind === 'taxi' && /no departure near/.test(r1.note || '') && r2.kind === 'bus', `a line with no departure near the time is planned by taxi, said; one leaving soon is kept (${r1.kind} / ${r2.kind})`);
+  ok(r1.kind === 'taxi' && /^Planned by taxi: no bus is confirmed near \d+:\d\d [ap]m/.test(r1.note || '') && r1.noConfirm === 'none' && r2.kind === 'bus', `a line with no departure near the time is planned by taxi, said; one leaving soon is kept (${r1.kind} / ${r2.kind})`);
   // Re-check 4: the departures are a sample. A train known by its own number (one or two departures), a time before the
   // first search's hour with a departure soon after it, or no later departure in the sample never drop the line.
   const early = E.walkDay([S], Object.assign({}, win, { start: 450 }), mk(D([511])), null), none = E.walkDay([S], Object.assign({}, win, { start: 900 }), mk(D([500, 560, 620])), null);
@@ -1342,13 +1342,13 @@ ok(E.readable('Café Ñandú') && E.readable("Joe's Bar & Grill") && !E.readable
   // Nov 22 live probe: departures known only until 9:53 am for a way back at 3:59 pm were said as "no departure near
   // 3:59 pm". Times that don't reach the hour are said as not known yet (still the taxi).
   { const bShort = E.walkDay([], winB(959), mk(D([372, 450, 593])), null), r = bShort.items.filter(x => x.t === 'ride').pop() || {};
-    ok(r.kind === 'taxi' && /only reach \d+:\d\d am; the times near \d+:\d\d pm aren't known yet/.test(r.note || '') && !/shows no departure/.test(r.note || ''), `times that don't reach the hour are said as not known, not as no departure (${r.kind}: ${r.note})`);
-    const r2 = bFar.items.filter(x => x.t === 'ride').pop() || {}; ok(/shows no departure near/.test(r2.note || ''), `a known gap is still said as no departure (${r2.note})`);
+    ok(r.kind === 'taxi' && r.noConfirm === 'short' && /^Planned by taxi: no bus is confirmed near \d+:\d\d pm\.$/.test(r.note || ''), `times that don't reach the hour: one short sentence, never the search's state (${r.kind}: ${r.note})`);
+    const r2 = bFar.items.filter(x => x.t === 'ride').pop() || {}; ok(/^Planned by taxi: no bus is confirmed near \d+:\d\d [ap]m \(the next one known leaves about \d+:\d\d [ap]m\)\.$/.test(r2.note || ''), `a timetable with nothing near names the next one it shows (${r2.note})`);
     // Nov 22 live check: an answer the helper marked incomplete (hours it couldn't read) said "FR 8606 shows no departure
     // near 4:23 pm". Said as not read yet, still the taxi.
     const mkP = deps => (a, b) => { const l = mk(deps)(a, b); l.ans = Object.assign({}, l.ans, { partial: true }); return l; };
     const bPart = E.walkDay([], winB(884), mkP(D([700, 840, 1080])), null), r3 = bPart.items.filter(x => x.t === 'ride').pop() || {};
-    ok(r3.kind === 'taxi' && /couldn't be read yet/.test(r3.note || '') && !/shows no departure/.test(r3.note || ''), `an incomplete answer's gap is said as not read yet (${r3.kind}: ${r3.note})`); }
+    ok(r3.kind === 'taxi' && r3.noConfirm === 'partial' && /^Planned by taxi: no bus is confirmed near \d+:\d\d pm\.$/.test(r3.note || ''), `an incomplete answer: the same short sentence, no next time named (${r3.kind}: ${r3.note})`); }
   // The departures of every answer of the kind count together (a train known by its own number shows once).
   const two = E.makeTravel({ walk: 'medium' }, null, null, null, (a, b) => [{ id: 'rail|A', min: 75, label: 'Train A', mode: 'rail', steps: ['A'], deps: [{ t: 1231 }] }, { id: 'rail|B', min: 80, label: 'Train B', mode: 'rail', steps: ['B'], deps: [{ t: 515 }, { t: 600 }] }], null).estimate({ lat: 41.9, lng: 12.5 }, { lat: 42.09, lng: 11.79 });
   const lt = ((two.options || [two]).find(x => x.kind === 'train') || two).leaveTimes || two.leaveTimes;

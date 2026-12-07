@@ -350,7 +350,7 @@
           const gap = p => Math.max(0, +p.roadGap || 0) / 1000, ga = gap(a), gb = gap(b);
           if (!(ga && gb && d <= WALK_EITHER)) {
             const gw = k => k ? Math.max(2, Math.round(k * 1.3 / speed * 60)) : 0, walkTo = gw(ga) + gw(gb);
-            opts.push(Object.assign({ id: "taxi", kind: "taxi", how: walkTo ? "Walk to the road, then taxi" : "Taxi or car", min: Math.max(r.min, said) + walkTo, km: r.km, steps: walkTo ? [(ga ? "Walk about " + gw(ga) + " min to the nearest road a car can reach" : "") + (ga && gb ? "; " : "") + (gb ? "the taxi stops about " + gw(gb) + " min walk away" : "")] : [], source: said > r.min ? "guide" : (pinned && pinned.road) || r.routed ? "roads" : "estimate" }, walkTo ? { roadWalk: walkTo } : {}));
+            opts.push(Object.assign({ id: "taxi", kind: "taxi", how: walkTo ? E.roadTaxiHow(gw(ga), gw(gb)) : "Taxi or car", min: Math.max(r.min, said) + walkTo, km: r.km, steps: walkTo ? [(ga ? "Walk about " + gw(ga) + " min to the nearest road a car can reach" : "") + (ga && gb ? "; " : "") + (gb ? "the taxi stops about " + gw(gb) + " min walk away" : "")] : [], source: said > r.min ? "guide" : (pinned && pinned.road) || r.routed ? "roads" : "estimate" }, walkTo ? { roadWalk: walkTo } : {}));
           }
         }
         // Nothing else reaches it (two stops far from any road, farther apart than a walk): the walk is offered, on its time.
@@ -486,6 +486,18 @@
   E.lastLeave = leg => { const ts = leaveTimesOf(leg); return ts.length ? ts[ts.length - 1] : null; };
   E.nextLeave = (leg, at) => { const nx = leaveTimesOf(leg).find(t => t >= at); return nx == null ? null : nx; };
   E.nextDepAfter = (leg, at) => { const a = leg && leg.ans, nx = leaveTimesOf(leg).find(t => t >= at); return nx == null ? null : nx + ((a && a.access && a.access.min) || 0); };
+  // R-48: why a timetabled ride isn't planned at the time it is needed, in one short sentence (at most 20 words) the
+  // traveler can act on. True in every case (a gap in the times found, hours the search couldn't read, times that stop
+  // earlier in the day, or a timetable with nothing near): no departure is confirmed near that time. A next departure
+  // is named only when the timetable shows one (nx). Never the search's own state ("found so far", "aren't known yet").
+  const LINE_WORD = { train: "train", metro: "metro", tram: "tram", bus: "bus", ferry: "boat", funicular: "funicular" };
+  E.noConfirmWhy = (leg, at, taxi, nx) => { const w = LINE_WORD[leg && leg.kind] || "departure", near = "no " + w + " is confirmed near " + E.clock(at);
+    return taxi ? "Planned by taxi: " + near + (nx != null ? " (the next one known leaves about " + E.clock(nx) + ")" : "") + "."
+      : near[0].toUpperCase() + near.slice(1) + ": check at the station before you go."; };
+  // R-48: a taxi that can't reach the door is named as a taxi first, with the walk where it really is (Dec 7, Richard's
+  // ship day: "Walk to the road, then taxi" on the ride back to the ship read as walking back).
+  E.roadTaxiHow = (wa, wb) => wa && wb ? "Taxi, with a walk of about " + wa + " min to the road and " + wb + " min at the end"
+    : wa ? "Taxi, after a " + wa + "-min walk to the road" : "Taxi, then a " + wb + "-min walk";
   E.legAs = (leg, o, why) => { const out = Object.assign({}, leg, { mode: E.modeOfKind(o.kind), kind: o.kind, how: o.how, min: o.min, steps: o.steps || [], choice: o.id, source: o.source },
       why ? { note: (leg.note ? leg.note + " " : "") + why, swapWhy: why } : {});
     ["ans", "leaveTimes", "transitMode", "parts", "first", "pinned", "slack", "cross", "timetable", "isle"].forEach(k => delete out[k]); if (o.slack) out.slack = o.slack; if (o.ans) out.ans = o.ans; return out; };
@@ -493,7 +505,7 @@
   E.rideItem = (leg, extra) => { const o = { t: "ride", mode: leg.mode, kind: leg.kind || (leg.mode === "walk" ? "walk" : "taxi"), min: leg.min, km: Math.round((leg.km || 0) * 100) / 100 };
     if (leg.how && (leg.mode !== "walk" || leg.pierName)) o.how = leg.how; if (leg.options) o.options = leg.options; if (leg.transitMode) o.transitMode = leg.transitMode;
     if (leg.choice) o.choice = leg.choice; if (leg.steps && leg.steps.length) o.steps = leg.steps; if (leg.ans) o.ans = leg.ans; if (leg.note) o.note = leg.note;
-    if (leg.lost) o.lost = leg.lost; if (leg.source) o.source = leg.source; if (leg.guess) o.guess = true; if (leg.slack) o.slack = leg.slack; if (leg.pierName) o.pierName = leg.pierName;
+    if (leg.lost) o.lost = leg.lost; if (leg.noConfirm) o.noConfirm = leg.noConfirm; if (leg.source) o.source = leg.source; if (leg.guess) o.guess = true; if (leg.slack) o.slack = leg.slack; if (leg.pierName) o.pierName = leg.pierName;
     if (leg.isle) o.isle = leg.isle; if (leg.unsure) o.unsure = leg.unsure; if (leg.mine) o.mine = true; if (leg.ownBoat) o.ownBoat = leg.ownBoat; if (leg.kind === "ferry" && leg.pier) o.pier = leg.pier;
     return extra ? Object.assign(o, extra) : o; };
 })(KEngine);

@@ -109,6 +109,18 @@ function rules(text, info = {}) {
   // A tender day goes back by tender too (Nov 24, outside test round 7b a14 idx 2: "Taxi or car 27 min ... Back at the
   // ship" after a day that began "Tender ashore"): the day's end names the tender, never a ride straight to the ship.
   if (/\nS\nTender ashore\b/.test(raw)) { const e = P.rows.filter(r => r.key === 'E').pop(); if (e && !/tender/i.test(e.name + ' ' + (e.notes || []).join(' '))) add('S1', 'tender both ways', `the day starts by tender but ends "${e.name}"`); }
+  // R-48 (Dec 7, Richard's ship day, "Omg, really"): a ride says one plain reason the traveler can act on, never the
+  // search's own state ("the times found so far only reach 9:50 am ... aren't known yet ... until they are") or a second
+  // box that says it again ("isn't planned for this ride ... saved and used whenever it can be"); and on the way back to a
+  // ship, train or plane it offers no way that, leaving at the LEAVE BY, lands after the back-by (a 1 h 53 min train
+  // beside the 1 h 7 min taxi, tapped, then refused).
+  { const SAYS = /found so far|aren't known yet|until they are|couldn't be read yet|isn't planned for this ride|saved and used whenever|likely missing from the timetable/i;
+    P.rides.forEach(r => { const m = SAYS.exec(r.notes.join(' ')); if (m) add('S2', 'ride says one plain reason', `${r.head}: "${m[0]}"`); });
+    const e = P.rows.filter(r => r.key === 'E').pop(), last = P.rides[P.rides.length - 1], by = P.backBy;
+    // Timed from when the plan leaves for it (as the app's own offer is), so a way a little slower than the one planned,
+    // still in time, stays a fair choice.
+    const lv = last && last.from && last.from !== e && last.from.leave != null ? last.from.leave : null;
+    if (lv != null && by != null && e) last.choices.forEach(c => { if (lv + c.min > by + 1) add('S2', 'only ways back in time offered', `${c.txt}: leaving at ${clock(lv)} it lands at ${clock(lv + c.min)}, after the back-by ${clock(by)}`); }); }
   if (P.leaveBy != null) { const m = KScreenAdvice.exec(raw); if (m) add('S2', 'one time to head back', `"${m[0].trim()}" beside the plan's own LEAVE BY ${clock(P.leaveBy)}`); }
   // "Which airport" with only terminals of one airport to choose from is a terminal question (tester round 7a).
   { const m = /Which airport [^?]*\? There is more than one here \(([^)]*)\)/.exec(raw);
