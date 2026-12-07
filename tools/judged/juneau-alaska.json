@@ -67,5 +67,19 @@
    "name": "Mendenhall Glacier",
    "why": "The glacier is the sight most Juneau visitors come for, and the app's list for the city doesn't have it."
   }
+ ],
+ "visit": [
+  {
+   "at": "nicholas",
+   "lo": 15,
+   "hi": 25,
+   "why": "A tiny historic church."
+  },
+  {
+   "at": "tram",
+   "lo": 60,
+   "hi": 120,
+   "why": "The tram ride, summit trails and views."
+  }
  ]
 }

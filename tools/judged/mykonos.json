@@ -34,6 +34,27 @@
    ],
    "lat": 37.4455,
    "lng": 25.327
+  },
+  "archaeological-museum-of-mykonos": {
+   "names": [
+    "Archaeological Museum of Mykonos"
+   ],
+   "lat": 37.45,
+   "lng": 25.32972
+  },
+  "aegean-maritime-museum": {
+   "names": [
+    "Aegean Maritime Museum"
+   ],
+   "lat": 37.4453,
+   "lng": 25.3284
+  },
+  "house-of-lena": {
+   "names": [
+    "House of Lena"
+   ],
+   "lat": 37.4453,
+   "lng": 25.32851
   }
  },
  "together": [
@@ -57,6 +78,42 @@
   {
    "at": "chora",
    "why": "The lanes of the old town are the heart of a visit to Mykonos."
+  },
+  {
+   "at": "windmills",
+   "why": "The windmills are the island's emblem, a short photo stop seen from outside."
+  }
+ ],
+ "visit": [
+  {
+   "at": "chora",
+   "lo": 60,
+   "hi": 120,
+   "why": "Wandering the whitewashed lanes is the essential Mykonos experience."
+  },
+  {
+   "at": "windmills",
+   "lo": 10,
+   "hi": 20,
+   "why": "The windmills are the island's emblem, a short photo stop seen from outside."
+  },
+  {
+   "at": "archaeological-museum-of-mykonos",
+   "lo": 30,
+   "hi": 45,
+   "why": "A small museum of a few rooms."
+  },
+  {
+   "at": "aegean-maritime-museum",
+   "lo": 20,
+   "hi": 40,
+   "why": "A small house museum."
+  },
+  {
+   "at": "house-of-lena",
+   "lo": 15,
+   "hi": 25,
+   "why": "A tiny period house seen in a quick walk through."
   }
  ]
 }

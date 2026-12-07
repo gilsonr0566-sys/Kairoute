@@ -48,6 +48,34 @@
    ],
    "lat": 50.9012,
    "lng": -1.4055
+  },
+  "netley-castle": {
+   "names": [
+    "Netley Castle"
+   ],
+   "lat": 50.8773,
+   "lng": -1.35981
+  },
+  "solent-sky": {
+   "names": [
+    "Solent Sky"
+   ],
+   "lat": 50.8979,
+   "lng": -1.3922
+  },
+  "john-hansard-gallery": {
+   "names": [
+    "John Hansard Gallery"
+   ],
+   "lat": 50.90793,
+   "lng": -1.40416
+  },
+  "portsmouth": {
+   "names": [
+    "Portsmouth"
+   ],
+   "lat": 50.793,
+   "lng": -1.0916
   }
  },
  "together": [
@@ -71,6 +99,54 @@
   {
    "at": "carnival",
    "why": "A cruise company's office, not open to visitors."
+  },
+  {
+   "at": "netley-castle",
+   "why": "Private residences."
+  }
+ ],
+ "visit": [
+  {
+   "at": "bargate",
+   "lo": 10,
+   "hi": 20,
+   "why": "A medieval gatehouse seen from outside."
+  },
+  {
+   "at": "tudor",
+   "lo": 45,
+   "hi": 75,
+   "why": "House, cellars and garden."
+  },
+  {
+   "at": "castle",
+   "lo": 10,
+   "hi": 20,
+   "why": "Only fragments of wall survive."
+  },
+  {
+   "at": "seacity",
+   "lo": 75,
+   "hi": 120,
+   "why": "The Titanic story."
+  },
+  {
+   "at": "solent-sky",
+   "lo": 45,
+   "hi": 75,
+   "why": "The aircraft hall."
+  },
+  {
+   "at": "john-hansard-gallery",
+   "lo": 30,
+   "hi": 60,
+   "why": "A compact gallery."
+  },
+  {
+   "at": "portsmouth",
+   "lo": 240,
+   "hi": 360,
+   "why": "The Historic Dockyard fills most of a day."
   }
  ]
 }

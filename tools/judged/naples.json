@@ -110,6 +110,97 @@
    ],
    "lat": 40.85127,
    "lng": 14.25671
+  },
+  "pompeii": {
+   "names": [
+    "Pompeii"
+   ],
+   "lat": 40.7489,
+   "lng": 14.4848
+  },
+  "certosa-di-san-martino": {
+   "names": [
+    "Certosa di San Martino"
+   ],
+   "lat": 40.84333,
+   "lng": 14.24124
+  },
+  "castel-capuano": {
+   "names": [
+    "Castel Capuano"
+   ],
+   "lat": 40.85327,
+   "lng": 14.26416
+  },
+  "historic-centre-of-naples": {
+   "names": [
+    "Historic Centre of Naples"
+   ],
+   "lat": 40.85139,
+   "lng": 14.26278
+  },
+  "san-francesco-di-paola-church": {
+   "names": [
+    "San Francesco di Paola Church"
+   ],
+   "lat": 40.8353,
+   "lng": 14.2475
+  },
+  "museo-nazionale-della-ceramica-duca-di-m": {
+   "names": [
+    "Museo Nazionale della Ceramica Duca di Martina"
+   ],
+   "lat": 40.8394,
+   "lng": 14.23005
+  },
+  "palace-of-capodimonte": {
+   "names": [
+    "Palace of Capodimonte"
+   ],
+   "lat": 40.86701,
+   "lng": 14.25053
+  },
+  "virgiliano-park": {
+   "names": [
+    "Virgiliano Park"
+   ],
+   "lat": 40.83008,
+   "lng": 14.21772
+  },
+  "stazione-zoologica-anton-dohrn": {
+   "names": [
+    "Stazione Zoologica Anton Dohrn"
+   ],
+   "lat": 40.8327,
+   "lng": 14.23577
+  },
+  "palace-of-sangro-of-casacalenda-naples": {
+   "names": [
+    "Palace of Sangro of Casacalenda, Naples"
+   ],
+   "lat": 40.84823,
+   "lng": 14.25502
+  },
+  "sant-anna-di-palazzo-church": {
+   "names": [
+    "Sant'Anna di Palazzo Church"
+   ],
+   "lat": 40.83837,
+   "lng": 14.24601
+  },
+  "pan-museum": {
+   "names": [
+    "PAN Museum"
+   ],
+   "lat": 40.8368,
+   "lng": 14.2369
+  },
+  "filangieri-civic-museum": {
+   "names": [
+    "Filangieri Civic Museum"
+   ],
+   "lat": 40.84901,
+   "lng": 14.2607
   }
  },
  "parts": [
@@ -171,6 +262,98 @@
   {
    "at": "sansevero",
    "why": "The Veiled Christ is the city's most famous sculpture."
+  },
+  {
+   "at": "spacca",
+   "why": "The old streets of the historic center are the heart of any first visit to Naples."
+  },
+  {
+   "at": "pompeii",
+   "why": "Pompeii is the top reason first-time visitors come to the Naples area."
+  }
+ ],
+ "visit": [
+  {
+   "at": "spacca",
+   "lo": 60,
+   "hi": 120,
+   "why": "The old streets of the historic center are the heart of any first visit to Naples."
+  },
+  {
+   "at": "pompeii",
+   "lo": 150,
+   "hi": 240,
+   "why": "Pompeii is the top reason first-time visitors come to the Naples area."
+  },
+  {
+   "at": "ovo",
+   "lo": 20,
+   "hi": 40,
+   "why": "Mostly a walk around the ramparts for the bay view."
+  },
+  {
+   "at": "certosa-di-san-martino",
+   "lo": 60,
+   "hi": 90,
+   "why": "A large monastery museum with cloisters and terraces."
+  },
+  {
+   "at": "san-francesco-di-paola-church",
+   "lo": 10,
+   "hi": 20,
+   "why": "A quick step inside from the square."
+  },
+  {
+   "at": "museo-nazionale-della-ceramica-duca-di-m",
+   "lo": 45,
+   "hi": 75,
+   "why": "A specialist ceramics collection seen quickly."
+  },
+  {
+   "at": "virgiliano-park",
+   "lo": 30,
+   "hi": 45,
+   "why": "A hilltop park with bay views; a short stroll covers it."
+  },
+  {
+   "at": "stazione-zoologica-anton-dohrn",
+   "lo": 45,
+   "hi": 75,
+   "why": "A research institute with a small historic aquarium."
+  },
+  {
+   "at": "pan-museum",
+   "lo": 30,
+   "hi": 60,
+   "why": "A modest exhibition space with changing shows."
+  },
+  {
+   "at": "filangieri-civic-museum",
+   "lo": 30,
+   "hi": 60,
+   "why": "A small collection in one palazzo."
+  }
+ ],
+ "skip": [
+  {
+   "at": "castel-capuano",
+   "why": "A former courthouse that is not a regular visitor sight."
+  },
+  {
+   "at": "historic-centre-of-naples",
+   "why": "The same streets as the Spaccanapoli visit; not a separate stop."
+  },
+  {
+   "at": "palace-of-capodimonte",
+   "why": "Same building as the Capodimonte museum."
+  },
+  {
+   "at": "palace-of-sangro-of-casacalenda-naples",
+   "why": "A private palazzo only seen in passing from the street."
+  },
+  {
+   "at": "sant-anna-di-palazzo-church",
+   "why": "A minor parish church first-time visitors do not seek out."
   }
  ]
 }

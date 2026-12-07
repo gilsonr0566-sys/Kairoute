@@ -92,6 +92,62 @@
    "lat": 34.96722,
    "lng": 135.77278,
    "wd": "Q714828"
+  },
+  "nijo-castle": {
+   "names": [
+    "Nijō Castle"
+   ],
+   "lat": 35.01417,
+   "lng": 135.7475
+  },
+  "yasaka-shrine": {
+   "names": [
+    "Yasaka Shrine"
+   ],
+   "lat": 35.00364,
+   "lng": 135.77853
+  },
+  "yoshida-shrine": {
+   "names": [
+    "Yoshida Shrine"
+   ],
+   "lat": 35.02535,
+   "lng": 135.78463
+  },
+  "rokuharamitsu-ji-temple": {
+   "names": [
+    "Rokuharamitsu-ji Temple"
+   ],
+   "lat": 34.99711,
+   "lng": 135.77333
+  },
+  "hirano-shrine": {
+   "names": [
+    "Hirano Shrine"
+   ],
+   "lat": 35.03245,
+   "lng": 135.73227
+  },
+  "imamiya-shrine": {
+   "names": [
+    "Imamiya Shrine"
+   ],
+   "lat": 35.04601,
+   "lng": 135.74204
+  },
+  "yogen-in-temple": {
+   "names": [
+    "Yōgen-in Temple"
+   ],
+   "lat": 34.98786,
+   "lng": 135.77364
+  },
+  "osaka": {
+   "names": [
+    "Osaka"
+   ],
+   "lat": 34.69389,
+   "lng": 135.50222
   }
  },
  "together": [
@@ -152,6 +208,80 @@
   {
    "at": "umbrella",
    "why": "The name of the whole group of World Heritage sites, not one place to visit; its temples are planned one by one."
+  }
+ ],
+ "visit": [
+  {
+   "at": "kiyomizu",
+   "lo": 60,
+   "hi": 90,
+   "why": "Kyoto's best-loved temple."
+  },
+  {
+   "at": "kinkaku",
+   "lo": 30,
+   "hi": 50,
+   "why": "The Golden Pavilion is the image of Kyoto."
+  },
+  {
+   "at": "fushimi",
+   "lo": 60,
+   "hi": 120,
+   "why": "The tunnels of red gates."
+  },
+  {
+   "at": "nijo-castle",
+   "lo": 60,
+   "hi": 90,
+   "why": "The palace interiors and gardens."
+  },
+  {
+   "at": "yasaka-shrine",
+   "lo": 15,
+   "hi": 30,
+   "why": "A shrine you walk through briefly."
+  },
+  {
+   "at": "yoshida-shrine",
+   "lo": 15,
+   "hi": 30,
+   "why": "A quiet minor shrine."
+  },
+  {
+   "at": "rokuharamitsu-ji-temple",
+   "lo": 15,
+   "hi": 30,
+   "why": "A small temple."
+  },
+  {
+   "at": "hokanji",
+   "lo": 10,
+   "hi": 20,
+   "why": "The pagoda is admired from the lane outside."
+  },
+  {
+   "at": "hirano-shrine",
+   "lo": 15,
+   "hi": 25,
+   "why": "A small shrine."
+  },
+  {
+   "at": "imamiya-shrine",
+   "lo": 15,
+   "hi": 30,
+   "why": "A small neighbourhood shrine."
+  },
+  {
+   "at": "yogen-in-temple",
+   "lo": 20,
+   "hi": 30,
+   "why": "A small temple."
+  },
+  {
+   "at": "osaka",
+   "lo": 300,
+   "hi": 480,
+   "why": "A huge city whose main sights need most of a day."
   }
  ]
 }

@@ -128,6 +128,76 @@
    "lat": 41.0085,
    "lng": 28.9799,
    "wd": "Q12506"
+  },
+  "sultan-ahmed-mosque": {
+   "names": [
+    "Sultan Ahmed Mosque"
+   ],
+   "lat": 41.0054,
+   "lng": 28.9768
+  },
+  "yldz-palace": {
+   "names": [
+    "Yıldız Palace"
+   ],
+   "lat": 41.0494,
+   "lng": 29.0111
+  },
+  "aqueduct-of-valens": {
+   "names": [
+    "Aqueduct of Valens"
+   ],
+   "lat": 41.01603,
+   "lng": 28.95548
+  },
+  "monastery-of-stoudios": {
+   "names": [
+    "Monastery of Stoudios"
+   ],
+   "lat": 40.99611,
+   "lng": 28.92861
+  },
+  "sublime-porte": {
+   "names": [
+    "Sublime Porte"
+   ],
+   "lat": 41.01111,
+   "lng": 28.97806
+  },
+  "grand-bazaar": {
+   "names": [
+    "Grand Bazaar"
+   ],
+   "lat": 41.01058,
+   "lng": 28.96793
+  },
+  "marmaray": {
+   "names": [
+    "Marmaray"
+   ],
+   "lat": 41.0193,
+   "lng": 28.9967
+  },
+  "the-museum-of-innocence": {
+   "names": [
+    "The Museum of Innocence"
+   ],
+   "lat": 41.03093,
+   "lng": 28.97982
+  },
+  "miniaturk-2": {
+   "names": [
+    "Miniatürk"
+   ],
+   "lat": 41.06,
+   "lng": 28.94861
+  },
+  "ashkenazi-synagogue-of-istanbul": {
+   "names": [
+    "Ashkenazi Synagogue of Istanbul"
+   ],
+   "lat": 41.02521,
+   "lng": 28.97509
   }
  },
  "apart": [
@@ -179,6 +249,14 @@
   {
    "at": "cistern",
    "why": "The vast Roman underground cistern, a few steps from Hagia Sophia."
+  },
+  {
+   "at": "sultan-ahmed-mosque",
+   "why": "The Blue Mosque is a core icon."
+  },
+  {
+   "at": "grand-bazaar",
+   "why": "The great covered market is on every first visit."
   }
  ],
  "minor": [
@@ -197,6 +275,82 @@
   {
    "at": "miniaturk",
    "why": "A park of models, mostly for families with children."
+  }
+ ],
+ "visit": [
+  {
+   "at": "sophia",
+   "lo": 60,
+   "hi": 90,
+   "why": "The defining monument of the city."
+  },
+  {
+   "at": "sultan-ahmed-mosque",
+   "lo": 30,
+   "hi": 45,
+   "why": "The Blue Mosque is a core icon."
+  },
+  {
+   "at": "topkapi",
+   "lo": 120,
+   "hi": 180,
+   "why": "The sultans' palace; its courtyards, treasury and harem need time."
+  },
+  {
+   "at": "cistern",
+   "lo": 30,
+   "hi": 45,
+   "why": "The underground cistern is expected by first-timers."
+  },
+  {
+   "at": "yldz-palace",
+   "lo": 60,
+   "hi": 90,
+   "why": "Palace pavilions and park."
+  },
+  {
+   "at": "aqueduct-of-valens",
+   "lo": 10,
+   "hi": 20,
+   "why": "Seen from the street as a photo stop."
+  },
+  {
+   "at": "sublime-porte",
+   "lo": 5,
+   "hi": 10,
+   "why": "Only a gate seen in passing."
+  },
+  {
+   "at": "grand-bazaar",
+   "lo": 45,
+   "hi": 90,
+   "why": "The great covered market is on every first visit."
+  },
+  {
+   "at": "the-museum-of-innocence",
+   "lo": 45,
+   "hi": 75,
+   "why": "A small house museum."
+  },
+  {
+   "at": "miniaturk-2",
+   "lo": 60,
+   "hi": 90,
+   "why": "A large miniature park."
+  }
+ ],
+ "skip": [
+  {
+   "at": "monastery-of-stoudios",
+   "why": "A ruin generally closed to visitors."
+  },
+  {
+   "at": "marmaray",
+   "why": "A commuter rail line, not a sight."
+  },
+  {
+   "at": "ashkenazi-synagogue-of-istanbul",
+   "why": "Not open to casual visitors without arrangement."
   }
  ]
 }

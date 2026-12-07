@@ -95,6 +95,20 @@
    ],
    "lat": 40.42407,
    "lng": -3.70973
+  },
+  "prado-museum": {
+   "names": [
+    "Prado Museum"
+   ],
+   "lat": 40.4138,
+   "lng": -3.6921
+  },
+  "plaza-mayor-and-puerta-del-sol": {
+   "names": [
+    "Plaza Mayor and Puerta del Sol"
+   ],
+   "lat": 40.4155,
+   "lng": -3.7074
   }
  },
  "together": [
@@ -118,6 +132,14 @@
   {
    "at": "palace",
    "why": "The royal palace is the city's grandest building and is open to visitors."
+  },
+  {
+   "at": "prado-museum",
+   "why": "One of the world's great art museums."
+  },
+  {
+   "at": "plaza-mayor-and-puerta-del-sol",
+   "why": "The two central squares are the heart of old Madrid."
   }
  ],
  "minor": [
@@ -150,6 +172,26 @@
   {
    "at": "moncloa",
    "why": "The prime minister's residence, not open to visitors."
+  }
+ ],
+ "visit": [
+  {
+   "at": "prado-museum",
+   "lo": 120,
+   "hi": 180,
+   "why": "One of the world's great art museums."
+  },
+  {
+   "at": "palace",
+   "lo": 75,
+   "hi": 120,
+   "why": "The grand royal residence is a fixture of every first visit."
+  },
+  {
+   "at": "plaza-mayor-and-puerta-del-sol",
+   "lo": 30,
+   "hi": 45,
+   "why": "The two central squares are the heart of old Madrid."
   }
  ]
 }

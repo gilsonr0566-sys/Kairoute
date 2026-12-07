@@ -48,5 +48,13 @@
    "at": "ephesus",
    "why": "One of the best-kept ancient cities in the Mediterranean: the reason most visitors come here."
   }
+ ],
+ "visit": [
+  {
+   "at": "ephesus",
+   "lo": 120,
+   "hi": 180,
+   "why": "Ephesus is the whole point of a Kusadasi port call."
+  }
  ]
 }

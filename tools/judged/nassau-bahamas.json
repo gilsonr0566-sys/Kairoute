@@ -34,6 +34,20 @@
    "lat": 25.0754,
    "lng": -77.3473,
    "wd": "Q2912593"
+  },
+  "ardastra-gardens-zoo-and-conservation-ce": {
+   "names": [
+    "Ardastra Gardens, Zoo and Conservation Centre"
+   ],
+   "lat": 25.0759,
+   "lng": -77.3617
+  },
+  "cable-beach": {
+   "names": [
+    "Cable Beach"
+   ],
+   "lat": 25.07361,
+   "lng": -77.40667
   }
  },
  "tips": [
@@ -46,6 +60,38 @@
   {
    "at": "paradise",
    "why": "The name of a whole island; a guide plans it for its beaches, not as one sight."
+  }
+ ],
+ "visit": [
+  {
+   "at": "paradise",
+   "lo": 120,
+   "hi": 240,
+   "why": "A resort island with beaches; it takes a good part of the day."
+  },
+  {
+   "at": "ardastra-gardens-zoo-and-conservation-ce",
+   "lo": 60,
+   "hi": 90,
+   "why": "A small zoo with a flamingo show."
+  },
+  {
+   "at": "gallery",
+   "lo": 45,
+   "hi": 75,
+   "why": "A modest gallery in one villa."
+  },
+  {
+   "at": "cable-beach",
+   "lo": 60,
+   "hi": 180,
+   "why": "A beach stop only makes sense with real time on the sand."
+  },
+  {
+   "at": "fincastle",
+   "lo": 15,
+   "hi": 30,
+   "why": "A very small fort and viewpoint."
   }
  ]
 }

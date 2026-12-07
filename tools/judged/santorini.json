@@ -53,5 +53,29 @@
    "at": "fira",
    "text": "The caldera path is busiest when the tender boats unload; walk it early or toward evening."
   }
+ ],
+ "visit": [
+  {
+   "at": "fira",
+   "lo": 45,
+   "hi": 90,
+   "why": "The caldera rim view is what Santorini is known for."
+  },
+  {
+   "at": "oia",
+   "lo": 90,
+   "hi": 150,
+   "why": "The blue domes and cliff lanes of Oia are the island's signature image."
+  }
+ ],
+ "top": [
+  {
+   "at": "fira",
+   "why": "The caldera rim view is what Santorini is known for."
+  },
+  {
+   "at": "oia",
+   "why": "The blue domes and cliff lanes of Oia are the island's signature image."
+  }
  ]
 }

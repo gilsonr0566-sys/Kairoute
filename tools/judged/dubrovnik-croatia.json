@@ -63,5 +63,19 @@
    "at": "rector",
    "why": "The old republic's palace, in the heart of the walled town."
   }
+ ],
+ "visit": [
+  {
+   "at": "sponza",
+   "lo": 15,
+   "hi": 30,
+   "why": "A courtyard and a small memorial room."
+  },
+  {
+   "at": "blaise",
+   "lo": 10,
+   "hi": 20,
+   "why": "A church you step into briefly."
+  }
  ]
 }

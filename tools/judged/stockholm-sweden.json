@@ -1,0 +1,127 @@
+{
+ "key": "stockholm sweden",
+ "city": "Stockholm Sweden",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "skogskyrkogarden": {
+   "names": [
+    "Skogskyrkogården"
+   ],
+   "lat": 59.27556,
+   "lng": 18.09944
+  },
+  "national-library-of-sweden": {
+   "names": [
+    "National Library of Sweden"
+   ],
+   "lat": 59.33823,
+   "lng": 18.07221
+  },
+  "vasa-museum": {
+   "names": [
+    "Vasa Museum"
+   ],
+   "lat": 59.32807,
+   "lng": 18.09139
+  },
+  "skansen": {
+   "names": [
+    "Skansen"
+   ],
+   "lat": 59.32453,
+   "lng": 18.10137
+  },
+  "stockholm-olympic-stadium": {
+   "names": [
+    "Stockholm Olympic Stadium"
+   ],
+   "lat": 59.34528,
+   "lng": 18.07889
+  },
+  "hallwyl-museum": {
+   "names": [
+    "Hallwyl Museum"
+   ],
+   "lat": 59.33311,
+   "lng": 18.07455
+  },
+  "local-sight": {
+   "names": [
+    "Local sight"
+   ],
+   "lat": 59.3574,
+   "lng": 18.0234
+  },
+  "economy-museum-royal-coin-cabinet": {
+   "names": [
+    "Economy Museum – Royal Coin Cabinet"
+   ],
+   "lat": 59.33471,
+   "lng": 18.09094
+  },
+  "ancient-site": {
+   "names": [
+    "Ancient site"
+   ],
+   "lat": 59.32988,
+   "lng": 18.12809
+  }
+ },
+ "visit": [
+  {
+   "at": "skogskyrkogarden",
+   "lo": 60,
+   "hi": 90,
+   "why": "A large landscape that takes a proper walk."
+  },
+  {
+   "at": "vasa-museum",
+   "lo": 90,
+   "hi": 120,
+   "why": "The salvaged warship."
+  },
+  {
+   "at": "skansen",
+   "lo": 120,
+   "hi": 180,
+   "why": "A large open-air museum and zoo."
+  },
+  {
+   "at": "hallwyl-museum",
+   "lo": 45,
+   "hi": 75,
+   "why": "A single furnished town house."
+  },
+  {
+   "at": "economy-museum-royal-coin-cabinet",
+   "lo": 45,
+   "hi": 75,
+   "why": "A small specialist museum."
+  }
+ ],
+ "skip": [
+  {
+   "at": "national-library-of-sweden",
+   "why": "A working research library."
+  },
+  {
+   "at": "stockholm-olympic-stadium",
+   "why": "A sports stadium."
+  },
+  {
+   "at": "local-sight",
+   "why": "An unnamed generic entry."
+  },
+  {
+   "at": "ancient-site",
+   "why": "An unnamed generic entry."
+  }
+ ],
+ "top": [
+  {
+   "at": "vasa-museum",
+   "why": "The salvaged warship."
+  }
+ ]
+}

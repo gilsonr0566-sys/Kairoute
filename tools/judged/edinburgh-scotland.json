@@ -88,6 +88,41 @@
    "lat": 55.9524,
    "lng": -3.1933,
    "wd": "Q2502213"
+  },
+  "royal-botanic-garden-edinburgh": {
+   "names": [
+    "Royal Botanic Garden Edinburgh"
+   ],
+   "lat": 55.96507,
+   "lng": -3.20853
+  },
+  "scottish-national-portrait-gallery": {
+   "names": [
+    "Scottish National Portrait Gallery"
+   ],
+   "lat": 55.9555,
+   "lng": -3.19354
+  },
+  "edinburgh-zoo": {
+   "names": [
+    "Edinburgh Zoo"
+   ],
+   "lat": 55.9425,
+   "lng": -3.27
+  },
+  "linlithgow": {
+   "names": [
+    "Linlithgow"
+   ],
+   "lat": 55.9791,
+   "lng": -3.6105
+  },
+  "glasgow": {
+   "names": [
+    "Glasgow"
+   ],
+   "lat": 55.86458,
+   "lng": -4.26655
   }
  },
  "together": [
@@ -139,6 +174,62 @@
   {
    "at": "mosque",
    "why": "A place of worship rather than a sight."
+  }
+ ],
+ "visit": [
+  {
+   "at": "castle",
+   "lo": 120,
+   "hi": 180,
+   "why": "The city's defining sight."
+  },
+  {
+   "at": "holyrood",
+   "lo": 60,
+   "hi": 90,
+   "why": "State rooms, abbey ruin and gardens."
+  },
+  {
+   "at": "royal-botanic-garden-edinburgh",
+   "lo": 60,
+   "hi": 120,
+   "why": "A large garden with glasshouses."
+  },
+  {
+   "at": "scottish-national-portrait-gallery",
+   "lo": 45,
+   "hi": 75,
+   "why": "A compact gallery."
+  },
+  {
+   "at": "britannia",
+   "lo": 90,
+   "hi": 120,
+   "why": "The tour through all decks of the royal yacht."
+  },
+  {
+   "at": "arthur",
+   "lo": 90,
+   "hi": 150,
+   "why": "A real hill climb up and back."
+  },
+  {
+   "at": "edinburgh-zoo",
+   "lo": 150,
+   "hi": 240,
+   "why": "A hillside zoo is a half-day outing."
+  },
+  {
+   "at": "linlithgow",
+   "lo": 90,
+   "hi": 150,
+   "why": "The palace ruin and loch."
+  },
+  {
+   "at": "glasgow",
+   "lo": 240,
+   "hi": 360,
+   "why": "A big city with spread-out sights."
   }
  ]
 }

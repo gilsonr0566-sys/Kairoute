@@ -183,6 +183,97 @@
    ],
    "lat": 41.4192,
    "lng": 2.1617
+  },
+  "la-rambla-la-boqueria-market": {
+   "names": [
+    "La Rambla & La Boqueria market"
+   ],
+   "lat": 41.3818,
+   "lng": 2.1716
+  },
+  "museu-nacional-d-art-de-catalunya": {
+   "names": [
+    "Museu Nacional d'Art de Catalunya"
+   ],
+   "lat": 41.36833,
+   "lng": 2.15331
+  },
+  "fundacio-joan-miro": {
+   "names": [
+    "Fundació Joan Miró"
+   ],
+   "lat": 41.36861,
+   "lng": 2.16
+  },
+  "lleo-morera-house": {
+   "names": [
+    "Lleó Morera House"
+   ],
+   "lat": 41.39124,
+   "lng": 2.16553
+  },
+  "fc-barcelona-museum": {
+   "names": [
+    "FC Barcelona Museum"
+   ],
+   "lat": 41.38039,
+   "lng": 2.12064
+  },
+  "poble-espanyol": {
+   "names": [
+    "Poble Espanyol"
+   ],
+   "lat": 41.369,
+   "lng": 2.147
+  },
+  "tapies-museum": {
+   "names": [
+    "Tàpies Museum"
+   ],
+   "lat": 41.39167,
+   "lng": 2.16361
+  },
+  "aquarium-barcelona": {
+   "names": [
+    "Aquarium Barcelona"
+   ],
+   "lat": 41.37667,
+   "lng": 2.18417
+  },
+  "monastery-of-pedralbes": {
+   "names": [
+    "Monastery of Pedralbes"
+   ],
+   "lat": 41.39556,
+   "lng": 2.11222
+  },
+  "guell-pavilions": {
+   "names": [
+    "Güell Pavilions"
+   ],
+   "lat": 41.38932,
+   "lng": 2.11927
+  },
+  "hash-marihuana-hemp-museum": {
+   "names": [
+    "Hash Marihuana & Hemp Museum"
+   ],
+   "lat": 41.3808,
+   "lng": 2.18013
+  },
+  "sant-pau-del-camp": {
+   "names": [
+    "Sant Pau del Camp"
+   ],
+   "lat": 41.37611,
+   "lng": 2.16944
+  },
+  "la-vila-olimpica-del-poblenou": {
+   "names": [
+    "La Vila Olímpica del Poblenou"
+   ],
+   "lat": 41.3898,
+   "lng": 2.19659
   }
  },
  "parts": [
@@ -265,6 +356,14 @@
   {
    "at": "guell",
    "why": "Gaudí's park above the city."
+  },
+  {
+   "at": "batllo",
+   "why": "The best-known Gaudí house on Passeig de Gràcia."
+  },
+  {
+   "at": "la-rambla-la-boqueria-market",
+   "why": "The famous promenade and market."
   }
  ],
  "minor": [
@@ -279,6 +378,144 @@
   {
    "at": "stadium",
    "why": "An Olympic stadium, mostly for sports fans."
+  }
+ ],
+ "visit": [
+  {
+   "at": "sagrada",
+   "lo": 75,
+   "hi": 120,
+   "why": "Gaudí's basilica is the defining sight of the city."
+  },
+  {
+   "at": "guell",
+   "lo": 60,
+   "hi": 90,
+   "why": "Gaudí's hillside park is expected on every first visit."
+  },
+  {
+   "at": "batllo",
+   "lo": 60,
+   "hi": 75,
+   "why": "The best-known Gaudí house on Passeig de Gràcia."
+  },
+  {
+   "at": "gothic",
+   "lo": 60,
+   "hi": 120,
+   "why": "The medieval heart of the city."
+  },
+  {
+   "at": "la-rambla-la-boqueria-market",
+   "lo": 45,
+   "hi": 75,
+   "why": "The famous promenade and market."
+  },
+  {
+   "at": "mnac-fountain",
+   "lo": 75,
+   "hi": 120,
+   "why": "The museum needs longer than a quick look."
+  },
+  {
+   "at": "campnou",
+   "lo": 90,
+   "hi": 120,
+   "why": "The club museum and stadium experience."
+  },
+  {
+   "at": "stadium",
+   "lo": 10,
+   "hi": 20,
+   "why": "A quick look into the stadium bowl."
+  },
+  {
+   "at": "fundacio-joan-miro",
+   "lo": 60,
+   "hi": 90,
+   "why": "A full museum of Miró's work."
+  },
+  {
+   "at": "pavilion",
+   "lo": 20,
+   "hi": 30,
+   "why": "A small pavilion seen quickly."
+  },
+  {
+   "at": "lleo-morera-house",
+   "lo": 5,
+   "hi": 15,
+   "why": "A façade seen from the street."
+  },
+  {
+   "at": "poble-espanyol",
+   "lo": 60,
+   "hi": 120,
+   "why": "An open-air village of streets and workshops."
+  },
+  {
+   "at": "tapies-museum",
+   "lo": 45,
+   "hi": 60,
+   "why": "A compact single-artist museum."
+  },
+  {
+   "at": "aquarium-barcelona",
+   "lo": 60,
+   "hi": 90,
+   "why": "A full aquarium circuit."
+  },
+  {
+   "at": "monastery-of-pedralbes",
+   "lo": 45,
+   "hi": 75,
+   "why": "The cloister and museum rooms."
+  },
+  {
+   "at": "gaudi-house",
+   "lo": 20,
+   "hi": 30,
+   "why": "A small house inside Park Güell."
+  },
+  {
+   "at": "guell-pavilions",
+   "lo": 10,
+   "hi": 20,
+   "why": "Mainly the dragon gate seen from the street."
+  },
+  {
+   "at": "hash-marihuana-hemp-museum",
+   "lo": 30,
+   "hi": 45,
+   "why": "A small niche museum."
+  },
+  {
+   "at": "sant-pau-del-camp",
+   "lo": 15,
+   "hi": 30,
+   "why": "A tiny Romanesque church and cloister."
+  }
+ ],
+ "skip": [
+  {
+   "at": "amatller",
+   "why": "The same house as the Casa Amatller entry."
+  },
+  {
+   "at": "museu-nacional-d-art-de-catalunya",
+   "why": "The same museum as the MNAC entry."
+  },
+  {
+   "at": "fc-barcelona-museum",
+   "why": "The same visit as the Camp Nou entry."
+  },
+  {
+   "at": "royal-sq",
+   "why": "The same square as the Plaça Reial entry."
+  },
+  {
+   "at": "la-vila-olimpica-del-poblenou",
+   "why": "A residential neighbourhood."
   }
  ]
 }

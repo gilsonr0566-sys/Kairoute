@@ -47,7 +47,7 @@ function engineBucket(withOld) {
   const ints = (() => { try { return interestWords(); } catch (e) { console.warn("engineBucket: interests", e); return []; } })();
   const cityOut = {}, dayOut = [], waterHomes = {};
   const siteFacts = (city, s) => ({
-    id: s.id, name: s.name, lat: n(s.lat), lng: n(s.lng), minutes: n(s.minutes) || 30, floor: stopFloor(s) || 0,
+    id: s.id, name: s.name, lat: n(s.lat), lng: n(s.lng), minutes: (() => { try { return n(judgedVisit(s)) || n(s.minutes) || 30; } catch (e) { return n(s.minutes) || 30; } })(), floor: stopFloor(s) || 0,
     // A guide built before a rule learned a kind of place is not a sight (a stadium named in another language) keeps it,
     // but never as a must-see the day plans on its own; the traveler can still pick it.
     mustSee: !!s.mustSee && !(s.srcOnly && typeof srcNotSpot === "function" && srcNotSpot(typeof srcSavedFacts === "function" ? srcSavedFacts(s) : s)), quick: !!s.quick, far: !!s.far || (city.farther || []).includes(s), indoor: !!s.indoor,

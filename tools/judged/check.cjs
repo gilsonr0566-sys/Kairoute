@@ -9,12 +9,13 @@
 //    (a judgment about places far apart has nothing to decide);
 //  - a ride is a kind the app knows, and a named line exists in the place's transit data with a stop near each end when
 //    the place file has transit data;
+//  - a visit length is a range of whole minutes within reason, one per place, never for a place judged not a visit;
 //  - no reason or tip states a time, a number of minutes, a price or a promise: those come from timetables and hours,
 //    never from a judgment (Richard, Nov 22: "no untrue statements").
 // Usage: node tools/judged/check.cjs [--quiet]   (exit 1 on any failure)
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..", ".."), DIR = __dirname;
-const PART_KM = 1.5, TOGETHER_KM = 2, APART_KM = 2, REACH = 0.8, STOP_KM = 1;
+const VISIT_MIN = 5, VISIT_MAX = 600, PART_KM = 1.5, TOGETHER_KM = 2, APART_KM = 2, REACH = 0.8, STOP_KM = 1;
 const KINDS = new Set(["metro", "tram", "train", "bus", "ferry", "taxi"]);
 const NUMBERS = /\d\s*(?:min|mins|minutes?|hours?|hrs?|h\b|am\b|pm\b|€|\$|eur|euros?|dollars?|km|%)|\d{1,2}[:.]\d{2}|[€$£]\s*\d/i;
 const PROMISE = /\bguarantee|\bnever late\b|\balways on time\b|\bdefinitely\b/i;
@@ -74,6 +75,15 @@ function check(J, file, pts) {
     words(r.why, w); }
   for (const k of ["top", "minor", "skip"]) for (const r of J[k] || []) { const w = k + " " + r.at; if (has(r.at, w)) words(r.why, w); }
   for (const id of (J.top || []).map(r => r.at)) if ((J.minor || []).some(r => r.at === id)) say("top/minor " + id, "both a highlight and a minor sight");
+  // A visit length is a guide's range for the time AT the sight (rule R-46, Dec 7): whole minutes, VISIT_MIN..VISIT_MAX,
+  // one per place, never for a place judged not a visit at all.
+  const seenV = new Set();
+  for (const r of J.visit || []) { const w = "visit " + r.at; if (!has(r.at, w)) continue;
+    if (!Number.isInteger(r.lo) || !Number.isInteger(r.hi) || r.lo < VISIT_MIN || r.hi > VISIT_MAX || r.lo > r.hi) say(w, "needs whole minutes " + VISIT_MIN + " <= lo <= hi <= " + VISIT_MAX + ": " + r.lo + "-" + r.hi);
+    if (seenV.has(r.at)) say(w, "judged twice"); seenV.add(r.at);
+    if ((J.skip || []).some(x => x.at === r.at)) say(w, "a length for a place judged not a visit");
+    words(r.why, w); }
+  for (const id of (J.top || []).map(r => r.at)) if ((J.skip || []).some(r => r.at === id)) say("top/skip " + id, "both a highlight and not a visit");
   for (const t of J.tips || []) { const w = "tip at " + t.at; if (!has(t.at, w)) continue; words(t.text, w, true); if (String(t.text || "").length > 200) say(w, "longer than 200 characters"); }
   return bad;
 }
@@ -98,9 +108,9 @@ if (require.main === module && process.argv.includes("--fill")) {
 }
 if (require.main === module) {
   const pts = realPoints(), files = fs.readdirSync(DIR).filter(f => f.endsWith(".json")).sort();
-  let bad = [], n = { files: 0, places: 0, parts: 0, apart: 0, together: 0, rides: 0, tips: 0, top: 0, minor: 0, skip: 0 };
+  let bad = [], n = { files: 0, places: 0, parts: 0, apart: 0, together: 0, rides: 0, tips: 0, top: 0, minor: 0, skip: 0, visit: 0 };
   for (const f of files) { const J = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")); bad = bad.concat(check(J, f, pts)); n.files++;
-    n.places += Object.keys(J.places || {}).length; for (const k of ["parts", "apart", "together", "rides", "tips", "top", "minor", "skip"]) n[k] += (J[k] || []).length; }
+    n.places += Object.keys(J.places || {}).length; for (const k of ["parts", "apart", "together", "rides", "tips", "top", "minor", "skip", "visit"]) n[k] += (J[k] || []).length; }
   if (!process.argv.includes("--quiet") || bad.length) console.log("Guide judgments: " + Object.entries(n).map(([k, v]) => v + " " + k).join(", ") + " checked against " + pts.length + " real places.");
   if (bad.length) { console.log(bad.length + " judgment(s) not tied to real data:\n  " + bad.join("\n  ")); process.exit(1); }
 }

@@ -48,6 +48,13 @@
    "lat": 35.3392,
    "lng": 25.13369,
    "wd": "Q4425986"
+  },
+  "palace-of-knossos": {
+   "names": [
+    "Palace of Knossos"
+   ],
+   "lat": 35.2979,
+   "lng": 25.1631
   }
  },
  "parts": [
@@ -75,6 +82,18 @@
   {
    "at": "museum",
    "why": "It holds the Minoan finds from Knossos and the island; a guide would pair it with the palace."
+  },
+  {
+   "at": "palace-of-knossos",
+   "why": "The Minoan palace is the reason most visitors come to Heraklion."
+  }
+ ],
+ "visit": [
+  {
+   "at": "palace-of-knossos",
+   "lo": 90,
+   "hi": 120,
+   "why": "The Minoan palace is the reason most visitors come to Heraklion."
   }
  ]
 }

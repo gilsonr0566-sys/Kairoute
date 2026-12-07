@@ -122,6 +122,27 @@
    "lat": 31.77611,
    "lng": 35.22778,
    "wd": "Q1177765"
+  },
+  "rockefeller-museum": {
+   "names": [
+    "Rockefeller Museum"
+   ],
+   "lat": 31.78444,
+   "lng": 35.23583
+  },
+  "church-of-the-flagellation": {
+   "names": [
+    "Church of the Flagellation"
+   ],
+   "lat": 31.78054,
+   "lng": 35.23437
+  },
+  "abu-ghosh": {
+   "names": [
+    "Abu Ghosh"
+   ],
+   "lat": 31.8048,
+   "lng": 35.1124
   }
  },
  "parts": [
@@ -193,6 +214,92 @@
   {
    "at": "lifta",
    "why": "An abandoned village at the city's edge, reached on foot."
+  }
+ ],
+ "visit": [
+  {
+   "at": "dome",
+   "lo": 30,
+   "hi": 60,
+   "why": "The golden dome is the image of Jerusalem."
+  },
+  {
+   "at": "aqsa",
+   "lo": 10,
+   "hi": 20,
+   "why": "Seen from the compound on the same visit."
+  },
+  {
+   "at": "wall",
+   "lo": 20,
+   "hi": 45,
+   "why": "The holiest accessible site in Judaism."
+  },
+  {
+   "at": "knesset",
+   "lo": 10,
+   "hi": 20,
+   "why": "Normally an outside photo stop."
+  },
+  {
+   "at": "israelmus",
+   "lo": 120,
+   "hi": 180,
+   "why": "A major national museum."
+  },
+  {
+   "at": "sepulchre",
+   "lo": 45,
+   "hi": 75,
+   "why": "The central shrine of Christianity."
+  },
+  {
+   "at": "yadvashem",
+   "lo": 120,
+   "hi": 180,
+   "why": "A long, serious visit."
+  },
+  {
+   "at": "gehenna",
+   "lo": 15,
+   "hi": 30,
+   "why": "A valley viewed or walked briefly."
+  },
+  {
+   "at": "david",
+   "lo": 75,
+   "hi": 120,
+   "why": "The citadel museum and ramparts."
+  },
+  {
+   "at": "rockefeller-museum",
+   "lo": 45,
+   "hi": 75,
+   "why": "A modest archaeology museum."
+  },
+  {
+   "at": "muristan",
+   "lo": 10,
+   "hi": 20,
+   "why": "A market quarter you walk through."
+  },
+  {
+   "at": "church-of-the-flagellation",
+   "lo": 10,
+   "hi": 20,
+   "why": "A small chapel."
+  },
+  {
+   "at": "lifta",
+   "lo": 45,
+   "hi": 90,
+   "why": "An abandoned village reached on foot."
+  },
+  {
+   "at": "abu-ghosh",
+   "lo": 60,
+   "hi": 120,
+   "why": "A village with a Crusader church."
   }
  ]
 }

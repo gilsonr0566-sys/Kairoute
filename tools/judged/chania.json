@@ -1,0 +1,29 @@
+{
+ "key": "chania",
+ "city": "Chania",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "venetian-harbor-and-lighthouse": {
+   "names": [
+    "Venetian harbor and lighthouse"
+   ],
+   "lat": 35.5186,
+   "lng": 24.0175
+  }
+ },
+ "visit": [
+  {
+   "at": "venetian-harbor-and-lighthouse",
+   "lo": 45,
+   "hi": 75,
+   "why": "The Venetian harbor and its lighthouse are the image of Chania."
+  }
+ ],
+ "top": [
+  {
+   "at": "venetian-harbor-and-lighthouse",
+   "why": "The Venetian harbor and its lighthouse are the image of Chania."
+  }
+ ]
+}

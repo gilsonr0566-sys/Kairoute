@@ -84,8 +84,20 @@ function judgedMarks(s) {
   for (const { J, id } of judgedFind(s)) { if ((J.top || []).some(r => r.at === id) && !v.includes("guide-top")) v.push("guide-top"); if ((J.minor || []).some(r => r.at === id) && !v.includes("guide-minor")) v.push("guide-minor"); if ((J.skip || []).some(r => r.at === id) && !v.includes("guide-skip")) v.push("guide-skip"); }
   judgedMarkMemo.set(s, { n: s.name, v }); return v;
 }
+// A guide's range for the time AT a sight (Dec 7 AI review of 108 trips, class 14: Schönbrunn planned for 1 h, Big Ben
+// for 1 h, a small house museum for 2 h). The guide's own minutes are kept when they fall inside the range, else moved to
+// its nearer end. A story walk sets its own time (its parts), so it is never changed. Used by the plan (zz-engine-bucket.js)
+// and the sight's card, so both show the same length.
+const judgedVisitMemo = new WeakMap();
+function judgedVisit(s) {
+  const m = s && +s.minutes; if (!s || typeof s !== "object" || !(m > 0) || (Array.isArray(s.parts) && s.parts.length) || s.areaRest) return m > 0 ? m : null;
+  const got = judgedVisitMemo.get(s); if (got && got.n === s.name && got.m === m) return got.v;
+  let v = m;
+  for (const { J, id } of judgedFind(s)) { const r = (J.visit || []).find(x => x.at === id); if (r && r.lo > 0 && r.hi >= r.lo) { v = Math.min(r.hi, Math.max(r.lo, m)); break; } }
+  judgedVisitMemo.set(s, { n: s.name, m, v }); return v;
+}
 // The judged data's fingerprint: a saved guide is folded again when the judgments change (main.js, c.jdV).
 let judgedSigMemo = null;
 function judgedSig() { if (judgedSigMemo != null) return judgedSigMemo; let h = 0; const t = JSON.stringify(judgedAll().map(J => [J.key, J.parts, J.apart, J.places]));
   for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (judgedSigMemo = judgedAll().length ? "j" + (h >>> 0).toString(36) : ""); }
-if (typeof window !== "undefined") window.__kairouteJudged = { is: judgedIs, wholeOf: judgedWholeOf, apart: judgedApart, together: judgedTogether, ride: judgedRide, tip: judgedTip };
+if (typeof window !== "undefined") window.__kairouteJudged = { is: judgedIs, wholeOf: judgedWholeOf, apart: judgedApart, together: judgedTogether, ride: judgedRide, tip: judgedTip, visit: judgedVisit };

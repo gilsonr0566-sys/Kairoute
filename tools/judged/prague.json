@@ -1,0 +1,184 @@
+{
+ "key": "prague",
+ "city": "Prague",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "prague-castle": {
+   "names": [
+    "Prague Castle"
+   ],
+   "lat": 50.09,
+   "lng": 14.4
+  },
+  "charles-bridge": {
+   "names": [
+    "Charles Bridge"
+   ],
+   "lat": 50.08639,
+   "lng": 14.41194
+  },
+  "old-town": {
+   "names": [
+    "Old Town"
+   ],
+   "lat": 50.0847,
+   "lng": 14.4203
+  },
+  "prague-astronomical-clock": {
+   "names": [
+    "Prague Astronomical Clock"
+   ],
+   "lat": 50.08699,
+   "lng": 14.4207
+  },
+  "vysehrad": {
+   "names": [
+    "Vyšehrad"
+   ],
+   "lat": 50.06443,
+   "lng": 14.41764
+  },
+  "dancing-house": {
+   "names": [
+    "Dancing House"
+   ],
+   "lat": 50.07556,
+   "lng": 14.41417
+  },
+  "powder-tower": {
+   "names": [
+    "Powder Tower"
+   ],
+   "lat": 50.08722,
+   "lng": 14.42778
+  },
+  "national-library-of-the-czech-republic": {
+   "names": [
+    "National Library of the Czech Republic"
+   ],
+   "lat": 50.08667,
+   "lng": 14.41583
+  },
+  "petrin": {
+   "names": [
+    "Petřín"
+   ],
+   "lat": 50.08167,
+   "lng": 14.39444
+  },
+  "mala-strana": {
+   "names": [
+    "Malá Strana"
+   ],
+   "lat": 50.08806,
+   "lng": 14.40389
+  },
+  "lennon-wall": {
+   "names": [
+    "Lennon Wall"
+   ],
+   "lat": 50.08624,
+   "lng": 14.40695
+  },
+  "house-of-the-black-our-lady": {
+   "names": [
+    "House of the Black Our Lady"
+   ],
+   "lat": 50.087,
+   "lng": 14.42545
+  }
+ },
+ "visit": [
+  {
+   "at": "prague-castle",
+   "lo": 150,
+   "hi": 210,
+   "why": "The castle complex is the main event."
+  },
+  {
+   "at": "charles-bridge",
+   "lo": 20,
+   "hi": 40,
+   "why": "The statue-lined bridge."
+  },
+  {
+   "at": "old-town",
+   "lo": 60,
+   "hi": 120,
+   "why": "The old town and its square."
+  },
+  {
+   "at": "prague-astronomical-clock",
+   "lo": 10,
+   "hi": 25,
+   "why": "A short stop watched from the square."
+  },
+  {
+   "at": "vysehrad",
+   "lo": 60,
+   "hi": 90,
+   "why": "A hilltop fortress."
+  },
+  {
+   "at": "dancing-house",
+   "lo": 10,
+   "hi": 20,
+   "why": "Admired from outside."
+  },
+  {
+   "at": "powder-tower",
+   "lo": 10,
+   "hi": 30,
+   "why": "A gate tower seen in passing."
+  },
+  {
+   "at": "national-library-of-the-czech-republic",
+   "lo": 45,
+   "hi": 60,
+   "why": "The library hall on a guided tour."
+  },
+  {
+   "at": "petrin",
+   "lo": 60,
+   "hi": 90,
+   "why": "The hill with its lookout tower and gardens."
+  },
+  {
+   "at": "mala-strana",
+   "lo": 60,
+   "hi": 90,
+   "why": "A whole historic quarter."
+  },
+  {
+   "at": "lennon-wall",
+   "lo": 10,
+   "hi": 15,
+   "why": "A quick photo stop."
+  },
+  {
+   "at": "house-of-the-black-our-lady",
+   "lo": 10,
+   "hi": 20,
+   "why": "Admired from outside."
+  }
+ ],
+ "top": [
+  {
+   "at": "prague-castle",
+   "why": "The castle complex is the main event."
+  },
+  {
+   "at": "charles-bridge",
+   "why": "The statue-lined bridge."
+  },
+  {
+   "at": "old-town",
+   "why": "The old town and its square."
+  },
+  {
+   "at": "prague-astronomical-clock",
+   "why": "A short stop watched from the square."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "key": "sydney australia",
+ "city": "Sydney Australia",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "sydney-opera-house": {
+   "names": [
+    "Sydney Opera House"
+   ],
+   "lat": -33.85722,
+   "lng": 151.21526
+  }
+ },
+ "visit": [
+  {
+   "at": "sydney-opera-house",
+   "lo": 45,
+   "hi": 90,
+   "why": "The defining building of the city."
+  }
+ ],
+ "top": [
+  {
+   "at": "sydney-opera-house",
+   "why": "The defining building of the city."
+  }
+ ]
+}

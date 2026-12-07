@@ -230,6 +230,27 @@
    "r": 0.4,
    "lat": 41.89614,
    "lng": 12.45458
+  },
+  "st-peter-s-basilica": {
+   "names": [
+    "St Peter's Basilica"
+   ],
+   "lat": 41.9022,
+   "lng": 12.4539
+  },
+  "pantheon-2": {
+   "names": [
+    "Pantheon"
+   ],
+   "lat": 41.8986,
+   "lng": 12.4769
+  },
+  "trevi-fountain": {
+   "names": [
+    "Trevi Fountain"
+   ],
+   "lat": 41.9009,
+   "lng": 12.4833
   }
  },
  "parts": [
@@ -353,6 +374,50 @@
   {
    "at": "quirinal",
    "why": "The president's palace opens only for booked tours on some days; seen from its square otherwise."
+  }
+ ],
+ "visit": [
+  {
+   "at": "st-peter-s-basilica",
+   "lo": 60,
+   "hi": 120,
+   "why": "The great church of Rome; no first visit leaves it out."
+  },
+  {
+   "at": "colforum",
+   "lo": 120,
+   "hi": 180,
+   "why": "The Colosseum is the symbol of Rome."
+  },
+  {
+   "at": "pantheon-2",
+   "lo": 20,
+   "hi": 40,
+   "why": "The best preserved ancient building in Rome."
+  },
+  {
+   "at": "trevi-fountain",
+   "lo": 15,
+   "hi": 25,
+   "why": "The fountain every first-time visitor expects to see."
+  }
+ ],
+ "top": [
+  {
+   "at": "st-peter-s-basilica",
+   "why": "The great church of Rome; no first visit leaves it out."
+  },
+  {
+   "at": "colforum",
+   "why": "The Colosseum is the symbol of Rome."
+  },
+  {
+   "at": "pantheon-2",
+   "why": "The best preserved ancient building in Rome."
+  },
+  {
+   "at": "trevi-fountain",
+   "why": "The fountain every first-time visitor expects to see."
   }
  ]
 }

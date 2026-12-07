@@ -53,5 +53,19 @@
    "name": "Creek Street",
    "why": "The boardwalk on stilts over the creek is the town's best-known walk, and the app's list doesn't have it."
   }
+ ],
+ "visit": [
+  {
+   "at": "saxman",
+   "lo": 45,
+   "hi": 75,
+   "why": "The totem poles, clan house and carving shed."
+  },
+  {
+   "at": "tongass",
+   "lo": 30,
+   "hi": 45,
+   "why": "A small local history museum."
+  }
  ]
 }

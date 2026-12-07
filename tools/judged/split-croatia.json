@@ -1,0 +1,55 @@
+{
+ "key": "split croatia",
+ "city": "Split Croatia",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "diocletian-s-palace": {
+   "names": [
+    "Diocletian's Palace"
+   ],
+   "lat": 43.50806,
+   "lng": 16.43833
+  },
+  "stadion-poljud": {
+   "names": [
+    "Stadion Poljud"
+   ],
+   "lat": 43.51944,
+   "lng": 16.43167
+  },
+  "archaeological-museum-split": {
+   "names": [
+    "Archaeological Museum Split"
+   ],
+   "lat": 43.51556,
+   "lng": 16.43444
+  }
+ },
+ "visit": [
+  {
+   "at": "diocletian-s-palace",
+   "lo": 90,
+   "hi": 150,
+   "why": "The palace is the old town of Split itself."
+  },
+  {
+   "at": "archaeological-museum-split",
+   "lo": 45,
+   "hi": 75,
+   "why": "A modest museum."
+  }
+ ],
+ "top": [
+  {
+   "at": "diocletian-s-palace",
+   "why": "The palace is the old town of Split itself."
+  }
+ ],
+ "skip": [
+  {
+   "at": "stadion-poljud",
+   "why": "A football stadium with no regular visitor tour."
+  }
+ ]
+}

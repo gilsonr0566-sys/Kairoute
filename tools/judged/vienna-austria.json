@@ -155,6 +155,97 @@
    ],
    "lat": 48.20333,
    "lng": 16.36917
+  },
+  "belvedere-2": {
+   "names": [
+    "Belvedere"
+   ],
+   "lat": 48.1934,
+   "lng": 16.38052
+  },
+  "st-stephen-s-cathedral": {
+   "names": [
+    "St. Stephen's Cathedral"
+   ],
+   "lat": 48.20843,
+   "lng": 16.37326
+  },
+  "hundertwasserhaus": {
+   "names": [
+    "Hundertwasserhaus"
+   ],
+   "lat": 48.2075,
+   "lng": 16.3939
+  },
+  "vienna-central-cemetery": {
+   "names": [
+    "Vienna Central Cemetery"
+   ],
+   "lat": 48.15337,
+   "lng": 16.44084
+  },
+  "theater-an-der-wien": {
+   "names": [
+    "Theater an der Wien"
+   ],
+   "lat": 48.19968,
+   "lng": 16.36393
+  },
+  "karl-marx-hof": {
+   "names": [
+    "Karl Marx-Hof"
+   ],
+   "lat": 48.24938,
+   "lng": 16.36441
+  },
+  "millennium-tower": {
+   "names": [
+    "Millennium Tower"
+   ],
+   "lat": 48.24,
+   "lng": 16.38694
+  },
+  "soviet-war-memorial": {
+   "names": [
+    "Soviet War Memorial"
+   ],
+   "lat": 48.19803,
+   "lng": 16.37632
+  },
+  "st-rupert-s-church": {
+   "names": [
+    "St. Rupert's Church"
+   ],
+   "lat": 48.21205,
+   "lng": 16.37438
+  },
+  "neugebaude-palace": {
+   "names": [
+    "Neugebäude Palace"
+   ],
+   "lat": 48.1605,
+   "lng": 16.44384
+  },
+  "strudlhofstiege": {
+   "names": [
+    "Strudlhofstiege"
+   ],
+   "lat": 48.22217,
+   "lng": 16.35776
+  },
+  "jewish-cemetery-in-roau": {
+   "names": [
+    "Jewish cemetery in Roßau"
+   ],
+   "lat": 48.22369,
+   "lng": 16.36308
+  },
+  "mumok": {
+   "names": [
+    "Mumok"
+   ],
+   "lat": 48.20373,
+   "lng": 16.35794
   }
  },
  "parts": [
@@ -219,6 +310,18 @@
   {
    "at": "belvedere",
    "why": "Klimt's The Kiss hangs here."
+  },
+  {
+   "at": "belvedere-2",
+   "why": "Palace galleries and gardens."
+  },
+  {
+   "at": "st-stephen-s-cathedral",
+   "why": "The cathedral is the symbol of the city."
+  },
+  {
+   "at": "opera",
+   "why": "The opera house on the Ring is a landmark."
   }
  ],
  "minor": [
@@ -245,6 +348,148 @@
   {
    "at": "innere",
    "why": "The whole old town district; its sights are planned one by one."
+  }
+ ],
+ "visit": [
+  {
+   "at": "schonbrunn",
+   "lo": 150,
+   "hi": 210,
+   "why": "The imperial summer palace and gardens."
+  },
+  {
+   "at": "belvedere-2",
+   "lo": 90,
+   "hi": 150,
+   "why": "Palace galleries and gardens."
+  },
+  {
+   "at": "st-stephen-s-cathedral",
+   "lo": 30,
+   "hi": 60,
+   "why": "The cathedral is the symbol of the city."
+  },
+  {
+   "at": "khm",
+   "lo": 120,
+   "hi": 180,
+   "why": "One of Europe's great art museums."
+  },
+  {
+   "at": "opera",
+   "lo": 15,
+   "hi": 45,
+   "why": "The opera house on the Ring is a landmark."
+  },
+  {
+   "at": "hundertwasserhaus",
+   "lo": 15,
+   "hi": 30,
+   "why": "A residential building seen only from outside."
+  },
+  {
+   "at": "albertina",
+   "lo": 75,
+   "hi": 120,
+   "why": "A major art museum with state rooms."
+  },
+  {
+   "at": "hofburg",
+   "lo": 90,
+   "hi": 150,
+   "why": "The imperial palace complex."
+  },
+  {
+   "at": "innere",
+   "lo": 90,
+   "hi": 150,
+   "why": "The whole historic centre, a long walk."
+  },
+  {
+   "at": "vienna-central-cemetery",
+   "lo": 60,
+   "hi": 90,
+   "why": "A vast cemetery."
+  },
+  {
+   "at": "prater",
+   "lo": 60,
+   "hi": 120,
+   "why": "The amusement park and its green avenue."
+  },
+  {
+   "at": "burgtheater",
+   "lo": 10,
+   "hi": 20,
+   "why": "Seen from outside on the Ringstrasse."
+  },
+  {
+   "at": "gasometer",
+   "lo": 15,
+   "hi": 30,
+   "why": "Converted gas tanks viewed mainly from outside."
+  },
+  {
+   "at": "karl-marx-hof",
+   "lo": 15,
+   "hi": 25,
+   "why": "A housing block viewed from outside."
+  },
+  {
+   "at": "zoo",
+   "lo": 120,
+   "hi": 180,
+   "why": "A full zoo."
+  },
+  {
+   "at": "soviet-war-memorial",
+   "lo": 10,
+   "hi": 15,
+   "why": "A monument seen in a brief stop."
+  },
+  {
+   "at": "st-rupert-s-church",
+   "lo": 10,
+   "hi": 20,
+   "why": "A tiny church."
+  },
+  {
+   "at": "rathauspark",
+   "lo": 15,
+   "hi": 30,
+   "why": "A small park crossed quickly."
+  },
+  {
+   "at": "strudlhofstiege",
+   "lo": 10,
+   "hi": 15,
+   "why": "A staircase seen in a brief photo stop."
+  },
+  {
+   "at": "jewish-cemetery-in-roau",
+   "lo": 15,
+   "hi": 30,
+   "why": "A small cemetery."
+  },
+  {
+   "at": "mumok",
+   "lo": 60,
+   "hi": 90,
+   "why": "A full modern art museum."
+  }
+ ],
+ "skip": [
+  {
+   "at": "theater-an-der-wien",
+   "why": "A performance venue."
+  },
+  {
+   "at": "millennium-tower",
+   "why": "An office and shopping tower."
+  },
+  {
+   "at": "neugebaude-palace",
+   "why": "Largely a ruin opened only for events."
   }
  ]
 }

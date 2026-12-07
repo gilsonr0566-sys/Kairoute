@@ -1,0 +1,86 @@
+{
+ "key": "hong kong",
+ "city": "Hong Kong",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "central-plaza": {
+   "names": [
+    "Central Plaza"
+   ],
+   "lat": 22.28,
+   "lng": 114.17361
+  },
+  "clock-tower-in-tsim-sha-tsui": {
+   "names": [
+    "Clock Tower in Tsim Sha Tsui"
+   ],
+   "lat": 22.29358,
+   "lng": 114.16955
+  },
+  "jamia-mosque": {
+   "names": [
+    "Jamia Mosque"
+   ],
+   "lat": 22.28018,
+   "lng": 114.15184
+  },
+  "kowloon-mosque-and-islamic-centre": {
+   "names": [
+    "Kowloon Mosque and Islamic Centre"
+   ],
+   "lat": 22.29873,
+   "lng": 114.17172
+  },
+  "chai-wan-mosque": {
+   "names": [
+    "Chai Wan Mosque"
+   ],
+   "lat": 22.25944,
+   "lng": 114.23306
+  },
+  "law-uk-folk-museum": {
+   "names": [
+    "Law Uk Folk Museum"
+   ],
+   "lat": 22.26419,
+   "lng": 114.23574
+  }
+ },
+ "skip": [
+  {
+   "at": "central-plaza",
+   "why": "An office tower."
+  },
+  {
+   "at": "chai-wan-mosque",
+   "why": "A working neighbourhood mosque far from visitor areas."
+  }
+ ],
+ "visit": [
+  {
+   "at": "clock-tower-in-tsim-sha-tsui",
+   "lo": 10,
+   "hi": 15,
+   "why": "A landmark seen from outside."
+  },
+  {
+   "at": "jamia-mosque",
+   "lo": 10,
+   "hi": 15,
+   "why": "Viewed from outside."
+  },
+  {
+   "at": "kowloon-mosque-and-islamic-centre",
+   "lo": 5,
+   "hi": 15,
+   "why": "Seen only from the street."
+  },
+  {
+   "at": "law-uk-folk-museum",
+   "lo": 20,
+   "hi": 40,
+   "why": "A single small village house."
+  }
+ ]
+}

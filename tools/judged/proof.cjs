@@ -30,6 +30,11 @@ const plants = {
   "highlight and minor": J => { J.top = [{ at: "acro", why: "Famous." }]; J.minor = [{ at: "acro", why: "Small." }]; },
   "unknown way": J => { J.rides = [{ from: "acro", to: "nam", way: "helicopter", why: "Quick." }]; },
   "no reason": J => { J.together = [{ a: "acro", b: "dio" }]; },
+  "visit range upside down": J => { J.visit = [{ at: "acro", lo: 150, hi: 90, why: "A big site." }]; },
+  "visit beyond a day": J => { J.visit = [{ at: "acro", lo: 90, hi: 900, why: "A big site." }]; },
+  "visit length in its reason": J => { J.visit = [{ at: "acro", lo: 90, hi: 150, why: "Allow 2 hours." }]; },
+  "visit for a non-visit": J => { J.skip = [{ at: "nam", why: "Not a sight." }]; J.visit = [{ at: "nam", lo: 30, hi: 60, why: "A museum." }]; },
+  "visit judged twice": J => { J.visit = [{ at: "acro", lo: 90, hi: 150, why: "A big site." }, { at: "acro", lo: 30, hi: 60, why: "A big site." }]; },
   "line not in the data": J => { J.rides = [{ from: "acro", to: "nam", way: "metro", line: "M9", why: "Direct." }]; },
 };
 for (const [name, plant] of Object.entries(plants)) { const J = base(); plant(J); ok(check(J, name, pts).length > 0, "planted bad judgment not refused: " + name); }
@@ -38,7 +43,7 @@ for (const [name, plant] of Object.entries(plants)) { const J = base(); plant(J)
 const JUDGED = {}; for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith(".json"))) { const J = JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")); JUDGED[J.key] = J; }
 const SRC = fs.readFileSync(path.join(ROOT, "src", "features", "judged.js"), "utf8"), CORE = fs.readFileSync(path.join(ROOT, "src", "engine", "00-core.js"), "utf8");
 function lookups(src) { const ctx = { console }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(CORE, ctx); ctx.JUDGED = JUDGED;
-  vm.runInContext(src + ";this.__T={judgedWholeOf,judgedApart,judgedRide,judgedMarks,judgedTip};", ctx); return ctx.__T; }
+  vm.runInContext(src + ";this.__T={judgedWholeOf,judgedApart,judgedRide,judgedMarks,judgedTip,judgedVisit};", ctx); return ctx.__T; }
 const s = (name, lat, lng, x) => Object.assign({ name, lat, lng }, x || {});
 function appChecks(T) { const out = [], t = (c, m) => { if (!c) out.push(m); };
   const acro = s("Acropolis and Parthenon", 37.9715, 23.7257), dio = s("Theatre of Dionysus", 37.9703, 23.7278), mus = s("Acropolis Museum", 37.9685, 23.7285);
@@ -52,6 +57,13 @@ function appChecks(T) { const out = [], t = (c, m) => { if (!c) out.push(m); };
   t(T.judgedRide({ lat: 37.99, lng: 23.73 }, { lat: 37.9761, lng: 23.7256 }) === null, "no judgment for a ride with other ends");
   t(T.judgedMarks(s("Carnival Corporation", 50.9015, -1.4095)).includes("guide-skip"), "an office is marked not a visit");
   t(/midday/.test(T.judgedTip(s("Messina Cathedral and the astronomical clock", 38.1925, 15.5545))), "a crowd tip is found");
+  // Visit lengths (Dec 7): moved into the judged range, kept when inside it, never for a story walk or another place.
+  { const sch = (m, x) => s("Schönbrunn Palace", 48.18486, 16.31226, Object.assign({ minutes: m }, x || {}));
+    t(T.judgedVisit(sch(60)) === 150, "a visit shorter than the judged range is lengthened to it");
+    t(T.judgedVisit(sch(600)) === 210, "a visit longer than the judged range is shortened to it");
+    t(T.judgedVisit(sch(180)) === 180, "a visit inside the judged range is kept");
+    t(T.judgedVisit(sch(60, { parts: [{ name: "a" }, { name: "b" }] })) === 60, "a story walk keeps its own time");
+    t(T.judgedVisit(s("Schönbrunn Palace", 48.18486, 17.5, { minutes: 60 })) === 60, "the same name far away is not the judged place"); }
   return out; }
 const real = appChecks(lookups(SRC)); real.forEach(m => ok(false, "app lookup: " + m)); ok(true, "app lookups");
 const copies = {
@@ -59,6 +71,8 @@ const copies = {
   "apart one way only": SRC.replace("const other = r.a === id ? r.b : r.b === id ? r.a : null;\n    if (other && J.places && judgedIs(b, J.places[other])) return true; }\n  return false;\n}\n// Two sights judged to belong", "const other = r.a === id ? r.b : null;\n    if (other && J.places && judgedIs(b, J.places[other])) return true; }\n  return false;\n}\n// Two sights judged to belong"),
   "ride ends ignored": SRC.replace("if (r.both && near(a, P[r.to]) && near(b, P[r.from])) return r;", ""),
   "whole not required on the list": SRC.replace("const o = W && all.find(x => x !== s && !x.far && judgedIs(x, W)); if (o) return o;", "if (W) return all[0] || W;"),
+  "visit range ignored": SRC.replace("v = Math.min(r.hi, Math.max(r.lo, m)); break;", "break;"),
+  "visit for a story walk": SRC.replace("(Array.isArray(s.parts) && s.parts.length) || ", ""),
 };
 for (const [name, src] of Object.entries(copies)) { ok(src !== SRC, "planted copy could not be made: " + name); let caught; try { caught = appChecks(lookups(src)).length > 0; } catch (e) { caught = true; } ok(caught, "planted lookup bug not caught: " + name); }
 
@@ -86,7 +100,7 @@ engineChecks(path.join(ROOT, "src")).forEach(m => ok(false, "engine: " + m));
 // D. The built page carries the data and the hooks.
 const page = process.argv[2] && fs.existsSync(process.argv[2]) ? fs.readFileSync(process.argv[2], "utf8") : null;
 if (page) { ok(Object.keys(JUDGED).every(k => page.includes("JUDGED[" + JSON.stringify(k) + "]")), "built page: every judged place file is in it");
-  for (const h of ["judgedWholeOf(s, all)", "judgedApart(a, b)", "E.judgedWay(a, b)", "E.judgedTogether", "\"guide-top\"", "judgedTip(s)", "judgedSig()"]) ok(page.includes(h), "built page: hook missing: " + h); }
+  for (const h of ["judgedWholeOf(s, all)", "judgedApart(a, b)", "E.judgedWay(a, b)", "E.judgedTogether", "\"guide-top\"", "judgedTip(s)", "judgedSig()", "judgedVisit(s)"]) ok(page.includes(h), "built page: hook missing: " + h); }
 else console.log("NOT TESTED built page (no beta2-site/index.html given)");
 console.log("Guide judgments proof (R-46): " + n + " checks, " + fails + " failed; " + Object.keys(plants).length + " bad judgments, " + Object.keys(copies).length + " lookup bugs and 2 engine bugs planted");
 process.exit(fails ? 1 : 0);

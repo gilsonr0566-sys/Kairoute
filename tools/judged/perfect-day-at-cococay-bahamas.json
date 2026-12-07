@@ -1,0 +1,36 @@
+{
+ "key": "perfect day at cococay bahamas",
+ "city": "Perfect Day At Cococay Bahamas",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "harbour-beach": {
+   "names": [
+    "Harbour Beach"
+   ],
+   "lat": 25.8186,
+   "lng": -77.93535
+  },
+  "thrill-waterpark": {
+   "names": [
+    "Thrill Waterpark"
+   ],
+   "lat": 25.81909,
+   "lng": -77.93719
+  }
+ },
+ "visit": [
+  {
+   "at": "harbour-beach",
+   "lo": 60,
+   "hi": 180,
+   "why": "A beach is a long stay, not a brief stop."
+  },
+  {
+   "at": "thrill-waterpark",
+   "lo": 180,
+   "hi": 300,
+   "why": "A full water park fills much of the day."
+  }
+ ]
+}

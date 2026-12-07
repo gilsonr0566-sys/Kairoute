@@ -1,0 +1,328 @@
+{
+ "key": "hamburg germany",
+ "city": "Hamburg Germany",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "speicherstadt": {
+   "names": [
+    "Speicherstadt"
+   ],
+   "lat": 53.54333,
+   "lng": 9.99194
+  },
+  "hamburger-kunsthalle": {
+   "names": [
+    "Hamburger Kunsthalle"
+   ],
+   "lat": 53.555,
+   "lng": 10.00306
+  },
+  "elbphilharmonie": {
+   "names": [
+    "Elbphilharmonie"
+   ],
+   "lat": 53.54142,
+   "lng": 9.98419
+  },
+  "st-michaelis-church-hamburg": {
+   "names": [
+    "St. Michaelis Church, Hamburg"
+   ],
+   "lat": 53.54833,
+   "lng": 9.97889
+  },
+  "tierpark-hagenbeck": {
+   "names": [
+    "Tierpark Hagenbeck"
+   ],
+   "lat": 53.59639,
+   "lng": 9.93778
+  },
+  "chilehaus": {
+   "names": [
+    "Chilehaus"
+   ],
+   "lat": 53.5482,
+   "lng": 10.0016
+  },
+  "volksparkstadion": {
+   "names": [
+    "Volksparkstadion"
+   ],
+   "lat": 53.58694,
+   "lng": 9.89861
+  },
+  "port-of-hamburg": {
+   "names": [
+    "Port of Hamburg"
+   ],
+   "lat": 53.54,
+   "lng": 9.98278
+  },
+  "miniatur-wunderland": {
+   "names": [
+    "Miniatur Wunderland"
+   ],
+   "lat": 53.54382,
+   "lng": 9.98894
+  },
+  "islamic-centre-hamburg": {
+   "names": [
+    "Islamic Centre Hamburg"
+   ],
+   "lat": 53.57457,
+   "lng": 10.00842
+  },
+  "domkirche-st-marien": {
+   "names": [
+    "Domkirche St. Marien"
+   ],
+   "lat": 53.55766,
+   "lng": 10.01367
+  },
+  "binnenalster": {
+   "names": [
+    "Binnenalster"
+   ],
+   "lat": 53.55471,
+   "lng": 9.99511
+  },
+  "rote-flora": {
+   "names": [
+    "Rote Flora"
+   ],
+   "lat": 53.56199,
+   "lng": 9.9615
+  },
+  "heinrich-hertz-tower": {
+   "names": [
+    "Heinrich Hertz Tower"
+   ],
+   "lat": 53.56306,
+   "lng": 9.97583
+  },
+  "christianskirche": {
+   "names": [
+    "Christianskirche"
+   ],
+   "lat": 53.54694,
+   "lng": 9.93278
+  },
+  "eppendorf": {
+   "names": [
+    "Eppendorf"
+   ],
+   "lat": 53.59039,
+   "lng": 9.98688
+  },
+  "deichtorhallen": {
+   "names": [
+    "Deichtorhallen"
+   ],
+   "lat": 53.547,
+   "lng": 10.00652
+  },
+  "deutsches-schauspielhaus": {
+   "names": [
+    "Deutsches Schauspielhaus"
+   ],
+   "lat": 53.55442,
+   "lng": 10.00877
+  },
+  "hansa-theater": {
+   "names": [
+    "Hansa-Theater"
+   ],
+   "lat": 53.55347,
+   "lng": 10.01148
+  },
+  "fish-auction-hall": {
+   "names": [
+    "Fish Auction Hall"
+   ],
+   "lat": 53.54482,
+   "lng": 9.95178
+  },
+  "kaiser-wilhelm-denkmal-hamburg": {
+   "names": [
+    "Kaiser-Wilhelm-Denkmal, Hamburg"
+   ],
+   "lat": 53.55539,
+   "lng": 9.97806
+  },
+  "hulbehaus": {
+   "names": [
+    "Hulbehaus"
+   ],
+   "lat": 53.5505,
+   "lng": 9.99752
+  },
+  "bremen": {
+   "names": [
+    "Bremen"
+   ],
+   "lat": 53.07583,
+   "lng": 8.8075
+  },
+  "lubeck": {
+   "names": [
+    "Lübeck"
+   ],
+   "lat": 53.86972,
+   "lng": 10.68639
+  }
+ },
+ "visit": [
+  {
+   "at": "speicherstadt",
+   "lo": 45,
+   "hi": 90,
+   "why": "The warehouse district is the heart of a first visit."
+  },
+  {
+   "at": "hamburger-kunsthalle",
+   "lo": 90,
+   "hi": 150,
+   "why": "A major art museum."
+  },
+  {
+   "at": "elbphilharmonie",
+   "lo": 30,
+   "hi": 60,
+   "why": "The concert hall and its public plaza."
+  },
+  {
+   "at": "st-michaelis-church-hamburg",
+   "lo": 30,
+   "hi": 60,
+   "why": "The Michel and its tower view."
+  },
+  {
+   "at": "tierpark-hagenbeck",
+   "lo": 150,
+   "hi": 240,
+   "why": "A full zoo."
+  },
+  {
+   "at": "chilehaus",
+   "lo": 10,
+   "hi": 20,
+   "why": "An office building admired from outside."
+  },
+  {
+   "at": "port-of-hamburg",
+   "lo": 60,
+   "hi": 90,
+   "why": "The harbour, best seen on a harbour boat round trip."
+  },
+  {
+   "at": "miniatur-wunderland",
+   "lo": 120,
+   "hi": 180,
+   "why": "The huge model world holds visitors for hours."
+  },
+  {
+   "at": "domkirche-st-marien",
+   "lo": 15,
+   "hi": 25,
+   "why": "A modest church."
+  },
+  {
+   "at": "binnenalster",
+   "lo": 15,
+   "hi": 30,
+   "why": "A lakeside promenade."
+  },
+  {
+   "at": "christianskirche",
+   "lo": 10,
+   "hi": 20,
+   "why": "A small parish church."
+  },
+  {
+   "at": "deichtorhallen",
+   "lo": 60,
+   "hi": 120,
+   "why": "Large exhibition halls."
+  },
+  {
+   "at": "fish-auction-hall",
+   "lo": 15,
+   "hi": 30,
+   "why": "A hall seen briefly."
+  },
+  {
+   "at": "kaiser-wilhelm-denkmal-hamburg",
+   "lo": 5,
+   "hi": 10,
+   "why": "A statue."
+  },
+  {
+   "at": "hulbehaus",
+   "lo": 5,
+   "hi": 10,
+   "why": "A historic facade seen in passing."
+  },
+  {
+   "at": "bremen",
+   "lo": 240,
+   "hi": 360,
+   "why": "The old town deserves most of a day."
+  },
+  {
+   "at": "lubeck",
+   "lo": 240,
+   "hi": 360,
+   "why": "A whole heritage old town."
+  }
+ ],
+ "top": [
+  {
+   "at": "speicherstadt",
+   "why": "The warehouse district is the heart of a first visit."
+  },
+  {
+   "at": "elbphilharmonie",
+   "why": "The concert hall and its public plaza."
+  },
+  {
+   "at": "st-michaelis-church-hamburg",
+   "why": "The Michel and its tower view."
+  },
+  {
+   "at": "port-of-hamburg",
+   "why": "The harbour, best seen on a harbour boat round trip."
+  }
+ ],
+ "skip": [
+  {
+   "at": "volksparkstadion",
+   "why": "A football stadium far from the centre."
+  },
+  {
+   "at": "islamic-centre-hamburg",
+   "why": "A religious institution not open to visitors."
+  },
+  {
+   "at": "rote-flora",
+   "why": "An occupied cultural centre."
+  },
+  {
+   "at": "heinrich-hertz-tower",
+   "why": "The television tower is closed to the public."
+  },
+  {
+   "at": "eppendorf",
+   "why": "A residential district."
+  },
+  {
+   "at": "deutsches-schauspielhaus",
+   "why": "A working theatre."
+  },
+  {
+   "at": "hansa-theater",
+   "why": "A variety theatre."
+  }
+ ]
+}

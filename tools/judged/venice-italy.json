@@ -102,6 +102,55 @@
    "lat": 45.43082,
    "lng": 12.33154,
    "wd": "Q1049033"
+  },
+  "ca-pesaro": {
+   "names": [
+    "Ca' Pesaro"
+   ],
+   "lat": 45.441,
+   "lng": 12.33146
+  },
+  "grassi-palace": {
+   "names": [
+    "Grassi Palace"
+   ],
+   "lat": 45.4338,
+   "lng": 12.32794
+  },
+  "santa-maria-dei-miracoli-church-venice": {
+   "names": [
+    "Santa Maria dei Miracoli Church, Venice"
+   ],
+   "lat": 45.43943,
+   "lng": 12.3392
+  },
+  "internazionale-gallery-of-modern-art": {
+   "names": [
+    "Internazionale Gallery of Modern Art"
+   ],
+   "lat": 45.4409,
+   "lng": 12.3316
+  },
+  "venice-burano": {
+   "names": [
+    "Venice/Burano"
+   ],
+   "lat": 45.4833,
+   "lng": 12.4167
+  },
+  "mestre": {
+   "names": [
+    "Mestre"
+   ],
+   "lat": 45.49056,
+   "lng": 12.23806
+  },
+  "venice-torcello": {
+   "names": [
+    "Venice/Torcello"
+   ],
+   "lat": 45.497,
+   "lng": 12.416
   }
  },
  "parts": [
@@ -163,12 +212,98 @@
   {
    "at": "doge",
    "why": "The palace of the Venetian Republic, with the Bridge of Sighs."
+  },
+  {
+   "at": "rialto",
+   "why": "The famous bridge over the Grand Canal."
   }
  ],
  "skip": [
   {
    "at": "archives",
    "why": "A working archive for researchers."
+  },
+  {
+   "at": "internazionale-gallery-of-modern-art",
+   "why": "The gallery inside Ca' Pesaro, already listed."
+  },
+  {
+   "at": "mestre",
+   "why": "The modern mainland town."
+  }
+ ],
+ "visit": [
+  {
+   "at": "basilica",
+   "lo": 30,
+   "hi": 60,
+   "why": "The heart of any first visit to Venice."
+  },
+  {
+   "at": "doge",
+   "lo": 90,
+   "hi": 120,
+   "why": "The palace, its great halls and the Bridge of Sighs."
+  },
+  {
+   "at": "accademia",
+   "lo": 75,
+   "hi": 120,
+   "why": "The major gallery of Venetian painting."
+  },
+  {
+   "at": "rialto",
+   "lo": 15,
+   "hi": 30,
+   "why": "The famous bridge over the Grand Canal."
+  },
+  {
+   "at": "ca-pesaro",
+   "lo": 60,
+   "hi": 90,
+   "why": "A full modern art museum."
+  },
+  {
+   "at": "grassi-palace",
+   "lo": 60,
+   "hi": 90,
+   "why": "A contemporary art venue."
+  },
+  {
+   "at": "santa-maria-dei-miracoli-church-venice",
+   "lo": 10,
+   "hi": 20,
+   "why": "A tiny church."
+  },
+  {
+   "at": "archmus",
+   "lo": 30,
+   "hi": 45,
+   "why": "A few rooms entered through the Correr Museum."
+  },
+  {
+   "at": "giacomo",
+   "lo": 5,
+   "hi": 15,
+   "why": "A very small church."
+  },
+  {
+   "at": "dogana",
+   "lo": 45,
+   "hi": 90,
+   "why": "A contemporary art museum."
+  },
+  {
+   "at": "venice-burano",
+   "lo": 90,
+   "hi": 150,
+   "why": "A small island of painted houses."
+  },
+  {
+   "at": "venice-torcello",
+   "lo": 60,
+   "hi": 90,
+   "why": "A quiet island with a cathedral."
   }
  ]
 }

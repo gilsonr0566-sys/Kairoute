@@ -15,6 +15,7 @@ One file per place (`<places key>.json`, the same key as `tools/places/data`). E
 | `rides` | which of the ways the app found a local would take | `E.makeTravel` pick (10-travel.js) |
 | `top` / `minor` / `skip` | a guide's highlight / a sight it wouldn't plan unprompted / not a visit at all | `E.worth` (+30 / -25 / -60) |
 | `tips` | crowd and timing advice for a sight with none of its own, shown as "your guide's advice" | stop card, spoken tip |
+| `visit` | a guide's range of minutes AT a sight (`lo`-`hi`); the guide's own length is kept inside it, moved to the nearer end outside it; never a story walk | `judgedVisit` (zz-engine-bucket.js plan, sight card) |
 | `missing` | a major sight the app's list lacks (report only, never added by a judgment) | none |
 
 A judgment only chooses among what real data already gave the app: it never adds a sight, a ride, a time or a
@@ -27,6 +28,12 @@ the engine's rules.
 `node tools/judged/check.cjs` ties every judged place to a real sight, stop or pier (written guides, places files,
 the test trips' guides) within its reach, keeps parts and pairs close, checks a named line against the place's
 transit data, and refuses any reason or tip that states a time, a number, a price or a promise.
+
+Screen check: `node tools/judged/screen-check.cjs beta2-site` plans a saved test trip's Naples day offline and checks the plan and
+the stop cards use the judged lengths (a page copy with the lengths ignored must fail). Runs in release gate part 1.
+
+The Dec 7 visit lengths, highlights and non-sights (about 800 sights of the 41 test-trip cities) came from a guide review
+by Claude Fable of every sight on the saved test trips' guides.
 
 ## Adding a city
 

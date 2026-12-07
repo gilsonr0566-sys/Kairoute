@@ -177,6 +177,27 @@
    "lat": 37.99236,
    "lng": 23.70806,
    "wd": "Q193093"
+  },
+  "acropolis-and-parthenon": {
+   "names": [
+    "Acropolis and Parthenon"
+   ],
+   "lat": 37.9715,
+   "lng": 23.7257
+  },
+  "plaka-and-anafiotika": {
+   "names": [
+    "Plaka and Anafiotika"
+   ],
+   "lat": 37.9728,
+   "lng": 23.73
+  },
+  "corinth-canal": {
+   "names": [
+    "Corinth Canal"
+   ],
+   "lat": 37.9353,
+   "lng": 22.9878
   }
  },
  "parts": [
@@ -275,6 +296,36 @@
   {
    "at": "plato",
    "why": "Only low ruins in a public park remain; a guide plans it only for someone keen on philosophy."
+  }
+ ],
+ "visit": [
+  {
+   "at": "acropolis-and-parthenon",
+   "lo": 90,
+   "hi": 150,
+   "why": "The defining sight of Athens; no first visit skips it."
+  },
+  {
+   "at": "plaka-and-anafiotika",
+   "lo": 45,
+   "hi": 90,
+   "why": "The old quarter under the Acropolis is part of every first visit."
+  },
+  {
+   "at": "corinth-canal",
+   "lo": 10,
+   "hi": 20,
+   "why": "A photo stop from the bridge."
+  }
+ ],
+ "top": [
+  {
+   "at": "acropolis-and-parthenon",
+   "why": "The defining sight of Athens; no first visit skips it."
+  },
+  {
+   "at": "plaka-and-anafiotika",
+   "why": "The old quarter under the Acropolis is part of every first visit."
   }
  ]
 }

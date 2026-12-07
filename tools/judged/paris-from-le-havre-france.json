@@ -158,6 +158,76 @@
    ],
    "lat": 48.86098,
    "lng": 2.29787
+  },
+  "pere-lachaise-cemetery": {
+   "names": [
+    "Père Lachaise Cemetery"
+   ],
+   "lat": 48.86111,
+   "lng": 2.39417
+  },
+  "bastille": {
+   "names": [
+    "Bastille"
+   ],
+   "lat": 48.85333,
+   "lng": 2.36917
+  },
+  "palais-garnier": {
+   "names": [
+    "Palais Garnier"
+   ],
+   "lat": 48.87194,
+   "lng": 2.33167
+  },
+  "sacre-cur": {
+   "names": [
+    "Sacré-Cœur"
+   ],
+   "lat": 48.88665,
+   "lng": 2.34295
+  },
+  "la-madeleine": {
+   "names": [
+    "La Madeleine"
+   ],
+   "lat": 48.87,
+   "lng": 2.32417
+  },
+  "chateau-de-vincennes": {
+   "names": [
+    "Château de Vincennes"
+   ],
+   "lat": 48.84278,
+   "lng": 2.43583
+  },
+  "hotel-de-ville-paris": {
+   "names": [
+    "Hôtel de Ville, Paris"
+   ],
+   "lat": 48.85639,
+   "lng": 2.35222
+  },
+  "saint-jacques-tower": {
+   "names": [
+    "Saint-Jacques Tower"
+   ],
+   "lat": 48.85776,
+   "lng": 2.34878
+  },
+  "arenes-de-lutece": {
+   "names": [
+    "Arènes de Lutèce"
+   ],
+   "lat": 48.845,
+   "lng": 2.35306
+  },
+  "disneyland-paris": {
+   "names": [
+    "Disneyland Paris"
+   ],
+   "lat": 48.86872,
+   "lng": 2.7818
   }
  },
  "apart": [
@@ -239,6 +309,14 @@
   {
    "at": "orsay",
    "why": "The great Impressionist collection."
+  },
+  {
+   "at": "arc",
+   "why": "The defining monument at the top of the Champs-Élysées."
+  },
+  {
+   "at": "sacre-cur",
+   "why": "The white basilica crowning Montmartre."
   }
  ],
  "minor": [
@@ -265,6 +343,116 @@
   {
    "at": "vincennes-bois",
    "why": "A large park on the edge of the city, for a long walk."
+  }
+ ],
+ "visit": [
+  {
+   "at": "eiffel",
+   "lo": 60,
+   "hi": 150,
+   "why": "The symbol of Paris."
+  },
+  {
+   "at": "louvre",
+   "lo": 150,
+   "hi": 240,
+   "why": "The world's most famous museum."
+  },
+  {
+   "at": "notredame",
+   "lo": 30,
+   "hi": 60,
+   "why": "The cathedral at the heart of Paris."
+  },
+  {
+   "at": "orsay",
+   "lo": 120,
+   "hi": 180,
+   "why": "Home of the Impressionists."
+  },
+  {
+   "at": "arc",
+   "lo": 20,
+   "hi": 45,
+   "why": "The defining monument at the top of the Champs-Élysées."
+  },
+  {
+   "at": "pere-lachaise-cemetery",
+   "lo": 60,
+   "hi": 120,
+   "why": "Finding the famous graves takes time."
+  },
+  {
+   "at": "bastille",
+   "lo": 10,
+   "hi": 20,
+   "why": "Only a square with a column to look at."
+  },
+  {
+   "at": "palais-garnier",
+   "lo": 45,
+   "hi": 75,
+   "why": "The staircase, foyer and auditorium."
+  },
+  {
+   "at": "sacre-cur",
+   "lo": 30,
+   "hi": 60,
+   "why": "The white basilica crowning Montmartre."
+  },
+  {
+   "at": "invalides",
+   "lo": 60,
+   "hi": 120,
+   "why": "Napoleon's tomb and the army museum."
+  },
+  {
+   "at": "champ",
+   "lo": 15,
+   "hi": 30,
+   "why": "A lawn for photos of the tower."
+  },
+  {
+   "at": "la-madeleine",
+   "lo": 15,
+   "hi": 30,
+   "why": "A church you step into briefly."
+  },
+  {
+   "at": "chateau-de-vincennes",
+   "lo": 60,
+   "hi": 90,
+   "why": "The keep and chapel."
+  },
+  {
+   "at": "hotel-de-ville-paris",
+   "lo": 10,
+   "hi": 15,
+   "why": "Admired from the square outside."
+  },
+  {
+   "at": "vincennes-bois",
+   "lo": 60,
+   "hi": 120,
+   "why": "A vast park on the city edge."
+  },
+  {
+   "at": "saint-jacques-tower",
+   "lo": 10,
+   "hi": 15,
+   "why": "A lone tower seen from its small park."
+  },
+  {
+   "at": "arenes-de-lutece",
+   "lo": 15,
+   "hi": 25,
+   "why": "Small Roman arena remains."
+  },
+  {
+   "at": "disneyland-paris",
+   "lo": 360,
+   "hi": 600,
+   "why": "A theme park fills a whole day."
   }
  ]
 }

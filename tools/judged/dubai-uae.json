@@ -50,6 +50,13 @@
    "lat": 25.21912,
    "lng": 55.2821,
    "wd": "Q22948398"
+  },
+  "grand-mosque": {
+   "names": [
+    "Grand Mosque"
+   ],
+   "lat": 25.26444,
+   "lng": 55.29667
   }
  },
  "together": [
@@ -75,6 +82,32 @@
   {
    "name": "Burj Khalifa",
    "why": "The world's tallest building is the sight most visitors come to see, and the app's list for the city doesn't have it."
+  }
+ ],
+ "visit": [
+  {
+   "at": "museum",
+   "lo": 45,
+   "hi": 60,
+   "why": "A compact fort museum."
+  },
+  {
+   "at": "frame",
+   "lo": 45,
+   "hi": 75,
+   "why": "Queues, the lift and the glass bridge."
+  },
+  {
+   "at": "jumeirah",
+   "lo": 60,
+   "hi": 75,
+   "why": "Visitors go inside only on the guided tour."
+  },
+  {
+   "at": "grand-mosque",
+   "lo": 5,
+   "hi": 15,
+   "why": "An outside look while walking Bur Dubai."
   }
  ]
 }

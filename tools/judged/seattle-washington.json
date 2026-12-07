@@ -1,0 +1,94 @@
+{
+ "key": "seattle washington",
+ "city": "Seattle Washington",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "space-needle": {
+   "names": [
+    "Space Needle"
+   ],
+   "lat": 47.6204,
+   "lng": -122.3491
+  },
+  "pioneer-square": {
+   "names": [
+    "Pioneer Square"
+   ],
+   "lat": 47.60199,
+   "lng": -122.33388
+  },
+  "climate-pledge-arena": {
+   "names": [
+    "Climate Pledge Arena"
+   ],
+   "lat": 47.62222,
+   "lng": -122.35417
+  },
+  "amazon-spheres": {
+   "names": [
+    "Amazon Spheres"
+   ],
+   "lat": 47.61556,
+   "lng": -122.33944
+  },
+  "statue-of-lenin": {
+   "names": [
+    "Statue of Lenin"
+   ],
+   "lat": 47.65138,
+   "lng": -122.35097
+  },
+  "seattle-aquarium": {
+   "names": [
+    "Seattle Aquarium"
+   ],
+   "lat": 47.6077,
+   "lng": -122.343
+  }
+ },
+ "visit": [
+  {
+   "at": "space-needle",
+   "lo": 60,
+   "hi": 90,
+   "why": "The symbol of the city."
+  },
+  {
+   "at": "pioneer-square",
+   "lo": 30,
+   "hi": 60,
+   "why": "A whole historic neighbourhood to walk."
+  },
+  {
+   "at": "amazon-spheres",
+   "lo": 10,
+   "hi": 20,
+   "why": "Seen only from outside."
+  },
+  {
+   "at": "statue-of-lenin",
+   "lo": 5,
+   "hi": 15,
+   "why": "A street statue."
+  },
+  {
+   "at": "seattle-aquarium",
+   "lo": 90,
+   "hi": 120,
+   "why": "A mid-sized aquarium."
+  }
+ ],
+ "top": [
+  {
+   "at": "space-needle",
+   "why": "The symbol of the city."
+  }
+ ],
+ "skip": [
+  {
+   "at": "climate-pledge-arena",
+   "why": "An event arena."
+  }
+ ]
+}

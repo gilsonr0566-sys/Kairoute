@@ -1,0 +1,172 @@
+{
+ "key": "corpus christi",
+ "city": "Corpus Christi",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "texas-state-aquarium": {
+   "names": [
+    "Texas State Aquarium"
+   ],
+   "lat": 27.81388,
+   "lng": -97.39262
+  },
+  "uss-lexington-museum-on-the-bay": {
+   "names": [
+    "USS Lexington Museum on the Bay"
+   ],
+   "lat": 27.81487,
+   "lng": -97.38871
+  },
+  "mirador-de-la-flor": {
+   "names": [
+    "Mirador de la Flor"
+   ],
+   "lat": 27.79664,
+   "lng": -97.39101
+  },
+  "art-museum-of-south-texas": {
+   "names": [
+    "Art Museum of South Texas"
+   ],
+   "lat": 27.81039,
+   "lng": -97.39299
+  },
+  "art-center-of-corpus-christi": {
+   "names": [
+    "Art Center of Corpus Christi"
+   ],
+   "lat": 27.79201,
+   "lng": -97.39255
+  },
+  "k-space-contemporary-gallery": {
+   "names": [
+    "K Space Contemporary Gallery"
+   ],
+   "lat": 27.7977,
+   "lng": -97.3941
+  },
+  "texas-state-museum-of-asian-cultures-and": {
+   "names": [
+    "Texas State Museum of Asian Cultures and Education Center"
+   ],
+   "lat": 27.80885,
+   "lng": -97.39644
+  },
+  "artesian-park": {
+   "names": [
+    "Artesian Park"
+   ],
+   "lat": 27.79942,
+   "lng": -97.39439
+  },
+  "flour-bluff": {
+   "names": [
+    "Flour Bluff"
+   ],
+   "lat": 27.64456,
+   "lng": -97.29625
+  },
+  "harbor-lights": {
+   "names": [
+    "Harbor Lights"
+   ],
+   "lat": 27.68899,
+   "lng": -97.32032
+  },
+  "king-ranch": {
+   "names": [
+    "King Ranch"
+   ],
+   "lat": 27.72365,
+   "lng": -97.40122
+  },
+  "nueces-bay": {
+   "names": [
+    "Nueces Bay"
+   ],
+   "lat": 27.85152,
+   "lng": -97.41989
+  }
+ },
+ "visit": [
+  {
+   "at": "texas-state-aquarium",
+   "lo": 120,
+   "hi": 180,
+   "why": "The headline attraction of the city."
+  },
+  {
+   "at": "uss-lexington-museum-on-the-bay",
+   "lo": 120,
+   "hi": 180,
+   "why": "The aircraft carrier on the bay is the city's landmark sight."
+  },
+  {
+   "at": "mirador-de-la-flor",
+   "lo": 10,
+   "hi": 20,
+   "why": "A memorial statue on the seawall; a brief photo stop."
+  },
+  {
+   "at": "art-museum-of-south-texas",
+   "lo": 45,
+   "hi": 75,
+   "why": "A compact museum."
+  },
+  {
+   "at": "art-center-of-corpus-christi",
+   "lo": 20,
+   "hi": 40,
+   "why": "A small community gallery."
+  },
+  {
+   "at": "k-space-contemporary-gallery",
+   "lo": 15,
+   "hi": 30,
+   "why": "A single small gallery."
+  },
+  {
+   "at": "texas-state-museum-of-asian-cultures-and",
+   "lo": 30,
+   "hi": 45,
+   "why": "A small collection."
+  },
+  {
+   "at": "artesian-park",
+   "lo": 10,
+   "hi": 15,
+   "why": "A small downtown square; a brief pause."
+  },
+  {
+   "at": "king-ranch",
+   "lo": 120,
+   "hi": 180,
+   "why": "The ranch tour and museum on site."
+  }
+ ],
+ "top": [
+  {
+   "at": "texas-state-aquarium",
+   "why": "The headline attraction of the city."
+  },
+  {
+   "at": "uss-lexington-museum-on-the-bay",
+   "why": "The aircraft carrier on the bay is the city's landmark sight."
+  }
+ ],
+ "skip": [
+  {
+   "at": "flour-bluff",
+   "why": "A residential neighborhood."
+  },
+  {
+   "at": "harbor-lights",
+   "why": "A seasonal event rather than a place to visit."
+  },
+  {
+   "at": "nueces-bay",
+   "why": "A body of water with no visitor sight."
+  }
+ ]
+}

@@ -44,5 +44,13 @@
    "name": "Grand Turk Lighthouse",
    "why": "The island's best-known landmark is not on the app's list."
   }
+ ],
+ "visit": [
+  {
+   "at": "museum",
+   "lo": 40,
+   "hi": 60,
+   "why": "A small museum in an old house."
+  }
  ]
 }

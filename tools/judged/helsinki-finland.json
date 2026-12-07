@@ -1,0 +1,189 @@
+{
+ "key": "helsinki finland",
+ "city": "Helsinki Finland",
+ "judged": "2026-12-07",
+ "by": "Claude, at build time (checked by tools/judged/check.cjs)",
+ "places": {
+  "suomenlinna": {
+   "names": [
+    "Suomenlinna"
+   ],
+   "lat": 60.1454,
+   "lng": 24.9893
+  },
+  "helsinki-cathedral": {
+   "names": [
+    "Helsinki Cathedral"
+   ],
+   "lat": 60.17034,
+   "lng": 24.95225
+  },
+  "temppeliaukio-church": {
+   "names": [
+    "Temppeliaukio Church"
+   ],
+   "lat": 60.173,
+   "lng": 24.9252
+  },
+  "presidential-palace": {
+   "names": [
+    "Presidential Palace"
+   ],
+   "lat": 60.16824,
+   "lng": 24.95641
+  },
+  "eduskuntatalo": {
+   "names": [
+    "Eduskuntatalo"
+   ],
+   "lat": 60.17252,
+   "lng": 24.93315
+  },
+  "tamminiemi": {
+   "names": [
+    "Tamminiemi"
+   ],
+   "lat": 60.18858,
+   "lng": 24.88511
+  },
+  "seurasaari": {
+   "names": [
+    "Seurasaari"
+   ],
+   "lat": 60.18574,
+   "lng": 24.88462
+  },
+  "helsinki-synagogue": {
+   "names": [
+    "Helsinki Synagogue"
+   ],
+   "lat": 60.16737,
+   "lng": 24.92839
+  },
+  "sinebrychoff-park": {
+   "names": [
+    "Sinebrychoff park"
+   ],
+   "lat": 60.16162,
+   "lng": 24.93365
+  },
+  "lasipalatsi": {
+   "names": [
+    "Lasipalatsi"
+   ],
+   "lat": 60.17028,
+   "lng": 24.93694
+  },
+  "ursa-observatory": {
+   "names": [
+    "Ursa Observatory"
+   ],
+   "lat": 60.1555,
+   "lng": 24.95545
+  },
+  "metsatalo": {
+   "names": [
+    "Metsätalo"
+   ],
+   "lat": 60.17265,
+   "lng": 24.94973
+  },
+  "kamppi-chapel": {
+   "names": [
+    "Kamppi Chapel"
+   ],
+   "lat": 60.16944,
+   "lng": 24.93593
+  }
+ },
+ "visit": [
+  {
+   "at": "suomenlinna",
+   "lo": 150,
+   "hi": 240,
+   "why": "The sea fortress spread over several islands."
+  },
+  {
+   "at": "helsinki-cathedral",
+   "lo": 20,
+   "hi": 45,
+   "why": "The white cathedral above Senate Square."
+  },
+  {
+   "at": "temppeliaukio-church",
+   "lo": 20,
+   "hi": 30,
+   "why": "The church carved into rock."
+  },
+  {
+   "at": "presidential-palace",
+   "lo": 5,
+   "hi": 10,
+   "why": "Seen only from outside."
+  },
+  {
+   "at": "eduskuntatalo",
+   "lo": 10,
+   "hi": 15,
+   "why": "Admired from outside."
+  },
+  {
+   "at": "tamminiemi",
+   "lo": 45,
+   "hi": 75,
+   "why": "A single house museum."
+  },
+  {
+   "at": "seurasaari",
+   "lo": 90,
+   "hi": 150,
+   "why": "An island open-air museum."
+  },
+  {
+   "at": "sinebrychoff-park",
+   "lo": 15,
+   "hi": 30,
+   "why": "A small neighbourhood park."
+  },
+  {
+   "at": "lasipalatsi",
+   "lo": 10,
+   "hi": 20,
+   "why": "A building seen briefly from outside."
+  },
+  {
+   "at": "kamppi-chapel",
+   "lo": 10,
+   "hi": 20,
+   "why": "A tiny chapel of silence."
+  }
+ ],
+ "top": [
+  {
+   "at": "suomenlinna",
+   "why": "The sea fortress spread over several islands."
+  },
+  {
+   "at": "helsinki-cathedral",
+   "why": "The white cathedral above Senate Square."
+  },
+  {
+   "at": "temppeliaukio-church",
+   "why": "The church carved into rock."
+  }
+ ],
+ "skip": [
+  {
+   "at": "helsinki-synagogue",
+   "why": "Not generally open to casual visitors."
+  },
+  {
+   "at": "ursa-observatory",
+   "why": "Rarely open to visitors."
+  },
+  {
+   "at": "metsatalo",
+   "why": "A university building."
+  }
+ ]
+}

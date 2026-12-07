@@ -75,6 +75,34 @@
    ],
    "lat": 42.41861,
    "lng": 18.7175
+  },
+  "njegusi": {
+   "names": [
+    "Njeguši"
+   ],
+   "lat": 42.43389,
+   "lng": 18.81028
+  },
+  "lovcen-national-park": {
+   "names": [
+    "Lovćen National Park"
+   ],
+   "lat": 42.405,
+   "lng": 18.81833
+  },
+  "serbian-orthodox-church-of-st-nicolas-in": {
+   "names": [
+    "Serbian Orthodox church of St Nicolas in Kotor"
+   ],
+   "lat": 42.42575,
+   "lng": 18.77089
+  },
+  "maritime-museum-of-montenegro-in-kotor": {
+   "names": [
+    "Maritime Museum of Montenegro in Kotor"
+   ],
+   "lat": 42.4252,
+   "lng": 18.77136
   }
  },
  "parts": [
@@ -129,6 +157,56 @@
   {
    "at": "mrcevac",
    "why": "A village inland."
+  }
+ ],
+ "visit": [
+  {
+   "at": "cathedral",
+   "lo": 20,
+   "hi": 40,
+   "why": "The cathedral is the landmark of the old town."
+  },
+  {
+   "at": "walls",
+   "lo": 90,
+   "hi": 150,
+   "why": "The steep climb to the fortress above the bay."
+  },
+  {
+   "at": "njegusi",
+   "lo": 45,
+   "hi": 90,
+   "why": "A mountain village stop."
+  },
+  {
+   "at": "lovcen-national-park",
+   "lo": 120,
+   "hi": 180,
+   "why": "The mountain park and the mausoleum."
+  },
+  {
+   "at": "remedy",
+   "lo": 10,
+   "hi": 15,
+   "why": "A small chapel on the fortress climb."
+  },
+  {
+   "at": "serbian-orthodox-church-of-st-nicolas-in",
+   "lo": 10,
+   "hi": 20,
+   "why": "A church you step into briefly."
+  },
+  {
+   "at": "maritime-museum-of-montenegro-in-kotor",
+   "lo": 40,
+   "hi": 60,
+   "why": "A small palace museum."
+  }
+ ],
+ "skip": [
+  {
+   "at": "giovanni",
+   "why": "The top of the fortress climb already listed."
   }
  ]
 }

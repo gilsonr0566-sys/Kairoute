@@ -96,6 +96,83 @@
    ],
    "lat": 38.7125,
    "lng": -9.15361
+  },
+  "jeronimos-monastery": {
+   "names": [
+    "Jerónimos Monastery"
+   ],
+   "lat": 38.69832,
+   "lng": -9.20665
+  },
+  "25-de-abril-bridge": {
+   "names": [
+    "25 de Abril Bridge"
+   ],
+   "lat": 38.69418,
+   "lng": -9.17815
+  },
+  "padrao-dos-descobrimentos": {
+   "names": [
+    "Padrão dos Descobrimentos"
+   ],
+   "lat": 38.69361,
+   "lng": -9.20556
+  },
+  "monastery-of-sao-vicente-de-fora": {
+   "names": [
+    "Monastery of São Vicente de Fora"
+   ],
+   "lat": 38.71472,
+   "lng": -9.12778
+  },
+  "lisbon-oceanarium": {
+   "names": [
+    "Lisbon Oceanarium"
+   ],
+   "lat": 38.76353,
+   "lng": -9.09375
+  },
+  "lisbon-zoo": {
+   "names": [
+    "Lisbon Zoo"
+   ],
+   "lat": 38.7437,
+   "lng": -9.1703
+  },
+  "national-coach-museum": {
+   "names": [
+    "National Coach Museum"
+   ],
+   "lat": 38.69778,
+   "lng": -9.19972
+  },
+  "church-of-nossa-senhora-da-conceicao-vel": {
+   "names": [
+    "Church of Nossa Senhora da Conceição Velha"
+   ],
+   "lat": 38.70885,
+   "lng": -9.13421
+  },
+  "design-museum": {
+   "names": [
+    "Design Museum"
+   ],
+   "lat": 38.70914,
+   "lng": -9.1367
+  },
+  "pavilhao-do-conhecimento-ciencia-viva-sc": {
+   "names": [
+    "Pavilhão do Conhecimento - Ciência Viva Science Centre"
+   ],
+   "lat": 38.76223,
+   "lng": -9.09561
+  },
+  "sintra": {
+   "names": [
+    "Sintra"
+   ],
+   "lat": 38.79736,
+   "lng": -9.39042
   }
  },
  "together": [
@@ -145,6 +222,14 @@
   {
    "at": "castle",
    "why": "The castle above the Alfama, with the best views over the city."
+  },
+  {
+   "at": "jeronimos-monastery",
+   "why": "Lisbon's great monument."
+  },
+  {
+   "at": "comercio",
+   "why": "The grand riverfront square."
   }
  ],
  "minor": [
@@ -159,6 +244,92 @@
   {
    "at": "saobento",
    "why": "The parliament, seen from outside; tours are rare."
+  }
+ ],
+ "visit": [
+  {
+   "at": "jeronimos-monastery",
+   "lo": 45,
+   "hi": 90,
+   "why": "Lisbon's great monument."
+  },
+  {
+   "at": "belem",
+   "lo": 20,
+   "hi": 45,
+   "why": "The riverside tower is the emblem of Lisbon."
+  },
+  {
+   "at": "25-de-abril-bridge",
+   "lo": 10,
+   "hi": 20,
+   "why": "A bridge admired from a viewpoint."
+  },
+  {
+   "at": "comercio",
+   "lo": 15,
+   "hi": 30,
+   "why": "The grand riverfront square."
+  },
+  {
+   "at": "castle",
+   "lo": 60,
+   "hi": 90,
+   "why": "The hilltop castle with the best views."
+  },
+  {
+   "at": "padrao-dos-descobrimentos",
+   "lo": 15,
+   "hi": 30,
+   "why": "A monument seen from outside."
+  },
+  {
+   "at": "monastery-of-sao-vicente-de-fora",
+   "lo": 45,
+   "hi": 60,
+   "why": "Cloisters, tile panels and rooftop."
+  },
+  {
+   "at": "lisbon-oceanarium",
+   "lo": 120,
+   "hi": 180,
+   "why": "A large aquarium."
+  },
+  {
+   "at": "lisbon-zoo",
+   "lo": 180,
+   "hi": 240,
+   "why": "A full zoo is a half-day outing."
+  },
+  {
+   "at": "national-coach-museum",
+   "lo": 45,
+   "hi": 75,
+   "why": "One big hall of carriages."
+  },
+  {
+   "at": "church-of-nossa-senhora-da-conceicao-vel",
+   "lo": 10,
+   "hi": 20,
+   "why": "Admired for its carved doorway."
+  },
+  {
+   "at": "design-museum",
+   "lo": 45,
+   "hi": 75,
+   "why": "A compact museum."
+  },
+  {
+   "at": "pavilhao-do-conhecimento-ciencia-viva-sc",
+   "lo": 90,
+   "hi": 150,
+   "why": "A hands-on science centre."
+  },
+  {
+   "at": "sintra",
+   "lo": 300,
+   "hi": 420,
+   "why": "Palaces spread over the hills."
   }
  ]
 }

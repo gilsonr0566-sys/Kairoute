@@ -31,6 +31,13 @@
    "lat": 38.19481,
    "lng": 15.55263,
    "wd": "Q1423732"
+  },
+  "messina-cathedral-and-the-astronomical-c": {
+   "names": [
+    "Messina Cathedral and the astronomical clock"
+   ],
+   "lat": 38.1925,
+   "lng": 15.5545
   }
  },
  "together": [
@@ -50,6 +57,18 @@
   {
    "at": "duomo",
    "why": "The cathedral's mechanical clock tower is the city's best-known sight."
+  },
+  {
+   "at": "messina-cathedral-and-the-astronomical-c",
+   "why": "The cathedral square and its mechanical clock are what every Messina visitor sees."
+  }
+ ],
+ "visit": [
+  {
+   "at": "messina-cathedral-and-the-astronomical-c",
+   "lo": 30,
+   "hi": 50,
+   "why": "The cathedral square and its mechanical clock are what every Messina visitor sees."
   }
  ]
 }

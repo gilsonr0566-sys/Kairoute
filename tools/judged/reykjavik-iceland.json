@@ -59,6 +59,62 @@
    "lat": 64.1292,
    "lng": -21.9189,
    "wd": "Q1367886"
+  },
+  "icelandic-phallological-museum": {
+   "names": [
+    "Icelandic Phallological Museum"
+   ],
+   "lat": 64.1485,
+   "lng": -21.93578
+  },
+  "tjornin": {
+   "names": [
+    "Tjörnin"
+   ],
+   "lat": 64.14482,
+   "lng": -21.94222
+  },
+  "landakotskirkja": {
+   "names": [
+    "Landakotskirkja"
+   ],
+   "lat": 64.14744,
+   "lng": -21.94855
+  },
+  "reykjavik-art-museum": {
+   "names": [
+    "Reykjavik Art Museum"
+   ],
+   "lat": 64.149,
+   "lng": -21.9406
+  },
+  "national-gallery-of-iceland": {
+   "names": [
+    "National Gallery of Iceland"
+   ],
+   "lat": 64.14417,
+   "lng": -21.93917
+  },
+  "rahus-reykjavikur": {
+   "names": [
+    "Ráðhús Reykjavíkur"
+   ],
+   "lat": 64.14583,
+   "lng": -21.94222
+  },
+  "arbjarsafn": {
+   "names": [
+    "Árbæjarsafn"
+   ],
+   "lat": 64.118,
+   "lng": -21.818
+  },
+  "hafnarfjorur": {
+   "names": [
+    "Hafnarfjörður"
+   ],
+   "lat": 64.0667,
+   "lng": -21.95
   }
  },
  "parts": [
@@ -89,6 +145,92 @@
   {
    "at": "hallgrims",
    "why": "The church whose tower overlooks the whole city."
+  }
+ ],
+ "visit": [
+  {
+   "at": "hallgrims",
+   "lo": 20,
+   "hi": 40,
+   "why": "The church and its tower view."
+  },
+  {
+   "at": "icelandic-phallological-museum",
+   "lo": 30,
+   "hi": 45,
+   "why": "A small novelty museum."
+  },
+  {
+   "at": "tjornin",
+   "lo": 15,
+   "hi": 30,
+   "why": "A city pond you stroll beside."
+  },
+  {
+   "at": "videy",
+   "lo": 120,
+   "hi": 180,
+   "why": "An island reached by ferry."
+  },
+  {
+   "at": "peace",
+   "lo": 10,
+   "hi": 20,
+   "why": "A light installation seen briefly."
+  },
+  {
+   "at": "althing",
+   "lo": 5,
+   "hi": 15,
+   "why": "Seen from outside on the square."
+  },
+  {
+   "at": "landakotskirkja",
+   "lo": 10,
+   "hi": 20,
+   "why": "A church you step into briefly."
+  },
+  {
+   "at": "perlan",
+   "lo": 90,
+   "hi": 150,
+   "why": "The exhibitions, ice cave and viewing deck."
+  },
+  {
+   "at": "cathedral",
+   "lo": 10,
+   "hi": 20,
+   "why": "A small, plain church."
+  },
+  {
+   "at": "reykjavik-art-museum",
+   "lo": 45,
+   "hi": 75,
+   "why": "A mid-sized gallery."
+  },
+  {
+   "at": "national-gallery-of-iceland",
+   "lo": 45,
+   "hi": 60,
+   "why": "A compact gallery."
+  },
+  {
+   "at": "rahus-reykjavikur",
+   "lo": 10,
+   "hi": 20,
+   "why": "A quick look at the city hall."
+  },
+  {
+   "at": "arbjarsafn",
+   "lo": 60,
+   "hi": 90,
+   "why": "An open-air museum of old houses."
+  },
+  {
+   "at": "hafnarfjorur",
+   "lo": 90,
+   "hi": 150,
+   "why": "A small harbour town."
   }
  ]
 }

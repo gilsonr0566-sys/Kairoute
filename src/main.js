@@ -6525,7 +6525,7 @@ function siteCard(s, d, plan, nr) {
       : fs === true ? `<span class="tag fit fitbadge">${c.exact && c.min < 5 ? "Fits, same finish" : "+" + dur(c.min)}</span>` : `<span class="tag fitbadge pending" aria-hidden="true">+${dur(c.min)}</span>`; // same space while it's checked, so nothing moves
   } else if (on) badge = pickStatus(sel.includes(s.id) ? s : kidOn, plan).replace('class="tag ', 'class="tag fitbadge ');
   const sym = priceSym(city), nm = showName(s) || s.name;
-  const l2 = [dur(s.minutes), (pr => pr == null ? "" : pr > 0 ? sym + pr : "Free")(priceOf(s, city)), s.far ? "Day trip" : "", near != null ? (near < 0.05 ? "At " + nearTo.name : distTxt(near, true) + " from " + nearTo.name) : ""].filter(Boolean).map(esc).join(" · ");
+  const l2 = [dur((typeof judgedVisit === "function" && judgedVisit(s)) || s.minutes), (pr => pr == null ? "" : pr > 0 ? sym + pr : "Free")(priceOf(s, city)), s.far ? "Day trip" : "", near != null ? (near < 0.05 ? "At " + nearTo.name : distTxt(near, true) + " from " + nearTo.name) : ""].filter(Boolean).map(esc).join(" · ");
   const incl = (inclKids.length ? `<div class="incl"><b>Included:</b> ${inclKids.map(k => esc(showName(k) || k.name)).join(" · ")}</div>` : "")
     + (townKids.length ? `<div class="partpick townpick"><span class="eyebrow">Sights in ${esc(nm)}</span>${townKids.map(k => { const kn = showName(k) || k.name; return `<label class="partchk"><input type="checkbox" data-site="${esc(k.id)}" ${sel.includes(k.id) ? "checked" : ""} aria-label="Pick ${esc(kn)}"><span>${esc(kn)} <small>${dur(k.minutes)}</small></span></label>`; }).join("")}</div>` : "");
   const l3x = []; // filled below: "Planned Thu 3" rides in this row, never a row of its own that comes and goes

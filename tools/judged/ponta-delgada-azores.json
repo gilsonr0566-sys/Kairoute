@@ -47,5 +47,19 @@
    "name": "Sete Cidades",
    "why": "The twin crater lakes are the island's great sight, and no day trip to them is on the app's list."
   }
+ ],
+ "visit": [
+  {
+   "at": "fort",
+   "lo": 30,
+   "hi": 45,
+   "why": "A small harbour fort."
+  },
+  {
+   "at": "hall",
+   "lo": 10,
+   "hi": 20,
+   "why": "A town hall admired from the square."
+  }
  ]
 }
