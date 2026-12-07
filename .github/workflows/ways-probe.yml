@@ -1,0 +1,18 @@
+name: Ways back probe (one-off look at real ride data, not a test)
+on:
+  push:
+    branches: ["claude/project-thread-k30fb9"]
+    paths: ["tools/ways/probe.mjs", ".github/workflows/ways-probe.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/ways/probe.mjs
