@@ -2,7 +2,10 @@
 // timetable planner (Transitous) lists through the whole day. Usage: node tools/ways/probe.mjs (pairs in PAIRS below or env).
 const H = 'https://kairoute-ai.rickgilson.workers.dev', O = { origin: 'https://gilsonr0566-sys.github.io', 'content-type': 'application/json' };
 const PAIRS = JSON.parse(process.env.PAIRS || JSON.stringify([
-  { name: 'Pompeii ruins -> Naples cruise pier', a: [40.7484, 14.4848], b: [40.8386, 14.2555], date: '2027-07-12' }]));
+  { name: 'Rome Pantheon -> Civitavecchia cruise pier', a: [41.8986, 12.4769], b: [42.0937, 11.7896], date: '2027-07-13' },
+  { name: 'Athens Plaka -> Piraeus cruise terminal', a: [37.9725, 23.7300], b: [37.9405, 23.6340], date: '2027-07-04' },
+  { name: 'Barcelona Placa Catalunya -> Sants station', a: [41.3870, 2.1700], b: [41.3790, 2.1400], date: '2027-07-18' },
+  { name: 'Madrid Sol -> Barajas T4', a: [40.4169, -3.7035], b: [40.4919, -3.5925], date: '2027-07-20' }]));
 const fmt = s => s ? s.slice(11, 16) : '?';
 for (const p of PAIRS) {
   console.log('\n=== ' + p.name + ' ===');
