@@ -7984,7 +7984,10 @@ document.addEventListener("click", e => {
   // tapped choice, once planned, stays under the finger and the page moves around it (R-28; Dec 7 gate: a slower way
   // back, tapped, moved the page 124 px). A choice that can't be planned leaves the page still: its notice opens at the finger.
   if (t.dataset.ridekey) { const k = t.dataset.ridekey, v = t.dataset.rideval, top0 = t.getBoundingClientRect().top; if (!t.classList.contains("on")) switchRide(k, v); redrawStill();
-    const n = [...document.querySelectorAll("#view .ridechip.on[data-ridekey]")].find(o => o.dataset.ridekey === k && o.dataset.rideval === v);
+    // The ride is found again by its key, or, when the day now goes another way round and the ride got a new key, by
+    // the way picked: the one nearest where the finger was.
+    const on = [...document.querySelectorAll("#view .ridechip.on[data-ridekey]")], near = l => l.sort((a, b) => Math.abs(a.getBoundingClientRect().top - top0) - Math.abs(b.getBoundingClientRect().top - top0))[0];
+    const n = on.find(o => o.dataset.ridekey === k && o.dataset.rideval === v) || (rideNotice && rideNotice.key === k && !rideNotice.undo ? null : near(on.filter(o => o.dataset.rideval === v)));
     if (n) { const dy = n.getBoundingClientRect().top - top0; if (Math.abs(dy) > 1) window.scrollBy(0, dy); } return; }
   if (t.dataset.act === "rideforce" && rideNotice && rideNotice.force) { switchRide(rideNotice.key, rideNotice.force, true); redrawStill(); return; }
   if (t.dataset.act === "ridechangeok") { const d = day(); if (d) { delete d.rideChange; save(); } redrawStill(); return; }
