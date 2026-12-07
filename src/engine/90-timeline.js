@@ -20,7 +20,14 @@
       let leg = ride(prev, p);
       // A timetabled line with no departure near this time (E.runsAt) is never planned on: the taxi instead, said.
       const deadlineRide = !!(p && (p.backToShip || p.deadline));
-      if (!E.runsAt(leg, clock, deadlineRide)) { const t = (leg.options || []).find(o => o.kind === "taxi"), nx = E.nextDepAfter(leg, clock);
+      // R-48 (Dec 7, review of Richard's ship day): the way back to a ship, train or plane is checked at the time the traveler
+      // is told to leave too, not only when the plan's last stop ends. The screens fill the time between with free time and
+      // say "leave by" the latest time (back-by less the ride), so a line known only to run early in the afternoon was
+      // checked at 1:14 pm and shown as "leave by 4:45 pm". It must run near both; the reason names the time that fails.
+      const lateAt = deadlineRide && win.hard && E.fin(win.endBy) && E.fin(leg.min) ? win.endBy - leg.min : null;
+      const atNow = E.runsAt(leg, clock, deadlineRide), atLate = lateAt == null || lateAt <= clock || E.runsAt(leg, lateAt, true);
+      if (!atNow || !atLate) { const clk = clock; clock = !atLate ? lateAt : clock; try {
+        const t = (leg.options || []).find(o => o.kind === "taxi"), nx = E.nextDepAfter(leg, clock);
         // Times known only up to well before it is needed: the search didn't reach that hour, which is not the same as no
         // train (Nov 22 live probe: trains known until 9:53 am, said as "no departure near 3:59 pm"). Said as not known.
         // The same when the helper said its answer is incomplete (hours of the day it couldn't read): a missing hour is
@@ -34,7 +41,7 @@
         // confirmed near the time. The case is kept on the ride (noConfirm) for the checks.
         const why = E.noConfirmWhy(leg, clock, !!t, hole || part || short ? null : nx);
         leg = t ? E.legAs(leg, t, why) : Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + why, noRun: true });
-        leg.noConfirm = hole ? "gap" : part ? "partial" : short ? "short" : "none"; }
+        leg.noConfirm = hole ? "gap" : part ? "partial" : short ? "short" : "none"; } finally { clock = clk; } }
       // On a day with a time to be back, a boat is planned only on a sailing a timetable confirms (E.boatUnsure): else a
       // taxi when the road reaches, else the place across the water isn't planned today, with the reason (never an hour
       // allowed at the pier for a boat that may not come).
