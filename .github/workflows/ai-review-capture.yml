@@ -1,0 +1,50 @@
+name: AI review capture (live Beta 2 day screens for the AI guide review)
+# Enters the trips in tools/ai-review/queue.json on the LIVE Beta 2 site as a traveler would and saves every day's
+# text and picture, for the build-time AI guide review (thread "Use AI to get every ride right"). AI off, paid lookups
+# refused: zero spend. Changes nothing in the app and publishes nothing. Results are kept as a run artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-k30fb9"]
+    paths: ["tools/ai-review/queue.json"]
+permissions:
+  contents: read
+concurrency:
+  group: ai-review-capture
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      trips: ${{ steps.q.outputs.trips }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: node -e "const q=require('./tools/ai-review/queue.json');require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'trips='+JSON.stringify(q.trips.map(t=>t.name))+'\n')"
+  run:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        trip: ${{ fromJson(needs.plan.outputs.trips) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Screen rules, the app's own copy
+        run: |
+          if git fetch -q --depth=1 origin claude/project-thread-xrdp7v && git show FETCH_HEAD:src/features/screen-rules.js > /tmp/sr.js 2>/dev/null && [ -s /tmp/sr.js ]; then cp /tmp/sr.js tools/ai-review/screen-rules.js; fi
+      - env:
+          TRIP: ${{ matrix.trip }}
+        run: node tools/ai-review/run.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.trip }}
+          path: outside-out
+          retention-days: 14

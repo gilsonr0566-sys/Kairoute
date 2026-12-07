@@ -1,0 +1,127 @@
+{
+ "run": "ai-review-2026-12-07",
+ "dayWait": 20000,
+ "stopShots": false,
+ "tickCheck": true,
+ "answerGates": true,
+ "trips": [
+  {
+   "name": "c01-bahamas",
+   "label": "Bahamas cruise field-test trip",
+   "legs": [
+    {
+     "k": "cruise",
+     "board": "Miami, Florida",
+     "date": "2027-01-11",
+     "aboard": "15:30",
+     "inAt": "11:25",
+     "ship": "Wonder of the Seas",
+     "ports": [
+      {
+       "date": "2027-01-13",
+       "place": "Nassau, Bahamas",
+       "arrive": "08:30",
+       "aboard": "16:30"
+      },
+      {
+       "date": "2027-01-14",
+       "place": "Perfect Day at CocoCay, Bahamas",
+       "arrive": "07:30",
+       "aboard": "16:30"
+      }
+     ],
+     "end": "Miami, Florida",
+     "endDate": "2027-01-15",
+     "off": "06:00"
+    }
+   ]
+  },
+  {
+   "name": "b01-greece",
+   "legs": [
+    {
+     "k": "stay",
+     "place": "Athens, Greece",
+     "date": "2027-06-30",
+     "nights": 4,
+     "inAt": "10:30"
+    },
+    {
+     "k": "cruise",
+     "board": "Piraeus (Athens), Greece",
+     "ship": "Sun Princess",
+     "date": "2027-07-04",
+     "aboard": "18:30",
+     "ports": [
+      {
+       "date": "2027-07-05",
+       "place": "Heraklion, Crete",
+       "arrive": "07:00",
+       "aboard": "16:30"
+      },
+      {
+       "date": "2027-07-06",
+       "place": "Kusadasi (Ephesus), Turkey",
+       "arrive": "09:00",
+       "aboard": "18:30"
+      },
+      {
+       "date": "2027-07-07",
+       "place": "Santorini, Greece",
+       "arrive": "07:00",
+       "aboard": "20:30",
+       "tender": true
+      },
+      {
+       "date": "2027-07-08",
+       "place": "Mykonos, Greece",
+       "arrive": "08:00",
+       "aboard": "20:30"
+      },
+      {
+       "date": "2027-07-09",
+       "place": "Chania, Crete",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-07-11",
+       "place": "Messina, Sicily",
+       "arrive": "08:00",
+       "aboard": "17:30"
+      },
+      {
+       "date": "2027-07-12",
+       "place": "Naples, Italy",
+       "arrive": "07:00",
+       "aboard": "18:30"
+      },
+      {
+       "date": "2027-07-13",
+       "place": "Civitavecchia (Rome), Italy",
+       "arrive": "07:00",
+       "aboard": "20:30"
+      }
+     ],
+     "end": "Barcelona, Spain",
+     "endDate": "2027-07-15",
+     "off": "07:00"
+    },
+    {
+     "k": "stay",
+     "place": "Barcelona, Spain",
+     "nights": 3
+    },
+    {
+     "k": "stay",
+     "place": "Madrid, Spain",
+     "nights": 2,
+     "inBy": "train",
+     "leaveAt": "13:00",
+     "inAt": "15:45",
+     "homeAt": "16:00"
+    }
+   ]
+  }
+ ]
+}
