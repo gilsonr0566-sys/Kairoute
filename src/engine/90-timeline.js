@@ -27,13 +27,14 @@
         // not a missing train.
         const last = E.lastLeave(leg), part = !!(leg.ans && leg.ans.partial), short = nx == null && last != null && last < clock - E.DEP_GAP;
         const hole = !part && !short ? E.depGap(leg, clock) : null;
-        if (hole) { const why = "The times found for " + (leg.how || "this line") + " jump from " + E.clock(hole.from) + " to " + E.clock(hole.to) + ", though it otherwise runs about every " + hole.every + " min, so the times in between are likely missing from the timetable, not trains that don't run. To be back in time it would need to leave about " + E.clock(clock) + (t ? ", so this ride is planned by taxi until those times are confirmed." : ": check the times at the station before you go.");
-          leg = t ? E.legAs(leg, t, why) : Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + why, noRun: true }); }
-        else if (part && !short) { const why = "The times found so far for " + (leg.how || "this line") + " show none near " + E.clock(clock) + ", but some hours of the day couldn't be read yet" + (t ? ", so this ride is planned by taxi until they are." : ": check another way before you go.");
-          leg = t ? E.legAs(leg, t, why) : Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + why, noRun: true }); } else {
-        const why = short ? "The times found so far for " + (leg.how || "this line") + " only reach " + E.clock(last) + "; the times near " + E.clock(clock) + " aren't known yet" + (t ? ", so this ride is planned by taxi until they are." : ": check another way before you go.")
-          : "The timetable found for " + (leg.how || "this line") + " shows no departure near " + E.clock(clock) + ", the time it would need to leave to be back in time" + (nx != null ? " (the next known is about " + E.clock(nx) + ")" : "") + (t ? ", so this ride is planned by taxi." : ": check another way before you go.");
-        leg = t ? E.legAs(leg, t, why) : Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + why, noRun: true }); } }
+        // R-48 (Dec 7, Richard's ship day: "Omg, really"): the reason is one short sentence the traveler can act on.
+        // Which hours the search answered is the app's business, not the traveler's: "the times found so far only reach
+        // 9:50 am; the times near 4:18 pm aren't known yet, so this ride is planned by taxi until they are" said the same
+        // thing in 30 words and read as the app giving up. Every case here is the same true fact: no departure is
+        // confirmed near the time. The case is kept on the ride (noConfirm) for the checks.
+        const why = E.noConfirmWhy(leg, clock, !!t, hole || part || short ? null : nx);
+        leg = t ? E.legAs(leg, t, why) : Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + why, noRun: true });
+        leg.noConfirm = hole ? "gap" : part ? "partial" : short ? "short" : "none"; }
       // On a day with a time to be back, a boat is planned only on a sailing a timetable confirms (E.boatUnsure): else a
       // taxi when the road reaches, else the place across the water isn't planned today, with the reason (never an hour
       // allowed at the pier for a boat that may not come).

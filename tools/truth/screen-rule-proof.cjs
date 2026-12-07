@@ -26,6 +26,8 @@ const P = {
   'leave-by reaches the bags': ['leave', rep('so leave by 11:10 am', 'so leave by 11:30 am')],
   'small-hours departure asked': ['leave', t => t, { time: '00:20', mode: 'train' }],
   'free time after the first steps': ['arrive', t => rep('\nH\nCheck in or drop bags', '\nH\nHotel')(t).replace('Back at Hotel near Plaça de Catalunya', 'Check in or drop bags')],
+  'ride says one plain reason': ['naples', rep('Includes 10 min spare before the ship.', 'The times found so far for Metro Line 1 only reach 9:50 am; the times near 4:56 pm aren\'t known yet, so this ride is planned by taxi until they are. Includes 10 min spare before the ship.')],
+  'only ways back in time offered': ['naples', rep('Taxi or car · about 17 min', 'Taxi or car · about 17 min\nTrain 1 + 1 change · 53 min')],
   'leave-by is not the back-by': ['naples', add('The day fits, with travel, meals and lines allowed for: 2 h 45 min of free time, then leave by 10:45 pm to be back by 10:45 pm.')],
   'tender both ways': ['naples', rep('\nS\nOff the ship at ', '\nS\nTender ashore to ')],
   'one time to head back': ['naples', add('From the cruise port: Rome is about 1 hour 15 minutes by train. Leave Rome by mid-afternoon.')],
