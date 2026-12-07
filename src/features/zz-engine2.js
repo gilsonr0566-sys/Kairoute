@@ -247,7 +247,9 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
           const inTime = o => !(hardDay && leave != null && KEngine.fin(ep.endBy) && o.id !== x.choice && leave + o.min > ep.endBy);
           // R-48 (Dec 7, AI read of Richard's trips: a 2 h 30 min train listed under "leave by 5:56 pm", which was the taxi's
           // time): on the way back, a slower way still on offer says its own leave-by, so no time on the card is one it can't keep.
-          const ownBy = o => hardDay && leave != null && KEngine.fin(ep.endBy) && o.id !== x.choice && o.min > (x.min || 0) ? { leaveBy: ep.endBy - o.min } : {};
+          // Said on the planned way too when it is not the quickest, so a chip reads the same before and after a tap (R-28).
+          const quick = Math.min(...x.options.filter(inTime).map(o => o.min).filter(KEngine.fin));
+          const ownBy = o => hardDay && leave != null && KEngine.fin(ep.endBy) && KEngine.fin(quick) && o.min > quick ? { leaveBy: ep.endBy - o.min } : {};
           leg.choices = x.options.filter(inTime).map(o => Object.assign({ id: o.id, label: o.how, min: o.min, kind: UIKIND[o.kind] || "car" }, o.kind !== "walk" && o.source !== "timetable" ? { est: true } : {}, ownBy(o))); // est: no timetable confirms its time
         }
         items.push({ type: "travel", leg, time: (items.length ? items[items.length - 1].time + (items[items.length - 1].dur || 0) : ep.start) }); return;

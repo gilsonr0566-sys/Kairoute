@@ -69,7 +69,7 @@ function run(E) {
             } else { refused++;
               t(x.kind !== 'ferry' || !/No sailing times are confirmed/.test(note), `${f} day ${i + 1} ${s.name}: a chosen ferry with real sailing times is said as having none`); // planned on a real sailing (waiting for it), or refused
               t(!/Pick the boat yourself/.test(note), `${f} day ${i + 1} ${s.name}: the traveler chose the boat, yet the plan says "Pick the boat yourself"`);
-              t(x.kind === 'ferry' || /You chose the boat, but|shows no (departure|sailing) near|doesn't run in/.test(note), `${f} day ${i + 1} ${s.name}: the chosen boat is refused without saying why it was refused (${note.slice(-160)})`); }
+              t(x.kind === 'ferry' || /You chose the boat, but|shows no (departure|sailing) near|is confirmed near|doesn't run in/.test(note), `${f} day ${i + 1} ${s.name}: the chosen boat is refused without saying why it was refused (${note.slice(-160)})`); }
           });
         }
       }

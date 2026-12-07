@@ -7980,7 +7980,12 @@ document.addEventListener("click", e => {
   if (t.dataset.playAns) { const pa = allSites(cityFor(day())).find(x => x.id === t.dataset.playAns); if (pa && quietOn(pa) && speakingId !== "ans:" + t.dataset.playAns && Date.now() > earbudsOkUntil) { if (!window.confirm("Quiet place: earbuds in?")) return; earbudsOkUntil = Date.now() + 45 * 60000; }
     const a = answers[t.dataset.playAns]; if (a && a.text) speakText("ans:" + t.dataset.playAns, a.text); renderGuideOnly(); return; }
   if (t.dataset.act === "asknoticeok") { askNotice = ""; render(); return; }
-  if (t.dataset.ridekey) { if (!t.classList.contains("on")) switchRide(t.dataset.ridekey, t.dataset.rideval); redrawStill(); return; }
+  // A ride choice re-plans the day, and what is above the ride can change (a visit's leave-by, a free-time row): the
+  // tapped choice, once planned, stays under the finger and the page moves around it (R-28; Dec 7 gate: a slower way
+  // back, tapped, moved the page 124 px). A choice that can't be planned leaves the page still: its notice opens at the finger.
+  if (t.dataset.ridekey) { const k = t.dataset.ridekey, v = t.dataset.rideval, top0 = t.getBoundingClientRect().top; if (!t.classList.contains("on")) switchRide(k, v); redrawStill();
+    const n = [...document.querySelectorAll("#view .ridechip.on[data-ridekey]")].find(o => o.dataset.ridekey === k && o.dataset.rideval === v);
+    if (n) { const dy = n.getBoundingClientRect().top - top0; if (Math.abs(dy) > 1) window.scrollBy(0, dy); } return; }
   if (t.dataset.act === "rideforce" && rideNotice && rideNotice.force) { switchRide(rideNotice.key, rideNotice.force, true); redrawStill(); return; }
   if (t.dataset.act === "ridechangeok") { const d = day(); if (d) { delete d.rideChange; save(); } redrawStill(); return; }
   if (t.dataset.act === "rideundo" && rideNotice) { if (rideNotice.undo === "") delete trip.legModes[rideNotice.key]; else trip.legModes[rideNotice.key] = rideNotice.undo; rideNotice = null; save(); redrawStill(); return; }
