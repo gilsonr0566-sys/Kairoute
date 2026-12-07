@@ -68,10 +68,12 @@ function part2(main) { const bad = [];
   if (!/replace\(leg\.swapWhy, ""\)/.test(rd) || !/rideExtra\(own\)/.test(rd)) bad.push('the ride\'s note repeats the reason the notice gives');
   return bad; }
 // Part 3: the way back offers no ride that lands after the time to be back.
-function part3(z) { const bad = [];
+function part3(z, main) { const bad = [];
   const m = z.match(/const hardDay = ([^;]+);[\s\S]{0,200}?const inTime = o => !\((\w+) && leave/);
   if (!m) bad.push('the too-late filter on the way back isn\'t found');
   else { if (!/KEngine\.hardEnd\(d\.type\)/.test(m[1])) bad.push('the too-late filter doesn\'t read the day\'s type (the page window has no "hard")'); if (m[2] !== 'hardDay') bad.push('the too-late filter reads ' + m[2] + ', not the day\'s type'); }
+  if (!/ownBy = o => hardDay[^\n]*\{ leaveBy: ep\.endBy - o\.min \}/.test(z) || !/ownBy\(o\)\)\)/.test(z)) bad.push('a slower way back carries no leave-by of its own');
+  if (!/KEngine\.fin\(c\.leaveBy\) \? " · leave by " \+ fmt\(c\.leaveBy\)/.test(main)) bad.push('the ride chip doesn\'t show a way\'s own leave-by');
   return bad; }
 // Part 4: a taxi that can't reach the door.
 function part4(E) { const bad = [];
@@ -82,7 +84,7 @@ function part4(E) { const bad = [];
   return bad; }
 
 const main = read('main.js'), z = read('features/zz-engine2.js');
-const parts = [['1 one short true reason', () => part1(engine())], ['1b checked at the leave-by', () => part1b(engine())], ['2 said once', () => part2(main)], ['3 no too-late way offered', () => part3(z)], ['4 taxi named first', () => part4(engine())]];
+const parts = [['1 one short true reason', () => part1(engine())], ['1b checked at the leave-by', () => part1b(engine())], ['2 said once', () => part2(main)], ['3 no too-late way offered', () => part3(z, main)], ['4 taxi named first', () => part4(engine())]];
 for (const [n, f] of parts) { const b = f(); ok(!b.length, 'part ' + n + ':\n  ' + b.slice(0, 6).join('\n  ')); if (!b.length) console.log('ok   part ' + n); }
 // Planted bugs: each must be caught by its part.
 const PLANTS = [
@@ -91,7 +93,8 @@ const PLANTS = [
   ['a reason in two sentences', () => part1(engine({ '10-travel.js': ['+ (nx != null ? " (the next one known leaves about " + E.clock(nx) + ")" : "") + "."', '+ ". The timetable was checked."'] }))],
   ['the notice\'s "isn\'t planned for this ride ... saved and used whenever"', () => part2(main.replace(/`You picked \$\{esc\(label\(val\)\)\}\. /, '`${esc(label(val))} isn\'t planned for this ride. Your choice is saved and used whenever it can be. '))],
   ['the reason said twice (note not trimmed)', () => part2(main.replace('rideExtra(own)', 'rideExtra(leg)'))],
-  ['the too-late filter on the page window\'s missing "hard"', () => part3(z.replace('const inTime = o => !(hardDay && leave', 'const inTime = o => !(w.hard && leave'))],
+  ['the too-late filter on the page window\'s missing "hard"', () => part3(z.replace('const inTime = o => !(hardDay && leave', 'const inTime = o => !(w.hard && leave'), main)],
+  ['a slower way back with no leave-by of its own', () => part3(z.replace(', ownBy(o)))', '))'), main)],
   ['"Walk to the road, then taxi" for a walk at the end', () => part4(engine({ '10-travel.js': ['E.roadTaxiHow = (wa, wb) =>', 'E.roadTaxiHow = (wa, wb) => "Walk to the road, then taxi" ||'] }))],
 ];
 for (const [n, f] of PLANTS) { let b; try { b = f(); } catch (e) { b = ['threw: ' + e.message]; } ok(b.length > 0, 'planted bug not caught: ' + n); if (b.length) console.log('ok   planted, caught: ' + n); }
