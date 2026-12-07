@@ -1336,9 +1336,10 @@ ok(E.readable('Café Ñandú') && E.readable("Joe's Bar & Grill") && !E.readable
   // Re-check 5: the way back to the ship rests only on a known departure near the time; else another way.
   const Z = Object.assign({}, O, { id: 'ship', backToShip: true });
   const winB = st => Object.assign({}, win, { head: [S], tail: [Z], start: st });
-  const bFar = E.walkDay([], winB(884), mk(D([1080])), null), bNear = E.walkDay([], winB(884), mk(D([900])), null);
+  const bFar = E.walkDay([], winB(884), mk(D([1080])), null), bNear = E.walkDay([], Object.assign(winB(884), { endBy: 1060 }), mk(D([900])), null); // R-48: back by 5:40 pm, so "leave by" 2:49 pm, near the 3:00 pm bus
   const rb = r => (r.items.filter(x => x.t === 'ride').pop() || {}).kind;
   ok(rb(bFar) === 'taxi' && rb(bNear) === 'bus', `the way back to the ship rests only on a departure known near the time (${rb(bFar)} / ${rb(bNear)})`);
+  { const late = E.walkDay([], winB(884), mk(D([900])), null); ok(rb(late) === 'taxi', `R-48: a bus known near the end of the last stop but not near the leave-by (back by 8:15 pm) is not the way back (${rb(late)})`); }
   // Nov 22 live probe: departures known only until 9:53 am for a way back at 3:59 pm were said as "no departure near
   // 3:59 pm". Times that don't reach the hour are said as not known yet (still the taxi).
   { const bShort = E.walkDay([], winB(959), mk(D([372, 450, 593])), null), r = bShort.items.filter(x => x.t === 'ride').pop() || {};

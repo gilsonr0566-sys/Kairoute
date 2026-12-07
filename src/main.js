@@ -986,7 +986,7 @@ function rideDetail(leg, start, endBy) {
   const note = rideNotice && rideNotice.key === leg.key ? `<span class="ridenote">${rideNotice.text}${rideNotice.undo != null ? ` <button class="linkbtn" data-act="rideundo">Undo</button>` : ""}${rideNotice.force ? ` <button class="linkbtn" data-act="rideforce">${esc(rideNotice.forceText)}</button>` : ""}</span>` : "";
   // One tap per way to go, in the transport colors, each with its time (and fare when the timetable gives one).
   // A time no timetable confirms reads as one ("about"), never as a fact (Richard, Nov 22: a ferry shown at "2 h 4 min").
-  const chip = c => `${esc(c.label)} · ${c.est ? "about " : ""}${dur(c.min)}${c.fare ? " · " + esc(c.fare) : ""}`;
+  const chip = c => `${esc(c.label)} · ${c.est ? "about " : ""}${dur(c.min)}${c.fare ? " · " + esc(c.fare) : ""}${KEngine.fin(c.leaveBy) ? " · leave by " + fmt(c.leaveBy) : ""}`; // R-48: a slower way back says its own leave-by
   const pick = !leg.choices ? "" : leg.choices.length > 1 ? `<div class="ridechips" role="group" aria-label="How to go">${leg.choices.map(c => `<button type="button" class="ridechip k-${c.kind}${c.id === leg.choice ? " on" : ""}" aria-pressed="${c.id === leg.choice}" data-ridekey="${esc(leg.key)}" data-rideval="${esc(c.id)}">${chip(c)}</button>`).join("")}</div>`
     : `<div class="ridechips"><span class="ridechip k-${leg.choices[0].kind} on">${chip(leg.choices[0])}</span></div>`;
   // R-48: one message per ride. When the notice says why the pick isn't planned, the ride's note doesn't say it again.

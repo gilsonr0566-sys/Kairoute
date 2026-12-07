@@ -45,6 +45,20 @@ function part1(E) { const bad = [];
     if (BANNED.test(note)) bad.push(tag + ': says the search\'s state: ' + note);
     if (!/confirmed near \d+:\d\d [ap]m/.test(note)) bad.push(tag + ': doesn\'t name the time it is needed: ' + note); }
   return bad; }
+// Part 1b: the way back is checked at the time the traveler is told to leave (back-by less the ride), not only when the
+// last stop ends: a line known to run until 2 pm, the last stop done at 1:14 pm, back by 5:45 pm (the screens fill the gap
+// with free time and say "leave by" about 4:01 pm).
+function part1b(E) { const bad = [];
+  const O = { lat: 32.82, lng: 35.0, name: 'Pier' }, S = { id: 's', lat: 31.78, lng: 35.23, name: 'Sight', minutes: 60 }, Z = Object.assign({}, O, { id: 'ship', backToShip: true });
+  const deps = []; for (let t = 365; t <= 840; t += 30) deps.push({ t, lead: 5, dur: 90 });
+  const mk = () => ({ mode: 'transit', kind: 'train', how: 'Train 1', min: 104, source: 'timetable', ans: { id: 'train|1', label: 'Train 1', deps, every: 30, access: { min: 5 } },
+    options: [{ id: 'train', kind: 'train', how: 'Train 1', min: 104, source: 'timetable' }, { id: 'taxi', kind: 'taxi', how: 'Taxi or car', min: 60, source: 'estimate' }] });
+  const r = E.walkDay([], { head: [S], tail: [Z], start: 794, endBy: 1065, hard: true, notes: [] }, mk, null).items.filter(x => x.t === 'ride').pop() || {};
+  if (r.kind !== 'taxi') bad.push('a train known only until 2 pm is planned as the way back with "leave by" about 4:01 pm (' + r.kind + ')');
+  else if (!/near 4:01 pm/.test(r.note || '')) bad.push('the reason doesn\'t name the time the traveler is told to leave: ' + r.note);
+  const ok2 = E.walkDay([], { head: [S], tail: [Z], start: 794, endBy: 900, hard: true, notes: [] }, mk, null).items.filter(x => x.t === 'ride').pop() || {};
+  if (ok2.kind !== 'train') bad.push('a train that runs near both times is refused (' + ok2.kind + ')');
+  return bad; }
 // Part 2: the page's pick notice and the ride's note (static: the page code needs a browser).
 function part2(main) { const bad = [];
   const sw = (main.match(/function switchRide[\s\S]*?\n}\n/) || [''])[0], rd = (main.match(/function rideDetail[\s\S]*?\n}\n/) || [''])[0];
@@ -54,10 +68,12 @@ function part2(main) { const bad = [];
   if (!/replace\(leg\.swapWhy, ""\)/.test(rd) || !/rideExtra\(own\)/.test(rd)) bad.push('the ride\'s note repeats the reason the notice gives');
   return bad; }
 // Part 3: the way back offers no ride that lands after the time to be back.
-function part3(z) { const bad = [];
+function part3(z, main) { const bad = [];
   const m = z.match(/const hardDay = ([^;]+);[\s\S]{0,200}?const inTime = o => !\((\w+) && leave/);
   if (!m) bad.push('the too-late filter on the way back isn\'t found');
   else { if (!/KEngine\.hardEnd\(d\.type\)/.test(m[1])) bad.push('the too-late filter doesn\'t read the day\'s type (the page window has no "hard")'); if (m[2] !== 'hardDay') bad.push('the too-late filter reads ' + m[2] + ', not the day\'s type'); }
+  if (!/ownBy = o => hardDay[^\n]*\{ leaveBy: ep\.endBy - o\.min \}/.test(z) || !/ownBy\(o\)\)\)/.test(z)) bad.push('a slower way back carries no leave-by of its own');
+  if (!/KEngine\.fin\(c\.leaveBy\) \? " · leave by " \+ fmt\(c\.leaveBy\)/.test(main)) bad.push('the ride chip doesn\'t show a way\'s own leave-by');
   return bad; }
 // Part 4: a taxi that can't reach the door.
 function part4(E) { const bad = [];
@@ -68,15 +84,17 @@ function part4(E) { const bad = [];
   return bad; }
 
 const main = read('main.js'), z = read('features/zz-engine2.js');
-const parts = [['1 one short true reason', () => part1(engine())], ['2 said once', () => part2(main)], ['3 no too-late way offered', () => part3(z)], ['4 taxi named first', () => part4(engine())]];
+const parts = [['1 one short true reason', () => part1(engine())], ['1b checked at the leave-by', () => part1b(engine())], ['2 said once', () => part2(main)], ['3 no too-late way offered', () => part3(z, main)], ['4 taxi named first', () => part4(engine())]];
 for (const [n, f] of parts) { const b = f(); ok(!b.length, 'part ' + n + ':\n  ' + b.slice(0, 6).join('\n  ')); if (!b.length) console.log('ok   part ' + n); }
 // Planted bugs: each must be caught by its part.
 const PLANTS = [
   ['the 30-word "times found so far ... aren\'t known yet ... until they are" note', () => part1(engine({ '10-travel.js': ['return taxi ? "Planned by taxi: " + near', 'return taxi ? "The times found so far for this line only reach earlier hours; the times near " + E.clock(at) + " aren\'t known yet, so this ride is planned by taxi until they are: " + near'] }))],
+  ['the way back checked only when the last stop ends', () => part1b(engine({ '90-timeline.js': ['atLate = lateAt == null ||', 'atLate = true ||'] }))],
   ['a reason in two sentences', () => part1(engine({ '10-travel.js': ['+ (nx != null ? " (the next one known leaves about " + E.clock(nx) + ")" : "") + "."', '+ ". The timetable was checked."'] }))],
   ['the notice\'s "isn\'t planned for this ride ... saved and used whenever"', () => part2(main.replace(/`You picked \$\{esc\(label\(val\)\)\}\. /, '`${esc(label(val))} isn\'t planned for this ride. Your choice is saved and used whenever it can be. '))],
   ['the reason said twice (note not trimmed)', () => part2(main.replace('rideExtra(own)', 'rideExtra(leg)'))],
-  ['the too-late filter on the page window\'s missing "hard"', () => part3(z.replace('const inTime = o => !(hardDay && leave', 'const inTime = o => !(w.hard && leave'))],
+  ['the too-late filter on the page window\'s missing "hard"', () => part3(z.replace('const inTime = o => !(hardDay && leave', 'const inTime = o => !(w.hard && leave'), main)],
+  ['a slower way back with no leave-by of its own', () => part3(z.replace(', ownBy(o)))', '))'), main)],
   ['"Walk to the road, then taxi" for a walk at the end', () => part4(engine({ '10-travel.js': ['E.roadTaxiHow = (wa, wb) =>', 'E.roadTaxiHow = (wa, wb) => "Walk to the road, then taxi" ||'] }))],
 ];
 for (const [n, f] of PLANTS) { let b; try { b = f(); } catch (e) { b = ['threw: ' + e.message]; } ok(b.length > 0, 'planted bug not caught: ' + n); if (b.length) console.log('ok   planted, caught: ' + n); }

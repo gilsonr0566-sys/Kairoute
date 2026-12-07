@@ -120,7 +120,10 @@ function rules(text, info = {}) {
     // Timed from when the plan leaves for it (as the app's own offer is), so a way a little slower than the one planned,
     // still in time, stays a fair choice.
     const lv = last && last.from && last.from !== e && last.from.leave != null ? last.from.leave : null;
-    if (lv != null && by != null && e) last.choices.forEach(c => { if (lv + c.min > by + 1) add('S2', 'only ways back in time offered', `${c.txt}: leaving at ${clock(lv)} it lands at ${clock(lv + c.min)}, after the back-by ${clock(by)}`); }); }
+    if (lv != null && by != null && e) last.choices.forEach(c => { if (lv + c.min > by + 1) add('S2', 'only ways back in time offered', `${c.txt}: leaving at ${clock(lv)} it lands at ${clock(lv + c.min)}, after the back-by ${clock(by)}`); });
+    // A way back slower than the LEAVE BY allows names its own leave-by, and that one lands in time.
+    if (P.leaveBy != null && by != null && e && last) last.choices.forEach(c => { if (P.leaveBy + c.min <= by + 1) return; const m = /leave by (\d{1,2}:\d\d\s*[ap]m)/i.exec(c.txt), own = m ? T(m[1]) : null;
+      if (own == null || own + c.min > by + 1) add('S1', 'every way back says its leave-by', `${c.txt}: leaving at the LEAVE BY ${clock(P.leaveBy)} it lands at ${clock(P.leaveBy + c.min)}, after the back-by ${clock(by)}, and it names ${own == null ? 'no leave-by of its own' : 'a leave-by that is too late'}`); }); }
   if (P.leaveBy != null) { const m = KScreenAdvice.exec(raw); if (m) add('S2', 'one time to head back', `"${m[0].trim()}" beside the plan's own LEAVE BY ${clock(P.leaveBy)}`); }
   // "Which airport" with only terminals of one airport to choose from is a terminal question (tester round 7a).
   { const m = /Which airport [^?]*\? There is more than one here \(([^)]*)\)/.exec(raw);
