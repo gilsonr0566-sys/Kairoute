@@ -1180,7 +1180,7 @@ function bumpedNote(d) {
   const back = b0.filter(x => x.back), b = b0.filter(x => !x.back).map(x => Object.assign({}, x, { why: bumpWhy(d, x) }));
   const backNote = back.length ? `<div class="banner warn bumped"><span>${back.map(x => `<b>${esc(x.name)}</b> no longer fits today's time, so it went back to ${esc(fmtDow(x.back) + " " + fmtDate(x.back))}.`).join(" ")}</span><span class="actions"><button type="button" class="btn ghost small" data-act="bumpok">OK</button></span></div>` : "";
   if (!b.length) return backNote;
-  return `<div class="banner warn bumped"><span>${b.length === 1 ? (b[0].why ? `<b>${esc(b[0].name)}</b> is off your list: it ${esc(b[0].why)}.` : `<b>${esc(b[0].name)}</b> no longer fits today's time, so it's off your list.`) : `These are off your list: ${b.map(x => `<b>${esc(x.name)}</b>${x.why ? " (it " + esc(x.why) + ")" : ""}`).join(", ")}.`}${estShip(d) ? ` The ship times here are estimated; your booking's real times may leave room.` : ""}</span>
+  return `<div class="banner warn bumped"><span>${b.length === 1 ? (b[0].why ? `<b>${esc(b[0].name)}</b> is off your list: it ${esc(b[0].why)}.` : `<b>${esc(b[0].name)}</b> no longer fits today's time, so it's off your list.`) : `These no longer fit today, so they're off your list: ${b.map(x => { const n = /needs about (\d+ h(?: \d+ min)?|\d+ min)/.exec(x.why || ""); return `<b>${esc(x.name)}</b>${n ? " (needs about " + esc(n[1]) + ")" : x.why ? " (it " + esc(x.why) + ")" : ""}`; }).join(", ")}.`}${estShip(d) ? ` The ship times here are estimated; your booking's real times may leave room.` : ""}</span>
     <span class="actions">${b.map(x => `<button type="button" class="btn small" data-act="fitask" data-id="${esc(x.id)}">${b.length === 1 ? "Ways to fit it in" : "Fit in " + esc(x.name)}</button>`).join("")}<button type="button" class="btn ghost small" data-act="bumpok">OK</button></span></div>` + backNote;
 }
 // R-28: a plan made to try something ("what if this sight were added", "what if the day started earlier") is only
@@ -6720,7 +6720,8 @@ function nestMap(city) {
     // right at the main one (a clock in its cathedral's tower), never one a short walk away.
     const pm = w => { const v = partMem[w]; return Array.isArray(v) ? { p: v, at: [] } : v || { p: [], at: [] }; };
     const wdIn = (M, A) => !!(M.wd && A.wd && M.wd !== A.wd && ((pm(M.wd).at.includes(A.wd) && hav(M, A) < 1.5) || (pm(M.wd).p.includes(A.wd) && hav(M, A) < 0.15)));
-    const inside = (M, A) => partOf(M, A) || wdIn(M, A) || (typeof inArea === "function" && inArea(M, A) && !DISTRICT.test((A.category || "") + " " + A.name));
+    // Two visits the guide judged apart (own building, own ticket: R-46) are never one card, whatever the map says.
+    const inside = (M, A) => !(typeof judgedApart === "function" && judgedApart(M, A)) && (partOf(M, A) || wdIn(M, A) || (typeof inArea === "function" && inArea(M, A) && !DISTRICT.test((A.category || "") + " " + A.name)));
     // A sight of a town out of the city (from the places files) sits inside that town's own card.
     if (M.town) { const T = all.find(A => A.id === M.town); if (T) { par.set(M.id, T); continue; } }
     const hosts = all.filter(A => A !== M && A.id !== M.id && !A.quick && inside(M, A) && !(inside(A, M) && !big(A, M)));

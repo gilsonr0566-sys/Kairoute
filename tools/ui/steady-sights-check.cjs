@@ -104,7 +104,9 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
       await open(d.i); let prev = null, prevH = null, first = -1; const bad1 = [];
       for (let t = 0; t < (LIVE || process.env.REALNET === '1' ? 100 : 40); t++) { const now = await seenOf(p), nowH = await p.evaluate(HEIGHTS), sy = await p.evaluate(() => Math.round(scrollY));
         if (prev && Object.keys(prev).length) { const m = moves(prev, now), g = gone(prev, now); if (m.length || g.length) bad1.push(`at ${t * 100} ms (page at ${sy}): ${m.concat(g.map(x => 'gone ' + x)).slice(0, 3).join(', ')} [changed size: ${grew(prevH, nowH)}]`); }
-        if (first < 0 && Object.keys(now).length) first = t * 100; prev = now; prevH = nowH; await p.waitForTimeout(100); }
+        // Shown = a card drawn and not held, even below a notice that fills the phone's first screen (Dec 8: two sights the
+        // day can't take, said above the list with a button each, put the first card at 1,009 px on a 915 px phone).
+        if (first < 0 && (Object.keys(now).length || await p.evaluate(() => [...document.querySelectorAll('#view .sitesmain [data-card]')].some(c => c.offsetParent && !c.closest('.sorthold, details:not([open]), .picksfold:not(.open) .anchorlist'))))) first = t * 100; prev = now; prevH = nowH; await p.waitForTimeout(100); }
       await settle();
       const free = await p.evaluate(() => [...document.querySelectorAll('#view .sitesmain label.site input[data-site]:not(:checked)')].filter(x => !x.closest('details:not([open]), .picksfold, .sorthold') && x.dataset.site === (x.closest('[data-card]') || {dataset:{}}).dataset.card).map(x => x.dataset.site));
       if (free.length < 2) continue; tried++;

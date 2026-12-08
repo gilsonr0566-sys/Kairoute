@@ -63,6 +63,7 @@ function appChecks(T) { const out = [], t = (c, m) => { if (!c) out.push(m); };
     t(T.judgedVisit(sch(600)) === 210, "a visit longer than the judged range is shortened to it");
     t(T.judgedVisit(sch(180)) === 180, "a visit inside the judged range is kept");
     t(T.judgedVisit(sch(60, { parts: [{ name: "a" }, { name: "b" }] })) === 60, "a story walk keeps its own time");
+    t(T.judgedVisit(sch(60, { far: true })) === 60, "a day-trip town keeps its own time (its sights time it)");
     t(T.judgedVisit(s("Schönbrunn Palace", 48.18486, 17.5, { minutes: 60 })) === 60, "the same name far away is not the judged place"); }
   return out; }
 const real = appChecks(lookups(SRC)); real.forEach(m => ok(false, "app lookup: " + m)); ok(true, "app lookups");
@@ -73,6 +74,7 @@ const copies = {
   "whole not required on the list": SRC.replace("const o = W && all.find(x => x !== s && !x.far && judgedIs(x, W)); if (o) return o;", "if (W) return all[0] || W;"),
   "visit range ignored": SRC.replace("v = Math.min(r.hi, Math.max(r.lo, m)); break;", "break;"),
   "visit for a story walk": SRC.replace("(Array.isArray(s.parts) && s.parts.length) || ", ""),
+  "visit for a day-trip town": SRC.replace(" || s.far) return", ") return"),
 };
 for (const [name, src] of Object.entries(copies)) { ok(src !== SRC, "planted copy could not be made: " + name); let caught; try { caught = appChecks(lookups(src)).length > 0; } catch (e) { caught = true; } ok(caught, "planted lookup bug not caught: " + name); }
 

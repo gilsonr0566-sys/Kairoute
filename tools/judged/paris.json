@@ -354,5 +354,12 @@
    "at": "montmartre",
    "why": "The hilltop artists' quarter, a whole neighbourhood to walk."
   }
+ ],
+ "apart": [
+  {
+   "a": "eiffel-tower",
+   "b": "champ-de-mars",
+   "why": "The tower is its own visit with its own ticket; the park around it is a separate stroll."
+  }
  ]
 }

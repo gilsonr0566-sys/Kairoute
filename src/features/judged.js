@@ -89,8 +89,10 @@ function judgedMarks(s) {
 // its nearer end. A story walk sets its own time (its parts), so it is never changed. Used by the plan (zz-engine-bucket.js)
 // and the sight's card, so both show the same length.
 const judgedVisitMemo = new WeakMap();
+// A day-trip town (far) keeps its own minutes: the plan times it from its own sights and the walks between them
+// (Dec 8 gate: Sintra judged 5 h left no room for its palaces).
 function judgedVisit(s) {
-  const m = s && +s.minutes; if (!s || typeof s !== "object" || !(m > 0) || (Array.isArray(s.parts) && s.parts.length) || s.areaRest) return m > 0 ? m : null;
+  const m = s && +s.minutes; if (!s || typeof s !== "object" || !(m > 0) || (Array.isArray(s.parts) && s.parts.length) || s.areaRest || s.far) return m > 0 ? m : null;
   const got = judgedVisitMemo.get(s); if (got && got.n === s.name && got.m === m) return got.v;
   let v = m;
   for (const { J, id } of judgedFind(s)) { const r = (J.visit || []).find(x => x.at === id); if (r && r.lo > 0 && r.hi >= r.lo) { v = Math.min(r.hi, Math.max(r.lo, m)); break; } }
