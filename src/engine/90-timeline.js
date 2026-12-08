@@ -36,7 +36,9 @@
         const mineO = opts.find(o => o.id === leg.choice), tx = opts.find(o => o.kind === "taxi");
         if (timed(Object.assign({ ans: leg.ans, kind: leg.kind, source: leg.source }))) {
           const f = mineO && mineO.fit || E.depFit(leg, clock, win.endBy);
-          if (f) { fit = f; leg = Object.assign({}, leg, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, depAt: f.dep, leaveAt: f.leave }); } else noFit = true;
+          // A real departure that only fits hours early (the listed times are a sample, R-48) loses to the taxi by the usual
+          // rule, unless the traveler chose this way: then it is the R-48 case below, said.
+          if (f && (leg.mine || !tx || E.publicWins(win.endBy - f.leave, tx.min))) { fit = f; leg = Object.assign({}, leg, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, depAt: f.dep, leaveAt: f.leave }); } else noFit = true;
         } else if (leg.kind === "taxi" && !leg.mine && tx) {
           const best = opts.filter(o => o.fit).sort((x, y) => x.min - y.min)[0];
           if (best && E.publicWins(best.min, tx.min)) { fit = best.fit; leg = Object.assign(E.legAs(leg, best), { options: opts, depAt: best.fit.dep, leaveAt: best.fit.leave, transitMode: (best.ans && best.ans.mode) || best.kind }); delete leg.fit; if (leg.note) { leg.note = leg.note.replace(E.noTimeNote, "").trim(); if (!leg.note) delete leg.note; } }
@@ -99,7 +101,9 @@
       // The way back on a timetable (to a ship, a train or a plane, or a boat on such a day) waits for its real departure:
       // the ride's own time holds only the usual wait, so any longer wait until the next known departure is added (Nov 21:
       // a sailing 55 minutes off was planned as if it left at once, eating the extra time kept for delays).
-      if (!fit && !leg.noRun && leg.ans && (deadlineRide || (win.hard && leg.kind === "ferry"))) { // a fitted ride already waits for its departure const nx = E.nextLeave(leg, clock - leg.min);
+      if (!fit && !leg.noRun && leg.ans && (deadlineRide || (win.hard && leg.kind === "ferry"))) {
+        // (a fitted ride, R-49, already waits for its own departure)
+        const nx = E.nextLeave(leg, clock - leg.min);
         const extra = nx == null ? 0 : Math.max(0, nx - (clock - leg.min) - (+leg.ans.wait || 0));
         if (extra > 0) { clock += extra; waits += extra; ri.wait = (ri.wait || 0) + extra; ri.depWait = extra; } }
       // The place across the water is the stop the boat serves: the one it leaves from on the way back, else the one it reaches.

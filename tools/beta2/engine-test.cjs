@@ -829,6 +829,11 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
   const t1 = E.makeTravel({}, null, null, [], ansF, []), r1 = E.walkDay([isle], W, t1.estimate, null), boats = r1.items.filter(x => x.t === 'ride' && x.kind === 'ferry');
   ok(!r1.late && boats.length === 2 && boats.every(b => b.source === 'timetable') && boats[0].depWait === 15 && boats[1].depWait > 0,
     `timed day: with sailings known the island is planned, and each boat waits for its real sailing (${boats.map(b => b.depWait).join(', ')})`);
+  { // R-49 review (Dec 8): the boat back to the ship still waits for its real sailing, 40 min off: depWait = 40 less the
+    // usual wait already in the ride (a fitted train skips this block; a boat never does).
+    const ansW = () => [{ id: 'f', mode: 'ferry', label: 'Ferry', min: 50, every: 60, wait: 10, deps: deps(9 * 60 + 35, 18 * 60 + 35, 60) }];
+    const tW = E.makeTravel({}, null, null, [], ansW, []), rW = E.walkDay([Object.assign({}, isle, { minutes: 40 })], W, tW.estimate, null), bW = rW.items.filter(x => x.t === 'ride' && x.kind === 'ferry');
+    ok(bW.length === 2 && bW[0].depWait === 25 && bW[1].depWait === 30, `ship day: each boat waits for its next sailing (35 and 40 min off), less the usual wait (${bW.map(b => b.depWait).join(', ')})`); }
   ok(E.walkDay([isle], Object.assign({}, W, { hard: false }), t0.estimate, null).late === 0, 'a day with no time to be back still plans the island on the guide\'s boat'); }
 // How sure the way back is: every ship day's leave-by says what it rests on, and a ride back timed from the distance is
 // never called a timetable.
@@ -1338,7 +1343,10 @@ ok(E.readable('Café Ñandú') && E.readable("Joe's Bar & Grill") && !E.readable
   const winB = st => Object.assign({}, win, { head: [S], tail: [Z], start: st });
   const bFar = E.walkDay([], winB(884), mk(D([1080])), null), bNear = E.walkDay([], Object.assign(winB(884), { endBy: 1060 }), mk(D([900])), null); // R-48: back by 5:40 pm, so "leave by" 2:49 pm, near the 3:00 pm bus
   const rb = r => (r.items.filter(x => x.t === 'ride').pop() || {}).kind;
-  ok(rb(bFar) === 'taxi' && rb(bNear) === 'bus', `the way back to the ship rests only on a departure known near the time (${rb(bFar)} / ${rb(bNear)})`);
+  // R-49 (Dec 8): read as the timetable gives it, the 3:00 pm bus above lands at 5:46 pm (left 2:55 pm, 171 min door to
+  // door) for a back-by of 5:40 pm: it is not the way back. The same bus on a 100 min ride lands with the spare kept, and is.
+  const bNear2 = E.walkDay([], Object.assign(winB(884), { endBy: 1060 }), mk([900].map(t => ({ t, lead: 5, dur: 100 }))), null);
+  ok(rb(bFar) === 'taxi' && rb(bNear) === 'taxi' && rb(bNear2) === 'bus', `the way back to the ship rests only on a listed departure that lands in time (${rb(bFar)} / ${rb(bNear)} / ${rb(bNear2)})`);
   { const late = E.walkDay([], winB(884), mk(D([900])), null); ok(rb(late) === 'taxi', `R-48: a bus known near the end of the last stop but not near the leave-by (back by 8:15 pm) is not the way back (${rb(late)})`); }
   // Nov 22 live probe: departures known only until 9:53 am for a way back at 3:59 pm were said as "no departure near
   // 3:59 pm". Times that don't reach the hour are said as not known yet (still the taxi).

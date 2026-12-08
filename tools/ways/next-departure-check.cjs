@@ -7,7 +7,8 @@
 //      names that departure; no "no timetable confirms" sentence on a timetabled ride.
 //   B. departures listed only until 9:50 am (a partial answer): no afternoon departure is named, and the ride back is not
 //      timed from a departure that isn't listed.
-// A copy of the page that ignores the spare time when it picks the departure must fail (planted bug).
+// The fit on the page's own engine: a departure already gone is never taken; the latest with the spare is.
+// Copies of the page that ignore the spare, or take a departure already gone, must fail (planted bugs).
 // Usage: node tools/ways/next-departure-check.cjs [beta2-site]   (exit 1 on any failure)
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -51,15 +52,24 @@ async function run(html, s) {
   await p.evaluate(() => window.__kairouteEdit(1, { selected: ['pompeii-far'], autoEmpty: false }));
   await p.evaluate(() => window.__kairouteGo('plan', 1)); await p.waitForTimeout(9000);
   const back = await p.evaluate(() => { const it = ((window.__kairouteEngine2()[1] || {}).items || []); const rides = it.filter(x => x.t === 'ride'); const r = rides[rides.length - 1] || {}; return { kind: r.kind, min: r.min }; });
+  // The fit itself, on the page's own engine: a departure already gone is never taken; the latest that lands with the
+  // spare is (30% of the ride, at least 15 min).
+  const unit = await p.evaluate(() => { const E = window.KEngine, D = (ts, dur) => ts.map(t => ({ t, lead: 5, dur })), o = (ts, dur) => ({ ans: { deps: D(ts, dur) } });
+    const g = (x, from, by) => { const f = E.depFit(x, from, by); return f ? f.dep : null; }, run = []; for (let t = 700; t <= 900; t += 30) run.push(t);
+    return { gone: g(o([600], 30), 700, 1000), short: g(o(run, 40), 650, 1000), long: g(o(run, 100), 650, 1000) }; });
   const txt = await p.evaluate(() => document.body.innerText);
   if (process.env.DUMP) console.log(await p.evaluate(() => { const ep = window.__kairouteEngine2()[1] || {}; let F = null; try { F = window.__kairouteFacts.day(1); } catch (e) { F = String(e); } return JSON.stringify({ F, r49: (window.__r49 || []).slice(-3), endBy: ep.endBy, end: ep.end, tail: (ep.items || []).slice(-4).map(x => ({ t: x.t, at: x.at, min: x.min, kind: x.kind, leaveAt: x.leaveAt, depAt: x.depAt, opts: (x.options || []).map(o => o.id + ':' + o.min) })) }); }));
   await b.close(); sv.close();
   const i = txt.lastIndexOf('Back at the ship'), j = txt.lastIndexOf('Free time', i), tail = j >= 0 && i > j ? txt.slice(j, i) : '';
   if (process.env.DUMP) console.log(txt.slice(Math.max(0, i - 1500), i + 300));
-  return { back, tail, errs }; }
+  return { back, tail, errs, unit }; }
 function judge(name, s, r) {
   const bad = [];
   if (r.errs.length) bad.push(name + ': page errors: ' + r.errs.join(' | '));
+  const u = r.unit || {};
+  if (u.gone !== null) bad.push(name + ': fit takes a departure already gone (' + u.gone + ')');
+  if (u.short !== 880) bad.push(name + ': 40 min ride, back by 1000: fit gives ' + u.short + ', the latest listed (880) keeps 15 min spare');
+  if (u.long !== 850) bad.push(name + ': 100 min ride, back by 1000: fit gives ' + u.long + ', the latest that keeps 30 min spare is 850');
   if (!r.tail) { bad.push(name + ': no free time before the ride back to the ship'); return bad; }
   const endBy = parse((r.tail.match(/to be back by (\d{1,2}:\d{2} [ap]m)/) || [])[1]), leave = parse((r.tail.match(/Leave here by (\d{1,2}:\d{2} [ap]m)/) || [])[1]);
   const named = [...r.tail.matchAll(/Next departure about (\d{1,2}:\d{2} [ap]m)/g)].map(m => parse(m[1]));
@@ -89,6 +99,11 @@ function judge(name, s, r) {
   // Planted bug: the spare time is ignored when the departure is picked; scenario A must catch it.
   const planted = html.replace(PLANT, 'leave + +d.dur > endBy'), pr = await run(planted, SCEN.A), pbad = judge('A', SCEN.A, pr).filter(x => !/page errors/.test(x)); checks++;
   if (pbad.length) console.log('ok   planted "spare ignored" caught: ' + pbad[0]); else { console.log('FAIL planted "spare ignored" not caught'); fails++; }
+  // Planted bug 2 (review, Dec 8): a departure already gone is taken.
+  const GONE = 'if (leave < from || leave + +d.dur + slack > endBy) continue;';
+  if (!html.includes(GONE)) { console.log('FAIL: the fit no longer reads as expected (' + GONE + ')'); fails++; }
+  const pg = await run(html.replace(GONE, 'if (leave + +d.dur + slack > endBy) continue;'), SCEN.A), gbad = judge('A', SCEN.A, pg).filter(x => !/page errors/.test(x)); checks++;
+  if (gbad.length) console.log('ok   planted "departure already gone" caught: ' + gbad[0]); else { console.log('FAIL planted "departure already gone" not caught'); fails++; }
   console.log('next-departure check: ' + checks + ' checks, ' + fails + ' failed');
   process.exit(fails ? 1 : 0);
 })();
