@@ -52,11 +52,12 @@ function part1b(E) { const bad = [];
   const O = { lat: 32.82, lng: 35.0, name: 'Pier' }, S = { id: 's', lat: 31.78, lng: 35.23, name: 'Sight', minutes: 60 }, Z = Object.assign({}, O, { id: 'ship', backToShip: true });
   const deps = []; for (let t = 365; t <= 840; t += 30) deps.push({ t, lead: 5, dur: 90 });
   const mk = () => ({ mode: 'transit', kind: 'train', how: 'Train 1', min: 104, source: 'timetable', ans: { id: 'train|1', label: 'Train 1', deps, every: 30, access: { min: 5 } },
-    options: [{ id: 'train', kind: 'train', how: 'Train 1', min: 104, source: 'timetable' }, { id: 'taxi', kind: 'taxi', how: 'Taxi or car', min: 60, source: 'estimate' }] });
+    options: [{ id: 'train', kind: 'train', how: 'Train 1', min: 104, source: 'timetable' }, { id: 'taxi', kind: 'taxi', how: 'Taxi or car', min: 90, source: 'estimate' }] });
   const r = E.walkDay([], { head: [S], tail: [Z], start: 794, endBy: 1065, hard: true, notes: [] }, mk, null).items.filter(x => x.t === 'ride').pop() || {};
   if (r.kind !== 'taxi') bad.push('a train known only until 2 pm is planned as the way back with "leave by" about 4:01 pm (' + r.kind + ')');
   else if (!/near 4:01 pm/.test(r.note || '')) bad.push('the reason doesn\'t name the time the traveler is told to leave: ' + r.note);
-  const ok2 = E.walkDay([], { head: [S], tail: [Z], start: 794, endBy: 900, hard: true, notes: [] }, mk, null).items.filter(x => x.t === 'ride').pop() || {};
+  // A train with a listed departure after the last stop that lands in time (R-49: timed by that real departure).
+  const ok2 = E.walkDay([], { head: [S], tail: [Z], start: 700, endBy: 900, hard: true, notes: [] }, mk, null).items.filter(x => x.t === 'ride').pop() || {};
   if (ok2.kind !== 'train') bad.push('a train that runs near both times is refused (' + ok2.kind + ')');
   return bad; }
 // Part 2: the page's pick notice and the ride's note (static: the page code needs a browser).
