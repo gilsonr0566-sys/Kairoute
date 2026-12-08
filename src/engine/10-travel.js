@@ -483,6 +483,23 @@
     const gaps = ts.slice(1).map((t, k) => t - ts[k]).filter(g => g > 0).sort((x, y) => x - y), a = leg.ans || {};
     const every = +a.every > 0 ? +a.every : gaps.length ? gaps[Math.floor(gaps.length / 2)] : null;
     return every && every <= 40 && nx - pv >= Math.max(2.5 * every, every + 45) ? { from: pv, to: nx, every: Math.round(every / 5) * 5 || every } : null; };
+  // R-49 (Dec 7, real timetables for Richard's trip days, run 47901801742): on the way back to a ship, train or plane a
+  // timetabled ride is timed by a real departure, not by an average wait. The helper's time for a line is its typical ride
+  // plus half its interval (at most 15 min) plus 3, so a train that runs every 30 min read 18 min slower than it is, then
+  // got the ship's extra on top, and lost to a taxi it beats (a ruins-to-pier train: 1 h 44 shown against a real 53-59 min;
+  // a port's city train 94 against 78-86; an airport train 45 against 35). Here the latest known departure is found whose whole
+  // trip (from the walk to the stop to arriving, as the timetable search gave it) plus the ride's extra time still arrives
+  // by the time to be back, leaving no earlier than `from`. Only a departure the timetable lists is used, so a missing one
+  // is only a missed chance, never a train that isn't there. Returns { leave, dep, ride } or null.
+  E.depFit = (o, from, endBy) => { const a = o && o.ans; if (!a || !E.fin(from) || !E.fin(endBy)) return null;
+    const list = Array.isArray(a.kindDeps) && a.kindDeps.length ? a.kindDeps : Array.isArray(a.deps) ? a.deps : [];
+    let best = null;
+    for (const d of list) { if (!d || !E.fin(d.t) || !E.fin(d.dur) || +d.dur <= 0) continue;
+      const lead = E.fin(d.lead) ? +d.lead : E.fin(d.a) ? +d.a : (a.access && +a.access.min) || 0, leave = +d.t - lead;
+      const slack = Math.max(+o.slack || 0, 15, Math.round(+d.dur * 0.3 / 5) * 5); // the ship rule's spare (30%, at least 15 min), always
+        if (leave < from || leave + +d.dur + slack > endBy) continue;
+      if (!best || leave > best.leave) best = { leave, dep: +d.t, ride: +d.dur }; }
+    return best; };
   E.lastLeave = leg => { const ts = leaveTimesOf(leg); return ts.length ? ts[ts.length - 1] : null; };
   E.nextLeave = (leg, at) => { const nx = leaveTimesOf(leg).find(t => t >= at); return nx == null ? null : nx; };
   E.nextDepAfter = (leg, at) => { const a = leg && leg.ans, nx = leaveTimesOf(leg).find(t => t >= at); return nx == null ? null : nx + ((a && a.access && a.access.min) || 0); };
@@ -498,6 +515,8 @@
   // ship day: "Walk to the road, then taxi" on the ride back to the ship read as walking back).
   E.roadTaxiHow = (wa, wb) => wa && wb ? "Taxi, with a walk of about " + wa + " min to the road and " + wb + " min at the end"
     : wa ? "Taxi, after a " + wa + "-min walk to the road" : "Taxi, then a " + wb + "-min walk";
+  // The "no timetable confirms" sentence of a ride: taken off when a timetabled way replaces the estimate (R-49).
+  E.noTimeNote = /\s*No timetable or live traffic confirms this ride's time:[^]*?never later\./;
   E.legAs = (leg, o, why) => { const out = Object.assign({}, leg, { mode: E.modeOfKind(o.kind), kind: o.kind, how: o.how, min: o.min, steps: o.steps || [], choice: o.id, source: o.source },
       why ? { note: (leg.note ? leg.note + " " : "") + why, swapWhy: why } : {});
     ["ans", "leaveTimes", "transitMode", "parts", "first", "pinned", "slack", "cross", "timetable", "isle"].forEach(k => delete out[k]); if (o.slack) out.slack = o.slack; if (o.ans) out.ans = o.ans; return out; };

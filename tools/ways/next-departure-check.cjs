@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// Rule R-49 screen check, real next departure (Dec 7): on a built Beta 2, a ship day in Naples with a timetabled train back
+// to the pier. A stand-in helper answers the ride lookup (no network). The plan must time the ride back from a departure
+// the timetable lists, never from the average wait:
+//   A. departures every 5 min all day, 20 min ride: the train is the ride back; the leave-by shown is a real departure
+//      minus the walk to the station; that departure lands at least max(15 min, 30% of the ride) before "back by"; the card
+//      names that departure; no "no timetable confirms" sentence on a timetabled ride.
+//   B. departures listed only until 9:50 am (a partial answer): no afternoon departure is named, and the ride back is not
+//      timed from a departure that isn't listed.
+// A copy of the page that ignores the spare time when it picks the departure must fail (planted bug).
+// Usage: node tools/ways/next-departure-check.cjs [beta2-site]   (exit 1 on any failure)
+let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..'), SITE = process.argv[2] || path.join(ROOT, 'beta2-site');
+const trip = { id: 't-next-dep', name: 'Next departure check', active: 1, style: 'mix', prefs: { pace: 'moderate', walk: 'medium', interests: [], party: 2, lang: 'English' }, lodging: {},
+  days: [
+    { id: 'n0', date: '2027-07-11', destination: 'At sea', type: 'sea', selected: null },
+    { id: 'n1', date: '2027-07-12', destination: 'Naples', destOrig: 'Naples, Italy', cityKey: 'naples', type: 'port', portArrive: '07:00', allAboard: '18:30', tender: false, startTime: '07:30', selected: [] },
+    { id: 'n2', date: '2027-07-13', destination: 'At sea', type: 'sea', selected: null }] };
+const PIER = [40.8386, 14.2555], LEAD = 6;
+const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + ' ' + (h < 12 ? 'am' : 'pm'); };
+const parse = s => { const m = String(s).match(/(\d{1,2}):(\d{2}) (am|pm)/); if (!m) return null; return (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2]; };
+const SCEN = {
+  A: { step: 5, last: 1200, dur: 40, partial: false },
+  B: { step: 30, last: 590, dur: 68, partial: true } };
+const depsOf = s => { const out = []; for (let t = 365; t <= s.last; t += s.step) out.push({ t, lead: LEAD, dur: s.dur }); return out; };
+// Shaped as the helper's answer (worker/transit.js): names are strings, the path is [lng, lat] points.
+const trainOpt = (a, b, s) => { const deps = depsOf(s), wait = Math.min(s.step * 0.5, 15) + 3;
+  return { mode: 'train', kind: 'Train', label: 'Train 1 + 1 change', operator: '', from: 'Pompei Scavi Villa dei Misteri', to: 'Municipio', mainFrom: 'Pompei Scavi Villa dei Misteri', mainTo: 'Napoli Garibaldi', changes: 1,
+    ride: s.dur - LEAD - 4, wait, every: s.step, everySrc: 'timetable', everyN: deps.length, access: { how: 'walk', min: LEAD, km: 0.45 }, egress: { how: 'walk', min: 4, km: 0.3 },
+    min: Math.round(s.dur + wait), km: 27, stops: 20, hours: '', fare: '', steps: ['Train: Pompei Scavi to Napoli Garibaldi, ' + (s.dur - LEAD - 10) + ' min', 'Metro 1: Garibaldi to Municipio, 6 min'], deps, kindDeps: deps, checked: '2026-12-07',
+    path: [[a[1], a[0]], [b[1], b[0]]], fromPt: [a[1], a[0]], toPt: [b[1], b[0]], src: 'Transitous timetables (test)' }; };
+async function run(html, s) {
+  const sv = http.createServer((q, r) => { if (process.env.DUMP) console.log('GET', q.url); const f = path.join(SITE, path.basename(String(q.url).split('?')[0]));
+    if (/\.js$/.test(f) && fs.existsSync(f)) { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(fs.readFileSync(f)); }
+    const u = String(q.url).split('?')[0]; if (u !== '/' && u !== '/index.html') { r.writeHead(404); return r.end(); } // no map library here: the check reads the plan, not the map
+    r.writeHead(200, { 'content-type': 'text/html' }); r.end(html); }).listen(0);
+  const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 412, height: 915 } }), p = await ctx.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 300)));
+  await p.addInitScript(t => { if (!localStorage.getItem('b2:__c')) { localStorage.setItem('b2:__c', '1'); localStorage.setItem('b2:wayside.trip2', t); localStorage.setItem('b2:kairoute.lobbySeen', '1'); ['intro1', 'sunprincess1', 'spread1', 'bible1'].forEach(k => localStorage.setItem('b2:kairoute.' + k, '1')); } }, JSON.stringify(trip));
+  await p.route(u => !/^http:\/\/localhost/.test(String(u)), async r => {
+    const u = new URL(r.request().url()), H = { 'access-control-allow-origin': '*' };
+    if (u.hostname === 'mock.test' && u.pathname === '/transit') { const body = JSON.parse(r.request().postData() || '{}');
+      const results = (body.pairs || []).map(q => { const nearA = Math.abs(q.a[0] - 40.75) < 0.02 && Math.abs(q.a[1] - 14.487) < 0.03, nearB = Math.abs(q.b[0] - PIER[0]) < 0.02 && Math.abs(q.b[1] - PIER[1]) < 0.02;
+        return nearA && nearB ? { opts: [trainOpt(q.a, q.b, s)], partial: s.partial } : { opts: [], partial: false }; });
+      return r.fulfill({ contentType: 'application/json', headers: H, body: JSON.stringify({ results }) }); }
+    if (u.hostname === 'mock.test' && u.pathname === '/status') return r.fulfill({ contentType: 'application/json', headers: H, body: '{"ok":true,"on":false,"left":0,"budget":0}' });
+    return r.fulfill({ status: 503, headers: H, body: '{}' }); });
+  await p.goto('http://localhost:' + sv.address().port + '/'); await p.waitForTimeout(2500);
+  await p.evaluate(() => window.__kairouteMockHelper('https://mock.test', null, true));
+  await p.evaluate(() => window.__kairouteEdit(1, { selected: ['pompeii-far'], autoEmpty: false }));
+  await p.evaluate(() => window.__kairouteGo('plan', 1)); await p.waitForTimeout(9000);
+  const back = await p.evaluate(() => { const it = ((window.__kairouteEngine2()[1] || {}).items || []); const rides = it.filter(x => x.t === 'ride'); const r = rides[rides.length - 1] || {}; return { kind: r.kind, min: r.min }; });
+  const txt = await p.evaluate(() => document.body.innerText);
+  if (process.env.DUMP) console.log(await p.evaluate(() => { const ep = window.__kairouteEngine2()[1] || {}; let F = null; try { F = window.__kairouteFacts.day(1); } catch (e) { F = String(e); } return JSON.stringify({ F, r49: (window.__r49 || []).slice(-3), endBy: ep.endBy, end: ep.end, tail: (ep.items || []).slice(-4).map(x => ({ t: x.t, at: x.at, min: x.min, kind: x.kind, leaveAt: x.leaveAt, depAt: x.depAt, opts: (x.options || []).map(o => o.id + ':' + o.min) })) }); }));
+  await b.close(); sv.close();
+  const i = txt.lastIndexOf('Back at the ship'), j = txt.lastIndexOf('Free time', i), tail = j >= 0 && i > j ? txt.slice(j, i) : '';
+  if (process.env.DUMP) console.log(txt.slice(Math.max(0, i - 1500), i + 300));
+  return { back, tail, errs }; }
+function judge(name, s, r) {
+  const bad = [];
+  if (r.errs.length) bad.push(name + ': page errors: ' + r.errs.join(' | '));
+  if (!r.tail) { bad.push(name + ': no free time before the ride back to the ship'); return bad; }
+  const endBy = parse((r.tail.match(/to be back by (\d{1,2}:\d{2} [ap]m)/) || [])[1]), leave = parse((r.tail.match(/Leave here by (\d{1,2}:\d{2} [ap]m)/) || [])[1]);
+  const named = [...r.tail.matchAll(/Next departure about (\d{1,2}:\d{2} [ap]m)/g)].map(m => parse(m[1]));
+  const deps = depsOf(s);
+  if (name === 'A') {
+    if (r.back.kind !== 'train') bad.push('A: the ride back is ' + r.back.kind + ', not the timetabled train');
+    if (endBy == null || leave == null) { bad.push('A: no leave-by / back-by on the free time row'); return bad; }
+    const d = deps.find(x => x.t - LEAD >= leave);
+    if (!d) bad.push('A: no listed departure after the leave-by ' + fmt(leave));
+    else { const arrive = d.t - LEAD + d.dur, need = Math.max(15, Math.floor(0.3 * d.dur) - 2), spare = endBy - arrive; // dur runs from the walk to the station (as the helper gives it)
+      if (spare < need) bad.push('A: leave by ' + fmt(leave) + ' catches the ' + fmt(d.t) + ', back at ' + fmt(arrive) + ': only ' + spare + ' min before ' + fmt(endBy) + ' (need ' + need + ')');
+      if (!named.includes(d.t)) bad.push('A: the card does not name the ' + fmt(d.t) + ' departure (names ' + (named.map(fmt).join(', ') || 'none') + ')');
+      if (d.t - LEAD - leave > s.step) bad.push('A: leave-by ' + fmt(leave) + ' is not tied to a departure (next one ' + fmt(d.t) + ')'); }
+    if (/No timetable or live traffic confirms/.test(r.tail)) bad.push('A: a timetabled ride says no timetable confirms it');
+  } else {
+    for (const t of named) if (!deps.some(x => x.t === t)) bad.push('B: names a departure ' + fmt(t) + ' that the timetable does not list');
+    if (r.back.kind === 'train' && leave != null && !deps.some(x => x.t - LEAD >= leave && x.t - LEAD + x.dur + 15 <= (endBy || 0))) bad.push('B: train back at ' + fmt(leave) + ' with no listed departure that fits');
+  }
+  return bad; }
+(async () => {
+  const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const PLANT = 'leave + +d.dur + slack > endBy';
+  if (!html.includes(PLANT)) { console.log('FAIL: the page has no real-departure fit (' + PLANT + ')'); process.exit(1); }
+  let fails = 0, checks = 0;
+  for (const name of Object.keys(SCEN)) { const r = await run(html, SCEN[name]), bad = judge(name, SCEN[name], r); checks++;
+    console.log((bad.length ? 'FAIL ' : 'ok   ') + name + ': ride back ' + r.back.kind + ' ' + r.back.min + ' min' + (bad.length ? '\n  ' + bad.join('\n  ') : '')); if (bad.length) fails++; }
+  // Planted bug: the spare time is ignored when the departure is picked; scenario A must catch it.
+  const planted = html.replace(PLANT, 'leave + +d.dur > endBy'), pr = await run(planted, SCEN.A), pbad = judge('A', SCEN.A, pr).filter(x => !/page errors/.test(x)); checks++;
+  if (pbad.length) console.log('ok   planted "spare ignored" caught: ' + pbad[0]); else { console.log('FAIL planted "spare ignored" not caught'); fails++; }
+  console.log('next-departure check: ' + checks + ' checks, ' + fails + ' failed');
+  process.exit(fails ? 1 : 0);
+})();

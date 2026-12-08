@@ -24,9 +24,27 @@
       // is told to leave too, not only when the plan's last stop ends. The screens fill the time between with free time and
       // say "leave by" the latest time (back-by less the ride), so a line known only to run early in the afternoon was
       // checked at 1:14 pm and shown as "leave by 4:45 pm". It must run near both; the reason names the time that fails.
+      // R-49 (Dec 7): on the way back, every timetabled way is timed by a real departure (E.depFit): its time becomes from
+      // the walk to that departure's stop until the time to be back, so its leave-by is that walk's start. A timetabled way
+      // the traveler didn't pass over is taken instead of the taxi when it now wins by the usual rule (E.publicWins); one
+      // planned with no departure that arrives in time goes to the taxi below, said.
+      let fit = null, noFit = false;
+      if (deadlineRide && win.hard && E.fin(win.endBy)) {
+        const timed = o => o && o.ans && o.kind !== "ferry" && o.kind !== "walk" && o.kind !== "taxi" && o.source === "timetable";
+        const opts = (leg.options || []).map(o => { if (!timed(o)) return o; const f = E.depFit(o, clock, win.endBy); return f ? Object.assign({}, o, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, fit: f }) : o; });
+        if (leg.options) leg = Object.assign({}, leg, { options: opts });
+        const mineO = opts.find(o => o.id === leg.choice), tx = opts.find(o => o.kind === "taxi");
+        if (timed(Object.assign({ ans: leg.ans, kind: leg.kind, source: leg.source }))) {
+          const f = mineO && mineO.fit || E.depFit(leg, clock, win.endBy);
+          if (f) { fit = f; leg = Object.assign({}, leg, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, depAt: f.dep, leaveAt: f.leave }); } else noFit = true;
+        } else if (leg.kind === "taxi" && !leg.mine && tx) {
+          const best = opts.filter(o => o.fit).sort((x, y) => x.min - y.min)[0];
+          if (best && E.publicWins(best.min, tx.min)) { fit = best.fit; leg = Object.assign(E.legAs(leg, best), { options: opts, depAt: best.fit.dep, leaveAt: best.fit.leave, transitMode: (best.ans && best.ans.mode) || best.kind }); delete leg.fit; if (leg.note) { leg.note = leg.note.replace(E.noTimeNote, "").trim(); if (!leg.note) delete leg.note; } }
+        }
+      }
       const lateAt = deadlineRide && win.hard && E.fin(win.endBy) && E.fin(leg.min) ? win.endBy - leg.min : null;
-      const atNow = E.runsAt(leg, clock, deadlineRide), atLate = lateAt == null || lateAt <= clock || E.runsAt(leg, lateAt, true);
-      if (!atNow || !atLate) { const clk = clock; clock = !atLate ? lateAt : clock; try {
+      const atNow = fit ? true : E.runsAt(leg, clock, deadlineRide), atLate = fit ? true : noFit ? false : lateAt == null || lateAt <= clock || E.runsAt(leg, lateAt, true);
+      if (!atNow || !atLate) { const clk = clock; clock = !atLate && lateAt != null ? Math.max(lateAt, clock) : clock; try {
         const t = (leg.options || []).find(o => o.kind === "taxi"), nx = E.nextDepAfter(leg, clock);
         // Times known only up to well before it is needed: the search didn't reach that hour, which is not the same as no
         // train (Nov 22 live probe: trains known until 9:53 am, said as "no departure near 3:59 pm"). Said as not known.
@@ -76,12 +94,12 @@
       // test: a ride of 17 minutes by taxi between two places a 2-minute walk apart).
       const dz = [prev, p].find(x => x && x.posDoubt);
       if (dz) leg = Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + "Where " + dz.name + " is isn't sure (the travel guide and the encyclopedia put it in different places), so this ride's time may be wrong: check the spot on a map before you set off.", posDoubt: dz.name });
-      const ri = E.rideItem(leg, leg.parts ? { parts: leg.parts } : null); items.push(ri); clock += leg.min; rideMin += leg.min;
+      const ri = E.rideItem(leg, leg.parts ? { parts: leg.parts } : null); if (fit) { ri.fitLeave = fit.leave; ri.fitDep = fit.dep; } items.push(ri); clock += leg.min; rideMin += leg.min;
       if (leg.noRun) { late++; ri.noRun = true; }
       // The way back on a timetable (to a ship, a train or a plane, or a boat on such a day) waits for its real departure:
       // the ride's own time holds only the usual wait, so any longer wait until the next known departure is added (Nov 21:
       // a sailing 55 minutes off was planned as if it left at once, eating the extra time kept for delays).
-      if (!leg.noRun && leg.ans && (deadlineRide || (win.hard && leg.kind === "ferry"))) { const nx = E.nextLeave(leg, clock - leg.min);
+      if (!fit && !leg.noRun && leg.ans && (deadlineRide || (win.hard && leg.kind === "ferry"))) { // a fitted ride already waits for its departure const nx = E.nextLeave(leg, clock - leg.min);
         const extra = nx == null ? 0 : Math.max(0, nx - (clock - leg.min) - (+leg.ans.wait || 0));
         if (extra > 0) { clock += extra; waits += extra; ri.wait = (ri.wait || 0) + extra; ri.depWait = extra; } }
       // The place across the water is the stop the boat serves: the one it leaves from on the way back, else the one it reaches.

@@ -553,7 +553,8 @@
         // The latest safe time to leave: the time to be back less the rides there. Time left before it is free time, so the
         // badge, the free time row and the notes all say this one time (Round 1).
         // A boat or a timetabled line back keeps the plan's own time (its sailings don't move to suit the traveler).
-        const backRides = its.slice(k, endI), fixedTimes = backRides.some(x => x.mode === "boat" || x.kind === "ferry" || (x.ans && Array.isArray(x.ans.deps) && x.ans.deps.length));
+        // R-49: a timetabled line timed from a real departure (fitLeave) is already the time from leaving to back-by.
+        const backRides = its.slice(k, endI), fixedTimes = backRides.some(x => x.mode === "boat" || x.kind === "ferry" || (x.ans && Array.isArray(x.ans.deps) && x.ans.deps.length && !E.fin(x.fitLeave)));
         if (!fixedTimes && E.fin(win.endBy) && win.endBy - ridesBack > t) t = win.endBy - ridesBack;
         // Never later than the back-by time less the rides back, whatever the plan's own end row says (a boat's wait at
         // the pier counted in its row): one leave-by for the badge, the countdown and the notes.
