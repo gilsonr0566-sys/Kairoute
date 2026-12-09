@@ -39,7 +39,7 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - name: Code checks (secrets, syntax) and the engine's own rules
-        run: (node tools/static-check.cjs && node tools/sw-check.cjs && node tools/beta2/engine-static.cjs && node tools/places/where-check.cjs && node tools/places/home-now-check.cjs && node tools/beta2/sight-rules-check.cjs beta2-site/index.html && node tools/beta2/lunch-during-screen.cjs beta2-site/index.html && node tools/beta2/ticks-match-check.cjs beta2-site/index.html && node tools/truth/sight-mutants.cjs beta2-site/index.html && node tools/beta2/day-trips-check.cjs beta2-site/index.html && node tools/truth/no-warn-check.cjs && node tools/truth/spec-check.cjs && node tools/truth/report-check.cjs && node tools/truth/screen-rule-proof.cjs && node tools/judged/check.cjs && node tools/judged/proof.cjs beta2-site/index.html && node tools/judged/screen-check.cjs beta2-site && node tools/ways/next-departure-check.cjs beta2-site && node tools/truth/rules-check.cjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+        run: (node tools/static-check.cjs && node tools/sw-check.cjs && node tools/beta2/engine-static.cjs && node tools/places/where-check.cjs && node tools/places/home-now-check.cjs && node tools/beta2/sight-rules-check.cjs beta2-site/index.html && node tools/beta2/lunch-during-screen.cjs beta2-site/index.html && node tools/beta2/ticks-match-check.cjs beta2-site/index.html && node tools/truth/sight-mutants.cjs beta2-site/index.html && node tools/beta2/day-trips-check.cjs beta2-site/index.html && node tools/truth/no-warn-check.cjs && node tools/truth/spec-check.cjs && node tools/truth/report-check.cjs && node tools/truth/screen-rule-proof.cjs && node tools/judged/check.cjs && node tools/judged/proof.cjs beta2-site/index.html && node tools/judged/screen-check.cjs beta2-site && node tools/judged/apart-check.cjs beta2-site && node tools/ways/next-departure-check.cjs beta2-site && node tools/truth/rules-check.cjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Helper (AI switch, one AI gate, spend caps, other websites)
         if: always()
         run: (node tools/worker-check.mjs && node tools/worker-ai-gate.mjs && node tools/worker-cache-check.mjs && node tools/islands-walk-check.mjs && node tools/day-trips-helper-check.mjs && node tools/ferry-unit.mjs && node tools/train-reach-unit.mjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
@@ -445,9 +445,33 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  proofs:
+    name: "13 Planted bugs for the screen and group rules (ticks, zig-zag, groups, no signal, older saved trips, recordings)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - run: node tools/truth/rule-proofs.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | grep -v "^caught" | grep -v "^             " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-proofs
+          path: part
+          if-no-files-found: ignore
+
   report:
     name: "Release report"
-    needs: [code, safety, engine, leaks, phone, screen, odd-screen, words, feel, steady, language, press]
+    needs: [code, safety, engine, leaks, phone, screen, odd-screen, words, feel, steady, language, press, proofs]
     if: always()
     runs-on: ubuntu-latest
     steps:

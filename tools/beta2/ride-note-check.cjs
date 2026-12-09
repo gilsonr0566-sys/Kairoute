@@ -66,6 +66,9 @@ function part2(main) { const bad = [];
   if (!sw) bad.push('switchRide not found'); if (!rd) bad.push('rideDetail not found');
   if (BANNED.test(sw)) bad.push('the pick notice still says the search\'s state or "saved and used whenever"');
   if (!/You picked \$\{esc\(label\(val\)\)\}\. \$\{used\.leg\.swapWhy \? esc\(used\.leg\.swapWhy\)/.test(sw)) bad.push('the pick notice doesn\'t give the ride\'s own reason, once');
+  // Dec 9 AI read of Richard's Rome day: a metro ride across the city and the ride back to Civitavecchia said "more ways to
+  // go, a boat among them, may appear". A ride's waiting line never promises a boat it knows nothing of (R-48: true words).
+  const ex = (main.match(/function rideExtra[\s\S]*?\n}\n/) || [''])[0]; if (!ex) bad.push('rideExtra not found'); else if (/a boat among them/.test(ex)) bad.push('a ride still waiting for its timetables says a boat may come, on land as well');
   if (!/replace\(leg\.swapWhy, ""\)/.test(rd) || !/rideExtra\(own\)/.test(rd)) bad.push('the ride\'s note repeats the reason the notice gives');
   return bad; }
 // Part 3: the way back offers no ride that lands after the time to be back.
@@ -89,6 +92,7 @@ const parts = [['1 one short true reason', () => part1(engine())], ['1b checked 
 for (const [n, f] of parts) { const b = f(); ok(!b.length, 'part ' + n + ':\n  ' + b.slice(0, 6).join('\n  ')); if (!b.length) console.log('ok   part ' + n); }
 // Planted bugs: each must be caught by its part.
 const PLANTS = [
+  ['a waiting ride that promises a boat on land', () => part2(main.replace('more ways to go may appear', 'more ways to go, a boat among them, may appear'))],
   ['the 30-word "times found so far ... aren\'t known yet ... until they are" note', () => part1(engine({ '10-travel.js': ['return taxi ? "Planned by taxi: " + near', 'return taxi ? "The times found so far for this line only reach earlier hours; the times near " + E.clock(at) + " aren\'t known yet, so this ride is planned by taxi until they are: " + near'] }))],
   ['the way back checked only when the last stop ends', () => part1b(engine({ '90-timeline.js': ['atLate = lateAt == null ||', 'atLate = true ||'] }))],
   ['a reason in two sentences', () => part1(engine({ '10-travel.js': ['+ (nx != null ? " (the next one known leaves about " + E.clock(nx) + ")" : "") + "."', '+ ". The timetable was checked."'] }))],

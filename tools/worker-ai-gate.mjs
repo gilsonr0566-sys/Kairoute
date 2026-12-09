@@ -102,5 +102,19 @@ for (const [name, from, to, probe] of PLANTS) {
   console.log(`planted (${name}): ${got > 0 ? got + ' AI call(s) found' : 'none found - BLIND'}`); if (!(got > 0)) blind++;
 }
 ok(blind === 0, `${blind} of ${PLANTS.length} planted helpers went unseen: the check is blind to them`);
+// 8. Planted bug (R-24 proof, Dec 9): a copy of the helper with a new route that calls the AI binding before the gate
+//    is put in place (a feature added in a hurry). Both the source rule above and part 1 (AI off: zero calls) must catch it.
+{ const os = await import('os'), path = await import('path'), url = await import('url'); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aigate-'));
+  for (const f of fs.readdirSync(here)) if (f.endsWith('.js')) fs.writeFileSync(path.join(dir, f), fs.readFileSync(new URL(f, here), 'utf8'));
+  const AT = '    env = { ...env, AI: gate };', w = fs.readFileSync(path.join(dir, 'worker.js'), 'utf8');
+  ok(w.includes(AT), 'the line that hands routes the gate is not where the planted bug expects it');
+  const pw = w.replace(AT, '    if (url.pathname === "/x/leak") { const out = await env.AI.run("m", { prompt: "hi" }); return Response.json({ out }); }\n' + AT);
+  fs.writeFileSync(path.join(dir, 'worker.js'), pw);
+  const psrc = pw + '\n' + fs.readFileSync(new URL('extras.js', here), 'utf8');
+  worker = (await import(url.pathToFileURL(path.join(dir, 'worker.js')).href)).default;
+  const PR = [...new Set([...psrc.matchAll(/pathname === "(\/[a-z0-9/]+)"/g), ...psrc.matchAll(/p === "(\/x\/[a-z0-9]+)"/g)].map(m => m[1]))];
+  const off = mk({ on: false, mode: 'minimal' }); for (const pth of PR) for (const way of WAYS) await hit(off, pth, way, 'trip', 'POST'); worker = realWorker;
+  ok(PR.includes('/x/leak') && off.ai > 0, 'planted "AI called before the gate": part 1 saw no AI call with AI off (the check is blind)');
+  if (off.ai > 0) console.log('ok   planted "AI called before the gate" caught by part 1 (' + off.ai + ' calls with AI off, from ' + [...new Set(off.aiFrom)].join(', ') + ')'); }
 console.log(fails ? `AI gate check: ${fails} of ${checks} failed` : `AI gate check passed (${checks} checks, ${ROUTES.length} routes x ${WAYS.length} ways of calling)`);
 process.exit(fails ? 1 : 0);
