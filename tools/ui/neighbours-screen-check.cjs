@@ -6,7 +6,8 @@
 // Beta 2 app (never the demo; no internet, no AI), with no saved guide, so the app's own Athens guide is used.
 //   1 SCREEN    the Athens day with the Acropolis, the Acropolis Museum, Lycabettus Hill and Panagia Kapnikarea picked: the
 //               museum is the stop just before or after the Acropolis, and every pick is planned.
-//   2 PLANTED   the same on copies of the built app (a) with the allowance back at 10 minutes (the live escape) and (b) with
+//   1b NO ROUTES the same with none of the routes measured at build time (R-50 pack emptied).
+//   2 PLANTED   the same, with no measured routes, on copies of the built app (a) with the allowance back at 10 minutes (the live escape) and (b) with
 //               the rule switched off: each must fail, else the check is blind.
 // Usage: node tools/ui/neighbours-screen-check.cjs [beta2-site/index.html]
 'use strict';
@@ -55,7 +56,15 @@ const judge = stops => { const at = n => stops.findIndex(s => s === n || s.start
     const d = await readDay(browser, FILE);
     if (d.untested) { log(`NOT TESTED 1 SCREEN: ${d.untested}`); bad++; }
     else { const why = judge(d.stops); if (why) { log(`FAIL 1 SCREEN Athens day 2: ${why}`); bad++; } else log(`1 SCREEN    ok   Athens day 2 with the app's own guide: ${d.stops.join(' > ')}`); }
-    const html = fs.readFileSync(FILE, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'neigh-screen-'));
+    // 1b The same day with none of the routes measured at build time (R-50: a place or a pair not measured yet): the rule
+    // must hold on the straight-line guess too, and the planted copies are made from this one, where the guess puts the
+    // museum apart (with the measured Athens routes the day is ordered well with or without the allowance).
+    const built = fs.readFileSync(FILE, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'neigh-screen-')), PACK = /var ROUTEPACK = \[[^\n]*\];\n/;
+    if ((built.match(new RegExp(PACK.source, 'g')) || []).length !== 1) { log('NOT TESTED 1b: the measured routes (var ROUTEPACK) are not in the built app once (update this check)'); bad++; }
+    const html = built.replace(PACK, 'var ROUTEPACK = [];\n'), f0 = path.join(tmp, 'index.html'); fs.writeFileSync(f0, html);
+    const d0 = await readDay(browser, f0);
+    if (d0.untested) { log(`NOT TESTED 1b NO ROUTES: ${d0.untested}`); bad++; }
+    else { const why = judge(d0.stops); if (why) { log(`FAIL 1b NO ROUTES Athens day 2: ${why}`); bad++; } else log(`1b NO ROUTES ok  the same day with no measured routes: ${d0.stops.join(' > ')}`); }
     for (const [what, from, to] of PLANTS) {
       if (html.split(from).length !== 2) { log(`NOT TESTED 2 PLANTED (${what}): its text is not in the built app once (update this check)`); bad++; continue; }
       const f = path.join(tmp, 'index.html'); fs.writeFileSync(f, html.replace(from, to));
