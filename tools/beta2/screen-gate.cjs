@@ -195,4 +195,33 @@ async function steadyTexts(p) { const a = await dayTexts(p); await p.waitForTime
   for (const r of results) console.log(`  ${r.ok ? 'PASS' : 'FAIL'} [${r.sev}] ${r.name}${r.ok ? '' : '\n        ' + r.why}`);
   if (process.env.TEXTS_OUT) fs.writeFileSync(process.env.TEXTS_OUT, JSON.stringify(base));
   process.exitCode = bad.some(r => r.sev !== 'S3') ? 1 : 0;
+  if (!process.env.PLANTED && process.env.PLANTS !== '0') { const blind = plants(); if (blind) process.exitCode = 1; }
 })().catch(e => { console.error(e); process.exitCode = 2; });
+// Proof the checks fire (R-09 older saved trips, R-10 no signal): each copy of this build below has one planted bug, and
+// the part that owns it must fail on that copy. A copy it passes means the check is blind to that bug, and this run fails.
+//   - a newer build keeps its trips under new names and never moves the old ones (part D, with this build as the older one);
+//   - the offline helper does not answer for the app (part C);
+//   - the traveler's own settings (pace, walking) left out of the plan with no signal, so the days plan differently (part C).
+function plants() {
+  const os = require('os'), { spawnSync } = require('child_process');
+  const PLANTS = [
+    { name: 'trips kept under new names, the old ones never moved', only: 'D', old: true, check: 'A trip saved by an older build',
+      edit: { 'index.html': [['"wayside.trip2"', '"wayside.trip3"'], ['"wayside.library"', '"wayside.library3"']] } },
+    { name: 'the offline helper never answers', only: 'AC', check: 'With no signal, a trip opened before still opens',
+      edit: { 'sw.js': [['self.addEventListener("fetch", e => {', 'self.addEventListener("fetch-off", e => {']] } },
+    { name: "the traveler's own settings left out of the plan with no signal", only: 'AC', check: 'With no signal, a trip opened before still opens',
+      edit: { 'index.html': [['const P = () => Object.assign(defaultPrefs(), trip.prefs || {});', 'const P = () => Object.assign(defaultPrefs(), navigator.onLine === false ? {} : trip.prefs || {});']] } }].filter((x, i) => !process.env.PLANT_ONLY || process.env.PLANT_ONLY.split(',').includes(String(i)));
+  let blind = 0; console.log('\nPlanted builds (R-09, R-10): each must fail its check');
+  for (const pl of PLANTS) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'screen-plant-')); fs.cpSync(path.dirname(B2), dir, { recursive: true });
+    const main = path.join(dir, path.basename(B2)); let made = true;
+    for (const f in pl.edit) { const fp = f === 'index.html' ? main : path.join(dir, f); let t = fs.readFileSync(fp, 'utf8');
+      for (const [a, b] of pl.edit[f]) { if (!t.includes(a)) made = false; t = t.split(a).join(b); } fs.writeFileSync(fp, t); }
+    if (!made) { console.log(`  FAIL planted build "${pl.name}" could not be made: the text it changes is gone`); blind++; continue; }
+    const r = spawnSync(process.execPath, [__filename, main].concat(pl.old ? [B2] : []), { env: Object.assign({}, process.env, { PLANTED: '1', ONLY: pl.only, OLD: '' }), encoding: 'utf8', timeout: 15 * 60000 });
+    const hit = (r.stdout || '').split('\n').filter(l => /^  FAIL /.test(l) && l.includes(pl.check));
+    console.log(`  ${hit.length ? 'caught' : 'BLIND '} planted build "${pl.name}": ${hit.length ? hit[0].trim().slice(0, 160) : 'its check passed'}`);
+    if (!hit.length) blind++; fs.rmSync(dir, { recursive: true, force: true }); }
+  console.log(blind ? `Planted builds: ${blind} of ${PLANTS.length} went unseen` : `Planted builds: ${PLANTS.length} of ${PLANTS.length} caught`);
+  return blind;
+}

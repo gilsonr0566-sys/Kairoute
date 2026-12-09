@@ -16,6 +16,7 @@
 // Rules (S1 = could miss a flight, train or ship; S2 = wrong or impossible on screen):
 //   S1 gone      a stop or meal planned after the traveler has had to leave for the flight, train or ship, read
 //                literally on the day's own date (the time the traveler typed, on the date the traveler typed)
+//   S1 terminal  the plan's last place is not the pier, port, station or airport the traveler gave for the departure (R-07)
 //   S1 reach     from the last stop or meal, even the fastest possible ride (straight line, 60 km/h, no traffic) and the
 //                bags step cannot reach the gate by the least time any traveler needs there
 //   S1 leaveby   the leave-by time shown, plus the fastest possible way to the gate (via the bags when the plan collects
@@ -211,6 +212,12 @@ function checkDay(d, p, ctx) {
   const D = deadline(d);
   if (!D) return out;
   const G = pos(D.point) ? D.point : (its.slice().reverse().find(y => y.t === 'end' && pos(y)) || null);
+  // terminal: the day ends where the ship, train or plane leaves (R-07: right pier, port, station or airport). The plan's
+  // last place must be the one the traveler gave for this day's departure, never the arrival point, the stay or another pier.
+  const endAt = its.slice().reverse().find(y => y.t === 'end');
+  // A point the traveler left as a guess (unknown) is replaced by the mapped cruise pier, and the day says so: that pier counts.
+  const GP = D.point && D.point.unknown && ctx && pos(ctx.resolved) ? ctx.resolved : D.point;
+  if (pos(GP) && endAt && pos(endAt) && hav(endAt, GP) > 0.3) add('terminal', 'S1', `the day ends at ${endAt.name || 'a place'} ${Math.round(hav(endAt, GP) * 10) / 10} km from ${GP.name || 'the ' + D.mode + "'s departure point"}, where the ${D.mode} leaves`);
   const lastBy = D.at - D.need; // the latest anyone could arrive at the gate
   // night: a small-hours departure typed on a day the plan fills, read as the next night by the plan
   if (d.type === 'departure' && D.at < 5 * 60 && visits.length && !d.nightOf) {
@@ -282,7 +289,7 @@ if (require.main === module) {
   // --warn rule,rule lists a known finding without failing the run. It is allowed ONLY for S2 rules (wrong on screen).
   // An S1 rule (could miss a flight, train or ship) can never be warned: asking for it is refused and the rule still
   // fails (Richard, Nov 23: "the S1 warning exception is a serious design flaw"). A safety finding always blocks.
-  const S1 = ['error', 'gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime'];
+  const S1 = ['error', 'terminal', 'gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime'];
   const asked = String(arg('warn', '') || '').split(',').filter(Boolean), refused = asked.filter(k => S1.includes(k)), WARN = asked.filter(k => !S1.includes(k));
   if (refused.length) console.log(`REFUSED --warn ${refused.join(',')}: S1 safety rules always fail the run; no warn-only path`);
   const found = {}, ex = {}, SHOW = +arg('show', 6);
@@ -313,10 +320,10 @@ if (require.main === module) {
       if (pa && pb) b.days.forEach((d, i) => { if (sig(pa[i]) !== sig(pb[i])) { const A = (pa[i] && pa[i].items) || [], B = (pb[i] && pb[i].items) || [], k = A.findIndex((x, j) => !B[j] || x.at !== B[j].at || x.min !== B[j].min || (x.wait || 0) !== (B[j].wait || 0));
         found.notetime = (found.notetime || 0) + 1; (ex.notetime = ex.notetime || []).push(`S1 ${name} day ${i + 1} ${d.type} ${d.city || ''}: a time moved when only the numbers in unconfirmed travel words changed` + (k >= 0 ? ` (${A[k].t} ${A[k].name || A[k].kind || ''}: ${A[k].min} min at ${clk(A[k].at)} vs ${B[k] ? B[k].min + ' min at ' + clk(B[k].at) : 'gone'})` : '')); } }); }
     b.days.forEach((d, i) => { days++; const p = plans[i]; if (p && p.items) planned++;
-      for (const f of checkDay(d, p, { places: places[d.city], wet: wetOf(bb, d), chose: choseOf(b) })) { const k = f.rule; found[k] = (found[k] || 0) + 1; (ex[k] = ex[k] || []).push(`${f.sev} ${name} day ${i + 1} ${d.type}${d.mode && /arrival|departure/.test(d.type) ? '/' + d.mode : ''} ${d.city || ''}: ${f.msg}`); } });
+      for (const f of checkDay(d, p, { places: places[d.city], wet: wetOf(bb, d), chose: choseOf(b), resolved: bb.days[i] && bb.days[i].point })) { const k = f.rule; found[k] = (found[k] || 0) + 1; (ex[k] = ex[k] || []).push(`${f.sev} ${name} day ${i + 1} ${d.type}${d.mode && /arrival|departure/.test(d.type) ? '/' + d.mode : ''} ${d.city || ''}: ${f.msg}`); } });
   }
   console.log(`Independent safety check: ${trips.length} trips, ${days} days, ${planned} planned`);
-  const order = ['error', 'gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime', 'about', 'physics', 'clock', 'drift', 'slowride', 'lunchshut', 'lunchlate'];
+  const order = ['error', 'terminal', 'gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime', 'about', 'physics', 'clock', 'drift', 'slowride', 'lunchshut', 'lunchlate'];
   for (const k of order) { const n = found[k] || 0; console.log(`${n ? (WARN.includes(k) ? 'WARN' : 'FAIL') : 'ok  '} ${k.padEnd(9)} ${n}`); (ex[k] || []).slice(0, SHOW).forEach(e => console.log('       ' + e)); }
   if (lunchUntested.n) { console.log(`NOT TESTED lunchshut: ${lunchUntested.n} lunches with map hours not judged (the opening_hours library is not installed: npm i --no-save opening_hours@3.16.0)`); }
   if (process.env.ALL) fs.writeFileSync(process.env.ALL, JSON.stringify(ex, null, 1));
