@@ -137,7 +137,10 @@
   E.nearRide = (a, b, list, endsOf) => { if (!list || !list.length || !E.hasPos(a) || !E.hasPos(b)) return null; const tol = E.nearTol(E.hav(a, b)); let best = null;
     // (a ride whose start is farther north or south of a than tol can't be near: the distance is never less than that; not measured)
     const kmLat = 6371 * Math.PI / 180;
-    for (const x of list) { const e = endsOf(x); if (!e || !e[0] || !e[1]) continue; if (Math.abs(e[0].lat - a.lat) * kmLat > tol + 1e-6 || Math.abs(e[1].lat - b.lat) * kmLat > tol + 1e-6) continue; const off = Math.max(E.hav(e[0], a), E.hav(e[1], b)); if (off <= tol && (!best || off < best.off)) best = { x, A: e[0], B: e[1], off }; }
+    // A list sorted by its starts' latitude (list.byLat, the street routes known) is searched only where the start can be
+    // near: with every measured route shipped with the app (R-50) the whole list was read for each ride, doubling a plan's time.
+    let from = 0, to = list.length; if (list.byLat) { const lo = a.lat - (tol + 1e-6) / kmLat, hi = a.lat + (tol + 1e-6) / kmLat, at = v => { let l = 0, h = list.length; while (l < h) { const m = (l + h) >> 1; if (list[m].a.lat < v) l = m + 1; else h = m; } return l; }; from = at(lo); to = at(hi + 1e-9); }
+    for (let i = from; i < to; i++) { const x = list[i], e = endsOf(x); if (!e || !e[0] || !e[1]) continue; if (Math.abs(e[0].lat - a.lat) * kmLat > tol + 1e-6 || Math.abs(e[1].lat - b.lat) * kmLat > tol + 1e-6) continue; const off = Math.max(E.hav(e[0], a), E.hav(e[1], b)); if (off <= tol && (!best || off < best.off)) best = { x, A: e[0], B: e[1], off }; }
     return best; };
   // R-33, E48: the minutes a hill adds to a walk. A street route gives a walk's length, never its slope, and a walk's
   // time came from the length alone: 21 walks up to hilltop ruins, castle hills and cliff towns were planned 5
@@ -156,6 +159,7 @@
     let nearList = null; const knownNear = () => { if (nearList) return nearList.length ? nearList : null; nearList = [];
       const all = typeof routes === "function" && typeof routes.known === "function" ? routes.known() || [] : [];
       for (const r of all) if (r && E.hasPos(r.a) && E.hasPos(r.b) && (r.car || r.foot)) { nearList.push(r); nearList.push({ a: r.b, b: r.a, car: r.car, foot: r.foot ? Object.assign({}, r.foot, { up: r.foot.down, down: r.foot.up }) : null }); } // the way back climbs what the way out drops
+      nearList.sort((x, y) => x.a.lat - y.a.lat); nearList.byLat = true; // (for E.nearRide: only the starts that can be near are read)
       return nearList.length ? nearList : null; };
     // The traveler's ride choice belongs to the two places, whichever way the day goes between them (Nov 18: the train
     // picked between two trips out was lost when the day ran them the other way round). A choice also holds for a ride close
