@@ -19,6 +19,19 @@ const MUTANTS = [
   // E8 (Nov 18-22, Richard's Naples-Sorrento ferry; Nov 21 rule): on a day with a time to be back, a boat no timetable
   // confirms is planned only as the traveler's own choice, said, with an hour at the pier for the boat back. Caught by the
   // independent check's boat rule (saved trips, and the same trips with every list read as the guide's suggestions only).
+  // R-07 (failure map 2: wrong terminal; E25, E58): the day ends at the wrong place for the ship, train or plane. Caught by
+  // the independent check's terminal rule, which reads only the departure point the traveler gave.
+  { id: 'departure-from-arrival-point', file: '30-window.js', from: 'w.tail = d.noBags ? [end] : [fixed(A, "Collect your bags", 15), end];', to: 'w.tail = d.noBags ? [Object.assign({}, A, { deadline: true })] : [fixed(A, "Collect your bags", 15), Object.assign({}, A, { deadline: true, bags: true })];',
+    was: 'R-07 wrong terminal: off a plane and onto a train or ship the same day, the day ends back where the traveler arrived' },
+  { id: 'ship-back-to-other-pier', corpus: true, file: '30-window.js', from: 'w.tail = [Object.assign({}, P, { backToShip: true })];', to: 'w.tail = [Object.assign({}, P, { lat: P.lat + 0.012, backToShip: true })];',
+    was: 'R-07 wrong terminal: on a port day the way back ends at another pier about 1.3 km from the ship\'s' },
+  // R-21 (no auto optional sites, Nov 18; zig-zags; picker ticks): the day is the traveler's own picks, in a sensible order.
+  // Caught by the older day checks: odd trips "added" (a sight not picked on an own day) and "zigzag" (zig: true runs it,
+  // only it, against the real engine's own zig-zag count on the same trips).
+  { id: 'own-day-filled-by-app', file: '95-plan.js', from: 'if (d.own) { picks = wishes; if', to: 'if (d.own) { picks = wishes.concat(autoPicks(pool, win, ctx).filter(s => !wishes.some(w => String(w.id) === String(s.id)))); if',
+    was: 'R-21 no auto optional sites (Richard, Nov 18): the app adds its own suggestions to a day of the traveler\'s own picks' },
+  { id: 'stops-in-list-order', zig: true, file: '60-route.js', from: 'const best = sorted.length <= 10 ? exact(sorted, from, to, cost) : heuristic(sorted, from, to, cost);', to: 'const best = sorted;',
+    was: 'R-21 zig-zags: the day visits the picks in list order, crossing back and forth' },
   { id: 'boat-back-quarter-hour', corpus: true, file: '10-travel.js', from: 'E.PIER_BACK = 60;', to: 'E.PIER_BACK = 15;',
     was: 'E8: a boat back with no sailing times planned with 15 min at the pier, not the hour between sailings' },
   { id: 'boat-guide-pick-as-mine', notMine: true, file: '90-timeline.js', from: 'ownBoat = !!(leg.mine || (leg.isle && isleStop && !isleStop.guideWish && !isleStop.moved && (isleStop.wish || isleStop.insideWish)));', to: 'ownBoat = !!(leg.mine || (leg.isle && isleStop && !isleStop.moved && (isleStop.wish || isleStop.insideWish)));',
@@ -99,6 +112,10 @@ const more = (now, base) => Object.keys(now).filter(k => now[k] > (base[k] || 0)
         for (const [to, tag] of [['United Kingdom', 'passport'], ['France', 'open']]) { if (to === d.country) continue; const c = JSON.parse(JSON.stringify(b)); c.days[i].toCountry = to; bt.push({ name: `${f.replace(/\.json$/, '')}-border-${tag}-day${i + 1}`, bucket: c }); } }); }
     if (!bt.length) { console.log('NOT TESTED: no saved trip leaves by train, so no border trip could be made for border: true mutants'); process.exit(1); }
     fs.writeFileSync(borderTrips, JSON.stringify(bt)); baseBorder = counts((await run('node', ['tools/truth/oracle.cjs', '--trips', borderTrips])).out); }
+  // Mutants marked zig: true are about the order of the day: the zig-zag check (skipped above for time) runs alone on the
+  // same trips, on the real engine first.
+  const anyZig = MUTANTS.some(m => m.zig && (!ONLY.length || ONLY.includes(m.id)));
+  const baseZig = anyZig ? counts((await run('node', ['tools/beta2/odd-trips.cjs', '--n', String(N), '--seed', '7', '--only', 'zigzag'], { NOZIG: '', ZIGALL: '1', SLOW_MS: '60000' })).out) : {};
   const baseOld = counts(base.out), baseOra = counts(baseOracle.out), baseOraNT = baseOracleNT ? counts(baseOracleNT.out) : {};
   if (!Object.keys(baseOld).length || !Object.keys(baseOra).length) { console.log('NOT TESTED: the checks did not run on the real engine\n' + base.out.slice(-2000) + baseOracle.out.slice(-2000)); process.exit(1); }
   const already = [...Object.keys(baseOld).filter(k => baseOld[k]), ...Object.keys(baseOra).filter(k => baseOra[k])];
@@ -111,9 +128,9 @@ const more = (now, base) => Object.keys(now).filter(k => now[k] > (base[k] || 0)
     // The planted defect must really be planted: when the engine's text has moved on, this says so (NOT TESTED), never "caught".
     if (txt.split(m.from).length !== 2) { rows.push({ m, planted: false }); continue; }
     fs.writeFileSync(f, txt.replace(m.from, m.to));
-    const env = { ENGINE_SRC: src, NOZIG: '1', SLOW_MS: '60000' };
-    const [old, ora] = await Promise.all([run('node', ['tools/beta2/odd-trips.cjs', '--n', String(N), '--seed', '7'], env), run('node', (m.cases ? ['tools/truth/oracle.cjs', '--trips', CASES] : m.border ? ['tools/truth/oracle.cjs', '--trips', borderTrips] : m.notMine ? ['tools/truth/oracle.cjs', '--corpus', '--not-mine'] : m.corpus ? ['tools/truth/oracle.cjs', '--corpus', '--unconfirmed'] : ['tools/truth/oracle.cjs', '--trips', trips]).concat(m.nott ? ['--no-timetable'] : []), env)]);
-    const o = more(counts(old.out), baseOld), n = more(counts(ora.out), m.cases ? baseCases : m.border ? baseBorder : m.notMine ? baseNotMine : m.corpus ? baseCorpus : m.nott ? baseOraNT : baseOra);
+    const env = { ENGINE_SRC: src, NOZIG: m.zig ? '' : '1', ZIGALL: m.zig ? '1' : '', SLOW_MS: '60000' };
+    const [old, ora] = await Promise.all([run('node', ['tools/beta2/odd-trips.cjs', '--n', String(N), '--seed', '7'].concat(m.zig ? ['--only', 'zigzag'] : []), env), run('node', (m.cases ? ['tools/truth/oracle.cjs', '--trips', CASES] : m.border ? ['tools/truth/oracle.cjs', '--trips', borderTrips] : m.notMine ? ['tools/truth/oracle.cjs', '--corpus', '--not-mine'] : m.corpus ? ['tools/truth/oracle.cjs', '--corpus', '--unconfirmed'] : ['tools/truth/oracle.cjs', '--trips', trips]).concat(m.nott ? ['--no-timetable'] : []), env)]);
+    const o = more(counts(old.out), m.zig ? baseZig : baseOld), n = more(counts(ora.out), m.cases ? baseCases : m.border ? baseBorder : m.notMine ? baseNotMine : m.corpus ? baseCorpus : m.nott ? baseOraNT : baseOra);
     rows.push({ m, planted: true, old: o, oracle: n });
   } };
   await Promise.all(Array.from({ length: LANES }, lane));
@@ -130,7 +147,7 @@ const more = (now, base) => Object.keys(now).filter(k => now[k] > (base[k] || 0)
   // Spec v2 T1: every safety rule of the independent check must be shown to bite by at least one planted defect in this
   // run. A rule no planted defect raised is NOT TESTED (it might never fire), and blocks like a miss.
   let uncovered = [];
-  if (!ONLY.length) { const SAFETY = ['gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime'];
+  if (!ONLY.length) { const SAFETY = ['terminal', 'gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime'];
     const raised = new Set(rows.filter(r => r.planted).flatMap(r => r.oracle.map(x => String(x).split(' ')[0])));
     uncovered = SAFETY.filter(k => !raised.has(k));
     console.log(uncovered.length ? uncovered.map(k => `NOT TESTED coverage: no planted defect made the safety rule "${k}" fire`).join('\n') : `Every safety rule (${SAFETY.join(', ')}) was made to fire by a planted defect.`); }

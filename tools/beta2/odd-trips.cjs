@@ -30,12 +30,14 @@
 //   zero       a ride of no time between places apart
 //   twice      the same sight planned on two days of one trip
 //   pick       a traveler's pick left out with nothing said
+//   added      a sight the traveler did not pick planned on a day of their own picks (the app never adds a sight by itself)
 //   untrue     a note that names a sight as left out while the plan visits it, or a "leave by" in the notes that isn't
 //              the plan's own leave-by
 //   slow       a whole trip taking over 2.5 s to plan here (a phone is about 4 times slower)
 //   zigzag     an order that crosses back and forth when moving one stop keeps everything and rides a fifth less
 // Usage: node tools/beta2/odd-trips.cjs [--n 400] [--seed 1] [--out file.json] [--only rule,rule] [--warn rule,rule] [--show 5]
-//   NOZIG=1 skips the zig-zag check (it plans each day again for every move), PROGRESS=1 prints each trip's time.
+//   NOZIG=1 skips the zig-zag check (it plans each day again for every move); it runs on every third trip, or on every
+//   trip with ZIGALL=1 (planted defects). PROGRESS=1 prints each trip's time.
 const fs = require('fs'), path = require('path'), E = require('./engine.cjs');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const SLOW_MS = +(process.env.SLOW_MS || 2500), N = +arg('n', 400), SEED = +arg('seed', 1), SHOW = +arg('show', 4), ONLY = (arg('only', '') || '').split(',').filter(Boolean);
@@ -208,6 +210,11 @@ const checkTrip = (name, b, edits) => {
     if (lunch && lunch.t === 'meal' && isFinite(lunch.at) && !lunch.booked) { const L = E.MEALS[0]; if (lunch.at < 11 * 60 || lunch.at > L.to + E.MEAL_LATE) add('lunchtime', tag, `lunch at ${E.clock(lunch.at)}`); }
     // twice
     st.forEach(x => { const id = String(x.id); if (seen.has(id) && seen.get(id) !== i) add('twice', tag, `${x.name} also on day ${seen.get(id) + 1}`); seen.set(id, i); });
+    // added: on a day the traveler picked for themselves (own), every stop is one of their picks, on this day or moved from
+    // another day in the same place (R-21, Richard Nov 18: "Just let them select to fill the spots"); a sight in a pick or
+    // holding one counts as that pick.
+    if (d.own && !p.safe) { const mineAll = new Set(b.days.filter(e => e.city === d.city).flatMap(e => (e.selected || []).map(String)));
+      st.forEach(x => { if (![x.id].concat(x.includesIds || [], x.partOf ? [x.partOf] : []).some(y => mineAll.has(String(y)))) add('added', tag, `${x.name} planned, though the traveler picked only ${(d.selected || []).length} sight(s) for this day and not it`); }); }
     // picks
     const picked = (d.selected || []).map(String), inPlan = new Set(); st.forEach(x => { inPlan.add(String(x.id)); (x.includesIds || []).forEach(y => inPlan.add(String(y))); });
     const dropped = new Set((p.dropped || []).map(String)), folded = new Set((p.folded || []).map(String));
@@ -246,11 +253,11 @@ for (let n = 0; n < N; n++) {
   const tt = Date.now(); const plans = checkTrip(name, b, edits); const ms = Date.now() - tt;
   if (process.env.PROGRESS) console.error(`${name} ${b.days.length} days ${ms} ms`);
   if (ms > SLOW_MS) add('slow', name, `whole trip planned in ${(ms / 1000).toFixed(1)} s (a phone is about 4 times slower)`);
-  if (plans && (!ONLY.length || ONLY.includes('zigzag')) && n % 3 === 0 && !process.env.NOZIG) zig(name, b, plans);
+  if (plans && (!ONLY.length || ONLY.includes('zigzag')) && (n % 3 === 0 || process.env.ZIGALL) && !process.env.NOZIG) zig(name, b, plans);
 }
 const outFile = arg('out', ''); if (outFile) fs.writeFileSync(outFile, JSON.stringify(trips.map(t => ({ name: t.name, edits: t.edits, bucket: t.b }))));
 console.log(`Odd trips: ${tripsN} trips, ${daysN} days, ${plannedN} days planned (seed ${SEED}, ${Math.round((Date.now() - t0) / 1000)} s)`);
-const order = ['slow', 'error', 'nan', 'back', 'leaveby', 'order', 'start', 'lunch', 'lunchtime', 'shut', 'walk', 'walkpref', 'garbled', 'keptwrong', 'roomleft', 'zero', 'twice', 'pick', 'untrue', 'zigzag'];
+const order = ['slow', 'error', 'nan', 'back', 'leaveby', 'order', 'start', 'lunch', 'lunchtime', 'shut', 'walk', 'walkpref', 'garbled', 'keptwrong', 'roomleft', 'zero', 'twice', 'pick', 'added', 'untrue', 'zigzag'];
 for (const k of order) { const n = out[k] || 0; console.log(`${n ? 'FAIL' : 'ok  '} ${k.padEnd(9)} ${n}`); (examples[k] || []).slice(0, SHOW).forEach(e => console.log('       ' + e)); }
 if (process.env.ALL) fs.writeFileSync(process.env.ALL, JSON.stringify(examples, null, 1));
 // --warn rule,rule: listed, not failed (a finding handed to the thread that owns it). Never for a safety rule: an error, a

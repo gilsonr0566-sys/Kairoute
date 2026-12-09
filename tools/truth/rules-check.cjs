@@ -33,6 +33,9 @@ const PLANTING = new Set(['tools/beta2/ride-note-check.cjs' /* plants the 30-wor
   'tools/truth/name-mutants.cjs' /* plants 10 real name bugs in the planner on every run (R-11) */,
   'tools/judged/proof.cjs' /* plants 10 bad judgments, 4 lookup bugs and an engine ride-pick bug on every run (R-46) */,
   'tools/beta2/neighbours-check.cjs' /* plants the rule switched off in a copy of the engine, where it must find a split day (R-44) */,
+  'tools/worker-ai-gate.mjs' /* plants three helpers with the AI gate's rules read wrong (master switch, minimal mode, today's count) on every run (R-24) */,
+  'tools/beta2/screen-gate.cjs' /* plants three builds on every run: trips kept under new names (part D, R-09), the offline helper silent and the saved trip read only online (part C, R-10) */,
+  'tools/beta2/group-check.cjs' /* plants a follower planning alone (app) and a helper dropping the owner's changes on every run (R-22) */,
   'tools/ui/screen-language-check.cjs' /* plants names in 7 scripts in every source and on the page itself, and runs the build with the names rules switched off, where it must find them (R-11) */]);
 const GATE = rd('.github/workflows/beta2-gate.yml');
 const DEFECTS = new Set(['mutants.cjs', 'sight-mutants.cjs'].flatMap(f => (fs.readFileSync(path.join(__dirname, f), 'utf8').match(/id: '([a-z-]+)'/g) || []).map(s => s.slice(5, -1))));

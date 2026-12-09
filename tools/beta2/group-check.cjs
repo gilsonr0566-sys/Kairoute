@@ -66,7 +66,7 @@ const settle = async p => { let a = ''; for (let k = 0; k < 20; k++) { const b =
 const pushLead = async p => { await p.evaluate(() => window.__kairouteGroup.push()); await p.waitForTimeout(400); };
 
 (async () => {
-  extras = await import(path.resolve(__dirname, '..', '..', 'worker', 'extras.js'));
+  extras = await import(process.env.EXTRAS || path.resolve(__dirname, '..', '..', 'worker', 'extras.js'));
   const b = await chromium.launch();
   const lead = await phone(b, 1280, 800);
   // The owner has a second, private trip: it must never be sent.
@@ -253,5 +253,28 @@ const pushLead = async p => { await p.evaluate(() => window.__kairouteGroup.push
   for (const [p, n] of [[lead, 'owner'], [m1, 'member 1'], [m2, 'member 2']]) check(!p.errs.length, n + ': no page errors', p.errs.join(' | '));
   await b.close();
   console.log(fails.length ? `\n${fails.length} FAILED` : '\nGroup trips check passed');
-  process.exit(fails.length ? 1 : 0);
+  const blind = !process.env.PLANTED && process.env.PLANTS !== '0' ? plants() : 0;
+  process.exit(fails.length || blind ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
+// Proof the check fires (R-22: a group trip plans for everyone in it). Each copy below has one planted bug, in the app or
+// in the helper's group code, and the check must fail on it; a copy it passes means the check is blind to that bug.
+function plants() {
+  const os = require('os'), { spawnSync } = require('child_process'), ROOT = path.join(__dirname, '..', '..');
+  const PLANTS = [
+    { name: "a follower's phone plans the day by itself", file: FILE, check: "a follower sees the owner's stops in the owner's order",
+      edit: [['only: typeof grpStopsFor === "function" ? grpStopsFor(d) : null', 'only: null'], ['(typeof grpOrderFor === "function" ? grpOrderFor(d) : null)', 'null']] },
+    { name: "the helper keeps the first plan and drops the owner's changes", file: path.join(ROOT, 'worker', 'extras.js'), helper: true, check: "a following member gets the owner's changed plan",
+      edit: [['await this.putTrip(b.trip); g.tripRev = g.rev + 1; g.rev++; }', 'g.rev++; }']] }];
+  let blind = 0; console.log('\nPlanted copies (R-22): each must fail its check');
+  for (const pl of PLANTS) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'group-plant-')); fs.cpSync(path.dirname(pl.file), dir, { recursive: true });
+    const f = path.join(dir, path.basename(pl.file)); let t = fs.readFileSync(f, 'utf8'), made = true;
+    for (const [a, b] of pl.edit) { if (!t.includes(a)) made = false; t = t.split(a).join(b); } fs.writeFileSync(f, t);
+    if (!made) { console.log(`  FAIL planted copy "${pl.name}" could not be made: the text it changes is gone`); blind++; continue; }
+    const r = spawnSync(process.execPath, [__filename, pl.helper ? FILE : f], { env: Object.assign({}, process.env, { PLANTED: '1' }, pl.helper ? { EXTRAS: f } : {}), encoding: 'utf8', timeout: 15 * 60000 });
+    const hit = (r.stdout || '').split('\n').filter(l => /^  FAIL /.test(l) && l.includes(pl.check));
+    console.log(`  ${hit.length ? 'caught' : 'BLIND '} planted copy "${pl.name}": ${hit.length ? hit[0].trim().slice(0, 160) : 'its check passed'}`);
+    if (!hit.length) blind++; fs.rmSync(dir, { recursive: true, force: true }); }
+  console.log(blind ? `Planted copies: ${blind} of ${PLANTS.length} went unseen` : `Planted copies: ${PLANTS.length} of ${PLANTS.length} caught`);
+  return blind;
+}

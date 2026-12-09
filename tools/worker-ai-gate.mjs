@@ -9,9 +9,15 @@
 //   3. Scheduled work (every 15 minutes) never reaches the AI, even with AI on in full mode.
 //   4. Today's allowance used up: zero AI calls from any route, even in full mode.
 //   5. The check isn't blind: in full mode with allowance left, /identify does reach the stand-in AI.
+//   7. Proof the check fires (R-24): three copies of the helper, each with one of the gate's rules read wrong (the master
+//      switch, minimal mode, today's count), must each be caught reaching the stand-in AI.
 // Run: node tools/worker-ai-gate.mjs
-import worker from '../worker/worker.js';
+import realWorker from '../worker/worker.js';
 import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { pathToFileURL } from 'url';
+let worker = realWorker; // the planted copies below swap in here (R-24 proof)
 const here = new URL('../worker/', import.meta.url);
 const src = ['worker.js', 'extras.js'].map(f => fs.readFileSync(new URL(f, here), 'utf8')).join('\n');
 const ROUTES = [...new Set([...src.matchAll(/pathname === "(\/[a-z0-9/]+)"/g), ...src.matchAll(/p === "(\/x\/[a-z0-9]+)"/g)].map(m => m[1]))].sort();
@@ -80,5 +86,21 @@ for (const [on, mode, want] of [[false, 'minimal', { tripImport: false, cityGuid
   const env = mk({ on, mode }); env.VOICE_LIVE = '0'; const st = await (await call1(env, '/status', 'GET')).json();
   for (const k in want) ok(st.caps && st.caps[k] === want[k], `/status caps (${on ? mode : 'off'}): ${k} should be ${want[k]}, got ${st.caps && st.caps[k]}`); }
 { const env = mk({ on: false, mode: 'minimal' }); const r = await call1(env, '/sample'); ok(r.status >= 400 && r.status < 500 && env.ai === 0, `off: /sample should refuse plainly (got ${r.status})`); }
+// 7. Planted helpers (R-24: no AI runs without Richard's yes): each copy breaks one rule of the gate; the same calls as
+//    above must find the AI reached, or this check could not have failed.
+const PLANTS = [
+  ['the master switch read as on when it says "0"', 'const aiOn = env => env.AI_ON === "1";', 'const aiOn = env => !!env.AI_ON;', async () => { const env = mk({ on: false, mode: 'full' }); await sweep(env); return env.ai; }],
+  ['minimal mode read as full', 'const minimal = env => env.AI_MODE !== "full";', 'const minimal = env => env.AI_MODE === "off";', async () => { const env = mk({ on: true, mode: 'minimal' }); await sweep(env); return env.aiFrom.filter(p => p !== '/sample').length; }],
+  ["today's count never read", 'async function used(env) { const [n, r]', 'async function used(env) { return 0; const [n, r]', async () => { const env = mk({ on: true, mode: 'full', seed: { ['n:' + D0]: '99999' } }); await sweep(env); return env.ai; }]];
+let blind = 0;
+for (const [name, from, to, probe] of PLANTS) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-gate-plant-')); fs.cpSync(new URL('.', here), dir, { recursive: true });
+  const f = path.join(dir, 'worker.js'), w = fs.readFileSync(f, 'utf8');
+  if (!w.includes(from)) { ok(false, `planted helper "${name}" could not be made: the gate's text it changes is gone`); continue; }
+  fs.writeFileSync(f, w.replace(from, to)); worker = (await import(pathToFileURL(f).href)).default;
+  const got = await probe(); worker = realWorker; fs.rmSync(dir, { recursive: true, force: true });
+  console.log(`planted (${name}): ${got > 0 ? got + ' AI call(s) found' : 'none found - BLIND'}`); if (!(got > 0)) blind++;
+}
+ok(blind === 0, `${blind} of ${PLANTS.length} planted helpers went unseen: the check is blind to them`);
 console.log(fails ? `AI gate check: ${fails} of ${checks} failed` : `AI gate check passed (${checks} checks, ${ROUTES.length} routes x ${WAYS.length} ways of calling)`);
 process.exit(fails ? 1 : 0);
