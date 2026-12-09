@@ -1012,6 +1012,8 @@ if (typeof window !== "undefined") window.__kairouteOneEach = (opts, want) => on
 function rideLeg(a, b, road, lastMile, walkMin) {
   const walk = walkMin ? [{ id: "walk", label: "Walk", min: walkMin, kind: "walk" }] : [];
   let opts = transitFor(a, b);
+  // A taxi with a short hop on a line is the taxi, not a public way (KEngine.taxiHop, R-12), unless the traveler chose it.
+  if (opts) opts = opts.filter(o => !KEngine.taxiHop(o) || rideId(o) === (trip.legModes || {})[pairKey(a, b)]);
   // No line found: the ride is a taxi, and says so (not "Taxi, bus or metro", not "Train or car": the label never names
   // a way to go that has no button, Richard Nov 17); a short one can be walked instead.
   if (!opts || !opts.length) { const asking = transitAsking(a, b); return Object.assign({}, road, { how: "Taxi or car", key: pairKey(a, b), choice: "taxi", road: road.min, lastMile, choices: [...walk, { id: "taxi", label: "Taxi or car", min: road.min, kind: "car" }] }, asking ? { asking } : {}); }
