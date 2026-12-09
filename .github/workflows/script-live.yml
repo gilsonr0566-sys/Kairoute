@@ -2,6 +2,9 @@ name: Stop script live check
 on:
   workflow_dispatch:
     inputs:
+      url:
+        description: Site to check (Beta 2 only)
+        default: https://gilsonr0566-sys.github.io/Kairoute-Beta2/
       stop:
         description: Stop script id
         default: prague-clock
@@ -10,10 +13,10 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium && node tools/script-live.cjs "" "${{ inputs.stop }}"
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium && node tools/script-live.cjs "${{ inputs.url }}" "${{ inputs.stop }}"
