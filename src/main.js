@@ -7030,6 +7030,12 @@ async function fetchRoutes(legs, then) {
 // (up, down: the metres a walk climbs and drops, from the helper's height reading; null when it has none).
 const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false;
 const rtKey = (m, a, b) => m + ":" + (+a.lat).toFixed(4) + "," + (+a.lng).toFixed(4) + ">" + (+b.lat).toFixed(4) + "," + (+b.lng).toFixed(4);
+// R-50: the routes measured at build time (tools/routes/pack.cjs, shipped as ROUTEPACK) are known from the start, so a ride
+// planned before the helper answers, or while it is out of reach, is timed from its real route, never the straight line
+// (E88). Both ways round: the way back has the climb as its way down. A route the helper or the device gives later replaces it.
+if (typeof ROUTEPACK !== "undefined" && Array.isArray(ROUTEPACK)) for (const [m, la, lo, lb, lg, km, x] of ROUTEPACK) { const a = { lat: la, lng: lo }, b = { lat: lb, lng: lg };
+  if (m === "f") { rtMem.set(rtKey("foot", a, b), { km, up: x, down: null, pack: true }); if (!rtMem.has(rtKey("foot", b, a))) rtMem.set(rtKey("foot", b, a), { km, up: null, down: x, pack: true }); }
+  else if (m === "c") { rtMem.set(rtKey("car", a, b), { km, min: x, pack: true }); if (!rtMem.has(rtKey("car", b, a))) rtMem.set(rtKey("car", b, a), { km, min: x, pack: true }); } }
 // Every street route known so far, as { a, b, car, foot } (R-33: the engine times a ride near a known one from it).
 function routeKnown() { const by = new Map();
   for (const [k, v] of rtMem) { const m = /^(foot|car):(-?[\d.]+),(-?[\d.]+)>(-?[\d.]+),(-?[\d.]+)$/.exec(k); if (!m || !v || !KEngine.fin(v.km)) continue; const pk = m.slice(2).join(",");

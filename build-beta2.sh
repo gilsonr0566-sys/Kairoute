@@ -77,6 +77,8 @@ EOF
   for f in src/engine/*.js; do case "$f" in */22-ohours.js|*/23-dayrules.js) ;; *) cat "$f" ;; esac; done
   printf '\nvar PLACES2 = {};\n'
   for f in tools/places/data/*.json; do node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]));process.stdout.write("PLACES2["+JSON.stringify(p.key)+"]="+JSON.stringify(p)+";\n")' "$f"; done
+  # Build-time measured street routes (R-50, tools/routes/pack.cjs): rides timed from real routes before the helper answers.
+  node tools/routes/pack.cjs
   # Build-time guide judgments (src/features/judged.js), each checked against real data first (tools/judged/check.cjs).
   printf '\nvar JUDGED = {};\n'
   for f in tools/judged/*.json; do node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]));process.stdout.write("JUDGED["+JSON.stringify(p.key)+"]="+JSON.stringify(p)+";\n")' "$f"; done

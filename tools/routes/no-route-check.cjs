@@ -1,0 +1,39 @@
+// R-50 in the release gate: every test trip planned as the app plans it while the street-route helper is out of reach
+// (offline, at sea, the helper busy or not yet answered): only the routes shipped with the app (ROUTEPACK,
+// tools/routes/pack.cjs) are known. Every ride is then compared with the real-world least times (real-world-gate's
+// comparison, tools/truth/real-world-cache.json); a ride planned too fast fails (E88: 14 walks and 3 taxis were, with
+// the straight line times 1.3). Then a copy of the app with no routes shipped is planted, and this check must fail on it.
+// Usage: node tools/routes/no-route-check.cjs
+'use strict';
+const path = require('path'), ROOT = path.join(__dirname, '..', '..');
+const { compare } = require(path.join(ROOT, 'tools', 'truth', 'real-world-gate.cjs')), { pack } = require('./pack.cjs');
+const ENGINE = path.join(ROOT, 'tools', 'beta2', 'engine.cjs');
+// The app's own route memory (src/main.js rtMem, routeTimeOf, routeKnown) filled from the pack alone.
+function appRoutes(rows) {
+  const k = (m, a, b) => m + ':' + (+a.lat).toFixed(4) + ',' + (+a.lng).toFixed(4) + '>' + (+b.lat).toFixed(4) + ',' + (+b.lng).toFixed(4), mem = new Map();
+  for (const [m, la, lo, lb, lg, km, x] of rows) { const a = { lat: la, lng: lo }, b = { lat: lb, lng: lg };
+    if (m === 'f') { mem.set(k('foot', a, b), { km, up: x, down: null }); if (!mem.has(k('foot', b, a))) mem.set(k('foot', b, a), { km, up: null, down: x }); }
+    else { mem.set(k('car', a, b), { km, min: x }); if (!mem.has(k('car', b, a))) mem.set(k('car', b, a), { km, min: x }); } }
+  const routes = (a, b) => { if (!a || !b || !isFinite(a.lat) || !isFinite(b.lat)) return null; const f = mem.get(k('foot', a, b)), c = mem.get(k('car', a, b)); return f || c ? { foot: f || null, car: c || null } : null; };
+  routes.known = () => { const by = new Map(); for (const [key, v] of mem) { const m = /^(foot|car):(-?[\d.]+),(-?[\d.]+)>(-?[\d.]+),(-?[\d.]+)$/.exec(key); const pk = m.slice(2).join(',');
+    const r = by.get(pk) || { a: { lat: +m[2], lng: +m[3] }, b: { lat: +m[4], lng: +m[5] }, car: null, foot: null }; r[m[1]] = v; by.set(pk, r); } return [...by.values()]; };
+  return routes;
+}
+function run(rows) {
+  const E = require(ENGINE), plan = E.planTrip, routes = appRoutes(rows);
+  E.planTrip = b => { b.routes = routes; return plan(b); };
+  try { return compare(ENGINE); } finally { E.planTrip = plan; }
+}
+if (require.main === module) {
+  // The app really ships them and reads them (a pack built but never loaded plans as the planted copy does).
+  const fs = require('fs'), main = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8'), build = fs.readFileSync(path.join(ROOT, 'build-beta2.sh'), 'utf8');
+  const wired = /node tools\/routes\/pack\.cjs/.test(build) && /for \(const \[m, la, lo, lb, lg, km, x\] of ROUTEPACK\)[^\n]*\n[^\n]*rtMem\.set\(rtKey\("foot"/.test(main);
+  if (!wired) console.log('FAIL the app does not ship or read the measured routes (build-beta2.sh tools/routes/pack.cjs, src/main.js ROUTEPACK into rtMem)');
+  const rows = pack(), real = run(rows);
+  real.bad.slice(0, 30).forEach(m => console.log('FAIL ' + m));
+  const pl = run([]);
+  console.log(`planted (no routes shipped with the app): ${pl.bad.length ? pl.bad.length + ' rides too fast, caught' : 'NOT caught - BLIND'}`);
+  console.log(`no-route-check: ${rows.length} routes shipped; ${real.compared} rides compared with real-world times while the helper is out of reach; ${real.bad.length} planned too fast`);
+  process.exit(real.bad.length || !pl.bad.length || !wired ? 1 : 0);
+}
+module.exports = { run, appRoutes };
