@@ -40,6 +40,7 @@ const norm = x => String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
         const text = (document.querySelector('main') || document.body).innerText;
         window.__kairouteGo('sites'); await new Promise(r => setTimeout(r, 1500));
         const on = [...document.querySelectorAll('input[data-site]')].filter(x => x.checked).map(x => (x.getAttribute('aria-label') || '').replace(/^Pick /, ''));
+        const onIds = [...new Set([...document.querySelectorAll('input[data-site]')].filter(x => x.checked).map(x => x.dataset.site))];
         const plans = window.__kairouteEngine2(), b = window.__kairouteBucket(true), ep = plans[i] || {}, bc = (b.cities || {})[d.city] || {};
         const far = bc.farther || [], townOf = new Map(far.filter(s => s.town != null).map(s => [String(s.id), String(s.town)]));
         const stops = (ep.items || []).filter(x => x.t === 'stop');
@@ -47,7 +48,7 @@ const norm = x => String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
         const seed = ((window.__kairouteLeadWhy && window.__kairouteLeadWhy(i)) || {}).seedSig;
         // Sights a town's places listing names (id "<town>~<n>") whose town the planner was not told.
         const lost = (window.__kairouteBucket(true).cities[d.city].farther || []).filter(s => /~/.test(String(s.id)) && far.some(t => String(t.id) === String(s.id).split('~')[0]) && s.town == null).map(s => s.name);
-        return { text, on, town, lost, seed, type: d.type, dest: d.dest };
+        return { text, on, onIds, town, lost, seed, type: d.type, dest: d.dest };
       }, i);
       if (!r) continue; days++;
       const where = `${f} day ${i + 1} (${r.type} ${r.dest})`;
@@ -58,6 +59,11 @@ const norm = x => String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       // A list the traveler made may hold a sight that can't be visited that day (the plan says why); the app's own
       // starting picks are exactly what it planned.
       if ((r.seed === 'app picks' && tNotP.length) || pNotT.length) fails.push(`${where}: ticked but not on the plan: ${tNotP.join(', ') || 'none'}; on the plan but not ticked: ${pNotT.join(', ') || 'none'}`);
+      // No sight is added on its own (R-21): on a day whose list the traveler made (as saved), every ticked sight is one
+      // they picked; the app may leave a pick out (and say why), never put in one of its own.
+      { const T0 = JSON.parse((fx.storage || {})['wayside.trip2'] || 'null'), d0 = T0 && T0.days && T0.days[i];
+        if (!fresh && d0 && Array.isArray(d0.selected) && d0.selected.length && !d0.seedSig && r.seed !== 'app picks') { const own = new Set(d0.selected.map(String)), extra = r.onIds.filter(x => !own.has(String(x)));
+          if (extra.length) fails.push(`${where}: ticked though the traveler never picked it: ${extra.join(', ')}`); } }
       r.town.forEach(t => { towns++; if (t.min > 60 || (t.full && t.min >= t.full)) fails.push(`${where}: ${t.name} is planned for ${t.min} min (its whole visit, ${t.full} min) beside its own sights (should be the walk between them)`); });
       if (r.lost.length) fails.push(`${where}: the planner was not told the town of ${r.lost.slice(0, 3).join(', ')}`);
     }

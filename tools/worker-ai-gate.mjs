@@ -10,7 +10,8 @@
 //   4. Today's allowance used up: zero AI calls from any route, even in full mode.
 //   5. The check isn't blind: in full mode with allowance left, /identify does reach the stand-in AI.
 // Run: node tools/worker-ai-gate.mjs
-import worker from '../worker/worker.js';
+import worker0 from '../worker/worker.js';
+let worker = worker0;
 import fs from 'fs';
 const here = new URL('../worker/', import.meta.url);
 const src = ['worker.js', 'extras.js'].map(f => fs.readFileSync(new URL(f, here), 'utf8')).join('\n');
@@ -80,5 +81,19 @@ for (const [on, mode, want] of [[false, 'minimal', { tripImport: false, cityGuid
   const env = mk({ on, mode }); env.VOICE_LIVE = '0'; const st = await (await call1(env, '/status', 'GET')).json();
   for (const k in want) ok(st.caps && st.caps[k] === want[k], `/status caps (${on ? mode : 'off'}): ${k} should be ${want[k]}, got ${st.caps && st.caps[k]}`); }
 { const env = mk({ on: false, mode: 'minimal' }); const r = await call1(env, '/sample'); ok(r.status >= 400 && r.status < 500 && env.ai === 0, `off: /sample should refuse plainly (got ${r.status})`); }
+// 7. Planted bug (R-24 proof, Dec 9): a copy of the helper with a new route that calls the AI binding before the gate
+//    is put in place (a feature added in a hurry). Both the source rule above and part 1 (AI off: zero calls) must catch it.
+{ const os = await import('os'), path = await import('path'), url = await import('url'); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aigate-'));
+  for (const f of fs.readdirSync(here)) if (f.endsWith('.js')) fs.writeFileSync(path.join(dir, f), fs.readFileSync(new URL(f, here), 'utf8'));
+  const AT = '    env = { ...env, AI: gate };', w = fs.readFileSync(path.join(dir, 'worker.js'), 'utf8');
+  ok(w.includes(AT), 'the line that hands routes the gate is not where the planted bug expects it');
+  const pw = w.replace(AT, '    if (url.pathname === "/x/leak") { const out = await env.AI.run("m", { prompt: "hi" }); return Response.json({ out }); }\n' + AT);
+  fs.writeFileSync(path.join(dir, 'worker.js'), pw);
+  const psrc = pw + '\n' + fs.readFileSync(new URL('extras.js', here), 'utf8');
+  worker = (await import(url.pathToFileURL(path.join(dir, 'worker.js')).href)).default;
+  const PR = [...new Set([...psrc.matchAll(/pathname === "(\/[a-z0-9/]+)"/g), ...psrc.matchAll(/p === "(\/x\/[a-z0-9]+)"/g)].map(m => m[1]))];
+  const off = mk({ on: false, mode: 'minimal' }); for (const pth of PR) for (const way of WAYS) await hit(off, pth, way, 'trip', 'POST'); worker = worker0;
+  ok(PR.includes('/x/leak') && off.ai > 0, 'planted "AI called before the gate": part 1 saw no AI call with AI off (the check is blind)');
+  if (off.ai > 0) console.log('ok   planted "AI called before the gate" caught by part 1 (' + off.ai + ' calls with AI off, from ' + [...new Set(off.aiFrom)].join(', ') + ')'); }
 console.log(fails ? `AI gate check: ${fails} of ${checks} failed` : `AI gate check passed (${checks} checks, ${ROUTES.length} routes x ${WAYS.length} ways of calling)`);
 process.exit(fails ? 1 : 0);

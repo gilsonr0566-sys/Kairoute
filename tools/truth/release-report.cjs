@@ -17,7 +17,8 @@ const NAMES = { code: 'Code: secrets, syntax, engine rules, helper AI switch', s
   'odd-screen': 'Odd days on screen, ship days while the water check waits, group trips', words: 'The app says only what is true (first run, day plan, outside text, no paid AI, trip copy, AI honesty)',
   feel: 'What the traveler feels: real finger taps and swipes on phone and tablets (jumps, self-scroll, layout shift, slow and dead taps, Back button)', steady: 'Steady screens on every test trip: redraws move nothing, screens settle, every wait ends, reopening after Exit tour',
   language: "Every screen in the traveler's language: every saved trip, every screen, names in 7 scripts planted in every source",
-  press: 'Every button pressed: a real touch on every control of every screen (first open and the example trip, phone, two presses deep), planted broken buttons all caught' };
+  press: 'Every button pressed: a real touch on every control of every screen (first open and the example trip, phone, two presses deep), planted broken buttons all caught',
+  proofs: 'Planted bugs for the screen and group rules: each check run on a broken copy of the app must catch it' };
 const word = s => s === 'success' ? 'PASS' : s === 'failure' ? 'FAIL' : 'NOT TESTED (' + (s || 'not run') + ')';
 const parts = Object.keys(needs).length ? Object.keys(needs) : Object.keys(NAMES);
 // A part split side by side (a matrix job: part-steady-phone, part-steady-tablet) is read as one part.
