@@ -65,6 +65,11 @@
   // The public way wins unless a taxi saves a great deal: over 40 minutes and over 40% of the ride (Nov 18, Richard:
   // a local train of 1 h 13 lost to a 46-minute taxi; he wants the trains).
   E.publicWins = (pub, roadMin) => !(roadMin < pub - 40 && roadMin < pub * 0.6);
+  // A public way whose taxi parts take as long as its ride on the line is a taxi ride with a short hop on the line, not a
+  // public way (Dec 9 AI review: "Metro · 28 min: walk 7 min to the station, 3 min ride, then taxi 11 min" planned over a
+  // 23 min taxi straight there). Such an answer is never offered; the taxi itself is.
+  E.taxiHop = o => { const t = x => x && x.how === "taxi" && E.fin(x.min) ? +x.min : 0, tx = o ? t(o.access) + t(o.egress) : 0;
+    return tx > 0 && E.fin(o.ride) && tx >= +o.ride; };
   // Every pier a boat may leave from: the ferry piers mapped for each place, and the port of a day the ship docks or sails
   // (a ship's port is on the water). [{ name, lat, lng }]
   E.piersOf = bucket => Object.assign(E.piersOnly(bucket), { links: (bucket.ferryLinks || []).slice() });
@@ -190,7 +195,7 @@
     // or the very row the traveler chose (Nov 18, an airport ride: three rows of the same metro ride).
     function answered(a, b, d, want) {
       if (!answers || d < 1.5) return [];
-      const got = (answers(a, b) || []).filter(o => o && E.fin(o.min)).map(o => E.expectWait(o, E.toFixedEnd(b))).slice().sort((x, y) => x.min - y.min || String(x.label).localeCompare(String(y.label)));
+      const got = (answers(a, b) || []).filter(o => o && E.fin(o.min) && (!E.taxiHop(o) || (want != null && (String(o.id) === String(want) || E.lineKind(String(o.mode || o.kind || "train")) === String(want))))).map(o => E.expectWait(o, E.toFixedEnd(b))).slice().sort((x, y) => x.min - y.min || String(x.label).localeCompare(String(y.label)));
       const by = new Map();
       for (const o of got) { const k = E.lineKind(String(o.mode || o.kind || "train")), r = by.get(k);
         if (!r) { by.set(k, o); continue; } if (want != null && String(r.id) === String(want)) continue;
