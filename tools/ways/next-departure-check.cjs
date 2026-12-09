@@ -84,6 +84,8 @@ function judge(name, s, r) {
       if (!named.includes(d.t)) bad.push('A: the card does not name the ' + fmt(d.t) + ' departure (names ' + (named.map(fmt).join(', ') || 'none') + ')');
       if (d.t - LEAD - leave > s.step) bad.push('A: leave-by ' + fmt(leave) + ' is not tied to a departure (next one ' + fmt(d.t) + ')'); }
     if (/No timetable or live traffic confirms/.test(r.tail)) bad.push('A: a timetabled ride says no timetable confirms it');
+    // The way's choice shows its own ride door to door, never the time from leaving to the back-by (Dec 9: "1 h 46 min").
+    if (!r.tail.includes('Train 1 + 1 change · ' + s.dur + ' min · leave by ' + fmt(leave))) bad.push('A: the train choice does not read "' + s.dur + ' min · leave by ' + fmt(leave) + '"');
   } else {
     for (const t of named) if (!deps.some(x => x.t === t)) bad.push('B: names a departure ' + fmt(t) + ' that the timetable does not list');
     if (r.back.kind === 'train' && leave != null && !deps.some(x => x.t - LEAD >= leave && x.t - LEAD + x.dur + 15 <= (endBy || 0))) bad.push('B: train back at ' + fmt(leave) + ' with no listed departure that fits');
@@ -99,6 +101,11 @@ function judge(name, s, r) {
   // Planted bug: the spare time is ignored when the departure is picked; scenario A must catch it.
   const planted = html.replace(PLANT, 'leave + +d.dur > endBy'), pr = await run(planted, SCEN.A), pbad = judge('A', SCEN.A, pr).filter(x => !/page errors/.test(x)); checks++;
   if (pbad.length) console.log('ok   planted "spare ignored" caught: ' + pbad[0]); else { console.log('FAIL planted "spare ignored" not caught'); fails++; }
+  // Planted bug 3 (Dec 9): the choice shows the time from leaving to the back-by.
+  const RIDE = 'min: fitOf(o) ? fitOf(o).ride : o.min,';
+  if (!html.includes(RIDE)) { console.log('FAIL: the choice no longer reads its ride time as expected'); fails++; }
+  const pc = await run(html.replace(RIDE, 'min: o.min,'), SCEN.A), cbad = judge('A', SCEN.A, pc).filter(x => !/page errors/.test(x)); checks++;
+  if (cbad.length) console.log('ok   planted "choice shows the budget" caught: ' + cbad[0]); else { console.log('FAIL planted "choice shows the budget" not caught'); fails++; }
   // Planted bug 2 (review, Dec 8): a departure already gone is taken.
   const GONE = 'if (leave < from || leave + +d.dur + slack > endBy) continue;';
   if (!html.includes(GONE)) { console.log('FAIL: the fit no longer reads as expected (' + GONE + ')'); fails++; }

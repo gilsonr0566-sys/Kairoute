@@ -249,8 +249,11 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
           // time): on the way back, a slower way still on offer says its own leave-by, so no time on the card is one it can't keep.
           // Said on the planned way too when it is not the quickest, so a chip reads the same before and after a tap (R-28).
           const quick = Math.min(...x.options.filter(inTime).map(o => o.min).filter(KEngine.fin));
-          const ownBy = o => hardDay && leave != null && KEngine.fin(ep.endBy) && KEngine.fin(quick) && o.min > quick ? { leaveBy: ep.endBy - o.min } : {};
-          leg.choices = x.options.filter(inTime).map(o => Object.assign({ id: o.id, label: o.how, min: o.min, kind: UIKIND[o.kind] || "car" }, o.kind !== "walk" && o.source !== "timetable" ? { est: true } : {}, ownBy(o))); // est: no timetable confirms its time
+          const fitOf = o => o && o.fit && KEngine.fin(o.fit.leave) && KEngine.fin(o.fit.ride) ? o.fit : null;
+          const ownBy = o => hardDay && fitOf(o) ? { leaveBy: fitOf(o).leave } : hardDay && leave != null && KEngine.fin(ep.endBy) && KEngine.fin(quick) && o.min > quick ? { leaveBy: ep.endBy - o.min } : {};
+          // R-49 (Dec 9): a way timed from a real departure shows its own ride, door to door (the train's 1 h 8 min), never the
+          // time from leaving to the back-by (1 h 46 min with the spare), beside the leave-by for that departure.
+          leg.choices = x.options.filter(inTime).map(o => Object.assign({ id: o.id, label: o.how, min: fitOf(o) ? fitOf(o).ride : o.min, kind: UIKIND[o.kind] || "car" }, o.kind !== "walk" && o.source !== "timetable" ? { est: true } : {}, ownBy(o))); // est: no timetable confirms its time
         }
         items.push({ type: "travel", leg, time: (items.length ? items[items.length - 1].time + (items[items.length - 1].dur || 0) : ep.start) }); return;
       }
