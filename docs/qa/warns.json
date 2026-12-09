@@ -12,17 +12,17 @@
       "rule": "SHIFT",
       "tool": "feel",
       "where": "choose-sights",
-      "owner": "Stop the select sites page jumping",
-      "until": "2026-12-08",
-      "why": "the Choose sights re-sort and fold; the scrolling part (pinned countdown leaving no width, E40) is fixed and the Guide is no longer covered by this warning. Renewed Dec 1 (E71): phone clean on the live app twice; tablet fixes (7508964b) wait to be published"
+      "owner": "Rewrite Beta 2 rides as one clean layer",
+      "until": "2026-12-16",
+      "why": "the Choose sights re-sort and fold; the scrolling part (pinned countdown leaving no width, E40) is fixed and the Guide is no longer covered by this warning. Renewed Dec 1 (E71): phone clean on the live app twice; tablet fixes (7508964b) wait to be published Renewed Dec 9 (Richard chose \"Publish, fix within a week\"): the rides thread owns the fix by Dec 16."
     },
     {
       "rule": "SETTLES",
       "tool": "steady",
       "where": " sites day ",
-      "owner": "Stop the select sites page jumping",
-      "until": "2026-12-08",
-      "why": "Choose sights: the list's fits badges arrive by redrawing the list up to 2.7 s after the page opens (live-hamburg-stay, tablet; steady-all, Nov 24). Same area as R-28, which that thread owns"
+      "owner": "Rewrite Beta 2 rides as one clean layer",
+      "until": "2026-12-16",
+      "why": "Choose sights: the list's fits badges arrive by redrawing the list up to 2.7 s after the page opens (live-hamburg-stay, tablet; steady-all, Nov 24). Same area as R-28, which that thread owns Renewed Dec 9 (Richard chose \"Publish, fix within a week\"): the rides thread owns the fix by Dec 16."
     }
   ]
 }
