@@ -31,13 +31,17 @@ for (const city of cities) {
     .filter(s => (fc.stories || []).includes(s.id));
   // A longer name of another story (for example "acropolis museum") is never taken by a shorter one ("acropolis").
   const names = s => s.match.names.map(n => n.toLowerCase());
+  // A source with no title of its own (the Bible text: bible-api pages have none) is named by its passage, so its link
+  // has words to tap ("How we know" showed an empty, untappable link for every KJV source; R-23, Dec 9).
+  const passage = u => { const m = /bible-api\.com\/([^?]+)/.exec(u || ""); if (!m) return "";
+    return decodeURIComponent(m[1]).replace(/\b[a-z]/g, c => c.toUpperCase()) + " (King James Version)"; };
   for (const st of all) {
     const mine = names(st), longer = all.filter(o => o !== st).flatMap(names).filter(n => mine.some(m => n !== m && n.includes(m)));
     const site = `^(?!.*\\bhotel\\b)${longer.map(n => `(?!.*${esc(n)})`).join("")}.*\\b(${mine.map(esc).join("|")})\\b`;
     const parts = st.parts.map(p => { const paras = p.paras.map(q => q.t), words = paras.join(" ").split(/\s+/).length;
       return { name: p.name, minutes: Math.max(1, Math.round(words / 140)), stand: p.stand || "", paras }; });
     const used = [...new Set(Object.values(st.claims).flatMap(c => c.src))].map(k => idx[k]).filter(Boolean)
-      .map(x => ({ pub: x.publisher || "", title: x.title || "", url: String(x.url || "").replace(/^http:\/\//, "https://"), when: String(x.retrieved || "").slice(0, 10) }));
+      .map(x => ({ pub: x.publisher || "", title: x.title || passage(x.url) || x.key || "Source", url: String(x.url || "").replace(/^http:\/\//, "https://"), when: String(x.retrieved || "").slice(0, 10) }));
     const v = st.v + "-" + crypto.createHash("sha1").update(JSON.stringify(parts)).digest("hex").slice(0, 6);
     out.push({ id: `${city}-${st.id}`, v, city: CITY[city] || city, site, title: st.title, where: st.title, checked: st.checked, parts, sources: used });
   }
