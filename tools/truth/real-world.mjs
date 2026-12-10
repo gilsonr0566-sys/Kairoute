@@ -28,11 +28,11 @@
 // request a second to each. Exit 1 when an S1 is found or nothing could be checked; it never publishes anything.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 import { loadCatalog, gtfsTimes } from './gtfs-times.mjs';
+import { brouterNear } from '../routes/brouter.mjs';
 const require = createRequire(import.meta.url), HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '..', '..');
 const E = require(path.join(ROOT, 'tools', 'beta2', 'engine.cjs'));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const MAX = +arg('max', 400), ONLY = (arg('trips', '') || '').split(',').filter(Boolean), OUT = arg('out', null), CACHE = arg('cache', null), GTFS = arg('gtfs-catalog', process.env.GTFS_CATALOG || null), KINDS = (arg('kinds', '') || '').split(',').filter(Boolean);
-const UA = { 'User-Agent': 'kairoute-test (free route check; github.com/gilsonr0566-sys/kairoute)' };
 const PD = path.join(ROOT, 'tools', 'places', 'data'), places = {};
 if (fs.existsSync(PD)) for (const f of fs.readdirSync(PD).filter(f => f.endsWith('.json'))) { const p = JSON.parse(fs.readFileSync(path.join(PD, f))); places[p.key] = p; }
 const dir = process.env.SNAP_DIR || path.join(ROOT, 'tools', 'beta2', 'corpus');
@@ -73,26 +73,6 @@ const uniq = new Map(); for (const r of rides) { if (KINDS.length && !KINDS.incl
 const asks = [...uniq.entries()].sort((a, b) => (b[1].some(r => r.back) - a[1].some(r => r.back)) || (b[1][0].min - a[1][0].min)).slice(0, MAX);
 
 // ---- 2. The independent sources
-async function brouter(r, profile) { // the public server asks for patience when busy: wait and ask again, 3 times
-  for (let t = 0; ; t++) { try { return await brouter1(r, profile); } catch (e) { if (t >= 3 || !/retry later|fetch failed|watchdog|timeout/i.test(e.message)) throw e; await sleep(8000 * (t + 1)); } } }
-// A pier, quay or ship berth is often a short path the router can't join to the streets ("target island detected",
-// "no track found"), and those are exactly the rides back to a ship (Nov 25: 27 rides, 10 of them rides back, had no real
-// time for this alone). Then the stuck end is moved along the straight line towards the other end, 150 m and then 400 m,
-// until the router joins it to a street, and the metres moved are added back (on foot at 4.5 km/h, by car at 20 km/h, a
-// port road's pace), so the real time is the router's plus that last bit, never less.
-async function brouterNear(r, profile) {
-  try { return await brouter(r, profile); } catch (e) { if (!/island|no track found/i.test(e.message)) throw e;
-    const mv = (p, q, m) => { const d = hav(p, q) * 1000; if (d < m * 2) return null; const f = m / d; return { lat: p.lat + (q.lat - p.lat) * f, lng: p.lng + (q.lng - p.lng) * f }; };
-    for (const m of [150, 400]) for (const ends of /target island/i.test(e.message) ? [['to'], ['from', 'to']] : [['to'], ['from'], ['from', 'to']]) {
-      const a = ends.includes('from') ? mv(r.from, r.to, m) : r.from, z = ends.includes('to') ? mv(r.to, r.from, m) : r.to; if (!a || !z) continue;
-      await sleep(2500); try { const b = await brouter({ from: a, to: z }, profile); if (b.km > 3 * hav(r.from, r.to) + 2) continue; /* a moved end joined to the wrong shore (Nov 25, Dubrovnik: 16 km for 2.9 km straight): not a measure */ return { up: b.up, km: b.km + ends.length * m / 1000, sec: b.sec + ends.length * m / 1000 / (/car/.test(profile) ? 20 : 4.5) * 3600, moved: ends.length * m }; } catch (e2) { if (!/island|no track found/i.test(e2.message)) throw e2; } }
-    throw e; } }
-async function brouter1(r, profile) {
-  const u = `https://brouter.de/brouter?lonlats=${r.from.lng},${r.from.lat}|${r.to.lng},${r.to.lat}&profile=${profile}&alternativeidx=0&format=geojson`;
-  const res = await fetch(u, { headers: UA }); if (!res.ok) throw new Error('brouter ' + res.status + ' ' + (await res.text()).slice(0, 80));
-  const j = await res.json(), p = j.features && j.features[0] && j.features[0].properties; if (!p) throw new Error('brouter: no route');
-  return { km: +p['track-length'] / 1000, sec: +p['total-time'], up: isFinite(+p['filtered ascend']) ? +p['filtered ascend'] : null };
-}
 // The timetable kinds, all at once before the street rides: each place's timetable files are read once.
 const TT = /^(train|metro|bus|ferry)$/, ttAsks = asks.filter(([, g]) => TT.test(g[0].kind)).map(([, g]) => g[0]);
 let tt = new Map();

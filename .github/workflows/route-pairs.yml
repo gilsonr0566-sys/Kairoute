@@ -1,0 +1,31 @@
+name: Street routes between stops
+# R-50 (Dec 10 2026): the street route on foot between every two stops of each place a plan may walk between, measured
+# with the free public router (BRouter) and kept on the Beta 2 branch in tools/routes/pairs-cache.json, which the build
+# ships with the app (tools/routes/pack.cjs). Not a test: it gathers route data. By hand only; each run picks up where the
+# last stopped. No AI, no spend, one request every 2.5 s.
+on:
+  workflow_dispatch:
+    inputs:
+      max: { description: "Most pairs to ask this run", required: false, default: "2200" }
+permissions:
+  contents: write
+concurrency: { group: route-pairs, cancel-in-progress: false }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Measure the street routes not yet known
+        timeout-minutes: 150
+        run: node tools/routes/measure-pairs.mjs --max "${{ inputs.max }}"
+      - name: Keep them on the Beta 2 branch
+        if: always() && github.ref == 'refs/heads/claude/project-thread-xrdp7v'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add tools/routes/pairs-cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Street routes between stops measured $(date -u +%Y-%m-%d) (tools/routes/measure-pairs.mjs) [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i*10)); done; exit 1
