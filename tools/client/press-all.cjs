@@ -417,7 +417,7 @@ function judge(c, r, ctx) { const out = { did: [], fails: [], notes: [] };
     const scrolled = Math.round((pos.sy || 0) - (r.sy0 || 0)), byLayout = dy + scrolled, self = Math.abs(byLayout) <= 48;
     const may = X.scrollsTo(c, ctx, r);
     if (may && (self || may === 'opens' && d.add.length)) { out.notes.push('the app scrolls ' + Math.abs(dy) + ' px to show what this opened'); break; }
-    out.jump = dy; out.fails.push(['JUMP', (self ? 'the app scrolled the screen by itself, ' : 'things on the screen moved ') + Math.abs(self ? dy : byLayout) + ' px ' + ((self ? dy : byLayout) > 0 ? 'down' : 'up') + ' under the finger ' + when + (r.anchor0 != null ? '' : ' (the control itself moved)') + (self ? (r.scrolls && r.scrolls.length ? ' (' + r.scrolls.join('; ') + ')' : '') : why(byLayout))]); break; }
+    out.jump = dy; out.fails.push(['JUMP', (self ? 'the app scrolled the screen by itself, ' : 'things on the screen moved ') + Math.abs(self ? dy : byLayout) + ' px ' + ((self ? dy : byLayout) > 0 ? 'down' : 'up') + ' under the finger ' + when + (r.anchor0 != null ? '' : ' (the control itself moved)') + (self ? (r.scrolls && r.scrolls.length ? ' (' + r.scrolls.join('; ') + ')' : '') : why(byLayout)) + (process.env.JUMP_WHY ? ' {scrolled ' + scrolled + '; gone ' + JSON.stringify(((r.cause || {}).gone || []).slice(0, 6)) + '; came ' + JSON.stringify(((r.cause || {}).came || []).slice(0, 6)) + '}' : '')]); break; }
   if (c.kind !== 'field' && c.kind !== 'pick' && c.kind !== 'select' && c.kind !== 'range' && (c.w < 24 || c.h < 24) && !c.inMap) out.notes.push('small target: ' + c.w + ' x ' + c.h + ' px');
   return out; }
 
