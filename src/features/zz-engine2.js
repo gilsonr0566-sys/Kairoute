@@ -225,6 +225,8 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         // One ride record from the engine (part 1): its kind sets the icon and the line on the map, its label names what
         // it is, its steps say how to make it, the guide's words are a note beside it.
         const leg = { mode: MODE[x.mode] || "ride", kind: UIKIND[x.kind] || (x.mode === "walk" ? "walk" : "car"), how: x.how || (x.mode === "walk" ? "Walk" : "Taxi or car"), km: x.km || 0, min: x.min || 0 };
+        // R-50: a walk timed only from the distance while no street route can come (no signal, the helper out of reach) says so.
+        if (x.mode === "walk" && x.source === "estimate" && x.min >= 5 && typeof routesUnreachable === "function" && routesUnreachable()) leg.walkEst = true;
         if (x.pierName) leg.pier = x.pierName; if (x.from) leg.from = x.from; if (x.to) leg.to = x.to; if (x.options) leg.options = x.options;
         if (x.ans) leg.transit = x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
         // R-18: a ride by road because no lines have come in yet (the lookup not answered, the helper busy, no signal) says so.

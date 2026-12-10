@@ -24,16 +24,37 @@ function run(rows) {
   E.planTrip = b => { b.routes = routes; return plan(b); };
   try { return compare(ENGINE); } finally { E.planTrip = plan; }
 }
+// Said as an estimate: every walk on the no-route plans carries where its time comes from, "map" (a street route) or
+// "estimate" (the distance only), and the app says so on the Day plan while no street route can come in.
+function walkWords() {
+  const E = require(ENGINE), plan0 = E.planTrip, R = appRoutes(pack()); let walks = 0, unsaid = 0, wrong = 0;
+  E.planTrip = b => { b.routes = R; const out = plan0(b); for (const p of out || []) for (const x of (p && p.items) || []) if (x.t === 'ride' && x.mode === 'walk' && x.min >= 5) { walks++;
+    const has = R(x.from, x.to) || R(x.to, x.from); if (!x.source) unsaid++; else if (x.source === 'estimate' && has && has.foot) wrong++; } return out; };
+  try { compare(ENGINE); } finally { E.planTrip = plan0; }
+  return { walks, unsaid, wrong };
+}
 if (require.main === module) {
   // The app really ships them and reads them (a pack built but never loaded plans as the planted copy does).
   const fs = require('fs'), main = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8'), build = fs.readFileSync(path.join(ROOT, 'build-beta2.sh'), 'utf8');
   const wired = /node tools\/routes\/pack\.cjs/.test(build) && /for \(const \[m, la, lo, lb, lg, km, x\] of ROUTEPACK\)[^\n]*\n[^\n]*rtMem\.set\(rtKey\("foot"/.test(main);
   if (!wired) console.log('FAIL the app does not ship or read the measured routes (build-beta2.sh tools/routes/pack.cjs, src/main.js ROUTEPACK into rtMem)');
+  const { walks, unsaid, wrong } = walkWords();
+  // Planted: the walk's source left off (every walk then reads as an estimate, those on a street route too).
+  const os = require('os'), cp = require('child_process'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-plant-')); fs.cpSync(path.join(ROOT, 'src'), tmp, { recursive: true });
+  const tf = path.join(tmp, 'engine', '10-travel.js'), want = 'source: rFoot || (pinned && pinned.mode === "walk") ? "map" : "estimate", ', src = fs.readFileSync(tf, 'utf8');
+  let caught = false; if (!src.includes(want)) console.log('FAIL the planted copy could not be made: the walk source text is gone');
+  else { fs.writeFileSync(tf, src.replace(want, '')); const o = cp.spawnSync(process.execPath, ['-e', `process.stdout.write(JSON.stringify(require(${JSON.stringify(__filename)}).walkWords()))`], { env: Object.assign({}, process.env, { ENGINE_SRC: tmp }), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { const w = JSON.parse(o.stdout); caught = w.wrong > 0 || w.unsaid > 0; console.log(`planted (the walk's source left off): ${caught ? w.wrong + ' walks on a street route said as an estimate, caught' : 'NOT caught - BLIND'}`); } catch (e) { console.log('FAIL planted run broke: ' + (o.stderr || '').slice(0, 200)); } }
+  fs.rmSync(tmp, { recursive: true, force: true });
+  if (unsaid || wrong) console.log(`FAIL walks with no word on where their time comes from: ${unsaid}; walks with a street route said as an estimate: ${wrong}`);
+  const sayIt = /leg\.walkEst = true/.test(fs.readFileSync(path.join(ROOT, 'src', 'features', 'zz-engine2.js'), 'utf8')) && /leg\.walkEst \? rideOnce\(/.test(main);
+  if (!sayIt) console.log('FAIL the Day plan does not say a walk is timed from the distance while no street route can come in (zz-engine2 walkEst, main.js rideExtra)');
   const rows = pack(), real = run(rows);
   real.bad.slice(0, 30).forEach(m => console.log('FAIL ' + m));
   const pl = run([]);
   console.log(`planted (no routes shipped with the app): ${pl.bad.length ? pl.bad.length + ' rides too fast, caught' : 'NOT caught - BLIND'}`);
   console.log(`no-route-check: ${rows.length} routes shipped; ${real.compared} rides compared with real-world times while the helper is out of reach; ${real.bad.length} planned too fast`);
-  process.exit(real.bad.length || !pl.bad.length || !wired ? 1 : 0);
+  console.log(`walks of 5 min or more on the no-route plans: ${walks}, each says where its time comes from`);
+  process.exit(real.bad.length || !pl.bad.length || !wired || unsaid || wrong || !sayIt || !caught ? 1 : 0);
 }
-module.exports = { run, appRoutes };
+module.exports = { run, appRoutes, walkWords };

@@ -961,7 +961,9 @@ function rideExtra(leg) {
   const note = said ? `<span class="sub ridesub ridenoteguide">${esc(said)}</span>` : "";
   const wait = leg.asking && leg.askingLines ? `<span class="sub ridesub ridewait">${leg.asking === "offline" ? "With no signal, timetables for this ride can't be looked up: other ways to go may not be shown." : leg.asking === "unreached" ? "Kairoute can't reach its ride lookup right now: other ways to go may not be shown. Check before you set out." : "Timetables for this ride haven't come in yet: more ways to go may appear. The day updates on its own."}</span>`
     : leg.asking ? `<span class="sub ridesub ridewait">${leg.asking === "offline" ? "With no signal, trains, buses and boats for this ride can't be looked up, so for now it's planned by road. The day updates when you're back online." : leg.asking === "unreached" ? "Kairoute can't reach its ride lookup right now, so trains, buses and boats for this ride aren't known and it's planned by road. Check other ways to go before you set out." : "Trains, buses and boats for this ride haven't come in yet, so for now it's planned by road. The day updates on its own when they do."}</span>` : "";
-  return steps + lost + note + wait;
+  // R-50: said once a day, on the first walk timed only from the distance (no street route can come in now).
+  const walkEst = leg.walkEst ? rideOnce("Walk times are worked out from the distance for now: the street map can't be reached, so hills and detours may add time.") : "";
+  return steps + lost + note + wait + (walkEst ? `<span class="sub ridesub ridewait">${esc(walkEst)}</span>` : "");
 }
 // The same general line under every ride ("By road, with time for traffic.") is said once a day, on the first ride
 // it applies to (UI check, Nov 20: it repeated under every taxi of the day). renderPlan starts each day afresh.
@@ -7028,7 +7030,7 @@ async function fetchRoutes(legs, then) {
 // take is asked for once, and when its real route is longer the plans are made again with it (the engine never makes a
 // ride shorter than the guess). routeTimeOf(a, b) gives { foot: { km, up, down }, car: { km, min } } as known so far
 // (up, down: the metres a walk climbs and drops, from the helper's height reading; null when it has none).
-const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false, rtVer = 0; // rtVer: bumped when a known route is replaced (same count, new values)
+const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false, rtVer = 0, rtUnreached = false; // rtVer: bumped when a known route is replaced (same count, new values)
 const rtKey = (m, a, b) => m + ":" + (+a.lat).toFixed(4) + "," + (+a.lng).toFixed(4) + ">" + (+b.lat).toFixed(4) + "," + (+b.lng).toFixed(4);
 // R-50: the routes measured at build time (tools/routes/pack.cjs, shipped as ROUTEPACK) are known from the start, so a ride
 // planned before the helper answers, or while it is out of reach, is timed from its real route, never the straight line
@@ -7044,6 +7046,8 @@ function routeKnown() { if (rtKnownMemo && rtKnownMemo.n === rtMem.size && rtKno
   for (const [k, v] of rtMem) { const m = /^(foot|car):(-?[\d.]+),(-?[\d.]+)>(-?[\d.]+),(-?[\d.]+)$/.exec(k); if (!m || !v || !KEngine.fin(v.km)) continue; const pk = m.slice(2).join(",");
     const r = by.get(pk) || { a: { lat: +m[2], lng: +m[3] }, b: { lat: +m[4], lng: +m[5] }, car: null, foot: null }; r[m[1]] = v; by.set(pk, r); }
   const list = [...by.values()]; rtKnownMemo = { n: rtMem.size, v: rtVer, list }; return list; }
+// R-50: no street route can come in now (no signal, no helper, or the helper did not answer the last time it was asked).
+function routesUnreachable() { return !freeAI || (typeof navigator !== "undefined" && navigator.onLine === false) || rtUnreached; }
 function routeTimeOf(a, b) { const f = rtMem.get(rtKey("foot", a, b)), c = rtMem.get(rtKey("car", a, b)); return f || c ? { foot: f || null, car: c || null } : null; }
 async function askRouteTimes(pairs) {
   for (const [m, a, b] of pairs) { const k = rtKey(m, a, b); if (rtAsked.has(k) || rtMem.has(k)) continue; rtAsked.add(k);
@@ -7054,9 +7058,9 @@ async function askRouteTimes(pairs) {
   rtBusy = true; let got = 0;
   try { while (rtQueue.length) { const part = rtQueue.splice(0, 20);
       const r = await fetch(freeAI.url + "/route", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ legs: part.map(([m, a, b]) => ({ m: m === "car" ? "car" : "foot", a: [+a.lng, +a.lat], b: [+b.lng, +b.lat] })) }) });
-      if (!r.ok) break; const j = await r.json();
+      if (!r.ok) { rtUnreached = true; break; } rtUnreached = false; const j = await r.json();
       part.forEach(([m, a, b, k], i) => { const rt = (j.routes || [])[i]; if (rt && KEngine.fin(rt.km) && KEngine.fin(rt.min)) { const v = { km: +rt.km, min: +rt.min }; if (m !== "car") { v.up = KEngine.fin(rt.up) ? +rt.up : null; v.down = KEngine.fin(rt.down) ? +rt.down : null; } rtMem.set(k, v); rtVer++; kv.set("rt:" + k, v); got++; } }); } }
-  catch (e) {} finally { rtBusy = false; }
+  catch (e) { rtUnreached = true; } finally { rtBusy = false; }
   if (got) transitShow();
 }
 if (typeof window !== "undefined") { window.__kairouteRouteTimes = () => [...rtMem.entries()]; window.__kairouteRouteTimeSet = (m, a, b, v) => { rtMem.set(rtKey(m, a, b), v); rtVer++; nearGen++; }; }

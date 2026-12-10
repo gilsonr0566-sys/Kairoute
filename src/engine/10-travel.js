@@ -220,7 +220,7 @@
     const nearestPier = (p, km) => { let best = null, bd = Infinity; for (const q of pierList) { const d = E.hav(p, q); if (d < bd || (d === bd && best && String(q.name) < String(best.name))) { best = q; bd = d; } } return best && bd <= km ? { q: best, d: bd } : null; };
     const plainPt = p => ({ lat: p.lat, lng: p.lng });
     const groundOf = (g, pierName, toPier, to) => Object.assign({ mode: g.mode, kind: g.kind, how: g.how + (toPier ? " to the ferry at " : " from the ferry at ") + pierName, min: g.min, km: g.km || 0, pierName, steps: g.steps || [] },
-      g.transitMode ? { transitMode: g.transitMode } : {}, g.slack ? { slack: g.slack } : {}, g.ans ? { ans: g.ans } : {}, to ? { to } : {});
+      g.transitMode ? { transitMode: g.transitMode } : {}, g.slack ? { slack: g.slack } : {}, g.ans ? { ans: g.ans } : {}, g.source ? { source: g.source } : {}, to ? { to } : {}); // (R-50: where its time comes from goes with it)
     function pierLeg(a, b, boatEnd) {
       const land = boatEnd === b ? a : b; if (!pierList.length || !land || land.viaLift || boatEnd.viaLift) return null;
       // The pier the guide names, matched on its own words with the words for a harbor taken as one ("the old harbor" is the
@@ -321,7 +321,8 @@
         // On foot: any ride up to 4 km may be walked.
         const onFoot = pinned && pinned.mode === "walk" ? Math.round(pinned.min) : Math.max(2, Math.round(Math.max(d * 1.3, rFoot ? rFoot.km : 0) / speed * 60) + hill);
         // The walk as an option: with its climb said, when the hill adds 3 min or more.
-        const walkOpt = () => Object.assign({ id: "walk", kind: "walk", how: "Walk", min: onFoot, km: rFoot ? Math.max(d * 1.3, rFoot.km) : d * 1.3, steps: hill >= 3 && !(pinned && pinned.mode === "walk") ? [(climb && climb.up >= 10 ? "Uphill: " + (climb.ends ? "at least " : "about ") + Math.round(climb.up / 10) * 10 + " m of climb" : "A steep way down") + ", " + hill + " min more than a flat walk"] : [] }, hill ? { hill } : {});
+        // R-50: timed on a street route (asked, measured and shipped, or the places file's own) or only from the distance.
+        const walkOpt = () => Object.assign({ id: "walk", kind: "walk", how: "Walk", source: rFoot || (pinned && pinned.mode === "walk") ? "map" : "estimate", min: onFoot, km: rFoot ? Math.max(d * 1.3, rFoot.km) : d * 1.3, steps: hill >= 3 && !(pinned && pinned.mode === "walk") ? [(climb && climb.up >= 10 ? "Uphill: " + (climb.ends ? "at least " : "about ") + Math.round(climb.up / 10) * 10 + " m of climb" : "A steep way down") + ", " + hill + " min more than a flat walk"] : [] }, hill ? { hill } : {});
         if (dw <= WALK_EITHER || (pinned && pinned.mode === "walk")) opts.push(walkOpt());
         // Public transport: the timetable's answers, one per kind; a line mapped on OpenStreetMap for a kind they don't
         // have (a stop within a short walk of each end). On a walk short enough, only when it is quicker than walking.
