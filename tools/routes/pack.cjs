@@ -7,7 +7,9 @@
 // up, or null) or "c" (by road, x = minutes). Usage: node tools/routes/pack.cjs  (prints it; build-beta2.sh calls it)
 'use strict';
 const path = require('path'), fs = require('fs');
-function pack() {
+const hav = (a, b) => { const R = 6371, r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+const sensible = w => { const st = hav(w.from, w.to); return w.km >= st - 0.06 && w.km <= 3 * st + 2; };
+function pack(opt) {
   const rides = (JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'truth', 'real-world-cache.json'), 'utf8')).rides || []);
   const out = [], seen = new Set(), r4 = n => Math.round(+n * 1e4) / 1e4;
   for (const r of rides) {
@@ -19,13 +21,19 @@ function pack() {
   }
   // The walks between every two stops of a place (tools/routes/measure-pairs.mjs): the routes a plan the test trips don't
   // take today may walk. A ride the real-world check measured wins (it came first).
-  let pairs = []; try { pairs = JSON.parse(fs.readFileSync(path.join(__dirname, 'pairs-cache.json'), 'utf8')).walks || []; } catch (e) { }
+  let pairs = (opt && opt.pairs) || []; if (!opt || !opt.pairs) try { pairs = JSON.parse(fs.readFileSync(path.join(__dirname, 'pairs-cache.json'), 'utf8')).walks || []; } catch (e) { }
   for (const w of pairs) {
     if (!(w.km > 0) || !w.from || !w.to) continue;
+    // Only a sensible street route: never shorter than the straight line (less 60 m for its ends joined to a street;
+    // on an island with no streets the router joins both ends to the same path and says 10 m for 240), never over three
+    // times it and 2 km more (the router's wrong shore). One that isn't is no measure: the walk stays an estimate.
+    if (!(opt && opt.noSense) && !sensible(w)) continue;
     const row = ['f', r4(w.from.lat), r4(w.from.lng), r4(w.to.lat), r4(w.to.lng), Math.round(w.km * 100) / 100, Number.isFinite(w.up) ? w.up : null], k = row.slice(0, 5).join(','), rk = [row[0], row[3], row[4], row[1], row[2]].join(',');
     if (seen.has(k) || seen.has(rk)) continue; seen.add(k); out.push(row);
   }
   return out;
 }
 if (require.main === module) process.stdout.write('var ROUTEPACK = ' + JSON.stringify(pack()) + ';\n');
-module.exports = { pack };
+// pairsOf(): the walks of tools/routes/pairs-cache.json (no-route-check reads them).
+function pairsOf() { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'pairs-cache.json'), 'utf8')).walks || []; } catch (e) { return []; } }
+module.exports = { pack, pairsOf, sensible };

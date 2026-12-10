@@ -52,7 +52,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const w = last + 2500 - Date.now(); if (w > 0) await sleep(w); last = Date.now();
     try { const b = await brouterNear(p, 'hiking-mountain');
       // A route over three times the straight line (and 2 km more) is the router joining an end to the wrong shore, not a walk.
-      if (!(b.km > 0) || b.km > 3 * p.straight + 2) throw new Error('no sensible route');
+      if (!(b.km > 0) || b.km > 3 * p.straight + 2) throw new Error('no sensible route'); // (shorter than the straight line: kept, pack.cjs leaves it out)
       walks.push({ place: p.place, from: p.from, to: p.to, km: +b.km.toFixed(2), up: b.up != null ? Math.round(b.up) : null, ...(b.moved ? { moved: b.moved } : {}), measured: new Date().toISOString().slice(0, 10) }); ok++;
     } catch (e) { bad++; const k = String(e.message || e).replace(/\d+/g, '#').slice(0, 80); errs[k] = (errs[k] || 0) + 1; }
     if ((ok + bad) % 100 === 0) { save(walks); console.log(`  ${ok + bad} asked: ${ok} measured, ${bad} no answer`); }

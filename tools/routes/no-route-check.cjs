@@ -49,12 +49,27 @@ if (require.main === module) {
   if (unsaid || wrong) console.log(`FAIL walks with no word on where their time comes from: ${unsaid}; walks with a street route said as an estimate: ${wrong}`);
   const sayIt = /leg\.walkEst = true/.test(fs.readFileSync(path.join(ROOT, 'src', 'features', 'zz-engine2.js'), 'utf8')) && /leg\.walkEst \? rideOnce\(/.test(main);
   if (!sayIt) console.log('FAIL the Day plan does not say a walk is timed from the distance while no street route can come in (zz-engine2 walkEst, main.js rideExtra)');
+  // The walks measured between every two stops of a place (measure-pairs.mjs): each sensible one shipped, and none that
+  // isn't a street route (pack.cjs sensible: shorter than the straight line, or the router's wrong shore). Planted: one
+  // route made half as long with the sense test off, and the pairs left out.
+  const { pairsOf, sensible } = require('./pack.cjs');
+  const pairCheck = (pw, rows) => { const k = (a, b) => [(+a.lat).toFixed(4), (+a.lng).toFixed(4), (+b.lat).toFixed(4), (+b.lng).toFixed(4)].join(','), have = new Map();
+    for (const r of rows) if (r[0] === 'f') { have.set(k({ lat: r[1], lng: r[2] }, { lat: r[3], lng: r[4] }), r[5]); have.set(k({ lat: r[3], lng: r[4] }, { lat: r[1], lng: r[2] }), r[5]); }
+    let missing = 0, odd = 0, kept = 0; for (const w of pw) { const km = have.get(k(w.from, w.to)); if (sensible(w)) { if (km == null) missing++; else kept++; } if (km != null && !sensible({ from: w.from, to: w.to, km })) odd++; } return { missing, odd, kept }; };
+  const pw = pairsOf(), pc = pairCheck(pw, pack());
+  if (pc.missing || pc.odd) console.log(`FAIL walks between stops: ${pc.missing} measured but not shipped; ${pc.odd} shipped that are no street route`);
+  let pairPlants = 0; if (pw.length) {
+    const half = pw.map((w, i) => i ? w : Object.assign({}, w, { km: +(w.km / 2).toFixed(2) })), h = pairCheck(half, pack({ pairs: half, noSense: true })), lost = pairCheck(pw, pack({ pairs: [{ km: 0 }] }));
+    console.log(`planted (a walk between stops half as long, sense test off): ${h.odd ? 'caught' : 'NOT caught - BLIND'}; planted (walks between stops left out of the app): ${lost.missing ? lost.missing + ' missing, caught' : 'NOT caught - BLIND'}`);
+    pairPlants = (h.odd ? 1 : 0) + (lost.missing ? 1 : 0); }
+  const pairsOk = !pc.missing && !pc.odd && (!pw.length || pairPlants === 2);
+  console.log(`walks between stops: ${pw.length} measured, ${pc.kept} shipped, ${pw.length - pc.kept} no street route (left as estimates)`);
   const rows = pack(), real = run(rows);
   real.bad.slice(0, 30).forEach(m => console.log('FAIL ' + m));
   const pl = run([]);
   console.log(`planted (no routes shipped with the app): ${pl.bad.length ? pl.bad.length + ' rides too fast, caught' : 'NOT caught - BLIND'}`);
   console.log(`no-route-check: ${rows.length} routes shipped; ${real.compared} rides compared with real-world times while the helper is out of reach; ${real.bad.length} planned too fast`);
   console.log(`walks of 5 min or more on the no-route plans: ${walks}, each says where its time comes from`);
-  process.exit(real.bad.length || !pl.bad.length || !wired || unsaid || wrong || !sayIt || !caught ? 1 : 0);
+  process.exit(real.bad.length || !pl.bad.length || !wired || unsaid || wrong || !sayIt || !caught || !pairsOk ? 1 : 0);
 }
 module.exports = { run, appRoutes, walkWords };
