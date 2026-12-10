@@ -7028,7 +7028,7 @@ async function fetchRoutes(legs, then) {
 // take is asked for once, and when its real route is longer the plans are made again with it (the engine never makes a
 // ride shorter than the guess). routeTimeOf(a, b) gives { foot: { km, up, down }, car: { km, min } } as known so far
 // (up, down: the metres a walk climbs and drops, from the helper's height reading; null when it has none).
-const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false;
+const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false, rtVer = 0; // rtVer: bumped when a known route is replaced (same count, new values)
 const rtKey = (m, a, b) => m + ":" + (+a.lat).toFixed(4) + "," + (+a.lng).toFixed(4) + ">" + (+b.lat).toFixed(4) + "," + (+b.lng).toFixed(4);
 // R-50: the routes measured at build time (tools/routes/pack.cjs, shipped as ROUTEPACK) are known from the start, so a ride
 // planned before the helper answers, or while it is out of reach, is timed from its real route, never the straight line
@@ -7037,26 +7037,29 @@ if (typeof ROUTEPACK !== "undefined" && Array.isArray(ROUTEPACK)) for (const [m,
   if (m === "f") { rtMem.set(rtKey("foot", a, b), { km, up: x, down: null, pack: true }); if (!rtMem.has(rtKey("foot", b, a))) rtMem.set(rtKey("foot", b, a), { km, up: null, down: x, pack: true }); }
   else if (m === "c") { rtMem.set(rtKey("car", a, b), { km, min: x, pack: true }); if (!rtMem.has(rtKey("car", b, a))) rtMem.set(rtKey("car", b, a), { km, min: x, pack: true }); } }
 // Every street route known so far, as { a, b, car, foot } (R-33: the engine times a ride near a known one from it).
-function routeKnown() { const by = new Map();
+// (kept until a route is added: the engine asks for the list on every plan, and the what-ifs plan many times, so with the
+// measured routes known from the start (R-50) reading it each time slowed the won't-fit box to 9-10 s on a test phone)
+let rtKnownMemo = null;
+function routeKnown() { if (rtKnownMemo && rtKnownMemo.n === rtMem.size && rtKnownMemo.v === rtVer) return rtKnownMemo.list; const by = new Map();
   for (const [k, v] of rtMem) { const m = /^(foot|car):(-?[\d.]+),(-?[\d.]+)>(-?[\d.]+),(-?[\d.]+)$/.exec(k); if (!m || !v || !KEngine.fin(v.km)) continue; const pk = m.slice(2).join(",");
     const r = by.get(pk) || { a: { lat: +m[2], lng: +m[3] }, b: { lat: +m[4], lng: +m[5] }, car: null, foot: null }; r[m[1]] = v; by.set(pk, r); }
-  return [...by.values()]; }
+  const list = [...by.values()]; rtKnownMemo = { n: rtMem.size, v: rtVer, list }; return list; }
 function routeTimeOf(a, b) { const f = rtMem.get(rtKey("foot", a, b)), c = rtMem.get(rtKey("car", a, b)); return f || c ? { foot: f || null, car: c || null } : null; }
 async function askRouteTimes(pairs) {
   for (const [m, a, b] of pairs) { const k = rtKey(m, a, b); if (rtAsked.has(k) || rtMem.has(k)) continue; rtAsked.add(k);
     const kept = await kv.get("rt:" + k).catch(() => null);
     // A walk kept from before climbs were read (no `up` at all) is used as it is and asked again once, for its climb (R-33, E48).
-    if (kept && KEngine.fin(kept.km)) { rtMem.set(k, kept); if (m === "car" || "up" in kept) continue; } rtQueue.push([m, a, b, k]); }
+    if (kept && KEngine.fin(kept.km)) { rtMem.set(k, kept); rtVer++; if (m === "car" || "up" in kept) continue; } rtQueue.push([m, a, b, k]); }
   if (rtBusy || !rtQueue.length || !freeAI || (typeof navigator !== "undefined" && navigator.onLine === false)) { if (rtMem.size) nearGen++; return; }
   rtBusy = true; let got = 0;
   try { while (rtQueue.length) { const part = rtQueue.splice(0, 20);
       const r = await fetch(freeAI.url + "/route", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ legs: part.map(([m, a, b]) => ({ m: m === "car" ? "car" : "foot", a: [+a.lng, +a.lat], b: [+b.lng, +b.lat] })) }) });
       if (!r.ok) break; const j = await r.json();
-      part.forEach(([m, a, b, k], i) => { const rt = (j.routes || [])[i]; if (rt && KEngine.fin(rt.km) && KEngine.fin(rt.min)) { const v = { km: +rt.km, min: +rt.min }; if (m !== "car") { v.up = KEngine.fin(rt.up) ? +rt.up : null; v.down = KEngine.fin(rt.down) ? +rt.down : null; } rtMem.set(k, v); kv.set("rt:" + k, v); got++; } }); } }
+      part.forEach(([m, a, b, k], i) => { const rt = (j.routes || [])[i]; if (rt && KEngine.fin(rt.km) && KEngine.fin(rt.min)) { const v = { km: +rt.km, min: +rt.min }; if (m !== "car") { v.up = KEngine.fin(rt.up) ? +rt.up : null; v.down = KEngine.fin(rt.down) ? +rt.down : null; } rtMem.set(k, v); rtVer++; kv.set("rt:" + k, v); got++; } }); } }
   catch (e) {} finally { rtBusy = false; }
   if (got) transitShow();
 }
-if (typeof window !== "undefined") { window.__kairouteRouteTimes = () => [...rtMem.entries()]; window.__kairouteRouteTimeSet = (m, a, b, v) => { rtMem.set(rtKey(m, a, b), v); nearGen++; }; }
+if (typeof window !== "undefined") { window.__kairouteRouteTimes = () => [...rtMem.entries()]; window.__kairouteRouteTimeSet = (m, a, b, v) => { rtMem.set(rtKey(m, a, b), v); rtVer++; nearGen++; }; }
 // A street route joins the stop only where the stop is beside the street: a cruise terminal out on its pier, or a
 // place across the harbour from the nearest road, is never joined by a straight line over the water (Nov 18, Naples:
 // "floating cars"). The last steps from the street (on foot, along the pier) are the stop's own.
