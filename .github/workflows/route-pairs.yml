@@ -2,8 +2,12 @@ name: Street routes between stops
 # R-50 (Dec 10 2026): the street route on foot between every two stops of each place a plan may walk between, measured
 # with the free public router (BRouter) and kept on the Beta 2 branch in tools/routes/pairs-cache.json, which the build
 # ships with the app (tools/routes/pack.cjs). Not a test: it gathers route data. By hand only; each run picks up where the
-# last stopped. No AI, no spend, one request every 2.5 s.
+# last stopped. No AI, no spend, one request every 2.5 s. Also started by a push of tools/routes/pairs-run.json (a new
+# workflow file can't be started by hand until it has run once).
 on:
+  push:
+    branches: ["claude/project-thread-xrdp7v"]
+    paths: ["tools/routes/pairs-run.json"]
   workflow_dispatch:
     inputs:
       max: { description: "Most pairs to ask this run", required: false, default: "2200" }
@@ -20,7 +24,7 @@ jobs:
         with: { node-version: 22 }
       - name: Measure the street routes not yet known
         timeout-minutes: 150
-        run: node tools/routes/measure-pairs.mjs --max "${{ inputs.max }}"
+        run: node tools/routes/measure-pairs.mjs --max "${{ inputs.max || '2200' }}"
       - name: Keep them on the Beta 2 branch
         if: always() && github.ref == 'refs/heads/claude/project-thread-xrdp7v'
         run: |
