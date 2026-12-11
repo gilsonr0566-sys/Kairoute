@@ -151,13 +151,17 @@
   // no height known: 0, never a guessed climb.
   E.climbMin = (up, down, km, speed) => { const u = E.fin(up) && up > 0 ? up : 0, dn = E.fin(down) && down > 0 ? Math.max(0, down - 80 * (km > 0 ? km : 0)) : 0; return Math.round((u / 10 + dn / 30) * 4.5 / (speed > 0 ? speed : 4.5)); };
   E.nearGap = (a, b, n, byRoad) => n ? E.gapMin(E.hav(a, n.A), byRoad) + E.gapMin(E.hav(b, n.B), byRoad) : 0;
-  const roadMemos = new Map();
+  const roadMemos = new Map(), nearMemo = new WeakMap();
   E.makeTravel = (prefs, legModes, legs, lines, answers, piers, routes) => {
     const walk = (prefs && prefs.walk) || "medium", lim = WALK_LIMIT[walk] || WALK_LIMIT.medium, speed = walk === "low" ? 3.6 : 4.5, modes = legModes || {}, memo = new Map(), memoEnd = new Map(), memoBags = new Map(), memoFixed = new Map();
     const walkMinOf = km => Math.max(1, Math.round(km * 1.3 / speed * 60));
     // The street routes known so far, both ways round, for rides near them (see calc): asked of the app once per travel.
-    let nearList = null; const knownNear = () => { if (nearList) return nearList.length ? nearList : null; nearList = [];
+    // (The list made from the same known routes is shared by every travel: with every measured route shipped with the
+    // app (R-50, about 11,000 both ways) a list made and sorted for each day's travel slowed the "ways to fit it in" box.)
+    let nearList = null; const knownNear = () => { if (nearList) return nearList.length ? nearList : null;
       const all = typeof routes === "function" && typeof routes.known === "function" ? routes.known() || [] : [];
+      if (Array.isArray(all) && nearMemo.has(all)) { nearList = nearMemo.get(all); return nearList.length ? nearList : null; }
+      nearList = []; if (Array.isArray(all)) nearMemo.set(all, nearList);
       for (const r of all) if (r && E.hasPos(r.a) && E.hasPos(r.b) && (r.car || r.foot)) { nearList.push(r); nearList.push({ a: r.b, b: r.a, car: r.car, foot: r.foot ? Object.assign({}, r.foot, { up: r.foot.down, down: r.foot.up }) : null }); } // the way back climbs what the way out drops
       nearList.sort((x, y) => x.a.lat - y.a.lat); nearList.byLat = true; // (for E.nearRide: only the starts that can be near are read)
       return nearList.length ? nearList : null; };
