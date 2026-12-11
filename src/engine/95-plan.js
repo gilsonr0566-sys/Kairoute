@@ -132,7 +132,7 @@
   // "Castel" was on neither): read from the sight's tags, which the app sets once per sight. Anything not open-air needs
   // hours; a trip out of town is its own place.
   E.needsHours = s => !!s && !s.far && !E.has(s, "open-air");
-  const ACT = /didn't fit|would arrive after|too late to see before|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan/;
+  const ACT = /didn't fit|would arrive after|too late to see before|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan/;
   // What is known of each place to eat that day: the day's own facts first, else the hours the place has on the map, read
   // for that date (Nov 23 real-map check: 10 of 140 lunches were planned at places shut at that hour, Sorbillo at 11:45 when
   // it opens at noon, because the map hours never reached the planner). Hours this reader can't fully read stay unknown.
@@ -262,7 +262,7 @@
     const pinned = days.map((d, i) => { const p = pins[i]; if (!p) return d; const order = (p.order || []).map(String);
       // (Its picks keep what they were: the traveler's own stay theirs, the app's stay the app's, so each is fitted as before.)
       // (Lunch keeps its place among the stops, as if the traveler had put it there, unless they did: R-43.)
-      const mealAt = p.lunchAt != null && !(d.mealAt && d.mealAt.Lunch != null) ? Object.assign({}, d.mealAt || {}, { Lunch: String(p.lunchAt) }) : d.mealAt;
+      const mealAt = p.lunchAt != null && !(d.mealAt && d.mealAt.Lunch != null) ? Object.assign({}, d.mealAt || {}, { Lunch: String(p.lunchAt), lunchFromLock: true }) : d.mealAt;
       return Object.assign({}, d, { only: p.picks.slice(), order: order.length > 1 ? order : null, pinned: true }, mealAt ? { mealAt } : {}); });
     const sel = days.map(d => (d.selected || []).slice()), movedTo = new Map();
     const findSite = (city, id) => city && ((city.sites || []).find(s => String(s.id) === String(id)) || (city.farther || []).find(s => String(s.id) === String(id)));
@@ -589,7 +589,7 @@
       // the way back can leave no room where it was put).
       { const at = d.mealAt && d.mealAt.Lunch != null ? String(d.mealAt.Lunch) : null, li = plan.items.findIndex(x => x.t === "meal" && x.meal === "Lunch");
         if (at && at !== "^" && li > 0 && !plan.items[li].inside) { const prev = plan.items.slice(0, li).reverse().find(x => x.t !== "ride"), st = plan.items.find(x => x.t === "stop" && String(x.id) === at);
-          if (st && !(prev && String(prev.id) === at)) explain.push("Lunch is after " + String(prev && prev.name || "another stop").split(",")[0] + ", not after " + String(st.name).split(",")[0] + " where you put it: there it doesn't fit the day" + (win.hard ? " with a safe margin before the time to be back" : "") + "."); } }
+          if (st && !(prev && String(prev.id) === at)) explain.push("Lunch is after " + String(prev && prev.name || "another stop").split(",")[0] + ", not after " + String(st.name).split(",")[0] + (d.mealAt.lunchFromLock ? " where it was when you locked the day" : " where you put it") + ": there it doesn't fit the day" + (win.hard ? " with a safe margin before the time to be back" : "") + "."); } }
       // A boat on its own timetable: the plan names the latest boat back that keeps the day as planned.
       // The stop before it and the next timed item are found past the walks to and from the piers (Nov 20 review: since the
       // way to the pier became its own ride, the line was never written).
@@ -783,7 +783,7 @@
     const eat = m => p.items.filter(x => (m === "Lunch" ? x.t === "meal" && x.meal === "Lunch" : x.t === "evening" || (x.t === "meal" && x.meal === "Dinner")) && !x.packed && !x.onBoard).map(x => E.eatKey(x.name || "")).sort().join("|");
     const had = m => ((L.meals || {})[m] || []).map(n => E.eatKey(n)).sort().join("|");
     // Lunch in the same place among the stops (the stop it follows, "^" before the first), when the lock says where.
-    const lunchAt = () => { const its = p.items, k = its.findIndex(x => x.t === "meal" && x.meal === "Lunch" && !x.packed && !x.onBoard && x.name); if (k < 0) return null; const prev = its.slice(0, k).filter(x => x.t === "stop").pop(); return prev ? String(prev.id) : "^"; };
+    const lunchAt = () => { const its = p.items, k = its.findIndex(x => x.t === "meal" && x.meal === "Lunch" && !x.packed && !x.onBoard && x.name); if (k < 0) return null; const prev = its.slice(0, k).filter(x => x.t === "stop" && x.id != null).pop(); return prev ? String(prev.id) : "^"; };
     if (L.lunchAt != null && lunchAt() !== String(L.lunchAt)) return false;
     return !L.meals || (eat("Lunch") === had("Lunch") && eat("Dinner") === had("Dinner")); };
   const planAll = bucket => {
