@@ -140,7 +140,11 @@
     // A list sorted by its starts' latitude (list.byLat, the street routes known) is searched only where the start can be
     // near: with every measured route shipped with the app (R-50) the whole list was read for each ride, doubling a plan's time.
     let from = 0, to = list.length; if (list.byLat) { const lo = a.lat - (tol + 1e-6) / kmLat, hi = a.lat + (tol + 1e-6) / kmLat, at = v => { let l = 0, h = list.length; while (l < h) { const m = (l + h) >> 1; if (list[m].a.lat < v) l = m + 1; else h = m; } return l; }; from = at(lo); to = at(hi + 1e-9); }
-    for (let i = from; i < to; i++) { const x = list[i], e = endsOf(x); if (!e || !e[0] || !e[1]) continue; if (Math.abs(e[0].lat - a.lat) * kmLat > tol + 1e-6 || Math.abs(e[1].lat - b.lat) * kmLat > tol + 1e-6) continue; const off = Math.max(E.hav(e[0], a), E.hav(e[1], b)); if (off <= tol && (!best || off < best.off)) best = { x, A: e[0], B: e[1], off }; }
+    // (east-west too, with 2% to spare for the earth's curve over a few hundred metres: a start or end farther east or west
+    // than tol can't be near either; the full distance is measured only for the few left. Planning time, Dec 11.)
+    const kmLngA = kmLat * Math.cos(a.lat * Math.PI / 180) * 0.98, kmLngB = kmLat * Math.cos(b.lat * Math.PI / 180) * 0.98;
+    for (let i = from; i < to; i++) { const x = list[i], e = endsOf(x); if (!e || !e[0] || !e[1]) continue; if (Math.abs(e[0].lat - a.lat) * kmLat > tol + 1e-6 || Math.abs(e[1].lat - b.lat) * kmLat > tol + 1e-6) continue;
+      if (Math.abs(e[0].lng - a.lng) * kmLngA > tol + 1e-6 || Math.abs(e[1].lng - b.lng) * kmLngB > tol + 1e-6) continue; const off = Math.max(E.hav(e[0], a), E.hav(e[1], b)); if (off <= tol && (!best || off < best.off)) best = { x, A: e[0], B: e[1], off }; }
     return best; };
   // R-33, E48: the minutes a hill adds to a walk. A street route gives a walk's length, never its slope, and a walk's
   // time came from the length alone: 21 walks up to hilltop ruins, castle hills and cliff towns were planned 5
