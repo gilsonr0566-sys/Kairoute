@@ -16,7 +16,11 @@
   const cum = l => { let c = cumOf.get(l); if (c) return c; c = [0]; for (let k = 1; k < l.stops.length; k++) c.push(c[k - 1] + E.hav(l.stops[k - 1], l.stops[k])); cumOf.set(l, c); return c; };
   const meets = (L, M) => { let m = meetOf.get(L); if (!m) { m = new Map(); meetOf.set(L, m); } let r = m.get(M); if (r) return r; r = [];
     const nm = M.stops.map(y => norm(y.name));
-    for (let i = 0; i < L.stops.length; i++) { const x = L.stops[i], nx = norm(x.name); for (let j = 0; j < M.stops.length; j++) if (nx === nm[j] || E.hav(x, M.stops[j]) <= SAME_STOP_KM) r.push([i, j]); }
+    // (a stop farther north, south, east or west than a short walk can't be one; the full distance only for the rest, with
+    // 2% to spare for the earth's curve: planning time, Dec 11)
+    const dLat = SAME_STOP_KM / 111.19;
+    for (let i = 0; i < L.stops.length; i++) { const x = L.stops[i], nx = norm(x.name), dLng = dLat / Math.max(0.01, Math.cos(x.lat * Math.PI / 180) * 0.98);
+      for (let j = 0; j < M.stops.length; j++) { const y = M.stops[j]; if (nx === nm[j] || (!(Math.abs(y.lat - x.lat) > dLat * 1.02) && !(Math.abs(y.lng - x.lng) > dLng) && E.hav(x, y) <= SAME_STOP_KM)) r.push([i, j]); } }
     m.set(M, r); return r; };
   // Every stop of a set of lines filed by map square (about a kilometre), so the stops near a point are found
   // without measuring to every stop in the city.
