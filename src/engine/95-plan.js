@@ -261,7 +261,9 @@
     const pins = days.map(pinOf), pinHas = (k, id) => !!(pins[k] && pins[k].picks.map(String).includes(String(id)));
     const pinned = days.map((d, i) => { const p = pins[i]; if (!p) return d; const order = (p.order || []).map(String);
       // (Its picks keep what they were: the traveler's own stay theirs, the app's stay the app's, so each is fitted as before.)
-      return Object.assign({}, d, { only: p.picks.slice(), order: order.length > 1 ? order : null, pinned: true }); });
+      // (Lunch keeps its place among the stops, as if the traveler had put it there, unless they did: R-43.)
+      const mealAt = p.lunchAt != null && !(d.mealAt && d.mealAt.Lunch != null) ? Object.assign({}, d.mealAt || {}, { Lunch: String(p.lunchAt) }) : d.mealAt;
+      return Object.assign({}, d, { only: p.picks.slice(), order: order.length > 1 ? order : null, pinned: true }, mealAt ? { mealAt } : {}); });
     const sel = days.map(d => (d.selected || []).slice()), movedTo = new Map();
     const findSite = (city, id) => city && ((city.sites || []).find(s => String(s.id) === String(id)) || (city.farther || []).find(s => String(s.id) === String(id)));
     const openOn = (s, j) => wins[j] && !wins[j].error && E.allowed(s, prefs, (days[j].sites || {})[s.id] || null, wins[j]);
@@ -780,6 +782,9 @@
     if (st.length !== want.length || st.some((x, k) => x !== want[k])) return false;
     const eat = m => p.items.filter(x => (m === "Lunch" ? x.t === "meal" && x.meal === "Lunch" : x.t === "evening" || (x.t === "meal" && x.meal === "Dinner")) && !x.packed && !x.onBoard).map(x => E.eatKey(x.name || "")).sort().join("|");
     const had = m => ((L.meals || {})[m] || []).map(n => E.eatKey(n)).sort().join("|");
+    // Lunch in the same place among the stops (the stop it follows, "^" before the first), when the lock says where.
+    const lunchAt = () => { const its = p.items, k = its.findIndex(x => x.t === "meal" && x.meal === "Lunch" && !x.packed && !x.onBoard && x.name); if (k < 0) return null; const prev = its.slice(0, k).filter(x => x.t === "stop").pop(); return prev ? String(prev.id) : "^"; };
+    if (L.lunchAt != null && lunchAt() !== String(L.lunchAt)) return false;
     return !L.meals || (eat("Lunch") === had("Lunch") && eat("Dinner") === had("Dinner")); };
   const planAll = bucket => {
     const days = bucket.days || [], lockOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;

@@ -176,7 +176,7 @@ function lockForEngine(d, city) {
   // A heart from before Nov 28 kept only the stops' ids (seq): held as those stops, its places to eat not held.
   const picks = Array.isArray(L.picks) ? L.picks : Array.isArray(L.seq) ? L.seq.filter(x => x != null && typeof x !== "object") : [];
   // A day locked with no stops (an arrival day) is held empty too: new guide data never adds a stop to it (Dec 4 gate).
-  return { picks: picks.slice(), order: (Array.isArray(L.order) ? L.order : picks).slice(), mins: L.mins || null, meals: L.meals || null };
+  return { picks: picks.slice(), order: (Array.isArray(L.order) ? L.order : picks).slice(), mins: L.mins || null, meals: L.meals || null, lunchAt: L.lunchAt != null ? L.lunchAt : null };
 }
 // Why a locked day can't be held (a time it depends on changed), in plain words; "" while it holds.
 function lockWhyNow(d, city) { const R = d && d.ready, L = R && R.lock; if (!L || !L.t || !city || (R.sel != null && R.sel !== selKey(d))) return ""; return lockTimeWhy(L.t, lockTimesNow(d, city), d) || ""; }

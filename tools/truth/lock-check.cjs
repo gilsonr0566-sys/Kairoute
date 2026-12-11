@@ -17,11 +17,13 @@ const DIR = process.argv[2] && !process.argv[2].startsWith('--') ? path.resolve(
 function run() {
   const E = require(path.join(ROOT, 'tools', 'beta2', 'engine.cjs'));
   const sig = ep => !ep || ep.error ? 'no plan: ' + ((ep && ep.error) || '') : ep.items.filter(x => x.t !== 'ride').map(x => (x.t === 'stop' ? '' : x.t + ':') + (x.name || x.id) + '@' + x.at + '+' + x.min).join(' > ') + ' || ' + (ep.explain || []).join(' / ');
-  const shape = ep => !ep || ep.error ? '' : ep.items.filter(x => x.t === 'stop').map(x => x.id).join(' > ') + ' | ' + ep.items.filter(x => (x.t === 'meal' || x.t === 'evening') && !x.packed && !x.onBoard).map(x => x.meal + ':' + x.name).join(', ');
+  // (a meal in the order of the day: where lunch sits among the stops is part of the day, as the Day plan shows it; Dec 11)
+  const shape = ep => !ep || ep.error ? '' : ep.items.filter(x => x.t === 'stop' || ((x.t === 'meal' || x.t === 'evening') && !x.packed && !x.onBoard)).map(x => x.t === 'stop' ? x.id : x.meal + ':' + x.name).join(' > ');
   // What the app keeps when the heart is tapped (zz-engine2.js lockOfPlan) and sends back (ready.js lockForEngine).
   const lockOf = ep => { const st = ep.items.filter(x => x.t === 'stop' && x.id != null), real = x => !x.packed && !x.onBoard && x.name; const mins = {}; st.forEach(x => { if (x.fitMin) mins[x.id] = [x.fitMin, x.trimmedFrom]; });
     return { picks: [...new Set(st.map(x => x.id).concat(ep.folded || []))], order: st.map(x => x.id), mins,
-      meals: { Lunch: ep.items.filter(x => x.t === 'meal' && x.meal === 'Lunch' && real(x)).map(x => x.name), Dinner: ep.items.filter(x => (x.t === 'evening' || (x.t === 'meal' && x.meal === 'Dinner')) && real(x)).map(x => x.name) } }; };
+      meals: { Lunch: ep.items.filter(x => x.t === 'meal' && x.meal === 'Lunch' && real(x)).map(x => x.name), Dinner: ep.items.filter(x => (x.t === 'evening' || (x.t === 'meal' && x.meal === 'Dinner')) && real(x)).map(x => x.name) },
+      lunchAt: (() => { const k = ep.items.findIndex(x => x.t === 'meal' && x.meal === 'Lunch' && real(x)); if (k < 0) return null; const pr = ep.items.slice(0, k).filter(x => x.t === 'stop' && x.id != null).pop(); return pr ? String(pr.id) : '^'; })() }; };
   const bad = []; let taps = 0, trips = 0, drifted = 0, held = 0, controlMoved = 0;
   for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort()) {
     const b0 = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); if (!Array.isArray(b0.days) || !b0.cities) continue; trips++;
@@ -63,6 +65,8 @@ const PLANTS = [
     ['if (!days.some(lockOf)) return planAllRaw(bucket);', 'return planAllRaw(Object.assign({}, bucket, { days: days.map(d => Object.assign({}, d, { locked: null, lockFirst: !!d.locked })) }));'],
     ['const order = days.map((d, i) => i);', 'const order = days.map((d, i) => i).sort((a, b) => (days[b].lockFirst ? 1 : 0) - (days[a].lockFirst ? 1 : 0) || a - b);']]],
   ['a tap sends the pins straight to the planner', '95-plan.js', [['const held = new Set(), run', 'const held = new Set(days.map((d, i) => i)), run']]],
+  // Dec 11 gate (new street routes): a locked Athens day kept its stops and its lunch place, but lunch moved past the Acropolis.
+  ['a locked day\'s lunch not held in its place', '95-plan.js', [['if (L.lunchAt != null && lunchAt() !== String(L.lunchAt)) return false;', ''], ['const mealAt = p.lunchAt != null &&', 'const mealAt = false &&']]],
   ['a locked day not held when new data comes', '95-plan.js', [['if (!drift.length) break; drift.forEach(i => held.add(i)); out = run();', 'break;']]],
   ['a held day takes new sights', '95-plan.js', [['const fitPool = d.pinned ? pool.filter(s => d.only.map(String).includes(String(s.id))) : pool;', 'const fitPool = pool;'], ['only: p.picks.slice(), order:', 'only: null, order:']]],
   ['a held day eats anywhere', '70-day.js', [['const held = ctx.eatHeld ? ctx.eatHeld[meal] || new Set() : null;', 'const held = null;']]],

@@ -211,6 +211,9 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     return { t: typeof lockTimesNow === "function" ? lockTimesNow(d, city) : null, seq: stops.map(s => s.place.id),
       picks: [...new Set(st.map(x => x.id).concat(ep.folded || []))], order: st.map(x => x.id), mins,
       meals: { Lunch: its.filter(x => x.t === "meal" && x.meal === "Lunch" && real(x)).map(x => x.name), Dinner: its.filter(x => (x.t === "evening" || (x.t === "meal" && x.meal === "Dinner")) && real(x)).map(x => x.name) },
+      // Where lunch sits among the stops (the stop it follows, "^" before the first): R-43, a locked day's lunch keeps its
+      // place when ride times or guide data change (Dec 11 gate: new street routes moved a locked Athens lunch past the Acropolis).
+      lunchAt: (() => { const k = its.findIndex(x => x.t === "meal" && x.meal === "Lunch" && real(x)); if (k < 0) return null; const prev = its.slice(0, k).filter(x => x.t === "stop" && x.id != null).pop(); return prev ? String(prev.id) : "^"; })(),
       late: 0, quick: false, eve: "" };
   }
   function toApp(d, city, ep) {
