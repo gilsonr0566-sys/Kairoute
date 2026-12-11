@@ -36,7 +36,7 @@ function walkWords() {
 if (require.main === module) {
   // The app really ships them and reads them (a pack built but never loaded plans as the planted copy does).
   const fs = require('fs'), main = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8'), build = fs.readFileSync(path.join(ROOT, 'build-beta2.sh'), 'utf8');
-  const wired = /node tools\/routes\/pack\.cjs/.test(build) && /for \(const \[m, la, lo, lb, lg, km, x\] of ROUTEPACK\)[^\n]*\n[^\n]*rtMem\.set\(rtKey\("foot"/.test(main);
+  const wired = /node tools\/routes\/pack\.cjs/.test(build) && /for \(const \[m, la, lo, lb, lg, km, x\] of ROUTEPACK\)[^\n]*\n[^\n]*(?:rtMem\.set|rtSet)\(rtKey\("foot"/.test(main);
   if (!wired) console.log('FAIL the app does not ship or read the measured routes (build-beta2.sh tools/routes/pack.cjs, src/main.js ROUTEPACK into rtMem)');
   const { walks, unsaid, wrong } = walkWords();
   // Planted: the walk's source left off (every walk then reads as an estimate, those on a street route too).
