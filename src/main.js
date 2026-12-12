@@ -5355,7 +5355,7 @@ function render() {
   // Choose sights redrawn on the same visit by anything (a plan or fit answer arriving, the clock): the card last
   // ticked, else the first card in view, stays where it was on screen (R-28; Nov 24 gate, Vienna: a badge above grew
   // to two lines 1-2 s after a tick and pushed the ticked card down 12 px).
-  if (paneMemo.key !== pkey) { spotRef = null; heldOpen.clear(); } // the card kept in place belongs to one visit of one day (Nov 28: a card ticked on day 4 was "kept" on day 5)
+  if (paneMemo.key !== pkey) { spotRef = null; openCard = null; } // the card kept in place belongs to one visit of one day (Nov 28: a card ticked on day 4 was "kept" on day 5)
   const spot = view === "sites" && paneMemo.key === pkey ? viewSpot() : null;
   // Every other screen: what the traveler last touched stays where it was (R-28).
   // The Trip page is one screen whichever day is open in it.
@@ -5366,6 +5366,7 @@ function render() {
   if (movedNote && movedAt && movedAt !== pkey) movedNote = ""; movedAt = movedNote ? pkey : "";
   if (view !== "trip") tripNote = false;
   renderView();
+  if (view === "sites") cardSheet(); // the open card's details panel, drawn again with the card
   if (holdRoom.key === hkey) placeHoldRoom();
   if (sideMin) { const sd = document.querySelector("#view .sitesside"); if (sd) sd.style.minHeight = sideMin + "px";
     // Side panel above the list (upright tablet): it doesn't grow either, so a note appearing there ("moved here", a
@@ -6485,7 +6486,7 @@ const cardLabels = (s, city, mine) => { const my = (mine || myTags()), hit = sit
 // A truly famous sight (must-see, World Heritage, or among the city's best known by the sources) always stays in
 // the main list, whatever the traveler's interests.
 function famousTrue(s, city) { if (s.mustSee || s.unesco) return true; const f = [...((city && city.sites) || [])].map(x => x.fame || 0).sort((a, b) => b - a), bar = Math.max(25, 0.3 * (f[4] || f[f.length - 1] || 0)); return (s.fame || 0) >= bar; }
-let openCard = null, heldOpen = new Set(); // the traveler's own sights show first, always open (outside review, Nov 20; R-28 Dec 12: folding them away pulled the whole list up)
+let openCard = null; // the traveler's own sights show first, always open (outside review, Nov 20; R-28 Dec 12: folding them away pulled the whole list up)
 // One card per sight, collapsed to three lines: tick, name and what it does to the day; time, price and how far;
 // interest labels. A tap opens the rest (one card at a time).
 // One time to head back (R-03, Nov 24 outside test: "Leave Rome by mid-afternoon" above a plan leaving St Peter's at
@@ -6548,7 +6549,7 @@ function siteCard(s, d, plan, nr) {
       ${P().access !== "none" && txt(s.access) ? `<p class="travelnote"><b>Access:</b> ${esc(s.access)}</p>` : ""}
       ${srcNote(s)}${fs === false ? `<button type="button" class="btn ghost small fitways" data-act="fitask" data-id="${esc(s.id)}">Ways to fit it in</button>` : !on ? `<span class="btn ghost small fitways fitslot" aria-hidden="true">Ways to fit it in</span>` : ""}
     </div>`;
-  const open = openCard === s.id || heldOpen.has(s.id) ? " open" : ""; // a card kept open so the one tapped below it stays put stays open on later redraws too (R-28, Dec 1)
+  const open = openCard === s.id ? " open" : ""; // its details are in the panel (cardSheet)
   // A card keeps its rows whatever the plan says (R-28, Nov 28 live check: ticking one sight put "Planned Thu" on two
   // cards above it as a new row, 28 px each, and the list under the finger moved).
   if (seen && !on) l3x.push(seen);
@@ -6561,18 +6562,25 @@ function siteCard(s, d, plan, nr) {
     <div class="body">${head}${on && seen ? `<div class="tags">${seen}</div>` : ""}${det}</div>
   </label>`;
 }
-// Tapping a card (anywhere but its tick box or a button) opens it and closes the one open before.
+// Tapping a card (anywhere but its tick box or a button) shows what it says in full, in a panel over the bottom of the
+// screen; tapping it again, or Close, puts the panel away. The list itself never opens up under the finger: a card
+// that opened in place pushed every card below it down 200-330 px (R-28, Dec 12 finger-tap check, layout shift 0.37
+// on a phone after the tick-bar fixes), and keeping a card open above the one tapped needed a page of its own rules.
 function toggleCard(el) {
-  const id = el.dataset.card, was = el.classList.contains("open"), keep = cardSpotOf(id, true); // the tapped card stays under the finger
-  spotRef = id; // and later redraws keep this card, the one last touched, in place, not a card ticked before it (R-28, Dec 1 live upright: 302 px)
-  const prev = [...document.querySelectorAll("#view .site.open")]; prev.forEach(x => x.classList.remove("open"));
-  if (!was) el.classList.add("open"); openCard = was ? null : id; prev.forEach(x => heldOpen.delete(x.dataset.card)); heldOpen.delete(id);
-  // A card above it closing would otherwise pull it up (Nov 23 feel check: 270 px). Near the top of the list there is
-  // no room to scroll back up to make up for it: then the card open before stays open, and nothing moves (Nov 27, Kotor
-  // on a tablet: 37 px).
-  // A redraw then keeps it open as well (Dec 1 live tablet: the redraw a moment later closed it, and the card tapped
-  // went up 111 px with no room above to make up for it).
-  if (Math.abs(keep()) > 2) { prev.forEach(x => { if (x !== el) { x.classList.add("open"); heldOpen.add(x.dataset.card); } }); keep(); }
+  const id = el.dataset.card, was = openCard === id;
+  spotRef = id; // later redraws keep this card, the one last touched, in place (R-28, Dec 1 live upright: 302 px)
+  document.querySelectorAll("#view .site.open").forEach(x => x.classList.remove("open"));
+  openCard = was ? null : id; if (!was) el.classList.add("open"); cardSheet();
+}
+// The panel shows the open card's own details, moved out of the card (never a copy: one control, one place).
+function cardSheet() {
+  const old = document.getElementById("cardSheet"); if (old) old.remove();
+  const c = openCard && view === "sites" ? document.querySelector(`#view .site[data-card="${CSS.escape(openCard)}"]`) : null, det = c && c.querySelector(".cdet");
+  if (!det) return;
+  const nm = (c.querySelector(".name") || {}).textContent || "";
+  const sh = document.createElement("div"); sh.id = "cardSheet"; sh.className = "cardsheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", nm);
+  sh.innerHTML = `<div class="cshead"><b>${esc(nm)}</b><button type="button" class="btn ghost small" data-act="cardclose">Close</button></div>`;
+  sh.appendChild(det); (document.getElementById("view") || document.body).appendChild(sh);
 }
 // Keeps what's on screen in place across a redraw: the first card in view stays where it was.
 const cardShown = x => !!(x && x.offsetParent && !x.closest("details:not([open]), .picksfold:not(.open) .anchorlist, .sorthold")); // closed folds still lay out in Chrome; so does the list held back while it is sorted (R-28, Nov 28: a held card was kept "in place", and the shown ones flew off)
@@ -7947,7 +7955,8 @@ function edited() { trip.sample = false; }
 function jumpToToday(t) { const i = t.days.findIndex(x => isToday(x)); if (i >= 0) t.active = i; }
 // Sights list: a tap on a card opens it (one at a time), the tick box picks.
 document.addEventListener("click", e => {
-  if (e.target.closest && e.target.closest('[data-act="sortagain"]')) { pickFrozen = null; render(); toTop(); e.stopImmediatePropagation(); return; } // the one tap that re-sorts the list
+  if (e.target.closest && e.target.closest('[data-act="sortagain"]')) { pickFrozen = null; render(); toTop(); e.stopImmediatePropagation(); return; }
+  if (e.target.closest && e.target.closest('[data-act="cardclose"]')) { openCard = null; document.querySelectorAll("#view .site.open").forEach(x => x.classList.remove("open")); cardSheet(); e.stopImmediatePropagation(); return; } // the one tap that re-sorts the list
   const c = e.target.closest && e.target.closest("#view .site[data-card]");
   if (!c || e.target.closest("input, button, a, select, .partpick")) return;
   e.preventDefault(); toggleCard(c);

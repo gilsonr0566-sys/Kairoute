@@ -128,8 +128,8 @@ main .wrap { padding-block: 20px 64px; display: grid; gap: 18px; }
 .offlog .offin { color: var(--muted); font-size: 0.85rem; white-space: nowrap; } .offlog .offclear { margin: 4px 0 12px; }
 .schedline { display: flex; align-items: center; gap: 12px; margin: 22px 0 6px; font-weight: 700; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .schedline::before, .schedline::after { content: ""; flex: 1; border-top: 2px solid var(--line, #ccc); }
-.site .cdet .fitways { margin-top: 8px; } .site .cdet .fitslot { visibility: hidden; } /* an open card keeps the button's room when its sight stops or starts fitting (Nov 28 live: an open card grew 53 px after a tick above it) */
-.site.nofitcard .cdet [data-act="fitask"] { margin-top: 8px; } /* the "Ways to fit it in" button only, never the badge (it made a card grow 8 px when its check came back) */
+.cdet .fitways { margin-top: 8px; } .cdet .fitslot { visibility: hidden; } /* an open card keeps the button's room when its sight stops or starts fitting (Nov 28 live: an open card grew 53 px after a tick above it) */
+.cdet [data-act="fitask"] { margin-top: 8px; } /* the "Ways to fit it in" button only, never the badge (it made a card grow 8 px when its check came back) */
 /* Sights list (Nov 16): three-line cards that open on tap, pinned time-left bar, folded picks */
 .site .nrow { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; min-width: 0; } /* top-aligned: a status that wraps differently never moves the name's line (Nov 28 live: rows 53 -> 50 px) */
 .site .nrow .name { min-width: 0; overflow-wrap: anywhere; }
@@ -146,9 +146,13 @@ main .wrap { padding-block: 20px 64px; display: grid; gap: 18px; }
 button.tag.fitbadge { cursor: pointer; font: inherit; font-size: 0.74rem; font-weight: 700; }
 .site .l2 { color: var(--muted); font-size: 0.86rem; }
 .site .cdet { display: none; gap: 6px; margin-top: 4px; }
-.site.open .cdet { display: grid; }
+/* A card's details open in a panel over the bottom of the screen, never inside the list (R-28, Dec 12). */
+.cardsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 42vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--ink); box-shadow: 0 -6px 24px rgba(0,0,0,.18); padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+.cardsheet .cshead { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: -10px; background: var(--card); padding-top: 4px; }
+.cardsheet .cdet { display: grid; margin-top: 0; }
+@media (min-width: 900px) { .cardsheet { left: auto; right: 16px; bottom: 16px; width: min(440px, 40vw); max-height: 60vh; border: 2px solid var(--ink); border-radius: 12px; } }
 .site.open { border-color: var(--ink); }
-.site.nofitcard .cdet .sum { -webkit-line-clamp: unset; display: block; }
+.cardsheet .cdet .sum { -webkit-line-clamp: unset; display: block; }
 .tag.int.mine { background: var(--route-soft); color: var(--route); border-color: transparent; }
 .pickbar { position: sticky; top: var(--pinh, var(--toph, 0px)); z-index: 4; background: var(--paper); padding: 8px 0 10px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
 /* One line, whatever it says (R-28, Dec 12): a count that wrapped to a second line after a tick made this pinned bar
@@ -234,7 +238,7 @@ input[type=text], input[type=date], input[type=time], input[type=number], select
 .site input { width: 22px; height: 22px; accent-color: var(--route); margin: 2px 0 0; }
 .site .body { display: grid; gap: 4px; min-width: 0; align-content: start; }
 .site .name { font-weight: 700; font-family: var(--font-display); font-size: 1.05rem; }
-.site .sum { color: var(--muted); font-size: 0.92rem; }
+.site .sum, .cardsheet .sum { color: var(--muted); font-size: 0.92rem; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
 .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); letter-spacing: 0.02em; }
 .tag.must { background: var(--must-soft); color: var(--must); border-color: transparent; }
