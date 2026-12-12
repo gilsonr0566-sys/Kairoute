@@ -1274,6 +1274,12 @@ html.appview .headacts .mainbtn { min-height: 44px; padding: 8px 18px; font-size
   .mainbtn .tb-long { display: none; }
   .mainbtn .tb-short { display: inline; }
   .pagehead .headacts:has(> .mainbtn:only-child) { flex: none; } /* the countdown keeps the rest of the line */
+  /* With a countdown, the title has the whole first line and the countdown and buttons the second, so the title never
+     wraps by how wide the countdown's time is (R-28, Dec 12 gate: "4:10 pm" -> "4:15 pm" after a pick wrapped the title
+     one line less and moved the whole page up 50 px on a phone). */
+  .pagehead:has(> .cdchip) { flex-wrap: wrap; row-gap: 6px; }
+  .pagehead:has(> .cdchip) > div:first-child { flex: 1 0 100%; }
+  .pagehead:has(> .cdchip) > .cdchip { margin-right: auto; }
 }
 /* Day plan's More menu: grouped */
 .menugroup { padding: 8px 12px 2px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
