@@ -58,6 +58,7 @@ const PROBE = ([seed, plant]) => {
       if (m.type === 'characterData' && m.oldValue === m.target.data) continue; /* the same words written again (a clock's minute tick that lands on the same time) */ st.last = performance.now(); st.n++; st.what = (m.type === 'characterData' ? '"' + String(m.oldValue).slice(0, 20) + '" became ' : '') + m.type + ' ' + (t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className).split(' ')[0]) + (m.attributeName ? ' [' + m.attributeName + ']' : '') + ' "' + (t.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"'; } })
     .observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, characterData: true, characterDataOldValue: true });
     // Planted defects (each a way this class has gone wrong before): the check must catch every one.
+    if (plant === 'clockflip') window.__kairoutePlant = 'clockflip'; /* the app's own plant switch: each countdown tick writes a 24-hour time that the clock setting then rewrites (Dec 11 gate: Choose sights never settled) */
     if (plant === 'pinbox') window.__kairoutePlant = 'pinbox'; /* the app's own plant switch: the pinned countdown keeps its height but not its width (the Nov 24 bug) */
     if (plant === 'redraw') { const v = document.getElementById('view'); new MutationObserver(() => { if (!window.__pl) { window.__pl = 1; v.style.paddingTop = '57px'; requestAnimationFrame(() => requestAnimationFrame(() => { v.style.paddingTop = ''; window.__pl = 0; })); } }).observe(v, { attributes: true, attributeFilter: ['class'] }); } /* the Nov 23 tablet bug: each redraw reset the view's classes and the screen dropped for a frame */
     if (plant === 'ridesaid') new MutationObserver(() => document.querySelectorAll('#view .ridewait').forEach(e => e.remove())).observe(document.body, { subtree: true, childList: true }); /* the waiting line dropped (the Nov 27 bug) */
@@ -112,6 +113,12 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
             await p.waitForTimeout(4000);
             const [last, what] = await p.evaluate(t0 => [window.__steady.last - t0, window.__steady.what], t0).catch(() => [0, '']);
             if (last > 2500) fail('SETTLES', where, `the screen kept changing by itself for ${Math.round(last)} ms after it opened (limit 2500); last change: ${what}`);
+            // ...and stays still on the countdown's tick (every 15-20 s, and after every answer): a tick that finds nothing
+            // new writes nothing (Dec 11: each tick wrote "15:18" for the clock setting to turn back into "3:18 pm").
+            const ticked = await p.evaluate(async () => { if (!document.getElementById('cdBig') || !window.__kairouteTick) return null; let n = 0, what = '';
+              const mo = new MutationObserver(ms => { for (const m of ms) { n++; if (!what) what = (m.target.parentElement || m.target).id || m.type; } }); mo.observe(document.getElementById('view'), { subtree: true, childList: true, characterData: true, attributes: true });
+              window.__kairouteTick(); window.__kairouteTick(); await new Promise(r => setTimeout(r, 150)); mo.disconnect(); return [n, what]; }).catch(() => null);
+            if (ticked) { counts.ticks = (counts.ticks || 0) + 1; if (ticked[0]) fail('SETTLES', where, `the countdown's tick changed the screen ${ticked[0]} times with nothing new to show (first: ${ticked[1]})`); }
             // STEADY-REDRAW: redraw the same screen twice (as an answer arriving does); nothing may move.
             const before = await p.evaluate(LAYOUT).catch(() => ({}));
             const sh = await p.evaluate(async ([v, i]) => { const s0 = window.__steady.shifts; window.__kairouteGo(v, i); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); window.__kairouteGo(v, i); await new Promise(r => setTimeout(r, 400)); return window.__steady.shifts - s0; }, [v, i]).catch(() => 0);
@@ -190,8 +197,8 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
   // Proof, every run: each planted defect (a way this class has gone wrong before) must be caught by its rule.
   if (!PLANT && !process.env.NO_PROOF && !/^[1-9]\d*\//.test(process.env.PART || '')) { // the proof runs once, in part 0 of a split run
     const { spawnSync } = require('child_process');
-    for (const [plant, rule] of [['redraw', 'STEADY-REDRAW'], ['settle', 'SETTLES'], ['wait', 'WAIT-ENDS'], ['pinbox', 'PIN-STEADY'], ['ridesaid', 'RIDE-SAID']]) {
-      const r = spawnSync(process.execPath, [__filename, FILE], { env: Object.assign({}, process.env, { PLANT: plant, TRIPS: plant === 'pinbox' ? 'example' : 'g01', SIZES: 'phone', NO_PROOF: '1', PART: '' }), encoding: 'utf8', timeout: 900000 });
+    for (const [plant, rule] of [['redraw', 'STEADY-REDRAW'], ['settle', 'SETTLES'], ['wait', 'WAIT-ENDS'], ['pinbox', 'PIN-STEADY'], ['clockflip', 'SETTLES'], ['ridesaid', 'RIDE-SAID']]) {
+      const r = spawnSync(process.execPath, [__filename, FILE], { env: Object.assign({}, process.env, { PLANT: plant, TRIPS: plant === 'pinbox' || plant === 'clockflip' ? 'example' : 'g01', SIZES: 'phone', NO_PROOF: '1', PART: '' }), encoding: 'utf8', timeout: 900000 });
       const caught = r.status === 1 && new RegExp('^FAIL ' + rule + ' [0-9]', 'm').test(r.stdout || '');
       console.log(`${caught ? 'ok  ' : 'FAIL'} planted ${plant}: ${caught ? 'caught by ' + rule : 'NOT caught by ' + rule + ' (the check is blind)'}`);
       if (!caught) fails.push({ rule: 'PROOF', where: plant, why: 'planted defect not caught' });

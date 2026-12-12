@@ -545,7 +545,11 @@ function alarmTick() {
       if (due && !(liveOn(d) && d.live.at > due.time)) { liveLastAuto[d.id] = Date.now(); replanNow(d, { auto: true, behind: now - due.time }); return; } }
   }
   if (fixed) {
-    const el = document.getElementById("cdBig"), sub = document.getElementById("cdSub"), msg = document.getElementById("cdMsg"), srcEl = document.getElementById("cdSrc");
+    // R-28: each tick writes the countdown's words once, already in the traveler's clock (12 or 24 hours), and only
+    // where they changed: writing "15:18" for the clock to turn into "3:18 pm" changed the screen twice on every tick,
+    // so a page holding the countdown never settled (Choose sights, steady-screens check, 2.8 s).
+    const kept = new Map(), T = e => e && { get textContent() { return kept.has(e) ? kept.get(e) : e.textContent; }, set textContent(v) { kept.set(e, String(v)); }, get hidden() { return e.hidden; }, set hidden(v) { if (e.hidden !== !!v) e.hidden = !!v; }, set className(v) { if (e.className !== v) e.className = v; } }, cls = (e, c, on) => { if (e && e.classList.contains(c) !== !!on) e.classList.toggle(c, !!on); };
+    const el = T(document.getElementById("cdBig")), sub = T(document.getElementById("cdSub")), msg = T(document.getElementById("cdMsg")), srcEl = T(document.getElementById("cdSrc"));
     const fromTxt = st.src === "GPS" ? "where you are" : st.from.name, legTxt = `${st.leg.transit ? st.leg.how : st.leg.how.toLowerCase()} ${dur(st.leg.min)}`;
     const word = d.type === "port" ? `Be back at the ship by ${fmt(st.backBy)} at the latest, ${dur(shipToPort(d, d.allAboard) - st.backBy)} before all aboard (${d.allAboard}).` : d.type === "embark" ? `${boardAt(d) != null ? `Boarding time ${fmt(boardAt(d))}, all aboard` : "All aboard"} ${d.allAboard}. Be at the terminal by ${fmt(st.backBy)}.` : `${MODES[d.mode].label} at ${d.time}. Be at ${st.point.name} by ${fmt(st.backBy)}.`;
     const R = st.ride, dest = d.type === "departure" ? st.point.name : "the ship";
@@ -557,13 +561,13 @@ function alarmTick() {
     if (sub && st.nothingAway && st.now == null && !R) sub.textContent = `${word} Nothing is planned away from ${st.from && st.from.name ? st.from.name : "here"}, so leave in time from wherever you go.`;
     else if (sub && st.sameSpot && st.now == null && !R) sub.textContent = `${word} ${st.via.name} by ${fmt(st.goBy)} (${dur(st.via.minutes || 0)}), then leave by ${fmt(st.leaveBy)}.`;
     else if (sub) sub.textContent = R && st.now != null ? `${word} ${rideTxt}` : `${word}${viaTxt} From ${fromTxt}: ${legTxt}, so leave by ${fmt(st.leaveBy)}${st.early ? " (early enough from any of today's stops)" : ""}.${R ? " " + rideTxt : ""}`;
-    const agent = document.getElementById("cdAgent"); if (agent) agent.hidden = !(R && (R.none || R.missed) && d.portAgent);
+    const agent = T(document.getElementById("cdAgent")); if (agent) agent.hidden = !(R && (R.none || R.missed) && d.portAgent);
     if (srcEl) srcEl.textContent = `Travel time: ${st.leg.src}${st.src === "GPS" ? ", from your GPS position" : st.src === "plan" ? ", from where the plan has you now" : ""}.`;
     // How sure the way back is, from the plan itself (the engine's leaveAt.basis: the weakest ride on it), said by the
     // leave-by time (Nov 21 outside review: a guessed way back must never read as sure as a timetabled one).
     // Said on the card itself, next to the time (Nov 21 outside check: it was only in the small print, so the card read
     // as sure on a guess as on a timetable): a word under the time, and the sentence first in the details.
-    const basis = plan.engine2 && plan.engine2.leaveAt && plan.engine2.leaveAt.basis, bEl = document.getElementById("cdBasis"), bLine = document.getElementById("cdBasisLine");
+    const basis = plan.engine2 && plan.engine2.leaveAt && plan.engine2.leaveAt.basis, bEl = T(document.getElementById("cdBasis")), bLine = T(document.getElementById("cdBasisLine"));
     const bWord = { timetable: "by timetable", roads: "by road map", estimate: "estimate", walk: "walk back" }[basis] || "";
     const bSay = basis === "timetable" ? "This time rests on a timetable: the way back is a ride with real departures, with extra time for delays."
       : basis === "roads" ? "This time rests on the road map, with no live traffic: extra time for delays is in it."
@@ -572,16 +576,16 @@ function alarmTick() {
     if (bEl) { bEl.textContent = bWord; bEl.hidden = !bWord; }
     if (bLine) { bLine.textContent = bSay; bLine.hidden = !bSay; }
     if (srcEl && (d.type === "port" || d.type === "embark")) srcEl.textContent += " Being on board on time is your responsibility: confirm the all-aboard time with your cruise line on the day. Ships don't wait.";
-    const chip = document.getElementById("cdCard"), lbl = document.getElementById("cdLbl");
-    if (st.now == null) { if (lbl) lbl.textContent = st.nothingAway ? "Back by" : "Leave by"; if (chip) chip.classList.remove("amber", "soon", "go"); if (el) el.textContent = fmt(st.leaveBy); if (msg) msg.hidden = true; if (srcEl) srcEl.textContent += ` On ${fmtDate(d.date)} it counts down live from your GPS position, with alerts.`; }
+    const chip = document.getElementById("cdCard"), lbl = T(document.getElementById("cdLbl"));
+    if (st.now == null) { if (lbl) lbl.textContent = st.nothingAway ? "Back by" : "Leave by"; ["amber", "soon", "go"].forEach(c => cls(chip, c, false)); if (el) el.textContent = fmt(st.leaveBy); if (msg) msg.hidden = true; if (srcEl) srcEl.textContent += ` On ${fmtDate(d.date)} it counts down live from your GPS position, with alerts.`; }
     else {
       const left = st.leaveBy - st.now;
       const big = left > 0 ? (left >= 60 ? Math.floor(left / 60) + "h " + String(Math.floor(left % 60)).padStart(2, "0") + "m" : Math.ceil(left) + " min") : "Go now";
       if (el) el.textContent = big;
       const level = left <= 0 ? "go" : left <= 15 || (R && R.none) ? "soon" : "";
       if (lbl) lbl.textContent = left > 0 ? "Leave in" : "Leave";
-      const to = chip && chip.querySelector(".cdto"); if (to && R) to.textContent = R.none ? "taxi back now" : `for the ${fmt(R.next.t)} ${R.word}`;
-      if (chip) { chip.classList.toggle("amber", left > 15 && left <= 30); chip.classList.toggle("soon", level === "soon"); chip.classList.toggle("go", level === "go"); }
+      const to = T(chip && chip.querySelector(".cdto")); if (to && R) to.textContent = R.none ? "taxi back now" : `for the ${fmt(R.next.t)} ${R.word}`;
+      cls(chip, "amber", left > 15 && left <= 30); cls(chip, "soon", level === "soon"); cls(chip, "go", level === "go");
       let text = left <= 0 ? `Head back now: you're ${dur(Math.ceil(-left))} past your leave-by time.` : left <= 30 ? `Start heading back in ${Math.ceil(left)} minutes.` : `You have time. Leave ${fromTxt} by ${fmt(st.leaveBy)}.`;
       if (R && R.none) text = `Missed the last safe ${R.word}. Take a taxi to ${dest} now (about ${dur(R.taxiMin)}).${d.portAgent && d.type === "port" ? " If you can't make all aboard, call the port agent: " + d.portAgent + "." : ""}`;
       else if (R && left > 0) text = (R.missed ? `Missed the ${fmt(R.planned.t)} ${R.word}: the next safe one is ${fmt(R.next.t)}. ` : "") + (R.next === R.last && left <= 30 ? `Last safe ${R.word} back: leave in ${Math.ceil(left)} minutes.` : left <= 30 ? `Leave in ${Math.ceil(left)} minutes for the ${fmt(R.next.t)} ${R.word}.` : `You have time. Leave by ${fmt(st.leaveBy)} for the ${fmt(R.next.t)} ${R.word}.`);
@@ -596,8 +600,9 @@ function alarmTick() {
         // Warn early: about 30 minutes before you must leave for the last safe departure.
         if (!R.none && R.lastLeave != null && R.lastLeave - st.now <= 30 && R.lastLeave - st.now > 0) once("lastsafe", `Last safe ${R.word} soon`, `The last ${R.word} that gets you to ${dest} in time leaves ${R.where} at ${fmt(R.last.t)}. Leave by ${fmt(R.lastLeave)}.`);
       }
-      if (bar) { bar.className = level; bar.innerHTML = `<span class="ab-time">${esc(big)}</span><span class="ab-txt">${esc(fixedTitle(d))}: leave by ${fmt(st.leaveBy)} · ${esc(legTxt)}${(d.type === "port" || d.type === "embark") && d.allAboard ? ` · official all aboard ${fmt(shipToPort(d, d.allAboard))}` : ""}</span><button data-act="alarmopen">Open</button>`; }
+      if (bar) { if (bar.className !== level) bar.className = level; const html = `<span class="ab-time">${esc(big)}</span><span class="ab-txt">${esc(fixedTitle(d))}: leave by ${fmt(st.leaveBy)} · ${esc(legTxt)}${(d.type === "port" || d.type === "embark") && d.allAboard ? ` · official all aboard ${fmt(shipToPort(d, d.allAboard))}` : ""}</span><button data-act="alarmopen">Open</button>`; if (bar.dataset.was !== html) { bar.dataset.was = html; bar.innerHTML = html; } }
     }
+    for (const [e, v] of kept) { const w = typeof clockText === "function" && window.__kairoutePlant !== "clockflip" ? clockText(v) : v; /* plant: the Dec 11 tick that wrote 24-hour times for the clock to rewrite */ if (e.textContent !== w) e.textContent = w; }
   }
   const show = !!(bar && fixed && live && st && st.now != null && view !== "plan" && !FULL_VIEWS[view]);
   if (bar) bar.hidden = !show; document.documentElement.classList.toggle("alarmon", show);

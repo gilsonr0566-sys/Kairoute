@@ -6000,6 +6000,7 @@ function basicsCard(city) {
 const todayISO = d => { if (d) return zoneNow(dayZone(d).tz).date; const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); };
 function countdownCard(d, plan) { return alarmCard(d, plan); }
 function tickCountdown() { alarmTick(); }
+if (typeof window !== "undefined") window.__kairouteTick = () => tickCountdown(); // R-28 check: a tick that changes nothing changes nothing on screen
 function stopCountdownIfAny() { if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } }
 function startCountdown() {
   if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
