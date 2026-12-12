@@ -151,7 +151,14 @@ button.tag.fitbadge { cursor: pointer; font: inherit; font-size: 0.74rem; font-w
 .site.nofitcard .cdet .sum { -webkit-line-clamp: unset; display: block; }
 .tag.int.mine { background: var(--route-soft); color: var(--route); border-color: transparent; }
 .pickbar { position: sticky; top: var(--pinh, var(--toph, 0px)); z-index: 4; background: var(--paper); padding: 8px 0 10px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
-.pickbar .pbrow { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .92rem; }
+/* One line, whatever it says (R-28, Dec 12): a count that wrapped to a second line after a tick made this pinned bar
+   30 px taller and pushed the whole list down. The count gives way (its end fades to "…"), the time left never does. */
+.pickbar .pbrow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: nowrap; font-size: .92rem; min-width: 0; }
+.pickbar .pbrow .count { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pickbar .pbrow .pbleft { flex: none; white-space: nowrap; }
+/* What the list says about what still fits changes with every tick: it keeps room for three lines so the list under it
+   stays put (R-28, Dec 12: "Your day is full" after a tick pulled every card below up 21 px). */
+.lede.fitsay { min-height: 4.2em; }
 .pickbar .pbleft { font-weight: 700; color: var(--route); }
 .picksfold .anchorlist { display: none; margin-top: 10px; }
 .picksfold.open .anchorlist { display: grid; }

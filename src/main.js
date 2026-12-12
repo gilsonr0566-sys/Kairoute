@@ -6485,7 +6485,7 @@ const cardLabels = (s, city, mine) => { const my = (mine || myTags()), hit = sit
 // A truly famous sight (must-see, World Heritage, or among the city's best known by the sources) always stays in
 // the main list, whatever the traveler's interests.
 function famousTrue(s, city) { if (s.mustSee || s.unesco) return true; const f = [...((city && city.sites) || [])].map(x => x.fame || 0).sort((a, b) => b - a), bar = Math.max(25, 0.3 * (f[4] || f[f.length - 1] || 0)); return (s.fame || 0) >= bar; }
-let openCard = null, heldOpen = new Set(), picksOpen = true; // the traveler's own sights show first, open (outside review, Nov 20)
+let openCard = null, heldOpen = new Set(); // the traveler's own sights show first, always open (outside review, Nov 20; R-28 Dec 12: folding them away pulled the whole list up)
 // One card per sight, collapsed to three lines: tick, name and what it does to the day; time, price and how far;
 // interest labels. A tap opens the rest (one card at a time).
 // One time to head back (R-03, Nov 24 outside test: "Leave Rome by mid-afternoon" above a plan leaving St Peter's at
@@ -6846,11 +6846,11 @@ function renderSites(d) {
   ${city.ai ? `<p class="ai-note">This guide was written by an earlier AI guide. Every place is on the map, but its descriptions are not confirmed, and the hours, tickets and prices it gave are left out because no source backs them. Check before you go.</p>` : city.builtin ? `<p class="ai-note">Kairoute guide. Hours and prices are typical: check before you go.</p>` : ""}${city.sites.some(x => x.srcOnly) ? `<p class="ai-note">More sights come from checked sources (Wikidata, Wikipedia, heritage registers); their short descriptions are from Wikivoyage (CC BY-SA). Each one's full story is written when you add it to a day.</p>` : ""}
   </div><div class="sitesmain pane" data-pane="sites">
   ${bumpedNote(d)}${pickbar}
-  ${picked.length ? `<div class="picksfold${picksOpen ? " open" : ""}"><button type="button" class="foldrow" data-act="picksfold" aria-expanded="${picksOpen}"><span>Your sights (${picked.filter(on).length})</span><span class="foldhint">${picksOpen ? "Hide" : "Show"}</span></button>
+  ${picked.length ? `<div class="picksfold open"><p class="listlbl secttl">Your sights (${picked.filter(on).length})</p>
   <div class="sitelist anchorlist">${picked.map(s => siteCard(s, d, plan, near)).join("")}</div></div>` : ""}
   ${holding ? `<p class="lede small sortwait" role="status">Checking which sights fit your day…</p><div class="sorthold" aria-hidden="true">` : ""}
   ${plan && plan.error ? `<p class="listlbl secttl">Sights (${mustL.length + fitL.length})</p><p class="lede small">Today isn't planned yet, so I can't say what fits: ${esc(plan.error.replace(/^We couldn't/, "I couldn't").split(/(?<=\.)\s/)[0])} Your picks are kept for when it is.</p>` : `<p class="listlbl secttl">Still fits today (${mustL.length + fitL.length})${picked.length ? "" : leftTxt}</p>`}
-  ${plan && plan.error ? "" : mustL.length || fitL.length ? `<p class="lede small">${st ? `Nearest ${esc(st.name)} first. ` : ""}Each one fits as your day stands; the time is how much later you'd finish.</p>` : `<p class="lede small">${farL.length ? `No other sight in town fits as your day stands, but ${farL.length === 1 ? "the trip out of town below does" : `the ${farL.length} trips out of town below do`}.` : noneLeft(F, wontL, moreL, schedL, city)}</p>`}
+  ${plan && plan.error ? "" : mustL.length || fitL.length ? `<p class="lede small fitsay">${st ? `Nearest ${esc(st.name)} first. ` : ""}Each one fits as your day stands; the time is how much later you'd finish.</p>` : `<p class="lede small fitsay">${farL.length ? `No other sight in town fits as your day stands, but ${farL.length === 1 ? "the trip out of town below does" : `the ${farL.length} trips out of town below do`}.` : noneLeft(F, wontL, moreL, schedL, city)}</p>`}
   ${mustL.length ? `<div class="sitelist mustlist">${mustL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${fitL.length ? `<div class="sitelist fitlist">${fitL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${moreL.length ? `<details class="more nearby"><summary>More nearby (${moreL.length})</summary><p class="lede small" style="margin:8px 0">${my.size ? "Sights outside your interests, and" : "Quick stops:"} small stops your route adds when it passes them. Tick one to plan it.</p>
@@ -6872,7 +6872,7 @@ function renderSites(d) {
 function noneLeft(F, wontL, moreL, schedL, city) {
   const why = wontL.length ? ` See "Doesn't fit today" for what would make room.` : "";
   if (!wontL.length && !moreL.length && !schedL.length) return `Every sight in your guide for ${esc(city.city)} is on today's plan.`;
-  return (F && F.left >= 30 ? `${dur(F.left)} is left, but no other sight fits as your day stands.` : `Your day is full.`) + why;
+  return (F && F.left >= 30 ? `No other sight fits as your day stands.` : `Your day is full.`) + why; // the time left is in the bar above; said here too, the line changed length with every tick (R-28)
 }
 function mapSVG(plan) {
   const ll = plan.items.filter(it => it.place).map(it => it.place);
@@ -7945,11 +7945,9 @@ function readForm() {
 function edited() { trip.sample = false; }
 // Open a trip on today's day when the trip is under way.
 function jumpToToday(t) { const i = t.days.findIndex(x => isToday(x)); if (i >= 0) t.active = i; }
-// Sights list: "Your picks" opens and folds in place; a tap on a card opens it (one at a time), the tick box picks.
+// Sights list: a tap on a card opens it (one at a time), the tick box picks.
 document.addEventListener("click", e => {
   if (e.target.closest && e.target.closest('[data-act="sortagain"]')) { pickFrozen = null; render(); toTop(); e.stopImmediatePropagation(); return; } // the one tap that re-sorts the list
-  const b = e.target.closest && e.target.closest('[data-act="picksfold"]');
-  if (b) { picksOpen = !picksOpen; const f = b.closest(".picksfold"); if (f) { f.classList.toggle("open", picksOpen); b.setAttribute("aria-expanded", String(picksOpen)); const h = b.querySelector(".foldhint"); if (h) h.textContent = picksOpen ? "Hide" : "Show"; } e.stopImmediatePropagation(); return; }
   const c = e.target.closest && e.target.closest("#view .site[data-card]");
   if (!c || e.target.closest("input, button, a, select, .partpick")) return;
   e.preventDefault(); toggleCard(c);
