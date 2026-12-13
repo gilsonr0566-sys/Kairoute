@@ -433,7 +433,10 @@ function fitRefine() {
     const el = document.querySelector(`#view [data-card="${CSS.escape(id)}"]`);
     if (el && s && !d.selected.includes(id)) el.outerHTML = siteCard(s, d, ctx.plan, ctx.near);
   } } finally { back(); }
-  if (fitQueue.length) { fitTimer = setTimeout(fitRefine, 16); return; }
+  // The next round at once, unless a finger is on the screen (then a frame is left for it). A fixed 16 ms rest after
+  // every round was a third of the time a long list took to fill in: 39 checks of 34 ms each took 2.0 s on a phone, and
+  // 2.6 s on the release gate's machine, past the 2.5 s a screen has to settle in (R-28; Dec 13, a Hamburg day).
+  if (fitQueue.length) { fitTimer = setTimeout(fitRefine, pend() ? 16 : 0); return; }
   // All checked. The first time on this visit, the list is sorted into its sections and shown (Richard, Nov 19: "it
   // automatically organizes it"). After that a sight found not to fit only dims where it is: the list never moves
   // under the traveler (Richard, Nov 23: "unusable. It's jumping around"); "Sort again" or the next visit re-sorts.
