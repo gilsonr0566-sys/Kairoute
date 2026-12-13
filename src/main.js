@@ -6407,10 +6407,15 @@ function stopCost(plan, s) {
   return { min: Math.round(best + mins(s)), spare, alone: !plan.stops.length };
 }
 // Where a pick is on today's plan, so the list and the Day plan always agree on every pick.
+// The stop a picked sight is seen in when it is not a stop of its own (the stop says "Includes ..." on the Day plan).
+const hostStop = (plan, id) => plan && !plan.error && Array.isArray(plan.items) ? plan.items.find(x => x.type === "stop" && x.place && (x.place.includesIds || []).some(k => String(k) === String(id))) || null : null;
 function pickStatus(s, plan) {
   if (!plan || plan.error) return "";
   const it = plan.items.find(x => x.type === "stop" && x.place && x.place.id === s.id);
   if (it) return `<span class="tag here">${it.place.along ? "On the way" : "On your plan"} · ${fmt(it.time)}</span>`;
+  // Seen inside another visit: it is on the plan, at that visit's time (R-21, Dec 13: Little Venice, named on the lanes
+  // visit as "Includes Little Venice", read "Picked · not on today's plan" on its own card).
+  const host = hostStop(plan, s.id); if (host) return `<span class="tag here">On your plan · ${fmt(host.time)}</span>`;
   if ((plan.dropped || []).some(x => x.id === s.id)) return `<span class="tag nofit">Picked · doesn't fit today's time</span>`;
   if ((plan.elsewhere || []).some(x => x.s.id === s.id)) return ""; // the "seen on ..." tag explains it
   return `<span class="tag nofit">Picked · not on today's plan</span>`;
@@ -6528,7 +6533,9 @@ function siteCard(s, d, plan, nr) {
     // Only by a boat no timetable confirms, on a day with a time to be back (R-06): said as such, never as an ordinary fit.
     badge = boatAsk(d, s) ? `<button type="button" class="tag nofit fitbadge" data-act="fitask" data-id="${esc(s.id)}" title="No sailing times are confirmed for this boat">No confirmed boat${fs === false ? " · Needs " + dur(c.min) : ""}</button>`
       : fs === false ? `<button type="button" class="tag nofit fitbadge" data-act="fitask" data-id="${esc(s.id)}" title="Ways to fit it in">Needs ${dur(c.min)}</button>`
-      : fs === true ? `<span class="tag fit fitbadge">${c.exact && c.min < 5 ? "Fits, same finish" : "+" + dur(c.min)}</span>` : `<span class="tag fitbadge pending" aria-hidden="true">+${dur(c.min)}</span>`; // same space while it's checked, so nothing moves
+      // A fit that waits for the sight's door says so beside its time (R-52: "+4 h 10 min" alone, for a half-hour museum
+      // that opens at 4:00 pm, is no reason).
+      : fs === true ? `<span class="tag fit fitbadge">${c.exact && c.min < 5 ? "Fits, same finish" : "+" + dur(c.min)}${fitMemo.opens.has(s.id) ? " · opens " + fmt(fitMemo.opens.get(s.id)) : ""}</span>` : `<span class="tag fitbadge pending" aria-hidden="true">+${dur(c.min)}</span>`; // same space while it's checked, so nothing moves
   } else if (on) badge = pickStatus(sel.includes(s.id) ? s : kidOn, plan).replace('class="tag ', 'class="tag fitbadge ');
   const sym = priceSym(city), nm = showName(s) || s.name;
   const l2 = [dur((typeof judgedVisit === "function" && judgedVisit(s)) || s.minutes), (pr => pr == null ? "" : pr > 0 ? sym + pr : "Free")(priceOf(s, city)), s.far ? "Day trip" : "", near != null ? (near < 0.05 ? "At " + nearTo.name : distTxt(near, true) + " from " + nearTo.name) : ""].filter(Boolean).map(esc).join(" · ");
@@ -6543,6 +6550,7 @@ function siteCard(s, d, plan, nr) {
       <p class="sum">${esc(unitText(s.summary))}</p>${localLine(s)}
       <div class="tags">${s.mustSee ? `<span class="tag must">Must-see</span>` : ""}${unescoTag(s)}${sightKind(s, city) === "local" ? `<span class="tag local">Local favorite</span>` : `<span class="tag">Famous sight</span>`}${!on && plan && (plan.bonus || []).some(x => x.id === s.id) ? `<span class="tag bonus">On your plan as an optional stop</span>` : ""}${s.indoor ? `<span class="tag">Indoors</span>` : ""}${closedOn(s, d.date) && cl ? `<span class="tag nofit">${esc(cl)}</span>` : ""}</div>
       ${twinNote(s, city)}${partsPick(s)}${s.show && s.show.what ? `<p class="travelnote">⏱ ${esc(showLine(s))}</p>` : ""}${nextDoor(s, city)}
+      ${(h => h ? `<p class="travelnote hostnote">Seen on your visit to ${esc(showName(h.place) || h.place.name)} at ${fmt(h.time)}: the Day plan names it there, not as a stop of its own.</p>` : "")(tickOn ? hostStop(plan, s.id) : null)}
       ${s.posDoubt ? `<p class="travelnote"><b>Where it is isn't sure:</b> the travel guide and the encyclopedia put it in different places, so the ride times to and from it may be wrong. Check the spot on a map before you go.</p>` : ""}
       ${s.far && txt(s.travel) ? (/^Not confirmed: /.test(s.travel) ? `<p class="travelnote">Getting there, not confirmed (an earlier AI guide's words, not a timetable): ${esc(unitText(s.travel.replace(/^Not confirmed: /, "")))}</p>` : s.classic && s.travelSrc ? `<p class="travelnote tripway" data-way="${esc(s.travelSrc)}">Getting there: ${esc(unitText(s.travel))}</p>` : `<p class="travelnote">Getting there, as the travel guide says (not a checked timetable): ${esc(unitText(s.travel))}</p>`) : ""}
       ${hrs ? `<p class="travelnote">${esc(hrs)}${cl ? " · " + esc(cl) : ""}</p>` : ""}
@@ -6858,7 +6866,7 @@ function renderSites(d) {
   <div class="sitelist anchorlist">${picked.map(s => siteCard(s, d, plan, near)).join("")}</div></div>` : ""}
   ${holding ? `<p class="lede small sortwait" role="status">Checking which sights fit your day…</p><div class="sorthold" aria-hidden="true">` : ""}
   ${plan && plan.error ? `<p class="listlbl secttl">Sights (${mustL.length + fitL.length})</p><p class="lede small">Today isn't planned yet, so I can't say what fits: ${esc(plan.error.replace(/^We couldn't/, "I couldn't").split(/(?<=\.)\s/)[0])} Your picks are kept for when it is.</p>` : `<p class="listlbl secttl">Still fits today (${mustL.length + fitL.length})${picked.length ? "" : leftTxt}</p>`}
-  ${plan && plan.error ? "" : mustL.length || fitL.length ? `<p class="lede small fitsay">${st ? `Nearest ${esc(st.name)} first. ` : ""}Each one fits as your day stands; the time is how much later you'd finish.</p>` : `<p class="lede small fitsay">${farL.length ? `No other sight in town fits as your day stands, but ${farL.length === 1 ? "the trip out of town below does" : `the ${farL.length} trips out of town below do`}.` : noneLeft(F, wontL, moreL, schedL, city)}</p>`}
+  ${plan && plan.error ? "" : mustL.length || fitL.length ? `<p class="lede small fitsay">${st ? `Nearest ${esc(st.name)} first. ` : ""}Each one fits as your day stands; the time is how much later you'd finish.</p>` : `<p class="lede small fitsay">${farL.length ? `No other ${moreL.length ? "main " : ""}sight in town fits as your day stands, but ${farL.length === 1 ? "the trip out of town below does" : `the ${farL.length} trips out of town below do`}.${moreSay(moreL)}` : noneLeft(F, wontL, moreL, schedL, city)}</p>`}
   ${mustL.length ? `<div class="sitelist mustlist">${mustL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${fitL.length ? `<div class="sitelist fitlist">${fitL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${moreL.length ? `<details class="more nearby"><summary>More nearby (${moreL.length})</summary><p class="lede small" style="margin:8px 0">${my.size ? "Sights outside your interests, and" : "Quick stops:"} small stops your route adds when it passes them. Tick one to plan it.</p>
@@ -6880,8 +6888,12 @@ function renderSites(d) {
 function noneLeft(F, wontL, moreL, schedL, city) {
   const why = wontL.length ? ` See "Doesn't fit today" for what would make room.` : "";
   if (!wontL.length && !moreL.length && !schedL.length) return `Every sight in your guide for ${esc(city.city)} is on today's plan.`;
-  return (F && F.left >= 30 ? `No other sight fits as your day stands.` : `Your day is full.`) + why; // the time left is in the bar above; said here too, the line changed length with every tick (R-28)
+  return (F && F.left >= 30 ? `No other ${moreL.length ? "main " : ""}sight fits as your day stands.${moreSay(moreL)}` : `Your day is full.`) + why; // the time left is in the bar above; said here too, the line changed length with every tick (R-28)
 }
+// "No other sight fits" is said of the main list only while More nearby holds sights of its own: one of those may fit
+// (R-21, Dec 13: "No other sight in town fits as your day stands" above a museum under More nearby that fit, opening at 4 pm).
+// The same words whatever fits there, so the line keeps its length from tick to tick (R-28).
+const moreSay = moreL => moreL.length ? " The stops under More nearby may still fit." : "";
 function mapSVG(plan) {
   const ll = plan.items.filter(it => it.place).map(it => it.place);
   const minLa = Math.min(...ll.map(p => p.lat)), maxLa = Math.max(...ll.map(p => p.lat));
@@ -7436,6 +7448,14 @@ function renderPlan(d) {
     const lg = it && it.type === "travel" ? it.leg.min || 0 : 0, go = m.time - lg, from = plan.items.slice(0, mi).reverse().find(x => x.type !== "travel");
     const near = from && from.type !== "start" && from.place && from.place.name ? " near " + from.place.name : "";
     return `<div class="tl freetime mealwait"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(go)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(m.early)}</div><div class="sub">${esc(`Yours to spend as you like${near}. Leave by ${fmt(go)} for ${m.meal.label.toLowerCase()} at ${m.place.name}.`)}${F && F.fixed && KEngine.fin(F.leaveBy) ? ` <b>${esc(`Leave for ${deadlineWord(d)} by ${fmt(F.leaveBy)} at the latest.`)}</b>` : ""} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>`; };
+  // Free time before a stop that isn't open yet (R-52, never a silent gap: Dec 12 guide read of a live day, the clock
+  // jumped from 1:57 pm to a museum opening at 4:00 pm with nothing said): the wait sits where it is spent, after the
+  // stop before it and before the way there, and names when the door opens. The day's first stop waits for no row: the
+  // day then starts later, and says so.
+  const stopFree = (si, it) => { const s = plan.items[si]; if (!s || s.type !== "stop" || !(s.wait >= MEAL_FREE) || !plan.items.slice(0, si).some(x => x.type === "stop" || x.type === "meal" || x.type === "fixed")) return "";
+    const lg = it && it.type === "travel" ? it.leg.min || 0 : 0, go = s.time - lg, from = plan.items.slice(0, si).reverse().find(x => x.type !== "travel");
+    const near = from && (from.type === "stop" || from.type === "meal") && from.place && from.place.name ? " near " + from.place.name : "";
+    return `<div class="tl freetime stopwait"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(go)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(s.wait)}</div><div class="sub">${esc(`Yours to spend as you like${near}. ${s.place.name} opens at ${fmt(s.time)}${lg ? `: leave by ${fmt(go)} to be there then` : ""}.`)}${F && F.fixed && KEngine.fin(F.leaveBy) ? ` <b>${esc(`Leave for ${deadlineWord(d)} by ${fmt(F.leaveBy)} at the latest.`)}</b>` : ""} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>`; };
   const rows = plan.items.map((it0, idx) => {
     const it = freeShift && idx >= freeAt && it0.type !== "end" && it0.type !== "evening" ? Object.assign({}, it0, { time: it0.time + freeShift }) : it0;
     const pv = plan.items[idx - 1], nx = plan.items[idx + 1], rideIn = pv && pv.type === "travel" && pv.leg.mode !== "walk" && legKind(pv.leg), rideOut = nx && nx.type === "travel" && nx.leg.mode !== "walk" && legKind(nx.leg);
@@ -7443,7 +7463,7 @@ function renderPlan(d) {
     if (it.type === "start") return `<div class="${cls}">${tcell(it)}<div class="rail"><div class="dot start">S</div></div><div class="what"><div class="nm">${esc(it.label)}</div>${planNote(it.place.note, plan) ? `<div class="sub">${esc(planNote(it.place.note, plan))}</div>` : ""}${plan.w.notes.map(t => planNote(t, plan)).filter(Boolean).map(t => `<div class="sub">${esc(t)}</div>`).join("")}</div></div>`;
     if (it.type === "travel") {
       const m = it.leg.mode, k = legKind(it.leg), freeHere = !freeShown && freeCard && idx === freeAt ? (freeShown = true, freeCard) : ""; // before the first of the rides back (to the pier, then the boat)
-      return freeHere + mealFree(idx + 1, it) + `<div class="tl leg ${m} k-${k}${it.leg.choices ? " ridecho" : ""}" data-kind="${k}"><div class="time"></div><div class="rail"></div><div class="what">${legIcon(k)}<span>${it.leg.km < 0.1 ? "Next door" : `<b>${esc(it.leg.how)}</b> · ${dur(it.leg.min)} · ${distTxt(it.leg.km)}`}${rideDetail(it.leg, it.time, plan.w && plan.w.endBy)}</span></div></div>`;
+      return freeHere + mealFree(idx + 1, it) + stopFree(idx + 1, it) + `<div class="tl leg ${m} k-${k}${it.leg.choices ? " ridecho" : ""}" data-kind="${k}"><div class="time"></div><div class="rail"></div><div class="what">${legIcon(k)}<span>${it.leg.km < 0.1 ? "Next door" : `<b>${esc(it.leg.how)}</b> · ${dur(it.leg.min)} · ${distTxt(it.leg.km)}`}${rideDetail(it.leg, it.time, plan.w && plan.w.endBy)}</span></div></div>`;
     }
     if (it.type === "fixed") return (!freeShown && freeCard && idx === freeAt ? (freeShown = true, freeCard) : "") + `<div class="${cls}">${tcell(it)}<div class="rail"><div class="dot fixed">H</div></div><div class="what">${it.free ? `<div class="nm">Free time until ${fmt(it.time + it.free)}</div><div class="sub">Breakfast, coffee or a last walk nearby. Then ${esc(it.place.name.replace(/^C/, "c"))} (${dur(it.bags)}).</div>` : `<div class="nm">${esc(it.place.name)}</div><div class="sub">${dur(it.place.minutes)}</div>`}</div></div>`;
     if (it.type === "meal") {
@@ -7464,7 +7484,7 @@ function renderPlan(d) {
         <div class="sub bonus">${bonusWhy(pv)}</div>
         <div class="optacts"><button class="btn small" data-act="bonusadd" data-id="${esc(s.id)}">Add to my sights</button><button class="btn ghost small" data-act="bonusskip" data-id="${esc(s.id)}">Skip it</button></div></div></div>`;
       n++;
-      return `<div class="${cls}" data-stop="${esc(s.id)}">${tcell(it)}<div class="rail"><div class="dot">${n}</div></div><div class="what">${canDrag ? dragHandle(s) : ""}
+      return (!(pv && pv.type === "travel") ? stopFree(idx, null) : "") + `<div class="${cls}" data-stop="${esc(s.id)}">${tcell(it)}<div class="rail"><div class="dot">${n}</div></div><div class="what">${canDrag ? dragHandle(s) : ""}
         ${it.area ? `<div class="areahd">${esc(areaHead(it))}</div>` : ""}<button class="nm namebtn" data-open="${esc(s.id)}">${esc(s.areaRest ? "The rest of " + s.name : s.name)}</button><div class="sub">${dur(s.minutes)} · ${cat(s)}${s.mustSee ? " · Must-see" : ""}${s.unesco ? " · UNESCO" : ""}</div>${inclLine(s)}${lunchInLine(s)}
 ${partsList(s, it.time)}${stopLiveNotes(it, d)}</div></div>`;
     }

@@ -1,0 +1,149 @@
+// No dead time (rule R-52; Dec 12 2026, Richard's own trip read as a guide would read it: on the Mykonos port day 1 h 23 min
+// of "free time" before an 11:45 lunch with the old town planned after it, then nothing said from 1:57 pm to a museum that
+// opens at 4:00 pm; on a Barcelona arrival day a silent wait from 8:58 to 11:00 am at a museum's door).
+// In the middle of a day the app orders, the traveler never waits 20 minutes or more (at a door not open yet, or before
+// lunch) when the same stops in another order, or with lunch at another place among them, would have them wait at least
+// 20 minutes less, or wait in fewer stretches (one free afternoon, not two odd hours), with nothing else worse:
+// the same stops at their lengths, nobody late, lunch kept at its length and hour, a booked table reached no later, the
+// day ending no later, no two neighbours newly split, and at most E.IDLE_RIDE minutes more riding. A sight the traveler
+// didn't pick (and no must-see) never keeps them waiting E.IDLE_MAX minutes at its door: it gives way, and the day says
+// so. Any wait that is left is said in the day's notes. A later start (the day's first stop not open yet) is no wait.
+// Reads the planner's finished plans for every saved test trip and 300 odd trips. Independent of how the planner chose:
+// for every wait it plans that day again, as the traveler's own order, in each order that moves one stop (or a run of
+// neighbours) to where the wait is, and with lunch put after each later stop, and compares finished days.
+//   1 CASE      the Mykonos port day as saved, the same day with the late museum as the traveler's own pick, and a
+//               Venice day with a wait before lunch
+//   2 EVERY DAY every day of every saved trip and odd trip
+//   3 PLANTED   the same on six copies of the engine: the look for waits switched off, the give-way switched off, a
+//               wait at a door left unsaid, a wait before lunch left unsaid, a minute waited weighed like a minute on
+//               the move, lunch never moved to leave the waiting in one stretch. The check must fail on each (else it
+//               is blind).
+// Usage: node tools/beta2/idle-check.cjs [--n 300] [--only trip,trip (to look at a few; the planted part still runs)]
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), cp = require('child_process');
+const ROOT = path.join(__dirname, '..', '..'), arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+const N = +arg('n', 300), ONLY = arg('only', ''), CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus');
+const places = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'tools', 'truth', 'plan-ledger-places.json.gz'))).toString('utf8'));
+const log = s => console.log(s);
+// The planted copies: [name, file, the rule's own text in the engine, what it becomes].
+const PLANTS = [
+  ['the look for waits switched off', '70-day.js', 'if (mine && waits(cur)) { const c = filled(keep); if (E.fillsWait(c, cur)) cur = c; }', 'if (false) { const c = filled(keep); if (E.fillsWait(c, cur)) cur = c; }'],
+  ['the give-way switched off', '70-day.js', 'if (mine) for (let n = 0; n < 4; n++) {', 'if (false) for (let n = 0; n < 4; n++) {'],
+  ['a wait at a door left unsaid', '95-plan.js', 'explain.push("Free time: about " + dur(x.wait) + " before "', 'void ("Free time: about " + dur(x.wait) + " before "'],
+  ['a wait before lunch left unsaid', '95-plan.js', 'plan.items.filter(x => x.t === "meal" && x.freeBefore >= E.IDLE_MIN).forEach(', '[].forEach('],
+  ['a minute waited weighed like a minute on the move', '70-day.js', 'E.WAIT_COST = 0.35;', 'E.WAIT_COST = 0.5;'],
+  ['lunch never moved to leave the waiting in one stretch', '70-day.js', 'if (best && !quick && ctx.lunchAt == null && E.idleBlocks(best) > 0) { let alt = null;', 'if (false) { let alt = null;'],
+];
+function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
+  try { return require('./engine.cjs'); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
+function oddTrips() { const f = path.join(os.tmpdir(), `idle-odd-${process.pid}.json`);
+  cp.spawnSync(process.execPath, [path.join(__dirname, 'odd-trips.cjs'), '--n', String(N), '--seed', '1', '--out', f], { env: Object.assign({}, process.env, { MAKE_ONLY: '1', ENGINE_SRC: '' }), encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (!fs.existsSync(f)) return null; const t = JSON.parse(fs.readFileSync(f, 'utf8')); fs.rmSync(f, { force: true }); return t; }
+const hm = m => `${Math.floor(m / 60) % 24}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+const stops = p => p.items.filter(x => x.t === 'stop' && x.id != null);
+const ride = p => p.items.filter(x => x.t === 'ride').reduce((a, x) => a + (x.min || 0), 0);
+const lunchOf = p => p.items.find(x => x.t === 'meal' && x.meal === 'Lunch' && !x.onBoard);
+const hasLunch = p => !!lunchOf(p) || p.items.some(x => x.lunchIn);
+// The day's first stop with only the way there before it: its wait is a later start, never dead time.
+const firstOnly = p => { const k = p.items.findIndex(x => x.t !== 'start' && x.t !== 'ride'); return k >= 0 && p.items[k].t === 'stop' ? k : -1; };
+// Every minute spent waiting in the middle of the day: at a door, before lunch, for a boat.
+const idle = p => { const f = firstOnly(p); return p.items.reduce((a, x, k) => a + (k === f ? 0 : x.t === 'stop' || x.t === 'ride' ? x.wait || 0 : x.t === 'meal' && !x.onBoard ? x.early || 0 : 0), 0); };
+// The waits of 20 minutes or more: { k: the item waited for, w: minutes, door: at a stop's door (else before lunch) }.
+const waitsOf = (p, E) => { const f = firstOnly(p), out = []; p.items.forEach((x, k) => { if (k === f) return; const w = x.t === 'stop' ? x.wait || 0 : x.t === 'meal' && x.meal === 'Lunch' && !x.onBoard && x.during == null ? Math.max(x.early || 0, x.freeBefore || 0) : 0; if (w >= E.IDLE_MIN) out.push({ k, w, door: x.t === 'stop' }); }); return out; };
+const said = (p, x) => (p.explain || []).some(l => x.t === 'stop' ? l.includes('before ' + String(x.name).split(',')[0] + ' opens at') : /^Free time: about .* before lunch/i.test(l));
+const mineDay = d => !(d.order && d.order.length > 1) && !d.pinned && !d.locked && !Array.isArray(d.only);
+// The traveler's own pick: ticked by them on this day, or on another day in the same place (the planner may move a
+// pick to the day of the area it stands in, or off a day it is shut: still theirs).
+const ownPick = (days, d, id) => days.some(e => e.city === d.city && (e.selected || []).map(String).includes(String(id)) && !(e.wantsOnly && !e.own));
+function plan(E, bucket) { return E.planTrip(E.applyPlaces(JSON.parse(JSON.stringify(bucket)), places)); }
+// The orders that move one stop, or the run of neighbours it stands in, to where the wait is: a later stop brought
+// to just before it, or (at a door) the stop waited for pushed behind a later one.
+function moves(E, st, w, door) { const ids = st.map(x => String(x.id)), out = new Map(), add = o => { const k = o.join('>'); if (k !== ids.join('>')) out.set(k, o); };
+  const side = (a, b) => isFinite(a.lat) && isFinite(b.lat) && E.hav(a, b) <= E.NEIGHBOUR_KM;
+  const run = (k, lo) => { let a = k, b = k; while (a > lo && side(st[a - 1], st[a])) a--; while (b < st.length - 1 && side(st[b], st[b + 1])) b++; return [a, b]; };
+  const move = (a, b, to) => { const o = ids.slice(), g = o.splice(a, b - a + 1); o.splice(to > a ? to - g.length : to, 0, ...g); return o; };
+  const first = w + (door ? 1 : 0);
+  for (let i = first; i < st.length; i++) { add(move(i, i, w)); const [a, b] = run(i, first); if (b > a) add(move(a, b, w)); }
+  if (door) { const [a, b] = run(w, 0); for (let j = w + 2; j <= st.length; j++) add(move(w, w, j)); if (b > a) for (let j = b + 2; j <= st.length; j++) add(move(a, b, j)); }
+  return [...out.values()]; }
+function run(E, trips, opt = {}) {
+  const fails = []; let days = 0, waited = 0, tried = 0;
+  for (const t of trips) { if (ONLY && !ONLY.split(',').includes(t.name) && t.only == null) continue; let plans; try { plans = plan(E, t.bucket); } catch (e) { fails.push(`${t.name}: does not plan (${e.message})`); continue; }
+    const b = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), places);
+    plans.forEach((p, i) => { if (t.only != null && i !== t.only) return; const d = t.bucket.days[i]; if (!p || !p.items || !mineDay(d)) return; days++;
+      const st = stops(p), city = b.cities[d.city] || {}, site = id => (city.sites || []).concat(city.farther || []).find(s => String(s.id) === String(id)) || {};
+      // (b) a sight the traveler didn't pick, no must-see, never keeps them an hour at its door in the middle of the day
+      p.items.forEach((x, k) => { if (x.t !== 'stop' || !((x.wait || 0) >= E.IDLE_MAX) || !p.items.slice(0, k).some(y => y.t === 'stop' || y.t === 'meal')) return; const s = site(x.id);
+        if (!ownPick(t.bucket.days, d, x.id) && !s.mustSee && !E.has(s, 'must-see')) fails.push(`${t.name} day ${i + 1}: ${x.name}, which the traveler did not pick, keeps them waiting ${x.wait} min at its door (opens ${hm(x.at)})`); });
+      const ws = waitsOf(p, E); if (!ws.length) return; waited++;
+      // (c) a wait that is left is said in the day's notes
+      ws.forEach(w => { const x = p.items[w.k]; if (!said(p, x)) fails.push(`${t.name} day ${i + 1}: ${w.w} min of waiting before ${x.name} at ${hm(x.at)} with nothing said in the day's notes`); });
+      if (opt.saidOnly) return;
+      // (a) no order that moves one stop to the wait has them wait 20 minutes less with nothing else worse
+      const ids = st.map(x => String(x.id)), i0 = idle(p), r0 = ride(p), L0 = lunchOf(p), minOf = new Map(st.map(x => [String(x.id), x.min || 0])), split0 = !!E.splitNeighbours(st);
+      const seen = new Set(), placed = d.mealAt && d.mealAt.Lunch != null;
+      for (const w of ws) { const x = p.items[w.k], at = w.door ? ids.indexOf(String(x.id)) : (() => { const nx = p.items.slice(w.k + 1).find(y => y.t === 'stop' && y.id != null); return nx ? ids.indexOf(String(nx.id)) : ids.length; })();
+        // ...and the same order with lunch put after each later stop (where lunch sits is the app's to choose too, unless
+        // the traveler put it somewhere or booked a table)
+        const lunches = !L0 || placed || L0.pinned || L0.booked ? [] : ['^'].concat(ids).map(id => ({ o: ids, lunch: id }));
+        for (const m of moves(E, st, at, w.door).map(o => ({ o })).concat(lunches)) { const o = m.o, key = o.join('>') + (m.lunch ? ' L@' + m.lunch : ''); if (seen.has(key)) continue; seen.add(key); tried++;
+          const s = Object.assign({}, t.bucket, { days: t.bucket.days.map((e, j) => j === i ? Object.assign({}, e, { order: o }, m.lunch ? { mealAt: Object.assign({}, e.mealAt || {}, { Lunch: m.lunch }) } : {}) : e) });
+          let q; try { q = plan(E, s)[i]; } catch (e) { continue; } if (!q || !q.items) continue;
+          const qs = stops(q), L1 = lunchOf(q);
+          if (qs.map(y => String(y.id)).sort().join() !== ids.slice().sort().join() || qs.some(y => (y.min || 0) < minOf.get(String(y.id)))) continue; // the same stops, none shortened
+          if (q.over || q.items.some(y => y.late) || (hasLunch(p) && !hasLunch(q)) || (L0 && (!L1 || (L1.min || 0) < (L0.min || 0)))) continue;
+          if (L0 && L1 && ((L0.pinned || L0.booked) ? L1.at > L0.at : Math.max(0, L1.at - E.LUNCH_LATEST) > Math.max(0, L0.at - E.LUNCH_LATEST))) continue; // lunch no later past its hour; a booked table no later
+          const fewer = waitsOf(q, E).length < ws.length;
+          if (q.end > p.end || ride(q) > r0 + E.IDLE_RIDE || (idle(q) > i0 - E.IDLE_MIN && !fewer) || (E.splitNeighbours(qs) && !split0)) continue;
+          fails.push(`${t.name} day ${i + 1}: ${w.w} min of waiting before ${x.name} at ${hm(x.at)}; ${m.lunch ? 'with lunch ' + (m.lunch === '^' ? 'before the first stop' : 'after ' + String((qs.find(y => String(y.id) === m.lunch) || {}).name).split(',')[0].slice(0, 22)) : 'in the order ' + qs.map(y => String(y.name).split(',')[0].slice(0, 22)).join(' > ')} the day waits ${idle(q) <= i0 - E.IDLE_MIN ? (i0 - idle(q)) + ' min less (' + idle(q) + ' min)' : 'in ' + waitsOf(q, E).length + ' stretch(es), not ' + ws.length} with nothing worse: ends ${hm(q.end)} (now ${hm(p.end)}), rides ${ride(q)} min (now ${r0})`); break; } } }); }
+  return { fails, days, waited, tried };
+}
+// The cases. Mykonos as saved: a port day whose cheapest order had 1 h 49 min free before an 11:45 lunch and a museum that
+// opens at 4:00 pm. The same day with every stop the traveler's own pick: the late museum stays, and its wait is said.
+function cases() { const out = [], rd = f => JSON.parse(fs.readFileSync(path.join(CORPUS, f + '.json'), 'utf8'));
+  { const c = rd('sample-cruise'), i = c.days.findIndex(d => d.city === 'mykonos'); if (i >= 0) { out.push({ name: 'the Mykonos port day as saved', bucket: c, only: i, want: 'gives' });
+      const m = rd('sample-cruise'), d = m.days[i], all = ((m.cities.mykonos || {}).sites || []).map(s => String(s.id)); out.push({ name: 'the Mykonos port day, every stop the traveler\'s own pick', bucket: m, only: i, want: 'keeps', own: d, all }); } }
+  { const c = rd('g19-venice'), i = c.days.findIndex(d => d.date === '2027-05-16'); if (i >= 0) out.push({ name: 'a Venice day with a wait before lunch', bucket: c, only: i, want: 'fills' }); }
+  return out; }
+function caseFails(E) { const fails = [], cs = cases(); if (cs.length < 3) fails.push('the saved case days are not in the test trips any more (update this check)');
+  for (const t of cs) { let p0; try { p0 = plan(E, t.bucket)[t.only]; } catch (e) { fails.push(`${t.name}: does not plan`); continue; }
+    if (t.want === 'keeps') { // the traveler picks what the app planned plus the sight it left out for its wait
+      const b = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), places), sites = ((b.cities[t.own.city] || {}).sites || []).concat((b.cities[t.own.city] || {}).farther || []);
+      const left = (p0.explain || []).map(l => (/^(.+?) opens at .*: left out so you aren't kept waiting\. Add it if you'd like to wait for it\.$/.exec(l) || [])[1]).filter(Boolean).map(n => (sites.find(s => s.name === n) || {}).id).filter(id => id != null).map(String);
+      const mine = stops(p0).map(x => String(x.id)).concat(left); if (!left.length) { fails.push(`${t.name}: the day as saved leaves no sight out for its wait, so the case shows nothing (update this check)`); continue; }
+      Object.assign(t.own, { selected: mine, mine: mine.slice(), own: true, wantsOnly: false }); const p = plan(E, t.bucket)[t.only], st = stops(p).map(x => String(x.id));
+      const kept = left.filter(id => st.includes(id)), waits = p.items.filter(x => x.t === 'stop' && (x.wait || 0) >= E.IDLE_MIN && left.includes(String(x.id)));
+      if (!kept.length) fails.push(`${t.name}: their own pick with a late door is left out (${(p.explain || []).filter(l => /wait/.test(l)).join(' ') || 'nothing said'})`);
+      else if (waits.length && waits.some(x => !said(p, x))) fails.push(`${t.name}: the wait at their pick's door is not said`);
+      else if (waitsOf(p, E).length > 1) fails.push(`${t.name}: the day waits in ${waitsOf(p, E).length} stretches (${waitsOf(p, E).map(w => w.w + ' min before ' + p.items[w.k].name).join(', ')}), where the morning's stops before lunch leave one`);
+      // ...and never by a longer way round: the day as saved, in its own order, then the late pick, is a plain loop. The
+      // day planned for the same stops rides at most E.IDLE_RIDE minutes more than that loop (a minute waited is no
+      // reason to walk one more: at the same weight the day went old town, far museum, back to the windmills, 30 min more).
+      else { const o = stops(p0).map(x => String(x.id)).concat(left), r = Object.assign({}, t.bucket, { days: t.bucket.days.map((e, j) => j === t.only ? Object.assign({}, e, { order: o }) : e) }); let q = null; try { q = plan(E, r)[t.only]; } catch (e) {}
+        if (!q || !q.items || q.over || q.items.some(y => y.late) || stops(q).length !== stops(p).length) fails.push(`${t.name}: the plain loop of the same stops does not plan, so the case shows nothing (update this check)`);
+        else if (ride(p) > ride(q) + E.IDLE_RIDE) fails.push(`${t.name}: the day rides ${ride(p)} min (${stops(p).map(x => String(x.name).split(',')[0].slice(0, 14)).join(' > ')}), where the plain loop rides ${ride(q)} min and ends no later (${hm(q.end)}, now ${hm(p.end)}): a longer way round to wait less`); }
+      continue; }
+    const r = run(E, [t]); r.fails.forEach(f => fails.push(f));
+    if (t.want === 'gives' && !(p0.explain || []).some(l => /left out so you aren't kept waiting/.test(l))) fails.push(`${t.name}: no sight gives way for its wait, or it is not said (expected the late museum to be named)`);
+    if (waitsOf(p0, E).length) fails.push(`${t.name}: still waits ${waitsOf(p0, E).map(w => w.w + ' min before ' + p0.items[w.k].name).join(', ')}`); }
+  return fails; }
+(async () => {
+  const E = engine(null), saved = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f.replace(/\.json$/, ''), bucket: JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')) }));
+  const odd = oddTrips(); let bad = 0;
+  if (!odd) { log('NOT TESTED: the odd trips could not be made'); bad++; }
+  const c = caseFails(E); if (c.length) bad += c.length;
+  log(`1 CASE      ${c.length ? 'FAIL ' + c.join('; ') : 'ok   Mykonos: no wait in the middle of the day, the 4 pm museum gives way and is named; picked by the traveler it stays, its wait is one stretch, is said, and the day is no longer way round; Venice: the wait before lunch is filled'}`);
+  const all = run(E, saved.concat(odd || [])); log(`2 EVERY DAY ${all.days} days the app orders, of ${saved.length} saved and ${odd ? odd.length : 0} odd trips; ${all.waited} still have a wait of ${E.IDLE_MIN} min or more in the middle of the day, ${all.tried} other orders planned for them`);
+  if (all.fails.length) { bad += all.fails.length; log(`FAIL ${all.fails.length}:`); all.fails.slice(0, 12).forEach(f => log('       ' + f)); }
+  else log('ok   no wait that another order fills with nothing worse, no unpicked sight keeps the traveler an hour at its door, every wait left is said');
+  // 3: each planted copy of the engine must fail the same reading.
+  for (const [name, file, from, to] of PLANTS) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'idle-src-')); fs.cpSync(path.join(ROOT, 'src'), path.join(tmp, 'src'), { recursive: true });
+    const f = path.join(tmp, 'src', 'engine', file), txt = fs.readFileSync(f, 'utf8');
+    if (txt.split(from).length !== 2) { log(`NOT TESTED 3 planted (${name}): the rule's text is not in the engine once (update this check)`); bad++; fs.rmSync(tmp, { recursive: true, force: true }); continue; }
+    fs.writeFileSync(f, txt.replace(from, to)); const M = engine(path.join(tmp, 'src')), m = caseFails(M).concat(run(M, saved).fails); fs.rmSync(tmp, { recursive: true, force: true });
+    if (m.length) log(`3 PLANTED   caught: ${name}: ${m.length} failure(s) (${m[0].slice(0, 110)}...)`);
+    else { bad++; log(`3 PLANTED   MISSED: ${name}: the check found nothing`); } }
+  engine(null);
+  log(`idle-check: ${bad ? bad + ' failed' : 'passed'}`);
+  process.exit(bad ? 1 : 0);
+})();

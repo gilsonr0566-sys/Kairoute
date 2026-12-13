@@ -93,16 +93,25 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   // A quick "does it fit?" check from the Sights list plans the day being checked on its own (the other days of its place
   // still decide which picks move where, but are not planned): planning every other day of the place again for each card made the list keep
   // a phone busy for half a minute after a tick (Nov 20 sweep, Madrid). Only for the list's marks; a tick plans in full.
-  let alone = null;
+  let alone = null, shownMemo = null; // shownMemo: the plans last made for the trip as it is (never for a trial)
   window.__kairouteAlone = (d, fn) => { const was = alone; alone = d; try { return fn(); } finally { alone = was; } };
   function alonePlans() {
-    const ai = trip.days.indexOf(alone), k = keyNow() + "|alone:" + ai, m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }
+    const ai = trip.days.indexOf(alone);
+    // The places to eat the other days have on their plans stay theirs, as they do when every day is planned: left free,
+    // the day planned alone took a restaurant another day holds, and the day each card is weighed against ended at another
+    // time than the day on screen (R-21, Dec 13: lunch at another place, "+9 min" on a sight that adds 19).
+    // (Not a place this day eats at itself: where two days share one, the whole trip's plan let them, and held for the
+    // other it was taken from this day, which then ate elsewhere and ended a few minutes off: takeover-check, 8 odd days.)
+    const eatsOf = j => (((shownMemo.plans[j] || {}).items) || []).filter(x => (x.t === "meal" || x.t === "evening") && x.name && !x.packed && !x.onBoard).map(x => x.name);
+    const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;
+    const held = own ? trip.days.map((o, j) => j === ai ? [] : eatsOf(j).filter(n => !own.has(n))) : null;
+    const k = keyNow() + "|alone:" + ai + (held ? "|" + strHash(JSON.stringify(held)) : ""), m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }
     let bucket = engineBucket(false);
     // Only the guides of the day's own place (and places sharing a sight with it) are needed: the trip's other places
     // aren't planned, so they aren't copied either.
     bucket.cities = E.citiesFor(bucket, ai);
     if (window.PLACES2) { bucket = E.applyPlaces(bucket, placesWithIsles(bucket)); guideFromPlaces(bucket); }
-    bucket.days = bucket.days.map((x, i) => i === ai ? Object.assign({}, x, { alone: true }) : x);
+    bucket.days = bucket.days.map((x, i) => i === ai ? Object.assign({}, x, { alone: true }) : held && held[i] && held[i].length ? Object.assign({}, x, { heldEats: held[i] }) : x);
     bucket.answers = (a, b) => answerOf(a, b);
     bucket.routes = (a, b) => typeof routeTimeOf === "function" ? routeTimeOf(a, b) : null;
     if (typeof routeKnown === "function") bucket.routes.known = routeKnown;
@@ -126,7 +135,11 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     // plans never take, arriving all the time while the traveler looks around, change nothing).
     stat.bucketMs += performance.now() - t0; t0 = performance.now();
     const same = memo.ik === ik && memo.plans && [...memo.used.values()].every(u => (u.route ? routeSig(u.a, u.b) : answerSig(u.a, u.b)) === u.sig); stat.checkMs += performance.now() - t0;
-    if (same) { memo.k = k; return syncSeeded(memo); }
+    // The trip changed but nothing the engine is given did: the plans stand, and the ticks of days still on the app's own
+    // picks are set from them again. The starting picks the page writes for a day (seedPicks) can land after the plans
+    // were first shown; left alone, such a day's ticks stayed the page's own guess (none) beside a plan with a stop on it
+    // (R-21, Dec 13: a second day in one city, "0 sights chosen" over a Day plan with one stop).
+    if (same) { memo.k = k; memo.unsynced = true; return syncSeeded(memo); }
     stat.planned++;
     if (window.PLACES2) { bucket = E.applyPlaces(bucket, placesWithIsles(bucket)); guideFromPlaces(bucket); }
     // The app's own public transport answers for each ride (asked for any ride not known yet, as in the app).
@@ -145,6 +158,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   // R-28: never from a plan made only to try something (tryDepth): such plans are kept marked unsynced, and the
   // first real look at the same state writes them.
   function syncSeeded(m) {
+    if (m && m.plans && !(typeof tryDepth === "number" && tryDepth > 0)) shownMemo = m;
     if (!m || !m.unsynced || (typeof tryDepth === "number" && tryDepth > 0)) return m;
     m.unsynced = false; const plans = m.plans; let synced = false;
     trip.days.forEach((d, i) => {
@@ -152,7 +166,10 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
       // An empty list with no seeding mark is the app's too (nothing of the traveler's to lose); a non-empty one without
       // the mark (an older trip's picks) is left as it is.
       if (!ep || ep.error || !Array.isArray(ep.items) || d.ready || listIsOwn(d) || (!fresh && !appSeeded(d) && d.selected.length)) return;
-      const ids = ep.items.filter(x => x.t === "stop" && x.id != null).map(x => x.id);
+      // A sight seen inside another visit (ep.folded: the stop says "Includes ...") is on the day as much as the stops are,
+      // so it is ticked with them (R-21, Dec 13: Little Venice was named on the Day plan's lanes visit and shown unticked
+      // in Choose sights, and the first tick of any other sight then took it off the day and made that visit shorter).
+      const ids = [...new Set(ep.items.filter(x => x.t === "stop" && x.id != null).map(x => x.id).concat(ep.folded || []))];
       // A day not seeded yet is seeded here, from the engine's plan (the old planner's background seeding then has
       // nothing left to do): the sights the traveler named become theirs, as seeding does.
       if (fresh) { const c = cityFor(d); if (!c) return; const w = (typeof wantIds === "function" ? wantIds(d, c) : []); d.selected = []; w.forEach(id => markMine(d, id, true)); }
@@ -271,7 +288,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         if (x.lunchCut) p.lunchCut = x.lunchCut; // lunch is inside this visit
         if (x.lunchIn) p.lunchIn = Object.assign({}, x.lunchIn); // a brought lunch eaten during this visit, at this time
         if (x.lunchSay) p.lunchSay = x.lunchSay; // no lunch fits today: said on the visit lunchtime falls in
-        if (x.within) p.within = x.within; if (x.includes) p.includes = x.includes;
+        if (x.within) p.within = x.within; if (x.includes) p.includes = x.includes; if (x.includesIds) p.includesIds = x.includesIds.slice();
         const it = Object.assign({ type: "stop", place: p, time: x.at }, x.wait ? { wait: x.wait } : {}, x.late ? { ohLate: x.late } : {}, x.hours ? { hours: x.hours } : {});
         items.push(it); stops.push(it); return;
       }

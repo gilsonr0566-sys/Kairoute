@@ -469,9 +469,40 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  oneday:
+    name: "14 One day on both pages: no dead time, and Choose sights is the Day plan (15 planted bugs caught)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: No dead time in the middle of a day the app orders, on every saved trip and 300 odd trips; 6 planted bugs caught (R-52)
+        run: node tools/beta2/idle-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A day taken over with the same sights plans the same trip, and the quick checks weigh the day on screen; 5 planted bugs caught (R-21)
+        if: always()
+        run: node tools/beta2/takeover-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: In the built app the ticks are the plan, and a card that says it fits says what the tap does; 4 planted bugs caught (R-21)
+        if: always()
+        run: node tools/ui/sights-plan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | grep -v "^caught" | grep -v "^             " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-oneday
+          path: part
+          if-no-files-found: ignore
+
   report:
     name: "Release report"
-    needs: [code, safety, engine, leaks, phone, screen, odd-screen, words, feel, steady, language, press, proofs]
+    needs: [code, safety, engine, leaks, phone, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
     if: always()
     runs-on: ubuntu-latest
     steps:

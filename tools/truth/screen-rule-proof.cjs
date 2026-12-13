@@ -37,6 +37,7 @@ const P = {
   'free time names the leave-by': ['naples', rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20 pm\n+\nFree time: 22 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Leave by 12:20 pm for lunch at Sorbillo at 12:56 pm. See what fits\nWalk · 16 min · 0.7 mi')],
   'times go forward': ['naples', rep('ARRIVE\n9:58 am', 'ARRIVE\n8:00 am')],
   'ride time matches the clock': ['naples', rep('ARRIVE\n12:14 pm', 'ARRIVE\n12:05 pm')],
+  'no silent gap': ['naples', rep('ARRIVE\n12:14 pm', 'ARRIVE\n12:45 pm')],
   'ride of no time': ['naples', rep('Walk · 16 min · 0.7 mi', 'Walk · 0 min · 0.7 mi')],
   'walk time matches its distance': ['naples', rep('Walk · 16 min · 0.7 mi', 'Walk · 16 min · 5.0 mi')],
   'visit length matches the clock': ['naples', rep('30 min · Sight', '2 h · Sight')],
@@ -95,6 +96,9 @@ for (const [rule, f, plant] of MORE) {
 }
 // And pages that keep a rule must pass it: no false alarm on the fixed form of a planted page.
 const KEEP = [
+  // A wait at a door shown as free time where it is spent (R-52): the row's "until" is the time to leave, so nothing is silent.
+  ['no silent gap', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:29 pm\n+\nFree time: 31 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Naples Cathedral and the Chapel of San Gennaro opens at 12:45 pm: leave by 12:29 pm to be there then. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')(t).replace('ARRIVE\n12:14 pm', 'ARRIVE\n12:45 pm')],
+  ['free time names the leave-by', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:29 pm\n+\nFree time: 31 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Naples Cathedral and the Chapel of San Gennaro opens at 12:45 pm: leave by 12:29 pm to be there then. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')(t).replace('ARRIVE\n12:14 pm', 'ARRIVE\n12:45 pm')],
   ['free time names the leave-by', 'naples', rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20 pm\n+\nFree time: 22 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Leave by 12:20 pm for lunch at Sorbillo at 12:56 pm. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')],
   ['free time names the leave-by', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20\n+\nFree time: 22 min\nYours to spend as you like. Leave by 12:20 for lunch at Sorbillo at 12:56. Leave for the ship by 17:18 at the latest.\nWalk · 16 min · 0.7 mi')(t).replace('\nestimate\n5:18 pm\n', '\nestimate\n17:18\n')],
 ];
