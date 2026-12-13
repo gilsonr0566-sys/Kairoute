@@ -323,7 +323,7 @@ const PLANT = [
     was: 'a busy service read as "no way there": the day trips never came back' },
   { id: 'app-leads-with-day-trip', from: 'const far = (city.farther || []).filter(x => !x.classic && !taken[x.id]', to: 'const far = (city.farther || []).filter(x => !taken[x.id]',
     was: 'the app put an optional day trip on a day by itself (Richard, Nov 18: never)' },
-  { id: 'planner-adds-day-trip', from: '&& !s.offerOnly), s => tr.min(home, s), AREA_KM);', to: '), s => tr.min(home, s), AREA_KM);',
+  { id: 'planner-adds-day-trip', from: 'farRanked.filter(s => !s.offerOnly), s => tr.min(home, s), AREA_KM);', to: 'farRanked, s => tr.min(home, s), AREA_KM);',
     was: 'the planner put a classic day trip on a stay day by itself (found by this check, Nov 25)' },
   { id: 'road-when-line-unknown', from: 'if (!best && (!unknown || last) && !tripWater(y)', to: 'if (!best && !tripWater(y)',
     was: 'a place offered by road at once while its line was still being asked about (found by this check, Nov 25)' },

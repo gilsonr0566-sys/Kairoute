@@ -11,8 +11,11 @@
 //   1 EVERY DAY the sample trip and every saved test trip put on the app's own picks, every day: the boxes ticked when
 //               Choose sights is first opened, then the day taken over
 //   2 CARDS     the sample trip: every sight seen inside another visit is ticked and its card says "On your plan"; on
-//               every day up to 2 cards that say they fit are tapped, each on a fresh page
-//   3 PLANTED   the same on four copies of the built page, one rule taken out of each. The check must fail on each
+//               every day up to 2 cards that say they fit are tapped, each on a fresh page; and up to 2 cards that say
+//               they don't fit ("Needs ...") are opened, one held by another day first: the tap is only a look (R-28).
+//               While the box is open no day's picks change and nothing is ticked behind it, the box offers "Keep my
+//               day as is", and after that tap the trip is as it was
+//   3 PLANTED   the same on five copies of the built page, one rule taken out of each. The check must fail on each
 //               (else it is blind).
 // Usage: node tools/ui/sights-plan-check.cjs [beta2-site/index.html] [--trips a,b] [--taps 2] [--no-plants]
 'use strict';
@@ -27,6 +30,7 @@ const PLANTS = [
   ['ticks not written again once the trip changed', 'memo.unsynced = true; return syncSeeded(memo);', 'memo.unsynced = true; return memo;', 'days', ['g20-dubai', 'g19-venice', 'g03-lisbon']],
   ['cards weighed against the app\'s own choice, not the list with the sight added', 'const asOwn = appSeeded(d) && !d.ownList;', 'const asOwn = false;', 'cards', null],
   ['the quick way lets the day eat where another day does', 'const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;', 'const own = null;', 'cards', null],
+  ['a sight weighed here while off its other day is planned as the trip\'s own', 'const fits = trying(() => { const base0 = ask ?', 'const fits = (f => f())(() => { const base0 = ask ?', 'cards', null],
 ];
 function serve(file) { return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
   const f = u === '/' || u === '/index.html' ? file : path.join(SITE, u);
@@ -95,7 +99,7 @@ async function everyDay(browser, url, names, first) {
 const toMin = t => { const m = /(\d+) h(?: (\d+) min)?|(\d+) min/.exec(t); return !m ? null : m[3] ? +m[3] : +m[1] * 60 + (+m[2] || 0); };
 // Part 2. The sample trip's cards. Returns { fails, folds, taps }.
 async function cards(browser, url, first) {
-  const fails = [], stat = { folds: 0, taps: 0, fit: 0 }, A = await open(browser, url, 'example');
+  const fails = [], stat = { folds: 0, taps: 0, fit: 0, needs: 0, looks: 0, moved: 0, added: 0 }, A = await open(browser, url, 'example'); let B = null; // (B: the page the "Needs" boxes are opened on)
   if (!A || !A.days || !A.days.length) { if (A) await A.ctx.close(); return Object.assign({ fails: ['the sample trip did not open'] }, stat); }
   for (const d of A.days) { if (d.type === 'sea' || (first && fails.length)) continue; const where = `sample day ${d.i + 1} (${d.type} ${d.dest})`;
     await A.p.evaluate(i => window.__kairouteGo('sites', i), d.i); await A.p.waitForTimeout(1500); await A.settle(); await A.p.waitForTimeout(300);
@@ -118,7 +122,38 @@ async function cards(browser, url, first) {
       if (box || !ok) fails.push(`${where}: ${c.id} says "${badge}" and the tap is turned down: ${box || 'no tick box'}`);
       else if (said == null) fails.push(`${where}: ${c.id} fits with no time on its card ("${badge}")`);
       else if (same ? real > 5 : Math.abs(real - said) > 5) fails.push(`${where}: ${c.id} says "${badge}" and the tap ends the day ${real} min later (stops ${e0.n} to ${e1.n})`);
-      await B.ctx.close(); } }
+      await B.ctx.close(); }
+    // A card that says it doesn't fit ("Needs ..."): the tap is only a look (R-28). While its box is open no day's picks
+    // change and nothing is ticked behind it, the box offers "Keep my day as is", and that tap leaves the trip as it was.
+    // A sight another day holds goes first: it is taken off that day while it is weighed here (Dec 13, the release gate's
+    // finger test: the app's picks for today then held it, and it was ticked behind the open box).
+    if (first && fails.length) continue;
+    const all = await A.p.evaluate(() => window.__kairoutePicksAll()), elsewhere = new Set(all.flatMap((x, k) => k === d.i || x === '-' ? [] : x.split('|')));
+    const needs = await A.p.evaluate(() => [...document.querySelectorAll('#view [data-card]')].filter(c => c.getBoundingClientRect().height > 0 && !c.closest('details:not([open]), .picksfold:not(.open), .sorthold') && c.querySelector('button.fitbadge[data-act="fitask"]'))
+      .map(c => ({ id: c.dataset.card, badge: c.querySelector('button.fitbadge[data-act="fitask"]').textContent.trim() })));
+    const look = [needs.find(c => elsewhere.has(c.id)), needs.find(c => !elsewhere.has(c.id))].filter(Boolean).slice(0, TAPS); stat.needs += needs.length;
+    if (!look.length) continue;
+    // One more page for every day's looks (a look leaves the trip as it was, or this check fails): opened again only
+    // after a tap that added the sight outright, which makes that day the traveler's own.
+    if (!B) B = await open(browser, url, 'example'); const p = B.p; await p.evaluate(i => window.__kairouteGo('sites', i), d.i); await p.waitForTimeout(1500); await B.settle(); await p.waitForTimeout(300); let fresh = false;
+    const state = () => p.evaluate(() => ({ picks: window.__kairoutePicksAll(), ticks: [...document.querySelectorAll('#view input[data-site]')].filter(i => i.checked).map(i => i.dataset.site).sort().join('|'), box: !!document.querySelector('.fitbox'), keep: !!document.querySelector('.fitbox [data-act="fitcancel"]') }));
+    const diff = (a, b) => a.picks.map((x, k) => x === b.picks[k] ? null : `day ${k + 1}: ${x} -> ${b.picks[k]}`).filter(Boolean).slice(0, 2).join('; ');
+    for (const c of look) { if (first && fails.length) break; const s0 = await state();
+      const ok = await p.evaluate(id => { const b = document.querySelector(`#view [data-card="${CSS.escape(id)}"] button.fitbadge[data-act="fitask"]`); if (!b) return false; b.click(); return true; }, c.id); if (!ok) continue; // (the list was sorted again and the card has no badge now)
+      let s1 = null; for (let w = 0; w < 60; w++) { await p.waitForTimeout(100); s1 = await state(); if (s1.box || s1.ticks !== s0.ticks) break; }
+      // (the full plan found it fits and added it: the day is the traveler's own now, so the next look needs a fresh page)
+      if (!s1.box) { if (s1.ticks === s0.ticks) fails.push(`${where}: tapping "${c.badge}" on ${c.id} did nothing within 6 s (no box, and not added)`); else stat.added++; fresh = true; break; }
+      // (no waiting for the list's own checks here: they rest while a box is open; the box's ways are worked out in about a second)
+      await p.waitForFunction(() => { const b = document.querySelector('.fitbox'); return !b || !/Working out the ways/.test(b.innerText); }, null, { timeout: 15000, polling: 200 }).catch(() => {}); await p.waitForTimeout(400); const s2 = await state(); stat.looks++; if (elsewhere.has(c.id)) stat.moved++;
+      if (diff(s0, s2)) fails.push(`${where}: tapping "${c.badge}" on ${c.id} changed a day's picks while its box was open (${diff(s0, s2)})`);
+      else if (s2.ticks !== s0.ticks) fails.push(`${where}: tapping "${c.badge}" on ${c.id} changed the ticks behind its open box (${s0.ticks} -> ${s2.ticks})`);
+      else if (!s2.keep) fails.push(`${where}: the box for ${c.id} ("${c.badge}") has no "Keep my day as is"`);
+      await p.evaluate(() => { const b = document.querySelector('.fitbox [data-act="fitcancel"]') || document.querySelector('.fitbox'); if (b) b.click(); }); await p.waitForTimeout(700); await B.settle(); const s3 = await state();
+      if (s3.box) { fails.push(`${where}: the box for ${c.id} ("${c.badge}") did not close`); fresh = true; break; }
+      if (diff(s0, s3) || s3.ticks !== s0.ticks) { fails.push(`${where}: after "Keep my day as is" on ${c.id} the trip is not as it was (${diff(s0, s3) || s0.ticks + ' -> ' + s3.ticks})`); fresh = true; } }
+    if (B.errs.length) { fails.push(`${where}: page errors ${[...new Set(B.errs)].slice(0, 2).join(' | ')}`); fresh = true; }
+    if (fresh) { await B.ctx.close(); B = null; } }
+  if (B) await B.ctx.close();
   if (A.errs.length) fails.push(`sample trip: page errors ${[...new Set(A.errs)].slice(0, 2).join(' | ')}`);
   await A.ctx.close();
   return Object.assign({ fails }, stat);
@@ -132,9 +167,10 @@ async function cards(browser, url, first) {
   one.fails.slice(0, 12).forEach(f => log('       ' + f.slice(0, 600)));
   if (!one.seeded) { bad++; log('NOT TESTED: no day on the app\'s own picks was read'); }
   const two = await cards(browser, srv.url, false); bad += two.fails.length;
-  log(`2 CARDS     sample trip: ${two.folds} sights seen inside another visit, ${two.taps} taps on cards that say they fit (of ${two.fit}): ${two.fails.length ? 'FAIL ' + two.fails.length : 'ok   each is ticked and says "On your plan"; each tap ends the day as its card said'}`);
+  log(`2 CARDS     sample trip: ${two.folds} sights seen inside another visit, ${two.taps} taps on cards that say they fit (of ${two.fit}), ${two.looks} "Needs ..." boxes opened (of ${two.needs} such cards; ${two.moved} for a sight another day holds; ${two.added} added outright): ${two.fails.length ? 'FAIL ' + two.fails.length : 'ok   each is ticked and says "On your plan"; each tap ends the day as its card said; each look changed no pick and no tick, and "Keep my day as is" left the trip as it was'}`);
   two.fails.slice(0, 12).forEach(f => log('       ' + f.slice(0, 600)));
   if (!two.folds || !two.taps) { bad++; log('NOT TESTED: the sample trip showed no sight seen inside another visit, or no card to tap (update this check)'); }
+  if (!two.looks || !two.moved) { bad++; log('NOT TESTED: the sample trip showed no "Needs ..." card to open, or none for a sight another day holds (update this check)'); }
   srv.close();
   // 3: each planted copy of the built page must fail its part.
   if (!args.includes('--no-plants')) { const html = fs.readFileSync(FILE, 'utf8');

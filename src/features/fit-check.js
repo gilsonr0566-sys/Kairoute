@@ -88,21 +88,32 @@ function addPick(d, id, ask) {
   const sx = allSites(city).find(x => x.id === id); if (sx && shutOn(d, sx)) { if (ask) closedOpen(d, sx); return false; }
   // A sight is on one day only. When the traveler picks one planned on another day here, it moves here (and comes
   // off the other day), so it is seen today rather than ticked twice and planned once.
-  const from = ask ? plannedElsewhere(d)[id] : null, back = from && { sel: from.selected.slice(), mine: (from.mine || []).slice(), anchor: from.anchor };
+  const from = ask ? plannedElsewhere(d)[id] : null, back = from && { sel: from.selected.slice(), hadMine: Array.isArray(from.mine), mine: (from.mine || []).slice(), anchor: from.anchor };
   if (from) { from.selected = from.selected.filter(x => x !== id); markMine(from, id, false); if (from.anchor === id) from.anchor = null; fitEpoch++; }
+  // Put back exactly as it was (no empty list of its own picks left behind on a day that had none): a sight weighed and
+  // not added leaves the saved trip as it was, to the letter, so the plans made for the screen still stand.
+  const putBack = () => { if (!from) return; from.selected = back.sel; if (back.hadMine) from.mine = back.mine; else delete from.mine; from.anchor = back.anchor; };
   // The won't-fit box measures the day as if the sight came here (before it goes back to its own day), and exactly
   // as the day will be once it is added: the traveler's own picks weigh more in the plan, so the trial counts this
   // one as theirs too. Otherwise the trial and the real plan can disagree, and a pick that "fit" is taken off again.
   // The day as it stands, to see that nothing on it gets shorter (planned on a copy of the picks: planning the live day
   // here can bump picks off it).
-  const base0 = ask ? fitTrial(d, (d.selected || []).slice(), null, true).p : null;
-  const mine0 = (d.mine || []).slice(); if (ask) markMine(d, id, true);
+  // From here until the sight is added or put back, the trip is in a state the traveler has not chosen (the sight is off
+  // its other day, to see what coming here would do). Every plan made meanwhile is a trial (trying): never taken for the
+  // trip's own plan, and never written to the ticks of the days still on the app's own picks (R-28, Dec 13, the release
+  // gate's finger test: the box's "how long it needs" planned that state as the trip's own, the app's picks for today
+  // then held the sight, and it was ticked on today's list behind the open box, which offered "Leave it out today" where
+  // "Keep my day as is" belongs and said it fits now under a title saying it doesn't).
+  const hadMine = Array.isArray(d.mine), mine0 = (d.mine || []).slice(), mineBack = () => { if (hadMine) d.mine = mine0; else delete d.mine; };
   // One answer to "does it fit": the quick check (without the stops that fill spare time) can say no where the full
   // plan says yes. When the traveler asked, the full plan decides: the box opens, or the sight is added; never a tap
   // that does neither (Nov 28 press check: "Needs 1 h 32 min" tapped, no box and no pick).
   // The box weighs the day as it is on screen (the traveler's own picks as they were), so its first plans are the ones
   // already made for the screen, not made again (press check, Nov 28: the tap took 2.5 s on a busy runner).
-  if (!fitsWith(d, [id], base0)) { d.mine = mine0; if (!(ask && fitOpen(d, id))) { if (from) { from.selected = back.sel; from.mine = back.mine; from.anchor = back.anchor; } return false; } markMine(d, id, true); }
+  const fits = trying(() => { const base0 = ask ? fitTrial(d, (d.selected || []).slice(), null, true).p : null; if (ask) markMine(d, id, true);
+    if (fitsWith(d, [id], base0)) return true; mineBack(); return !!(ask && fitOpen(d, id)); });
+  if (!fits) { putBack(); return false; }
+  if (ask) markMine(d, id, true);
   const was = selKey(d); d.selected = [...d.selected, id]; if (!ask && typeof d.seedSig === "string" && d.seedSig === was) d.seedSig = selKey(d); // a sight the app adds keeps the list the app's (a hearted day's mark is left alone)
   delete d.autoEmpty; delete d.cleared; if (d.bumped) d.bumped = d.bumped.filter(b => b.id !== id); rememberPick(d, sx);
   if (from) { movedNote = (sx ? sx.name : "That sight") + " moved here from " + fmtDow(from.date) + " " + fmtDate(from.date) + "."; d.movedIn = { ...(d.movedIn || {}), [id]: from.date }; } // remembered so it can go back if it stops fitting here

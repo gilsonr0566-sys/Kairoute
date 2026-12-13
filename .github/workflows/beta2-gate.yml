@@ -59,7 +59,7 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 35  # the mutant step took 15 min after R-44 (Nov 28); 20 cut part 2 off
+    timeout-minutes: 50  # the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -470,7 +470,7 @@ jobs:
           if-no-files-found: ignore
 
   oneday:
-    name: "14 One day on both pages: no dead time, and Choose sights is the Day plan (15 planted bugs caught)"
+    name: "14 One day on both pages: no dead time, and Choose sights is the Day plan (16 planted bugs caught)"
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -484,7 +484,7 @@ jobs:
       - name: A day taken over with the same sights plans the same trip, and the quick checks weigh the day on screen; 5 planted bugs caught (R-21)
         if: always()
         run: node tools/beta2/takeover-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: In the built app the ticks are the plan, and a card that says it fits says what the tap does; 4 planted bugs caught (R-21)
+      - name: In the built app the ticks are the plan, a card that says it fits says what the tap does, and a "Needs" tap is only a look; 5 planted bugs caught (R-21, R-28)
         if: always()
         run: node tools/ui/sights-plan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
