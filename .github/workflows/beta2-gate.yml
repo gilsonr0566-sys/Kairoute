@@ -319,7 +319,7 @@ jobs:
   feel:
     name: "9 What the traveler feels: real finger taps and swipes on phone and tablets (jumps, self-scroll, layout shift, slow and dead taps, Back button)"
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55  # 37 min on Dec 12 and 14; Dec 14 run 49339307533 passed its walk (Result: PASS) and was cut off at 44 min uploading the 350 MB video artifact
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
