@@ -113,10 +113,12 @@ const more = (now, base) => Object.keys(now).filter(k => now[k] > (base[k] || 0)
         for (const [to, tag] of [['United Kingdom', 'passport'], ['France', 'open']]) { if (to === d.country) continue; const c = JSON.parse(JSON.stringify(b)); c.days[i].toCountry = to; bt.push({ name: `${f.replace(/\.json$/, '')}-border-${tag}-day${i + 1}`, bucket: c }); } }); }
     if (!bt.length) { console.log('NOT TESTED: no saved trip leaves by train, so no border trip could be made for border: true mutants'); process.exit(1); }
     fs.writeFileSync(borderTrips, JSON.stringify(bt)); baseBorder = counts((await run('node', ['tools/truth/oracle.cjs', '--trips', borderTrips])).out); }
-  // Mutants marked zig: true are about the order of the day: the zig-zag check (skipped above for time) runs alone on the
-  // same trips, on the real engine first.
-  const anyZig = MUTANTS.some(m => m.zig && (!ONLY.length || ONLY.includes(m.id)));
-  const baseZig = anyZig ? counts((await run('node', ['tools/beta2/odd-trips.cjs', '--n', String(N), '--seed', '7', '--only', 'zigzag'], { NOZIG: '', ZIGALL: '1', SLOW_MS: '60000' })).out) : {};
+  // Mutants marked zig: true are about the order of the day: the zig-zag check (skipped above for time) runs alone, on the
+  // real engine first. On 300 trips at least (ZN): the planner repairs most bad orders by itself, so a planted list order
+  // shows on about one day in a hundred trips. On 100 trips it was caught by a single day, and after the R-52 and R-21
+  // planner changes (Dec 13) by none: 3 days on 300 trips, 0 on the real engine.
+  const anyZig = MUTANTS.some(m => m.zig && (!ONLY.length || ONLY.includes(m.id))), ZN = Math.max(N, 300);
+  const baseZig = anyZig ? counts((await run('node', ['tools/beta2/odd-trips.cjs', '--n', String(ZN), '--seed', '7', '--only', 'zigzag'], { NOZIG: '', ZIGALL: '1', SLOW_MS: '60000' })).out) : {};
   const baseOld = counts(base.out), baseOra = counts(baseOracle.out), baseOraNT = baseOracleNT ? counts(baseOracleNT.out) : {};
   if (!Object.keys(baseOld).length || !Object.keys(baseOra).length) { console.log('NOT TESTED: the checks did not run on the real engine\n' + base.out.slice(-2000) + baseOracle.out.slice(-2000)); process.exit(1); }
   const already = [...Object.keys(baseOld).filter(k => baseOld[k]), ...Object.keys(baseOra).filter(k => baseOra[k])];
@@ -130,7 +132,7 @@ const more = (now, base) => Object.keys(now).filter(k => now[k] > (base[k] || 0)
     if (txt.split(m.from).length !== 2) { rows.push({ m, planted: false }); continue; }
     fs.writeFileSync(f, txt.replace(m.from, m.to));
     const env = { ENGINE_SRC: src, NOZIG: m.zig ? '' : '1', ZIGALL: m.zig ? '1' : '', SLOW_MS: '60000' };
-    const [old, ora] = await Promise.all([run('node', ['tools/beta2/odd-trips.cjs', '--n', String(N), '--seed', '7'].concat(m.zig ? ['--only', 'zigzag'] : []), env), run('node', (m.cases ? ['tools/truth/oracle.cjs', '--trips', CASES] : m.border ? ['tools/truth/oracle.cjs', '--trips', borderTrips] : m.notMine ? ['tools/truth/oracle.cjs', '--corpus', '--not-mine'] : m.corpus ? ['tools/truth/oracle.cjs', '--corpus', '--unconfirmed'] : ['tools/truth/oracle.cjs', '--trips', trips]).concat(m.nott ? ['--no-timetable'] : []), env)]);
+    const [old, ora] = await Promise.all([run('node', ['tools/beta2/odd-trips.cjs', '--n', String(m.zig ? ZN : N), '--seed', '7'].concat(m.zig ? ['--only', 'zigzag'] : []), env), run('node', (m.cases ? ['tools/truth/oracle.cjs', '--trips', CASES] : m.border ? ['tools/truth/oracle.cjs', '--trips', borderTrips] : m.notMine ? ['tools/truth/oracle.cjs', '--corpus', '--not-mine'] : m.corpus ? ['tools/truth/oracle.cjs', '--corpus', '--unconfirmed'] : ['tools/truth/oracle.cjs', '--trips', trips]).concat(m.nott ? ['--no-timetable'] : []), env)]);
     const o = more(counts(old.out), m.zig ? baseZig : baseOld), n = more(counts(ora.out), m.cases ? baseCases : m.border ? baseBorder : m.notMine ? baseNotMine : m.corpus ? baseCorpus : m.nott ? baseOraNT : baseOra);
     rows.push({ m, planted: true, old: o, oracle: n });
   } };

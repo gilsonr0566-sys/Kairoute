@@ -150,6 +150,14 @@ function rules(text, info = {}) {
   P.rides.forEach(r => { if (!r.to || r.to.arrive == null) return; const left = r.from.until != null ? r.from.until : r.from.leave; if (left == null) return;
     if (r.to.arrive + 1 < left + r.min) add('S2', 'ride time matches the clock', `${r.from.name} → ${r.to.name}: ${r.head}, but the clock gives ${r.to.arrive - left} min`);
     if (r.dist != null && r.dist > 0.5 && r.min === 0) add('S2', 'ride of no time', `${r.head}`); });
+  // No silent gap (R-52; Dec 12, a guide's read of live days: the clock jumped from 1:57 pm to a museum opening at 4:00 pm
+  // with nothing said, and from 8:58 to 11:00 am at a museum's door on an arrival day): leaving a place, plus the rides
+  // shown, is when the next stop starts. A wait of 20 minutes or more shows as a free-time row where it is spent (its
+  // "until" is then the time to leave), or the ride's own card says what the time is (a wait for the boat). Two minutes
+  // are allowed for rounding. A second ride in a row (to the pier, then the boat) is read by the distance it shows.
+  P.rows.forEach((r, k) => { const nx = P.rows[k + 1]; if (!nx || !/^\d+$/.test(nx.key) || nx.arrive == null || /^Free time/.test(r.name || '')) return; const left = r.until != null ? r.until : r.leave; if (left == null) return;
+    const rides = P.rides.filter(q => q.from === r), sum = rides.reduce((a, q) => a + q.min + q.choices.filter(c => / · [\d.]+ (mi|km|ft|m)$/.test(c.txt)).reduce((b, c) => b + c.min, 0), 0), gap = nx.arrive - (left + sum);
+    if (gap >= 22 && !rides.some(q => /wait|spare|includes|sails|departs|queue|(^|\n)Optional: /i.test(q.notes.join('\n')))) add('S2', 'no silent gap', `${r.name} is left at ${clock(left)}${sum ? ', the way on takes ' + sum + ' min' : ''}, but ${nx.name} starts at ${clock(nx.arrive)}: ${gap} min with nothing said`); });
   // A walk's minutes match its distance (2 to 7 km/h), unless the card says why (spare time, steps, a queue, a climb).
   P.rides.forEach(r => { if (!/^Walk$/.test(r.mode) || r.dist == null || r.dist < 0.25 || !r.min) return; const kmh = r.dist / (r.min / 60);
     if ((kmh < 2 || kmh > 7) && !/spare|steps|stairs|queue|climb|uphill|hill|includes|wait/i.test(r.notes.join(' '))) add('S2', 'walk time matches its distance', `${r.head}: ${kmh.toFixed(1)} km/h, nothing on the card says why`); });

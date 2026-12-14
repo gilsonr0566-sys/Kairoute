@@ -159,28 +159,27 @@ day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:33 pm.
   says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 9 2027-07-08 port mykonos | 08:30 to 17:27 | leave by --:--
+day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
-  Taxi or car 17 min
-  09:00 stop: Kato Mili windmills 30 min (hours not confirmed)
+  walk 20 min
+  09:00 stop: Archaeological Museum of Mykonos 60 min
+  walk 10 min
+  10:10 stop: Panagia Paraportiani church 20 min (hours not confirmed)
+  walk 3 min
+  10:33 stop: Mykonos Town (Chora) lanes 40 min
+  walk 3 min
+  11:16 stop: Kato Mili windmills 30 min (hours not confirmed)
   walk 4 min
-  09:34 stop: Panagia Paraportiani church 20 min (hours not confirmed)
-  walk 2 min
-  11:45 meal Lunch: Niko's Taverna 60 min
-  walk 2 min
-  12:47 stop: Mykonos Town (Chora) lanes 40 min
-  walk 10 min
-  13:37 stop: Archaeological Museum of Mykonos 60 min
-  walk 10 min
-  16:00 stop: Agricultural Museum 60 min
+  11:50 meal Lunch: Niko's Taverna 60 min
   walk 27 min
-  17:27 end: Mykonos new port (Tourlos) 0 min
+  13:17 end: Mykonos new port (Tourlos) 0 min
   folded in: littlevenice
   says: Mykonos Town (Chora) lanes gets 40 min, the walk between Panagia Paraportiani church and Kato Mili windmills, which are stops of their own (on its own it gets 75 min).
   says: Little Venice is inside Mykonos Town (Chora) lanes: seen on that visit (10 min more), not a stop of its own.
+  says: Agricultural Museum opens at 4:00 pm, and the day would wait about 2 h 40 min for it: left out so you aren't kept waiting. Add it if you'd like to wait for it.
   says: Leave for the ship by 7:18 pm.
-  says: Free time: about 109 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Kato Mili windmills and Panagia Paraportiani church on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Panagia Paraportiani church and Kato Mili windmills on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Time left for Delos island (About 30 to 40 minutes each way by boat from the old harbor. Boats leave from about 9:00): not added on its own, since boats keep their own timetable. If you go, take a boat back that lands you by 7:15 pm.
 day 10 2027-07-09 port chania | 08:30 to 14:42 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 30 min
@@ -296,7 +295,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   walk 14 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: El Nacional 75 min
-  suggested: Plaça de Catalunya; Pont del Bisbe; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
+  suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
   says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
@@ -316,7 +315,7 @@ day 17 2027-07-16 land barcelona | 09:00 to 16:49
   walk 12 min
   16:49 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Tapas 24 75 min
-  suggested: Plaça de Catalunya; Casa Amatller; Parc de la Ciutadella; Mercat de Sant Antoni
+  suggested: Parc de la Ciutadella; Arc de Triomf; Pont del Bisbe; Plaça de Catalunya; Casa Amatller; Mercat de Sant Antoni
   says: Lunch at Frankfurt'als Barela is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Free time: about 1 h 11 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Tibidabo needs about 2 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Sitges, about 3 h 48 min.
 day 18 2027-07-17 land barcelona | 09:30 to 14:37
@@ -328,7 +327,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   Taxi or car 78 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Nineteen 75 min
-  suggested: Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Montjuïc Castle
+  suggested: Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; MNAC & Magic Fountain; Plaça de Catalunya; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
   says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
@@ -548,28 +547,27 @@ day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:33 pm.
   says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 9 2027-07-08 port mykonos | 08:30 to 17:27 | leave by --:--
+day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
-  Taxi or car 17 min
-  09:00 stop: Kato Mili windmills 30 min (hours not confirmed)
+  walk 20 min
+  09:00 stop: Archaeological Museum of Mykonos 60 min
+  walk 10 min
+  10:10 stop: Panagia Paraportiani church 20 min (hours not confirmed)
+  walk 3 min
+  10:33 stop: Mykonos Town (Chora) lanes 40 min
+  walk 3 min
+  11:16 stop: Kato Mili windmills 30 min (hours not confirmed)
   walk 4 min
-  09:34 stop: Panagia Paraportiani church 20 min (hours not confirmed)
-  walk 2 min
-  11:45 meal Lunch: Niko's Taverna 60 min
-  walk 2 min
-  12:47 stop: Mykonos Town (Chora) lanes 40 min
-  walk 10 min
-  13:37 stop: Archaeological Museum of Mykonos 60 min
-  walk 10 min
-  16:00 stop: Agricultural Museum 60 min
+  11:50 meal Lunch: Niko's Taverna 60 min
   walk 27 min
-  17:27 end: Mykonos new port (Tourlos) 0 min
+  13:17 end: Mykonos new port (Tourlos) 0 min
   folded in: littlevenice
   says: Mykonos Town (Chora) lanes gets 40 min, the walk between Panagia Paraportiani church and Kato Mili windmills, which are stops of their own (on its own it gets 75 min).
   says: Little Venice is inside Mykonos Town (Chora) lanes: seen on that visit (10 min more), not a stop of its own.
+  says: Agricultural Museum opens at 4:00 pm, and the day would wait about 2 h 40 min for it: left out so you aren't kept waiting. Add it if you'd like to wait for it.
   says: Leave for the ship by 7:18 pm.
-  says: Free time: about 109 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Kato Mili windmills and Panagia Paraportiani church on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Panagia Paraportiani church and Kato Mili windmills on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Time left for Delos island (About 30 to 40 minutes each way by boat from the old harbor. Boats leave from about 9:00): not added on its own, since boats keep their own timetable. If you go, take a boat back that lands you by 7:15 pm.
 day 10 2027-07-09 port chania | 08:30 to 14:42 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 30 min
@@ -685,7 +683,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   walk 14 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: El Nacional 75 min
-  suggested: Plaça de Catalunya; Pont del Bisbe; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
+  suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
   says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
@@ -705,7 +703,7 @@ day 17 2027-07-16 land barcelona | 09:00 to 16:49
   walk 12 min
   16:49 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Tapas 24 75 min
-  suggested: Plaça de Catalunya; Casa Amatller; Parc de la Ciutadella; Mercat de Sant Antoni
+  suggested: Parc de la Ciutadella; Arc de Triomf; Pont del Bisbe; Plaça de Catalunya; Casa Amatller; Mercat de Sant Antoni
   says: Lunch at Frankfurt'als Barela is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Free time: about 1 h 11 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Tibidabo needs about 2 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Sitges, about 3 h 48 min.
 day 18 2027-07-17 land barcelona | 09:30 to 14:37
@@ -717,7 +715,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   Taxi or car 78 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Nineteen 75 min
-  suggested: Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Montjuïc Castle
+  suggested: Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; MNAC & Magic Fountain; Plaça de Catalunya; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
   says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
@@ -793,48 +791,46 @@ day 1 2027-06-30 arrival athens | 11:45 to 16:48
   says: Agia Ekaterini (St Catherine's Church) is part of the Plaka and Anafiotika walk: seen on that visit, not a stop of its own today.
   says: Plaka and Anafiotika gets 35 min, the walk to Athens Cathedral and the Little Metropolis, which you picked as a stop of its own (on its own it gets 60 min).
   says: Lunch at Iliada is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 2 2027-07-01 land athens | 09:00 to 16:17
+day 2 2027-07-01 land athens | 09:00 to 15:26
+  09:00 start: Hotel in Plaka
+  walk 7 min
+  09:07 stop: Acropolis and Parthenon 120 min
+  walk 4 min
+  11:11 stop: Areopagus (Mars Hill) 25 min
+  walk 6 min
+  11:42 stop: Ancient Agora 75 min
+  walk 7 min
+  13:04 stop: Monastiraki and the flea market 45 min
+  walk 7 min
+  13:56 meal Lunch: Yiasemi 60 min
+  walk 6 min
+  15:02 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
+  walk 4 min
+  15:26 end: Hotel in Plaka 0 min
+  18:30 evening Dinner: Scholarchion 75 min
+  says: Lunch at Yiasemi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Opening hours not confirmed for Agia Ekaterini (St Catherine's Church) on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 2 h 34 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+day 3 2027-07-02 land athens | 09:00 to 16:34
   09:00 start: Hotel in Plaka
   walk 7 min
   09:07 stop: Panagia Kapnikarea 15 min (hours not confirmed)
-  walk 26 min
-  09:48 stop: National Archaeological Museum 120 min
-  Taxi or car 15 min
-  12:03 stop: Lycabettus Hill 60 min
-  walk 5 min
-  13:08 meal Lunch: F 60 min
-  walk 7 min
-  14:15 stop: Byzantine and Christian Museum 75 min
-  walk 23 min
-  15:53 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
+  walk 27 min
+  09:49 stop: Byzantine and Christian Museum 75 min
+  Taxi or car 17 min
+  11:21 stop: National Archaeological Museum 120 min
   walk 4 min
-  16:17 end: Hotel in Plaka 0 min
-  18:30 evening Dinner: Scholarchion 75 min
-  suggested: Philopappos Hill
-  says: Lunch at F is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Opening hours not confirmed for Panagia Kapnikarea and Agia Ekaterini (St Catherine's Church) on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 43 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
-day 3 2027-07-02 land athens | 09:00 to 14:46
-  09:00 start: Hotel in Plaka
-  walk 7 min
-  09:07 stop: Roman Agora and Tower of the Winds 40 min
-  walk 3 min
-  09:50 stop: Monastiraki and the flea market 45 min
-  walk 6 min
-  10:41 stop: Ancient Agora 75 min
-  walk 2 min
-  11:58 meal Lunch: Kuzina 60 min
-  walk 7 min
-  13:05 stop: Areopagus (Mars Hill) 25 min
-  walk 4 min
-  13:34 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
-  walk 7 min
-  14:11 stop: Theatre of Dionysus 30 min
+  13:25 meal Lunch: Microulee 60 min
+  walk 17 min
+  14:42 stop: Lycabettus Hill 60 min
+  Taxi or car 17 min
+  15:59 stop: Theatre of Dionysus 30 min
   walk 5 min
-  14:46 end: Hotel in Plaka 0 min
+  16:34 end: Hotel in Plaka 0 min
   18:30 evening Dinner: O glykyz 75 min
-  suggested: Philopappos Hill
-  says: Free time: about 3 h 14 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+  says: Lunch at Microulee is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Opening hours not confirmed for Panagia Kapnikarea on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 26 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
 day 4 2027-07-03 land athens | 09:00 to 17:43
   09:00 start: Hotel in Plaka
   Train A4, Athina to Corinth 153 min
@@ -849,24 +845,27 @@ day 4 2027-07-03 land athens | 09:00 to 17:43
   says: A day trip to Ancient Corinth: the main sights of Athens fit on your other days.
   says: In Ancient Corinth, places to eat on the map beside it: Tavernakigamprou, Orestis Cafe or Taverna tou Gambrou (check reviews before you go).
   says: Lunch at Tavernakigamprou is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 5 2027-07-04 embark athens | 09:00 to 15:42 | leave by --:--
+day 5 2027-07-04 embark athens | 09:00 to 16:04 | leave by --:--
   09:00 start: Hotel in Plaka
   walk 7 min
-  09:07 stop: Acropolis and Parthenon 120 min
+  09:07 stop: Roman Agora and Tower of the Winds 40 min
+  walk 11 min
+  09:58 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
+  walk 9 min
+  10:37 stop: Philopappos Hill 45 min
+  walk 14 min
+  11:36 stop: Acropolis Museum 90 min
   walk 7 min
-  11:14 stop: Acropolis Museum 90 min
-  walk 7 min
-  12:51 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
+  13:13 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
   walk 3 min
-  13:29 meal Lunch: To perivoli t' ouranou 60 min
+  13:51 meal Lunch: To perivoli t' ouranou 60 min
   walk 4 min
-  14:33 fixed: Collect bags 15 min
+  14:55 fixed: Collect bags 15 min
   Taxi or car 54 min (15 kept)
-  15:42 end: Piraeus cruise terminals 0 min
-  suggested: Philopappos Hill
+  16:04 end: Piraeus cruise terminals 0 min
   says: Lunch at To perivoli t' ouranou is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave To perivoli t' ouranou by 4:17 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
-  says: Free time: about 1 h 48 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+  says: Free time: about 1 h 26 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
 day 6 2027-07-05 port heraklion | 07:30 to 15:14 | leave by --:--
   07:30 start: Heraklion cruise port
   Taxi or car 30 min
@@ -931,28 +930,27 @@ day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:33 pm.
   says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 9 2027-07-08 port mykonos | 08:30 to 17:27 | leave by --:--
+day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
-  Taxi or car 17 min
-  09:00 stop: Kato Mili windmills 30 min (hours not confirmed)
+  walk 20 min
+  09:00 stop: Archaeological Museum of Mykonos 60 min
+  walk 10 min
+  10:10 stop: Panagia Paraportiani church 20 min (hours not confirmed)
+  walk 3 min
+  10:33 stop: Mykonos Town (Chora) lanes 40 min
+  walk 3 min
+  11:16 stop: Kato Mili windmills 30 min (hours not confirmed)
   walk 4 min
-  09:34 stop: Panagia Paraportiani church 20 min (hours not confirmed)
-  walk 2 min
-  11:45 meal Lunch: Niko's Taverna 60 min
-  walk 2 min
-  12:47 stop: Mykonos Town (Chora) lanes 40 min
-  walk 10 min
-  13:37 stop: Archaeological Museum of Mykonos 60 min
-  walk 10 min
-  16:00 stop: Agricultural Museum 60 min
+  11:50 meal Lunch: Niko's Taverna 60 min
   walk 27 min
-  17:27 end: Mykonos new port (Tourlos) 0 min
+  13:17 end: Mykonos new port (Tourlos) 0 min
   folded in: littlevenice
   says: Mykonos Town (Chora) lanes gets 40 min, the walk between Panagia Paraportiani church and Kato Mili windmills, which are stops of their own (on its own it gets 75 min).
   says: Little Venice is inside Mykonos Town (Chora) lanes: seen on that visit (10 min more), not a stop of its own.
+  says: Agricultural Museum opens at 4:00 pm, and the day would wait about 2 h 40 min for it: left out so you aren't kept waiting. Add it if you'd like to wait for it.
   says: Leave for the ship by 7:18 pm.
-  says: Free time: about 109 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Kato Mili windmills and Panagia Paraportiani church on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Panagia Paraportiani church and Kato Mili windmills on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Time left for Delos island (About 30 to 40 minutes each way by boat from the old harbor. Boats leave from about 9:00): not added on its own, since boats keep their own timetable. If you go, take a boat back that lands you by 7:15 pm.
 day 10 2027-07-09 port chania | 08:30 to 14:42 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 30 min
@@ -1068,7 +1066,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   walk 14 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: El Nacional 75 min
-  suggested: Plaça de Catalunya; Pont del Bisbe; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
+  suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
   says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
@@ -1088,7 +1086,7 @@ day 17 2027-07-16 land barcelona | 09:00 to 16:49
   walk 12 min
   16:49 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Tapas 24 75 min
-  suggested: Plaça de Catalunya; Casa Amatller; Parc de la Ciutadella; Mercat de Sant Antoni
+  suggested: Parc de la Ciutadella; Arc de Triomf; Pont del Bisbe; Plaça de Catalunya; Casa Amatller; Mercat de Sant Antoni
   says: Lunch at Frankfurt'als Barela is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Free time: about 1 h 11 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Tibidabo needs about 2 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Sitges, about 3 h 48 min.
 day 18 2027-07-17 land barcelona | 09:30 to 14:37
@@ -1100,7 +1098,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   Taxi or car 78 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Nineteen 75 min
-  suggested: Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Montjuïc Castle
+  suggested: Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; MNAC & Magic Fountain; Plaça de Catalunya; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
   says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
@@ -1315,28 +1313,27 @@ day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:33 pm.
   says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 9 2027-07-08 port mykonos | 08:30 to 17:27 | leave by --:--
+day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
-  Taxi or car 17 min
-  09:00 stop: Kato Mili windmills 30 min (hours not confirmed)
+  walk 20 min
+  09:00 stop: Archaeological Museum of Mykonos 60 min
+  walk 10 min
+  10:10 stop: Panagia Paraportiani church 20 min (hours not confirmed)
+  walk 3 min
+  10:33 stop: Mykonos Town (Chora) lanes 40 min
+  walk 3 min
+  11:16 stop: Kato Mili windmills 30 min (hours not confirmed)
   walk 4 min
-  09:34 stop: Panagia Paraportiani church 20 min (hours not confirmed)
-  walk 2 min
-  11:45 meal Lunch: Niko's Taverna 60 min
-  walk 2 min
-  12:47 stop: Mykonos Town (Chora) lanes 40 min
-  walk 10 min
-  13:37 stop: Archaeological Museum of Mykonos 60 min
-  walk 10 min
-  16:00 stop: Agricultural Museum 60 min
+  11:50 meal Lunch: Niko's Taverna 60 min
   walk 27 min
-  17:27 end: Mykonos new port (Tourlos) 0 min
+  13:17 end: Mykonos new port (Tourlos) 0 min
   folded in: littlevenice
   says: Mykonos Town (Chora) lanes gets 40 min, the walk between Panagia Paraportiani church and Kato Mili windmills, which are stops of their own (on its own it gets 75 min).
   says: Little Venice is inside Mykonos Town (Chora) lanes: seen on that visit (10 min more), not a stop of its own.
+  says: Agricultural Museum opens at 4:00 pm, and the day would wait about 2 h 40 min for it: left out so you aren't kept waiting. Add it if you'd like to wait for it.
   says: Leave for the ship by 7:18 pm.
-  says: Free time: about 109 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Kato Mili windmills and Panagia Paraportiani church on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Panagia Paraportiani church and Kato Mili windmills on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Time left for Delos island (About 30 to 40 minutes each way by boat from the old harbor. Boats leave from about 9:00): not added on its own, since boats keep their own timetable. If you go, take a boat back that lands you by 7:15 pm.
 day 10 2027-07-09 port chania | 08:30 to 14:42 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 30 min
@@ -1452,7 +1449,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   walk 14 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: El Nacional 75 min
-  suggested: Plaça de Catalunya; Pont del Bisbe; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
+  suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
   says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
@@ -1472,7 +1469,7 @@ day 17 2027-07-16 land barcelona | 09:00 to 16:49
   walk 12 min
   16:49 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Tapas 24 75 min
-  suggested: Plaça de Catalunya; Casa Amatller; Parc de la Ciutadella; Mercat de Sant Antoni
+  suggested: Parc de la Ciutadella; Arc de Triomf; Pont del Bisbe; Plaça de Catalunya; Casa Amatller; Mercat de Sant Antoni
   says: Lunch at Frankfurt'als Barela is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Free time: about 1 h 11 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Tibidabo needs about 2 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Sitges, about 3 h 48 min.
 day 18 2027-07-17 land barcelona | 09:30 to 14:37
@@ -1484,7 +1481,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   Taxi or car 78 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Nineteen 75 min
-  suggested: Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Montjuïc Castle
+  suggested: Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; MNAC & Magic Fountain; Plaça de Catalunya; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
   says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
@@ -1709,7 +1706,7 @@ day 1 2027-06-08 arrival helsinki finland | 10:50 to 14:47
   walk 3 min
   14:47 end: Hotel in central Helsinki 0 min
   18:30 evening Dinner: Napule 75 min
-  suggested: Helsinki Cathedral; Helsinki Olympic Stadium; Ateneum; Presidential Palace; Esplanadi park; Eduskuntatalo
+  suggested: Helsinki Olympic Stadium; Helsinki Cathedral; Eduskuntatalo; Temppeliaukio Church; Finlandia Hall; Ateneum
   says: Opening hours not confirmed for Suomenlinna on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 3 h 43 min left after the last stop, before the day ends (6:30 pm). Linger where you like.
 day 2 2027-06-09 departure helsinki finland | 09:00 to 09:40 | leave by --:--
@@ -1814,7 +1811,7 @@ day 1 2027-05-10 land lisbon portugal | 09:00 to 15:11
   walk 2 min
   15:11 end: Hotel in central Lisbon, Portugal 0 min
   18:30 evening Dinner: RIB - Beef & Wine Lisboa 75 min
-  suggested: Lisbon Cathedral; Palace of Mafra; São Bento Palace; Carmo Convent; 25 de Abril Bridge
+  suggested: 25 de Abril Bridge; Palace of Mafra; Padrão dos Descobrimentos; Church of Nossa Senhora da Conceição Velha; Lisbon Cathedral; São Bento Palace
   says: Belém Tower is closed on Monday, so it's planned on Tuesday.
   says: Jerónimos Monastery is closed on Monday, so it's planned on Tuesday.
   says: In Mafra, the travel guide suggests Churrasqueira Povoense.
@@ -1913,7 +1910,7 @@ day 1 2027-04-06 land kyoto japan | 09:00 to 16:17
   Taxi or car 28 min
   16:17 end: Hotel in central Kyoto, Japan 0 min
   18:30 evening Dinner: Nowvelle vagne Kyoto 75 min
-  suggested: Shimogamo Shrine; Heian Jingū; Kyoto National Museum; Tōfuku-ji Temple; Nijō Castle; Ninna-ji Temple; Nishi Hongan-ji Temple
+  suggested: Nijō Castle; Nishi Hongan-ji Temple; Heian Jingū; Kyoto National Museum; Shimogamo Shrine; Ninna-ji Temple
   says: Free time: about 1 h 43 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Osaka needs about 5 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Koka, about 6 h 10 min.
 day 2 2027-04-07 land kyoto japan | 09:00 to 17:55
   09:00 start: Hotel in central Kyoto, Japan
@@ -2209,25 +2206,25 @@ day 1 2027-05-15 land venice italy | 09:00 to 14:36
   walk 18 min
   14:36 end: Hotel in central Venice, Italy 0 min
   18:30 evening Dinner: Al Cafetier 75 min
-  suggested: Il Redentore; Correr Museum; Grassi Palace; Punta della Dogana; Venetian Ghetto
+  suggested: Il Redentore; Correr Museum; Grassi Palace; Santa Maria dei Miracoli Church, Venice; Venetian Ghetto
   says: Opening hours not confirmed for Santa Maria Gloriosa dei Frari and St Mark's Basilica on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 3 h 24 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 30 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
-day 2 2027-05-16 land venice italy | 09:00 to 14:09
+day 2 2027-05-16 land venice italy | 09:00 to 13:38
   09:52 start: Hotel in central Venice, Italy
   walk 8 min
   10:00 stop: Ca' Pesaro 40 min
-  walk 15 min
+  walk 8 min
+  10:48 stop: Rialto Bridge 30 min
+  walk 8 min
   11:45 meal Lunch: Osteria Da Nico 60 min
   walk 2 min
   12:47 stop: Santi Giovanni e Paolo Church 30 min
-  walk 9 min
-  13:26 stop: Rialto Bridge 30 min
-  walk 13 min
-  14:09 end: Hotel in central Venice, Italy 0 min
+  walk 21 min
+  13:38 end: Hotel in central Venice, Italy 0 min
   18:30 evening Dinner: Muro Venezia San Stae 75 min
   suggested: Venetian Ghetto; San Zaccaria Church; Il Redentore; Grassi Palace
   says: Ca' Pesaro opens at 10:00 am, so the day starts at 9:52 am.
-  says: Free time: about 50 min before lunch at 11:45 am. Linger where you are or look around nearby.
+  says: Free time: about 4 h 22 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 30 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
 
 ## g20-dubai
 day 1 2027-07-20 land dubai uae | 09:00 to 16:39
@@ -2249,7 +2246,7 @@ day 1 2027-07-20 land dubai uae | 09:00 to 16:39
   Taxi or car 29 min
   16:39 end: Hotel in central Dubai, UAE 0 min
   18:30 evening Dinner: Souk Parking 75 min
-  suggested: Iranian Mosque, Bur Dubai; Zabeel Park; Etihad Museum; Heritage Village
+  suggested: Iranian Mosque, Bur Dubai; Zabeel Park; Etihad Museum; Crossroad of Civilization Museum; Heritage Village
   says: Museum of the Future is closed on this date.
   says: Lunch is at 3:10 pm, later than usual, to fit in the sights before it. Leaving out Al Bastakiya would let lunch start by 2:30 pm.
   says: Opening hours not confirmed for Grand Mosque, Al Bastakiya and Emirates Towers on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -2337,7 +2334,7 @@ day 1 2027-05-11 land hamburg germany | 09:00 to 17:37
   Taxi or car 33 min
   17:37 end: Hotel in central Hamburg, Germany 0 min
   18:30 evening Dinner: Old Commercial Room 75 min
-  suggested: Deutsches Schauspielhaus; Elbe Tunnel; Hansa-Theater; Kaiser-Wilhelm-Denkmal, Hamburg
+  suggested: Monument to the X-ray and Radium Martyrs of All Nations
   says: Museum für Hamburgische Geschichte is closed on this date.
   says: Museum of Art and Crafts Hamburg opens at 10:00 am, so the day starts at 9:41 am.
   says: Opening hours not confirmed for Chilehaus, Speicherstadt and Port of Hamburg on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -2416,7 +2413,7 @@ day 1 2027-05-04 land paris | 09:00 to 14:11
   walk 2 min
   14:11 end: Hotel in central Paris 0 min
   18:30 evening Dinner: Test Eatery 3-0 75 min
-  suggested: Avenue des Champs-Élysées; Les Invalides; Grand Palais; Musée du quai Branly; Musée d'Orsay; Bibliothèque nationale de France; Sainte Chapelle
+  suggested: Avenue des Champs-Élysées; Les Invalides; Grand Palais; Palais-Royal; Musée d'Orsay; Bibliothèque nationale de France; Sainte Chapelle
   says: Louvre Museum is closed on Tuesday, so it's planned on Wednesday.
   says: Opening hours not confirmed for UNESCO on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 3 h 49 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
@@ -2431,7 +2428,7 @@ day 2 2027-05-05 land paris | 09:00 to 13:19
   walk 12 min
   13:19 end: Hotel in central Paris 0 min
   18:30 evening Dinner: Bistrot Marguerite 75 min
-  suggested: Avenue des Champs-Élysées; Bibliothèque nationale de France; Sainte Chapelle; Panthéon; Musée d'Orsay
+  suggested: Avenue des Champs-Élysées; Palais-Royal; Les Invalides; Hôtel de Ville, Paris; Musée d'Orsay; Bibliothèque nationale de France; Sainte Chapelle
   says: Centre Georges Pompidou is closed on this date.
   says: Lunch at Hakuba is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Père Lachaise Cemetery on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -2706,28 +2703,27 @@ day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:33 pm.
   says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 9 2027-07-08 port mykonos | 08:30 to 17:27 | leave by --:--
+day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
-  Taxi or car 17 min
-  09:00 stop: Kato Mili windmills 30 min (hours not confirmed)
+  walk 20 min
+  09:00 stop: Archaeological Museum of Mykonos 60 min
+  walk 10 min
+  10:10 stop: Panagia Paraportiani church 20 min (hours not confirmed)
+  walk 3 min
+  10:33 stop: Mykonos Town (Chora) lanes 40 min
+  walk 3 min
+  11:16 stop: Kato Mili windmills 30 min (hours not confirmed)
   walk 4 min
-  09:34 stop: Panagia Paraportiani church 20 min (hours not confirmed)
-  walk 2 min
-  11:45 meal Lunch: Niko's Taverna 60 min
-  walk 2 min
-  12:47 stop: Mykonos Town (Chora) lanes 40 min
-  walk 10 min
-  13:37 stop: Archaeological Museum of Mykonos 60 min
-  walk 10 min
-  16:00 stop: Agricultural Museum 60 min
+  11:50 meal Lunch: Niko's Taverna 60 min
   walk 27 min
-  17:27 end: Mykonos new port (Tourlos) 0 min
+  13:17 end: Mykonos new port (Tourlos) 0 min
   folded in: littlevenice
   says: Mykonos Town (Chora) lanes gets 40 min, the walk between Panagia Paraportiani church and Kato Mili windmills, which are stops of their own (on its own it gets 75 min).
   says: Little Venice is inside Mykonos Town (Chora) lanes: seen on that visit (10 min more), not a stop of its own.
+  says: Agricultural Museum opens at 4:00 pm, and the day would wait about 2 h 40 min for it: left out so you aren't kept waiting. Add it if you'd like to wait for it.
   says: Leave for the ship by 7:18 pm.
-  says: Free time: about 109 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Kato Mili windmills and Panagia Paraportiani church on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Panagia Paraportiani church and Kato Mili windmills on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Time left for Delos island (About 30 to 40 minutes each way by boat from the old harbor. Boats leave from about 9:00): not added on its own, since boats keep their own timetable. If you go, take a boat back that lands you by 7:15 pm.
 day 10 2027-07-09 port chania | 08:30 to 14:42 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 30 min
@@ -2843,7 +2839,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   walk 14 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: El Nacional 75 min
-  suggested: Plaça de Catalunya; Pont del Bisbe; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
+  suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
   says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
@@ -2863,7 +2859,7 @@ day 17 2027-07-16 land barcelona | 09:00 to 16:49
   walk 12 min
   16:49 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Tapas 24 75 min
-  suggested: Plaça de Catalunya; Casa Amatller; Parc de la Ciutadella; Mercat de Sant Antoni
+  suggested: Parc de la Ciutadella; Arc de Triomf; Pont del Bisbe; Plaça de Catalunya; Casa Amatller; Mercat de Sant Antoni
   says: Lunch at Frankfurt'als Barela is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Free time: about 1 h 11 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Tibidabo needs about 2 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Sitges, about 3 h 48 min.
 day 18 2027-07-17 land barcelona | 09:30 to 14:37
@@ -2875,7 +2871,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   Taxi or car 78 min
   14:37 end: Hotel near Plaça de Catalunya 0 min
   18:30 evening Dinner: Nineteen 75 min
-  suggested: Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Montjuïc Castle
+  suggested: Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; MNAC & Magic Fountain; Plaça de Catalunya; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
   says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
@@ -2932,11 +2928,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 
 #odd 300 odd trips (seed 1), one fingerprint per day
 #odd odd001-cruise af65cd92ac 16feb11497 d18ce07d9a 37bfd54db1 f576106c61 b63ca2b8ef
-#odd odd002-multicity d0ce27ebfc 7b835fc79b 1a8debab19 d3ef98c6a8 e8a777100a 793b4089c9
+#odd odd002-multicity 34fc19d3fc 7b835fc79b 043ef9f80f d3ef98c6a8 e8a777100a 793b4089c9
 #odd odd003-hop ea87dcbec5
 #odd odd004-stay ac57240937 6178230d76 b1f7f8121b 81bc701053
 #odd odd005-cruise f585318ae9 f73ef84a27 50415aac50 928c2442bf d3f31873e5 11bf2a33b0 745c9cca18 7dca304e6d
-#odd odd006-multicity 73e2d7a823 aafe0f5034 9501d93a16 c02cb6ec43 22941bd190 6024d1cb7a bf94ff3db3 d94939a5aa 9fd7b583bf
+#odd odd006-multicity 8980f71dfc 2a42011716 e6c8c785c4 392215fb47 22941bd190 6024d1cb7a bf94ff3db3 4b9c50386c 9fd7b583bf
 #odd odd007-hop 907cea1ea9
 #odd odd008-stay 2e67cf2661 1b8e73ef91 c7e1a4d088 495a6c95ac 392dc410a4
 #odd odd009-cruise ed6164d1de e77f442d92 1b5763e758 07f043ad84 6b469e5e7e c48b2d25b2
@@ -2944,195 +2940,195 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd011-hop 383ba7df79
 #odd odd012-stay 056a6de4d9 f514fd184e acae924dbc
 #odd odd013-cruise 5bf77cecc9 3c68c832f3 9cd2887f2f 53cc191d2c 2042a5330f
-#odd odd014-multicity 15bce6ac47 354d8f93c6 fc8eb7f6ec dfd577818d 100125a597 62580a1546
+#odd odd014-multicity 15bce6ac47 aea84495b2 209c3aedb8 dfd577818d 100125a597 62580a1546
 #odd odd015-hop c568d112ef
-#odd odd016-stay d51333f68e 63e6e85797 41bbaa5461 8404c7b91d 4baf662fc5
-#odd odd017-cruise 96eabe93fe b91e65f8c2 10f0b7fdc7 d5cc8b5c4a 8711295041 629aca120b ddb603cd40 0d7dd8d852 476a777a55 ac943b12ec 93b82ba7d0
-#odd odd018-multicity 43b4c803be 44a2fc756b c57a988d8b d93e966c5d f8e15ecb19 803f146abf bcc952c156
+#odd odd016-stay 7281f4be6d 63e6e85797 41bbaa5461 8404c7b91d 4baf662fc5
+#odd odd017-cruise 96eabe93fe b91e65f8c2 10f0b7fdc7 d5cc8b5c4a 8711295041 fb2d173e9a ddb603cd40 0d7dd8d852 476a777a55 ac943b12ec 93b82ba7d0
+#odd odd018-multicity 5c3fc5cabf 44a2fc756b 20ad7719a6 5a4a9daec1 f8e15ecb19 803f146abf bcc952c156
 #odd odd019-hop 0b00220ea5
 #odd odd020-stay 213081145e ead768bee0 d4d00c75f6 c97bf66eda
-#odd odd021-cruise 628deb8809 751166b30d 74c2f935d8 6d020203b0 dc86967b77 f4bd1e5592 e75a08b8d9 0a4c53fbb7 cbbf9d4e76
-#odd odd022-multicity 971ee5db55 a8e619e984 4755b2452c 6d8d82d781 7d15f36ae6 7c6486ca11
+#odd odd021-cruise b9c1db7c08 751166b30d 5f5b080f2d ed5ad7757c dc86967b77 f4bd1e5592 e75a08b8d9 0a4c53fbb7 cbbf9d4e76
+#odd odd022-multicity 971ee5db55 a8e619e984 4755b2452c 6d8d82d781 b94de69ce0 7c6486ca11
 #odd odd023-hop 9b36d8042e
 #odd odd024-stay 3fda08c14a e871ed5008
 #odd odd025-cruise 24b2284acf 8e21c5b1af 674ccd8e58 41f4e8ea6d 7201524ee2
-#odd odd026-multicity 7e068e6685 a42e913cdc cdecef456b f37dfc78d9 e725a19c16 a5a9d2078a
+#odd odd026-multicity 7e068e6685 a42e913cdc f1c76d2310 8f6100a640 156c573366 a5a9d2078a
 #odd odd027-hop a954335f14
 #odd odd028-stay 24415329b8 491bc97bd4
 #odd odd029-cruise aa9425cfba 29c3c7e385 1b5763e758 ad8e456583
-#odd odd030-multicity cb1e746527 9dad0e6dc8 63513f66b0 7b95ea5b58 c004da07d4 4518c0a560
+#odd odd030-multicity 3488e4b14f 9dad0e6dc8 4f38493650 76b35b479f c004da07d4 4518c0a560
 #odd odd031-hop ffc0e20ca5
-#odd odd032-stay f75f0a4a33 bed188a833 15f46f402e 88012707c4 01b1ae67ef
+#odd odd032-stay f75f0a4a33 bed188a833 af1ed13ff4 d815fdef29 01b1ae67ef
 #odd odd033-cruise a0538adb9b 1cf7d164d5 1b5763e758 47e1ea3b94 8610ce4665 1befbc2cfe a0fe2850d0
-#odd odd034-multicity 878ea412dc 4b22f8e7f3 02ac008c6f 7946d1ab37 de833a9b11
+#odd odd034-multicity 878ea412dc 4b22f8e7f3 02ac008c6f 292e29f425 de833a9b11
 #odd odd035-hop 833cb87f3c
 #odd odd036-stay dd3287aa4d 6dfe2cca21
-#odd odd037-cruise c0861e69fd 3d1528c4d3 dfc262ab5a c3ea0a78fd e55b6d8fc5 67312544c6 4094d9a400 86d730f168
-#odd odd038-multicity c4f33fc414 d5a48c8d6c c226b3c5be b8fd29fdfa 3d831d6245 524cc7097b
-#odd odd039-hop 2bd3da7f88
-#odd odd040-stay 9aa94c4839 62e3281c62 2b0302397f 702924c3a9
+#odd odd037-cruise c0861e69fd 3d1528c4d3 dfc262ab5a c3ea0a78fd e55b6d8fc5 67312544c6 4094d9a400 865df07e87
+#odd odd038-multicity c4f33fc414 d5a48c8d6c c226b3c5be 9751b22dfe 3d831d6245 524cc7097b
+#odd odd039-hop 541d89855a
+#odd odd040-stay 9aa94c4839 c2bb623573 4d225db924 a618edaeaa
 #odd odd041-cruise 1e6b34923a a908b8be9c 76fd6604f6 64bcd5a0ec 20b8d920ef
-#odd odd042-multicity 8e158df3c4 92635c9e38 a092381fa0 64bf34e3d7 749137b024 b4b1bac1f0
+#odd odd042-multicity 8e158df3c4 92635c9e38 a092381fa0 2138dd246f 749137b024 b4b1bac1f0
 #odd odd043-hop cc83ec4def
 #odd odd044-stay 9a27fac343 8286f40195
-#odd odd045-cruise b9dbb108cf beee2aeb86 1b5763e758 f2183d1f0c c5b8ddcbe5 5a5d7e50ac 9e4fd7096b
+#odd odd045-cruise 018208a542 beee2aeb86 1b5763e758 f2183d1f0c c5b8ddcbe5 5a5d7e50ac 9e4fd7096b
 #odd odd046-multicity 245e4a533f b4e93b273d ea4219eab7 d921ee8254 f1baf18d23 077003a0a8 0dc49b9c7b 41cc23497f
 #odd odd047-hop 51c18d61fe
 #odd odd048-stay 09e6381589 846ccda4b2 1680bff0f7
-#odd odd049-cruise d3d8d70f50 986c7ceb0f 50e1b38588 f721550df4 80eafd0c27 ae8c0810ae 91cb7e007e 42af076d7b
-#odd odd050-multicity f46d526f8c 7b86c7050a 72c8393b4e 9c8d93029f 639100fb4f c97f28c6bc
+#odd odd049-cruise d3d8d70f50 986c7ceb0f 50e1b38588 f721550df4 80eafd0c27 ae8c0810ae 2557333575 42af076d7b
+#odd odd050-multicity f46d526f8c 7b86c7050a cadfbc7fb4 60262e84e3 220a74b17d c97f28c6bc
 #odd odd051-hop 463b2fb862
 #odd odd052-stay 4ff808bead 923d7d1b5e 984d1709eb 744a3e08d8
-#odd odd053-cruise d030347cc8 0f9a937b28 f42e3e7ab3 4217144cb9 918a26bda3 beee2f19ee
-#odd odd054-multicity b993b0107b 15c3d23352 8fc601868b 2a42c6327a 689af67ecb 821557d553
+#odd odd053-cruise d030347cc8 0f9a937b28 f42e3e7ab3 4217144cb9 918a26bda3 bb9ad6ac87
+#odd odd054-multicity d6430c1a30 82c69762e0 6e5332e29c 2a42c6327a 689af67ecb 821557d553
 #odd odd055-hop 6ad288310a
-#odd odd056-stay 439b226990 ea0ddb1b51 7b2dc1b520
-#odd odd057-cruise ea506c5a78 f36110f98d 958063be9c 053aec2f79 a8d6f73b30 e245b399e0 212b9fa33b f04ac95ed9
-#odd odd058-multicity c1d113170d 4a505ebd26 b13be5dbd1 a5bddcd200 e5a01d1a8b a2e36433ad
+#odd odd056-stay 439b226990 ea41e1b6d2 7b2dc1b520
+#odd odd057-cruise 8df958b190 e974ffd95b f5a081016c 053aec2f79 a8d6f73b30 e245b399e0 212b9fa33b f04ac95ed9
+#odd odd058-multicity c1d113170d aa76fb4db3 b13be5dbd1 a5bddcd200 e5a01d1a8b a2e36433ad
 #odd odd059-hop 797ab21613
-#odd odd060-stay 62ac8660d8 4d2aa87858 d450246966 a09b883f23
-#odd odd061-cruise 690ecc27fb a5478d670a 7c8ce363f0 84202e87a9 7c248ca2fa 6d9ca7b584
-#odd odd062-multicity c8e49e46e5 7990a3284c 40b19ae28c 73b3ad307e 5aad0c3421 81574b6f52 ddb3a3dc74 f6f2c1efdb 04d968f134 42650e7a83
+#odd odd060-stay da4176862c 4d2aa87858 9808182cae e36c8212d6
+#odd odd061-cruise 690ecc27fb a5478d670a 7c8ce363f0 84202e87a9 3ffba761e4 6d9ca7b584
+#odd odd062-multicity c8e49e46e5 7990a3284c 40b19ae28c 73b3ad307e 5aad0c3421 81574b6f52 ddb3a3dc74 f7d24a0371 04d968f134 42650e7a83
 #odd odd063-hop 8de8e92461
 #odd odd064-stay 1903532ce4 e093ca265d
-#odd odd065-cruise 8023e0db2e d062999915 d3149bf953 1113181dfc 7d9304c3cd 01fe5b59ee
-#odd odd066-multicity 7fe7b2f7cc f76047352b 9cdb517fc3 d00a289b3f c7607920b9 e01e293631 fa0fe06bf0 7f644328ef 59a48c1f12
+#odd odd065-cruise 8023e0db2e d062999915 91252ba3df 1113181dfc 7d9304c3cd 45173e42d5
+#odd odd066-multicity 7fe7b2f7cc f76047352b 9cdb517fc3 d00a289b3f c7607920b9 e01e293631 14b228a094 7f644328ef 59a48c1f12
 #odd odd067-hop 42dd9fc8ee
-#odd odd068-stay 6df598d344 61bfe145e7 2f4b7445a0 295de35b3c 4aeda3dc32
-#odd odd069-cruise 25a71f3d12 8cb0be271c 4986839bb3 63f54d0afc 918a26bda3 974698e87c 60771bf48c 56429e1254 862dc44eb1
-#odd odd070-multicity bf4195ca70 2f2d850ac9 d7b1dfeee2 38799c3bb5 37187cca66 05108d9a0f 120d80cbd2 0815b2c44e
+#odd odd068-stay 6df598d344 61bfe145e7 2f4b7445a0 4c50e51270 d4d6846433
+#odd odd069-cruise 25a71f3d12 8cb0be271c 4986839bb3 63f54d0afc 918a26bda3 974698e87c 60771bf48c af9f70b9c0 862dc44eb1
+#odd odd070-multicity 7dbe739b80 be91a3f19b 7b5b553e65 38799c3bb5 37187cca66 05108d9a0f 120d80cbd2 0815b2c44e
 #odd odd071-hop 1d1dcc3ec1
 #odd odd072-stay 3f7e97927a 30a6530ef6
 #odd odd073-cruise f615f6ebae b5ff760cac 2afaf378f3 fb9a0ab9e9 5b7dc0ea99 b9646643b5 6cb823ebca
-#odd odd074-multicity c3d7c026a9 7c12eb6caa f2fe7b3697 9a20d87e8e 3596243aae eb1d6e082e 96d85575d8 c35eb237a4 52233e99ea
+#odd odd074-multicity c3d7c026a9 7c12eb6caa f2fe7b3697 9a20d87e8e 3596243aae eb1d6e082e 96d85575d8 00fa6ebb67 52233e99ea
 #odd odd075-hop 739285eea9
-#odd odd076-stay 2717116fca e7491b0bbb 967fc1a18b ee35430321
+#odd odd076-stay c9fc8239f7 e7491b0bbb 629bc10180 f0faa82345
 #odd odd077-cruise cbde7dc7a9 8484a7af98 8b8affa261 4217144cb9 141b3ba26e ea9b02749a 9fb140a8c7 0fd7ca3af1 d2815e3ba1
-#odd odd078-multicity b85e1bd53c f314e13618 c6d328ccb7 d6023d4d56 064df0a42c 57d1966854 d1cbe344e4 35d74c7df2
-#odd odd079-hop abf7ca309b
-#odd odd080-stay 1c865419ac 187d0780c5
+#odd odd078-multicity 4719df26b7 f314e13618 c6d328ccb7 d6023d4d56 064df0a42c 57d1966854 d1cbe344e4 35d74c7df2
+#odd odd079-hop a9a0db6349
+#odd odd080-stay 78f10cb516 187d0780c5
 #odd odd081-cruise 2bfe013c0d e0ca3f98c9 4c50372c35 289195d483 1bb9181519 63704993f1
 #odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 3129525421 3a80e24a00 ae900048b0 0b3ce7aea3
-#odd odd083-hop 441a3598c6
+#odd odd083-hop 2b02e0f441
 #odd odd084-stay 15f8591e83 87c8f557a2 2ab1603909 77c90d35d3
-#odd odd085-cruise 468e52af4a 60845dddee dbadc71147 65335b4d89 06ad234f72 e0aeeae655 f856b5d73c d5b2188c8b cc7fc2ac5b
+#odd odd085-cruise 468e52af4a 60845dddee dbadc71147 3fe861312d 8eaf3b4eba e0aeeae655 f856b5d73c d5b2188c8b cc7fc2ac5b
 #odd odd086-multicity 063b7fe434 7ca113c9ec 19a454a35e 65ecb9498b e01001f90e 3e29f30b6a
-#odd odd087-hop 797e2ce1a6
+#odd odd087-hop 87f18ce8fe
 #odd odd088-stay 245806afb3 63654eee04 96a1a94250 902878c7ba ac4e3ab002
 #odd odd089-cruise d547dd0751 17a70f0572 df237319b3 ac87a0b32c a1ab16e1df 3121467336 c55a04116c fe681d7288 ddb779262c
-#odd odd090-multicity 23b54ee5d5 8618b41ff1 6fe89abec0 7d05fc5b2a cdfdce0791 6364b5ffe5 9080cbf232 7efddd2d48 1c5a6dee0b
+#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 7d05fc5b2a cdfdce0791 6364b5ffe5 9080cbf232 7efddd2d48 1c5a6dee0b
 #odd odd091-hop ff3b5109fe
-#odd odd092-stay 01545820ed 8141bc55d6
-#odd odd093-cruise 667ee345e0 bb2d33a930 ca580fd35d f2fea840f6 adb25105bb 2a3c24c16f 398fd95f83 285ed1741b
-#odd odd094-multicity 3e6462c5ff a90ace8150 0f5b6d2f76 03d1e8c73a 402c4ea6cd f67ae6c275 fb17c64871
+#odd odd092-stay 11ce7a72e7 acd6811303
+#odd odd093-cruise 667ee345e0 bb2d33a930 ca580fd35d 76d19de338 193bddd51c 2a3c24c16f 398fd95f83 285ed1741b
+#odd odd094-multicity 3e6462c5ff a90ace8150 0f5b6d2f76 03d1e8c73a cdd26d0f65 f67ae6c275 fb17c64871
 #odd odd095-hop 9c267b8907
 #odd odd096-stay e68980efbb 7e5f3b0453 21f8ffd173
 #odd odd097-cruise 5a5ef450e4 e36197a9b2 1b5763e758 46da14c1b6 4261f28ca7 bd0666f783 f37019ae8c
-#odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd 7d8d9f98b6 aa61de03a3 d6ae37b2a6
+#odd odd098-multicity 2e5b5196ef 0789a52410 ac7f2f5cfd 7d8d9f98b6 f1f8f9b3f7 d6ae37b2a6
 #odd odd099-hop 33a8d870d8
 #odd odd100-stay 930d59b2d6 21781e73aa 1337b626ed
-#odd odd101-cruise a048a99bc4 e76e144bcd 663a9b86a9 faa7c59296 2d998442b9 6beb5b9b20 1707a04ad5
+#odd odd101-cruise a048a99bc4 e76e144bcd 663a9b86a9 faa7c59296 2d998442b9 6beb5b9b20 37de23cb3d
 #odd odd102-multicity c23308e48a 23f355e463 dcdb782fb3 661d9893bb 39d7efd464 df3459bd0a
 #odd odd103-hop ae4cdb8ee7
 #odd odd104-stay 3f13de8f71 6e39c60c21 89249eb1fc
-#odd odd105-cruise 83a1ff286a 8700c1e50e f6245c053c f2183d1f0c 42235bd011 3de9ac2009 2da52a247d fc95a2a9d0 2f75b68fb5 1d841920c4
-#odd odd106-multicity 23ad9bc73c f644146d3d 3d5ed49e4f e7c8106f18 4aade33aec b1e38a2e01
-#odd odd107-hop 2ab442fbf8
-#odd odd108-stay 53654d3bfb a6179b8237 34038e9ae5 b269dd6969
+#odd odd105-cruise 83a1ff286a 8700c1e50e f6245c053c f2183d1f0c 42235bd011 3de9ac2009 2da52a247d fc95a2a9d0 579b4706ae 1d841920c4
+#odd odd106-multicity 23ad9bc73c f644146d3d 3d5ed49e4f 57ba4713ce 4aade33aec b1e38a2e01
+#odd odd107-hop 8f412cd2a0
+#odd odd108-stay 528b019488 29e2b3da48 6f69b95391 b269dd6969
 #odd odd109-cruise 4c95f52fc5 915ffdf704 a0b0725e97 57cb208a2f c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
 #odd odd110-multicity 441ee265f9 f58944ab17 dab5fc0755 436e759e69 2c4afe352f
-#odd odd111-hop 7361aee2d9
-#odd odd112-stay 33e76b26cf 8ebd44eef4
+#odd odd111-hop d3cc43e294
+#odd odd112-stay 8e9f4d179f 8ebd44eef4
 #odd odd113-cruise e30e165642 0865f5f1b4 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
-#odd odd114-multicity dd62128242 21f9612a38 7f7461792d 2a48f63f6a 85db1cabdb 6693394128 20bd34fc9b fe9564bcec 45004e8bfa 22a8fa32e3 af5c45d185
+#odd odd114-multicity dd62128242 21f9612a38 7f7461792d b1b7cdd15b 31d06a7eae c7b6537bd5 dc39d8f86d fe9564bcec faa3d80cb5 22a8fa32e3 af5c45d185
 #odd odd115-hop b5937765e1
-#odd odd116-stay d3627ca240 6d24da22ef 6424e39075 0056ec04df b78fc0ae6f
+#odd odd116-stay b51c3df46b 532eae3cff ba9fbe4147 479d9676f0 ac6463fc3f
 #odd odd117-cruise 6ebc62d8be 22a17b2966 1b5763e758 333987f7b2 918a26bda3 947ef15b47
-#odd odd118-multicity a784aab25a aefdc22cfd 74bf79ccfd fdf98ad20e 59bf026a08 450cc9ae87
-#odd odd119-hop 0e3458457e
-#odd odd120-stay 427ff8dc36 845e0bb961 f465b3e67d
-#odd odd121-cruise 459c7aa2aa 24f6a3cf35 debec88f05 4217144cb9 2b1e0b170f d250eeb0d0 01f8479dfb 5ed5132b8a 6d1d14071f
-#odd odd122-multicity a4636775ee 5e8a56e3b8 5c96dacda7 3e34b66dee 5643dd62ea 299a89fc96 cf39dda94c 4fe76f9066 3ffa77f24d 2ad212b03d
+#odd odd118-multicity a784aab25a aefdc22cfd bbe89109d0 fdf98ad20e f9fee69623 450cc9ae87
+#odd odd119-hop f0a6fdd3c1
+#odd odd120-stay 11cdaedb04 845e0bb961 b49f1bc2ee
+#odd odd121-cruise 459c7aa2aa c35536781b debec88f05 4217144cb9 2b1e0b170f d250eeb0d0 01f8479dfb 5ed5132b8a 6d1d14071f
+#odd odd122-multicity a4636775ee 5e8a56e3b8 5c96dacda7 3e34b66dee 705465009b 299a89fc96 cf39dda94c cffae87f2e c86cf2d4d0 970f09b206
 #odd odd123-hop e5580320c0
-#odd odd124-stay a49b133cf9 c827780256 f843c97c33
+#odd odd124-stay a49b133cf9 ab3d89db54 f843c97c33
 #odd odd125-cruise c1c64201be c991739629 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 9da114e8a4
-#odd odd126-multicity 08aa84ca3c fa5fa05862 c6b1ceac96 5fdcfef4ca 3d97d7c3f7 a91ae58b36 8e2f73d50a e4da00e825 eb7f0242b8
+#odd odd126-multicity 08aa84ca3c fa5fa05862 232c978f8c 5fdcfef4ca 3d97d7c3f7 a91ae58b36 8e2f73d50a e4da00e825 eb7f0242b8
 #odd odd127-hop 9f46bd9f69
-#odd odd128-stay a97bdebcb3 2e9d769a23 e6ffb8491f b7f6bd34e2
+#odd odd128-stay 6507c0dfb5 2e9d769a23 e6ffb8491f 2a5ea46468
 #odd odd129-cruise 83135259e6 e72be420fd 03de09510c 4217144cb9 66a3958a10 bb1e4ef663 01f8479dfb 0bdcad4534 5ef7b81699
 #odd odd130-multicity cdb0ceed14 2138f4d00f 71bd65a86b 6859e1b688 82b45e5f5e 71c1c60365
-#odd odd131-hop 4134941193
-#odd odd132-stay e5eeac4df7 bd05206bd1 b8830921d9
-#odd odd133-cruise cd561d5395 0634a56cff d5bb928aee fa0fe01295 82fed2c454
+#odd odd131-hop d88c2d1651
+#odd odd132-stay 41944d239e 98b37c5832 b8830921d9
+#odd odd133-cruise cd561d5395 cff4bcb6ad d5bb928aee fa0fe01295 82fed2c454
 #odd odd134-multicity 658481bbbd d909146db3 d8ee5fce9c bad2027fd8 b8f1b3aac4 5b7a2c597a f2a674f5b5 b0b7c4aac5
 #odd odd135-hop a1f76f6d19
 #odd odd136-stay 7b0a915fab 497b95b2f0 9713903b18 52d67dd7c4
 #odd odd137-cruise 24cd83b864 3a724a548e 1f617e1ed0 aa610132d7 d2e4ab5fd9 111c3b834c 3a0103c3af
-#odd odd138-multicity b5cfc1458f 20226c7aa6 d901c34138 d6440b2d98 046773f884 0dbb6e670b 0286fd6d3a d2ef6bb647 66bf919827 b7ab211997 52bfa160a5
+#odd odd138-multicity b5cfc1458f 20226c7aa6 d901c34138 16a50ef8b8 6a9e67613a b4662daccb 0286fd6d3a d2ef6bb647 257b237f65 2630e82ffe 52bfa160a5
 #odd odd139-hop a23375154e
-#odd odd140-stay de72f6ea96 f1cbcf5327
-#odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 1bdb29e7ef 8b9547605f
-#odd odd142-multicity 607ad485dc a0c571968e 16e99243f7 5bf77cfa36 d42b84d7ac ddf7c57ffd 1f59bd36cf 3c8cb26ebc 1d64465b1f 088e704e24
+#odd odd140-stay 1841b5f951 f1cbcf5327
+#odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 1bdb29e7ef 1a00974ff0
+#odd odd142-multicity 607ad485dc a0c571968e 16e99243f7 5bf77cfa36 d42b84d7ac ddf7c57ffd 1f59bd36cf 3c8cb26ebc 10d7d9c145 088e704e24
 #odd odd143-hop 6a7087dc48
 #odd odd144-stay eec5ebedd0 a84606d03a
 #odd odd145-cruise 43e1ef654d 15dfb24b85 1cc4dded90 70fbc35ce1 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 1386f00c24
-#odd odd146-multicity 2eb7f2fbfa 51d7b0befe a839ef7fb8 7bd886194e 391e19ec71 fc6a3b031d a18b0410dd 743cbc0e04
+#odd odd146-multicity 2eb7f2fbfa 27a7253dcb 1adc63068f 87a5968a92 91cb150027 4b67f4c13f a18b0410dd 743cbc0e04
 #odd odd147-hop 7bdeb54b41
 #odd odd148-stay 0313216cf7 7a124aeb55 7c0f53aa15
-#odd odd149-cruise d8990c53c9 f2d7f7ec21 f11f80e087 e37ba50604 a35548d452 d01286feef cfea315ccd 284a510d71
-#odd odd150-multicity e7460dd8ee fb572b9ce6 b7c583fafb 7356d35129 1499d233c6 2472f4d6c9
+#odd odd149-cruise c8027f3df8 f2d7f7ec21 33929ca6eb e04a34b278 a35548d452 d01286feef cfea315ccd 284a510d71
+#odd odd150-multicity e7460dd8ee fb572b9ce6 b7c583fafb fbaf6104e4 1b011d3423 2472f4d6c9
 #odd odd151-hop 05fe849987
 #odd odd152-stay a7805a64ed 6e223c80c3 1f291a04b7 219a5289c9
-#odd odd153-cruise 024b74f2d0 ab70bf2a8c 1b5763e758 55d7922519 bfc8d148d3 d01286feef 01f8479dfb f12c81f834 0d2f91f20d
-#odd odd154-multicity cd7db3ab49 0c0d5336d2 c5900f6e6a 33b283a3b9 9f2ae65f99 a58a28e339
-#odd odd155-hop 6947b25cc0
-#odd odd156-stay d542a68e9b fbe7f299f4 4869a2f7ef bf3dea936e 942ec585e7
-#odd odd157-cruise d1717bd352 a426b66367 b4cd75b70e 53cce08fb9 d88189d298 461f9a3acf 5dfdc19fdf 3fbefc98f5 97a14c1973
-#odd odd158-multicity 06f2638579 81aa1abe2a 41cddf3e11 13132b5fd4
+#odd odd153-cruise 024b74f2d0 ab70bf2a8c 1b5763e758 2716a2394d bfc8d148d3 d01286feef 01f8479dfb f12c81f834 0d2f91f20d
+#odd odd154-multicity cd7db3ab49 0c0d5336d2 c5900f6e6a 33b283a3b9 50a9fe39c4 4072dc9a0b
+#odd odd155-hop dc094d0bc5
+#odd odd156-stay d542a68e9b fbe7f299f4 4869a2f7ef bf3dea936e fa48ea21df
+#odd odd157-cruise d1717bd352 a426b66367 b4cd75b70e 53cce08fb9 d88189d298 461f9a3acf 5dfdc19fdf df1ee0054b 6c3a993d2c
+#odd odd158-multicity bea64563a2 81aa1abe2a 41cddf3e11 13132b5fd4
 #odd odd159-hop 70cc99d966
 #odd odd160-stay 6601c3bd47 7efb2f6b29 eeba701c64 d2775f98b5
-#odd odd161-cruise f3b701bb2f b162fdd54d 4c77b8e3c3 e6a6242c1a 58958b4cc2 c4909715a0 512fe9ac2f 963e8cd635 8560f3914a
+#odd odd161-cruise f3b701bb2f b162fdd54d 4c77b8e3c3 e6a6242c1a 58958b4cc2 c4909715a0 512fe9ac2f b0268290a6 8560f3914a
 #odd odd162-multicity d9112f066e 2fd67c61df 343b617222 9ba257ee36
 #odd odd163-hop 701315d55f
 #odd odd164-stay 3f83597304 bcbb88de52 3d3cad3d56
 #odd odd165-cruise d606618204 ff9c68f438 6238304055 8dd78a38be 3483a68ba2 13ee5f9b23 aedeb6c9f4
-#odd odd166-multicity 186f61dce7 0970b50469 08c9357a04 49d6084852 0c135df0ef 0861cd1494 e58142bffa c425ec29bc 11975a0c0a fee72a86e7 051cb5e514
+#odd odd166-multicity ee35c486d7 0970b50469 fbd8e0959a 49d6084852 78edd5b2b7 0861cd1494 e58142bffa c425ec29bc 11975a0c0a fee72a86e7 051cb5e514
 #odd odd167-hop 3e49172b1d
 #odd odd168-stay 550ba2cd7c 8d0a861e34 67f690059e a967d2a94f 1f46ed7cd2
 #odd odd169-cruise d67bda7d14 2072f90b2b 1b5763e758 027d0e09dd 75b698552c ef8df1a367 3f9a0a9301
-#odd odd170-multicity 8b198c678b 8bfcb4bd67 729efd950c 356fd577ef dee16cbe29 6720e02752 f884b099e7 938cd1e3b9
+#odd odd170-multicity 7742842889 87611db57c 0c1dd2ffec ca6f05bb28 a1b5e1af78 6720e02752 f884b099e7 938cd1e3b9
 #odd odd171-hop 420378d7c5
 #odd odd172-stay a895409ea4 3af21f5e00 e0ddfcadda 2430531077
 #odd odd173-cruise 72986d35d4 153dfe0e82 fdb02cf9ca 2fba3ff5f8 c5b8ddcbe5 d01286feef e9ce915cfa 53a4cbff3c
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 1c9681c73f f9845496b6 5ef285979c f13030e1fd cf9db359d7
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 1c9681c73f d47555d282 5ef285979c f13030e1fd e191c02882
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay f86c58ddbd 2157e3f26f
 #odd odd177-cruise 2759ffb807 31727ae466 1b5763e758 eaafdc7b2e a09e2b7c80 a78d08656a 58b7928be9 8ebb88fe9d
-#odd odd178-multicity b72d631bd3 f4f27cb6ff 133e27f4fa 7d7000399a 9c26360f31 7507593421 431761f2a2 4ff0696a8e 9b4b6410cc b23f4e308f 9329c5c638 f69faa274e
+#odd odd178-multicity 8c7c7e2ca2 f4f27cb6ff 133e27f4fa 7d7000399a 9c26360f31 7507593421 431761f2a2 4ff0696a8e 9b4b6410cc b23f4e308f 9329c5c638 f69faa274e
 #odd odd179-hop 420378d7c5
-#odd odd180-stay 9c4a3dcdbc af0d39006c 3c7fce6cb4 45a554b302 af3200166d
-#odd odd181-cruise 00969798d5 59f34c0c45 27025d2485 0aed64b772 fb37dc772c 984e8a4806 2b9152212e 055b1c5b93
-#odd odd182-multicity dfbda390ad 721d6dd6ac af07c99bc1 9d5f089c78 b2511ae06b 3474f8d106 314c4f3565 9960b2b52c
+#odd odd180-stay 81f58fc555 ea0fba53e0 9a38c596fb 5e8e4ac1c3 ef822d14fa
+#odd odd181-cruise 5279faae8e 59f34c0c45 27025d2485 0aed64b772 fb37dc772c 984e8a4806 2b9152212e 055b1c5b93
+#odd odd182-multicity 1745bee7dd 0ced02b8cb f6eb70d65c 9d5f089c78 b2511ae06b 3474f8d106 9f2a584ca9 9960b2b52c
 #odd odd183-hop 8d80fba79d
 #odd odd184-stay 055b175d8d d27013f306
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
-#odd odd186-multicity 82de85c354 7fc8bf2222 6331d8c1ff c26de37565 fba39616ee 5a108668e7 7088fa41a6 def2896920 b52b3ed86d 8732006756 f4af6e5cb9
+#odd odd186-multicity 82de85c354 7fc8bf2222 6331d8c1ff c26de37565 fba39616ee 5a108668e7 7088fa41a6 def2896920 b52b3ed86d d6b236fecb f4af6e5cb9
 #odd odd187-hop 71261a3000
-#odd odd188-stay 017104779b 26a734d5db 06d02cde2f 39ce1c5245
-#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 2c7e5aab44 03d4314570 a5e8ad0f17 2530950d3e 99e18835e6 1cd558e5c8
+#odd odd188-stay 017104779b 26a734d5db 1016166608 39ce1c5245
+#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 db43ae6f61 03d4314570 a5e8ad0f17 2530950d3e 6b24078b00 1cd558e5c8
 #odd odd190-multicity 573b7c75e4 af7a641f67 7ac17b2b2e 1f0b703f9b 6e9d62e530 fdf1a3aad5 f072acea37 477a5362dd 11ba48e57d
-#odd odd191-hop a37a77ea0c
-#odd odd192-stay 6855adba57 ae323d23c9 7f984319da ac5cbbbf84
-#odd odd193-cruise db12a20c30 9a97d3e2e0 1b5763e758 1266bd23ed 2d869a3e62 d1f796681e
-#odd odd194-multicity b9fd3e78db d6ca5ad85d ee335977bf b911126eb0 6a3519c7aa f9e363ecaf
+#odd odd191-hop e6504c7f2a
+#odd odd192-stay 5bcb6ebf96 abd2028c00 b5e845d532 557ec72155
+#odd odd193-cruise eeaf4cf5ed 9a97d3e2e0 1b5763e758 1266bd23ed 341b1360bd d1f796681e
+#odd odd194-multicity b9fd3e78db d6ca5ad85d ee335977bf bf1f9e6beb 6a3519c7aa f9e363ecaf
 #odd odd195-hop 932ad155cb
-#odd odd196-stay bece2ee7cf a375a15007 81232b9514
+#odd odd196-stay bece2ee7cf 7ba2e5d7af 81232b9514
 #odd odd197-cruise 9f735b7065 72abe6f399 abf8272909 ff942a59a6 c8c58ca96b 0a259044ac ba76661868 a990c7b4fb
-#odd odd198-multicity e39f0c4390 6faa4ee741 84a261a1bc 37e90fb5dd 2851fd4f25 9baf0e9bbe
+#odd odd198-multicity 1254db4343 ebb42b82cc 84a261a1bc 37e90fb5dd 2851fd4f25 9baf0e9bbe
 #odd odd199-hop b14977484d
-#odd odd200-stay 203d74de0c 3326b117af 8ea3a9523d a4558b425a a910c246cf
-#odd odd201-cruise b889b70401 5f93b61422 5c4a153495 4db853e862 4c5ad77a3a dab344e03e 9aeba51c35 83538b1f3c e087860606
-#odd odd202-multicity 9588b436c8 1fd1966b9c 09d0bf1b23 8210662fd7 adca754f6b 915bc1e51d 618168cbad 97f605c239 664d5a4a8d 2233379e6d 3a41c5de1a
+#odd odd200-stay 203d74de0c a55e8be629 8ea3a9523d a4558b425a a910c246cf
+#odd odd201-cruise b889b70401 5f93b61422 5c4a153495 4db853e862 4c5ad77a3a dab344e03e 9aeba51c35 e2a59f2102 e087860606
+#odd odd202-multicity a73832ad20 1fd1966b9c 09d0bf1b23 8210662fd7 adca754f6b f62890b85a 618168cbad 97f605c239 664d5a4a8d 2233379e6d 3a41c5de1a
 #odd odd203-hop 9b53f59b80
 #odd odd204-stay 31fd38764a 3cf9cd9b8e 683d3b47d8 357abafe30
 #odd odd205-cruise f15ceb3d3d 99229fb4f3 e90660de2a 965f35ce0b c5b8ddcbe5 f4bd1e5592 cbef2c3a5b 257388da00
@@ -3140,94 +3136,94 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd207-hop a1bfc59fa4
 #odd odd208-stay bd4149d610 a39034fa99 286e866797
 #odd odd209-cruise 995169400b 95d783438d 996e3eeee9 7fc43292d5 1721f77c54 9d10b68ef1
-#odd odd210-multicity e4d4a648a7 8b455100cf 8644373c4c e83c9f715c ed8993a2e8 4199647ed8 e478efc842 76a297bab8
+#odd odd210-multicity e4d4a648a7 8b455100cf 8644373c4c 0ba6426578 ed8993a2e8 4199647ed8 c2b1b23de8 55b73c39ec
 #odd odd211-hop 84bd77d264
-#odd odd212-stay cf270b1d27 a176e01ac2 93bc9bfb88
+#odd odd212-stay 4cb53b5e7f a176e01ac2 93bc9bfb88
 #odd odd213-cruise 5281ef8796 601a370415 a1a25303c2 136e10bd89 c1cc06f443 68a9e4fb93
-#odd odd214-multicity 78bef477c1 846fe1d43f 09acf0af64 fccc860fe2 0deac50d2f 9b08b45593 9db36ebda6 6b4d7c6267 18f6e23a5a b6e727e228 b0411f682c df0792ce71
+#odd odd214-multicity c1f52d874f cf16f6da58 09acf0af64 b74dda7444 0deac50d2f aa47eacb19 9db36ebda6 6b4d7c6267 cff8affaeb b6e727e228 b0411f682c 77fde5438e
 #odd odd215-hop 2f45052f6e
-#odd odd216-stay 3c147e9b9f f1e3708fba d974e17029 7803729150
+#odd odd216-stay 10141a6e10 f1e3708fba b41067959e 7803729150
 #odd odd217-cruise 7e01aeee8d 74b2ccfb0a 9230639401 295c89e858
 #odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 6ee23ff520 a32a816bed 64c1ed4867 9ae8cd1c3f
 #odd odd219-hop 2fadc1e87d
-#odd odd220-stay f4760c4a9c 37376af75d 83466a8d2a 98a1ec5f60
+#odd odd220-stay f4760c4a9c bc570038fd ff20e2866f 98a1ec5f60
 #odd odd221-cruise d592d6e011 7bad84dc40 37f8949100 f2183d1f0c 918a26bda3 ac1ee709ac
-#odd odd222-multicity ad4ee8cbd7 6ed047ff6a c5a4527b64 4e2bd2ed1e 61e2046948
+#odd odd222-multicity ad4ee8cbd7 6ed047ff6a 0b36b3d365 4e2bd2ed1e 61e2046948
 #odd odd223-hop 36507eff66
-#odd odd224-stay f9c7b53c38 57ecea88fe 8ec669c06f 15ef007034
+#odd odd224-stay b4c6ab41b0 57ecea88fe 4579612029 15ef007034
 #odd odd225-cruise bc7d364a25 ab6bf87cb5 f7caa60d9f 4217144cb9 fa3db673db d01286feef dfc8800aad
-#odd odd226-multicity b2b9ec2eeb e69fc8ba4b 3f689599f1 0f7ae9e598 c820abb432 e683c0c42b aa937361d6 22f78ade23 ee16aab0b5
+#odd odd226-multicity b2b9ec2eeb 6d358bc889 3f689599f1 0f7ae9e598 c820abb432 e683c0c42b aa937361d6 22f78ade23 ee16aab0b5
 #odd odd227-hop 7bdeb54b41
-#odd odd228-stay 994b08dbb9 525bcfac82 2a696c2b61
-#odd odd229-cruise c41e5d1e70 22184c69dd 10bad6f7ac 4217144cb9 8a1f60efc0 1a37f8b0a6
+#odd odd228-stay 994b08dbb9 b38c9efebd 2a696c2b61
+#odd odd229-cruise eb3ceb789b 22184c69dd 10bad6f7ac 4217144cb9 8a1f60efc0 1a37f8b0a6
 #odd odd230-multicity a438b130db 16ffc4a4f9 dbae3821e2 ef332f31bf
 #odd odd231-hop 7e6ea597b3
 #odd odd232-stay 9e58cbcda8 648adddcab
 #odd odd233-cruise bc8dedb7f3 6f27e448ca 9622170668 c683772028 918a26bda3 3d45ff7340 73e73af61b
 #odd odd234-multicity e1cc543fe7 fc27c42792 71e37648fb 59883e7bfa
 #odd odd235-hop 420378d7c5
-#odd odd236-stay 36f1534fbf 5e91ec4483 d8d861d92d d9da1cd271
-#odd odd237-cruise feadccaa78 8e21c5b1af 82014dcb39 8eb682654a 4afb7909bc 0d0fe840fb e199658142
+#odd odd236-stay 36f1534fbf 5e91ec4483 3d519c23d4 d9da1cd271
+#odd odd237-cruise feadccaa78 8e21c5b1af 0e3d065b05 8eb682654a 4afb7909bc 0d0fe840fb e199658142
 #odd odd238-multicity 6df140730f 1a37aeb836 068d2778f0 86b223478e 65da896c0b
 #odd odd239-hop 907cea1ea9
-#odd odd240-stay 9f7391abe0 9396ef088b c469bfa7b7 4844eaaf79
+#odd odd240-stay 9f7391abe0 9396ef088b 4ce672a921 4844eaaf79
 #odd odd241-cruise e99523de4c 4c420d77f2 e445934f50 e6a5001cf5 50b11220cd 06ff3439dd e0f4141008
 #odd odd242-multicity 0e02662e25 3412fc5e57 1412bd9036 e958d3eae0 82bd0d6922 52bc7dec67 bb48e8a599
 #odd odd243-hop 6d52f5d2cf
 #odd odd244-stay 47e9170a01 54f93f3d94 96180e5eed 2d8badb47b
-#odd odd245-cruise 1f4fc080d1 75c2503e7d 111d741d9a 4217144cb9 29f4370640 e7269e64a0 6fa1255939
-#odd odd246-multicity aa0391472c 9aa6ccd805 cc3311c9d4 08e55bf22a 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 474b3029b9 494f1884b2
+#odd odd245-cruise 1f4fc080d1 75c2503e7d 111d741d9a 4217144cb9 29f4370640 e7269e64a0 b5ce1eb5db
+#odd odd246-multicity aa0391472c 9aa6ccd805 a6fe55f4da 08e55bf22a 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 474b3029b9 494f1884b2
 #odd odd247-hop 02cfee6300
 #odd odd248-stay 8e59001b3d 4a35f29f7d 9a1ebab6a8 3c67290162 f81219faf5
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 6ebb276e48 2e9a233cb1
-#odd odd250-multicity 904372347c c23fd82d96 42b2e2aa4d 10e7c46aa8 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
+#odd odd250-multicity c3d981dafb 353dd1adad 185466d756 10e7c46aa8 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
 #odd odd251-hop 0c0127fbf0
-#odd odd252-stay 94a46e51e0 a589fa7df7 d0fd66043c 70930a1ea7 87c0523e14
-#odd odd253-cruise a983fe2af7 29555b8d3a 3a3af725f8 4217144cb9 b5083886ce fbe5ca2a56 29140be5b4
-#odd odd254-multicity d4d0712bb6 b5944602f3 58efbdf2cd 79525b15a5 96ace410e1 0062c40cb4
+#odd odd252-stay 5f222c1a54 270c638a0c f96abd2334 fb33d0a74a 012e4d731d
+#odd odd253-cruise a983fe2af7 29555b8d3a 3a3af725f8 4217144cb9 b5083886ce fbe5ca2a56 0a1182cb79
+#odd odd254-multicity d4d0712bb6 b5944602f3 10c0b9c9a1 79525b15a5 96ace410e1 0062c40cb4
 #odd odd255-hop dd660b9c2f
 #odd odd256-stay 0d489b8a14 2e4ed88818
 #odd odd257-cruise 7a36fd02b3 92cb98a95e 5c6a3aa395 f2183d1f0c 0ddd42424e 03d3e4223d
-#odd odd258-multicity 118a39239e eba8947829 b6ac7c6d03 a7f61928f4 73265ec166 03d3e4223d
+#odd odd258-multicity 118a39239e eba8947829 8b7d8aea78 a7f61928f4 73265ec166 03d3e4223d
 #odd odd259-hop a4c689dc4a
 #odd odd260-stay 805c62cb44 aeb34d63f6
 #odd odd261-cruise 885b40fbd9 7a4a22e2f3 ce57b234dc 91a54a6eb4 0bc1319d3c f9c86dfcff 96f8e1f692
 #odd odd262-multicity 892889d7a8 0139b20386 adbd920d51 5dbe08c851 7d62c91f5e e9472f8868 4e199992eb a1419c3d03
 #odd odd263-hop 38959f4b9c
-#odd odd264-stay e57dabc99e 3f26160a43 48e73ee654
-#odd odd265-cruise 2fbb6c16db ceb9b7641c 938b783c38 ef6bc54dee 788f13b968 fcb7d7ecdb 691749a6d8
-#odd odd266-multicity 3ee354dd18 5afe73892a 8ce94d84e9 4300f713c4 53fd3e8c22 eb7b6daab5
-#odd odd267-hop c82e321674
+#odd odd264-stay 8b4ec651f4 88231cbd22 48e73ee654
+#odd odd265-cruise 2fbb6c16db ceb9b7641c 938b783c38 ef6bc54dee 788f13b968 fcb7d7ecdb 0d8917edfb
+#odd odd266-multicity 3421767f17 5afe73892a 8ce94d84e9 4300f713c4 53fd3e8c22 eb7b6daab5
+#odd odd267-hop 4ac2114b93
 #odd odd268-stay 82194078a2 268e9f9379 b7bd586798
-#odd odd269-cruise 6361cdd467 2501d29166 1b5763e758 eb2f6f7079 8b48d490dd a813ef9134 01f8479dfb 38f05ed495 7bb02e0e08
-#odd odd270-multicity a1a8b5fb33 f3d5733105 8ece1be59a 4e9e1c456c
+#odd odd269-cruise 6361cdd467 2501d29166 1b5763e758 eb2f6f7079 8b48d490dd a813ef9134 01f8479dfb 96f3602f48 7bb02e0e08
+#odd odd270-multicity 0f17133cea f3d5733105 8ece1be59a 4e9e1c456c
 #odd odd271-hop 12fc253e24
-#odd odd272-stay 3ce708e11c be2e00a4c6
-#odd odd273-cruise dd1d870626 ec65b38769 bf92d6a169 db61632bde 00f342c93e 786d5a3fbb
-#odd odd274-multicity de30c7bf81 9531798215 ccb633c8a8 a3554947ba aa544ac4ad c35b8cfd69 925ec2cbcf fbc76268fb b341fecc9a
+#odd odd272-stay 754dfc2b82 5111de1bd3
+#odd odd273-cruise dd1d870626 ec65b38769 bf92d6a169 64fbbf690b acfe6b05c9 786d5a3fbb
+#odd odd274-multicity de30c7bf81 9531798215 b68786fb33 a3554947ba ebb9cfc5f4 d9e3aef5df 925ec2cbcf 1974ab37c8 b341fecc9a
 #odd odd275-hop 78f2e03c21
-#odd odd276-stay 91706da664 7f3b5ca4d5 3a2b21ac78
-#odd odd277-cruise a03801189c f7fb35221b e0d2469566 973ceda283 918a26bda3 175e44ba1d bae7e4b994 589f0b4621 717ff7a4cf
-#odd odd278-multicity 7d44c19657 96da085b59 11a556938c cee2c683f0 6a4a8bbfa5 14182c5d2c ea31d0b989
+#odd odd276-stay 6c16b9f338 f5c76fcfc5 3a2b21ac78
+#odd odd277-cruise 80d1467a02 f7fb35221b e0d2469566 973ceda283 918a26bda3 175e44ba1d bae7e4b994 589f0b4621 717ff7a4cf
+#odd odd278-multicity 7d44c19657 96da085b59 11a556938c cee2c683f0 0df240a528 4ca851a60c 0dd8c76289
 #odd odd279-hop ab5e72db5a
 #odd odd280-stay 4fcc7f4a6e e899dd9258 8ffdcc5848
 #odd odd281-cruise b721d4a4d3 893aaf793f 9393707683 1ec06de0fe cdd2ccb026
-#odd odd282-multicity 37b3bde13d 4335daec87 2686b7b83d 04bf17733a 8553d577e9
+#odd odd282-multicity a190169490 9a7fbde2bd 2686b7b83d 04bf17733a 8553d577e9
 #odd odd283-hop b67747ea49
-#odd odd284-stay d960bb83fc 1edf2a1aee f99a26c0c9 862044a062 d53666343c
-#odd odd285-cruise e7e3f9ed7c 3499243db6 719762b995 84399902bd c5b8ddcbe5 9285ed9947 d2206c821f
-#odd odd286-multicity 3e3d4013c5 4b4800a536 c84d2bbbe3 446d768311 05bfc8b20e 6304cef843 7f7b8b31c4 9e3d6d235a
+#odd odd284-stay 8b3b68d1c7 1edf2a1aee f99a26c0c9 862044a062 3251055413
+#odd odd285-cruise e7e3f9ed7c 3499243db6 719762b995 84399902bd c5b8ddcbe5 9285ed9947 d88f6b08a4
+#odd odd286-multicity 56b5248aa3 f378128335 cf20007139 446d768311 05bfc8b20e dde6c3358d 7d83f8fa13 9e3d6d235a
 #odd odd287-hop e483da572d
 #odd odd288-stay f7486bf00c 7f6d9b54bb 6f02160220
 #odd odd289-cruise b1440ac9da d56c286bcf 10bad6f7ac f2183d1f0c aa2c210584 a64e7024f9 902fd01812
 #odd odd290-multicity 1e1e98fa22 b0cb25a232 c05f55d7d1 0b1eab50e0 4f101deeeb 132842b5db
 #odd odd291-hop 0972a8d938
-#odd odd292-stay eec87429f2 684df78208 f4c0b087ed fabe52fc22 76b4857aba
+#odd odd292-stay eec87429f2 8d9c4f05ad 197e6e05fc a29558aec5 0301294352
 #odd odd293-cruise ef878e0cae f923a7c8e8 aa80a6bd44 fe9d575218 1fe4af264a d1650ebdb3
-#odd odd294-multicity 4346e0c4d3 58c2e57b29 c5e50dc2d1 35576751e5 057af351b0
+#odd odd294-multicity 4346e0c4d3 58c2e57b29 bf6dcfc67a 35576751e5 057af351b0
 #odd odd295-hop c6e5a5ca09
 #odd odd296-stay 18d0e77f49 d34eec5286 f3b2a1a15f
-#odd odd297-cruise 164c8509ef 9e4865592b 15e91bcaf8 a215a45d80 24866bc90b f0eb1b5052 d8883c3e6f b58cf09b13 db37f78cf0
-#odd odd298-multicity b43b2fc4fa 4b47d965db 32706b89c6 bcdbe19cce e4e2b9d1e8 4d315446a2 38ad59d372 dce5f6641e
+#odd odd297-cruise 164c8509ef 606ec09683 15e91bcaf8 a215a45d80 24866bc90b f0eb1b5052 d8883c3e6f b58cf09b13 db37f78cf0
+#odd odd298-multicity b43b2fc4fa 4b47d965db 5d9db4ba0d bcdbe19cce fff8607ec9 86dc5996ec 65e2f10db6 af10737b6b
 #odd odd299-hop 8fdf4a3fac
 #odd odd300-stay b6fab437df 909c3ff2d3 fa0cd8995e 66a623fce7 fac2be9139

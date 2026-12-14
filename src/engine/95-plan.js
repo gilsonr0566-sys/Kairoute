@@ -173,6 +173,19 @@
   // gated(h): the bigger visit has its own opening hours this day (a gate: an excavation town, a castle).
   // walkOk(h, s): a sight on h's story walk may be seen on it this day (its own hours leave the walk's time open); a sight
   // shut then is never "seen on the walk" (Nov 24 review of the one-story-one-stop fix).
+  // The time of a visit that other stops stand inside (an area walk, a town): its own time less the time of its sights
+  // planned as stops of their own, never under half an hour; a town keeps the walk between them (townWalk), however
+  // many they are. Plus what is folded into it (a sight its story stops at keeps its own time inside the walk: at least
+  // half an hour around it). ONE rule (R-21, Dec 13): the fold, and the second try after a stop inside it was given up,
+  // each had its own sum, so a town planned with fewer of its sights got LESS time for the walk between them (Portsmouth
+  // 30 min as the app's picks, 60 as the traveler's own with the same stops). s: the pick (fullMinutes, folded, townCut);
+  // own: the stops planned inside it.
+  E.walkMinutes = (s, own) => {
+    const full = s.fullMinutes || s.minutes || 60, f = s.folded || [];
+    const left = !own.length ? full : s.townCut ? Math.min(full, s.townWalk || full) : Math.min(full, Math.max(30, Math.round((full - own.reduce((a, x) => a + (x.minutes || 30), 0)) / 5) * 5));
+    const onW = f.filter(x => x.walk).reduce((a, x) => a + (x.own || 0), 0), body = onW ? Math.max(left, Math.ceil((30 + onW) / 5) * 5) : left;
+    return body + f.reduce((a, x) => a + (x.extra || 0), 0);
+  };
   E.foldPicks = (picks, groups, gated, walkOk) => {
     const ids = new Map(picks.map(s => [String(s.id), s])), into = new Map();
     const onWalk = (h, s) => (s.onWalk || []).map(String).includes(String(h.id)) && (!walkOk || walkOk(h, s));
@@ -196,14 +209,11 @@
     const out0 = picks.filter(s => !(into.has(String(s.id)) && root(String(s.id)) !== String(s.id)));
     const out = out0.map(s => { const f = folded[String(s.id)]; if (!f) return s;
       const gone = new Set(f.map(x => x.name)), walkOf = (s.walkOf || []).filter(n => !gone.has(n));
-      // Its own time back, less only what its remaining own stops take (as the pool shortens it, never under half an hour).
-      const base = s.fullMinutes || s.minutes || 60, rest = out0.filter(x => walkOf.includes(x.name)).reduce((a, x) => a + (x.minutes || 30), 0);
-      const left = walkOf.length ? Math.min(base, Math.max(30, Math.round((base - rest) / 5) * 5)) : base;
-      // A sight the walk's story stops at (onWalk) keeps its own time inside the walk: the walk gets at least half an hour
-      // around it, as when it was a stop of its own beside the walk (the day's time is the same, told as one visit).
-      const onW = f.filter(x => x.walk).reduce((a, x) => a + x.own, 0), body = onW ? Math.max(left, Math.ceil((30 + onW) / 5) * 5) : left;
-      const t = Object.assign({}, s, { minutes: body + f.reduce((a, x) => a + x.extra, 0), folded: f });
-      if (walkOf.length) t.walkOf = walkOf; else { delete t.walkOf; delete t.fullMinutes; }
+      // Its own time back, less only what its remaining own stops take (E.walkMinutes). A sight the walk's story stops at
+      // (onWalk) keeps its own time inside the walk, as when it was a stop of its own beside the walk (the day's time is
+      // the same, told as one visit).
+      const t = Object.assign({}, s, { folded: f }); t.minutes = E.walkMinutes(t, out0.filter(x => walkOf.includes(x.name)));
+      if (walkOf.length) t.walkOf = walkOf; else { delete t.walkOf; delete t.fullMinutes; delete t.townCut; }
       return t; });
     return { picks: out, folded };
   };
@@ -290,29 +300,39 @@
     const wishDay = new Map();
     for (const i of order) for (const id of sel[i]) if (!wishDay.has(String(id))) wishDay.set(String(id), i);
     // Step 6a: a stay of several days in one place is split into areas, one per day.
-    const areaDay = new Map(), dayTrip = new Map();
+    const areaDay = new Map(), dayTrip = new Map(), dayTripAlso = new Map();
     const byCity = new Map();
     days.forEach((d, i) => { const w = wins[i]; if (!w || w.error || w.straight || !guides[d.city]) return; if (!byCity.has(d.city)) byCity.set(d.city, []); byCity.get(d.city).push(i); });
     for (const [key, idx] of [...byCity].sort((a, b) => String(a[0]).localeCompare(String(b[0])))) {
       if (idx.length < 2) continue;
       const city = guides[key], ranked = E.rank((city.sites || []).map((s, k) => Object.assign({}, s, { rank: k })), prefs, style);
       const picked = new Set(idx.flatMap(i => sel[i].map(String)));
-      const groups = E.makeGroups(ranked), sights = ranked.filter(s => !s.far && E.allowed(s, prefs, null, null) && (!groups.groupOf.has(String(s.id)) || E.ownStop(s, picked)));
+      // The place's sights as they stand with nothing picked: the stay's areas and its day out are shared out from these, so
+      // they are the same whatever the traveler ticks (R-21: one tick on one day re-plans no other day).
+      const groups = E.makeGroups(ranked), sights = ranked.filter(s => !s.far && E.allowed(s, prefs, null, null) && (!groups.groupOf.has(String(s.id)) || E.ownStop(s)));
       const byId = new Map(ranked.map(s => [String(s.id), s]));
       const farRanked = E.rank((city.farther || []).map(s => Object.assign({}, s, { far: true })), prefs, style).filter(s => E.allowed(s, prefs, null, null));
       const allById = new Map(E.rank((city.farther || []).map(s => Object.assign({}, s, { far: true })), prefs, style).concat(ranked).map(s => [String(s.id), s]));
-      // A day trip the traveler picked takes its own time (there and back, and the visit) out of that day's share.
       const stay = idx.map(i => {
         const own = sel[i].filter(id => wishDay.get(String(id)) === i).map(id => allById.get(String(id))).filter(s => s && E.fin(s.lat));
-        const away = own.filter(s => s.far).reduce((a, s) => a + (s.minutes || 60) + 2 * tr.min(wins[i].head[wins[i].head.length - 1], s), 0);
-        return { i, free: (E.fin(wins[i].sightTo) ? wins[i].sightTo : wins[i].endBy) - (wins[i].sightFrom || wins[i].start) - away, wishes: own.filter(s => !s.far), picked: own.length };
+        return { i, free: (E.fin(wins[i].sightTo) ? wins[i].sightTo : wins[i].endBy) - (wins[i].sightFrom || wins[i].start), wishes: own.filter(s => !s.far), picked: own.length };
       });
       const home = wins[idx[0]].head[wins[idx[0]].head.length - 1];
-      // The traveler already picked a day out of town on this stay: the app adds no other on its own.
-      const pickedFar = idx.some(i => sel[i].some(id => { const s = allById.get(String(id)); return s && s.far; }));
-      // Nor a day trip that is only offered (a classic day trip the sources added, rule R-37): the traveler picks those.
-      const outing = pickedFar ? null : E.pickDayTrip(stay.map(x => Object.assign({}, x, { wishes: x.picked ? [1] : [] })), sights, farRanked.filter(s => !wishDay.has(String(s.id)) && !s.offerOnly), s => tr.min(home, s), AREA_KM);
-      if (outing) { dayTrip.set(outing.day, outing.ids); outing.ids.forEach(id => areaDay.set(key + "|" + id, outing.day)); }
+      // The stay's shape, its day out of town and the area of each day in town, is worked out with nothing picked, so it
+      // is the same whatever the traveler ticks: a pick changes its own day, and another day only by the sight it takes
+      // from it (R-21, Dec 13). The day out used to go to the longest day WITHOUT picks, weighed against the picks of the
+      // rest: taking over the app's own list on a long arrival day moved the trade to a short day, where a day out now
+      // won, and two other days were planned again (odd trips, a four-day stay in a capital). Nor is it dropped because the
+      // traveler picked another trip out of town: it was on the plan they saw when they picked theirs, and its day says so.
+      // Never a day trip that is only offered (a classic day trip the sources added, rule R-37): the traveler picks those.
+      const outing = E.pickDayTrip(stay.map(x => ({ i: x.i, free: x.free, wishes: [] })), sights, farRanked.filter(s => !s.offerOnly), s => tr.min(home, s), AREA_KM);
+      if (outing) {
+        outing.ids.forEach(id => areaDay.set(key + "|" + id, outing.day));
+        // The app plans it on its day while none of its sights is picked for another day (that day is the trip there then).
+        if (!outing.ids.some(id => wishDay.has(id) && wishDay.get(id) !== outing.day)) { dayTrip.set(outing.day, outing.ids);
+          const also = idx.find(i => i !== outing.day && sel[i].some(id => { const s = allById.get(String(id)); return s && s.far && wishDay.get(String(id)) === i; }));
+          if (also != null) dayTripAlso.set(outing.day, also); }
+      }
       const split = E.splitAreas(stay.filter(x => !outing || x.i !== outing.day), sights);
       split.forEach((v, k) => areaDay.set(key + "|" + k, v));
       // A sight with its own tour inside an area goes on the day that area is walked: one walk, not two trips.
@@ -378,7 +398,7 @@
       const skipped = new Set((d.skipBonus || []).map(String));
       const pool = ranked.filter(s => E.allowed(s, prefs, siteDay(s.id), win) && !folded(s) && !(win.hard && E.waterOnly(s) && !picked.has(String(s.id))) && !(skipped.has(String(s.id)) && !picked.has(String(s.id))))
         .map(s => { const inTown = s.townWalk ? [...picked].map(id => byIdR.get(id)).filter(m => m && String(m.town) === String(s.id)) : [];
-          if (inTown.length && s.townWalk < (s.minutes || 60)) return Object.assign({}, s, { minutes: s.townWalk, walkOf: inTown.map(m => m.name), fullMinutes: s.minutes || 60 });
+          if (inTown.length && s.townWalk < (s.minutes || 60)) return Object.assign({}, s, { minutes: s.townWalk, walkOf: inTown.map(m => m.name), fullMinutes: s.minutes || 60, townCut: true });
           const o = own(s); if (!o.length) return s; const left = Math.max(30, Math.round(((s.minutes || 60) - o.reduce((a, m) => a + (m.minutes || 30), 0)) / 5) * 5);
           return left < (s.minutes || 60) ? Object.assign({}, s, { minutes: left, walkOf: o.map(m => m.name), fullMinutes: s.minutes || 60 }) : s; });
       const explain = [], wishes = []; let unknownPicks = 0;
@@ -425,7 +445,10 @@
         if (tripIds) {
           picks = tripIds.map(id => pool.find(s => String(s.id) === id)).filter(Boolean);
           const place = picks.find(s => !s.town) || picks[0];
-          if (picks.length) explain.push("A day trip to " + (place.townName || place.name) + ": the main sights of " + String(city.name || "this place").split(",")[0] + " fit on your other days.");
+          // (With a trip out of town the traveler picked on another day of the stay, the other days hold less of the
+          // town: no promise that its main sights fit there, and the way to take this day back, said plainly.)
+          const town = String(city.name || "this place").split(",")[0], also = dayTripAlso.get(i);
+          if (picks.length) explain.push("A day trip to " + (place.townName || place.name) + (also != null ? ". You picked a trip out of town on " + dayWord(also) + " too: untick " + (place.townName || place.name) + " on this day if you'd rather spend it in " + town + "." : ": the main sights of " + town + " fit on your other days."));
         }
         if (!d.own && (!picks || !picks.length)) picks = wishes.length ? wishes : autoPicks(pool, win, ctx);
         // A day with a set list of stops (a group day: the stops the group's owner has, d.only, in their order, d.order) is
@@ -446,7 +469,7 @@
       // as a day trip nobody ticked: only the traveler's own picks shortened it).
       if (!again) picks = picks.map(s => { if (!s.townWalk || s.walkOf || !(s.townWalk < (s.minutes || 60))) return s;
         const inTown = picks.filter(m => m !== s && m.town != null && String(m.town) === String(s.id));
-        return inTown.length ? Object.assign({}, s, { minutes: s.townWalk, walkOf: inTown.map(m => m.name), fullMinutes: s.minutes || 60 }) : s; });
+        return inTown.length ? Object.assign({}, s, { minutes: s.townWalk, walkOf: inTown.map(m => m.name), fullMinutes: s.minutes || 60, townCut: true }) : s; });
       // Picks inside or right beside a bigger picked visit are part of it (E.foldPicks); never added again as fillers.
       let foldedIds = new Set();
       // A sight on a story walk (R-16, one story one stop) is folded in only when its own hours leave the whole walk open
@@ -466,16 +489,45 @@
       // A walk shortened for sights inside it that are stops of their own gets its time back when those stops don't make the
       // day (Nov 24 review: "La Rambla gets 30 min, the walk between Plaça de Catalunya and Plaça Reial, which are stops of
       // their own" on a day with neither planned). Planned once more with the walk's time put back; never untrue words.
-      if (fit.kept.some(s => s.walkOf && s.walkOf.some(n => !fit.kept.some(k => k.name === n)))) {
-        const back = picks.map(s => { if (!s.walkOf) return s; const k = fit.kept.find(x => String(x.id) === String(s.id)); if (!k) return s;
-          const walkOf = s.walkOf.filter(n => fit.kept.some(x => x.name === n)), full = s.fullMinutes || s.minutes || 60;
-          const rest = fit.kept.filter(x => walkOf.includes(x.name)).reduce((a, x) => a + (x.minutes || 30), 0), left = walkOf.length ? Math.min(full, Math.max(30, Math.round((full - rest) / 5) * 5)) : full;
-          const t = Object.assign({}, s, { minutes: left + (s.folded || []).reduce((a, x) => a + (x.extra || 0), 0) }); if (walkOf.length) t.walkOf = walkOf; else { delete t.walkOf; delete t.fullMinutes; } return t; })
-          ; // every pick goes in again (one left out is then said left out, as on the first try)
-        const dropped = picks.filter(s => s.walkOf && fit.kept.some(x => String(x.id) === String(s.id))).flatMap(s => s.walkOf.filter(n => !fit.kept.some(k => k.name === n)).map(n => [n, s.name]));
-        const again2 = fitOf(back); if (again2.kept.filter(x => !x.filled).length >= fit.kept.filter(x => !x.filled).length) { fit = again2;
-          dropped.filter(([n, w]) => !fit.kept.some(k => k.name === n) && fit.kept.some(k => k.name === w)).forEach(([n, w]) => { const line = n + " is part of the " + w + " walk: seen on that visit, not a stop of its own today.";
-            if (!explain.includes(line)) explain.push(line); }); } }
+      // The second try is the stops the first kept and nothing else: the sights given up inside a walk that stays are seen
+      // on that walk, and a stop given up for time has no more room beside a longer walk. It stands only when it keeps every
+      // stop the first kept. (R-21, Dec 13: with every pick put in again, the try kept one stop of three on a short morning
+      // in port and was thrown away, so the walk stayed 15 minutes short beside a 19-minute wait at the next door; on
+      // another day it stood with a castle swapped for the clock the walk passes, the walk at its full time beside it. The
+      // same picks as the traveler's own list planned a different day each time.) A town's walk between its sights is the
+      // same however many of them are stops, so only a town left with none is tried.
+      const walkGone = f => f.kept.some(s => s.walkOf && (s.townCut ? !s.walkOf.some(n => f.kept.some(k => k.name === n)) : s.walkOf.some(n => !f.kept.some(k => k.name === n))));
+      for (let tries = 0, from = picks, carried = []; tries < 2 && walkGone(fit); tries++) {
+        const kept = n => fit.kept.some(k => k.name === n), keptIds = new Set(fit.kept.map(x => String(x.id))), walkKept = s => s.walkOf && keptIds.has(String(s.id));
+        const gone = new Map(); from.filter(s => walkKept(s) && !s.townCut).forEach(s => s.walkOf.filter(n => !kept(n)).forEach(n => gone.set(n, s.name)));
+        const back = from.filter(s => keptIds.has(String(s.id))).map(s => { if (!s.walkOf) return s;
+          const walkOf = s.walkOf.filter(kept), t = Object.assign({}, s); t.minutes = E.walkMinutes(s, fit.kept.filter(x => walkOf.includes(x.name)));
+          if (walkOf.length) t.walkOf = walkOf; else { delete t.walkOf; delete t.fullMinutes; delete t.townCut; } return t; });
+        const again2 = fitOf(back), has = new Set(again2.kept.map(x => String(x.id)));
+        if (!fit.kept.filter(x => !x.filled).every(x => has.has(String(x.id)))) break;
+        // Every stop given up is still said. One given up for time: its reason with this plan's own minutes, when the plan is
+        // the same with it asked for again; else, and for a sight the walk now passes, what it needs beside the stops of
+        // this plan (E.needsBeside): never the first try's minutes, which were counted beside the shorter walk, and never
+        // a reason with no numbers (reason-numbers-check, Dec 13: 27 days said a bare "didn't fit in the time"). One
+        // that fits beside this plan after all is said to fit, and offered.
+        const left = from.filter(s => !keptIds.has(String(s.id)) && !gone.has(s.name)), isLeft = x => left.some(s => String(s.id) === String(x.id));
+        const same = (f, g) => f.kept.map(x => x.id + ":" + x.minutes).join() === g.kept.map(x => x.id + ":" + x.minutes).join();
+        const again3 = left.length ? fitOf(back.concat(left)) : null;
+        const mine = x => !!x.wish && !(x.stop && x.stop.guideWish); // the traveler's own pick
+        const beside = x => { if (x.why !== "didn't fit in the time") return Object.assign({}, x, { needs: null, fitsNow: false });
+          const b = E.needsBeside(win, again2.kept, x.stop, ctx); return Object.assign({}, x, { needs: b.say + (b.fits ? ": add it if you'd like" : ""), fitsNow: !!b.fits }); };
+        const said = (again3 && same(again3, again2) ? again3.dropped.filter(isLeft) : fit.dropped.filter(isLeft).map(beside))
+          .concat(fit.dropped.filter(x => gone.has(x.name)).map(beside), carried.map(beside));
+        // A pick of the traveler's that would fit beside this plan is never told to be added: the plan before it stands,
+        // where its reason is counted. (Only their own picks: the app's own choice of stops must not depend on what it
+        // left out, or the same stops as the traveler's list would plan another day, R-21.)
+        if (said.some(x => x.fitsNow && mine(x) && !has.has(String(x.id)))) break;
+        again2.dropped = again2.dropped.concat(said.filter((x, k) => !has.has(String(x.id)) && !again2.dropped.some(y => String(y.id) === String(x.id)) && said.findIndex(y => String(y.id) === String(x.id)) === k));
+        carried = again2.dropped.filter(x => gone.has(x.name));
+        fit = again2; from = back.concat(left);
+        gone.forEach((w, n) => { if (fit.kept.some(k => k.name === n) || !fit.kept.some(k => k.name === w)) return; const line = n + " is part of the " + w + " walk: seen on that visit, not a stop of its own today.";
+          if (!explain.includes(line)) explain.push(line); });
+      }
       fit.kept.forEach(s => { if (s.filled) autoIds.add(String(s.id)); });
       // A place shortened because its own sights are stops of their own says so (Fable review #12: never shortened silently).
       const mine = names => names.every(n => wishes.some(w => w.name === n && !w.guideWish));
@@ -501,8 +553,11 @@
       const ways = {};
       // Ways to fit one back in are worked out for the first 5 (each is the day planned again many times over); the rest say why.
       let waysN = 0;
-      if (!again) fit.dropped.forEach(x => { if (!x.wish && !x.wanted) return;
-        const w = x.why === "didn't fit in the time" && waysN++ < 5 ? E.waysToFit(win, fit.kept, x.stop, ctx) : [];
+      if (!again) fit.dropped.forEach(x => {
+        // R-52: a sight the app left out so the traveler doesn't wait at its door is said, whoever picked it (never a silent choice).
+        if (x.idle && !x.wish && !x.wanted) { explain.push(x.name + " " + x.why + "."); return; }
+        if (!x.wish && !x.wanted) return;
+        const w = x.why === "didn't fit in the time" && !x.fitsNow && waysN++ < 5 ? E.waysToFit(win, fit.kept, x.stop, ctx) : [];
         if (w.length) ways[x.id] = w;
         explain.push((d.wantsOnly ? "Not planned today: " : "") + x.name + " " + (x.needs && x.why === "didn't fit in the time" ? x.needs : x.why) + (w.length ? ". To fit it in: " + E.listWords(w.map(o => o.say), "or") : "") + "."); });
       fit.kept.forEach(s => { if (s.trimmed && !(again && again.kept.some(k => k.trimmed && String(k.id) === String(s.id)))) explain.push("A shorter visit to " + s.name + " (" + dur(s.minutes) + " instead of " + dur(s.trimmed) + ") so the rest of the day fits."); });
@@ -584,7 +639,11 @@
           ? "Leave " + String(its[lastK].name || "your last stop").split(",")[0] + " by " + E.clock(plan.leaveAt.last) + ", collect your bags at " + E.clock(plan.leaveAt.bags) + ", and leave for " + word + " by " + E.clock(t) + "."
           : (plan.leaveAt.bags != null ? "Collect your bags at " + E.clock(plan.leaveAt.bags) + " and leave" : "Leave") + " for " + word + " by " + E.clock(t) + "."); }
       // Twenty minutes or more of nothing before a meal is named as free time, never a silent jump in the clock (Fable review #10).
-      plan.items.filter(x => x.t === "meal" && x.freeBefore > 20).forEach(x => explain.push("Free time: about " + x.freeBefore + " min before " + String(x.meal || "lunch").toLowerCase() + " at " + E.clock(x.at) + ". Linger where you are or look around nearby."));
+      plan.items.filter(x => x.t === "meal" && x.freeBefore >= E.IDLE_MIN).forEach(x => explain.push("Free time: about " + x.freeBefore + " min before " + String(x.meal || "lunch").toLowerCase() + " at " + E.clock(x.at) + ". Linger where you are or look around nearby."));
+      // ...and before a stop that isn't open yet (R-52, never a silent gap: Dec 12 guide read, a day that jumped from 1:57 pm
+      // to a museum opening at 4:00 pm with nothing said). The first stop's wait is a later start, said above.
+      plan.items.forEach((x, k) => { if (x.t !== "stop" || !(x.wait >= E.IDLE_MIN) || !plan.items.slice(0, k).some(y => y.t === "stop" || y.t === "meal" || y.t === "fixed")) return;
+        explain.push("Free time: about " + dur(x.wait) + " before " + String(x.name).split(",")[0] + " opens at " + E.clock(x.at) + ". Linger where you are or look around nearby."); });
       // Lunch the traveler put after a stop that isn't there: said, never moved without a word (Nov 20: the extra time for
       // the way back can leave no room where it was put).
       { const at = d.mealAt && d.mealAt.Lunch != null ? String(d.mealAt.Lunch) : null, li = plan.items.findIndex(x => x.t === "meal" && x.meal === "Lunch");
@@ -647,6 +706,8 @@
     // A day marked alone (the Sights list asking whether one sight fits) is the only day planned: the other days still
     // count for which picks move where, but their plans are not made.
     const only = days.findIndex(d => d.alone), skip = i => only >= 0 && i !== only;
+    // The places to eat the days not planned hold on their plans as shown (heldEats) stay theirs, as when every day is planned.
+    if (only >= 0) days.forEach((d, i) => { if (i !== only) (d.heldEats || []).forEach(n => ledger.claimEat(E.eatKey(n), i, "held")); });
     for (const i of order) { if (skip(i)) { done[i] = { plan: null, sightIds: [], eatIds: [], kept: [] }; continue; } done[i] = planDay(i, null); out[i] = done[i].plan; }
     // Second pass: a day with spare time takes sights no day used (an area's leftovers, a later day's surplus).
     for (const i of order) {
