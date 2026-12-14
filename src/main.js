@@ -7741,9 +7741,9 @@ function dirLink(from, to, leg) { return rideMapsUrl(leg, from, to); }
 // Kairoute's plan, ride times and leave-by never depend on it: they are worked out here, with their safe margins (Rule #2).
 const MAPS_MODE = { walk: "walking", car: "driving", taxi: "driving" };
 function rideMapsUrl(leg, from, to) {
-  const ok = p => p && KEngine.fin(+p.lat) && KEngine.fin(+p.lng) && !(+p.lat === 0 && +p.lng === 0), a = leg && ok(leg.from) ? leg.from : from, b = leg && ok(leg.to) ? leg.to : to;
+  const ok = p => p && KEngine.fin(p.lat) && KEngine.fin(p.lng) && !(p.lat === 0 && p.lng === 0), a = leg && ok(leg.from) ? leg.from : from, b = leg && ok(leg.to) ? leg.to : to;
   if (!ok(a) || !ok(b)) return "";
-  const ll = p => (+p.lat).toFixed(5) + "," + (+p.lng).toFixed(5); if (ll(a) === ll(b)) return "";
+  const ll = p => p.lat.toFixed(5) + "," + p.lng.toFixed(5); if (ll(a) === ll(b)) return "";
   return `https://www.google.com/maps/dir/?api=1&origin=${ll(a)}&destination=${ll(b)}&travelmode=${MAPS_MODE[legKind(leg)] || "transit"}`;
 }
 const MAPS_WORD = { walk: "Walking route in Google Maps", car: "Route and traffic in Google Maps" };
