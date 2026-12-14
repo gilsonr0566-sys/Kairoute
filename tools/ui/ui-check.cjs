@@ -26,8 +26,8 @@ async function go(p, view, i) { await p.evaluate(([v, i]) => { if (i != null) wi
 // What the page says, as the traveler reads it.
 const pageText = p => p.evaluate(() => (document.querySelector('#view') || document.body).innerText);
 // The page's sentences without its buttons and fold titles: a "Change lunch" or "more" under each item is a control,
-// not information said twice.
-const proseText = p => p.evaluate(() => { const st = document.createElement('style'); st.textContent = '#view button, #view summary, #view a.btn, #view .ridechips, #view .tag, #view .badge { display: none !important; }'; document.head.appendChild(st); const t = (document.querySelector('#view') || document.body).innerText; st.remove(); return t; });
+// not information said twice; so is each ride's "in Google Maps" link (R-53).
+const proseText = p => p.evaluate(() => { const st = document.createElement('style'); st.textContent = '#view button, #view summary, #view a.btn, #view a.mapsgo, #view .ridechips, #view .tag, #view .badge { display: none !important; }'; document.head.appendChild(st); const t = (document.querySelector('#view') || document.body).innerText; st.remove(); return t; });
 // No screen claims certainty about getting back (Richard, Nov 20: liability, option 1). Kairoute's times are padded
 // estimates; the official time is the ship's, the airline's or the railway's.
 const CERTAIN = /guarantee|\b(we|kairoute) (promise|ensure)s?\b|you('ll| will) (never|not) miss|never (be late|miss (the|your))|always (be )?(on time|back in time)|(certain|sure) to make it|can't miss (the|your) (ship|train|flight)|I('ll| will) (have|get) you back|so you're back aboard/i; // the tour's own voice too (Nov 22 first-timer check)

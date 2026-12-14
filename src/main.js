@@ -7463,7 +7463,7 @@ function renderPlan(d) {
     if (it.type === "start") return `<div class="${cls}">${tcell(it)}<div class="rail"><div class="dot start">S</div></div><div class="what"><div class="nm">${esc(it.label)}</div>${planNote(it.place.note, plan) ? `<div class="sub">${esc(planNote(it.place.note, plan))}</div>` : ""}${plan.w.notes.map(t => planNote(t, plan)).filter(Boolean).map(t => `<div class="sub">${esc(t)}</div>`).join("")}</div></div>`;
     if (it.type === "travel") {
       const m = it.leg.mode, k = legKind(it.leg), freeHere = !freeShown && freeCard && idx === freeAt ? (freeShown = true, freeCard) : ""; // before the first of the rides back (to the pier, then the boat)
-      return freeHere + mealFree(idx + 1, it) + stopFree(idx + 1, it) + `<div class="tl leg ${m} k-${k}${it.leg.choices ? " ridecho" : ""}" data-kind="${k}"><div class="time"></div><div class="rail"></div><div class="what">${legIcon(k)}<span>${it.leg.km < 0.1 ? "Next door" : `<b>${esc(it.leg.how)}</b> · ${dur(it.leg.min)} · ${distTxt(it.leg.km)}`}${rideDetail(it.leg, it.time, plan.w && plan.w.endBy)}</span></div></div>`;
+      return freeHere + mealFree(idx + 1, it) + stopFree(idx + 1, it) + `<div class="tl leg ${m} k-${k}${it.leg.choices ? " ridecho" : ""}" data-kind="${k}"><div class="time"></div><div class="rail"></div><div class="what">${legIcon(k)}<span>${it.leg.km < 0.1 ? "Next door" : `<b>${esc(it.leg.how)}</b> · ${dur(it.leg.min)} · ${distTxt(it.leg.km)}`}${rideDetail(it.leg, it.time, plan.w && plan.w.endBy)}${it.leg.km < 0.1 ? "" : mapsGo(it.leg, pv && pv.place, nx && nx.place)}</span></div></div>`;
     }
     if (it.type === "fixed") return (!freeShown && freeCard && idx === freeAt ? (freeShown = true, freeCard) : "") + `<div class="${cls}">${tcell(it)}<div class="rail"><div class="dot fixed">H</div></div><div class="what">${it.free ? `<div class="nm">Free time until ${fmt(it.time + it.free)}</div><div class="sub">Breakfast, coffee or a last walk nearby. Then ${esc(it.place.name.replace(/^C/, "c"))} (${dur(it.bags)}).</div>` : `<div class="nm">${esc(it.place.name)}</div><div class="sub">${dur(it.place.minutes)}</div>`}</div></div>`;
     if (it.type === "meal") {
@@ -7734,10 +7734,21 @@ function walkText(st, next2) {
   if (next2 && next2.type === "stop" && next2.place.along) t += `\n\nOn the way, keep an eye out for ${next2.place.name}.`;
   return t;
 }
-function dirLink(from, to, leg) {
-  const ll = p => p.lat.toFixed(5) + "," + p.lng.toFixed(5);
-  return `https://www.google.com/maps/dir/?api=1&origin=${ll(from)}&destination=${ll(to)}&travelmode=${leg && leg.mode === "walk" ? "walking" : "transit"}`;
+function dirLink(from, to, leg) { return rideMapsUrl(leg, from, to); }
+// R-53 (Richard, Dec 14: "1", the hand-off to the traveler's own maps): every ride on a plan opens, in one tap, the same
+// ride in the traveler's Google Maps, from the ride's own two ends and by its own kind (a walk on foot, a taxi by road,
+// a train, metro, tram, bus or boat by public transport), where the live departures are shown at no cost to Kairoute.
+// Kairoute's plan, ride times and leave-by never depend on it: they are worked out here, with their safe margins (Rule #2).
+const MAPS_MODE = { walk: "walking", car: "driving", taxi: "driving" };
+function rideMapsUrl(leg, from, to) {
+  const ok = p => p && KEngine.fin(+p.lat) && KEngine.fin(+p.lng) && !(+p.lat === 0 && +p.lng === 0), a = leg && ok(leg.from) ? leg.from : from, b = leg && ok(leg.to) ? leg.to : to;
+  if (!ok(a) || !ok(b)) return "";
+  const ll = p => (+p.lat).toFixed(5) + "," + (+p.lng).toFixed(5); if (ll(a) === ll(b)) return "";
+  return `https://www.google.com/maps/dir/?api=1&origin=${ll(a)}&destination=${ll(b)}&travelmode=${MAPS_MODE[legKind(leg)] || "transit"}`;
 }
+const MAPS_WORD = { walk: "Walking route in Google Maps", car: "Route and traffic in Google Maps" };
+function mapsGo(leg, from, to) { const u = rideMapsUrl(leg, from, to); if (!u) return ""; const k = legKind(leg);
+  return `<span class="sub ridesub ridemaps"><a class="mapsgo" data-kind="${k}" href="${esc(u)}" target="_blank" rel="noopener">${MAPS_WORD[k] || "Departure times in Google Maps"}</a></span>`; }
 // One map key, built from the rides really on today's map, shared by the Day plan and the Tour (outside review, Nov 20:
 // the Tour's own key drew "Taxi or transit" in one colour while its map used the Day plan's colours).
 function legendHTML(plan) {
@@ -7784,7 +7795,7 @@ function renderTour(d) {
       ${nxt && nxt.type === "stop" && nxt.place.along ? `<div class="banner">On the way: <b>${esc(nxt.place.name)}</b>. ${esc(nxt.place.lookFor[0] || "")}</div>` : ""}
       <div class="audio"><button class="btn ghost" data-play="walk:${T.i}" data-label="▶ Hear what's next">▶ Hear what's next</button><span class="state" aria-live="polite"></span></div>
       <div class="actions tourmain">
-        ${prev && prev.place && KEngine.fin(prev.place.lat) && KEngine.fin(prev.place.lng) && st.place && KEngine.fin(st.place.lat) && KEngine.fin(st.place.lng) ? `<a class="btn ghost" href="${dirLink(prev.place, st.place, st.leg)}" target="_blank" rel="noopener">Directions</a>` : ""}
+        ${prev && prev.place && KEngine.fin(prev.place.lat) && KEngine.fin(prev.place.lng) && st.place && KEngine.fin(st.place.lat) && KEngine.fin(st.place.lng) && dirLink(prev.place, st.place, st.leg) ? `<a class="btn ghost" href="${esc(dirLink(prev.place, st.place, st.leg))}" target="_blank" rel="noopener">Directions</a>` : ""}
         <button class="btn bigbtn" data-act="tourhere">I'm here</button>
       </div></div>`;
   } else if (st.type === "start") {

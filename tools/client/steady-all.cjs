@@ -24,7 +24,7 @@
 //
 // Data sources: built-in places, places from sources, helper answers (refused or hanging), no internet. No AI, no spend.
 // Usage: node tools/client/steady-all.cjs [beta2-site/index.html]   TRIPS=g01,g04 (name prefixes)  SIZES=phone,tablet
-// Exit 1 on any failure. PLANT=redraw|settle|wait|pinbox|ridesaid plants a known defect in the page to prove the check fires.
+// Exit 1 on any failure. PLANT=redraw|settle|wait|pinbox|ridesaid|mapsgone|mapsmode plants a known defect in the page to prove the check fires.
 const { chromium } = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
 const ROOT = path.join(__dirname, '..', '..'), FILE = path.resolve(process.argv[2] || path.join(ROOT, 'beta2-site', 'index.html'));
 const CORPUS = process.env.CORPUS || path.join(ROOT, 'tools', 'beta2', 'corpus');
@@ -61,6 +61,8 @@ const PROBE = ([seed, plant]) => {
     if (plant === 'clockflip') window.__kairoutePlant = 'clockflip'; /* the app's own plant switch: each countdown tick writes a 24-hour time that the clock setting then rewrites (Dec 11 gate: Choose sights never settled) */
     if (plant === 'pinbox') window.__kairoutePlant = 'pinbox'; /* the app's own plant switch: the pinned countdown keeps its height but not its width (the Nov 24 bug) */
     if (plant === 'redraw') { const v = document.getElementById('view'); new MutationObserver(() => { if (!window.__pl) { window.__pl = 1; v.style.paddingTop = '57px'; requestAnimationFrame(() => requestAnimationFrame(() => { v.style.paddingTop = ''; window.__pl = 0; })); } }).observe(v, { attributes: true, attributeFilter: ['class'] }); } /* the Nov 23 tablet bug: each redraw reset the view's classes and the screen dropped for a frame */
+    if (plant === 'mapsgone') new MutationObserver(() => document.querySelectorAll('#view .tl.leg[data-kind="car"] a.mapsgo').forEach(e => e.remove())).observe(document.body, { subtree: true, childList: true }); /* a ride kind with no hand-off */
+    if (plant === 'mapsmode') new MutationObserver(() => document.querySelectorAll('#view .tl.leg:not([data-kind="walk"]):not([data-kind="car"]) a.mapsgo').forEach(e => { if (/travelmode=transit/.test(e.href)) e.href = e.href.replace('travelmode=transit', 'travelmode=driving'); })).observe(document.body, { subtree: true, childList: true }); /* a train or boat handed off as a drive */
     if (plant === 'ridesaid') new MutationObserver(() => document.querySelectorAll('#view .ridewait').forEach(e => e.remove())).observe(document.body, { subtree: true, childList: true }); /* the waiting line dropped (the Nov 27 bug) */
     if (plant === 'settle') { let k = 0; const id = setInterval(() => { const v = document.querySelector('#view .dayhead, #view h2'); if (v) v.setAttribute('data-tick', String(k++)); if (k > 40) clearInterval(id); }, 150); }
     if (plant === 'wait') { const v = document.getElementById('view'); new MutationObserver(() => { const c = document.querySelector('#view details .card, #view details > :not(summary), #view .card'); if (c && !c.querySelector('.planted')) c.insertAdjacentHTML('beforeend', '<p class="ai-note planted"><span class="spinner"></span> Looking that up…</p>'); }).observe(v, { childList: true }); }
@@ -159,6 +161,27 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
           // A ride that offers a line may say more ways may come, never that it is planned by road.
           rs.filter(r => r.said && !r.road && /planned by road/.test(r.what)).slice(0, 2).forEach(r => fail('RIDE-SAID', where, `a ride that offers a line says it is planned by road: "${r.what}"`));
         }
+        // MAPS-HANDOFF (R-53, Richard Dec 14): every ride on every Day plan of the trip hands off to the traveler's own Google
+        // Maps in one tap: a link from the ride's two ends (never one place to itself) by the ride's own kind (a walk on foot, a
+        // taxi by road, any train, metro, tram, bus or boat by public transport). The plan's own times stay the app's.
+        if (net === 'refused' && size === PICK[0]) for (const d of days) {
+          const where = `${tag} plan day ${d.i + 1}`;
+          const ms = await p.evaluate(async i => { window.__kairouteGo('plan', i); await new Promise(r => setTimeout(r, 150));
+            const want = k => k === 'walk' ? 'walking' : k === 'car' || k === 'taxi' ? 'driving' : 'transit';
+            return [...document.querySelectorAll('#view .tl.leg')].filter(e => !/^\s*Next door/.test((e.querySelector('.what > span') || e).textContent)).map(e => {
+              const k = e.dataset.kind, a = e.querySelector('a.mapsgo'), what = ((e.querySelector('.what b') || e).textContent || '').slice(0, 40);
+              if (!a) return { k, what, why: 'no Google Maps link' };
+              let u; try { u = new URL(a.href); } catch (x) { return { k, what, why: 'a link that is not a web address' }; }
+              const q = u.searchParams, ll = /^-?\d+\.\d+,-?\d+\.\d+$/;
+              if (u.hostname !== 'www.google.com' || u.pathname !== '/maps/dir/' || q.get('api') !== '1') return { k, what, why: 'a link that is not a Google Maps route: ' + a.href.slice(0, 60) };
+              if (!ll.test(q.get('origin') || '') || !ll.test(q.get('destination') || '')) return { k, what, why: 'a route with no exact start or end' };
+              if (q.get('origin') === q.get('destination')) return { k, what, why: 'a route from a place to itself' };
+              if (q.get('travelmode') !== want(k)) return { k, what, why: `a ${k} ride opened as "${q.get('travelmode')}" (should be "${want(k)}")` };
+              if (a.target !== '_blank') return { k, what, why: 'the link replaces the app instead of opening Maps beside it' };
+              return { k, ok: true }; }); }, d.i).catch(e => [{ what: '', why: 'could not read the day: ' + e.message.slice(0, 60) }]);
+          counts.maps = (counts.maps || 0) + ms.filter(m => m.ok).length;
+          ms.filter(m => !m.ok).slice(0, 2).forEach(m => fail('MAPS-HANDOFF', where, `a ride (${m.k || '?'}: "${m.what}") has ${m.why}`));
+        }
         // RESUME-LEFT: on the day Continue opens, start the tour and close the app: reopening goes back into the tour (the
         // control: the check can see a tour). Then Exit tour and reopen: the Day plan, never the tour the traveler left.
         if (net === 'refused' && size === PICK[0] && shore.length) {
@@ -190,15 +213,16 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
   for (let k = fails.length - 1; k >= 0; k--) { const x = fails[k], w = W.find(w => w.rule === x.rule && !NEVER.has(w.rule) && w.until >= today && w.until <= week && (!w.where || new RegExp(w.where).test(x.where || '')));
     if (w) { fails.splice(k, 1); console.log(`WARN ${x.rule} 1 (known: ${w.owner} until ${w.until}) [${x.where}] ${x.why}`); } }
   const by = {}; fails.forEach(x => { by[x.rule] = (by[x.rule] || 0) + 1; });
-  console.log(`\nSteady screens: ${counts.trips} trips, ${counts.screens} screens opened, ${counts.redraws} redraws, ${counts.hung} screens with hanging services, ${counts.rides || 0} long rides checked for their waiting line, ${counts.resumes} tours reopened, ${counts.scrolled || 0} screens scrolled (${counts.pins || 0} with something pinning)`);
+  console.log(`\nSteady screens: ${counts.trips} trips, ${counts.screens} screens opened, ${counts.redraws} redraws, ${counts.hung} screens with hanging services, ${counts.rides || 0} long rides checked for their waiting line, ${counts.maps || 0} rides handed off to Google Maps, ${counts.resumes} tours reopened, ${counts.scrolled || 0} screens scrolled (${counts.pins || 0} with something pinning)`);
   if (counts.trips && !counts.pins && PICK.includes('phone')) { fails.push({ rule: 'NOT TESTED' }); console.log('FAIL NOT TESTED [PIN-STEADY] no screen pinned anything while scrolling at phone size'); by['NOT TESTED'] = (by['NOT TESTED'] || 0) + 1; }
+  if (counts.trips && !counts.maps) { fails.push({ rule: 'NOT TESTED' }); console.log('FAIL NOT TESTED [MAPS-HANDOFF] no ride on any Day plan was checked for its Google Maps hand-off'); by['NOT TESTED'] = (by['NOT TESTED'] || 0) + 1; }
   if (counts.trips && !counts.resumes) { fails.push({ rule: 'NOT TESTED' }); console.log('FAIL NOT TESTED [RESUME-LEFT] no trip could start and exit a tour'); by['NOT TESTED'] = (by['NOT TESTED'] || 0) + 1; }
   for (const [k, n] of Object.entries(by)) console.log(`FAIL ${k} ${n}`);
   // Proof, every run: each planted defect (a way this class has gone wrong before) must be caught by its rule.
   if (!PLANT && !process.env.NO_PROOF && !/^[1-9]\d*\//.test(process.env.PART || '')) { // the proof runs once, in part 0 of a split run
     const { spawnSync } = require('child_process');
-    for (const [plant, rule] of [['redraw', 'STEADY-REDRAW'], ['settle', 'SETTLES'], ['wait', 'WAIT-ENDS'], ['pinbox', 'PIN-STEADY'], ['clockflip', 'SETTLES'], ['ridesaid', 'RIDE-SAID']]) {
-      const r = spawnSync(process.execPath, [__filename, FILE], { env: Object.assign({}, process.env, { PLANT: plant, TRIPS: plant === 'pinbox' || plant === 'clockflip' ? 'example' : 'g01', SIZES: 'phone', NO_PROOF: '1', PART: '' }), encoding: 'utf8', timeout: 900000 });
+    for (const [plant, rule] of [['redraw', 'STEADY-REDRAW'], ['settle', 'SETTLES'], ['wait', 'WAIT-ENDS'], ['pinbox', 'PIN-STEADY'], ['clockflip', 'SETTLES'], ['ridesaid', 'RIDE-SAID'], ['mapsgone', 'MAPS-HANDOFF'], ['mapsmode', 'MAPS-HANDOFF']]) {
+      const r = spawnSync(process.execPath, [__filename, FILE], { env: Object.assign({}, process.env, { PLANT: plant, TRIPS: plant === 'pinbox' || plant === 'clockflip' || plant === 'mapsmode' ? 'example' : 'g01', SIZES: 'phone', NO_PROOF: '1', PART: '' }), encoding: 'utf8', timeout: 900000 });
       const caught = r.status === 1 && new RegExp('^FAIL ' + rule + ' [0-9]', 'm').test(r.stdout || '');
       console.log(`${caught ? 'ok  ' : 'FAIL'} planted ${plant}: ${caught ? 'caught by ' + rule : 'NOT caught by ' + rule + ' (the check is blind)'}`);
       if (!caught) fails.push({ rule: 'PROOF', where: plant, why: 'planted defect not caught' });
