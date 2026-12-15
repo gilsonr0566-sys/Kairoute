@@ -64,7 +64,7 @@ const live = process.env.LIVE || '';
 const range = live && sh(`git cat-file -t ${live}`) === 'commit' ? `${live}..HEAD` : '';
 // Spec v2 T7: every commit since the published build that touches the leave-by and way-back files has a review row in
 // docs/qa/reviews.md by a thread that did not write it. Unreviewed is NOT TESTED.
-const SAFETY_FILES = 'src/engine/30-window.js src/engine/10-travel.js src/engine/90-timeline.js src/engine/95-plan.js src/live.js';
+const SAFETY_FILES = 'src/engine/30-window.js src/engine/10-travel.js src/engine/90-timeline.js src/engine/95-plan.js src/features/live.js';
 const reviewed = read(path.join(ROOT, 'docs', 'qa', 'reviews.md')).split('\n').map(l => (/^\|\s*([0-9a-f]{7,})\s*\|/.exec(l) || [])[1]).filter(Boolean);
 const safetyCommits = range ? sh(`git log --no-merges --format=%h ${range} -- ${SAFETY_FILES}`).split('\n').filter(Boolean) : null;
 const unreviewed = safetyCommits ? safetyCommits.filter(c => !reviewed.some(r => r.startsWith(c) || c.startsWith(r))) : ['(published build not known: cannot list the safety changes)'];

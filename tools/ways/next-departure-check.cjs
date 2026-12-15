@@ -96,7 +96,8 @@ function judge(name, s, r) {
     if (f.dep === own) { bad.push('C: NOT TESTED: the plan takes the named train\'s own departure (update this check)'); return bad; }
     if (!lv) bad.push('C: the countdown card has no train back');
     else { if (lv.next !== f.dep) bad.push('C: the plan takes the ' + fmt(f.dep) + ' train and the countdown card names the ' + (lv.next == null ? 'none' : fmt(lv.next)) + ' one');
-      if (lv.last == null || lv.last < f.dep) bad.push('C: the countdown card\'s last safe train (' + (lv.last == null ? 'none' : fmt(lv.last)) + ') is earlier than the one the plan takes (' + fmt(f.dep) + ')'); }
+      if (lv.last == null || lv.last < f.dep) bad.push('C: the countdown card\'s last safe train (' + (lv.last == null ? 'none' : fmt(lv.last)) + ') is earlier than the one the plan takes (' + fmt(f.dep) + ')');
+      if (lv.other !== true || lv.where) bad.push('C: the countdown card names the stop of the ' + fmt(own) + ' train ("' + lv.where + '") for the ' + fmt(f.dep) + ' departure, which is not that train\'s own'); }
     if (!L) { bad.push('C: no ride back on the Day plan'); return bad; }
     if (/FR 77/.test(L.title) || L.chips.some(c => /FR 77/.test(c))) bad.push('C: the ' + fmt(f.dep) + ' ride is named after a train that leaves once, at ' + fmt(own) + ' ("' + L.title.slice(0, 70) + '")');
     const st = L.subs.find(t => /FR 77/.test(t));
@@ -153,6 +154,11 @@ function judge(name, s, r) {
   if (!html.includes(NAMED)) { console.log('FAIL: the ride\'s name no longer reads as expected (' + NAMED + ')'); fails++; }
   const pn = await run(html.replace(NAMED, 'if (false) { leg.otherDep = oth; leg.how = kindWord(x); }'), SCEN.C), nbad = judge('C', SCEN.C, pn).filter(x => !/page errors/.test(x)); checks++;
   if (nbad.length) console.log('ok   planted "named after a train of another time" caught: ' + nbad[0]); else { console.log('FAIL planted "named after a train of another time" not caught'); fails++; }
+  // Planted bug 6 (Dec 15, E108): the card names the named train's stop for a departure that is not that train's own.
+  const STOP = 'const other = next ? !isOwn(next) : hasKind,';
+  if (!html.includes(STOP)) { console.log('FAIL: the card\'s naming no longer reads as expected (' + STOP + ')'); fails++; }
+  const ps = await run(html.replace(STOP, 'const other = false,'), SCEN.C), sbad = judge('C', SCEN.C, ps).filter(x => !/page errors/.test(x)); checks++;
+  if (sbad.length) console.log('ok   planted "the card names another train\'s stop" caught: ' + sbad[0]); else { console.log('FAIL planted "the card names another train\'s stop" not caught'); fails++; }
   console.log('next-departure check: ' + checks + ' checks, ' + fails + ' failed');
   process.exit(fails ? 1 : 0);
 })();

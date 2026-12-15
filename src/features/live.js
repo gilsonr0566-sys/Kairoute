@@ -484,18 +484,22 @@ function rideBack(d, plan, st) {
   // GPS between the ride's start and the ship, away from the start: you're on your way back.
   if (st.src === "GPS" && toOrigin > 1.5 && toOrigin + toPoint <= span * 1.25) return null;
   const leaveFor = x => x.t - x.lead - extra, now = st.now;
-  const kind0 = String(o.kind || "Train"), kind = kind0.charAt(0).toUpperCase() + kind0.slice(1), word = kind.toLowerCase(), other = !!ti.leg.otherDep, where = other ? "" : o.from || "the " + (o.mode === "ferry" ? "pier" : "station"); // (the kind opens a sentence; other: the departure is not the named line's own, so its stop is not named, R-49)
+  const kind0 = String(o.kind || "Train"), kind = kind0.charAt(0).toUpperCase() + kind0.slice(1), word = kind.toLowerCase(), where0 = o.from || "the " + (o.mode === "ferry" ? "pier" : "station"); // (the kind opens a sentence)
+  // R-49: a departure is the named line's own only when that line lists it. An answer that carries every departure of the
+  // kind holds other lines too, and those may leave from another stop: the line's stop is named only for its own.
+  const hasKind = Array.isArray(o.kindDeps) && o.kindDeps.length > 0, ownT = (Array.isArray(o.deps) ? o.deps : []).filter(x => x && KEngine.fin(x.t)).map(x => +x.t), isOwn = x => !!x && (!hasKind || ownT.some(t => Math.abs(t - x.t) < 1));
   // The departure the plan is timed on, when it is timed on one (two departures a minute apart are two trains).
   const fitted = KEngine.fin(ti.leg.fitDep) ? all.filter(x => Math.abs(x.t - ti.leg.fitDep) < 1).sort((x, y) => Math.abs(x.t - x.lead - ti.leg.fitLeave) - Math.abs(y.t - y.lead - ti.leg.fitLeave))[0] : null;
   const planned = fitted || all.find(x => x.t - x.lead >= ti.time) || null;
   const next = now == null ? (planned && safe.includes(planned) ? planned : safe[safe.length - 1]) : safe.find(x => leaveFor(x) >= now);
   const last = safe[safe.length - 1] || null;
+  const other = next ? !isOwn(next) : hasKind, where = other ? "" : where0, lastOther = !other && !!last && last !== next && !isOwn(last);
   // By road from here, with the same cushion the plan gives a long ride back.
   const km = toPoint, base = roadGuess(km).min, taxiMin = base + (base >= 30 ? Math.max(15, Math.round(base * 0.3 / 5) * 5) : 0);
   const sym = (plan.city && plan.city.basics && plan.city.basics.symbol) || "", fare = /^[€£$]$/.test(sym) ? [Math.round((5 + km * 1.3 * 1.6) / 5) * 5, Math.round((8 + km * 1.3 * 2.6) / 5) * 5] : null;
   // Missed: the planned departure (or, failing that, a safe one in the last half hour) has gone while you're still here.
   const gone = now == null ? null : planned && safe.includes(planned) && leaveFor(planned) < now ? planned : safe.filter(x => leaveFor(x) < now && leaveFor(x) >= now - 30).pop() || null;
-  const r = { kind, word, where, other, to: other ? "" : o.to || "", next, last, planned: gone || planned, extra, taxiMin, fare, sym, origin: origin.name, missed: !!gone };
+  const r = { kind, word, where, other, lastOther, to: other ? "" : o.to || "", next, last, planned: gone || planned, extra, taxiMin, fare, sym, origin: origin.name, missed: !!gone };
   r.leaveBy = next ? leaveFor(next) : st.backBy - taxiMin;
   r.lastLeave = last ? leaveFor(last) : null;
   r.none = !next;
@@ -559,7 +563,7 @@ function alarmTick() {
     const word = d.type === "port" ? `Be back at the ship by ${fmt(st.backBy)} at the latest, ${dur(shipToPort(d, d.allAboard) - st.backBy)} before all aboard (${d.allAboard}).` : d.type === "embark" ? `${boardAt(d) != null ? `Boarding time ${fmt(boardAt(d))}, all aboard` : "All aboard"} ${d.allAboard}. Be at the terminal by ${fmt(st.backBy)}.` : `${MODES[d.mode].label} at ${d.time}. Be at ${st.point.name} by ${fmt(st.backBy)}.`;
     const R = st.ride, dest = d.type === "departure" ? st.point.name : "the ship";
     const rideTxt = !R ? "" : R.none ? `No ${R.word}${R.where ? " from " + R.where : ""} gets you to ${dest} in time any more. Take a taxi now: about ${dur(R.taxiMin)} by road${R.fare ? `, roughly ${R.sym}${R.fare[0]}–${R.fare[1]} (agree the fare first)` : ""}.`
-      : `${R.missed ? `You've missed the ${fmt(R.planned.t)} ${R.word}. ` : ""}${R.kind} ${R.to ? "to " + R.to + " " : ""}leaves ${R.where ? R.where + " " : ""}at ${fmt(R.next.t)}: leave ${R.extra ? fromTxt : "for the " + (R.word === "ferry" ? "pier" : "station")} by ${fmt(R.leaveBy)}.${R.other ? " Check its station and platform before you go." : ""}${R.last && R.last !== R.next ? ` Last safe ${R.word}: ${fmt(R.last.t)}.` : ` This is the last ${R.word} that gets you back in time.`} If you miss it, a taxi takes about ${dur(R.taxiMin)}.`;
+      : `${R.missed ? `You've missed the ${fmt(R.planned.t)} ${R.word}. ` : ""}${R.kind} ${R.to ? "to " + R.to + " " : ""}leaves ${R.where ? R.where + " " : ""}at ${fmt(R.next.t)}: leave ${R.extra ? fromTxt : "for the " + (R.word === "ferry" ? "pier" : "station")} by ${fmt(R.leaveBy)}.${R.other ? " Check its station and platform before you go." : ""}${R.last && R.last !== R.next ? ` Last safe ${R.word}: ${fmt(R.last.t)}${R.lastOther ? " (check its station and platform before you go)" : ""}.` : ` This is the last ${R.word} that gets you back in time.`} If you miss it, a taxi takes about ${dur(R.taxiMin)}.`;
     const viaTxt = st.via ? ` ${st.via.name} by ${fmt(st.goBy)}: ${dur(st.via.minutes || 0)} there, then the trip on takes the rest.` : "";
     // Already where the bags are (the hotel, the luggage storage): collect them, then leave; never "From the hotel: walk 0
     // min, so leave by" a time after the one given for the bags (Nov 23).
@@ -748,6 +752,6 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
     return p.items.map((it, k) => it.type === "travel" && it.leg.mode !== "walk" ? { k, from: p.items[k - 1].place.name, to: p.items[k + 1].place.name, key: pairKey(p.items[k - 1].place, p.items[k + 1].place) + "|" + wd, how: it.leg.how, kind: legKind(it.leg), far: hav(p.items[k - 1].place, p.items[k + 1].place) >= 4 } : null).filter(Boolean); },
   geo: () => ({ fresh: geoFresh(), age: geoPos && Date.now() - geoPos.at, acc: geoPos && geoPos.acc, watching: liveGeo != null, guideWatch: geoWatch != null, asking: geoAsking, perm: geoPerm }),
   addTransit: (k, opts) => { transitMem[k] = { opts, t: Date.now(), v: TRANSIT_V }; nearGen++; },
-  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, planned: r.planned && r.planned.t, missed: r.missed, none: r.none, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
+  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, planned: r.planned && r.planned.t, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
   siteLL: i => { const p = buildPlan(trip.days[i]), s = p.items.find(x => x.type === "stop" && !x.place.along).place; return { name: s.name, lat: s.lat, lng: s.lng }; }
 };
