@@ -9,7 +9,7 @@
 //      timed from a departure that isn't listed.
 //   C. the answer names the day's quickest train by its own number, with the one departure it has (6:35 am), beside
 //      every departure of the kind: the ride back is timed on a later one, the Day plan and the countdown card name
-//      that one, the ride is named by its kind, and its steps are said as the 6:35 am departure's (E108).
+//      that one, the ride is named by its kind, and its steps are said first to be the 6:35 am departure's (E108).
 // The fit on the page's own engine: a departure already gone is never taken; the latest with the spare is.
 // Copies of the page that ignore the spare, or take a departure already gone, must fail (planted bugs).
 // Usage: node tools/ways/next-departure-check.cjs [beta2-site]   (exit 1 on any failure)
@@ -102,8 +102,7 @@ function judge(name, s, r) {
     if (/FR 77/.test(L.title) || L.chips.some(c => /FR 77/.test(c))) bad.push('C: the ' + fmt(f.dep) + ' ride is named after a train that leaves once, at ' + fmt(own) + ' ("' + L.title.slice(0, 70) + '")');
     const st = L.subs.find(t => /FR 77/.test(t));
     if (!st) bad.push('C: NOT TESTED: the ride back shows no steps to read');
-    else { if (!st.includes('As the ' + fmt(own) + ' departure runs: ')) bad.push('C: the ride\'s steps name the ' + fmt(own) + ' train without saying they are that departure\'s ("' + st.slice(0, 90) + '")');
-      if (!st.includes('At ' + fmt(f.dep) + ' the line and its stops may differ')) bad.push('C: the ride\'s steps do not say the ' + fmt(f.dep) + ' departure may differ from them'); }
+    else if (!st.includes('The line and stops at your time may differ from this way, which the timetable lists for ' + fmt(own) + ': ')) bad.push('C: the ride\'s steps name the ' + fmt(own) + ' train without saying first that they are that departure\'s and may differ at the ride\'s own time ("' + st.slice(0, 110) + '")');
     if (!named.includes(f.dep)) bad.push('C: the Day plan does not name the ' + fmt(f.dep) + ' departure the ride is timed on (names ' + (named.map(fmt).join(', ') || 'none') + ')');
     return bad;
   }
