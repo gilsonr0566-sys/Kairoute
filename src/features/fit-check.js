@@ -8,7 +8,13 @@
 // unticking or another day (the ship's 45-minute safety margin is never touched). Every check uses the real
 // day plan (route, meals, opening hours), the same one the time meter and the Day plan show.
 let fitState = null;
+// How long the last won't-fit box took to work out its ways after it opened, and how many plans that took (full: the
+// whole trip planned; quick: the day planned once on its own). Read by the checks: the page times its own work, so the
+// measure never depends on when a test happens to look.
+let fitTook = null;
+if (typeof window !== "undefined") window.__kairouteFitTook = () => fitTook && fitTook.ms != null ? { ms: Math.round(fitTook.ms), full: fitTook.full, quick: fitTook.quick } : null;
 function fitTrial(d, sel, t, fast, meterOnly) {
+  if (fitTook && fitTook.on) fitTook[fast ? "quick" : "full"]++;
   // meterOnly: only the time meter is read (how much time a pick frees), so the day is planned once, without the
   // optional stops that fill spare time: the plan the meter itself measures (meterCalc), never a second plan.
   // fast (the Sights list's marks): measured without the optional stops that fill spare time (the time meter never
@@ -45,11 +51,15 @@ function fixedWhy(d, newSight) {
     : `${why}${sep}there's no room for all of these sights today. Untick one, or move it to another day.`;
 }
 // The smallest change to today's times that fits everything: start earlier (same finish), or finish later.
-function timeOptions(d, sel) {
+// Each new time is asked the quick way first (the list's own measure: the day planned once, on its own); only a time the
+// quick way finds room at is planned in full, and it is offered when the full plan fits too. Asked in full one by one,
+// a day no later finish could help planned the whole trip twenty times while the box said "Working out the ways".
+// (fits: the box's own test of a plan, which also asks that the sight it weighs is on it.)
+function timeOptions(d, sel, fits) {
   if (timesFixed(d) || !KEngine.fin(d.hours) || !d.startTime) return [];
-  const out = [], st = toMin(d.startTime), h0 = +d.hours;
-  for (let x = 30; x <= 240 && st - x >= 6 * 60; x += 30) { const t = { startTime: fmt(st - x), hours: h0 + x / 60 }, r = fitTrial(d, sel, t); if (fitsAll(r)) { out.push(Object.assign({ kind: "earlier", end: r.m.endBy }, t)); break; } }
-  for (let h = h0 + 0.5; h <= h0 + 6; h += 0.5) { const r = fitTrial(d, sel, { hours: h }); if (!r.m || r.m.endBy > 23 * 60) break; if (fitsAll(r)) { out.push({ kind: "later", hours: h, end: r.m.endBy }); break; } }
+  const out = [], st = toMin(d.startTime), h0 = +d.hours, ok = fits || fitsAll;
+  for (let x = 30; x <= 240 && st - x >= 6 * 60; x += 30) { const t = { startTime: fmt(st - x), hours: h0 + x / 60 }; if (!ok(fitTrial(d, sel, t, true))) continue; const r = fitTrial(d, sel, t); if (ok(r)) { out.push(Object.assign({ kind: "earlier", end: r.m.endBy }, t)); break; } }
+  for (let h = h0 + 0.5; h <= h0 + 6; h += 0.5) { const q = fitTrial(d, sel, { hours: h }, true); if (!q.m || q.m.endBy > 23 * 60) break; if (!ok(q)) continue; const r = fitTrial(d, sel, { hours: h }); if (!r.m || r.m.endBy > 23 * 60) break; if (ok(r)) { out.push({ kind: "later", hours: h, end: r.m.endBy }); break; } }
   return out;
 }
 // The one gate every way of adding a stop goes through (ticking, the guide's optional stops, finding a
@@ -89,6 +99,18 @@ const movedBy = (p, id) => { const m = p && !p.error && p.engine2 && (p.engine2.
 // Planned the same way as the list's marks (fitRefine), so a sight with a tick is never refused when tapped.
 // A day that can't be planned until the traveler answers a question (which pier, when the flight lands) can't be measured:
 // the pick is kept and the day plan asks its question (Nov 20 sweep: a tick on such a day did nothing and said nothing).
+// Whether a one-tap offer to add a sight to another day will be carried out. The tap's own test (addPick without asking:
+// the quick way finds room, and the day's plan has the sight), made on the trip as the tap will have it, the sight off
+// the day that has it now; and the day planned in full must have it too, so the offer is true of the Day plan the
+// traveler lands on. An offer made on the full plan alone, with the sight still ticked on its other day, found "room"
+// on a day that never planned it (the earlier day kept it): the tap then did nothing, or took the sight off its day and
+// added it nowhere (Dec 15, the sample trip: Montserrat lost from a Barcelona day by "Add it to Sunday instead").
+function tapAdds(o, x) {
+  const from = plannedElsewhere(o)[x.id], fromSel = from && from.selected; if (from) from.selected = fromSel.filter(i => i !== x.id);
+  // (the sight off its day is a state the traveler has not chosen: every plan made in it is a trial, R-28)
+  try { const sel = [...new Set([...(o.selected || []), x.id])], has = r => fitsAll(r) && onPlan(r.p, x.id); return trying(() => has(fitTrial(o, sel, null, true)) && has(fitTrial(o, sel))); }
+  finally { if (from) from.selected = fromSel; }
+}
 function fitsWith(d, ids, base) { const r = fitTrial(d, [...new Set([...(d.selected || []), ...ids])], null, true); if (r.p && r.p.error && !r.m) return true; return fitsAll(r) && keepsDay(r.p, base) && ids.every(id => onPlan(r.p, id)); }
 // Closed for the day's visit by the page's hours, or by the hours the planner itself plans with (its own test on its
 // own facts, where the plans shown have them): what the planner will not visit that day is never offered as a pick.
@@ -173,54 +195,81 @@ function fitOpen(d, id, from) { // from: the day the sight was on until this tap
   // What gets shorter when the sight goes in is known from the two plans just made: the box says it from its first
   // moment, never "doesn't fit today yet" above "It fits now" for the second or two its ways take to work out.
   const cut0 = s && fitsAll(full) && onPlan(full.p, id) ? shortened(full.p, base.p) : [];
-  const prov = { fixes: [], d, id, s, need, never: false, others: [], moves: [], dayFirst: false, canRoom: false, base: base.m, rows: [], sugg: [], drop: new Set(), times: [], loading: true, memo, cut0 };
+  const prov = { fixes: [], d, id, s, need, never: false, others: [], moves: [], dayFirst: false, canRoom: false, base: base.m, rows: [], sugg: [], drop: new Set(), times: [], loading: true, memo, cut0, from: from || null };
   fitState = prov; fitShow();
-  setTimeout(() => { if (fitState !== prov || day() !== d) return; fitFinish(d, id, s, sel0, target, base, full, need, prov); }, 30);
+  const took = fitTook = { at: performance.now(), ms: null, full: 0, quick: 0, on: false };
+  setTimeout(() => { if (fitState !== prov || day() !== d) { if (fitTook === took) fitTook = null; return; } took.on = true; try { fitFinish(d, id, s, sel0, target, base, full, need, prov); } finally { took.on = false; took.ms = performance.now() - took.at; } }, 30);
   return false;
 }
 // While a box is open its day doesn't change, so the same set of picks is never planned twice: the ways to fit it, and
 // each redraw of the box (opening, the ways filling in, a pick ticked off in it), reuse what was already measured.
 const boxTrialKey = (o, sel, t, fast, mo) => trip.days.indexOf(o) + "|" + sel.join(",") + "|" + (t ? JSON.stringify(t) : "") + "|" + (fast ? 1 : 0) + (mo ? "m" : "");
 function fitCached(memo, o, sel, t, fast, mo) { if (!memo) return fitTrial(o, sel, t, fast, mo); const k = boxTrialKey(o, sel, t, fast, mo); if (!memo.has(k)) memo.set(k, fitTrial(o, sel, t, fast, mo)); return memo.get(k); }
+// While a box weighs a sight another day has, every plan it makes is of the trip as its tap will have it: the sight off
+// that day, as it was when the tap's first plans were made (addPick), and as it will be once a way is taken (fitApply).
+// Left on that day, a plan of this day with fewer picks "fits" without the sight, because the earlier day keeps it: a
+// swap was offered that never made room for it, with a finish time of a day that did not have the sight. That state is
+// not one the traveler chose, so every plan made in it is a trial (trying, R-28), and it is put back to the letter.
+function fitOff(F, fn) {
+  const from = F && F.from, id = F && F.id; if (!from || !id || !(from.selected || []).includes(id)) return fn();
+  const sel = from.selected, hadMine = Array.isArray(from.mine), mine = from.mine, anchor = from.anchor;
+  from.selected = sel.filter(x => x !== id); markMine(from, id, false); if (anchor === id) from.anchor = null;
+  try { return trying(fn); } finally { from.selected = sel; if (hadMine) from.mine = mine; else delete from.mine; from.anchor = anchor; }
+}
 function fitFinish(d, id, s, sel0, target, base, full, need0, prov) {
-  let need = need0;
   const city = cityFor(d); if (!city) return;
+  // The other days of this place get their starting picks first, on the trip as it is.
+  let seeded = false; trip.days.forEach(o => { if (o !== d && !o.selected && !noShore(o) && cityFor(o) === city) { seedPicks(o, city); seeded = true; } });
+  if (seeded) prov.memo.clear(); // other days' picks can change how this day plans: nothing measured before is reused
+  return fitOff(prov, () => fitWays(d, id, s, sel0, target, base, full, need0, prov, city));
+}
+function fitWays(d, id, s, sel0, target, base, full, need0, prov, city) {
+  let need = need0;
   const picks = allSites(city).filter(x => sel0.includes(x.id));
   // Each way to fit it is a full plan of the day; the same set of picks is never planned twice while the box is worked
   // out (a swap re-planned exactly the day its row had just measured, and the box took over 2.5 s to fill on a phone).
   const memo = prov.memo, trial = (o, sel, t, fast, mo) => fitCached(memo, o, sel, t, fast, mo);
-  const fitsWithout = ids => fitsAll(trial(d, target.filter(i => !ids.includes(i))));
-  const rows = picks.map(x => { const r = trial(d, sel0.filter(i => i !== x.id), null, false, true); return { x, frees: Math.max(0, base.m.used - (r.m ? r.m.used : base.m.used)), alone: fitsWithout([x.id]) }; });
+  // "It fits" is said of a plan that has the sight on it (fitHTML): a way is offered on the same test.
+  const fitsS = r => fitsAll(r) && (!s || onPlan(r.p, id));
+  const fitsWithout = ids => fitsS(trial(d, target.filter(i => !ids.includes(i))));
+  // The box plans the trip in full only for what it goes on to offer (Dec 15: sixteen full plans to fill one box, 8.8 s
+  // on a phone-speed test and the page frozen meanwhile). Every question is asked the quick way first, the list's own
+  // measure (the day planned once, on its own), and a way the quick measure finds is planned in full before it is
+  // offered, so nothing is offered that the full plan didn't make. What each pick frees is read the quick way, against
+  // the day as it is measured the same way. Whether the sight fits without a pick is asked pick by pick, least valued
+  // first, only until the box has its two swaps.
+  const quick0 = trial(d, sel0, null, true), used0 = quick0.m ? quick0.m.used : null;
+  const rows = picks.map(x => { const r = used0 != null ? trial(d, sel0.filter(i => i !== x.id), null, true) : null; return { x, frees: r && r.m ? Math.max(0, used0 - r.m.used) : 0 }; });
+  const aloneOf = r => r.alone !== undefined ? r.alone : (r.alone = fitsS(trial(d, target.filter(i => i !== r.x.id), null, true)) && fitsWithout([r.x.id]));
   const value = x => (x.mustSee ? 100 : 0) + (x.unesco ? 20 : 0) + (fameW(x) || 1) * 5;
-  const one = rows.filter(r => r.alone && !r.x.mustSee).sort((a, b) => value(a.x) - value(b.x) || a.frees - b.frees)[0];
+  const one = rows.filter(r => !r.x.mustSee).sort((a, b) => value(a.x) - value(b.x) || a.frees - b.frees).find(aloneOf);
   let sugg = one ? [one.x.id] : [];
-  const canRoom = picks.length > 0 && fitsWithout(picks.map(x => x.id));
-  let seeded = false; trip.days.forEach(o => { if (o !== d && !o.selected && !noShore(o) && cityFor(o) === city) { seedPicks(o, city); seeded = true; } });
-  if (seeded) memo.clear(); // other days' picks can change how this day plans: nothing measured before is reused
-  const roomOn = (x, o) => o !== d && cityFor(o) === city && !(o.selected || []).includes(x.id) && !shutOn(o, x) && fitsAll(trial(o, [...(o.selected || []), x.id]));
+  let roomV; const canRoom = () => roomV !== undefined ? roomV : (roomV = picks.length > 0 && fitsWithout(picks.map(x => x.id)));
+  // Another day with room: a day where the tap that adds it there will do so (tapAdds). Never the day that has the
+  // sight now (it is off that day only while it is weighed here: "Add it to Wednesday instead" of Wednesday's own pick).
+  const roomOn = (x, o) => o !== d && !(x === s && o === prov.from) && cityFor(o) === city && !(o.selected || []).includes(x.id) && !shutOn(o, x) && tapAdds(o, x);
   // A new sight: other days where it fits. An over day: other days where each pick that doesn't fit would.
   const firstTwo = x => { const out = []; for (const o of trip.days) { if (roomOn(x, o)) out.push(o); if (out.length >= 2) break; } return out; }; // the first two days with room: later days are never planned
   const others = s ? firstTwo(s) : [];
   const moves = s ? [] : (full.m.dropped || []).slice(0, 3).flatMap(x => { const px = picks.find(p => p.id === x.id); return px ? firstTwo(px).map(o => ({ x: px, o })) : []; });
-  const alone = s ? trial(d, [id]) : null, never = s ? !fitsAll(alone) : false;
-  const times = timeOptions(d, target);
+  const times = timeOptions(d, target, fitsS);
   const dayFirst = !!s && others.length > 0 && !sugg.length;
   if (dayFirst) sugg = [];
   rows.sort((a, b) => (sugg.includes(b.x.id) - sugg.includes(a.x.id)) || b.frees - a.frees);
   // Ready-made fixes the traveler accepts with one tap: the app does the arithmetic.
   const endOf = r => r && r.p && !r.p.error ? r.p.end : null;
   const fixes = [];
-  const swapSet = ids => { const r = trial(d, target.filter(i => !ids.includes(i))); return fitsAll(r) ? { kind: "swap", drop: ids, end: endOf(r) } : null; };
+  const swapSet = ids => { const r = trial(d, target.filter(i => !ids.includes(i))); return fitsS(r) ? { kind: "swap", drop: ids, end: endOf(r) } : null; };
   const byVal = rows.slice().sort((a, b) => value(a.x) - value(b.x) || a.frees - b.frees);
-  for (const r of byVal.filter(r => r.alone)) { const f = swapSet([r.x.id]); if (f) { f.must = r.x.mustSee; fixes.push(f); } if (fixes.length >= 2) break; }
+  for (const r of byVal) { if (!aloneOf(r)) continue; const f = swapSet([r.x.id]); if (f) { f.must = r.x.mustSee; fixes.push(f); } if (fixes.length >= 2) break; }
   // Two picks at most: a bigger swap rebuilds the day, and another day or new times serve better.
-  if (!fixes.length && canRoom) { const ids = []; for (const r of byVal.slice(0, 2)) { ids.push(r.x.id); const f = swapSet(ids); if (f) { f.must = ids.some(i => (picks.find(x => x.id === i) || {}).mustSee); fixes.push(f); break; } } }
+  if (!fixes.length && canRoom()) { const ids = []; for (const r of byVal.slice(0, 2)) { ids.push(r.x.id); const f = swapSet(ids); if (f) { f.must = ids.some(i => (picks.find(x => x.id === i) || {}).mustSee); fixes.push(f); break; } } }
   // A big sight (a day trip, an island) can need more of the day than two picks free: the fewest picks, least important
   // first and must-sees last, that make room, offered all the same (Nov 21 live re-check: Capri's box said "Even with
   // nothing else picked, it can't fit this day" with 7 sights on a 9 h 45 min day it fits alone).
-  if (!fixes.length && canRoom && s) { const ids = [];
+  if (!fixes.length && canRoom() && s) { const ids = [];
     // Measured the quick way (no optional fill) while growing the set; only the set found is planned in full.
-    for (const r of byVal.slice().sort((a, b) => a.x.mustSee - b.x.mustSee)) { ids.push(r.x.id); if (!fitsAll(trial(d, target.filter(i => !ids.includes(i)), null, true))) continue;
+    for (const r of byVal.slice().sort((a, b) => a.x.mustSee - b.x.mustSee)) { ids.push(r.x.id); if (!fitsS(trial(d, target.filter(i => !ids.includes(i)), null, true))) continue;
       const f = swapSet(ids); if (f) { f.must = ids.some(i => (picks.find(x => x.id === i) || {}).mustSee); fixes.push(f); } break; } }
   // The planner's own way: the sight goes in and a visit or lunch gets shorter, each change named (never done quietly).
   if (s && fitsAll(full) && onPlan(full.p, id)) { const cut = shortened(full.p, base.p); if (cut.length) fixes.push({ kind: "shorter", cut, end: endOf(full) }); }
@@ -230,8 +279,10 @@ function fitFinish(d, id, s, sel0, target, base, full, need0, prov) {
   // A swap that costs a must-see comes after other ways (a new time or another day), never first.
   const rank = f => f.kind === "shorter" ? -1 : f.kind === "swap" ? (f.must ? 3 : 0) : f.kind === "time" ? 1 : 2;
   fixes.sort((a, b) => rank(a) - rank(b));
+  // "Even with nothing else picked, it can't fit this day" is said only of a box with no way to offer: asked only then.
+  const never = !!s && !fixes.length && !fitsAll(trial(d, [id]));
   if (fitState !== prov) return; // closed, or another box opened, while the ways were worked out
-  fitState = { fixes, d, id, s, need, never, others, moves, dayFirst, canRoom, base: base.m, rows, sugg, drop: prov.drop, times, memo };
+  fitState = { fixes, d, id, s, need, never, others, moves, dayFirst, canRoom: roomV === true, base: base.m, rows, sugg, drop: prov.drop, times, memo, from: prov.from };
   fitShow();
 }
 // A sight closed on the day the traveler tried to add it to: say why, and offer, in one tap, a day of the trip here
@@ -239,7 +290,8 @@ function fitFinish(d, id, s, sel0, target, base, full, need0, prov) {
 function closedOpen(d, s, from, planner) { // from: the day it was on until this tap; planner: the planner's own move (movedBy), when it and not the page's hours says so
   const city = cityFor(d); if (!city) return;
   trip.days.forEach(o => { if (o !== d && !o.selected && !noShore(o) && cityFor(o) === city) seedPicks(o, city); });
-  const others = trip.days.filter(o => o !== d && o !== from && cityFor(o) === city && !noShore(o) && !(o.selected || []).includes(s.id) && !shutOn(o, s) && fitsAll(fitTrial(o, [...(o.selected || []), s.id]))).slice(0, 2);
+  // (Only the first two days where the tap will add it are asked: later days are never planned.)
+  const others = []; for (const o of trip.days) { if (o !== d && o !== from && cityFor(o) === city && !noShore(o) && !(o.selected || []).includes(s.id) && !shutOn(o, s) && tapAdds(o, s)) others.push(o); if (others.length >= 2) break; }
   const taken = new Set(trip.days.filter(o => cityFor(o) === city).flatMap(o => o.selected || []));
   const alt = allSites(city).filter(x => !x.quick && x.id !== s.id && !taken.has(x.id) && religiousOk(x) && !shutOn(d, x) && (s.kind ? x.kind === s.kind : true))
     .sort((a, b) => (fameW(b) || 1) - (fameW(a) || 1) || hav(a, s) - hav(b, s)).find(x => fitsWith(d, [x.id]));
@@ -275,7 +327,7 @@ function keptOpen(d, s, kw, from) {
 let closedState = null;
 function closedGo(kind, to) {
   const C = closedState; closedState = null; const old = document.querySelector(".fitbox"); if (old) old.remove(); if (!C) return;
-  if (kind === "day") { const o = trip.days[to]; if (o && addPick(o, C.s.id, false)) { o.anchor = C.s.id; trip.active = to; markMine(o, C.s.id, true); } }
+  if (kind === "day") { const o = trip.days[to]; if (o) addToDay(o, C.s.id); }
   else if (kind === "alt" && C.alt && addPick(C.d, C.alt.id, false)) { C.d.anchor = C.alt.id; markMine(C.d, C.alt.id, true); }
   save(); render(); if (typeof jumpToAnchor === "function") jumpToAnchor();
 }
@@ -289,11 +341,11 @@ function fitHTML() {
   const F = fitState, d = F.d, sel = [...d.selected.filter(i => !F.drop.has(i) && i !== F.id), ...(F.id ? [F.id] : [])];
   // "It fits" is said of the plan made with the sight only when that plan has the sight on it (one the planner left off
   // for another reason than time is not on it, and the day then "fits" without it).
-  const r = fitCached(F.memo, d, sel), m = r.m, ok = fitsAll(r) && (!F.id || !F.s || onPlan(r.p, F.id));
+  const r = fitOff(F, () => fitCached(F.memo, d, sel)), m = r.m, ok = fitsAll(r) && (!F.id || !F.s || onPlan(r.p, F.id));
   const freed = F.rows.filter(x => F.drop.has(x.x.id)).reduce((a, x) => a + x.frees, 0);
   // Until it fits, a new sight is counted as the day as planned without it plus its visit and detour.
   let used = m ? m.used : 0;
-  if (!ok && F.s) { const wo = fitCached(F.memo, d, sel.filter(i => i !== F.id)); let nd = F.need; try { if (wo.p && !wo.p.error) nd = stopCost(wo.p, F.s).min; } catch (e) {} if (wo.m) used = wo.m.used + nd; }
+  if (!ok && F.s) { const wo = fitOff(F, () => fitCached(F.memo, d, sel.filter(i => i !== F.id))); let nd = F.need; try { if (wo.p && !wo.p.error) nd = stopCost(wo.p, F.s).min; } catch (e) {} if (wo.m) used = wo.m.used + nd; }
   const avail = m ? m.avail : F.base.avail, over = Math.max(0, used - avail), pct = Math.min(100, Math.round(used / avail * 100));
   const when = d.type === "port" ? "your time ashore" : "today";
   // It fits only if something on the day gets shorter: said as such, with each change named (Nov 19, Richard).
@@ -350,11 +402,22 @@ function fitApply(t) {
   if (F.s) { d.anchor = F.id; rememberPick(d, F.s); markMine(d, F.id, true); }
   fitState = null; fitShow(); save(); render(); if (F.s) jumpToAnchor();
 }
+// A one-tap way that puts a sight on another day (the won't-fit box's "Add it to Friday instead", the closed box's "Add
+// it to Friday, when it's open"): one sight, one day, so it comes off the day that has it, and only if it is added here.
+// Put back exactly as it was otherwise, so a tap never leaves a pick on no day; and never left on both (Dec 15, the
+// sample trip: the closed box added La Rambla to Friday while Thursday kept it, ticked twice and planned on Thursday).
+// Returns "added", "back" (nothing changed in the end) or "" (not added, and no day had it).
+function addToDay(o, id) {
+  const c = cityFor(o); if (!o.selected && c) seedPicks(o, c);
+  const from = (o.selected || []).includes(id) ? null : plannedElsewhere(o)[id], back = from && { sel: from.selected.slice(), hadMine: Array.isArray(from.mine), mine: (from.mine || []).slice(), anchor: from.anchor }, note0 = movedNote, hadIn = "movedIn" in o, in0 = o.movedIn;
+  if (from) takeFromOtherDay(o, id);
+  if (addPick(o, id, false)) { o.anchor = id; markMine(o, id, true); trip.active = trip.days.indexOf(o); return "added"; }
+  if (!from) return "";
+  from.selected = back.sel; if (back.hadMine) from.mine = back.mine; else delete from.mine; from.anchor = back.anchor; movedNote = note0; if (hadIn) o.movedIn = in0; else delete o.movedIn; fitEpoch++; return "back";
+}
 function fitDay(o) {
   const id = fitState && fitState.id; fitState = null; fitShow(); if (!o || !id) return;
-  const c = cityFor(o); if (!o.selected && c) seedPicks(o, c);
-  if (!(o.selected || []).includes(id)) takeFromOtherDay(o, id);
-  if (addPick(o, id, false)) { o.anchor = id; markMine(o, id, true); trip.active = trip.days.indexOf(o); save(); render(); jumpToAnchor(); }
+  const r = addToDay(o, id); if (r) { save(); render(); } if (r === "added") jumpToAnchor();
 }
 function fitMove(v) {
   if (!v || !fitState) return; const d = fitState.d;

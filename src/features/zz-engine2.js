@@ -106,9 +106,14 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     // time than the day on screen (R-21, Dec 13: lunch at another place, "+9 min" on a sight that adds 19).
     // (Not a place this day eats at itself: where two days share one, the whole trip's plan let them, and held for the
     // other it was taken from this day, which then ate elsewhere and ended a few minutes off: takeover-check, 8 odd days.)
+    // Only the days before this one hold theirs: the trip is planned in date order, so when this day is planned the days
+    // after it have claimed nothing yet, and a place one of them eats at is this day's to take (the later day then finds
+    // another). Held for the later day too, a day tried with other sights could not eat where the trip's plan would have
+    // it eat, and the quick way dropped a sight the full plan fits (Dec 15, the sample trip: the Byzantine Museum in
+    // place of the cathedral on the arrival day, lunch beside it at a place a later day had).
     const eatsOf = j => (((shownMemo.plans[j] || {}).items) || []).filter(x => (x.t === "meal" || x.t === "evening") && x.name && !x.packed && !x.onBoard).map(x => x.name);
     const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;
-    const held = own ? trip.days.map((o, j) => j === ai ? [] : eatsOf(j).filter(n => !own.has(n))) : null;
+    const held = own ? trip.days.map((o, j) => j >= ai ? [] : eatsOf(j).filter(n => !own.has(n))) : null;
     const k = keyNow() + "|alone:" + ai + (held ? "|" + strHash(JSON.stringify(held)) : ""), m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }
     let bucket = engineBucket(false);
     // Only the guides of the day's own place (and places sharing a sight with it) are needed: the trip's other places

@@ -28,15 +28,13 @@ const log = s => console.log(s);
 //   order: the same stops and lengths walked the other way round, or lunch at another point among them
 //   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
 //          traveler's, day A is picked without it from the start and takes one more stop
-//   alone: planned alone the day eats at another place (one an earlier day held while the trip was planned and then
-//          gave up), and ends up to 6 minutes off
 const KNOWN = {
   'odd135-hop day 1': 'visit', 'odd032-stay day 5': 'hole', 'odd044-stay day 2': 'hole', 'odd084-stay day 4': 'hole',
   'odd132-stay day 3': 'hole', 'odd202-multicity day 3': 'hole', 'odd286-multicity day 3': 'hole',
   'odd148-stay day 2': 'order', 'odd196-stay day 3': 'order',
-  'odd026-multicity day 4': 'alone', 'odd040-stay day 3': 'alone', 'odd156-stay day 4': 'alone', 'odd161-cruise day 1': 'alone',
-  'odd174-multicity day 7': 'alone', 'odd202-multicity day 6': 'alone', 'odd214-multicity day 11': 'alone', 'odd252-stay day 3': 'alone',
 };
+// (Dec 15: the eight days that ate at another place when planned alone are gone. Alone, a day was kept from the places
+// the days after it eat at, which the trip's plan, made in date order, never does: only the days before it hold theirs.)
 // The planted copies: [name, [[file, the rule's own text in the engine, what it becomes], ...], where it must show].
 const PLANTS = [
   ['a stay\'s areas spread out around the picks again', [['55-areas.js', 'seeds.set(d.i, { lat: best.lat, lng: best.lng });', 'seeds.set(d.i, d.wishes.length ? { lat: d.wishes[0].lat, lng: d.wishes[0].lng } : { lat: best.lat, lng: best.lng });']], 'saved'],
@@ -62,11 +60,12 @@ const held = p => stops(p).map(x => x.id + ':' + x.min).sort().join('>');
 const asApp = b => { const c = JSON.parse(JSON.stringify(b)); c.days.forEach(d => { d.wantsOnly = true; d.own = false; d.selected = []; d.mine = []; d.cleared = false; delete d.order; delete d.only; delete d.locked; delete d.mealAt; }); return c; };
 // One day taken over: its stops and the parts seen inside them are the traveler's list.
 const taken = (b, i, p) => { const c = JSON.parse(JSON.stringify(b)), d = c.days[i]; d.wantsOnly = false; d.own = true; d.selected = [...new Set(stops(p).map(x => x.id).concat(p.folded || []))]; return c; };
-// The day planned alone, as the quick checks of Choose sights plan it (zz-engine2.js alonePlans): the other days' places to eat held.
-// (never a place the day eats at itself).
+// The day planned alone, as the quick checks of Choose sights plan it (zz-engine2.js alonePlans): the places to eat of the
+// days before it held (the trip is planned in date order: the days after it have claimed nothing when it is planned),
+// never a place the day eats at itself.
 const eatsOf = p => (((p || {}).items) || []).filter(x => (x.t === 'meal' || x.t === 'evening') && x.name && !x.packed && !x.onBoard).map(x => x.name);
 const alone = (b, i, P) => { const c = JSON.parse(JSON.stringify(b)), own = new Set(eatsOf(P[i])); c.days = c.days.map((d, j) => j === i ? Object.assign({}, d, { alone: true })
-  : Object.assign({}, d, { heldEats: eatsOf(P[j]).filter(n => !own.has(n)) })); return c; };
+  : j > i ? d : Object.assign({}, d, { heldEats: eatsOf(P[j]).filter(n => !own.has(n)) })); return c; };
 // Every difference on the trips given: [{ key, kind, say }]. only: [[trip, day]] to look at just those days.
 function run(E, trips, only) { const out = []; let days = 0;
   for (const t of trips) { const b = asApp(t.bucket); let P0; try { P0 = plan(E, b); } catch (e) { out.push({ key: t.name, kind: 'error', say: `${t.name}: does not plan (${e.message})` }); continue; }

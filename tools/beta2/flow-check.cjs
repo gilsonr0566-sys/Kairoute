@@ -187,10 +187,15 @@ async function tapTimes(p) { const out = []; const n = await p.evaluate(() => wi
   // stops (the app then offers to take it anyway) or the ship. Nov 18: the train was refused for an optional stop; the
   // ferry back couldn't be picked once the train was taken out; a ride picked out decided the ride picked back.
   // Unticks first: a pick that fits alone may not fit beside the last set's picks (Pompeii keeps its full visit since Nov 20).
+  // A box that is still working out its ways says so ("Working out the ways to fit it in…"): its one-tap ways are read
+  // once it has them, as a traveler waits for them, never after a fixed pause (Dec 15: on a slow machine the ways came
+  // after the pause, and a set that fits with a shorter lunch was reported as one that could not be picked). How long a
+  // box may take is its own check, below.
+  const boxReady = () => p.waitForFunction(() => { const b = document.querySelector('.fitbox'); return !b || !/Working out the ways/.test(b.innerText); }, null, { timeout: 20000, polling: 100 }).catch(() => {});
   { const setPicks = async want => { for (let k = 0; k < 30; k++) { const st = await boxes(p), w = st.find(x => x.on && !want.includes(x.id)) || st.find(x => x.on !== want.includes(x.id)); if (!w) return true;
         if (!(await tapBox(p, w.id))) return false; if (await p.$('.fitbox, .closedbox')) { let ok = (await boxes(p)).some(x => x.id === w.id && x.on === want.includes(x.id));
           // A pick that fits only with another shorter: added through its pop-up, as the traveler would ("Add it, with ...").
-          if (!ok && want.includes(w.id)) { const fix = p.locator('.fitbox .fixbtn', { hasText: 'Add it, with' }).first(); if (await fix.isVisible().catch(() => false)) { await fix.evaluate(e => e.click()); await p.waitForTimeout(500); ok = (await boxes(p)).some(x => x.id === w.id && x.on); } }
+          if (!ok && want.includes(w.id)) { await boxReady(); const fix = p.locator('.fitbox .fixbtn', { hasText: 'Add it, with' }).first(); if (await fix.isVisible().catch(() => false)) { await fix.evaluate(e => e.click()); await p.waitForTimeout(500); ok = (await boxes(p)).some(x => x.id === w.id && x.on); } }
           if (!ok) return false; } } return false; };
     const pick = re => all.find(id => re.test(id));
     // The last set again with a timetable answer for every ride, as the app has online (Nov 18, 7:14 PM: with an answer
@@ -259,12 +264,12 @@ async function tapTimes(p) { const out = []; const n = await p.evaluate(() => wi
   { const setPicks = async want => { for (let k = 0; k < 30; k++) { const st = await boxes(p), w = st.find(x => x.on && !want.includes(x.id)) || st.find(x => x.on !== want.includes(x.id));
         // A wanted sight with no tick (it fits only if something changes) is added through its pop-up, as Richard asked.
         let miss = !w ? want.find(id => !st.some(x => x.id === id)) : null; if (!w && !miss) return true;
-        if (w) { if (await tapBox(p, w.id)) { const fix = p.locator('.fitbox .fixbtn', { hasText: 'Add it, with' }).first(); if (await fix.isVisible().catch(() => false)) { await fix.evaluate(e => e.click()); await p.waitForTimeout(400); } continue; }
+        if (w) { if (await tapBox(p, w.id)) { await boxReady(); const fix = p.locator('.fitbox .fixbtn', { hasText: 'Add it, with' }).first(); if (await fix.isVisible().catch(() => false)) { await fix.evaluate(e => e.click()); await p.waitForTimeout(400); } continue; }
           if (want.includes(w.id) && !w.on) miss = w.id; else return false; }
         if (miss) {
           await p.waitForFunction(() => !window.__kairouteFitPending || window.__kairouteFitPending() === 0, null, { timeout: 15000, polling: 100 }).catch(() => {});
           const ask = p.locator(`[data-act="fitask"][data-id="${miss}"]`).first(); if (!(await ask.isVisible().catch(() => false))) { await p.$eval(`[data-card="${miss}"]`, x => { const det = x.closest('details'); if (det && !det.open) det.open = true; x.scrollIntoView({ block: 'center' }); }).catch(() => {}); }
-          if (!(await ask.isVisible().catch(() => false))) { console.log("WHY " + 'NOASK', miss, await p.evaluate(id => { const c = document.querySelector(`[data-card="${id}"]`); return c ? c.className + ' ' + c.innerText.replace(/\s+/g, ' ').slice(0, 200) : 'no card'; }, miss)); return false; } await ask.evaluate(e => e.click()); await p.waitForTimeout(600);
+          if (!(await ask.isVisible().catch(() => false))) { console.log("WHY " + 'NOASK', miss, await p.evaluate(id => { const c = document.querySelector(`[data-card="${id}"]`); return c ? c.className + ' ' + c.innerText.replace(/\s+/g, ' ').slice(0, 200) : 'no card'; }, miss)); return false; } await ask.evaluate(e => e.click()); await p.waitForTimeout(600); await boxReady();
           const fix = p.locator('.fitbox .fixbtn', { hasText: 'Add it, with' }).first(); if (!(await fix.isVisible().catch(() => false))) { const t = await p.evaluate(() => (document.querySelector('.fitbox') || {}).innerText || ''); if (/doesn't fit/.test(t)) { await p.evaluate(() => { const c = document.querySelector('.fitbox [data-act="fitcancel"]'); if (c) c.click(); }); return 'nofit'; } console.log("WHY " + 'BOX', miss, await p.evaluate(() => [...document.querySelectorAll('.fitbox')].map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 600)).join(' / '))); return false; }
           await fix.evaluate(e => e.click()); await p.waitForTimeout(600); continue; }
       } return false; };
@@ -531,13 +536,20 @@ async function tapTimes(p) { const out = []; const n = await p.evaluate(() => wi
     for (let i = 0; i < nd && !found; i++) {
       await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('sites'); }, i); await p.waitForTimeout(500);
       await p.waitForFunction(() => !window.__kairouteFitPending || window.__kairouteFitPending() === 0, null, { timeout: 8000, polling: 100 }).catch(() => {});
-      const ask = await p.$$eval('#view [data-act="fitask"]', xs => xs.map(x => x.dataset.id).filter(Boolean));
+      // (A sight the planner keeps with its area on another day, or one closed today, has a box of its own, with no ways
+      // to work out: tools/ui/sights-plan-check.cjs reads those. This step is about the box that weighs the day's time.)
+      const ask = await p.$$eval('#view [data-act="fitask"]', xs => { const not = new Set([...document.querySelectorAll('#view .keptbadge, #view .shutbadge')].map(b => b.dataset.id)); return [...new Set(xs.map(x => x.dataset.id).filter(id => id && !not.has(id)))]; });
       for (const id of ask.slice(0, 2)) { const sel = `#view [data-act="fitask"][data-id="${id}"]`; if (!(await p.$(sel))) continue; const tA = Date.now(); await tapSel(p, sel);
         await p.waitForSelector('.fitbox', { timeout: 5000 }).catch(() => {}); if (await p.$('.fitbox')) { found = { i, id, ms: Date.now() - tA }; break; } } }
     // The box opens at once and its ways to fit fill in a moment later: they do arrive (never left "working out").
     if (found) { const t0 = Date.now(); await p.waitForFunction(() => !/Working out the ways/.test((document.querySelector('.fitbox') || {}).innerText || ''), null, { timeout: 15000, polling: 100 }).catch(() => {});
       const txt = await p.evaluate(() => (document.querySelector('.fitbox') || {}).innerText || '');
-      check("A won't-fit box fills in its ways to fit within a few seconds", !/Working out the ways/.test(txt) && /one tap|no way to fit|Untick picks/i.test(txt) && Date.now() - t0 < 8000, `after ${Date.now() - t0} ms: ${txt.replace(/\s+/g, ' ').slice(0, 160)}`); }
+      // The page times its own work, from the box opening to its ways showing. This test's clock sees that work only when
+      // it happens to look before it starts, and read 0 when it looked after (Dec 15: 8.8 s on a run that looked in
+      // time, on a box that had always taken that long). Both must be within the limit, and the page must have timed it.
+      const took = await p.evaluate(() => window.__kairouteFitTook ? window.__kairouteFitTook() : null), seen = Date.now() - t0;
+      console.log(`The won't-fit box of ${found.id} (day ${found.i + 1}) worked out its ways in ${took ? took.ms : '?'} ms on a phone-speed CPU: ${took ? took.full : '?'} full plans of the trip, ${took ? took.quick : '?'} quick ones`);
+      check("A won't-fit box fills in its ways to fit within a few seconds", !/Working out the ways/.test(txt) && /one tap|no way to fit|Untick picks/i.test(txt) && seen < 8000 && !!took && took.ms < 8000, `after ${seen} ms on the test's clock and ${took ? `${took.ms} ms on the page's own (${took.full} full plans of the trip, ${took.quick} quick ones)` : 'no time kept by the page'}: ${txt.replace(/\s+/g, ' ').slice(0, 160)}`); }
     if (found) { const j = (found.i + 1) % nd; await p.evaluate(j => { window.__kairouteGo('day', j); window.__kairouteGo('sites'); }, j); await p.waitForTimeout(600); }
     check("A won't-fit box closes when the traveler goes to another day", !!found && !(await p.$('.fitbox')), !found ? 'no sight opened a won\'t-fit box' : `the box for ${found.id} (day ${found.i + 1}) stayed open on another day`);
     const left = await p.$('.fitbox'); if (left) await p.evaluate(() => { const b = document.querySelector('.fitbox'); if (b) b.remove(); }); }
