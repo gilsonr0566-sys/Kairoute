@@ -260,6 +260,21 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         if (x.mode === "walk" && x.source === "estimate" && x.min >= 5 && typeof routesUnreachable === "function" && routesUnreachable()) leg.walkEst = true;
         if (x.pierName) leg.pier = x.pierName; if (x.from) leg.from = x.from; if (x.to) leg.to = x.to; if (x.options) leg.options = x.options;
         if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
+        // R-49 (E108): a ride is named after a line of the timetable only when the timetable lists that line at the ride's
+        // own time. An answer names the quickest way of its kind found in the day (a train known by its own number runs
+        // once) and carries every departure of the kind beside it: a ride timed on another of those is named by its kind,
+        // and its steps are said as those of the departure they belong to (Dec 15, real timetables: the 5:07 pm train
+        // back to the ship read "Train FR 8606", a train that leaves once, at 6:49 am).
+        const startAt = KEngine.fin(x.fitLeave) ? x.fitLeave : items.length ? items[items.length - 1].time + (items[items.length - 1].dur || 0) : ep.start;
+        const otherOf = (o, fit) => { const A = o && o.ans; if (!A || o.kind === "ferry" || o.mode === "boat" || !Array.isArray(A.kindDeps) || !A.kindDeps.length) return null;
+          const own = (Array.isArray(A.deps) ? A.deps : []).filter(q => q && KEngine.fin(q.t)), lv = q => q.t - (KEngine.fin(q.lead) ? +q.lead : (A.access && +A.access.min) || 0), at = fit && KEngine.fin(fit.dep) ? fit.dep : null;
+          if (at != null ? own.some(q => Math.abs(q.t - at) <= 1) : KEngine.fin(startAt) && own.some(q => lv(q) >= startAt - 10 && lv(q) <= startAt + 60)) return null;
+          const ref = at != null ? at : KEngine.fin(startAt) ? startAt : 0, near = own.slice().sort((p, q) => Math.abs(p.t - ref) - Math.abs(q.t - ref))[0];
+          return { own: near ? near.t : null, dep: at }; };
+        const kindWord = o => { const w = String(o.kind || "ride"); return w[0].toUpperCase() + w.slice(1); };
+        const oth = otherOf(x, KEngine.fin(x.fitDep) ? { dep: x.fitDep } : null);
+        if (oth) { leg.otherDep = oth; leg.how = kindWord(x); }
+        if (KEngine.fin(x.fitDep) && KEngine.fin(x.fitLeave)) { leg.fitDep = x.fitDep; leg.fitLeave = x.fitLeave; } // the departure the ride is timed on (R-49)
         // R-55: a taxi back past a train of a timetable that came with the app (the day's stops end too late for its last
         // departure in time) says why, with the day that timetable was checked. The engine leaves that ride word for word
         // the ride with no shipped timetable (R-54) and only marks it.
@@ -268,8 +283,12 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         // A ride that offers only the map's own lines (a train line from the places file) with no timetable answer yet says
         // so too: more ways, a boat among them, may come (Nov 28 live check: Naples to Sorrento showed the train and taxi,
         // no ferry, and said nothing while the helper answered "too many requests").
-        if (x.mode !== "walk" && x.mode !== "boat" && x.mode !== "lift" && x.from && x.to && !x.ans && (x.options || []).every(o => !o.ans)) { const s = transitAsking(x.from, x.to);
-          if (s && noAnswer(x.from, x.to)) { leg.asking = s; if (leg.kind !== "car" || (x.options || []).some(o => !["car", "walk"].includes(UIKIND[o.kind] || "car"))) leg.askingLines = true; } }
+        // A timetable that came with the app is no live answer (R-54): its ride says so while the lookup is still out, as a
+        // boat, which is never shipped, may be among the ways still to come (Dec 15, the release check: a metro and a train
+        // from shipped timetables stood on the day with the lookup refused and said nothing).
+        const live = o => !!(o && o.ans && !o.ans.pack), packed = [x].concat(x.options || []).map(o => o && o.ans && o.ans.pack).find(Boolean);
+        if (x.mode !== "walk" && x.mode !== "boat" && x.mode !== "lift" && x.from && x.to && !live(x) && (x.options || []).every(o => !live(o))) { const s = transitAsking(x.from, x.to);
+          if (s && noAnswer(x.from, x.to)) { leg.asking = s; if (packed) leg.askingPack = packed; if (leg.kind !== "car" || (x.options || []).some(o => !["car", "walk"].includes(UIKIND[o.kind] || "car"))) leg.askingLines = true; } }
         // Every way for this ride is a choice on the plan (the ride chips): a tap saves it as the traveler's own choice for
         // this ride, and the engine plans with it.
         if (x.from && x.to && x.options && x.options.length > 1) {
@@ -290,7 +309,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
           const ownBy = o => hardDay && fitOf(o) ? { leaveBy: fitOf(o).leave } : hardDay && leave != null && KEngine.fin(ep.endBy) && KEngine.fin(quick) && o.min > quick ? { leaveBy: ep.endBy - o.min } : {};
           // R-49 (Dec 9): a way timed from a real departure shows its own ride, door to door (the train's 1 h 8 min), never the
           // time from leaving to the back-by (1 h 46 min with the spare), beside the leave-by for that departure.
-          leg.choices = x.options.filter(inTime).map(o => Object.assign({ id: o.id, label: o.how, min: fitOf(o) ? fitOf(o).ride : o.min, kind: UIKIND[o.kind] || "car" }, o.kind !== "walk" && o.source !== "timetable" ? { est: true } : {}, ownBy(o))); // est: no timetable confirms its time
+          leg.choices = x.options.filter(inTime).map(o => Object.assign({ id: o.id, label: otherOf(o, o.id === x.choice && KEngine.fin(x.fitDep) ? { dep: x.fitDep } : fitOf(o)) ? kindWord(o) : o.how, min: fitOf(o) ? fitOf(o).ride : o.min, kind: UIKIND[o.kind] || "car" }, o.kind !== "walk" && o.source !== "timetable" ? { est: true } : {}, ownBy(o))); // est: no timetable confirms its time
         }
         items.push({ type: "travel", leg, time: (items.length ? items[items.length - 1].time + (items[items.length - 1].dur || 0) : ep.start) }); return;
       }

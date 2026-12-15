@@ -164,6 +164,16 @@ async function cards(browser, url, first, opt) { // opt: { ways: the most one-ta
   opt = opt || {}; const wayMax = opt.ways == null ? WAYS : opt.ways;
   const fails = [], stat = { folds: 0, taps: 0, fit: 0, needs: 0, looks: 0, moved: 0, added: 0, kept: 0, shut: 0, shorter: 0, timed: 0, plans: 0, ways: 0, wayKinds: {} }, A = await open(browser, url, 'example'); let B = null; // (B: the page the "Needs" boxes are opened on)
   if (!A || !A.days || !A.days.length) { if (A) await A.ctx.close(); return Object.assign({ fails: ['the sample trip did not open'] }, stat); }
+  // The rule itself first, as a table: what a plan with the sight added makes shorter, a visit measured with the lunch
+  // eaten inside it. (A planted copy fails here whatever boxes the trip happens to show: Dec 15, the trip's plan changed
+  // with the timetables that ship with the app, and the proof had lost the one box that showed it.)
+  { const S = (id, minutes, lunchCut) => ({ type: 'stop', place: { id, name: 'Sight ' + id, minutes, lunchCut: lunchCut || 0 } }), M = len => ({ type: 'meal', meal: { label: 'Lunch', len } }), P = (...items) => ({ items });
+    const rows = [['lunch moved inside a visit that is as long as before', P(S('a', 120), M(60)), P(S('a', 85, 35), M(35)), 'lunch 60>35'],
+      ['a visit 20 min shorter', P(S('a', 120), M(60)), P(S('a', 100), M(60)), 'Sight a 120>100'],
+      ['a visit that had lunch inside it and no longer does, 15 min shorter in all', P(S('a', 100, 35), M(35)), P(S('a', 120), M(35)), 'Sight a 135>120'],
+      ['nothing shorter', P(S('a', 120), S('b', 30), M(60)), P(S('a', 120), S('b', 45), M(60)), '']];
+    for (const [what, base, p, want] of rows) { const got = await A.p.evaluate(([p, base]) => typeof window.__kairouteShortened === 'function' ? window.__kairouteShortened(p, base).map(x => x.name + ' ' + x.from + '>' + x.to).join(', ') : 'no rule to read', [p, base]); stat.rule = (stat.rule || 0) + 1;
+      if (got !== want) fails.push(`the rule (${what}): the page names "${got}" as made shorter, not "${want}"`); } }
   for (const d of A.days) { if (d.type === 'sea' || (opt.days && !opt.days.includes(d.i)) || (first && fails.length)) continue; const where = `sample day ${d.i + 1} (${d.type} ${d.dest})`;
     await A.p.evaluate(i => window.__kairouteGo('sites', i), d.i); await A.p.waitForTimeout(1500); await A.settle(); await A.p.waitForTimeout(300);
     const folded = await A.p.evaluate(i => { const ep = window.__kairouteEngine2()[i]; return ep && !ep.error ? (ep.folded || []).map(String) : []; }, d.i);
@@ -267,6 +277,7 @@ async function cards(browser, url, first, opt) { // opt: { ways: the most one-ta
   two.fails.slice(0, 12).forEach(f => log('       ' + f.slice(0, 600)));
   if (!two.folds || !two.taps) { bad++; log('NOT TESTED: the sample trip showed no sight seen inside another visit, or no card to tap (update this check)'); }
   if (!two.looks || !two.moved) { bad++; log('NOT TESTED: the sample trip showed no "Needs ..." card to open, or none for a sight another day holds (update this check)'); }
+  if (!two.rule) { bad++; log('NOT TESTED: the table of what a plan makes shorter was not read (update this check)'); }
   if (!two.kept || !two.shut || !two.shorter) { bad++; log('NOT TESTED: the sample trip showed no card for a sight the planner keeps with its area on another day, none for one closed that day, or no box that fits only if something gets shorter (update this check)'); }
   if (!two.timed) { bad++; log('NOT TESTED: no box that weighs the day\'s time had the plans of its ways counted (update this check)'); }
   if (!two.wayKinds.swapHeld || !(two.wayKinds.dayHeld || two.wayKinds.day)) { bad++; log('NOT TESTED: no swap for a sight another day holds was tapped, or no way to another day (update this check)'); }

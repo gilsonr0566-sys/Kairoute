@@ -559,6 +559,7 @@ if (typeof window !== "undefined") window.__kairouteFitPending = () => fitQueue.
 if (typeof window !== "undefined") window.__kairouteFitExact = id => { const d = day(); return fitsAll(fitTrial(d, [...d.selected, id], null, true)); };
 if (typeof window !== "undefined") window.__kairouteTimesFixed = () => timesFixed(day());
 if (typeof window !== "undefined") window.__kairouteTryAdd = id => addPick(day(), id, true);
+if (typeof window !== "undefined") window.__kairouteShortened = (p, base) => shortened(p, base); // the rule itself, for the checks' table
 // Safety net: day i's stops reached after their last sensible entry (the "you'd get there too late" warning).
 if (typeof window !== "undefined") window.__kairouteLateStops = i => { const d = trip.days[i], pl = cityFor(d) && !noShore(d) ? buildPlan(d) : null; return pl && !pl.error ? { n: pl.items.filter(x => x.type === "stop" && !x.place.along).length, late: pl.items.filter(x => x.type === "stop" && x.ohLate).map(x => `${x.place.name} at ${fmt(x.time)} (closes ${fmt(x.closes)})`) } : null; };
 // Why a sight would or wouldn't tick on a day (checks): each part of fitsWith, measured as the tap measures it.

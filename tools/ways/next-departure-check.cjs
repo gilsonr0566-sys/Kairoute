@@ -7,6 +7,9 @@
 //      names that departure; no "no timetable confirms" sentence on a timetabled ride.
 //   B. departures listed only until 9:50 am (a partial answer): no afternoon departure is named, and the ride back is not
 //      timed from a departure that isn't listed.
+//   C. the answer names the day's quickest train by its own number, with the one departure it has (6:35 am), beside
+//      every departure of the kind: the ride back is timed on a later one, the Day plan and the countdown card name
+//      that one, the ride is named by its kind, and its steps are said as the 6:35 am departure's (E108).
 // The fit on the page's own engine: a departure already gone is never taken; the latest with the spare is.
 // Copies of the page that ignore the spare, or take a departure already gone, must fail (planted bugs).
 // Usage: node tools/ways/next-departure-check.cjs [beta2-site]   (exit 1 on any failure)
@@ -23,10 +26,14 @@ const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) %
 const parse = s => { const m = String(s).match(/(\d{1,2}):(\d{2}) (am|pm)/); if (!m) return null; return (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2]; };
 const SCEN = {
   A: { step: 5, last: 1200, dur: 40, partial: false },
-  B: { step: 30, last: 590, dur: 68, partial: true } };
+  B: { step: 30, last: 590, dur: 68, partial: true },
+  C: { step: 30, last: 1200, dur: 40, partial: false, own: [395] } };
 const depsOf = s => { const out = []; for (let t = 365; t <= s.last; t += s.step) out.push({ t, lead: LEAD, dur: s.dur }); return out; };
 // Shaped as the helper's answer (worker/transit.js): names are strings, the path is [lng, lat] points.
-const trainOpt = (a, b, s) => { const deps = depsOf(s), wait = Math.min(s.step * 0.5, 15) + 3;
+// (C: the answer names the day's quickest train, known by its own number, with the one departure it has; every
+// departure of the kind is beside it, as the helper and the timetables that come with the app send them.)
+const trainOpt = (a, b, s) => { const all = depsOf(s), deps = s.own ? all.filter(d => s.own.includes(d.t)) : all, wait = Math.min(s.step * 0.5, 15) + 3;
+  if (s.own) return Object.assign(trainOpt(a, b, Object.assign({}, s, { own: null })), { label: 'Train FR 77 + 1 change', steps: ['Train FR 77: Pompei Scavi to Napoli Garibaldi, ' + (s.dur - LEAD - 10) + ' min', 'Metro 1: Garibaldi to Municipio, 6 min'], deps, kindDeps: all, everySrc: 'none', everyN: 0 });
   return { mode: 'train', kind: 'Train', label: 'Train 1 + 1 change', operator: '', from: 'Pompei Scavi Villa dei Misteri', to: 'Municipio', mainFrom: 'Pompei Scavi Villa dei Misteri', mainTo: 'Napoli Garibaldi', changes: 1,
     ride: s.dur - LEAD - 4, wait, every: s.step, everySrc: 'timetable', everyN: deps.length, access: { how: 'walk', min: LEAD, km: 0.45 }, egress: { how: 'walk', min: 4, km: 0.3 },
     min: Math.round(s.dur + wait), km: 27, stops: 20, hours: '', fare: '', steps: ['Train: Pompei Scavi to Napoli Garibaldi, ' + (s.dur - LEAD - 10) + ' min', 'Metro 1: Garibaldi to Municipio, 6 min'], deps, kindDeps: deps, checked: '2026-12-07',
@@ -57,12 +64,18 @@ async function run(html, s) {
   const unit = await p.evaluate(() => { const E = window.KEngine, D = (ts, dur) => ts.map(t => ({ t, lead: 5, dur })), o = (ts, dur) => ({ ans: { deps: D(ts, dur) } });
     const g = (x, from, by) => { const f = E.depFit(x, from, by); return f ? f.dep : null; }, run = []; for (let t = 700; t <= 900; t += 30) run.push(t);
     return { gone: g(o([600], 30), 700, 1000), short: g(o(run, 40), 650, 1000), long: g(o(run, 100), 650, 1000) }; });
+  // The last ride of the day as the Day plan writes it, the departure the plan is timed on, and the countdown card's own.
+  const leg = await p.evaluate(() => { const ls = [...document.querySelectorAll('#view .tl.leg')], e = ls[ls.length - 1]; if (!e) return null; const tx = x => x.textContent.replace(/\s+/g, ' ').trim();
+    const head = (e.querySelector('.what > span') || e).cloneNode(true); head.querySelectorAll('.sub, .ridechips, .ridenote').forEach(x => x.remove()); // (the ride's own line, without its steps and choices)
+    return { title: tx(head).slice(0, 140), subs: [...e.querySelectorAll('.ridesub')].map(tx), chips: [...e.querySelectorAll('.ridechip')].map(tx) }; });
+  const fit = await p.evaluate(() => { const it = ((window.__kairouteEngine2()[1] || {}).items || []).filter(x => x.t === 'ride'), r = it[it.length - 1] || {}; return { dep: r.fitDep, leave: r.fitLeave }; });
+  const live = await p.evaluate(() => { try { return window.__kairouteLiveTest.ride(1); } catch (e) { return { err: String(e) }; } });
   const txt = await p.evaluate(() => document.body.innerText);
   if (process.env.DUMP) console.log(await p.evaluate(() => { const ep = window.__kairouteEngine2()[1] || {}; let F = null; try { F = window.__kairouteFacts.day(1); } catch (e) { F = String(e); } return JSON.stringify({ F, r49: (window.__r49 || []).slice(-3), endBy: ep.endBy, end: ep.end, tail: (ep.items || []).slice(-4).map(x => ({ t: x.t, at: x.at, min: x.min, kind: x.kind, leaveAt: x.leaveAt, depAt: x.depAt, opts: (x.options || []).map(o => o.id + ':' + o.min) })) }); }));
   await b.close(); sv.close();
   const i = txt.lastIndexOf('Back at the ship'), j = txt.lastIndexOf('Free time', i), tail = j >= 0 && i > j ? txt.slice(j, i) : '';
   if (process.env.DUMP) console.log(txt.slice(Math.max(0, i - 1500), i + 300));
-  return { back, tail, errs, unit }; }
+  return { back, tail, errs, unit, leg, fit, live }; }
 function judge(name, s, r) {
   const bad = [];
   if (r.errs.length) bad.push(name + ': page errors: ' + r.errs.join(' | '));
@@ -74,6 +87,25 @@ function judge(name, s, r) {
   const endBy = parse((r.tail.match(/to be back by (\d{1,2}:\d{2} [ap]m)/) || [])[1]), leave = parse((r.tail.match(/Leave here by (\d{1,2}:\d{2} [ap]m)/) || [])[1]);
   const named = [...r.tail.matchAll(/Next departure about (\d{1,2}:\d{2} [ap]m)/g)].map(m => parse(m[1]));
   const deps = depsOf(s);
+  if (name === 'C') {
+    // The departure the plan is timed on is the one the Day plan and the countdown card name, and the ride is not
+    // named after a train the timetable lists at another time only (E108).
+    const f = r.fit || {}, own = s.own[0], L = r.leg, lv = r.live && r.live.ride;
+    if (r.back.kind !== 'train') bad.push('C: the ride back is ' + r.back.kind + ', not the timetabled train');
+    if (!(f.dep > 0) || !deps.some(x => x.t === f.dep)) { bad.push('C: the ride back is not timed on a listed departure (' + f.dep + ')'); return bad; }
+    if (f.dep === own) { bad.push('C: NOT TESTED: the plan takes the named train\'s own departure (update this check)'); return bad; }
+    if (!lv) bad.push('C: the countdown card has no train back');
+    else { if (lv.next !== f.dep) bad.push('C: the plan takes the ' + fmt(f.dep) + ' train and the countdown card names the ' + (lv.next == null ? 'none' : fmt(lv.next)) + ' one');
+      if (lv.last == null || lv.last < f.dep) bad.push('C: the countdown card\'s last safe train (' + (lv.last == null ? 'none' : fmt(lv.last)) + ') is earlier than the one the plan takes (' + fmt(f.dep) + ')'); }
+    if (!L) { bad.push('C: no ride back on the Day plan'); return bad; }
+    if (/FR 77/.test(L.title) || L.chips.some(c => /FR 77/.test(c))) bad.push('C: the ' + fmt(f.dep) + ' ride is named after a train that leaves once, at ' + fmt(own) + ' ("' + L.title.slice(0, 70) + '")');
+    const st = L.subs.find(t => /FR 77/.test(t));
+    if (!st) bad.push('C: NOT TESTED: the ride back shows no steps to read');
+    else { if (!st.includes('As the ' + fmt(own) + ' departure runs: ')) bad.push('C: the ride\'s steps name the ' + fmt(own) + ' train without saying they are that departure\'s ("' + st.slice(0, 90) + '")');
+      if (!st.includes('At ' + fmt(f.dep) + ' the line and its stops may differ')) bad.push('C: the ride\'s steps do not say the ' + fmt(f.dep) + ' departure may differ from them'); }
+    if (!named.includes(f.dep)) bad.push('C: the Day plan does not name the ' + fmt(f.dep) + ' departure the ride is timed on (names ' + (named.map(fmt).join(', ') || 'none') + ')');
+    return bad;
+  }
   if (name === 'A') {
     if (r.back.kind !== 'train') bad.push('A: the ride back is ' + r.back.kind + ', not the timetabled train');
     if (endBy == null || leave == null) { bad.push('A: no leave-by / back-by on the free time row'); return bad; }
@@ -107,10 +139,20 @@ function judge(name, s, r) {
   const pc = await run(html.replace(RIDE, 'min: o.min,'), SCEN.A), cbad = judge('A', SCEN.A, pc).filter(x => !/page errors/.test(x)); checks++;
   if (cbad.length) console.log('ok   planted "choice shows the budget" caught: ' + cbad[0]); else { console.log('FAIL planted "choice shows the budget" not caught'); fails++; }
   // Planted bug 2 (review, Dec 8): a departure already gone is taken.
-  const GONE = 'if (leave < from || leave + +d.dur + slack > endBy) continue;';
+  const GONE = 'if (leave < from || leave + +d.dur + slack > endBy ||';
   if (!html.includes(GONE)) { console.log('FAIL: the fit no longer reads as expected (' + GONE + ')'); fails++; }
-  const pg = await run(html.replace(GONE, 'if (leave + +d.dur + slack > endBy) continue;'), SCEN.A), gbad = judge('A', SCEN.A, pg).filter(x => !/page errors/.test(x)); checks++;
+  const pg = await run(html.replace(GONE, 'if (leave + +d.dur + slack > endBy ||'), SCEN.A), gbad = judge('A', SCEN.A, pg).filter(x => !/page errors/.test(x)); checks++;
   if (gbad.length) console.log('ok   planted "departure already gone" caught: ' + gbad[0]); else { console.log('FAIL planted "departure already gone" not caught'); fails++; }
+  // Planted bug 4 (Dec 15, E108): the card and the Day plan read only the named train's own departures.
+  const OWN = '(list || depsOf(o)).filter(d => d.t - d.lead + d.dur + (slack || 0) <= endBy';
+  if (!html.includes(OWN)) { console.log('FAIL: the safe departures no longer read as expected (' + OWN + ')'); fails++; }
+  const po = await run(html.replace(OWN, '(o && o.deps || []).filter(d => d.t - d.lead + d.dur + (slack || 0) <= endBy'), SCEN.C), obad = judge('C', SCEN.C, po).filter(x => !/page errors/.test(x)); checks++;
+  if (obad.length) console.log('ok   planted "the card reads the named train\'s own departures" caught: ' + obad[0]); else { console.log('FAIL planted "the card reads the named train\'s own departures" not caught'); fails++; }
+  // Planted bug 5 (Dec 15, E108): a ride timed on another departure keeps the name of the day's quickest train.
+  const NAMED = 'if (oth) { leg.otherDep = oth; leg.how = kindWord(x); }';
+  if (!html.includes(NAMED)) { console.log('FAIL: the ride\'s name no longer reads as expected (' + NAMED + ')'); fails++; }
+  const pn = await run(html.replace(NAMED, 'if (false) { leg.otherDep = oth; leg.how = kindWord(x); }'), SCEN.C), nbad = judge('C', SCEN.C, pn).filter(x => !/page errors/.test(x)); checks++;
+  if (nbad.length) console.log('ok   planted "named after a train of another time" caught: ' + nbad[0]); else { console.log('FAIL planted "named after a train of another time" not caught'); fails++; }
   console.log('next-departure check: ' + checks + ' checks, ' + fails + ' failed');
   process.exit(fails ? 1 : 0);
 })();

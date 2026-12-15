@@ -5,7 +5,9 @@
 // one for the last ride back, each from a station 1.3 km from the ride's own start, every 5 minutes, quicker than the road.
 //   1 THE RULE     which trip days a shipped timetable may stand in for (age, timetable season): the page's own answers
 //                  for a table of days.
-//   2 THE DAY      the ride out is on the shipped train and says when its timetable was checked; the leave-by for the
+//   2 THE DAY      the ride out is on the shipped train and says when its timetable was checked, and, with the lookup
+//                  not answering, that the timetable came with the app and other ways to go may not be shown (R-18);
+//                  the leave-by for the
 //                  last ride back is not later than with no shipped timetable; the countdown card's "last safe train"
 //                  is not later than the one the plan takes (a quicker, later train is in the made-up timetable), and
 //                  the card names the train as written; the departure taken can be reached from where the traveler is
@@ -37,6 +39,7 @@ const PLANTS = [
   ['a taxi back past a shipped train that says nothing of it (R-55)', 'if (x.backMiss && x.backMiss.pack && x.kind === "taxi") leg.note = ', 'if (false) leg.note = '],
   ['the day never planned again to the shipped train back (R-55)', 'if (win.backFirst || !win.hard || !backMissOf(a)) return a;', 'if (true) return a;'],
   ['a shipped timetable\'s stops named as the operator\'s data file writes them (R-11)', 'return { rides: borrowGap(a, b, e, null, rides.map(tidyRide)), why: "", at: e.at, kind: kinds[0] };', 'return { rides: borrowGap(a, b, e, null, rides), why: "", at: e.at, kind: kinds[0] };'],
+  ['a ride on a shipped timetable silent while the lookup is out (R-18)', 'const live = o => !!(o && o.ans && !o.ans.pack),', 'const live = o => !!(o && o.ans),'],
   ['a shipped boat read', '&& String(o.mode || o.kind || "").toLowerCase() !== "ferry").map(o => Object.assign(o, { pack: at, at: when }))', ').map(o => Object.assign(o, { pack: at, at: when }))'],
 ];
 function serve(file) { return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
@@ -62,7 +65,7 @@ function shipped(a, b, at, kinds, min, name, fastAfter, slow) { const step = (sl
   const ans = mode => ({ o: [o(mode)], K: { [mode[0].toUpperCase() + mode.slice(1)]: K } }), out = {}; for (const [kd, mode] of Object.entries(kinds)) out[kd] = ans(mode);
   return [a.lat, a.lng, b.lat, b.lng, at, out]; }
 async function read(browser, url, first) {
-  const fails = [], seen = { rule: 0, out: 0, back: 0, safe: 0, reach: 0, kind: 0, old: 0, boat: 0, live: 0, kept: 0, stay: 0, first: 0, said: 0, words: 0 };
+  const fails = [], seen = { rule: 0, out: 0, back: 0, safe: 0, reach: 0, kind: 0, old: 0, boat: 0, live: 0, kept: 0, stay: 0, first: 0, said: 0, wait: 0, words: 0 };
   const errs = [], ctxs = [];
   // The example trip on a fresh page (nothing kept from a reading before).
   const open = async () => { const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, timezoneId: 'America/Chicago' }); ctxs.push(ctx);
@@ -71,6 +74,10 @@ async function read(browser, url, first) {
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2500);
     { const b = p.locator('[data-act="loadsample"]').first(); if (await b.isVisible().catch(() => false)) await b.click(); await p.waitForTimeout(5000); }
+    // The timetables the build really ships are taken out: every reading starts from the trip with no shipped timetable
+    // and puts its own made-up one in (Dec 15: once the real look-ups shipped a train for this trip's ship day, "the day
+    // with no shipped timetable" was read with one, and a made-up quicker train read as a later leave-by).
+    await p.evaluate(() => { if (typeof window.__kairoutePackSet === 'function') window.__kairoutePackSet([]); }); await p.waitForTimeout(600);
     return p; };
   try {
     let p = await open();
@@ -106,6 +113,10 @@ async function read(browser, url, first) {
         // The stops' names as on the sign (R-11, E107).
         if (subs.some(t => /Shipped, Station A/.test(t))) seen.words++; for (const t of subs) if (DATA_MARKS.test(t)) fails.push(`day ${di + 1}: a ride names a stop as the operator's data file writes it ("${t.slice(0, 200)}")`);
         if (!/timetable checked/i.test(txt)) fails.push(`day ${di + 1}: the ride out is on a shipped timetable and the Day plan does not say when it was checked ("${txt.slice(0, 160)}")`);
+        // While the lookup is out (this page reaches no helper) the ride says its timetable is the one that came with the
+        // app and that other ways to go may not be shown: a boat is never shipped (R-18; Dec 15, the release check).
+        if (subs.some(t => /can't reach its ride lookup right now: the timetable used came with the app \(checked [^)]+\), and other ways to go may not be shown/.test(t))) seen.wait++;
+        else fails.push(`day ${di + 1}: the ride out is on a shipped timetable with the ride lookup not answering, and the Day plan does not say that its timetable came with the app and that other ways to go may not be shown ("${txt.slice(0, 200)}")`);
         if (!(o1.min >= o1.ans.min && (o1.steps || []).some(s => /Allow \d+ min to reach this route's start/.test(s)))) fails.push(`day ${di + 1}: the shipped train's station is 1.3 km from the ride's start and the ride does not count the way there (${o1.min} min, steps: ${(o1.steps || []).join('; ').slice(0, 120)})`); }
       if (!b1 || !back0) fails.push(`day ${di + 1}: no last ride to read`);
       else { seen.back++; if (b1.min < back0.min) fails.push(`day ${di + 1}: with a shipped train the leave-by for the last ride back is later (${b1.how}, ${b1.min} min before the time to be back; ${back0.how}, ${back0.min} min with none)`);
@@ -187,7 +198,7 @@ async function read(browser, url, first) {
   const srv = await serve(FILE), r = await read(browser, srv.url); srv.close();
   log(`1-4 ${TRIP}: ${r.seen.rule} days asked of the rule; ride out on the shipped train ${r.seen.out}, last ride back read ${r.seen.back}, its departure reachable ${r.seen.reach}, the countdown card\'s last safe train read ${r.seen.safe}, stops named as on the sign ${r.seen.words}; not used: another kind of day ${r.seen.kind}, too old ${r.seen.old}, a boat ${r.seen.boat}, beside a live answer ${r.seen.live}, saved on the phone ${r.seen.kept}; a stay over different kinds of day ${r.seen.stay}; the way back first (R-55): the app's day on the slower shipped train ${r.seen.first}, the reason read on the traveler's fuller day ${r.seen.said}`);
   if (r.fails.length) { bad += r.fails.length; log(`FAIL ${r.fails.length}:`); r.fails.forEach(f => log('       ' + f)); }
-  else if (!r.seen.rule || !r.seen.out || !r.seen.back || !r.seen.reach || !r.seen.safe || !r.seen.stay || !r.seen.first || !r.seen.said || r.seen.words < 2) { bad++; log('NOT TESTED: a reading met nothing to read (see the counts above)'); }
+  else if (!r.seen.rule || !r.seen.out || !r.seen.back || !r.seen.reach || !r.seen.safe || !r.seen.stay || !r.seen.first || !r.seen.said || !r.seen.wait || r.seen.words < 2) { bad++; log('NOT TESTED: a reading met nothing to read (see the counts above)'); }
   else log('ok   a shipped timetable is used only for its own kind of day, fresh, in its season, never a boat, never beside a full live answer, never saved; it never moves a leave-by later, and what the Day plan says of it is true');
   for (const [name, from, to] of PLANTS) {
     const fr = [].concat(from), tt = [].concat(to); // (a planted bug may take more than one piece of the rule's text)

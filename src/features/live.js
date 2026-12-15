@@ -469,7 +469,7 @@ function rideBack(d, plan, st) {
   // (R-54: never one whose timetable only came with the app, unless the plan fitted it to a departure: its safe
   // departures then stop at that one, see safeDeps.)
   const end = plan.items.findIndex(i => i.type === "end"); if (end < 2) return null;
-  let ri = -1; for (let k = end - 1; k > 0; k--) { const it = plan.items[k]; if (it.type === "travel" && it.leg.transit && (it.leg.transit.deps || []).length && !(it.leg.transit.pack && !KEngine.fin(it.leg.transit.lastLeave))) { ri = k; break; } if (it.type === "travel" && it.leg.mode !== "walk" && it.leg.min > 25) break; }
+  let ri = -1; for (let k = end - 1; k > 0; k--) { const it = plan.items[k]; if (it.type === "travel" && it.leg.transit && depsOf(it.leg.transit).length && !(it.leg.transit.pack && !KEngine.fin(it.leg.transit.lastLeave))) { ri = k; break; } if (it.type === "travel" && it.leg.mode !== "walk" && it.leg.min > 25) break; }
   if (ri < 1) return null;
   const ti = plan.items[ri], o = ti.leg.transit, at = plan.items[ri - 1], origin = at && at.place, land = plan.items[ri + 1] && plan.items[ri + 1].place;
   if (!origin || !KEngine.fin(origin.lat)) return null;
@@ -477,14 +477,17 @@ function rideBack(d, plan, st) {
   const after = land && KEngine.fin(land.lat) && hav(land, st.point) > 0.05 ? legTo(land, st.point).min : 0;
   const here = st.from, toPoint = hav(here, st.point), toOrigin = hav(here, origin), span = hav(origin, st.point);
   if (toPoint < 2 || toOrigin > toPoint) return null; // already near the ship, or closer to it than to the ride
-  const slack = ti.leg.slack || 0, safe = safeDeps(o, st.backBy - after, slack);
+  // (R-49: the departures the plan itself is timed on, every one of the kind: see depsOf.)
+  const all = depsOf(o), slack = ti.leg.slack || 0, safe = safeDeps(o, st.backBy - after, slack, all);
   // Getting from here to where the planned ride starts (nothing when you're there already).
   const extra = toOrigin <= 0.3 ? 0 : legTo(here, origin).min;
   // GPS between the ride's start and the ship, away from the start: you're on your way back.
   if (st.src === "GPS" && toOrigin > 1.5 && toOrigin + toPoint <= span * 1.25) return null;
   const leaveFor = x => x.t - x.lead - extra, now = st.now;
-  const kind0 = String(o.kind || "Train"), kind = kind0.charAt(0).toUpperCase() + kind0.slice(1), word = kind.toLowerCase(), where = o.from || "the " + (o.mode === "ferry" ? "pier" : "station"); // (the kind opens a sentence)
-  const planned = o.deps.find(x => x.t - x.lead >= ti.time) || null;
+  const kind0 = String(o.kind || "Train"), kind = kind0.charAt(0).toUpperCase() + kind0.slice(1), word = kind.toLowerCase(), other = !!ti.leg.otherDep, where = other ? "" : o.from || "the " + (o.mode === "ferry" ? "pier" : "station"); // (the kind opens a sentence; other: the departure is not the named line's own, so its stop is not named, R-49)
+  // The departure the plan is timed on, when it is timed on one (two departures a minute apart are two trains).
+  const fitted = KEngine.fin(ti.leg.fitDep) ? all.filter(x => Math.abs(x.t - ti.leg.fitDep) < 1).sort((x, y) => Math.abs(x.t - x.lead - ti.leg.fitLeave) - Math.abs(y.t - y.lead - ti.leg.fitLeave))[0] : null;
+  const planned = fitted || all.find(x => x.t - x.lead >= ti.time) || null;
   const next = now == null ? (planned && safe.includes(planned) ? planned : safe[safe.length - 1]) : safe.find(x => leaveFor(x) >= now);
   const last = safe[safe.length - 1] || null;
   // By road from here, with the same cushion the plan gives a long ride back.
@@ -492,7 +495,7 @@ function rideBack(d, plan, st) {
   const sym = (plan.city && plan.city.basics && plan.city.basics.symbol) || "", fare = /^[€£$]$/.test(sym) ? [Math.round((5 + km * 1.3 * 1.6) / 5) * 5, Math.round((8 + km * 1.3 * 2.6) / 5) * 5] : null;
   // Missed: the planned departure (or, failing that, a safe one in the last half hour) has gone while you're still here.
   const gone = now == null ? null : planned && safe.includes(planned) && leaveFor(planned) < now ? planned : safe.filter(x => leaveFor(x) < now && leaveFor(x) >= now - 30).pop() || null;
-  const r = { kind, word, where, to: o.to || "", next, last, planned: gone || planned, extra, taxiMin, fare, sym, origin: origin.name, missed: !!gone };
+  const r = { kind, word, where, other, to: other ? "" : o.to || "", next, last, planned: gone || planned, extra, taxiMin, fare, sym, origin: origin.name, missed: !!gone };
   r.leaveBy = next ? leaveFor(next) : st.backBy - taxiMin;
   r.lastLeave = last ? leaveFor(last) : null;
   r.none = !next;
@@ -555,8 +558,8 @@ function alarmTick() {
     const fromTxt = st.src === "GPS" ? "where you are" : st.from.name, legTxt = `${st.leg.transit ? st.leg.how : st.leg.how.toLowerCase()} ${dur(st.leg.min)}`;
     const word = d.type === "port" ? `Be back at the ship by ${fmt(st.backBy)} at the latest, ${dur(shipToPort(d, d.allAboard) - st.backBy)} before all aboard (${d.allAboard}).` : d.type === "embark" ? `${boardAt(d) != null ? `Boarding time ${fmt(boardAt(d))}, all aboard` : "All aboard"} ${d.allAboard}. Be at the terminal by ${fmt(st.backBy)}.` : `${MODES[d.mode].label} at ${d.time}. Be at ${st.point.name} by ${fmt(st.backBy)}.`;
     const R = st.ride, dest = d.type === "departure" ? st.point.name : "the ship";
-    const rideTxt = !R ? "" : R.none ? `No ${R.word} from ${R.where} gets you to ${dest} in time any more. Take a taxi now: about ${dur(R.taxiMin)} by road${R.fare ? `, roughly ${R.sym}${R.fare[0]}–${R.fare[1]} (agree the fare first)` : ""}.`
-      : `${R.missed ? `You've missed the ${fmt(R.planned.t)} ${R.word}. ` : ""}${R.kind} ${R.to ? "to " + R.to + " " : ""}leaves ${R.where} at ${fmt(R.next.t)}: leave ${R.extra ? fromTxt : "for the " + (R.word === "ferry" ? "pier" : "station")} by ${fmt(R.leaveBy)}.${R.last && R.last !== R.next ? ` Last safe ${R.word}: ${fmt(R.last.t)}.` : ` This is the last ${R.word} that gets you back in time.`} If you miss it, a taxi takes about ${dur(R.taxiMin)}.`;
+    const rideTxt = !R ? "" : R.none ? `No ${R.word}${R.where ? " from " + R.where : ""} gets you to ${dest} in time any more. Take a taxi now: about ${dur(R.taxiMin)} by road${R.fare ? `, roughly ${R.sym}${R.fare[0]}–${R.fare[1]} (agree the fare first)` : ""}.`
+      : `${R.missed ? `You've missed the ${fmt(R.planned.t)} ${R.word}. ` : ""}${R.kind} ${R.to ? "to " + R.to + " " : ""}leaves ${R.where ? R.where + " " : ""}at ${fmt(R.next.t)}: leave ${R.extra ? fromTxt : "for the " + (R.word === "ferry" ? "pier" : "station")} by ${fmt(R.leaveBy)}.${R.other ? " Check its station and platform before you go." : ""}${R.last && R.last !== R.next ? ` Last safe ${R.word}: ${fmt(R.last.t)}.` : ` This is the last ${R.word} that gets you back in time.`} If you miss it, a taxi takes about ${dur(R.taxiMin)}.`;
     const viaTxt = st.via ? ` ${st.via.name} by ${fmt(st.goBy)}: ${dur(st.via.minutes || 0)} there, then the trip on takes the rest.` : "";
     // Already where the bags are (the hotel, the luggage storage): collect them, then leave; never "From the hotel: walk 0
     // min, so leave by" a time after the one given for the bags (Nov 23).
