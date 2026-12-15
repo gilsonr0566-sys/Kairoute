@@ -1,0 +1,37 @@
+name: Timetables for long rides
+# R-54 (Dec 15 2026): the timetables of the long rides a day cannot do without (a pier, station, airport or hotel to a
+# place 15 km or more away, as the saved test trips ask for them), looked up ahead of time with the helper's own lookup
+# and kept on the branch in tools/rides/cache.json, which the build ships with the app (tools/rides/pack.cjs). Not a
+# test: it gathers timetable data. By hand only; each run picks up where the last stopped and looks again at answers
+# older than 21 days. No AI, no spend, one ride at a time. Also started by a push of tools/rides/run.json (a new
+# workflow file can't be started by hand until it has run once).
+on:
+  push:
+    branches: ["claude/project-thread-xrdp7v", "claude/project-thread-vnf2yt"]
+    paths: ["tools/rides/run.json"]
+  workflow_dispatch:
+    inputs:
+      max: { description: "Most rides to look up this run", required: false, default: "80" }
+permissions:
+  contents: write
+concurrency: { group: ride-pack, cancel-in-progress: false }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Look up the timetables not yet known
+        timeout-minutes: 150
+        run: node tools/rides/measure.mjs --max "${{ inputs.max || '80' }}" --minutes 140
+      - name: Keep them on the branch
+        if: always()
+        run: |
+          [ -s tools/rides/cache.json ] || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add tools/rides/cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Timetables for long rides looked up $(date -u +%Y-%m-%d) (tools/rides/measure.mjs) [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i*10)); done; exit 1
