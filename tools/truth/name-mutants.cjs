@@ -29,11 +29,15 @@ const MUTANTS = [
     was: 'George Town: stops 2 and 3 both called "Local sight", nothing on the plan to tell them apart (weekly outside test, Dec 1; escapes E81)' },
   { id: 'english-name-unused', file: '00-core.js', edits: [['if (typeof en === "string" && en.trim() && !E.otherScript(en)) return en.trim();', '']],
     was: 'a sight with an English name shown under the plain word or its transliteration instead' },
+  // (check: 'names' runs tools/beta2/names-check.cjs on the copy: the words of a plan, read under planted names.)
+  { id: 'moved-words-raw', file: '95-plan.js', check: 'names', edits: [['    (p.movedOut || []).forEach(m => { if (typeof m.say === "string") m.say = E.say(m.say); if (typeof m.inside === "string") m.inside = E.say(m.inside, "the sight"); });\n', '']],
+    was: 'the sentence and the area\'s name of a pick planned on another day, kept as data for the sights list, skipped the last layer: a Greek area name would reach a card in Greek letters (Dec 15, the review of E98)' },
 ];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'name-mutants-')); let missed = 0;
-const check = env => spawnSync('node', [path.join(ROOT, 'tools', 'beta2', 'core-places-check.cjs')], { cwd: ROOT, env: Object.assign({}, process.env, env), encoding: 'utf8' });
+const check = (env, which) => spawnSync('node', [path.join(ROOT, 'tools', 'beta2', which === 'names' ? 'names-check.cjs' : 'core-places-check.cjs')], { cwd: ROOT, env: Object.assign({}, process.env, env), encoding: 'utf8' });
 const base = check({ ENGINE_SRC: '' });
 if (base.status !== 0) { console.log('NOT TESTED: the names and places check fails on the planner as it is, so it proves nothing about planted bugs\n' + String(base.stdout).slice(-600)); process.exit(1); }
+if (MUTANTS.some(m => m.check === 'names')) { const b = check({ ENGINE_SRC: '' }, 'names'); if (b.status !== 0) { console.log('NOT TESTED: the names check fails on the planner as it is, so it proves nothing about planted bugs\n' + String(b.stdout).slice(-600)); process.exit(1); } }
 for (const m of MUTANTS) {
   const src = path.join(tmp, m.id); fs.cpSync(path.join(ROOT, 'src', 'engine'), path.join(src, 'engine'), { recursive: true }); fs.cpSync(path.join(ROOT, 'src', 'engine-data'), path.join(src, 'engine-data'), { recursive: true });
   const f = path.join(src, 'engine', m.file); let txt = fs.readFileSync(f, 'utf8'), planted = true;
@@ -41,7 +45,7 @@ for (const m of MUTANTS) {
   for (const [from, to] of m.edits) { if (txt.split(from).length !== 2) { planted = false; break; } txt = txt.replace(from, () => to); }
   if (!planted) { missed++; console.log(`NOT TESTED ${m.id}: the planner text this bug changes is gone; update it to the current code`); continue; }
   fs.writeFileSync(f, txt);
-  const r = check({ ENGINE_SRC: src }), n = (String(r.stdout).match(/^FAIL /gm) || []).length;
+  const r = check({ ENGINE_SRC: src }, m.check), n = (String(r.stdout).match(/^(FAIL |\s+SCRIPT |\s+LOCAL )/gm) || []).length;
   if (r.status === 0) { missed++; console.log(`MISSED     ${m.id}: ${m.was}`); } else console.log(`caught     ${m.id} (${n || 'the planner did not load:'} ${n ? 'findings' : String(r.stderr).trim().split('\n').pop().slice(0, 80)}): ${m.was}`);
 }
 fs.rmSync(tmp, { recursive: true, force: true });

@@ -31,7 +31,7 @@ const PLANTING = new Set(['tools/ways/taxi-hop-check.cjs' /* plants the taxi-hop
   'tools/worker-cache-check.mjs' /* plants a hand-numbered helper key on every run (R-29) */,
   'tools/ui/net-words-check.cjs' /* plants an unguarded "when you're online" message on every run (R-18) */,
   'tools/ui/saved-recheck.cjs' /* runs the build with the saved-content re-check switched off and must find problems (R-30) */,
-  'tools/truth/name-mutants.cjs' /* plants 10 real name bugs in the planner on every run (R-11) */,
+  'tools/truth/name-mutants.cjs' /* plants 12 real name bugs in the planner on every run (R-11) */,
   'tools/judged/apart-check.cjs' /* plants the judged-apart test removed from the planner bucket (R-46, Rome Vatican Museums inside St Peter's) */, 'tools/judged/proof.cjs' /* plants 10 bad judgments, 4 lookup bugs and an engine ride-pick bug on every run (R-46) */,
   'tools/beta2/neighbours-check.cjs' /* plants the rule switched off in a copy of the engine, where it must find a split day (R-44) */,
   'tools/worker-ai-gate.mjs' /* plants three helpers with the AI gate's rules read wrong (master switch, minimal mode, today's count) on every run (R-24) */,

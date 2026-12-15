@@ -123,7 +123,7 @@ jobs:
       - name: Every sight shown under its English name, never one of its other-language names, and planted names in six scripts all caught (R-11)
         if: always()
         run: node tools/beta2/names-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: Names and places, rule by rule, every script and every source; the 10 planted name bugs all caught (R-11)
+      - name: Names and places, rule by rule, every script and every source; the 12 planted name bugs all caught (R-11)
         if: always()
         run: (node tools/beta2/core-places-check.cjs && node tools/truth/name-mutants.cjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report

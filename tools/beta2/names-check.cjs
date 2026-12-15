@@ -27,7 +27,7 @@ const qOf = x => { const m = /(?:^src-q|~Q|^wv~Q)(\d+)$/i.exec(String(x.id || ''
 const enForms = en => en ? [keyOf(en), keyOf(String(en).replace(/,\s*[^,]+$/, ''))] : [];
 const localOf = x => { const q = qOf(x), en = q && book[q], loc = q && other[q]; if (!loc || !loc.includes(keyOf(x.name)) || enForms(en).includes(keyOf(x.name))) return null;
   return `"${x.name}" (${q}) is its ${en ? 'local name; English name "' + en + '"' : 'local name and it has no English name in any source'}`; };
-const bad = { script: [], local: [] }; let names = 0, trips = 0, planted = 0;
+const bad = { script: [], local: [] }; let names = 0, trips = 0, planted = 0, moved = 0;
 const seen = new Set(), add = (k, f, msg) => { const key = k + f + msg; if (!seen.has(key)) { seen.add(key); bad[k].push(`${f}: ${msg}`); } };
 const SHOWN = new Set(['name', 'how', 'label', 'note', 'why', 'from', 'to', 'title', 'townName', 'travelNote', 'meal', 'where', 'line', 'station']);
 const walk = (o, f, where, out) => { if (!o || typeof o !== 'object') return;
@@ -57,7 +57,26 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
     const s2 = PD ? E.applyPlaces(r2, pl) : r2; let p2 = []; try { p2 = E.planTrip(s2); } catch (e) {}
     p2.forEach((p, i) => { if (!p || !p.items) return; const out = []; walk({ items: p.items, explain: p.explain, leaveAt: p.leaveAt }, f, 'day ' + i, out);
       for (const [t, w] of out) { planted++; if (OTHER.test(t)) add('script', f, `planted ${w}: "${t.slice(0, 90)}"`); } }); }
+  // A pick that stands inside an area picked for another day is planned with the area, and the plan says so in a sentence
+  // and as data the sights list shows on its card and in its box (movedOut: say, inside). With a name in another script
+  // planted on the pick and on its area, both must still come out in Latin letters (R-11; Dec 15, the review of E98: the
+  // data kept the raw names while the sentence went through the last layer). Counted only when the planted name is
+  // really there, in Latin letters, so a trip that never makes the case proves nothing and is not counted.
+  { const r3 = JSON.parse(JSON.stringify(raw)), SCR = 'Σταθμός Λαρίσης', lat = E.latin(SCR); let made = false;
+    for (const [ck, c] of Object.entries(r3.cities || {})) { if (made) break;
+      const all = (c.sites || []).concat(c.farther || []), ds = (r3.days || []).filter(d => d.city === ck && !d.noShore && !d.locked); if (ds.length < 2) continue;
+      const g = E.makeGroups((c.sites || []).concat((c.farther || []).map(x => Object.assign({}, x, { far: true }))));
+      for (const [m, h] of g.groupOf) { if (h == null || String(h) === String(m)) continue;
+        const sm = all.find(x => String(x.id) === String(m)), sh = all.find(x => String(x.id) === String(h)); if (!sm || !sh) continue;
+        sm.name = SCR + ' ' + sm.name; sh.name = SCR + ' ' + sh.name;
+        Object.assign(ds[0], { selected: [sh.id], own: true }); Object.assign(ds[1], { selected: [sm.id], own: true }); made = true; break; } }
+    // (Planned as saved, without the places pass that puts names in Latin letters on the way in: the last layer alone
+    // stands between these names and the screen, as it does for a name from a source that pass never saw.)
+    if (made) { let p3 = []; try { p3 = E.planTrip(r3); } catch (e) {}
+      p3.forEach((p, i) => { for (const mo of (p && p.movedOut) || []) { if (![mo.say, mo.inside].some(t => typeof t === 'string' && (t.includes(lat) || OTHER.test(t)))) continue; moved++;
+        for (const k of ['say', 'inside']) if (typeof mo[k] === 'string' && OTHER.test(mo[k])) add('script', f, `planted day ${i} movedOut.${k}: "${mo[k].slice(0, 90)}"`); } }); } }
 }
+if (!moved) { console.log('names-check: NOT TESTED, no saved trip made the case of a pick planned with its area on another day under a planted name (movedOut), so its words were not read. An unrun check is never a pass.'); process.exit(1); }
 // The check is never blind: a planted local name (one the book knows in another language) and a planted name in
 // another script must both be caught, or the run fails.
 { const q = Object.keys(other).find(id => book[id] && other[id].length), x = { id: 'wv~' + q, name: other[q][0] };
@@ -70,7 +89,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
   if (!caught || !scr) { console.log('names-check: BLIND, a planted ' + (!caught ? 'local name' : 'script name') + ' was not caught'); process.exit(1); }
   console.log(`planted names caught (local "${x.name}" for ${q}, Hebrew and Japanese script); the English name passes`); }
 const n = bad.script.length + bad.local.length;
-console.log(`${bad.script.length} names in another script, ${bad.local.length} sight names in the local language (${names} names on ${trips} trips, and ${planted} more with names in other scripts planted in every source)`);
+console.log(`${bad.script.length} names in another script, ${bad.local.length} sight names in the local language (${names} names on ${trips} trips, and ${planted} more with names in other scripts planted in every source; ${moved} picks planned with their area on another day told under planted names)`);
 if (list || n) for (const k of Object.keys(bad)) bad[k].slice(0, list ? 999 : 15).forEach(x => console.log(`  ${k === 'script' ? 'SCRIPT' : 'LOCAL '} ${x}`));
 console.log(`names-check: ${n ? 'FAILED' : 'passed'}`);
 process.exit(n ? 1 : 0);

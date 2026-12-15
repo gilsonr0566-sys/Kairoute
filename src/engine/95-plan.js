@@ -967,6 +967,10 @@
       ["leg", "ride", "back"].forEach(f => one(x[f])); };
     (p.items || []).forEach(one);
     ["explain", "notes"].forEach(f => { if (Array.isArray(p[f])) p[f] = p[f].map(t => typeof t === "string" ? E.say(t) : t); });
+    // A pick planned on another day is also told as data (movedOut: the sentence said of it, and the area it stands in),
+    // which the sights list shows: the same words through the same layer, so the sentence there is word for word the one
+    // on the Day plan and no area's name reaches a card in its local script (R-11; Dec 15, review of E98).
+    (p.movedOut || []).forEach(m => { if (typeof m.say === "string") m.say = E.say(m.say); if (typeof m.inside === "string") m.inside = E.say(m.inside, "the sight"); });
     if (Array.isArray(p.lunchOptions)) p.lunchOptions.forEach(one);
     return p; };
 })(KEngine);
