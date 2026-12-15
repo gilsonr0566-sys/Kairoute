@@ -95,6 +95,10 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   // a phone busy for half a minute after a tick (Nov 20 sweep, Madrid). Only for the list's marks; a tick plans in full.
   let alone = null, shownMemo = null; // shownMemo: the plans last made for the trip as it is (never for a trial)
   window.__kairouteAlone = (d, fn) => { const was = alone; alone = d; try { return fn(); } finally { alone = was; } };
+  // What the planner knows of a sight's opening on a day of the trip as shown: the mapped and checked hours it plans
+  // with, which the guide's own words may not have. The sights list asks, so a card never says "Needs 47 min" of a
+  // sight the planner won't visit that day because it is closed (R-21, Dec 14: a market shut on Sundays).
+  window.__kairouteSiteDay = (d, id) => { const i = trip.days.indexOf(d), dd = shownMemo && shownMemo.bucket && shownMemo.bucket.days && shownMemo.bucket.days[i]; return (dd && dd.sites && dd.sites[id]) || null; };
   function alonePlans() {
     const ai = trip.days.indexOf(alone);
     // The places to eat the other days have on their plans stay theirs, as they do when every day is planned: left free,
@@ -312,7 +316,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     return { city, w: Object.assign({}, w, { start: ep.start, endBy: ep.endBy }), items, stops, dropped, dropWhy: Object.assign({}, ep.dropWhy || {}), folded: (ep.folded || []).slice(), elsewhere: [], quickMeals: false, along: [], bonus: stops.filter(s => s.place.bonus).map(s => s.place), fill: [], noLunch: ep.noLunch || null, orderExtra: ep.orderExtra || 0, suggest: (ep.suggest || []).map(x => { const p = byId.get(String(x.id)); return p ? { place: p, minutes: x.minutes, far: x.far, rideMin: x.rideMin, must: !!x.must, voiced: !!x.voiced } : null; }).filter(Boolean),
       meals, evening, swaps: [], closedToday: [], lock: lockOfPlan(d, city, ep, stops), locked: !!(ep.lockKept || ep.lockHeld), seen: false, seenBroke: false, seenSkipped: [],
       lockBroken: (typeof lockWhyNow === "function" && lockWhyNow(d, city)) || false, routeX: null, start: ep.start, endBy: ep.endBy, end: ep.end, walkKm, over: !!ep.over,
-      engine2: { leaveAt: ep.leaveAt || null, explain: ep.explain || [], explainKind: (ep.explain || []).map(E.explainKind), waysToFit: ep.waysToFit || null, leftOut: ep.leftOut || [], safe: !!ep.safe } };
+      engine2: { leaveAt: ep.leaveAt || null, explain: ep.explain || [], explainKind: (ep.explain || []).map(E.explainKind), movedOut: ep.movedOut || [], waysToFit: ep.waysToFit || null, leftOut: ep.leftOut || [], safe: !!ep.safe } };
   }
   // The engine chooses each untouched day's stops, so the old planner's late hand-out of a day trip stays off.
   if (typeof leadLate === "function") leadLate = function () {};

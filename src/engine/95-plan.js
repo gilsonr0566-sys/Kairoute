@@ -291,7 +291,7 @@
         if (j < 0) continue;
         const s = findSite(city, id), hs = findSite(city, h); if (!s || !hs || !openOn(s, j)) continue;
         sel[i] = sel[i].filter(x => String(x) !== String(id)); if (!sel[j].map(String).includes(String(id))) sel[j].push(id);
-        movedTo.set(String(id), { from: i, to: j, name: s.name, inside: hs.name }); } });
+        movedTo.set(String(id), { from: i, to: j, name: s.name, inside: hs.name, head: String(h) }); } });
     const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dayWord = j => { const t = Date.parse(String(days[j].date || "") + "T12:00:00Z"); return E.fin(t) ? WEEKDAY[new Date(t).getUTCDay()] : "another day"; };
     // Days are planned in date order, locked or not (R-43: a lock never changes the order, so it changes no other day).
@@ -803,14 +803,26 @@
     // on Monday" while Monday had no room for it): otherwise the day it was picked for says it didn't fit there either.
     for (const [id, m] of movedTo) { const p = out[m.from], q = out[m.to]; if (!p || !p.explain) continue;
       const holds = o => !!(o && o.items && (o.items.some(x => x.t === "stop" && (String(x.id) === id || (x.includesIds || []).map(String).includes(id))) || (o.folded || []).map(String).includes(id)));
-      if (holds(q)) continue; const k = p.explain.findIndex(t => t.startsWith(m.name + (m.inside ? " is inside " : " is closed on ")));
+      const k = p.explain.findIndex(t => t.startsWith(m.name + (m.inside ? " is inside " : " is closed on ")));
+      // The same as data, on the plan of the day the pick was moved off (movedOut: where it went, the area it stands in,
+      // whether that day's plan has it, and the sentence said of it): the sights list reads it, so a sight the planner
+      // keeps with its area on another day is never shown as one the day has no time for (R-21; Dec 14, the sample
+      // trip: a church inside a walk planned the day before said "Needs 25 min", and its box "doesn't fit today yet"
+      // above "It fits now, with 2 h 14 min to spare").
+      // (to: the day's number in the trip, which is what the screens count by; here the days are the stay's own.)
+      const tripDay = j => days[j] && days[j].i != null ? days[j].i : j;
+      const mo = { id, to: tripDay(m.to), inside: m.inside || null, head: m.head || null, held: skip(m.to) ? null : holds(q), say: null }; (p.movedOut = p.movedOut || []).push(mo);
+      const said = () => { mo.say = k >= 0 ? p.explain[k] : null; };
+      // (A day planned on its own, for the sights list's trials, has no plan of the other day to ask: the move stands as
+      // said, never "it didn't fit that day" of a day that was not planned.)
+      if (skip(m.to) || holds(q)) { said(); continue; }
       // Picked on another day of the stay too, and planned there: that day is named, never "it didn't fit" (Nov 23 odd-screen:
       // every sight ticked on a leaving day said two sights "didn't fit on Friday" while Thursday's plan had both).
       const other = out.findIndex((o, j) => j !== m.from && j !== m.to && holds(o));
-      if (k >= 0 && other >= 0) { p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ": seen on " + dayWord(other) + "." : m.name + " is closed on " + dayWord(m.from) + ", and it's planned on " + dayWord(other) + "."; continue; }
+      if (k >= 0 && other >= 0) { p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ": seen on " + dayWord(other) + "." : m.name + " is closed on " + dayWord(m.from) + ", and it's planned on " + dayWord(other) + "."; mo.to = tripDay(other); mo.held = true; said(); continue; }
       // With the numbers the other day's planner gave (what it needs and what was left there), never a bare "didn't fit".
       const qw = q && q.dropWhy && q.dropWhy[id], num = qw && /\d/.test(qw) ? " (it " + qw + ")" : "";
-      if (k >= 0) p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ", planned on " + dayWord(m.to) + ", but it didn't fit that day" + num + "." : m.name + " is closed on " + dayWord(m.from) + ", and it didn't fit on " + dayWord(m.to) + ", one of the days it's open" + num + "."; }
+      if (k >= 0) p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ", planned on " + dayWord(m.to) + ", but it didn't fit that day" + num + "." : m.name + " is closed on " + dayWord(m.from) + ", and it didn't fit on " + dayWord(m.to) + ", one of the days it's open" + num + "."; said(); }
     // Every tick is answered on its own day (R-21): a sight ticked on two days and taken by the other one is named here
     // with that day, never left unsaid (odd trips, Nov 25: two churches ticked on Friday and Sunday were explained
     // only on Sunday, and Friday's screen said nothing of them).

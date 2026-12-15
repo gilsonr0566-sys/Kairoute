@@ -31,6 +31,10 @@ const PLANTS = [
   ['cards weighed against the app\'s own choice, not the list with the sight added', 'const asOwn = appSeeded(d) && !d.ownList;', 'const asOwn = false;', 'cards', null],
   ['the quick way lets the day eat where another day does', 'const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;', 'const own = null;', 'cards', null],
   ['a sight weighed here while off its other day is planned as the trip\'s own', 'const fits = trying(() => { const base0 = ask ?', 'const fits = (f => f())(() => { const base0 = ask ?', 'cards', null],
+  ['a sight the planner keeps with its area on another day shown as one the day has no time for', 'if (kw) fitMemo.kept.set(id, kw); }', 'if (kw) fitMemo.kept.delete(id); }', 'cards', null],
+  ['the box of a sight kept with its area on another day does not say so', 'if (kw && kw.inside) { keptOpen(d, s, kw, from); return false; }', 'if (kw && kw.inside && 0) { keptOpen(d, s, kw, from); return false; }', 'cards', null],
+  ['a sight that can\'t be visited today shown as one the day has no time for', ': notToday ? `<button type="button" class="tag nofit fitbadge shutbadge"', ': notToday && 0 ? `<button type="button" class="tag nofit fitbadge shutbadge"', 'cards', null],
+  ['a visit made shorter measured without the lunch eaten inside it', 'if (y && visitLen(y) < visitLen(x)) out.push', 'if (y && (y.place.minutes || 0) < (x.place.minutes || 0)) out.push', 'cards', null],
 ];
 function serve(file) { return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
   const f = u === '/' || u === '/index.html' ? file : path.join(SITE, u);
@@ -99,7 +103,7 @@ async function everyDay(browser, url, names, first) {
 const toMin = t => { const m = /(\d+) h(?: (\d+) min)?|(\d+) min/.exec(t); return !m ? null : m[3] ? +m[3] : +m[1] * 60 + (+m[2] || 0); };
 // Part 2. The sample trip's cards. Returns { fails, folds, taps }.
 async function cards(browser, url, first) {
-  const fails = [], stat = { folds: 0, taps: 0, fit: 0, needs: 0, looks: 0, moved: 0, added: 0 }, A = await open(browser, url, 'example'); let B = null; // (B: the page the "Needs" boxes are opened on)
+  const fails = [], stat = { folds: 0, taps: 0, fit: 0, needs: 0, looks: 0, moved: 0, added: 0, kept: 0, shut: 0, shorter: 0 }, A = await open(browser, url, 'example'); let B = null; // (B: the page the "Needs" boxes are opened on)
   if (!A || !A.days || !A.days.length) { if (A) await A.ctx.close(); return Object.assign({ fails: ['the sample trip did not open'] }, stat); }
   for (const d of A.days) { if (d.type === 'sea' || (first && fails.length)) continue; const where = `sample day ${d.i + 1} (${d.type} ${d.dest})`;
     await A.p.evaluate(i => window.__kairouteGo('sites', i), d.i); await A.p.waitForTimeout(1500); await A.settle(); await A.p.waitForTimeout(300);
@@ -130,24 +134,41 @@ async function cards(browser, url, first) {
     if (first && fails.length) continue;
     const all = await A.p.evaluate(() => window.__kairoutePicksAll()), elsewhere = new Set(all.flatMap((x, k) => k === d.i || x === '-' ? [] : x.split('|')));
     const needs = await A.p.evaluate(() => [...document.querySelectorAll('#view [data-card]')].filter(c => c.getBoundingClientRect().height > 0 && !c.closest('details:not([open]), .picksfold:not(.open), .sorthold') && c.querySelector('button.fitbadge[data-act="fitask"]'))
-      .map(c => ({ id: c.dataset.card, badge: c.querySelector('button.fitbadge[data-act="fitask"]').textContent.trim() })));
-    const look = [needs.find(c => elsewhere.has(c.id)), needs.find(c => !elsewhere.has(c.id))].filter(Boolean).slice(0, TAPS); stat.needs += needs.length;
+      .map(c => ({ id: c.dataset.card, badge: c.querySelector('button.fitbadge[data-act="fitask"]').textContent.trim(), kept: !!c.querySelector('button.keptbadge'), shut: !!c.querySelector('button.shutbadge') })));
+    // Every card that says the planner keeps the sight with its area on another day ("Stays on Wed") is opened too, first,
+    // and two of those that say the sight can't be visited today ("Closed Sun").
+    const keptL = needs.filter(c => c.kept).slice(0, 3), shutL = needs.filter(c => c.shut).slice(0, 2), rest = needs.filter(c => !c.kept && !c.shut);
+    const look = keptL.concat(shutL, [rest.find(c => elsewhere.has(c.id)), rest.find(c => !elsewhere.has(c.id))].filter(Boolean).slice(0, TAPS)); stat.needs += needs.length;
     if (!look.length) continue;
     // One more page for every day's looks (a look leaves the trip as it was, or this check fails): opened again only
     // after a tap that added the sight outright, which makes that day the traveler's own.
     if (!B) B = await open(browser, url, 'example'); const p = B.p; await p.evaluate(i => window.__kairouteGo('sites', i), d.i); await p.waitForTimeout(1500); await B.settle(); await p.waitForTimeout(300); let fresh = false;
     const state = () => p.evaluate(() => ({ picks: window.__kairoutePicksAll(), ticks: [...document.querySelectorAll('#view input[data-site]')].filter(i => i.checked).map(i => i.dataset.site).sort().join('|'), box: !!document.querySelector('.fitbox'), keep: !!document.querySelector('.fitbox [data-act="fitcancel"]') }));
     const diff = (a, b) => a.picks.map((x, k) => x === b.picks[k] ? null : `day ${k + 1}: ${x} -> ${b.picks[k]}`).filter(Boolean).slice(0, 2).join('; ');
+    const readBox = () => p.evaluate(() => { const b = document.querySelector('.fitbox'), q = x => { const e = b && b.querySelector(x); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; }; return { title: q('#fitTitle'), meter: q('.meter'), kept: q('.keptsay') }; });
+    const both = b => /doesn't fit/.test(b.title) && /It fits now/.test(b.meter);
     for (const c of look) { if (first && fails.length) break; const s0 = await state();
       const ok = await p.evaluate(id => { const b = document.querySelector(`#view [data-card="${CSS.escape(id)}"] button.fitbadge[data-act="fitask"]`); if (!b) return false; b.click(); return true; }, c.id); if (!ok) continue; // (the list was sorted again and the card has no badge now)
       let s1 = null; for (let w = 0; w < 60; w++) { await p.waitForTimeout(100); s1 = await state(); if (s1.box || s1.ticks !== s0.ticks) break; }
       // (the full plan found it fits and added it: the day is the traveler's own now, so the next look needs a fresh page)
       if (!s1.box) { if (s1.ticks === s0.ticks) fails.push(`${where}: tapping "${c.badge}" on ${c.id} did nothing within 6 s (no box, and not added)`); else stat.added++; fresh = true; break; }
+      const bx0 = await readBox(); // the box in its first moment, before its ways are worked out
       // (no waiting for the list's own checks here: they rest while a box is open; the box's ways are worked out in about a second)
       await p.waitForFunction(() => { const b = document.querySelector('.fitbox'); return !b || !/Working out the ways/.test(b.innerText); }, null, { timeout: 15000, polling: 200 }).catch(() => {}); await p.waitForTimeout(400); const s2 = await state(); stat.looks++; if (elsewhere.has(c.id)) stat.moved++;
       if (diff(s0, s2)) fails.push(`${where}: tapping "${c.badge}" on ${c.id} changed a day's picks while its box was open (${diff(s0, s2)})`);
       else if (s2.ticks !== s0.ticks) fails.push(`${where}: tapping "${c.badge}" on ${c.id} changed the ticks behind its open box (${s0.ticks} -> ${s2.ticks})`);
       else if (!s2.keep) fails.push(`${where}: the box for ${c.id} ("${c.badge}") has no "Keep my day as is"`);
+      // What the box says is what the card said, and never two things at once (Dec 14, the sample trip: a church the
+      // planner keeps with its walk on the day before read "Needs 25 min", and its box "doesn't fit today yet" above "It
+      // fits now, with 2 h 14 min to spare"). A kept sight's card and box say the planner's own sentence.
+      { const bx = await readBox();
+        if (c.kept) stat.kept++; if (c.shut) stat.shut++; if (/fits only if something gets shorter/.test(bx.title)) stat.shorter++;
+        if (both(bx) || both(bx0)) { const b = both(bx) ? bx : bx0; fails.push(`${where}: the box for ${c.id} ("${c.badge}") is titled "${b.title}" and says "${(b.meter.match(/It fits now[^.]*\./) || [''])[0]}" ${both(bx) ? 'before anything is changed' : 'in its first moment'}`); }
+        else if (c.kept && !/ is inside .+/.test(bx.kept)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" but its box does not say where the planner keeps it ("${bx.title}")`);
+        else if (c.kept && !/^(Stays|Goes) on \S+$/.test(c.badge)) fails.push(`${where}: the card of ${c.id}, kept with its area on another day, says "${c.badge}"`);
+        else if (!c.kept && bx.kept) fails.push(`${where}: the card of ${c.id} says "${c.badge}" (a matter of time) but its box says the planner keeps it elsewhere ("${bx.kept.slice(0, 110)}")`);
+        else if (c.shut && !/ is closed on /.test(bx.title)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" but its box is titled "${bx.title}"`);
+        else if (!c.shut && / is closed on /.test(bx.title)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" (a matter of time) but its box says "${bx.title}"`); }
       await p.evaluate(() => { const b = document.querySelector('.fitbox [data-act="fitcancel"]') || document.querySelector('.fitbox'); if (b) b.click(); }); await p.waitForTimeout(700); await B.settle(); const s3 = await state();
       if (s3.box) { fails.push(`${where}: the box for ${c.id} ("${c.badge}") did not close`); fresh = true; break; }
       if (diff(s0, s3) || s3.ticks !== s0.ticks) { fails.push(`${where}: after "Keep my day as is" on ${c.id} the trip is not as it was (${diff(s0, s3) || s0.ticks + ' -> ' + s3.ticks})`); fresh = true; } }
@@ -167,10 +188,11 @@ async function cards(browser, url, first) {
   one.fails.slice(0, 12).forEach(f => log('       ' + f.slice(0, 600)));
   if (!one.seeded) { bad++; log('NOT TESTED: no day on the app\'s own picks was read'); }
   const two = await cards(browser, srv.url, false); bad += two.fails.length;
-  log(`2 CARDS     sample trip: ${two.folds} sights seen inside another visit, ${two.taps} taps on cards that say they fit (of ${two.fit}), ${two.looks} "Needs ..." boxes opened (of ${two.needs} such cards; ${two.moved} for a sight another day holds; ${two.added} added outright): ${two.fails.length ? 'FAIL ' + two.fails.length : 'ok   each is ticked and says "On your plan"; each tap ends the day as its card said; each look changed no pick and no tick, and "Keep my day as is" left the trip as it was'}`);
+  log(`2 CARDS     sample trip: ${two.folds} sights seen inside another visit, ${two.taps} taps on cards that say they fit (of ${two.fit}), ${two.looks} "Needs ..." boxes opened (of ${two.needs} such cards; ${two.moved} for a sight another day holds; ${two.kept} for a sight the planner keeps with its area on another day, ${two.shut} for one that can't be visited that day, ${two.shorter} that fit only if something gets shorter; ${two.added} added outright): ${two.fails.length ? 'FAIL ' + two.fails.length : 'ok   each is ticked and says "On your plan"; each tap ends the day as its card said; each look changed no pick and no tick, and "Keep my day as is" left the trip as it was; no box says "doesn\'t fit" and "It fits now" at once, in its first moment or after; a kept sight\'s card and box say where the planner keeps it, and a closed one\'s both say closed'}`);
   two.fails.slice(0, 12).forEach(f => log('       ' + f.slice(0, 600)));
   if (!two.folds || !two.taps) { bad++; log('NOT TESTED: the sample trip showed no sight seen inside another visit, or no card to tap (update this check)'); }
   if (!two.looks || !two.moved) { bad++; log('NOT TESTED: the sample trip showed no "Needs ..." card to open, or none for a sight another day holds (update this check)'); }
+  if (!two.kept || !two.shut || !two.shorter) { bad++; log('NOT TESTED: the sample trip showed no card for a sight the planner keeps with its area on another day, none for one closed that day, or no box that fits only if something gets shorter (update this check)'); }
   srv.close();
   // 3: each planted copy of the built page must fail its part.
   if (!args.includes('--no-plants')) { const html = fs.readFileSync(FILE, 'utf8');

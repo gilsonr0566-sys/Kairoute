@@ -6527,11 +6527,21 @@ function siteCard(s, d, plan, nr) {
   // How far from where the day starts (the list's order), so the line never changes as you tick.
   const st = nr && nr.st, near = st && KEngine.fin(s.lat) && KEngine.fin(s.lng) ? hav(st, s) : null, nearTo = st;
   const other = plannedElsewhere(d)[s.id];
-  let badge = "", fs;
+  let badge = "", fs, notToday = null;
   if (!on && plan && !plan.error) {
     fs = nr && nr.fs && nr.fs.get(s.id) !== undefined ? nr.fs.get(s.id) : siteFits(d, s, plan); const c = fitCostOf(plan, s);
+    // Not a matter of time: the planner plans it on another day (with the area it stands in, or because it can't be
+    // visited today), or the page's own hours say it is closed for today's visit.
+    notToday = fs === false ? fitMemo.kept.get(s.id) || (shutToday(d, s) ? { inside: null } : null) : null;
     // Only by a boat no timetable confirms, on a day with a time to be back (R-06): said as such, never as an ordinary fit.
     badge = boatAsk(d, s) ? `<button type="button" class="tag nofit fitbadge" data-act="fitask" data-id="${esc(s.id)}" title="No sailing times are confirmed for this boat">No confirmed boat${fs === false ? " · Needs " + dur(c.min) : ""}</button>`
+      // Kept with the area it stands in, on the day that area is walked (the planner's own rule, not a lack of time): the
+      // card says where it stays or goes, and the tap says why (R-21, Dec 14: "Needs 25 min" on a day with 2 h to spare).
+      : notToday && notToday.inside ? `<button type="button" class="tag seen fitbadge keptbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">${other === notToday.day ? "Stays on" : "Goes on"} ${esc(fmtDow(notToday.day.date))}</button>`
+      // Can't be visited today (closed, or open only outside the day's time), by the page's hours or the planner's own
+      // verdict: the card says so, as its box does (Dec 14, the sample trip: 8 cards read "Needs 55 min" and their boxes
+      // "is closed on Sun").
+      : notToday ? `<button type="button" class="tag nofit fitbadge shutbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">Closed ${esc(fmtDow(d.date))}</button>`
       : fs === false ? `<button type="button" class="tag nofit fitbadge" data-act="fitask" data-id="${esc(s.id)}" title="Ways to fit it in">Needs ${dur(c.min)}</button>`
       // A fit that waits for the sight's door says so beside its time (R-52: "+4 h 10 min" alone, for a half-hour museum
       // that opens at 4:00 pm, is no reason).
@@ -6555,7 +6565,7 @@ function siteCard(s, d, plan, nr) {
       ${s.far && txt(s.travel) ? (/^Not confirmed: /.test(s.travel) ? `<p class="travelnote">Getting there, not confirmed (an earlier AI guide's words, not a timetable): ${esc(unitText(s.travel.replace(/^Not confirmed: /, "")))}</p>` : s.classic && s.travelSrc ? `<p class="travelnote tripway" data-way="${esc(s.travelSrc)}">Getting there: ${esc(unitText(s.travel))}</p>` : `<p class="travelnote">Getting there, as the travel guide says (not a checked timetable): ${esc(unitText(s.travel))}</p>`) : ""}
       ${hrs ? `<p class="travelnote">${esc(hrs)}${cl ? " · " + esc(cl) : ""}</p>` : ""}
       ${P().access !== "none" && txt(s.access) ? `<p class="travelnote"><b>Access:</b> ${esc(s.access)}</p>` : ""}
-      ${srcNote(s)}${fs === false ? `<button type="button" class="btn ghost small fitways" data-act="fitask" data-id="${esc(s.id)}">Ways to fit it in</button>` : !on ? `<span class="btn ghost small fitways fitslot" aria-hidden="true">Ways to fit it in</span>` : ""}
+      ${srcNote(s)}${fs === false ? `<button type="button" class="btn ghost small fitways" data-act="fitask" data-id="${esc(s.id)}">${notToday ? "Why not today" : "Ways to fit it in"}</button>` : !on ? `<span class="btn ghost small fitways fitslot" aria-hidden="true">Ways to fit it in</span>` : ""}
     </div>`;
   const open = openCard === s.id ? " open" : ""; // its details are in the panel (cardSheet)
   // A card keeps its rows whatever the plan says (R-28, Nov 28 live check: ticking one sight put "Planned Thu" on two
@@ -6873,7 +6883,7 @@ function renderSites(d) {
   <div class="sitelist">${moreL.map(s => siteCard(s, d, plan, near)).join("")}</div></details>` : ""}
   ${farL.length ? `<p class="listlbl secttl">Also see, farther out (${farL.length})</p><p class="lede small">Trips out of town that fit in today's time left.</p><div class="sitelist farlist">${farL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${schedL.length ? `<p class="listlbl secttl">Already picked on other days (${schedL.length})</p>
-  <p class="lede small">Picking one moves it to today; it comes off its other day.</p><div class="sitelist sched">${schedL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
+  <p class="lede small">Picking one moves it to today and off its other day, unless its card says it stays.</p><div class="sitelist sched">${schedL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${wontL.length ? `<p class="listlbl secttl">Doesn't fit today (${wontL.length})</p><p class="lede small">Tap one to see why, and what would make it fit.</p><div class="sitelist wontlist">${wontL.map(s => siteCard(s, d, plan, near)).join("")}</div>` : ""}
   ${holding ? `</div>` : ""}
   ${errBlock()}
