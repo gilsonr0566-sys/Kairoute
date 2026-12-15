@@ -564,14 +564,42 @@
   // A ride the traveler picked changes the clock, never the order (Nov 19, Richard's Jul 2): the day is first planned with
   // the plain rides, and that order is then timed with the rides picked, as if it were the traveler's own order. A visit
   // shortened to fit the slower ride no longer flips the order and loses the ride picked.
+  // R-55 (Dec 15), the way back first: on a day with a time to be back, the way back is chosen before the day is filled.
+  // The day is planned as always. When it then goes back by taxi while a timetabled train, metro, tram or bus has a
+  // listed departure that arrives in time and wins over the taxi by the usual rule, only too early for the stops as
+  // planned (the ride carries backMiss, part 9), the day is planned once more to that departure (win.backFirst): its
+  // stops end in time for it, and the day gives way as any day that runs over does (the app's own stops first, a
+  // shorter lunch before a sight). That plan is taken when it goes back by that way, in time, and keeps what the
+  // traveler asked for (E.backFirstOk): every stop they want that the first plan had (a pick, a must-see, a sight with
+  // its own guide) is still there at no less time (a town visited for the day has no set length and may give a little),
+  // lunch is not lost, and no later. Otherwise the first plan stands, by taxi, and its ride says why.
+  // A day with a set list of stops (a locked day, a group's day: d.only) is planned to that departure too, or the heart
+  // would change a day that shows the train back, and a group would go back two ways. It gives up nothing for it: every
+  // stop the first plan kept counts as asked for, and a locked day's visits keep the lengths they showed.
+  // The test reads the second plan and the stops the first one kept, never how well the first one did by its lunch: so
+  // the stops of the second plan, as the traveler's own list, plan the same day (R-21). They end in time for that
+  // departure, which either planning then takes.
+  const backMissOf = f => ((f && f.r && f.r.items) || []).find(x => x.t === "ride" && x.backMiss) || null;
+  E.backFirstOk = (b, a, d) => {
+    if (!b || !b.r || b.r.over || b.r.late > a.r.late || backMissOf(b) || !b.r.items.some(x => x.t === "ride" && E.fin(x.fitLeave) && x.kind !== "taxi")) return false;
+    const set = !!(d && Array.isArray(d.only)), town = s => !(d && d.pinned) && !!(s.far && E.has(s, "day-trip"));
+    for (const s of a.kept) { if (!set && !wanted(s)) continue; const t = b.kept.find(x => String(x.id) === String(s.id)); if (!t || (!town(s) && (t.minutes || 0) < (s.minutes || 0))) return false; }
+    return !(b.noLunch && !a.noLunch) && (b.r.mealPen || 0) <= (a.r.mealPen || 0) && E.lunchLateBy(b) <= E.lunchLateBy(a);
+  };
   E.fitDay = (d, win, stops, pool, ctx) => {
+    const a = fitDayAs(d, win, stops, pool, ctx);
+    if (win.backFirst || !win.hard || !backMissOf(a)) return a;
+    const b = fitDayAs(d, Object.assign({}, win, { backFirst: true }), stops, pool, ctx);
+    return E.backFirstOk(b, a, d) ? b : a;
+  };
+  function fitDayAs(d, win, stops, pool, ctx) {
     const pt = !(Array.isArray(d.order) && d.order.length > 1) && ctx.tr.plainTr && ctx.tr.plainTr();
     if (!pt) return fitDayOnce(d, win, stops, pool, ctx);
     const plain = fitDayOnce(d, win, stops, pool, Object.assign({}, ctx, { tr: pt, lunchMemo: ctx.plainLunchMemo || (ctx.plainLunchMemo = new WeakMap()) }));
     const ids = plain.seq.filter(x => !x.mealOf).map(x => String(x.id));
     const got = fitDayOnce(Object.assign({}, d, { order: ids.length > 1 ? ids : null }), win, stops, pool, ctx);
     got.orderExtra = 0; return got;
-  };
+  }
   function fitDayOnce(d, win, stops, pool, ctx) {
     ctx.ownOrder = Array.isArray(d.order) && d.order.length > 1 ? d.order.map(String) : null;
     ctx.lunchAt = d.mealAt && d.mealAt.Lunch != null ? String(d.mealAt.Lunch) : null;

@@ -546,6 +546,10 @@
   E.noConfirmWhy = (leg, at, taxi, nx) => { const w = LINE_WORD[leg && leg.kind] || "departure", near = "no " + w + " is confirmed near " + E.clock(at);
     return taxi ? "Planned by taxi: " + near + (nx != null ? " (the next one known leaves about " + E.clock(nx) + ")" : "") + "."
       : near[0].toUpperCase() + near.slice(1) + ": check at the station before you go."; };
+  // R-55: why the taxi, when a timetabled way has departures that arrive in time, all of them before the day's stops
+  // end. One sentence, with the real departure it names (the last one listed that lands with the spare).
+  // (checked: the day a timetable that came with the app was checked, in the page's words, for a departure read from one)
+  E.backMissWhy = (m, checked) => "Planned by taxi: today's stops end too late for the last " + (LINE_WORD[m && m.kind] || "departure") + " known to arrive in time (" + E.clock(m.dep) + (checked ? ", timetable checked " + checked : "") + ").";
   // R-48: a taxi that can't reach the door is named as a taxi first, with the walk where it really is (Dec 7, Richard's
   // ship day: "Walk to the road, then taxi" on the ride back to the ship read as walking back).
   E.roadTaxiHow = (wa, wb) => wa && wb ? "Taxi, with a walk of about " + wa + " min to the road and " + wb + " min at the end"
@@ -559,7 +563,7 @@
   E.rideItem = (leg, extra) => { const o = { t: "ride", mode: leg.mode, kind: leg.kind || (leg.mode === "walk" ? "walk" : "taxi"), min: leg.min, km: Math.round((leg.km || 0) * 100) / 100 };
     if (leg.how && (leg.mode !== "walk" || leg.pierName)) o.how = leg.how; if (leg.options) o.options = leg.options; if (leg.transitMode) o.transitMode = leg.transitMode;
     if (leg.choice) o.choice = leg.choice; if (leg.steps && leg.steps.length) o.steps = leg.steps; if (leg.ans) o.ans = leg.ans; if (leg.note) o.note = leg.note;
-    if (leg.lost) o.lost = leg.lost; if (leg.noConfirm) o.noConfirm = leg.noConfirm; if (leg.source) o.source = leg.source; if (leg.guess) o.guess = true; if (leg.slack) o.slack = leg.slack; if (leg.pierName) o.pierName = leg.pierName;
+    if (leg.lost) o.lost = leg.lost; if (leg.noConfirm) o.noConfirm = leg.noConfirm; if (leg.backMiss) o.backMiss = leg.backMiss; if (leg.source) o.source = leg.source; if (leg.guess) o.guess = true; if (leg.slack) o.slack = leg.slack; if (leg.pierName) o.pierName = leg.pierName;
     if (leg.isle) o.isle = leg.isle; if (leg.unsure) o.unsure = leg.unsure; if (leg.mine) o.mine = true; if (leg.ownBoat) o.ownBoat = leg.ownBoat; if (leg.kind === "ferry" && leg.pier) o.pier = leg.pier;
     return extra ? Object.assign(o, extra) : o; };
 })(KEngine);

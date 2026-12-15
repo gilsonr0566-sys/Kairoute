@@ -260,6 +260,10 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         if (x.mode === "walk" && x.source === "estimate" && x.min >= 5 && typeof routesUnreachable === "function" && routesUnreachable()) leg.walkEst = true;
         if (x.pierName) leg.pier = x.pierName; if (x.from) leg.from = x.from; if (x.to) leg.to = x.to; if (x.options) leg.options = x.options;
         if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
+        // R-55: a taxi back past a train of a timetable that came with the app (the day's stops end too late for its last
+        // departure in time) says why, with the day that timetable was checked. The engine leaves that ride word for word
+        // the ride with no shipped timetable (R-54) and only marks it.
+        if (x.backMiss && x.backMiss.pack && x.kind === "taxi") leg.note = KEngine.backMissWhy(x.backMiss, fmtDate(x.backMiss.pack)) + (leg.note ? " " + leg.note : "");
         // R-18: a ride by road because no lines have come in yet (the lookup not answered, the helper busy, no signal) says so.
         // A ride that offers only the map's own lines (a train line from the places file) with no timetable answer yet says
         // so too: more ways, a boat among them, may come (Nov 28 live check: Naples to Sorrento showed the train and taxi,

@@ -5,6 +5,10 @@
 // for its own kind of day only, says the date it was checked, asks the helper for the live answer at once and lets a
 // full live answer replace it, never keeps it past 45 days, and on the way back to a ship, train or plane never lets it
 // move a leave-by later than the day would have with no timetable at all (src/main.js packSeed, KEngine.depFit).
+// Out and back from the same knowledge: a ride's timetable for a kind of day is shipped only when every ride looked up
+// the other way round between the same two places is complete for that kind of day too (Dec 15, the first look-up: the
+// bus back from Montserrat was complete and the way out had hours missing, so the example trip's day went out by taxi
+// and came back by bus for two hours; Rome went out by train and back by taxi).
 // Output: one JS line, var RIDEPACK = [[lat1, lng1, lat2, lng2, "date checked", { wk, sa, su }], ...]; each kind of day
 // is { o: [the rides, slimmed], K: { kind: every departure of that kind } }, or the name of a kind it equals.
 // Usage: node tools/rides/pack.cjs  (prints it; build-beta2.sh calls it)   node tools/rides/pack.cjs --stats
@@ -29,11 +33,19 @@ function slim(opts) {
 }
 // The rides as the app keeps them: the opposite of slim (the page does the same in packSeed).
 function full(ans) { return (ans.o || []).map(c => { const o = Object.assign({}, c); if (Array.isArray(c.d)) { o.deps = unflat(c.d, DEP); delete o.d; } if (ans.K && ans.K[c.kind] && !o.kindDeps) o.kindDeps = unflat(ans.K[c.kind], KDEP); return o; }); }
+// "The same two places", as the app's one rule for a ride close by (src/engine/10-travel.js E.nearTol): each end within
+// a tenth of the ride of the other ride's end, 600 m at least and 5 km at most.
+const hav = (p, q) => { const R = 6371, r = x => x * Math.PI / 180, dLat = r(q.lat - p.lat), dLng = r(q.lng - p.lng), h = Math.sin(dLat / 2) ** 2 + Math.cos(r(p.lat)) * Math.cos(r(q.lat)) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const nearTol = km => Math.max(0.6, Math.min(5, km / 10));
+const whole = (c, kd) => !!(c && c[kd] && !c[kd].partial && Array.isArray(c[kd].o));
 function pack(opt) {
   let rides = (opt && opt.rides) || null; if (!rides) try { rides = JSON.parse(fs.readFileSync(path.join(__dirname, 'cache.json'), 'utf8')).rides || {}; } catch (e) { rides = {}; }
-  const out = [], r5 = n => Math.round(+n * 1e5) / 1e5;
-  for (const k of Object.keys(rides).sort()) { const c = rides[k]; if (!c || !c.a || !c.b || !/^\d{4}-\d{2}-\d{2}$/.test(c.at || '')) continue;
+  const out = [], r5 = n => Math.round(+n * 1e5) / 1e5, ok = c => c && c.a && c.b && /^\d{4}-\d{2}-\d{2}$/.test(c.at || ''), all = Object.values(rides).filter(ok);
+  // The rides looked up the other way round between the same two places.
+  const back = c => { const tol = nearTol(hav(c.a, c.b)); return all.filter(x => x !== c && hav(x.a, c.b) <= tol && hav(x.b, c.a) <= tol); };
+  for (const k of Object.keys(rides).sort()) { const c = rides[k]; if (!ok(c)) continue; const other = back(c);
     const kinds = {}; for (const kd of KINDS) { const x = c[kd]; if (!x || x.partial || !Array.isArray(x.o)) continue; // an answer with hours missing is no timetable to plan a day on
+      if (other.some(x2 => !whole(x2, kd))) continue; // out and back from the same knowledge
       // Never a boat: sailings change with the season, and a boat on a ship day has its own rules (R-06).
       const land = x.o.filter(o => o && String(o.mode || o.kind || '').toLowerCase() !== 'ferry'); if (!land.length) continue;
       const K = x.K ? Object.fromEntries(Object.entries(x.K).filter(([k]) => land.some(o => o.kind === k))) : null;
@@ -42,7 +54,7 @@ function pack(opt) {
     if (Object.keys(kinds).length) out.push([r5(c.a.lat), r5(c.a.lng), r5(c.b.lat), r5(c.b.lng), c.at, kinds]); }
   return out;
 }
-module.exports = { pack, slim, full, flat, unflat, thinPts, KINDS };
+module.exports = { pack, slim, full, flat, unflat, thinPts, KINDS, nearTol };
 if (require.main === module) { const p = pack();
   if (process.argv.includes('--stats')) { const js = JSON.stringify(p), n = p.reduce((a, r) => a + Object.values(r[5]).filter(x => typeof x === 'object').length, 0), o = p.reduce((a, r) => a + Object.values(r[5]).filter(x => typeof x === 'object').reduce((b, x) => b + x.o.length, 0), 0);
     console.log(`${p.length} rides, ${n} answers kept apart, ${o} ways to go, ${(js.length / 1024).toFixed(0)} KB; checked ${[...new Set(p.map(r => r[4]))].sort().join(', ') || 'never'}`); }

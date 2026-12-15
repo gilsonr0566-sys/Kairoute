@@ -13,7 +13,11 @@
 //   3 NOT USED     for another kind of day; when older than 45 days; when it is a boat; when a full live answer is
 //                  there; and it is never saved on the phone.
 //   4 A STAY       over days of different kinds: the line every kind has, with no departure times, said so.
-//   5 PLANTED      copies of the built page with one of these rules broken must fail the same reading.
+//   5 THE WAY BACK the way back first (R-55): with a shipped train back slower than the taxi, the day of the app's own
+//                  stops goes back by it with its stops done in time; filled with picks of the traveler's own until
+//                  it no longer ends in time for that train, the day goes back by taxi and the Day plan says why, with
+//                  the day the timetable was checked.
+//   6 PLANTED      copies of the built page with one of these rules broken must fail the same reading.
 // A reading that met nothing to read is NOT TESTED, never a pass.
 // Usage: node tools/rides/pack-page-check.cjs
 'use strict';
@@ -28,6 +32,8 @@ const PLANTS = [
   ['a later departure of a shipped timetable called safe', '&& (!o.pack || (KEngine.fin(o.lastLeave) && d.t - d.lead <= o.lastLeave)));', ');'],
   ['a borrowed timetable\'s departures not counting the way to its start', 'Object.assign({}, q, { lead: (+q.lead || 0) + gA, dur: (+q.dur || 0) + g }', 'Object.assign({}, q, { lead: (+q.lead || 0), dur: (+q.dur || 0) }'],
   ['a shipped timetable kept beside a full live answer', 'if (!packList.length || (r && r.length && !r[0].partial)) return r;', 'if (!packList.length) return r;'],
+  ['a taxi back past a shipped train that says nothing of it (R-55)', 'if (x.backMiss && x.backMiss.pack && x.kind === "taxi") leg.note = ', 'if (false) leg.note = '],
+  ['the day never planned again to the shipped train back (R-55)', 'if (win.backFirst || !win.hard || !backMissOf(a)) return a;', 'if (true) return a;'],
   ['a shipped boat read', '&& String(o.mode || o.kind || "").toLowerCase() !== "ferry").map(o => Object.assign(o, { pack: at, at: when }))', ').map(o => Object.assign(o, { pack: at, at: when }))'],
 ];
 function serve(file) { return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
@@ -43,20 +49,25 @@ const SEED = ([now]) => { try { const ls = localStorage; if (!ls.getItem('b2:__c
 const iso = t => new Date(t).toISOString().slice(0, 10), DAY = 86400e3, clock = s => { const m = /(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(String(s)); return m ? ((+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
 // A shipped train as tools/rides/pack.cjs ships it: its departures as a row of numbers (t, lead, dur), every 5 minutes.
 // (fastAfter: the departures after that time of day are 15 minutes quicker, so a later one could still arrive in time.)
-function shipped(a, b, at, kinds, min, name, fastAfter) { const ride = Math.max(10, Math.round(min * 0.45)), dur = ride + 10, d = [], K = []; for (let t = 300; t <= 1410; t += 5) { const du = fastAfter != null && t > fastAfter ? dur - 15 : dur; d.push(t, 5, du); K.push(t, 5, du, 5); }
-  const o = mode => ({ mode, kind: mode[0].toUpperCase() + mode.slice(1), label: name, from: 'Shipped Station A', to: 'Shipped Station B', changes: 0, ride, wait: 3, every: 5, everySrc: 'timetable', everyN: 5, access: { how: 'walk', min: 5, km: 0.4 }, egress: { how: 'walk', min: 5, km: 0.4 },
-    min: dur + 3, km: 60, stops: 3, hours: '', fare: '', steps: [name + ': Shipped Station A to Shipped Station B, ' + ride + ' min'], d, checked: at, path: [[a.lng, a.lat], [b.lng, b.lat]] });
+// (slow: { part, every }: the ride as a share of the road's time and the minutes between trains, for a train slower than the taxi.)
+function shipped(a, b, at, kinds, min, name, fastAfter, slow) { const step = (slow && slow.every) || 5, ride = Math.max(10, Math.round(min * ((slow && slow.part) || 0.45))), dur = ride + 10, d = [], K = []; for (let t = 300; t <= 1410; t += step) { const du = fastAfter != null && t > fastAfter ? dur - 15 : dur; d.push(t, 5, du); K.push(t, 5, du, 5); }
+  const o = mode => ({ mode, kind: mode[0].toUpperCase() + mode.slice(1), label: name, from: 'Shipped Station A', to: 'Shipped Station B', changes: 0, ride, wait: Math.ceil(step / 2), every: step, everySrc: 'timetable', everyN: 5, access: { how: 'walk', min: 5, km: 0.4 }, egress: { how: 'walk', min: 5, km: 0.4 },
+    min: dur + Math.ceil(step / 2), km: 60, stops: 3, hours: '', fare: '', steps: [name + ': Shipped Station A to Shipped Station B, ' + ride + ' min'], d, checked: at, path: [[a.lng, a.lat], [b.lng, b.lat]] });
   const ans = mode => ({ o: [o(mode)], K: { [mode[0].toUpperCase() + mode.slice(1)]: K } }), out = {}; for (const [kd, mode] of Object.entries(kinds)) out[kd] = ans(mode);
   return [a.lat, a.lng, b.lat, b.lng, at, out]; }
 async function read(browser, url, first) {
-  const fails = [], seen = { rule: 0, out: 0, back: 0, safe: 0, reach: 0, kind: 0, old: 0, boat: 0, live: 0, kept: 0, stay: 0 };
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, timezoneId: 'America/Chicago' });
-  await ctx.addInitScript(SEED, [NOW]);
-  await ctx.route(u => !/^http:\/\/localhost/.test(String(u)), r => r.fulfill({ status: 503, body: '' }));
-  const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
-  try {
+  const fails = [], seen = { rule: 0, out: 0, back: 0, safe: 0, reach: 0, kind: 0, old: 0, boat: 0, live: 0, kept: 0, stay: 0, first: 0, said: 0 };
+  const errs = [], ctxs = [];
+  // The example trip on a fresh page (nothing kept from a reading before).
+  const open = async () => { const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, timezoneId: 'America/Chicago' }); ctxs.push(ctx);
+    await ctx.addInitScript(SEED, [NOW]);
+    await ctx.route(u => !/^http:\/\/localhost/.test(String(u)), r => r.fulfill({ status: 503, body: '' }));
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
     await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2500);
     { const b = p.locator('[data-act="loadsample"]').first(); if (await b.isVisible().catch(() => false)) await b.click(); await p.waitForTimeout(5000); }
+    return p; };
+  try {
+    let p = await open();
     if (!(await p.evaluate(() => typeof window.__kairoutePackSet === 'function' && typeof window.__kairouteEngine2 === 'function'))) { fails.push('the page has no shipped-timetable code to read (window.__kairoutePackSet)'); return { fails, seen }; }
     // 1: the rule's own answers.
     const now = NOW;
@@ -124,26 +135,57 @@ async function read(browser, url, first) {
         await setPack([pk]); const got = await p.evaluate(([a, b]) => window.__kairoutePackFor(a, b), [r0.from, r0.to]);
         if (kinds.length > 1) { seen.stay++; if (got.rides && got.rides.some(o => o.deps)) fails.push(`day ${si + 1}: a stay over ${kinds.join(', ')} days is given a shipped timetable's departure times (they may be another day's)`);
           if (got.rides && !got.rides.every(o => o.min >= pk[5].su.o[0].min)) fails.push(`day ${si + 1}: a stay over different kinds of day is not planned on the slowest day's time`); } } }
+    if (first && fails.length) return { fails, seen };
+    // 5 (R-55, the way back first): a shipped train back that is slower than the taxi, every half hour, so its last
+    // departure in time leaves before the taxi would. The day of the app's own stops goes back by it, its stops done
+    // in time for it. Then the traveler adds sights of their own until the day no longer ends in time for that train:
+    // it goes back by taxi, and the Day plan says why, with the real departure and the day the timetable was checked.
+    // (Read on a fresh page: the live answer of reading 3 is not there, and this reading changes the picks.)
+    { p = await open();
+      const pk = [shipped(off(out0.from), out0.to, at, { [kd]: 'train' }, out0.min, 'Train Shipped Out'), shipped(off(back0.from), back0.to, at, { [kd]: 'train' }, back0.min, 'Train Slow Back', null, { part: 0.9, every: 30 })];
+      const plans = await setPack(pk), ep = plans[di], [, b1] = firstLast(ep) || [], stopIds = e => (e && e.items || []).filter(x => x.t === 'stop').map(x => x.id);
+      const hm = t => `${Math.floor(t / 60) % 12 || 12}:${String(Math.round(t) % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`;
+      if (!(packedRide(b1) && isFinite(b1.fitLeave))) fails.push(`day ${di + 1}: with a slower shipped train that arrives in time, the day of the app's own stops goes back by ${b1 ? b1.how + ' (' + b1.min + ' min)' : 'nothing'}: the way back is not chosen first`);
+      else { seen.first++; const k = ep.items.indexOf(b1), pv = ep.items[k - 1], st = pv ? (pv.at || 0) + (pv.t === 'start' ? 0 : pv.min || 0) : null;
+        if (st != null && st > b1.fitLeave + 0.5) fails.push(`day ${di + 1}: the day's stops end at ${hm(st)}, after the time to leave for the train back (${hm(b1.fitLeave)})`);
+        if (ep.over) fails.push(`day ${di + 1}: planned to the train back, the day runs over`);
+        // The traveler makes the day fuller: sights of the place that are not on the plan, the shortest first, added one
+        // at a time (the add a tick makes), until the day no longer ends in time for the train and goes back by taxi.
+        const bk = await p.evaluate(() => window.__kairouteBucket()), on = new Set(stopIds(ep).map(String));
+        const cands = ((((bk.cities || {})[(bk.days[di] || {}).city] || {}).sites) || []).filter(x => !on.has(String(x.id)) && !x.far && (x.minutes || 30) <= 45)
+          .sort((x, y) => (x.minutes || 30) - (y.minutes || 30) || String(x.id).localeCompare(String(y.id))).slice(0, 8);
+        await p.evaluate(i => window.__kairouteGo('plan', i), di); await p.waitForTimeout(800);
+        for (const c of cands) {
+          await p.evaluate(id => { try { return window.__kairouteTryAdd(id); } catch (e) { return String(e && e.message); } }, c.id); await p.waitForTimeout(1800);
+          await p.evaluate(() => { const x = document.querySelector('[data-act="fitcancel"]'); if (x) x.click(); }); await p.waitForTimeout(300);
+          const e2 = (await p.evaluate(() => window.__kairouteEngine2()))[di], [, b2] = firstLast(e2) || [];
+          if (!(b2 && b2.kind === 'taxi' && b2.backMiss)) continue;
+          seen.said++; await p.evaluate(i => window.__kairouteGo('plan', i), di); await p.waitForTimeout(1200);
+          const txt = await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+          const m = /Planned by taxi: today's stops end too late for the last train known to arrive in time \((\d{1,2}:\d{2} [ap]m), timetable checked [A-Z][a-z]{2}\.? \d{1,2}\)\./.exec(txt);
+          if (!m) fails.push(`day ${di + 1}: with the traveler's own picks added (${stopIds(e2).length} stops), the day goes back by taxi past a shipped train that arrives in time, and the Day plan does not say why with the day the timetable was checked`);
+          else if (clock(m[1]) !== Math.round(b2.backMiss.dep)) fails.push(`day ${di + 1}: the reason names the ${m[1]} train; the last one that arrives in time leaves at ${hm(b2.backMiss.dep)}`);
+          break; } } }
     if (errs.length) fails.push('the page threw: ' + errs[0]);
   } catch (e) { fails.push('the check could not read the page: ' + String(e && e.message).slice(0, 200)); }
-  finally { await ctx.close(); }
+  finally { for (const c of ctxs) await c.close().catch(() => {}); }
   return { fails, seen };
 }
 (async () => {
   if (!fs.existsSync(FILE)) { log('NOT TESTED: no built app (run sh build-beta2.sh)'); process.exit(1); }
   const browser = await chromium.launch(); let bad = 0; const html = fs.readFileSync(FILE, 'utf8');
   const srv = await serve(FILE), r = await read(browser, srv.url); srv.close();
-  log(`1-4 ${TRIP}: ${r.seen.rule} days asked of the rule; ride out on the shipped train ${r.seen.out}, last ride back read ${r.seen.back}, its departure reachable ${r.seen.reach}, the countdown card\'s last safe train read ${r.seen.safe}; not used: another kind of day ${r.seen.kind}, too old ${r.seen.old}, a boat ${r.seen.boat}, beside a live answer ${r.seen.live}, saved on the phone ${r.seen.kept}; a stay over different kinds of day ${r.seen.stay}`);
+  log(`1-4 ${TRIP}: ${r.seen.rule} days asked of the rule; ride out on the shipped train ${r.seen.out}, last ride back read ${r.seen.back}, its departure reachable ${r.seen.reach}, the countdown card\'s last safe train read ${r.seen.safe}; not used: another kind of day ${r.seen.kind}, too old ${r.seen.old}, a boat ${r.seen.boat}, beside a live answer ${r.seen.live}, saved on the phone ${r.seen.kept}; a stay over different kinds of day ${r.seen.stay}; the way back first (R-55): the app's day on the slower shipped train ${r.seen.first}, the reason read on the traveler's fuller day ${r.seen.said}`);
   if (r.fails.length) { bad += r.fails.length; log(`FAIL ${r.fails.length}:`); r.fails.forEach(f => log('       ' + f)); }
-  else if (!r.seen.rule || !r.seen.out || !r.seen.back || !r.seen.reach || !r.seen.safe || !r.seen.stay) { bad++; log('NOT TESTED: a reading met nothing to read (see the counts above)'); }
+  else if (!r.seen.rule || !r.seen.out || !r.seen.back || !r.seen.reach || !r.seen.safe || !r.seen.stay || !r.seen.first || !r.seen.said) { bad++; log('NOT TESTED: a reading met nothing to read (see the counts above)'); }
   else log('ok   a shipped timetable is used only for its own kind of day, fresh, in its season, never a boat, never beside a full live answer, never saved; it never moves a leave-by later, and what the Day plan says of it is true');
   for (const [name, from, to] of PLANTS) {
     const fr = [].concat(from), tt = [].concat(to); // (a planted bug may take more than one piece of the rule's text)
-    if (fr.some(x => html.split(x).length !== 2)) { log(`NOT TESTED 5 planted (${name}): the rule's text is not in the built page once (update this check)`); bad++; continue; }
+    if (fr.some(x => html.split(x).length !== 2)) { log(`NOT TESTED 6 planted (${name}): the rule's text is not in the built page once (update this check)`); bad++; continue; }
     const f = path.join(os.tmpdir(), `pack-page-${process.pid}.html`); fs.writeFileSync(f, fr.reduce((h, x, k) => h.replace(x, () => tt[k]), html));
     const s2 = await serve(f), m = (await read(browser, s2.url, true)).fails; s2.close(); fs.rmSync(f, { force: true });
-    if (m.length) log(`5 PLANTED   caught: ${name}: ${m.length} failure(s) (${m[0].slice(0, 150)}...)`);
-    else { bad++; log(`5 PLANTED   MISSED: ${name}: the check found nothing`); } }
+    if (m.length) log(`6 PLANTED   caught: ${name}: ${m.length} failure(s) (${m[0].slice(0, 150)}...)`);
+    else { bad++; log(`6 PLANTED   MISSED: ${name}: the check found nothing`); } }
   await browser.close();
   log(`pack-page-check: ${bad ? bad + ' failed' : 'passed'}`);
   process.exit(bad ? 1 : 0);

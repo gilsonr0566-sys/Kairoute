@@ -76,9 +76,12 @@ jobs:
       - name: Planted defects (each a known way the planner has gone wrong; the checks must catch every one)
         if: always()
         run: node tools/truth/mutants.cjs --n 100 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A timetable shipped with the app never moves a leave-by later (R-54; saved and 120 odd trips, 4 planted bugs caught)
+      - name: A timetable shipped with the app never moves a leave-by later, and out and back ship together (R-54; saved and 120 odd trips, 7 planted bugs caught)
         if: always()
         run: node tools/rides/pack-check.cjs --n 120 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The way back first, a full day ends in time for the train back and gives up nothing the traveler asked for (R-55; saved and 60 odd trips, 9 planted bugs caught)
+        if: always()
+        run: node tools/rides/back-first-check.cjs --n 60 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
@@ -253,7 +256,7 @@ jobs:
         run: node tools/beta2/water-wait-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/group-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A timetable shipped with the app is used only where it can be true, and what the screens say of it holds (R-54, R-49; 7 planted bugs caught)
+      - name: A timetable shipped with the app is used only where it can be true, what the screens say of it holds, and a full day ends in time for it (R-54, R-49, R-55; 9 planted bugs caught)
         if: always()
         run: node tools/rides/pack-page-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report

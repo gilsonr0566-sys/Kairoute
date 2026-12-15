@@ -46,29 +46,48 @@
       // the day's end for every ride after its farthest place, sits on the last ride and is part of its leave-by)
       const twinEnd = twin => { const n = backFrom(); if (n == null) return twin.min; const sl = +twin.slack || 0, others = items.slice(n).filter(x => x.t === "ride"), has = others.reduce((a, x) => a + (x.slack || 0), 0);
         const base = others.reduce((a, x) => a + (x.mode === "walk" ? 0 : x.min || 0), 0) - has + (twin.mode === "walk" ? 0 : twin.min) - sl; return twin.min + Math.max(0, E.slackFor(base) - has - sl); };
+      // R-55 (Dec 15): the way back first. A day was filled up to the time its taxi back must leave, and a train or bus back
+      // needs to leave sooner (it is slower, and it goes when it goes): so with a timetable in hand the full day still
+      // went back by taxi, "no train is confirmed near 5:37 pm (the next one known leaves about 5:42 pm)", after going out
+      // by train. early(): the last listed departure of a timetabled way that is back in time, when it leaves before the
+      // day's stops end and the way wins over the taxi at that departure by the usual rule (E.publicWins: never a
+      // departure hours early, the times known are a sample). On the first planning the ride is the taxi as before, and
+      // carries that departure (backMiss); the day is then planned once more with win.backFirst (E.fitDay, part 7), where
+      // such a way is timed by that departure all the same, so the day reads as running over by the minutes its stops
+      // end too late, and the stops give way as on any day that runs over. Nothing here moves a leave-by later: the
+      // departure is a listed one that lands with the ship rule's spare (E.depFit), under R-54's cap when it came with
+      // the app.
+      const early = (o, cap, tx) => { if (!tx || !E.fin(tx.min) || !E.fin(win.endBy)) return null; const L = E.depFit(o, 0, win.endBy, cap); return L && L.leave < clock && E.publicWins(win.endBy - L.leave, tx.min) ? L : null; };
+      const depFor = (o, cap, tx) => E.depFit(o, clock, win.endBy, cap) || (win.backFirst ? early(o, cap, tx) : null);
+      let miss = null; const missed = (o, L) => { if (L && !win.backFirst && (!miss || L.leave > miss.leave)) miss = Object.assign({ kind: o.kind, leave: L.leave, dep: L.dep }, E.packOnly(o) ? { pack: o.ans.pack } : {}); };
       let packCap;
       if (win.hard && leg.noPack) {
         const twin = leg.noPack, live = o => !!(o && o.ans && !o.ans.pack && o.source === "timetable" && o.kind !== "ferry" && o.kind !== "walk" && o.kind !== "taxi");
         if (!deadlineRide) { if (!win.head.includes(prev)) leg = twin; }
         else if (!E.fin(win.endBy) || !E.fin(twin.min) || live(twin) || (twin.options || []).some(live)) leg = twin;
-        else { const cap = win.endBy - twinEnd(twin), capFit = o => E.depFit(o, clock, win.endBy, cap), tx0 = (leg.options || []).find(o => o.kind === "taxi"), f0 = E.packOnly(leg) ? capFit(leg) : null;
-          if (E.packOnly(leg) && !(f0 && (leg.mine || !tx0 || E.publicWins(win.endBy - f0.leave, tx0.min)))) leg = twin;
-          else { packCap = cap; if (leg.options) { const keep = leg.options.filter(o => !E.packOnly(o) || capFit(o)); leg = Object.assign({}, leg, { options: keep }); if (keep.length < 2) delete leg.options; } } }
+        else { const cap = win.endBy - twinEnd(twin), tx0 = (leg.options || []).find(o => o.kind === "taxi"), capFit = o => depFor(o, cap, tx0), f0 = E.packOnly(leg) ? capFit(leg) : null;
+          if (E.packOnly(leg) && !(f0 && (leg.mine || !tx0 || E.publicWins(win.endBy - f0.leave, tx0.min)))) { if (!f0) missed(leg, early(leg, cap, tx0)); leg = twin; }
+          else { packCap = cap; if (leg.options) { const keep = leg.options.filter(o => !E.packOnly(o) || capFit(o));
+            if (leg.kind === "taxi" && !leg.mine && !keep.some(E.packOnly)) leg.options.forEach(o => { if (E.packOnly(o)) missed(o, early(o, cap, tx0)); });
+            leg = Object.assign({}, leg, { options: keep }); if (keep.length < 2) delete leg.options; } } }
       }
       let fit = null, noFit = false;
       if (deadlineRide && win.hard && E.fin(win.endBy)) {
         const timed = o => o && o.ans && o.kind !== "ferry" && o.kind !== "walk" && o.kind !== "taxi" && o.source === "timetable";
         const capOf = o => packCap !== undefined && E.packOnly(o) ? packCap : undefined; // R-54 (above)
-        const opts = (leg.options || []).map(o => { if (!timed(o)) return o; const f = E.depFit(o, clock, win.endBy, capOf(o)); return f ? Object.assign({}, o, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, fit: f }) : o; });
+        const tx = (leg.options || []).find(o => o.kind === "taxi");
+        const opts = (leg.options || []).map(o => { if (!timed(o)) return o; const f = depFor(o, capOf(o), tx); return f ? Object.assign({}, o, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, fit: f }) : o; });
         if (leg.options) leg = Object.assign({}, leg, { options: opts });
-        const mineO = opts.find(o => o.id === leg.choice), tx = opts.find(o => o.kind === "taxi");
+        const mineO = opts.find(o => o.id === leg.choice);
         if (timed(Object.assign({ ans: leg.ans, kind: leg.kind, source: leg.source }))) {
-          const f = mineO && mineO.fit || E.depFit(leg, clock, win.endBy, capOf(leg));
+          const f = mineO && mineO.fit || depFor(leg, capOf(leg), tx);
           // A real departure that only fits hours early (the listed times are a sample, R-48) loses to the taxi by the usual
           // rule, unless the traveler chose this way: then it is the R-48 case below, said.
-          if (f && (leg.mine || !tx || E.publicWins(win.endBy - f.leave, tx.min))) { fit = f; leg = Object.assign({}, leg, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, depAt: f.dep, leaveAt: f.leave }); } else noFit = true;
+          if (f && (leg.mine || !tx || E.publicWins(win.endBy - f.leave, tx.min))) { fit = f; leg = Object.assign({}, leg, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, depAt: f.dep, leaveAt: f.leave }); }
+          else { noFit = true; if (!f) missed(leg, early(leg, capOf(leg), tx)); }
         } else if (leg.kind === "taxi" && !leg.mine && tx) {
           const best = opts.filter(o => o.fit).sort((x, y) => x.min - y.min)[0];
+          if (!best) opts.forEach(o => { if (timed(o)) missed(o, early(o, capOf(o), tx)); }); // R-55
           if (best && E.publicWins(best.min, tx.min)) { fit = best.fit; leg = Object.assign(E.legAs(leg, best), { options: opts, depAt: best.fit.dep, leaveAt: best.fit.leave, transitMode: (best.ans && best.ans.mode) || best.kind }); delete leg.fit; if (leg.note) { leg.note = leg.note.replace(E.noTimeNote, "").trim(); if (!leg.note) delete leg.note; } }
         }
       }
@@ -87,9 +106,19 @@
         // 9:50 am; the times near 4:18 pm aren't known yet, so this ride is planned by taxi until they are" said the same
         // thing in 30 words and read as the app giving up. Every case here is the same true fact: no departure is
         // confirmed near the time. The case is kept on the ride (noConfirm) for the checks.
-        const why = E.noConfirmWhy(leg, clock, !!t, hole || part || short ? null : nx);
+        // R-55: a way with a listed departure that is back in time, only too early for today's stops, says that: its trains
+        // are confirmed, and "no train is confirmed near" the hour was untrue of it. (Not of a timetable that came with
+        // the app: that ride stays word for word the ride with no shipped timetable, R-54.)
+        const tooLate = miss && t && !miss.pack && miss.kind === leg.kind ? E.backMissWhy(miss) : null;
+        const why = tooLate || E.noConfirmWhy(leg, clock, !!t, hole || part || short ? null : nx);
         leg = t ? E.legAs(leg, t, why) : Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + why, noRun: true });
-        leg.noConfirm = hole ? "gap" : part ? "partial" : short ? "short" : "none"; } finally { clock = clk; } }
+        leg.noConfirm = tooLate ? "early" : hole ? "gap" : part ? "partial" : short ? "short" : "none"; if (tooLate) leg.backMiss = miss; } finally { clock = clk; } }
+      // (the taxi planned from the start, beside a way that would be back in time: the same reason, once. Beside a
+      // timetable that came with the app the ride stays, word for word, the ride with no shipped timetable (R-54): it is
+      // only marked, for the second planning and for the page, which says the reason with the day the timetable was
+      // checked.)
+      if (miss && leg.kind === "taxi" && !leg.backMiss && !leg.noRun) { const why = miss.pack ? null : E.backMissWhy(miss);
+        leg = Object.assign({}, leg, { backMiss: miss }, why ? { note: (leg.note ? leg.note + " " : "") + why } : {}); }
       // On a day with a time to be back, a boat is planned only on a sailing a timetable confirms (E.boatUnsure): else a
       // taxi when the road reaches, else the place across the water isn't planned today, with the reason (never an hour
       // allowed at the pier for a boat that may not come).
