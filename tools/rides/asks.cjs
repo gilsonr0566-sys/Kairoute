@@ -1,7 +1,7 @@
 // The long rides the planner asks a timetable for while it plans the saved test trips: 15 km or more in a straight
 // line, with one end at a point where a day starts or ends (a pier, a station, an airport, the place to stay). These
 // are the rides a day cannot do without, and the ones a traveler's phone waits longest for: the helper gives a lookup
-// 12 seconds and the free timetable and map servers take 20 to 33 for a ride this long, so the day starts as a taxi.
+// 12 seconds and the free timetable and map servers take 20 to 33 for a ride this long, so the first plan has no timetable for it.
 // One ride is listed for each group the app would borrow a nearby answer over (each end within a tenth of the ride,
 // KEngine.nearTol), the most asked first. The same trips give the same list.
 // Usage: node tools/rides/asks.cjs           the list as JSON on stdout

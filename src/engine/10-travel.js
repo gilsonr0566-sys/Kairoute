@@ -143,8 +143,10 @@
     // (east-west too, with 2% to spare for the earth's curve over a few hundred metres: a start or end farther east or west
     // than tol can't be near either; the full distance is measured only for the few left. Planning time, Dec 11.)
     const kmLngA = kmLat * Math.cos(a.lat * Math.PI / 180) * 0.98, kmLngB = kmLat * Math.cos(b.lat * Math.PI / 180) * 0.98;
+    // (across the 180th meridian two places a street apart are 360 degrees apart in numbers: the shorter way round)
+    const dLng = (x, y) => { const d = Math.abs(x - y) % 360; return d > 180 ? 360 - d : d; };
     for (let i = from; i < to; i++) { const x = list[i], e = endsOf(x); if (!e || !e[0] || !e[1]) continue; if (Math.abs(e[0].lat - a.lat) * kmLat > tol + 1e-6 || Math.abs(e[1].lat - b.lat) * kmLat > tol + 1e-6) continue;
-      if (Math.abs(e[0].lng - a.lng) * kmLngA > tol + 1e-6 || Math.abs(e[1].lng - b.lng) * kmLngB > tol + 1e-6) continue; const off = Math.max(E.hav(e[0], a), E.hav(e[1], b)); if (off <= tol && (!best || off < best.off)) best = { x, A: e[0], B: e[1], off }; }
+      if (dLng(e[0].lng, a.lng) * kmLngA > tol + 1e-6 || dLng(e[1].lng, b.lng) * kmLngB > tol + 1e-6) continue; const off = Math.max(E.hav(e[0], a), E.hav(e[1], b)); if (off <= tol && (!best || off < best.off)) best = { x, A: e[0], B: e[1], off }; }
     return best; };
   // R-33, E48: the minutes a hill adds to a walk. A street route gives a walk's length, never its slope, and a walk's
   // time came from the length alone: 21 walks up to hilltop ruins, castle hills and cliff towns were planned 5
@@ -186,10 +188,15 @@
     const roadNear = (a, b) => { const key = a.lat + "," + a.lng + ">" + b.lat + "," + b.lng; if (roadMemo.has(key)) { const r = roadMemo.get(key); return r && Object.assign({}, r); }
       const n = E.nearRide(a, b, roadLegs, l => [l.a, l.b]), r = n && Object.assign({}, n.x, { min: n.x.min + E.nearGap(a, b, n, true) });
       if (roadMemo.size > 200000) roadMemo.clear(); roadMemo.set(key, r && Object.freeze(Object.assign({}, r))); return r; };
+    // R-54: a timetable that came with the app (a ride marked pack, see E.packOnly) is read or left out as a whole here: a
+    // ride with such a way also carries the same ride worked out with none of them (noPack), which is the ride the day
+    // would have with no shipped timetable at all. A boat never comes from the pack, and the land parts of a boat ride
+    // never read it.
+    let noPack = false;
     function estimate(a, b) {
       // Already worked out for these two spots (only ever kept for two places on the map, neither a cable car's end): the same answer.
       if (a && b && !a.viaLift && !b.viaLift) { let m = b.bags ? memoBags : (b.backToShip || b.deadline) ? memoEnd : b.fixed ? memoFixed : memo;
-        m = m.get(a.lat); if (m) m = m.get(a.lng); if (m) m = m.get(b.lat); if (m) { const got = m.get(b.lng); if (got) return got; } }
+        m = m.get(a.lat); if (m) m = m.get(a.lng); if (m) m = m.get(b.lat); if (m) { const got = m.get(b.lng); if (got) return noPack ? got.noPack || got : got; } }
       // A place with no position on the map is never a ride of no time (a 0-minute walk made a day look as if it fit): the
       // ride is a taxi of E.UNKNOWN_RIDE minutes, said to be a guess (Nov 19 review).
       if (!E.hasPos(a) || !E.hasPos(b)) return { mode: "ride", kind: "taxi", how: "Taxi or car", km: null, min: E.UNKNOWN_RIDE, unknown: true, guess: true,
@@ -200,14 +207,19 @@
       // Remembered by the four coordinates (numbers make fast keys), apart for legs that end at a deadline.
       let m = b.bags ? memoBags : (b.backToShip || b.deadline) ? memoEnd : b.fixed ? memoFixed : memo;
       for (const x of [a.lat, a.lng, b.lat]) { let n = m.get(x); if (!n) { n = new Map(); m.set(x, n); } m = n; }
-      const got = m.get(b.lng); if (got) return got;
-      const v = Object.freeze(calc(a, b)); m.set(b.lng, v); return v;
+      const got = m.get(b.lng); if (got) return noPack ? got.noPack || got : got;
+      // (a ride asked for while another is worked out with no shipped timetable, a boat's land part, is that kind of ride
+      // too, and is never remembered as the ride between its two places)
+      if (noPack) return Object.freeze(calc(a, b));
+      const v = calc(a, b);
+      if (E.packOnly(v) || (v.options || []).some(E.packOnly)) { noPack = true; try { v.noPack = Object.freeze(calc(a, b)); } finally { noPack = false; } }
+      Object.freeze(v); m.set(b.lng, v); return v;
     }
     // The timetable answers for a ride, one per kind: the quickest, or one with fewer changes at most 10 minutes slower,
     // or the very row the traveler chose (Nov 18, an airport ride: three rows of the same metro ride).
     function answered(a, b, d, want) {
       if (!answers || d < 1.5) return [];
-      const got = (answers(a, b) || []).filter(o => o && E.fin(o.min) && (!E.taxiHop(o) || (want != null && (String(o.id) === String(want) || E.lineKind(String(o.mode || o.kind || "train")) === String(want))))).map(o => E.expectWait(o, E.toFixedEnd(b))).slice().sort((x, y) => x.min - y.min || String(x.label).localeCompare(String(y.label)));
+      const got = (answers(a, b) || []).filter(o => o && E.fin(o.min) && !(o.pack && (noPack || E.lineKind(String(o.mode || o.kind || "train")) === "ferry")) && (!E.taxiHop(o) || (want != null && (String(o.id) === String(want) || E.lineKind(String(o.mode || o.kind || "train")) === String(want))))).map(o => E.expectWait(o, E.toFixedEnd(b))).slice().sort((x, y) => x.min - y.min || String(x.label).localeCompare(String(y.label)));
       const by = new Map();
       for (const o of got) { const k = E.lineKind(String(o.mode || o.kind || "train")), r = by.get(k);
         if (!r) { by.set(k, o); continue; } if (want != null && String(r.id) === String(want)) continue;
@@ -250,7 +262,8 @@
       const L = useL ? { lat: lp.q.lat, lng: lp.q.lng } : null, B = useB ? { lat: bp.q.lat, lng: bp.q.lng } : null, out = boatEnd === b;
       // The ride on land to (or from) the pier is planned as any ride (walk, its lines, a taxi); on the island the pier
       // and the place are on the same land, so it is a walk or a ride, never another boat.
-      const gL = useL ? (out ? estimate(a, L) : estimate(L, b)) : null, gB = useB ? (out ? estimate(B, plainPt(b)) : estimate(plainPt(a), B)) : null;
+      const land0 = (x, y) => { const g = estimate(x, y); return g.noPack || g; }; // R-54: never on a timetable that came with the app
+      const gL = useL ? (out ? land0(a, L) : land0(L, b)) : null, gB = useB ? (out ? land0(B, plainPt(b)) : land0(plainPt(a), B)) : null;
       const from = out ? (lp && lp.q.name) : (bp && bp.q.name), at = out ? (bp && bp.q.name) : (lp && lp.q.name);
       const boat = { boat: true, from: out ? (useL ? lp.q.name : null) : (useB ? bp.q.name : null), at: out ? (useB ? bp.q.name : null) : (useL ? lp.q.name : null) };
       const parts = out ? [gL && groundOf(gL, lp.q.name, true, L), Object.assign(boat, useB ? { to: B } : {}), gB && groundOf(gB, bp.q.name, false)]
@@ -509,13 +522,17 @@
   // trip (from the walk to the stop to arriving, as the timetable search gave it) plus the ride's extra time still arrives
   // by the time to be back, leaving no earlier than `from`. Only a departure the timetable lists is used, so a missing one
   // is only a missed chance, never a train that isn't there. Returns { leave, dep, ride } or null.
-  E.depFit = (o, from, endBy) => { const a = o && o.ans; if (!a || !E.fin(from) || !E.fin(endBy)) return null;
+  // R-54: latest, when given, is the latest time the traveler may leave for it. A timetable that came with the app and
+  // that no live answer has confirmed (E.packOnly: the ride's answer is marked pack) is fitted with the leave time the
+  // ride would have with no shipped timetable at all, so it can name an earlier train and never a later leave-by.
+  E.packOnly = o => !!(o && o.ans && o.ans.pack);
+  E.depFit = (o, from, endBy, latest) => { const a = o && o.ans; if (!a || !E.fin(from) || !E.fin(endBy)) return null;
     const list = Array.isArray(a.kindDeps) && a.kindDeps.length ? a.kindDeps : Array.isArray(a.deps) ? a.deps : [];
     let best = null;
     for (const d of list) { if (!d || !E.fin(d.t) || !E.fin(d.dur) || +d.dur <= 0) continue;
       const lead = E.fin(d.lead) ? +d.lead : E.fin(d.a) ? +d.a : (a.access && +a.access.min) || 0, leave = +d.t - lead;
       const slack = Math.max(+o.slack || 0, 15, Math.round(+d.dur * 0.3 / 5) * 5); // the ship rule's spare (30%, at least 15 min), always
-        if (leave < from || leave + +d.dur + slack > endBy) continue;
+        if (leave < from || leave + +d.dur + slack > endBy || (E.fin(latest) && leave > latest)) continue;
       if (!best || leave > best.leave) best = { leave, dep: +d.t, ride: +d.dur }; }
     return best; };
   E.lastLeave = leg => { const ts = leaveTimesOf(leg); return ts.length ? ts[ts.length - 1] : null; };

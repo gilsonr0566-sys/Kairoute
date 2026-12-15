@@ -16,6 +16,14 @@
     const items = st ? from.r.items.slice(0, st.n) : [], states = [];
     let clock = win.start, prev = O, late = 0, waits = 0, rideMin = 0;
     if (st) ({ clock, prev, late, waits, rideMin } = st); else items.push({ t: "start", name: O && O.name, at: clock });
+    // Where the way back begins in the day's items: after its farthest place from the end (the spare for the ship, train
+    // or plane counts every ride from there, below; R-54 reads it for the last ride). Null on a day with no such end.
+    const backFrom = () => { if (!(win.hard && Z && E.hasPos(Z))) return null;
+      // Each spot's distance from the end is kept between walks of the same day (planning time, Nov 23).
+      let far = -1, fd = -1, zm = farMemo.get(Z); if (!zm || zm.lat !== Z.lat || zm.lng !== Z.lng) farMemo.set(Z, zm = { lat: Z.lat, lng: Z.lng, m: new Map() });
+      seq.forEach((p, i) => { if (!E.hasPos(p)) return; let n = zm.m.get(p.lat); if (!n) zm.m.set(p.lat, n = new Map());
+        let dd = n.get(p.lng); if (dd === undefined) n.set(p.lng, dd = E.hav(Z, p)); if (dd > fd) { fd = dd; far = i; } });
+      return states[far + 1].n; };
     const go = (p, type) => {
       let leg = ride(prev, p);
       // A timetabled line with no departure near this time (E.runsAt) is never planned on: the taxi instead, said.
@@ -28,14 +36,34 @@
       // the walk to that departure's stop until the time to be back, so its leave-by is that walk's start. A timetabled way
       // the traveler didn't pass over is taken instead of the taxi when it now wins by the usual rule (E.publicWins); one
       // planned with no departure that arrives in time goes to the taxi below, said.
+      // R-54 (Dec 15): a timetable that came with the app (E.packOnly), which no live answer has confirmed, on a day with a
+      // time to be back. It may time the ride out from where the day starts, and the last ride back, and that one only
+      // on a departure that leaves no later than the ride would with no shipped timetable at all (leg.noPack: the same
+      // ride worked out without it, part 1). Every other ride of such a day is that ride, and so is the last one when the
+      // shipped train has no departure by then, or a live timetable already answers for the ride. So a shipped timetable
+      // can name an earlier train back and never a later leave-by, and no ride towards the ship rests on it alone.
+      // (the ride with no shipped timetable as the day would end with it: the spare for the whole way back, worked out at
+      // the day's end for every ride after its farthest place, sits on the last ride and is part of its leave-by)
+      const twinEnd = twin => { const n = backFrom(); if (n == null) return twin.min; const sl = +twin.slack || 0, others = items.slice(n).filter(x => x.t === "ride"), has = others.reduce((a, x) => a + (x.slack || 0), 0);
+        const base = others.reduce((a, x) => a + (x.mode === "walk" ? 0 : x.min || 0), 0) - has + (twin.mode === "walk" ? 0 : twin.min) - sl; return twin.min + Math.max(0, E.slackFor(base) - has - sl); };
+      let packCap;
+      if (win.hard && leg.noPack) {
+        const twin = leg.noPack, live = o => !!(o && o.ans && !o.ans.pack && o.source === "timetable" && o.kind !== "ferry" && o.kind !== "walk" && o.kind !== "taxi");
+        if (!deadlineRide) { if (!win.head.includes(prev)) leg = twin; }
+        else if (!E.fin(win.endBy) || !E.fin(twin.min) || live(twin) || (twin.options || []).some(live)) leg = twin;
+        else { const cap = win.endBy - twinEnd(twin), capFit = o => E.depFit(o, clock, win.endBy, cap), tx0 = (leg.options || []).find(o => o.kind === "taxi"), f0 = E.packOnly(leg) ? capFit(leg) : null;
+          if (E.packOnly(leg) && !(f0 && (leg.mine || !tx0 || E.publicWins(win.endBy - f0.leave, tx0.min)))) leg = twin;
+          else { packCap = cap; if (leg.options) { const keep = leg.options.filter(o => !E.packOnly(o) || capFit(o)); leg = Object.assign({}, leg, { options: keep }); if (keep.length < 2) delete leg.options; } } }
+      }
       let fit = null, noFit = false;
       if (deadlineRide && win.hard && E.fin(win.endBy)) {
         const timed = o => o && o.ans && o.kind !== "ferry" && o.kind !== "walk" && o.kind !== "taxi" && o.source === "timetable";
-        const opts = (leg.options || []).map(o => { if (!timed(o)) return o; const f = E.depFit(o, clock, win.endBy); return f ? Object.assign({}, o, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, fit: f }) : o; });
+        const capOf = o => packCap !== undefined && E.packOnly(o) ? packCap : undefined; // R-54 (above)
+        const opts = (leg.options || []).map(o => { if (!timed(o)) return o; const f = E.depFit(o, clock, win.endBy, capOf(o)); return f ? Object.assign({}, o, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, fit: f }) : o; });
         if (leg.options) leg = Object.assign({}, leg, { options: opts });
         const mineO = opts.find(o => o.id === leg.choice), tx = opts.find(o => o.kind === "taxi");
         if (timed(Object.assign({ ans: leg.ans, kind: leg.kind, source: leg.source }))) {
-          const f = mineO && mineO.fit || E.depFit(leg, clock, win.endBy);
+          const f = mineO && mineO.fit || E.depFit(leg, clock, win.endBy, capOf(leg));
           // A real departure that only fits hours early (the listed times are a sample, R-48) loses to the taxi by the usual
           // rule, unless the traveler chose this way: then it is the R-48 case below, said.
           if (f && (leg.mine || !tx || E.publicWins(win.endBy - f.leave, tx.min))) { fit = f; leg = Object.assign({}, leg, { min: win.endBy - f.leave, slack: win.endBy - f.leave - f.ride, depAt: f.dep, leaveAt: f.leave }); } else noFit = true;
@@ -149,11 +177,7 @@
     // took the extra off the long taxi back from a far site). Every ride after the day's farthest place counts, and the
     // extra slides with their time (E.slackFor), never less than what the rides already carry.
     if (win.hard && Z && E.hasPos(Z)) {
-      // Each spot's distance from the end is kept between walks of the same day (planning time, Nov 23).
-      let far = -1, fd = -1, zm = farMemo.get(Z); if (!zm || zm.lat !== Z.lat || zm.lng !== Z.lng) farMemo.set(Z, zm = { lat: Z.lat, lng: Z.lng, m: new Map() });
-      seq.forEach((p, i) => { if (!E.hasPos(p)) return; let n = zm.m.get(p.lat); if (!n) zm.m.set(p.lat, n = new Map());
-        let dd = n.get(p.lng); if (dd === undefined) n.set(p.lng, dd = E.hav(Z, p)); if (dd > fd) { fd = dd; far = i; } });
-      const at = states[far + 1], back = items.slice(at.n).filter(x => x.t === "ride"), has = back.reduce((a, x) => a + (x.slack || 0), 0);
+      const back = items.slice(backFrom()).filter(x => x.t === "ride"), has = back.reduce((a, x) => a + (x.slack || 0), 0);
       const base = back.reduce((a, x) => a + (x.mode === "walk" ? 0 : x.min || 0), 0) - has, need = E.slackFor(base) - has;
       // It sits on the last ride, into the ship: the time to leave the last stop comes that much earlier.
       const last = back[back.length - 1];

@@ -740,8 +740,17 @@ const nearMemo = new WeakMap();
 let transitPeek = false;
 // A borrowed answer (a ride close enough, not this very one) takes the time to reach its own ends, said as its first
 // and last step: never a shorter time than going to those ends and riding from there.
+// E104 (Dec 15): its departures too. Each one's own leave time counts the way to the route's start (gA), and its trip the
+// way at both ends, so the way back to a ship is fitted to a departure the traveler can reach from where they are, and
+// arrives when it says (before, only the ride's minutes grew: a train borrowed from a stop 2 km away was to be boarded
+// as if the traveler stood at its station). Worked out once for a ride and a gap (asked on every ride lookup of a plan).
+const gapShift = new WeakMap();
 function borrowGap(a, b, hit, exact, opts) { if (hit === exact) return opts; const f = nearFrom.get(hit), g = f ? nearGapMin(a, b, hit) : 0; if (!g) return opts;
-  return opts.map(o => Object.assign({}, o, { min: o.min + g, nearGap: g, steps: ["Allow " + g + " min to reach this route's start and finish from your stops"].concat(o.steps || []) })); }
+  const gA = Math.min(g, typeof KEngine !== "undefined" && KEngine.gapMin ? KEngine.gapMin(hav(a, f.A)) : Math.ceil(hav(a, f.A) * 1.3 / 4 * 60)), key = gA * 10000 + g;
+  return opts.map(o => { let m = gapShift.get(o); if (!m) { m = new Map(); gapShift.set(o, m); } let r = m.get(key); if (r) return r;
+    const sh = q => q && typeof q === "object" ? Object.assign({}, q, { lead: (+q.lead || 0) + gA, dur: (+q.dur || 0) + g }, "a" in q ? { a: (+q.a || 0) + gA } : {}) : q;
+    r = Object.assign({}, o, { min: o.min + g, nearGap: g, nearGapA: gA, steps: ["Allow " + g + " min to reach this route's start and finish from your stops"].concat(o.steps || []) }, Array.isArray(o.deps) ? { deps: o.deps.map(sh) } : {}, Array.isArray(o.kindDeps) ? { kindDeps: o.kindDeps.map(sh) } : {});
+    m.set(key, r); return r; }); }
 // A nearby ride's kept answer, its times with the gap added (kept with a partial new answer for this ride).
 function nearWithGap(a, b, kind) { const m = transitNear(a, b, kind); return m ? { opts: borrowGap(a, b, m, null, m.opts || []) } : null; }
 function transitFor(a, b) {
@@ -931,7 +940,9 @@ if (typeof window !== "undefined") window.__kairouteRideSwitch = (i, key, val, f
 // or from the line's own mapped interval. A guess ("usual for this kind of line") or a gap measured across searches
 // hours apart (the Athens airport metro "every 4 h 12 min", Nov 16) is never shown: the plan still waits cautiously.
 const knownEvery = o => o && o.every > 0 && o.every <= 240 && (o.everySrc === "map" || (o.everySrc === "timetable" && o.everyN >= 2)) ? o.every : 0;
-const safeDeps = (o, endBy, slack) => (o && o.deps || []).filter(d => d.t - d.lead + d.dur + (slack || 0) <= endBy);
+// R-54: for a timetable that came with the app, which no live answer has confirmed (o.pack), no departure later than the
+// one the plan fitted (lastLeave, the timeline's own capped leave time) is ever called safe: none when the plan fitted none.
+const safeDeps = (o, endBy, slack) => (o && o.deps || []).filter(d => d.t - d.lead + d.dur + (slack || 0) <= endBy && (!o.pack || (KEngine.fin(o.lastLeave) && d.t - d.lead <= o.lastLeave)));
 function depLine(o, start, endBy, back, slack) {
   if (!o) return "";
   // With no signal the times are the ones kept on the device: say when they were last checked.
@@ -939,10 +950,12 @@ function depLine(o, start, endBy, back, slack) {
   // Times from today's timetable when the operator hasn't published the one for the trip's date yet (a summer ferry).
   const later = !o.forDate && o.checked && typeof planDate !== "undefined" && planDate && Date.parse(planDate) - Date.now() > 45 * 86400e3 ? `; the timetable for ${fmtDate(planDate)} isn't published yet, so these are today's times` : "";
   const when = off && seen ? ` (no signal: timetable last checked ${fmtDate(seen)})` : o.checked ? ` (timetable checked ${fmtDate(o.checked)}${later}; Kairoute checks it again the day before and the morning of)` : "";
+  // R-54: a line known from the timetables that came with the app for days of different kinds: it runs, its times are not said.
+  if ((!o.deps || !o.deps.length) && o.pack && o.packMixed) return ` Its times differ by the day of the week (timetable checked ${fmtDate(o.pack)}): check the departure before you go.`;
   if (!o.deps || !o.deps.length) return o.noTimetable ? (o.waitMax > o.wait ? ` No published timetable found for this ${o.kind.toLowerCase()}: planned with about ${dur(o.wait)} of waiting and boarding (half the usual gap between departures); up to ${dur(o.waitMax)} if you just miss one. Check the ${o.kind.toLowerCase()} timetable before you go.` : ` No published timetable found for this ${o.kind.toLowerCase()}: planned with a full gap between departures. Check the ${o.kind.toLowerCase()} timetable before you go.`) : "";
   // A departure is named only when it is the one this plan takes (within the hour): a sample's far-off departure reads
   // as "no train until then" (Round 2 re-check 5: "Next departure about 8:31 pm" on a 7:30 am train).
-  const at = start + ((o.access && +o.access.min) || 0), nx0 = KEngine.fin(start) ? o.deps.find(d => d.t >= at) : null, nx = nx0 && nx0.t - at <= 60 ? nx0 : null;
+  const at = start + (+o.nearGapA || 0) + ((o.access && +o.access.min) || 0), nx0 = KEngine.fin(start) ? o.deps.find(d => d.t >= at) : null, nx = nx0 && nx0.t - at <= 60 ? nx0 : null;
   const ev = knownEvery(o);
   let t = nx ? ` Next departure about ${fmt(nx.t)}${when}.` : ev ? ` Departures about every ${dur(ev)}${when}.` : "";
   if (back && KEngine.fin(endBy)) { const ok = safeDeps(o, endBy, slack); if (ok.length) t += ` <b>Last safe departure back: ${fmt(ok[ok.length - 1].t)}.</b>`; }

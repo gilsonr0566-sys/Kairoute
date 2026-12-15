@@ -1,7 +1,7 @@
 // R-54: the timetables of the long rides a day cannot do without, looked up ahead of time.
 // A traveler's phone asks the helper for a ride's lines and the helper gives each ride 12 seconds; for a ride of 15 km
-// or more the free timetable and map servers take 20 to 33 (GitHub probes, Dec 13), so a ship day to a city an hour
-// inland started as a taxi both ways and often stayed one. Here the same lookup the helper does (worker/transit.js:
+// or more the free timetable and map servers take 20 to 33 (GitHub probes, Dec 13), so on a ship day to a city an hour
+// inland the first plan went back to the ship by taxi (and out by taxi too where the map shows no line). Here the same lookup the helper does (worker/transit.js:
 // the published timetables first, the map for what they lack) is given all the time it needs, once per ride and kind of
 // day (weekday, Saturday, Sunday), and the answers are kept in tools/rides/cache.json. tools/rides/pack.cjs ships the
 // complete ones with the app (RIDEPACK). Not a test: it gathers timetable data. No AI, no spend, one ride at a time.

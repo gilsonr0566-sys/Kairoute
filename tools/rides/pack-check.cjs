@@ -1,0 +1,110 @@
+// R-54: a timetable that came with the app never moves a leave-by later (Rule #2: never cause a traveler to miss their
+// ship). The app ships timetables looked up ahead of time for long rides (tools/rides/pack.cjs); the page marks each
+// such ride (pack) until a live answer replaces it. This check gives the planner a made-up shipped train, quicker than
+// the road and running every half hour, for the long rides of every saved trip and of the odd trips, and reads the
+// finished plans:
+//  1 THE SAME RIDE  a ride with a shipped way carries the ride worked out with none (noPack): it must be, to the letter,
+//                   the ride the planner makes for the same two places with no timetable answer at all.
+//  2 LEAVE-BY       shipped trains on the last ride back only: wherever the day still ends from the same place, the
+//                   time to leave is never later than on the day planned with no answer at all.
+//  3 THE DAY        shipped trains on every long ride: on a day with a time to be back, only the ride out from where
+//                   the day starts and the last ride back may be on one, or offer one; a boat ride's land parts never.
+//                   And again the leave-by, wherever the day still ends from the same place.
+//  4 PLANTED        copies of the engine with the rule broken must fail the same reading.
+// A reading that met nothing to read is NOT TESTED, never a pass.
+// Usage: node tools/rides/pack-check.cjs [--n 120 (odd trips)] [--only trip,trip]
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), zlib = require('zlib');
+const ROOT = path.join(__dirname, '..', '..'), DIR = path.join(ROOT, 'tools', 'beta2', 'corpus');
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+const N = +arg('n', 120), ONLY = String(arg('only', '')).split(',').filter(Boolean), FAR = 12, AT = '2026-12-10';
+const places = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'tools', 'truth', 'plan-ledger-places.json.gz'))).toString('utf8'));
+const log = s => console.log(s);
+const PLANTS = [
+  ['a shipped train back fitted to its own latest departure, not capped at the leave time of the ride with no answer', '90-timeline.js', 'const capOf = o => packCap !== undefined && E.packOnly(o) ? packCap : undefined;', 'const capOf = o => undefined;'],
+  ['a shipped train with no departure by the leave time of the ride with no answer still taken', '90-timeline.js', 'if (E.packOnly(leg) && !(f0 && (leg.mine || !tx0 || E.publicWins(win.endBy - f0.leave, tx0.min)))) leg = twin;', 'if (false) leg = twin;'],
+  ['a shipped timetable on a ride in the middle of a day with a time to be back', '90-timeline.js', 'if (!deadlineRide) { if (!win.head.includes(prev)) leg = twin; }', 'if (!deadlineRide) { }'],
+  ['the ride with no shipped timetable worked out with it', '10-travel.js', 'if (E.packOnly(v) || (v.options || []).some(E.packOnly)) { noPack = true; try {', 'if (E.packOnly(v) || (v.options || []).some(E.packOnly)) { noPack = false; try {'],
+];
+function engine(src) { const k = require.resolve('../beta2/engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
+  try { return require('../beta2/engine.cjs'); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
+function oddTrips() { if (!(N > 0)) return []; const f = path.join(os.tmpdir(), `pack-odd-${process.pid}.json`);
+  cp.spawnSync(process.execPath, [path.join(ROOT, 'tools', 'beta2', 'odd-trips.cjs'), '--n', String(N), '--seed', '1', '--out', f], { env: Object.assign({}, process.env, { MAKE_ONLY: '1', ENGINE_SRC: '' }), encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (!fs.existsSync(f)) return null; const t = JSON.parse(fs.readFileSync(f, 'utf8')); fs.rmSync(f, { force: true }); return (Array.isArray(t) ? t : t.trips || []).map((b, i) => ({ name: 'odd-' + (b.name || b.id || i), b: b.bucket || b })); }
+const hm = m => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const key = (a, b) => a.lat + ',' + a.lng + '>' + b.lat + ',' + b.lng, same = (p, q) => p && q && p.lat === q.lat && p.lng === q.lng;
+// A shipped train as the page would hand it over: quicker than the road, every half hour all day, marked pack.
+function train(a, b, roadMin, n) { const ride = Math.max(10, Math.round(roadMin * 0.5)), dur = ride + 10, deps = [], kd = [];
+  for (let t = 5 * 60 + 7; t <= 23 * 60 + 30; t += 30) { deps.push({ t, lead: 5, dur }); kd.push({ t, lead: 5, dur, a: 5 }); }
+  return [{ id: 'train|Train R' + n, mode: 'train', kind: 'train', label: 'Train R' + n, from: 'Station A' + n, to: 'Station B' + n, changes: 0, ride, wait: 8, every: 30, everySrc: 'timetable', everyN: 5,
+    access: { how: 'walk', min: 5, km: 0.4 }, egress: { how: 'walk', min: 5, km: 0.4 }, min: dur + 8, km: 0, stops: 3, steps: ['Train R' + n + ': Station A' + n + ' to Station B' + n + ', ' + ride + ' min'], deps, kindDeps: kd, checked: AT, pack: AT }]; }
+const rides = ep => (ep && ep.items || []).map((x, k) => ({ x, k })).filter(r => r.x.t === 'ride');
+const lastRide = ep => { const r = rides(ep); return r.length ? r[r.length - 1].x : null; };
+const packed = x => !!(x && ((x.ans && x.ans.pack) || (x.options || []).some(o => o.ans && o.ans.pack)));
+const partsPacked = x => (x && x.parts || []).some(p => p && p.ans && p.ans.pack);
+function read(E, trips) {
+  const out = { fails: [], twins: 0, days: 0, lastSame: 0, lastTrain: 0, lastMoved: 0, mid: 0, outs: 0, far: 0 };
+  for (const { name, b: raw } of trips) {
+    const mk = () => E.applyPlaces(JSON.parse(JSON.stringify(raw)), places);
+    // (no answer at all is an answer function that knows nothing: the planner keeps a made plan for a bucket, and checks it
+    // against the answers it asked for, so a bucket with no answer function at all would hand its plan to the next one)
+    let b0, A; try { b0 = mk(); b0.answers = () => null; A = E.planTrip(b0); } catch (e) { continue; }
+    const far = [], lasts = []; // the long rides of the trip with no answer: [day, ride, is the last ride of a day with a time to be back]
+    for (let i = 0; i < (b0.days || []).length; i++) { const ep = A[i], d = b0.days[i]; if (!ep || !ep.items || !d) continue; const hard = !!E.hardEnd(d.type), lr = lastRide(ep);
+      for (const { x } of rides(ep)) if (x.from && x.to && x.km >= FAR && x.mode !== 'boat' && x.kind !== 'ferry') { far.push({ i, x, hard }); if (hard && x === lr) lasts.push({ i, x }); } }
+    if (!far.length) continue; out.far += far.length;
+    const answersOf = list => { const m = new Map(); list.forEach((r, n) => { if (!m.has(key(r.x.from, r.x.to))) m.set(key(r.x.from, r.x.to), train(r.x.from, r.x.to, r.x.min, n + 1)); }); return (a, z) => m.get(key(a, z)) || null; };
+    // 1: the ride with none of the shipped ways is the ride with no answer at all, for the trip's own places.
+    { const ans = answersOf(far), tr = (b, a) => E.makeTravel(b.prefs || {}, b.legModes, b.legs, b.transit, a, E.piersOf(b), b.routes), bP = mk(), bN = mk(), tP = tr(bP, ans), tN = tr(bN, null);
+      for (const r of far) { let w = null; try { w = E.dayWindow(Object.assign({}, bN.days[r.i]), tN); } catch (e) {}
+        for (const end of [null].concat(((w && w.tail) || []).filter(p => p && (p.backToShip || p.deadline)))) {
+        const a = Object.assign({}, r.x.from), z = end && same(end, r.x.to) ? end : end ? null : Object.assign({}, r.x.to); if (!z) continue;
+        const lp = tP.estimate(a, z), ln = tN.estimate(Object.assign({}, a), end ? end : Object.assign({}, z));
+        if (!packed(lp)) { out.fails.push(`${name} day ${r.i + 1}: the planner did not read the shipped train for a ${Math.round(r.x.km)} km ride (the check gave it one)`); continue; }
+        out.twins++;
+        if (!lp.noPack) out.fails.push(`${name} day ${r.i + 1}: a ride with a shipped way carries no ride worked out without it`);
+        else if (JSON.stringify(lp.noPack) !== JSON.stringify(ln)) out.fails.push(`${name} day ${r.i + 1}: the ride worked out without the shipped train (${lp.noPack.how}, ${lp.noPack.min} min) is not the ride with no answer at all (${ln.how}, ${ln.min} min)`);
+        else if (packed(lp.noPack) || partsPacked(lp.noPack)) out.fails.push(`${name} day ${r.i + 1}: the ride worked out without the shipped train still has one`); } } }
+    // 2 and 3: the trip planned with shipped trains on the last rides back only, then on every long ride.
+    for (const [what, list] of [['last', lasts], ['all', far]]) { if (!list.length) continue;
+      const b = mk(); b.answers = answersOf(list); let B; try { B = E.planTrip(b); } catch (e) { out.fails.push(`${name}: planning with shipped trains threw (${String(e && e.message).slice(0, 80)})`); continue; }
+      for (let i = 0; i < (b.days || []).length; i++) { const ep = B[i], ea = A[i], d = b.days[i]; if (!ep || !ep.items || !ea || !E.hardEnd(d.type)) continue;
+        const rs = rides(ep), lr = lastRide(ep), la = lastRide(ea); if (!rs.some(r => packed(r.x)) && !(la && list.some(r => r.i === i))) continue; out.days++;
+        // The rides out: those before the day's first stop or meal. The last ride back: the last ride of the day.
+        const k1 = ep.items.findIndex(x => x.t === 'stop' || x.t === 'meal');
+        for (const { x, k } of rs) { if (partsPacked(x)) out.fails.push(`${name} day ${i + 1}: a boat ride's land part is on a shipped timetable`);
+          if (!packed(x)) continue;
+          const first = k1 < 0 || k < k1, last = x === lr;
+          if (first && !last) out.outs++; if (!first && !last) { out.mid++; out.fails.push(`${name} day ${i + 1} (${what}): a ride in the middle of a day with a time to be back is on, or offers, a shipped timetable (${x.how}, ${x.min} min)`); } }
+        // The time to leave for the last ride: the time to be back less the ride (the screens' own leave-by).
+        if (lr && la && E.fin(ep.endBy) && ep.endBy === ea.endBy) {
+          if (!same(lr.from, la.from) || !same(lr.to, la.to)) { if (packed(lr)) out.lastMoved++; }
+          else { out.lastSame++; if (lr.ans && lr.ans.pack) out.lastTrain++;
+            // Not on the shipped train: then it is the ride with no answer at all, to the word.
+            if (!(lr.ans && lr.ans.pack) && (lr.kind !== la.kind || lr.min !== la.min || (lr.note || '') !== (la.note || ''))) out.fails.push(`${name} day ${i + 1} (${what}): the last ride back is not on the shipped train, and is not the ride with no answer at all either (${lr.how}, ${lr.min} min, "${String(lr.note || '').slice(0, 90)}"; with no answer ${la.how}, ${la.min} min)`);
+            if (lr.min < la.min) out.fails.push(`${name} day ${i + 1} (${what}): with a shipped train the leave-by for the last ride back is ${hm(ep.endBy - lr.min)}, later than ${hm(ea.endBy - la.min)} with no answer at all (${lr.how}, ${lr.min} min; ${la.how}, ${la.min} min)`);
+            for (const o of lr.options || []) if (o.ans && o.ans.pack && o.min < la.min) out.fails.push(`${name} day ${i + 1} (${what}): the last ride back offers a shipped train with a leave-by of ${hm(ep.endBy - o.min)}, later than ${hm(ea.endBy - la.min)} with no answer at all`); } } } }
+  }
+  return out;
+}
+(function main() {
+  const E = engine(null); let bad = 0;
+  const saved = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f.replace(/\.json$/, ''), b: JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) })).filter(t => !ONLY.length || ONLY.includes(t.name));
+  const odd = ONLY.length ? [] : oddTrips(); if (odd === null) { log('NOT TESTED the odd trips could not be made'); bad++; }
+  const trips = saved.concat(odd || []);
+  const r = read(E, trips);
+  log(`1 THE SAME RIDE ${r.twins} rides with a made-up shipped train (the ${r.far} long rides of ${saved.length} saved and ${(odd || []).length} odd trips, as rides of the day and as the ride back to a ship, train or plane)`);
+  log(`2-3 THE DAY ${r.days} days with a time to be back planned with shipped trains: ${r.outs} rides out on one, ${r.lastSame} last rides back from the same place as with no answer (${r.lastTrain} of them on the shipped train), ${r.lastMoved} from another place (not compared), ${r.mid} rides in the middle of a day on one`);
+  if (r.fails.length) { bad += r.fails.length; log(`FAIL ${r.fails.length}:`); r.fails.slice(0, 15).forEach(f => log('       ' + f)); }
+  else if (!r.twins || !r.lastSame || !r.lastTrain || !r.outs) { bad++; log(`NOT TESTED nothing to read: ${r.twins} rides with a shipped train, ${r.lastSame} last rides to compare, ${r.lastTrain} on the shipped train, ${r.outs} rides out`); }
+  else log('ok   the ride without the shipped train is the ride with no answer at all; no leave-by is later with a shipped train; only the ride out and the last ride back are ever on one');
+  if (!ONLY.length) for (const [name, file, from, to] of PLANTS) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pack-src-')); fs.cpSync(path.join(ROOT, 'src'), path.join(tmp, 'src'), { recursive: true });
+    const f = path.join(tmp, 'src', 'engine', file), txt = fs.readFileSync(f, 'utf8');
+    if (txt.split(from).length !== 2) { log(`NOT TESTED 4 planted (${name}): the rule's text is not in the engine once (update this check)`); bad++; fs.rmSync(tmp, { recursive: true, force: true }); continue; }
+    fs.writeFileSync(f, txt.replace(from, to)); const m = read(engine(path.join(tmp, 'src')), trips).fails; fs.rmSync(tmp, { recursive: true, force: true });
+    if (m.length) log(`4 PLANTED   caught: ${name}: ${m.length} failure(s) (${m[0].slice(0, 150)}...)`);
+    else { bad++; log(`4 PLANTED   MISSED: ${name}: the check found nothing`); } }
+  engine(null);
+  log(`pack-check: ${bad ? bad + ' failed' : 'passed'}`);
+  process.exit(bad ? 1 : 0);
+})();

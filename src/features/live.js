@@ -435,10 +435,10 @@ function alarmState(d, plan, opt) {
     // No stop at all (straight from the airport to the ship): from the start (or the top of a cable car ridden up), on the
     // plan's own ride with its extra time (Nov 21, Bahamas test trip: "leave by 1:43" from a 47-min estimate while the plan's ride was 1 h with the extra).
     // From the bags left in storage (no stop after them): the place is named, never the step ("From Leave your bags in ...").
-    if (j >= 0 && its[j].place && KEngine.fin(its[j].place.lat)) { from = its[j].type === "fixed" && its[j].head && /bags/i.test(its[j].place.name || "") ? Object.assign({}, its[j].place, { name: "the luggage storage" }) : its[j].place; let m = 0, how = "";
-      for (let k = j + 1; k < its.length; k++) { const it = its[k]; if (it.type === "travel") { m += it.leg.min || 0; how = how || it.leg.how || ""; }
+    if (j >= 0 && its[j].place && KEngine.fin(its[j].place.lat)) { from = its[j].type === "fixed" && its[j].head && /bags/i.test(its[j].place.name || "") ? Object.assign({}, its[j].place, { name: "the luggage storage" }) : its[j].place; let m = 0, how = "", line = null; // (line: the timetabled ride the words name, so its own name is said as written)
+      for (let k = j + 1; k < its.length; k++) { const it = its[k]; if (it.type === "travel") { m += it.leg.min || 0; if (!how && it.leg.how) { how = it.leg.how; line = it.leg.transit || null; } }
         else if (it.type === "fixed" && !/bags/i.test((it.place && it.place.name) || "")) m += (it.place && it.place.minutes) || 0; else if (it.type === "fixed" || it.type === "end") break; }
-      const lt = legTo(from, target); leg = /street route/.test(lt.src || "") && lt.min > m ? lt : { min: m, how: how || lt.how, transit: lt.transit, src: "the day plan's own ride back" }; } }
+      const lt = legTo(from, target); leg = /street route/.test(lt.src || "") && lt.min > m ? lt : { min: m, how: how || lt.how, transit: line || lt.transit, src: "the day plan's own ride back" }; } }
   // One return time, the same before and on the day: the latest safe time back (the plan's cushion before all aboard),
   // never the plan's own finish, which moves whenever stops are added or removed. On the day it counts down from
   // wherever the traveler really is.
@@ -466,8 +466,10 @@ function alarmState(d, plan, opt) {
 function rideBack(d, plan, st) {
   // The last timetabled train or ferry of the day that ends near the ship (or station): often the ride back itself,
   // sometimes followed by a short walk or a meal near the port.
+  // (R-54: never one whose timetable only came with the app, unless the plan fitted it to a departure: its safe
+  // departures then stop at that one, see safeDeps.)
   const end = plan.items.findIndex(i => i.type === "end"); if (end < 2) return null;
-  let ri = -1; for (let k = end - 1; k > 0; k--) { const it = plan.items[k]; if (it.type === "travel" && it.leg.transit && (it.leg.transit.deps || []).length) { ri = k; break; } if (it.type === "travel" && it.leg.mode !== "walk" && it.leg.min > 25) break; }
+  let ri = -1; for (let k = end - 1; k > 0; k--) { const it = plan.items[k]; if (it.type === "travel" && it.leg.transit && (it.leg.transit.deps || []).length && !(it.leg.transit.pack && !KEngine.fin(it.leg.transit.lastLeave))) { ri = k; break; } if (it.type === "travel" && it.leg.mode !== "walk" && it.leg.min > 25) break; }
   if (ri < 1) return null;
   const ti = plan.items[ri], o = ti.leg.transit, at = plan.items[ri - 1], origin = at && at.place, land = plan.items[ri + 1] && plan.items[ri + 1].place;
   if (!origin || !KEngine.fin(origin.lat)) return null;
@@ -481,7 +483,7 @@ function rideBack(d, plan, st) {
   // GPS between the ride's start and the ship, away from the start: you're on your way back.
   if (st.src === "GPS" && toOrigin > 1.5 && toOrigin + toPoint <= span * 1.25) return null;
   const leaveFor = x => x.t - x.lead - extra, now = st.now;
-  const kind = o.kind || "Train", word = kind.toLowerCase(), where = o.from || "the " + (o.mode === "ferry" ? "pier" : "station");
+  const kind0 = String(o.kind || "Train"), kind = kind0.charAt(0).toUpperCase() + kind0.slice(1), word = kind.toLowerCase(), where = o.from || "the " + (o.mode === "ferry" ? "pier" : "station"); // (the kind opens a sentence)
   const planned = o.deps.find(x => x.t - x.lead >= ti.time) || null;
   const next = now == null ? (planned && safe.includes(planned) ? planned : safe[safe.length - 1]) : safe.find(x => leaveFor(x) >= now);
   const last = safe[safe.length - 1] || null;

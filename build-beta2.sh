@@ -79,6 +79,8 @@ EOF
   for f in tools/places/data/*.json; do node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]));process.stdout.write("PLACES2["+JSON.stringify(p.key)+"]="+JSON.stringify(p)+";\n")' "$f"; done
   # Build-time measured street routes (R-50, tools/routes/pack.cjs): rides timed from real routes before the helper answers.
   node tools/routes/pack.cjs
+  # Build-time timetables for the long rides a day cannot do without (R-54, tools/rides/pack.cjs).
+  node tools/rides/pack.cjs
   # Build-time guide judgments (src/features/judged.js), each checked against real data first (tools/judged/check.cjs).
   printf '\nvar JUDGED = {};\n'
   for f in tools/judged/*.json; do node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1]));process.stdout.write("JUDGED["+JSON.stringify(p.key)+"]="+JSON.stringify(p)+";\n")' "$f"; done

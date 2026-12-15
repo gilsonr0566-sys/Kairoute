@@ -25,10 +25,11 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   // Asked for thousands of rides on every replan: each pair's answer is kept until an answer arrives (nearGen) or the
   // trip's dates change.
   let peekMemo = new Map(), peekGen = "";
-  const peek = (a, b) => { const g = nearGen + "|" + (trip.days || []).length + "|" + ((trip.days || [])[0] || {}).date; if (g !== peekGen) { peekGen = g; peekMemo = new Map(); }
+  const peek = (a, b) => { const g = nearGen + "|" + packGen + "|" + (trip.days || []).length + "|" + ((trip.days || [])[0] || {}).date; if (g !== peekGen) { peekGen = g; peekMemo = new Map(); }
     const k = a.lat + "," + a.lng + ">" + b.lat + "," + b.lng; if (peekMemo.has(k)) return peekMemo.get(k);
     const was = planDate; let r = null; transitPeek = true;
     try { for (const dt of tripDates().concat([null])) { planDate = dt; r = transitFor(a, b); if (r && r.length) break; } } finally { transitPeek = false; planDate = was; }
+    r = withPack(r, a, b); // R-54: the timetable that came with the app, while no live answer has lines (ride-pack.js)
     if (peekMemo.size > 50000) peekMemo.clear(); peekMemo.set(k, r); return r; };
   // No answer at all yet for this ride on any of the trip's dates (an answer with no lines counts as an answer).
   const noAnswer = (a, b) => { const was = planDate; let r = null; transitPeek = true;
@@ -115,7 +116,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;
     const held = own ? trip.days.map((o, j) => j >= ai ? [] : eatsOf(j).filter(n => !own.has(n))) : null;
     const k = keyNow() + "|alone:" + ai + (held ? "|" + strHash(JSON.stringify(held)) : ""), m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }
-    let bucket = engineBucket(false);
+    let bucket = engineBucket(false); packTrip(bucket);
     // Only the guides of the day's own place (and places sharing a sight with it) are needed: the trip's other places
     // aren't planned, so they aren't copied either.
     bucket.cities = E.citiesFor(bucket, ai);
@@ -138,7 +139,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     // The plans depend only on what the engine is given (the bucket) and the ride answers known so far. Most changes
     // to the trip or answers arriving (weather, a photo, the day being looked at) leave both as they were: then the
     // plans stand and nothing is planned again. Only a real change of the engine's inputs replans.
-    t0 = performance.now(); let bucket = engineBucket(false);
+    t0 = performance.now(); let bucket = engineBucket(false); packTrip(bucket);
     const ik = strHash(JSON.stringify(bucket)) + "|" + todayISO() + "|" + islesGen; // the places files never change while the app runs; island outlines from the helper may arrive
     // A ride answer arriving replans only when it is an answer the plans used and it changed (answers for rides the
     // plans never take, arriving all the time while the traveler looks around, change nothing).
@@ -201,10 +202,11 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
       const q = Object.assign({}, x || {}, { lat: +p.lat, lng: +p.lng, name: p.name }, p.backToShip ? { backToShip: true } : {}, p.deadline ? { deadline: true } : {});
       if (!q.acrossWater && I && Array.isArray(I.shapes)) { const sh = E.islandAt(I.shapes, q); if (sh && sh.id !== I.centreShape && sh.walk === false) q.acrossWater = sh.name || true; }
       return q; };
-    const answers = (x, y) => { const was = planDate; planDate = d.date || null; try { const r = transitFor(x, y); return r && r.map(o => Object.assign({}, o, { id: rideId(o), kind: rideKind(o) })); } finally { planDate = was; } };
+    const answers = (x, y) => { const was = planDate; planDate = d.date || null; try { const r = withPack(transitFor(x, y), x, y); return r && r.map(o => Object.assign({}, o, { id: rideId(o), kind: rideKind(o) })); } finally { planDate = was; } };
     const routes = (x, y) => typeof routeTimeOf === "function" ? routeTimeOf(x, y) : null; if (typeof routeKnown === "function") routes.known = routeKnown;
     const tr = E.makeTravel(bucket.prefs || {}, null, bucket.legs, bucket.transit, answers, E.piersOf(bucket), routes);
-    return tr.estimate(asPlanned(a), asPlanned(b));
+    // R-54: from wherever the traveler stands on a day with a time to be back, never on a timetable that only came with the app.
+    const leg = tr.estimate(asPlanned(a), asPlanned(b)); return leg.noPack && KEngine.hardEnd(d.type) ? leg.noPack : leg;
   };
   window.__kairoutePackedBuy = packedBuy; window.__kairoutePackedWords = r => packedWords(r);
   // For the phone test: every pier a boat may leave from, and whether a place is reached only by boat.
@@ -257,7 +259,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         // R-50: a walk timed only from the distance while no street route can come (no signal, the helper out of reach) says so.
         if (x.mode === "walk" && x.source === "estimate" && x.min >= 5 && typeof routesUnreachable === "function" && routesUnreachable()) leg.walkEst = true;
         if (x.pierName) leg.pier = x.pierName; if (x.from) leg.from = x.from; if (x.to) leg.to = x.to; if (x.options) leg.options = x.options;
-        if (x.ans) leg.transit = x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
+        if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
         // R-18: a ride by road because no lines have come in yet (the lookup not answered, the helper busy, no signal) says so.
         // A ride that offers only the map's own lines (a train line from the places file) with no timetable answer yet says
         // so too: more ways, a boat among them, may come (Nov 28 live check: Naples to Sorrento showed the train and taxi,
