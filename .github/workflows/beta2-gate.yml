@@ -142,7 +142,7 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30  # 8 min until Dec 15; + the answer-text check (R-25: about 5 min)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -154,6 +154,9 @@ jobs:
       - run: node tools/beta2/leaks.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/stress.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The text kept for a ride answer is the answer's own, kept plans read every ride again, and a changed timetable is planned again (R-25; every saved trip, 5 planted engine copies caught)
+        if: always()
+        run: node tools/beta2/answer-text-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
@@ -250,7 +253,7 @@ jobs:
         run: node tools/beta2/water-wait-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/group-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A timetable shipped with the app is used only where it can be true, what the screens say of it holds, its stops are named as on the sign, and a full day ends in time for it (R-54, R-49, R-55, R-11; 11 planted bugs caught)
+      - name: A timetable shipped with the app is used only where it can be true, what the screens say of it holds, its stops are named as on the sign, a full day ends in time for it, and the text the page keeps for a ride answer is the answer's own (R-54, R-49, R-55, R-11, R-25; 13 planted bugs caught)
         if: always()
         run: node tools/rides/pack-page-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A timetable shipped with the app never moves a leave-by later, and out and back ship together (R-54; saved and 120 odd trips, 7 planted bugs caught)

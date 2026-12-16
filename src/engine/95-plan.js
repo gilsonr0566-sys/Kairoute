@@ -936,10 +936,19 @@
       // was looked for, are checked again before kept plans are used.
       const R = typeof bucket.routes === "function" ? bucket.routes : null, knownSig = k => k.reduce((n, r) => n + (r && r.car ? 1 : 0) + (r && r.foot ? 1 : 0), 0), knownNow = () => R && typeof R.known === "function" ? knownSig(R.known() || []) : 0; // (routes are only ever added: their count tells)
       const routesSame = g => g.routesAsked.every(([a, b, was]) => JSON.stringify(R ? R(a, b) || null : null) === was) && (g.known == null || knownNow() === g.known);
-      if (got && got.asked.every(([a, b, was]) => JSON.stringify(bucket.answers ? bucket.answers(a, b) : null) === was) && routesSame(got)) { store.delete(sig); store.set(sig, got); }
+      // R-25: a ride answer is told from a changed one by its text, and a timetable answer is long (every departure of its
+      // kind with every way to go: 15 to 60 KB), written out again on every look and every ride weighed (Dec 15, the
+      // release check: ticking a sight took a third longer once timetables came with the app). An app that keeps each
+      // answer's text gives it instead: answers.text(a, b) is the text JSON.stringify writes for answers(a, b), kept by
+      // the app while that answer stands, and asking for it counts as reading the answer. With E.textCheck set (the
+      // checks), every text given is compared with the answer written out, and the ones that differ are counted.
+      const T = bucket.answers && typeof bucket.answers.text === "function" ? bucket.answers.text : null, V = T && E.textCheck ? E.textCheck : null;
+      const told = (a, b, r) => { if (!T) return JSON.stringify(r); const t = T(a, b); if (V) { V.n++; if (t !== JSON.stringify(r)) V.bad++; } return t; };
+      const textNow = (a, b) => T && !V ? T(a, b) : told(a, b, bucket.answers ? bucket.answers(a, b) : null);
+      if (got && got.asked.every(([a, b, was]) => textNow(a, b) === was) && routesSame(got)) { store.delete(sig); store.set(sig, got); }
       else {
         const asked = [], routesAsked = []; let known = null;
-        if (bucket.answers) sub.answers = (a, b) => { const r = bucket.answers(a, b); asked.push([a, b, JSON.stringify(r)]); return r; };
+        if (bucket.answers) sub.answers = (a, b) => { const r = bucket.answers(a, b); asked.push([a, b, told(a, b, r)]); return r; };
         if (R) { sub.routes = (a, b) => { const r = R(a, b) || null; routesAsked.push([a, b, JSON.stringify(r)]); return r; };
           if (typeof R.known === "function") sub.routes.known = () => { const k = R.known() || []; known = knownSig(k); return k; }; }
         if (bucket.transit) sub.transit = bucket.transit;

@@ -7,8 +7,14 @@
 // Settings > Display > Clock: 24-hour, 12-hour, or (the default) whatever the device uses. Every time on screen,
 // whichever part of the app wrote it (the planner's notes say "6:30 pm", the timeline "18:30"), is shown in that one
 // format: the page's text is put through clockText as it is drawn, so no screen can mix the two.
+// (R-25: asked of the device once for its language, not for every time drawn: a new formatter each time took 25 to 40 ms
+// of every tick on a phone-speed CPU, Dec 15)
+let dc12 = null, dc12Lang = null;
 function deviceClock12() {
-  try { const o = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions(); return o.hourCycle ? /^h1[12]$/.test(o.hourCycle) : !!o.hour12; } catch (e) { return false; }
+  const lang = typeof navigator !== "undefined" && navigator ? String(navigator.language || "") : ""; if (dc12 !== null && lang === dc12Lang) return dc12;
+  dc12Lang = lang;
+  try { const o = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions(); dc12 = o.hourCycle ? /^h1[12]$/.test(o.hourCycle) : !!o.hour12; } catch (e) { dc12 = false; }
+  return dc12;
 }
 const clockPref = () => (typeof appSet !== "undefined" && appSet.clock) || "auto";
 const clock12 = () => { const p = clockPref(); return p === "12" || (p === "auto" && deviceClock12()); };

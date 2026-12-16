@@ -16,13 +16,13 @@
 //  - Each ride says the date it was checked (the rides carry it, as every timetable answer does).
 //  - On a day with a time to be back it never moves a leave-by later (KEngine.packOnly: part 1 and the timeline).
 const PACK_DAYS = 45, packList = [];
-let packGen = 0, packSig = "", packDays = [], packMinKm = Infinity;
+let packGen = 0, packSig = "", packDays = [], packMinKm = Infinity; const packNear = new Map();
 const packRows = (row, keys) => { const out = []; for (let i = 0; i + keys.length <= row.length; i += keys.length) { const q = {}; keys.forEach((k, j) => { q[k] = row[i + j]; }); out.push(q); } return out; };
 // The rides as the app keeps them (tools/rides/pack.cjs ships each ride's departures as a row of numbers).
 const packFull = ans => (ans.o || []).map(c => { const o = Object.assign({}, c); if (Array.isArray(c.d)) { o.deps = packRows(c.d, ["t", "lead", "dur"]); delete o.d; }
   if (ans.K && Array.isArray(ans.K[c.kind]) && !o.kindDeps) o.kindDeps = packRows(ans.K[c.kind], ["t", "lead", "dur", "a"]); return o; });
 function packSeed(pack) {
-  packList.length = 0; packMinKm = Infinity;
+  packList.length = 0; packMinKm = Infinity; packNear.clear();
   for (const r of Array.isArray(pack) ? pack : []) { if (!Array.isArray(r) || r.length < 6 || !r[5]) continue; const [la, lo, lb, lg, at, kinds] = r;
     if (![la, lo, lb, lg].every(KEngine.fin) || !/^\d{4}-\d{2}-\d{2}$/.test(String(at))) continue;
     const A = { lat: +la, lng: +lo }, B = { lat: +lb, lng: +lg }, made = {}, when = Date.parse(at + "T12:00:00Z");
@@ -71,7 +71,10 @@ function packCommon(e, kinds) {
 function packFor(a, b) {
   if (!packList.length || !a || !b || !KEngine.fin(a.lat) || !KEngine.fin(b.lat)) return { rides: null, why: "no pack" };
   const d = hav(a, b); if (d < packMinKm * 0.8) return { rides: null, why: "short" };
-  const n = KEngine.nearRide(a, b, packList, x => [x.A, x.B]); if (!n) return { rides: null, why: "not shipped" };
+  // (R-25: the shipped ride nearest a pair is looked for once while the shipped list stands, not for every ride on every look)
+  const nk = a.lat + "," + a.lng + ">" + b.lat + "," + b.lng; let n = packNear.get(nk);
+  if (n === undefined) { n = KEngine.nearRide(a, b, packList, x => [x.A, x.B]) || null; if (packNear.size > 50000) packNear.clear(); packNear.set(nk, n); }
+  if (!n) return { rides: null, why: "not shipped" };
   const e = n.x, tol = nearTolKm(d), at = (p, dd) => dd.pts.some(q => hav(p, { lat: q[0], lng: q[1] }) <= tol);
   const D1 = packDays.filter(dd => at(a, dd)), D2 = packDays.filter(dd => at(b, dd)), both = D1.filter(dd => D2.includes(dd)), on = both.length ? both : D1.concat(D2.filter(dd => !D1.includes(dd)));
   if (!on.length) return { rides: null, why: "no day of the trip starts or ends here" };

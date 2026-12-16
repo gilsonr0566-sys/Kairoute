@@ -24,17 +24,29 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   const tripDates = () => { const seen = new Map(); for (const dt of (trip.days || []).map(d => d.date).filter(Boolean).sort()) { const t = Date.parse(dt + "T12:00:00Z"); if (!KEngine.fin(t)) continue; const k = dayKind(new Date(t).getUTCDay()); if (!seen.has(k)) seen.set(k, dt); } return [...seen.values()]; };
   // Asked for thousands of rides on every replan: each pair's answer is kept until an answer arrives (nearGen) or the
   // trip's dates change.
-  let peekMemo = new Map(), peekGen = "";
+  let peekMemo = new Map(), peekGen = ""; const peekLast = new Map();
   const peek = (a, b) => { const g = nearGen + "|" + packGen + "|" + (trip.days || []).length + "|" + ((trip.days || [])[0] || {}).date; if (g !== peekGen) { peekGen = g; peekMemo = new Map(); }
     const k = a.lat + "," + a.lng + ">" + b.lat + "," + b.lng; if (peekMemo.has(k)) return peekMemo.get(k);
     const was = planDate; let r = null; transitPeek = true;
     try { for (const dt of tripDates().concat([null])) { planDate = dt; r = transitFor(a, b); if (r && r.length) break; } } finally { transitPeek = false; planDate = was; }
     r = withPack(r, a, b); // R-54: the timetable that came with the app, while no live answer has lines (ride-pack.js)
+    // R-25: read again after a change elsewhere and found to be the very same rides (each kept ride is one object, so the
+    // same ride is the same object), the list handed out before stands, and with it the text written for it (answerText).
+    // Every plan is followed by a change count with nothing new in it (askRouteTimes), so without this each tick wrote
+    // every timetable out again.
+    { const last = peekLast.get(k); if (last && r && last.length === r.length && r.every((o, i) => o === last[i])) r = last; else { if (peekLast.size > 50000) peekLast.clear(); peekLast.set(k, r); } }
     if (peekMemo.size > 50000) peekMemo.clear(); peekMemo.set(k, r); return r; };
   // No answer at all yet for this ride on any of the trip's dates (an answer with no lines counts as an answer).
   const noAnswer = (a, b) => { const was = planDate; let r = null; transitPeek = true;
     try { for (const dt of tripDates().concat([null])) { planDate = dt; r = transitFor(a, b); if (r) break; } } finally { transitPeek = false; planDate = was; } return !r; };
-  const answerOf = (a, b) => { const r = peek(a, b); return r && r.map(o => Object.assign({}, o, { id: rideId(o), kind: rideKind(o) })); };
+  const given = r => r && r.map(o => Object.assign({}, o, { id: rideId(o), kind: rideKind(o) }));
+  const answerOf = (a, b) => given(peek(a, b));
+  // R-25: the text of an answer as the planner is given it, kept with the kept answer itself. The engine tells a changed
+  // answer by its text; a timetable that came with the app is 15 to 60 KB of it, and it was written out on every look
+  // (Dec 15: ticking a sight took a third longer with the shipped timetables). The text is written once for each kept
+  // answer: an answer that arrives, a pack that changes or other dates make a new list (peek), whose text is written anew.
+  const textMemo = new WeakMap();
+  const answerText = (a, b) => { const r = peek(a, b); if (!r || typeof r !== "object") return JSON.stringify(given(r)); let t = textMemo.get(r); if (t === undefined) { t = JSON.stringify(given(r)); textMemo.set(r, t); } return t; };
   const askRides = ep => { (ep && ep.items || []).forEach(x => { if (x.t === "ride" && x.from && x.to && x.mode !== "walk" && x.mode !== "boat" && x.mode !== "lift") { try { transitFor(x.from, x.to); } catch (e) {} } }); };
   // R-33: every walk and taxi the plans take is asked for its real route once (see askRouteTimes in main.js).
   const askRoutes = plans => { const pairs = [];
@@ -42,7 +54,9 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
       if (x.mode === "walk" || d <= 3) pairs.push(["foot", x.from, x.to]); if (x.mode !== "walk" && x.mode !== "boat" && x.mode !== "lift" && d > 0.5) pairs.push(["car", x.from, x.to]); }));
     if (pairs.length && typeof askRouteTimes === "function") setTimeout(() => askRouteTimes(pairs), 0); };
   const routeSig = (a, b) => JSON.stringify(typeof routeTimeOf === "function" ? routeTimeOf(a, b) : null);
-  const answerSig = (a, b) => JSON.stringify((peek(a, b) || []).map(o => [rideId(o), o.min, o.label]));
+  // (R-25: written once for each kept answer, like its text: it is asked for every ride on every look at the kept plans)
+  const sigMemo = new WeakMap();
+  const answerSig = (a, b) => { const r = peek(a, b); if (!r || typeof r !== "object") return "[]"; let t = sigMemo.get(r); if (t === undefined) { t = JSON.stringify(r.map(o => [rideId(o), o.min, o.label])); sigMemo.set(r, t); } return t; };
   // R-06 in every city: a place with no island outlines of its own (no place file, or one built while the map server was
   // busy) gets them from the helper (/islands, the same answer a place file holds), kept on the device. Until they come,
   // the place is planned as before; when they come, the plans are made again with them (Nov 24: islands kept coming back
@@ -122,7 +136,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     bucket.cities = E.citiesFor(bucket, ai);
     if (window.PLACES2) { bucket = E.applyPlaces(bucket, placesWithIsles(bucket)); guideFromPlaces(bucket); }
     bucket.days = bucket.days.map((x, i) => i === ai ? Object.assign({}, x, { alone: true }) : held && held[i] && held[i].length ? Object.assign({}, x, { heldEats: held[i] }) : x);
-    bucket.answers = (a, b) => answerOf(a, b);
+    bucket.answers = (a, b) => answerOf(a, b); bucket.answers.text = answerText;
     bucket.routes = (a, b) => typeof routeTimeOf === "function" ? routeTimeOf(a, b) : null;
     if (typeof routeKnown === "function") bucket.routes.known = routeKnown;
     let plans; try { plans = E.planTrip(bucket); } catch (e) { console.warn("Beta 2 engine", e); plans = []; }
@@ -154,7 +168,9 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     if (window.PLACES2) { bucket = E.applyPlaces(bucket, placesWithIsles(bucket)); guideFromPlaces(bucket); }
     // The app's own public transport answers for each ride (asked for any ride not known yet, as in the app).
     const used = new Map();
-    bucket.answers = (a, b) => { const r = answerOf(a, b); used.set(a.lat + "," + a.lng + ">" + b.lat + "," + b.lng, { a, b, sig: answerSig(a, b) }); return r; };
+    const usedAns = (a, b) => used.set(a.lat + "," + a.lng + ">" + b.lat + "," + b.lng, { a, b, sig: answerSig(a, b) });
+    bucket.answers = (a, b) => { const r = answerOf(a, b); usedAns(a, b); return r; };
+    bucket.answers.text = (a, b) => { usedAns(a, b); return answerText(a, b); }; // a kept day plan that still stands read this answer too
     // Real routes known so far: a route arriving replans only when the plans asked for that pair (see answers above).
     bucket.routes = (a, b) => { const r = typeof routeTimeOf === "function" ? routeTimeOf(a, b) : null; used.set("r|" + a.lat + "," + a.lng + ">" + b.lat + "," + b.lng, { a, b, route: true, sig: JSON.stringify(r) }); return r; };
     if (typeof routeKnown === "function") bucket.routes.known = routeKnown;
