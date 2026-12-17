@@ -452,7 +452,7 @@
     // later at a door, the day is no more over, lunch is not lost or shortened, nor later than it was past E.MAIN_LUNCH, no visit loses
     // time that lunch does not get, no wait is added, the day rides no more (E.MAIN_RIDE) and ends no later
     // (E.SIDE_END_MIN; E.MAIN_RIDE on a day with a time to be back, where the last stop is also no farther from the way
-    // back), and neighbours stay side by side. Of several, the one that sees the main sight first; the fuller turn on a tie.
+    // back, and the day does not then go back by taxi past a train it would have caught: R-55), and neighbours stay side by side. Of several, the one that sees the main sight first; the fuller turn on a tie.
     if (!quick && E.MAIN_BY != null && order.length > 1 && !(far.length && near.length)) { const main = E.mainStop(order), startOf = r => { const x = main && r.items.find(x => x.t === "stop" && String(x.id) === String(main.id)); return x && E.fin(x.at) ? x.at : null; }, now = startOf(cur.r);
       if (now != null && now >= E.MAIN_BY && String(order[0].id) !== String(main.id)) { const back = k => (to && k.length ? om(k[k.length - 1], to) : 0), split0 = !!(E.splitNeighbours && E.splitNeighbours(order));
         const eaten = c => c.r.items.filter(x => x.t === "meal").reduce((a, x) => a + (x.min || 0), 0), lunchAt = c => { const m = c.r.items.find(x => x.t === "meal" && x.meal === "Lunch" && E.fin(x.at)); return m ? m.at : null; };
@@ -466,7 +466,7 @@
           let c = withLunch(o, win, ctx, quick); if (needs(c)) ({ order: o, cur: c } = repair(o, c, false, true));
           const then = startOf(c.r), l0 = lunchAt(cur), l1 = lunchAt(c);
           if (then == null || then > now - E.MAIN_GAIN || worse(c, cur) || c.r.rideMin > cur.r.rideMin + E.MAIN_RIDE || c.r.end > cur.r.end + (win.hard ? E.MAIN_RIDE : E.SIDE_END_MIN)) continue;
-          if ((l0 != null && l1 != null && l1 > Math.max(l0 + E.SIDE_END_MIN, E.MAIN_LUNCH)) || (c.r.lunchLate || 0) > (cur.r.lunchLate || 0) || (c.r.visitCut || 0) - (cur.r.visitCut || 0) > Math.max(0, eaten(c) - eaten(cur)) || E.idleBlocks(c) > E.idleBlocks(cur) || (!split0 && E.splitNeighbours && E.splitNeighbours(o)) || (win.hard && back(o) > back(order) + E.MAIN_RIDE)) continue;
+          if ((l0 != null && l1 != null && l1 > Math.max(l0 + E.SIDE_END_MIN, E.MAIN_LUNCH)) || (c.r.lunchLate || 0) > (cur.r.lunchLate || 0) || (c.r.visitCut || 0) - (cur.r.visitCut || 0) > Math.max(0, eaten(c) - eaten(cur)) || E.idleBlocks(c) > E.idleBlocks(cur) || (!split0 && E.splitNeighbours && E.splitNeighbours(o)) || (win.hard && back(o) > back(order) + E.MAIN_RIDE) || (win.hard && backMissOf(c) && !backMissOf(cur))) continue;
           if (!best || then < best.then - 1e-9) best = { o, c, then }; }
         if (best) { order = best.o; cur = best.c; } } }
     return cur;
