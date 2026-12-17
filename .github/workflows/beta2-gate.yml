@@ -475,7 +475,7 @@ jobs:
   proofs:
     name: "13 Planted bugs for the screen and group rules (ticks, zig-zag, groups, no signal, older saved trips, recordings)"
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 75  # 29 min on Dec 17; + the includes check (R-57: about 8 min)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -483,6 +483,9 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - run: node tools/truth/rule-proofs.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: "A visit includes only what its time covers (R-57, E116; 3 planted engine copies and 1 planted page caught)"
+        if: always()
+        run: node tools/beta2/includes-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

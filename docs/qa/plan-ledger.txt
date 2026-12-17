@@ -3169,7 +3169,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd217-cruise 7e01aeee8d fd21da6c09 9230639401 295c89e858
 #odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 6ee23ff520 a32a816bed 64c1ed4867 9ae8cd1c3f
 #odd odd219-hop 2fadc1e87d
-#odd odd220-stay f4760c4a9c 3e24dbc68a 93c884dbd7 bb33791c84
+#odd odd220-stay f4760c4a9c 3e24dbc68a 2b14fb13ae 98a1ec5f60
 #odd odd221-cruise d592d6e011 c07527e00f eb08a0b2a7 f2183d1f0c 918a26bda3 ac1ee709ac
 #odd odd222-multicity 8e8c5abff5 6ed047ff6a 0b36b3d365 4e2bd2ed1e 61e2046948
 #odd odd223-hop 4bd6385e47

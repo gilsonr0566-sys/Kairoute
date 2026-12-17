@@ -687,15 +687,18 @@
       // A stop inside an area walked today says so: one walk, not separate trips.
       const keptIds = new Set(fit.kept.map(k => String(k.id)));
       // A group's visit names what it includes (the sights folded into it), so nothing is hidden.
-      plan.items.forEach(x => { if (x.t !== "stop") return; const inc = (groups.members.get(String(x.id)) || []).map(m => byIdR.get(String(m))).filter(m => m && !E.ownStop(m, picked));
-        const k = fit.kept.find(s => String(s.id) === String(x.id)), f = (k && k.folded) || [];
+      // R-57: only what the visit's planned time covers is named, and held for the day (E.seenInVisit).
+      const rankAt = new Map(ranked.map((s, n) => [String(s.id), n])), seenBy = new Map();
+      plan.items.forEach(x => { if (x.t !== "stop") return; const k = fit.kept.find(s => String(s.id) === String(x.id)), f = (k && k.folded) || [];
+        const inc = E.seenInVisit(byIdR.get(String(x.id)), (groups.members.get(String(x.id)) || []).map(m => byIdR.get(String(m))).filter(m => m && !E.ownStop(m, picked)).sort((a, b) => rankAt.get(String(a.id)) - rankAt.get(String(b.id))), x.min, f.reduce((a, m) => a + (m.walk ? m.own || 0 : m.extra || 0), 0));
+        seenBy.set(String(x.id), new Set(inc.map(m => String(m.id))));
         if (inc.length || f.length) { x.includes = inc.map(m => m.name).concat(f.map(m => m.name)); x.includesIds = inc.map(m => m.id).concat(f.map(m => m.id)); } });
       plan.items.forEach(x => { if (x.t !== "stop") return; const g = groups.groupOf.get(String(x.id)); if (g != null && keptIds.has(String(g))) x.within = (byIdR.get(String(g)) || {}).name; });
       const bad = guard(plan, win);
       if (bad.length) return { plan: safeDay(i, win, tr, bad) };
       const sightIds = [];
       const byIdHere = new Map(ranked.map(s => [String(s.id), s]));
-      fit.kept.forEach(s => { sightIds.push(String(s.id)); (s.folded || []).forEach(x => sightIds.push(String(x.id))); (groups.members.get(String(s.id)) || []).filter(m => !E.ownStop(byIdHere.get(String(m)), picked)).forEach(m => sightIds.push(String(m))); });
+      fit.kept.forEach(s => { sightIds.push(String(s.id)); (s.folded || []).forEach(x => sightIds.push(String(x.id))); (groups.members.get(String(s.id)) || []).filter(m => !E.ownStop(byIdHere.get(String(m)), picked) && (!seenBy.has(String(s.id)) || seenBy.get(String(s.id)).has(String(m)))).forEach(m => sightIds.push(String(m))); });
       const eatIds = fit.seq.filter(s => s.eatKey).map(s => s.eatKey).concat(dinner ? [dinner.eatKey] : []).concat(fit.kept.filter(s => eatAt.has(String(s.id))).map(s => eatAt.get(String(s.id))));
       plan.items.forEach(x => { if (x.t === "stop" && eatAt.has(String(x.id))) x.eatPlace = true; }); // (a day planned alone holds it too: zz-engine2.js)
       sightIds.forEach(id => ledger.claimSight(id, i)); eatIds.forEach(k => ledger.claimEat(k, i));

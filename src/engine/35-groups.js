@@ -56,6 +56,23 @@
     const within = g => { const out = []; const walk = k => (members.get(k) || []).forEach(m => { out.push(m); walk(m); }); walk(String(g)); return out; };
     return { kind, groupOf, members, top, within };
   };
+  // R-57 (Dec 17): a visit includes only what its time covers. A sight with no door (a fountain, a lane), a quick look
+  // (a quarter of an hour or less) or anything inside a visit with its own gate (the time inside covers what is inside)
+  // is seen in its group's visit. A sight with its own door on an open walk (a square, a quarter, a park) is seen in it
+  // only while the walk's planned time holds that visit and half an hour of walking around it (with what was folded into
+  // it), most worth first. Any other one is not seen there: the stop never names it as included and the day never holds
+  // it as seen (picked on the walk's day, it folds into the walk with its own time: E.foldPicks). Before, every member was
+  // "included": a square of 30 minutes said it included a museum of an hour, a lane walk of 35 minutes an underground
+  // tour. Not yet: the app adds such a sight to a day on its own only as a must-see; else the traveler picks it.
+  // h: the visit; ms: its members not planned as stops, most worth first; minutes: the visit's planned time; used: the
+  // minutes of what was folded into it. Returns the members it covers.
+  E.seenInVisit = (h, ms, minutes, used) => {
+    const gated = !!h && !h.far && E.needsHours(h) && !E.isOpenArea(h); let room = (minutes || 0) - 30 - (used || 0); const out = [];
+    for (const m of ms) { if (!m) continue;
+      if (!h || gated || !E.needsHours(m) || (m.minutes || 30) <= 15) { out.push(m); continue; }
+      const t = m.minutes || 30; if (t <= room) { out.push(m); room -= t; } }
+    return out;
+  };
   // Claim a visit in the ledger: a group claims everything inside it, a site claims itself, all on one day.
   E.claimVisit = (ledger, groups, id, day) => {
     const ids = [String(id)].concat(groups.kind.get(String(id)) === "group" ? groups.within(id) : []);
