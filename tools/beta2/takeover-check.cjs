@@ -29,10 +29,12 @@ const log = s => console.log(s);
 //   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
-  'odd135-hop day 1': 'visit', 'odd032-stay day 5': 'hole', 'odd044-stay day 2': 'hole', 'odd084-stay day 4': 'hole',
+  'odd032-stay day 5': 'hole', 'odd044-stay day 2': 'hole', 'odd084-stay day 4': 'hole',
   'odd132-stay day 3': 'hole', 'odd202-multicity day 3': 'hole', 'odd286-multicity day 3': 'hole',
   'odd148-stay day 2': 'order', 'odd196-stay day 3': 'order',
 };
+// (Dec 15, R-51: odd135-hop day 1 no longer differs. With the day's main sight first the fit shortens the same visits
+// whoever picked them.)
 // (Dec 15: the eight days that ate at another place when planned alone are gone. Alone, a day was kept from the places
 // the days after it eat at, which the trip's plan, made in date order, never does: only the days before it hold theirs.)
 // The planted copies: [name, [[file, the rule's own text in the engine, what it becomes], ...], where it must show].

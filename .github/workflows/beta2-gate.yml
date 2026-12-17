@@ -142,7 +142,7 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # 8 min until Dec 15; + the answer-text check (R-25: about 5 min)
+    timeout-minutes: 50  # 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -157,6 +157,9 @@ jobs:
       - name: The text kept for a ride answer is the answer's own, kept plans read every ride again, and a changed timetable is planned again (R-25; every saved trip, 5 planted engine copies caught)
         if: always()
         run: node tools/beta2/answer-text-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The right hour (R-51): a day's main sight is not left behind other stops for nothing, and a day turned for it pays nothing (8 planted engine copies caught)
+        if: always()
+        run: node tools/beta2/right-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

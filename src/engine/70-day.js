@@ -428,8 +428,8 @@
     // E.SIDE_ALLOW_MIN more and ending at most E.SIDE_END_MIN later. Otherwise the order chosen above stands.
     // A quick try (deciding which stops fit) allows only E.SIDE_QUICK_MIN more riding: a joined order weighed there with the
     // full allowance made fewer picks fit (odd-trips run, Nov 28: a city day of 18 picks planned 3 fewer across the trip).
+    const worse = (a, b) => a.r.over > b.r.over || a.r.late > b.r.late || (!!a.noLunch && !b.noLunch) || (a.r.lunchShort || 0) > (b.r.lunchShort || 0) || (a.r.end > win.endBy && b.r.end <= win.endBy);
     if (!(far.length && near.length) && E.sideOrders && E.splitNeighbours(order)) { const allow = quick ? E.SIDE_QUICK_MIN : E.SIDE_ALLOW_MIN;
-      const worse = (a, b) => a.r.over > b.r.over || a.r.late > b.r.late || (!!a.noLunch && !b.noLunch) || (a.r.lunchShort || 0) > (b.r.lunchShort || 0) || (a.r.end > win.endBy && b.r.end <= win.endBy);
       let pick = null;
       for (const o0 of E.sideOrders(order, from, to, om)) { let o = o0, c = withLunch(o, win, ctx, quick); if (needs(c)) ({ order: o, cur: c } = repair(o, c, true, !hard(c)));
         if (E.splitNeighbours(o) || worse(c, cur) || c.r.rideMin > cur.r.rideMin + allow || c.r.end > cur.r.end + E.SIDE_END_MIN) continue;
@@ -440,8 +440,46 @@
         const k = cost(c) - (String(o[0].id) === String(order[0].id) ? E.SIDE_FIRST_COST : 0);
         if (!pick || k < pick.k) pick = { o, c, k }; }
       if (pick) { order = pick.o; cur = pick.c; } }
+    // THE RIGHT HOUR (rule R-51, Dec 15 2026, a guide's read of the sample trip: a capital's hilltop ruin at 11:25 am
+    // after the smaller site below it, with lunch at 2:05 pm; an ancient city, the reason for the port call, last at
+    // 2:19 pm on a ship day; a city's great basilica at 3:00 pm). A day's stops are a loop from where it starts back to
+    // there, and a loop rides the same either way round: which way the day went was left to the tie-break of the route
+    // search. Now the day's main sight (E.mainStop) comes first, or as early as the day allows, when that costs nothing.
+    // Tried (E.mainTurns): the whole loop the other way; the loop the other way with its first one or two stops, or its
+    // last one, left where they are (a stop beside the pier stays first when its door shuts before the loop would come
+    // back to it); and the main sight alone moved to the front or to second place. One is taken when the main sight,
+    // now starting after E.MAIN_BY, starts at least E.MAIN_GAIN minutes earlier, and nothing is paid for it: nobody is
+    // later at a door, the day is no more over, lunch is not lost or shortened, nor later than it was past E.MAIN_LUNCH, no visit loses
+    // time that lunch does not get, no wait is added, the day rides no more (E.MAIN_RIDE) and ends no later
+    // (E.SIDE_END_MIN; E.MAIN_RIDE on a day with a time to be back, where the last stop is also no farther from the way
+    // back), and neighbours stay side by side. Of several, the one that sees the main sight first; the fuller turn on a tie.
+    if (!quick && E.MAIN_BY != null && order.length > 1 && !(far.length && near.length)) { const main = E.mainStop(order), startOf = r => { const x = main && r.items.find(x => x.t === "stop" && String(x.id) === String(main.id)); return x && E.fin(x.at) ? x.at : null; }, now = startOf(cur.r);
+      if (now != null && now >= E.MAIN_BY && String(order[0].id) !== String(main.id)) { const back = k => (to && k.length ? om(k[k.length - 1], to) : 0), split0 = !!(E.splitNeighbours && E.splitNeighbours(order));
+        const eaten = c => c.r.items.filter(x => x.t === "meal").reduce((a, x) => a + (x.min || 0), 0), lunchAt = c => { const m = c.r.items.find(x => x.t === "meal" && x.meal === "Lunch" && E.fin(x.at)); return m ? m.at : null; };
+        let best = null;
+        for (let o of E.mainTurns(order, main)) {
+          if ((!split0 && E.splitNeighbours && E.splitNeighbours(o)) || (win.hard && back(o) > back(order) + E.MAIN_RIDE)) continue;
+          // Lunch only adds time: an order already more over, later at a door or with the main sight no earlier can't win.
+          // (Riding is weighed with lunch in: the ride on from the table can be shorter than the ride between two sights.)
+          const bare = walk(o, win, ctx, { cap: cur.r.over, lateCap: cur.r.late }), b0 = startOf(bare);
+          if (bare.over > cur.r.over || bare.late > cur.r.late || (b0 != null && b0 > now - E.MAIN_GAIN)) continue;
+          let c = withLunch(o, win, ctx, quick); if (needs(c)) ({ order: o, cur: c } = repair(o, c, false, true));
+          const then = startOf(c.r), l0 = lunchAt(cur), l1 = lunchAt(c);
+          if (then == null || then > now - E.MAIN_GAIN || worse(c, cur) || c.r.rideMin > cur.r.rideMin + E.MAIN_RIDE || c.r.end > cur.r.end + (win.hard ? E.MAIN_RIDE : E.SIDE_END_MIN)) continue;
+          if ((l0 != null && l1 != null && l1 > Math.max(l0 + E.SIDE_END_MIN, E.MAIN_LUNCH)) || (c.r.lunchLate || 0) > (cur.r.lunchLate || 0) || (c.r.visitCut || 0) - (cur.r.visitCut || 0) > Math.max(0, eaten(c) - eaten(cur)) || E.idleBlocks(c) > E.idleBlocks(cur) || (!split0 && E.splitNeighbours && E.splitNeighbours(o)) || (win.hard && back(o) > back(order) + E.MAIN_RIDE)) continue;
+          if (!best || then < best.then - 1e-9) best = { o, c, then }; }
+        if (best) { order = best.o; cur = best.c; } } }
     return cur;
   }
+  // The day's main sight: the must-see stop in town worth the most (a day with no must-see has none).
+  E.MAIN_BY = 11 * 60; E.MAIN_GAIN = 60; E.MAIN_RIDE = 5; E.MAIN_LUNCH = 13 * 60 + 30;
+  E.mainStop = stops => stops.filter(s => !s.far && E.fin(s.worth) && (s.mustSee || E.has(s, "must-see"))).sort((a, b) => (b.worth || 0) - (a.worth || 0) || (b.minutes || 0) - (a.minutes || 0) || E.byId(a, b))[0] || null;
+  // The other ways round a day's loop that may see its main sight earlier (R-51), the fullest turn first.
+  E.mainTurns = (order, main) => { const n = order.length, out = [order.slice().reverse()], seen = new Set([order.map(s => s.id).join("|")]);
+    for (const i of [1, 2]) if (n - i >= 2) out.push(order.slice(0, i).concat(order.slice(i).reverse()));
+    if (n >= 3) out.push(order.slice(0, n - 1).reverse().concat(order.slice(n - 1)));
+    const rest = order.filter(s => s !== main), mi = order.indexOf(main); for (const i of [0, 1]) if (i < mi) out.push(rest.slice(0, i).concat([main], rest.slice(i)));
+    return out.filter(o => { const k = o.map(s => s.id).join("|"); if (seen.has(k)) return false; seen.add(k); return true; }); };
   // What gives way first: the app's own additions, then the traveler's picks in town, and last a day out of town the
   // traveler picked (a trip out is the day's purpose; the sights in town can move to another day).
   // A sight with its own finished guide or a must-see counts as wanted, like a pick.
