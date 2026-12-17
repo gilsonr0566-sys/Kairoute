@@ -969,6 +969,16 @@ function depLine(o, start, endBy, back, slack, fitDep) {
   if (back && KEngine.fin(endBy)) { const ok = safeDeps(o, endBy, slack); if (ok.length) t += ` <b>Last safe departure back: ${fmt(ok[ok.length - 1].t)}.</b>`; }
   return t;
 }
+// R-49 (E111, Dec 17): a ride back timed on a departure carries in its minutes the time left after it, up to the back-by
+// (the engine keeps that spare in the ride, so the countdown and the safety guard keep their margin). The screens say the
+// ride as it is: its minutes end when that departure gets the traveler there, the row after it arrives then, and the rest
+// is said as time to spare (Rome ship day: "Train · 2 h 58 min" and "ARRIVE 7:40 pm" for a train way in at 6:34 pm, its
+// own choice reading "1 h 47 min · leave by 4:47 pm"). The time it gets there: the leave time it was fitted on plus its
+// own door-to-door minutes; null for a ride not timed on a departure.
+const rideGetsIn = leg => leg && leg.slack > 0 && leg.min > leg.slack && KEngine.fin(leg.fitLeave) && KEngine.fin(leg.fitDep) ? leg.fitLeave + leg.min - leg.slack : null;
+// A ride's minutes as shown on a screen (leaving at `start`, the item's own time): to the time it gets there when timed
+// on a departure, else its planned minutes.
+const rideShownMin = (leg, start) => { const a = rideGetsIn(leg); return a != null && KEngine.fin(start) && a >= start ? a - start : leg.min; };
 // How to pay on a public ride, from the city's guide (only where the guide says so; nothing is assumed for other cities).
 const payNote = o => { if (!o || o.mode === "ferry") return ""; let c = null; try { c = cityFor(day()); } catch (e) {} return c && c.ridePay ? " " + esc(c.ridePay) : ""; };
 // The ride's own steps (a line mapped on the map, a ferry from its pier), the guide's words beside it, and why a choice
@@ -1000,7 +1010,7 @@ function deadlineWord(d) {
   if (t === "departure") return m === "flight" ? "your flight" : m === "train" ? "your train" : m === "car" ? "your coach" : "your departure";
   return "the time you set to be back";
 }
-function rideDetail(leg, start, endBy) {
+function rideDetail(leg, start, endBy, last) {
   // A ride with no choices (a walk back to the ship) says its spare time too: 24 min for 0.4 mi read as a mistake (failure
   // map, Nov 22).
   if (!leg.choices && !leg.transit) return (leg.slack ? `<span class="sub ridesub">Includes ${dur(leg.slack)} spare before ${deadlineWord(day())}.</span>` : "") + rideExtra(leg);
@@ -1010,7 +1020,8 @@ function rideDetail(leg, start, endBy) {
   // the departure they belong to, never as the traveler's own train.
   const ex = leg.otherDep || null, exFrom = ex ? `The line and stops at your time may differ from this way, ${KEngine.fin(ex.own) ? "which the timetable lists for " + fmt(ex.own) : "one the timetable lists"}: ` : "", exTo = ex ? " Check the departure before you go." : "";
   const how = o && o.access && o.egress ? `${exFrom}${o.access.how === "walk" ? "Walk" : "Taxi"} ${dur(o.access.min)} to ${esc(o.from || "the " + (o.mode === "ferry" ? "pier" : "station"))}${ev}. ${ride}, then ${o.egress.how === "walk" ? "walk" : "taxi"} ${dur(o.egress.min)}${o.to && !(o.steps && o.steps.length) ? " from " + esc(o.to) : ""}.${o.operator ? " " + esc(o.operator) + "." : ""}${o.hours ? " Hours: " + esc(o.hours) + "." : ""}${o.fare ? " Fare: " + esc(o.fare) + "." : ""}${exTo} Times include waiting and boarding.${payNote(o)}` : leg.mode === "walk" ? "" : rideOnce(leg.kind === "ferry" ? "Boats keep their own timetable: check the next sailing at the pier." : leg.kind === "train" || leg.kind === "bus" ? "Time includes getting to the station and the wait." : "By road, with time for traffic.");
-  const fall = depLine(o, start, endBy, leg.lastMile, leg.slack, leg.fitDep) + (leg.slack ? ` Includes ${dur(leg.slack)} spare before ${deadlineWord(day())}.` : "") + (leg.lastMile && o ? ` <b>If you miss it:</b> a taxi takes about ${dur(leg.road)}.` : "");
+  const gets = last ? rideGetsIn(leg) : null, spare = gets != null && KEngine.fin(endBy) && endBy >= gets ? ` It gets you there about ${fmt(gets)}, with ${dur(endBy - gets)} to spare before ${fmt(endBy)}.` : leg.slack ? ` Includes ${dur(leg.slack)} spare before ${deadlineWord(day())}.` : "";
+  const fall = depLine(o, start, endBy, leg.lastMile, leg.slack, leg.fitDep) + spare + (leg.lastMile && o ? ` <b>If you miss it:</b> a taxi takes about ${dur(leg.road)}.` : "");
   const note = rideNotice && rideNotice.key === leg.key ? `<span class="ridenote">${rideNotice.text}${rideNotice.undo != null ? ` <button class="linkbtn" data-act="rideundo">Undo</button>` : ""}${rideNotice.force ? ` <button class="linkbtn" data-act="rideforce">${esc(rideNotice.forceText)}</button>` : ""}</span>` : "";
   // One tap per way to go, in the transport colors, each with its time (and fare when the timetable gives one).
   // A time no timetable confirms reads as one ("about"), never as a fact (Richard, Nov 22: a ferry shown at "2 h 4 min").
@@ -6260,7 +6271,8 @@ function itineraryText() {
         if (freeOn && !freeDone && k === lastAshoreIdx(plan) + 1) { freeDone = true; out.push(`   ${fmt(F.leaveBy - F.left)}  Free time until ${fmt(F.leaveBy)}`); }
         if (it.type === "travel") return;
         const nm = it.type === "meal" ? it.meal.label + ": " + it.place.name : it.type === "start" || it.type === "end" ? it.label : (it.place.along ? "On the way: " : it.place.bonus ? "Optional: " : "") + it.place.name;
-        out.push(`   ${it.type === "end" && freeOn ? "by " + fmt(F.endBy) : fmt(it.time)}  ${nm}`);
+        const pv = plan.items[k - 1], getsIn = it.type === "end" && pv && pv.type === "travel" ? rideGetsIn(pv.leg) : null; // R-49 (E111)
+        out.push(`   ${it.type === "end" && freeOn ? "by " + fmt(F.endBy) : fmt(getsIn != null && getsIn <= it.time ? getsIn : it.time)}  ${nm}`);
       });
     } else if (!noShore(d)) out.push("   (guide not built yet)");
     out.push("");
@@ -7499,7 +7511,7 @@ function renderPlan(d) {
     if (it.type === "start") return `<div class="${cls}">${tcell(it)}<div class="rail"><div class="dot start">S</div></div><div class="what"><div class="nm">${esc(it.label)}</div>${planNote(it.place.note, plan) ? `<div class="sub">${esc(planNote(it.place.note, plan))}</div>` : ""}${plan.w.notes.map(t => planNote(t, plan)).filter(Boolean).map(t => `<div class="sub">${esc(t)}</div>`).join("")}</div></div>`;
     if (it.type === "travel") {
       const m = it.leg.mode, k = legKind(it.leg), freeHere = !freeShown && freeCard && idx === freeAt ? (freeShown = true, freeCard) : ""; // before the first of the rides back (to the pier, then the boat)
-      return freeHere + mealFree(idx + 1, it) + stopFree(idx + 1, it) + `<div class="tl leg ${m} k-${k}${it.leg.choices ? " ridecho" : ""}" data-kind="${k}"><div class="time"></div><div class="rail"></div><div class="what">${legIcon(k)}<span>${it.leg.km < 0.1 ? "Next door" : `<b>${esc(it.leg.how)}</b> · ${dur(it.leg.min)} · ${distTxt(it.leg.km)}`}${rideDetail(it.leg, it.time, plan.w && plan.w.endBy)}${it.leg.km < 0.1 ? "" : mapsGo(it.leg, pv && pv.place, nx && nx.place)}</span></div></div>`;
+      return freeHere + mealFree(idx + 1, it) + stopFree(idx + 1, it) + `<div class="tl leg ${m} k-${k}${it.leg.choices ? " ridecho" : ""}" data-kind="${k}"><div class="time"></div><div class="rail"></div><div class="what">${legIcon(k)}<span>${it.leg.km < 0.1 ? "Next door" : `<b>${esc(it.leg.how)}</b> · ${dur(nx && nx.type === "end" ? rideShownMin(it.leg, it.time) : it.leg.min)} · ${distTxt(it.leg.km)}`}${rideDetail(it.leg, it.time, plan.w && plan.w.endBy, nx && nx.type === "end")}${it.leg.km < 0.1 ? "" : mapsGo(it.leg, pv && pv.place, nx && nx.place)}</span></div></div>`;
     }
     if (it.type === "fixed") return (!freeShown && freeCard && idx === freeAt ? (freeShown = true, freeCard) : "") + `<div class="${cls}">${tcell(it)}<div class="rail"><div class="dot fixed">H</div></div><div class="what">${it.free ? `<div class="nm">Free time until ${fmt(it.time + it.free)}</div><div class="sub">Breakfast, coffee or a last walk nearby. Then ${esc(it.place.name.replace(/^C/, "c"))} (${dur(it.bags)}).</div>` : `<div class="nm">${esc(it.place.name)}</div><div class="sub">${dur(it.place.minutes)}</div>`}</div></div>`;
     if (it.type === "meal") {
@@ -7535,7 +7547,8 @@ ${partsList(s, it.time)}${stopLiveNotes(it, d)}</div></div>`;
     if (it.type === "end") {
       const spare = plan.endBy - plan.end;
       // Back at the ship said plainly: the time back, how long before all aboard, and the rule behind it.
-      const byEnd = freeOn ? `<div class="time"><span class="ta">By</span><span class="tt ar">${fmt(F.endBy)}</span></div>` : tcell(it);
+      const getsIn = pv && pv.type === "travel" ? rideGetsIn(pv.leg) : null; // R-49 (E111): the ride's own arrival, not the end of its spare
+      const byEnd = freeOn ? `<div class="time"><span class="ta">By</span><span class="tt ar">${fmt(F.endBy)}</span></div>` : tcell(getsIn != null && getsIn <= it.time ? Object.assign({}, it, { time: getsIn }) : it);
       return (freeShown ? "" : (freeShown = true, freeCard)) + `<div class="${cls}">${byEnd}<div class="rail"><div class="dot start">${it.place ? "E" : "✓"}</div></div><div class="what"><div class="nm">${esc(it.label)}</div>
       <div class="sub">${d.type === "port" && d.allAboard ? `The ship's official all aboard is ${fmt(shipToPort(d, d.allAboard))}. Kairoute plans you back at least ${dur(plan.w.buffer || 45)} before it.` :
         spare > 10 && !freeOn ? dur(spare) + " to spare." : ""}</div>

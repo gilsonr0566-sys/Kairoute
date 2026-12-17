@@ -22,6 +22,7 @@ const P = {
   'back by': ['naples', rep('Back at the ship by 5:45 pm', 'Back at the ship by 4:00 pm')],
   'spare before all aboard': ['naples', rep('Official all aboard 6:30 pm', 'Official all aboard 6:00 pm')],
   'ashore first': ['naples', rep('Ashore 7:30 am', 'Ashore 9:30 am')],
+  'ride back said as it is': ['naples', rep('Includes 10 min spare before the ship.', 'It gets you there about 5:20 pm, with 25 min to spare before 5:45 pm.')],
   'checked ride back': ['naples', t => { const i = t.lastIndexOf('\nE\n'), k = t.lastIndexOf(' min · ', t.lastIndexOf(' mi\n', i)), s = t.lastIndexOf('\n', k); return t.slice(0, s + 1) + 'Taxi or car, about 25 min' + t.slice(t.indexOf(' · ', s)); }],
   'leave-by reaches the bags': ['leave', rep('so leave by 11:10 am', 'so leave by 11:30 am')],
   'small-hours departure asked': ['leave', t => t, { time: '00:20', mode: 'train' }],

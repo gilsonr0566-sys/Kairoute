@@ -87,6 +87,14 @@ function rules(text, info = {}) {
   if (P.allAboard != null && back != null && back > P.allAboard - 30) add('S1', 'spare before all aboard', `back-by ${clock(back)} is less than 30 min before all aboard ${clock(P.allAboard)}`);
   if (P.ashore != null) { const first = P.rows.find(r => r.key === 'S'); if (first && first.leave != null && first.leave < P.ashore - 1) add('S1', 'ashore first', `leaves the ship ${clock(first.leave)}, before ashore ${clock(P.ashore)}`); }
   if (hard) P.rides.filter(r => r.to && r.to.key === 'E').forEach(r => { if (/about \d+ ?min|approximately|roughly/i.test(r.head)) add('S1', 'checked ride back', `the ride back is a guide's rough figure: "${r.head}"`); });
+  // R-49 (E111): a ride back timed on a departure says when it gets there; the rows agree with it (leaving + its minutes,
+  // the end row's arrival) and the time left before the back-by is said as spare, never folded into the ride's own time.
+  P.rides.filter(r => r.to && r.to.key === 'E').forEach(r => { const n = r.notes.join(' '), g = /It gets you there about (\d{1,2}:\d\d\s*[ap]m), with ((?:\d+ h ?)?(?:\d+ min)?) to spare before (\d{1,2}:\d\d\s*[ap]m)/.exec(n); if (!g) return;
+    const at = T(g[1]), sp = dur(g[2]), by = T(g[3]), left = r.from.until != null ? r.from.until : r.from.leave; if (at == null || by == null) return;
+    if (sp == null || Math.abs(by - at - sp) > 1) add('S1', 'ride back said as it is', `"${g[0]}" does not add up`);
+    if (r.to.arrive != null && Math.abs(r.to.arrive - at) > 1) add('S1', 'ride back said as it is', `the ride back gets there about ${clock(at)}, the end row says ${clock(r.to.arrive)}`);
+    if (left != null && Math.abs(left + r.min - at) > 1) add('S1', 'ride back said as it is', `${r.from.name} left ${clock(left)} + ${r.head} = ${clock(left + r.min)}, but the ride gets there about ${clock(at)}`);
+    if (/Includes [^.]*spare/.test(n)) add('S1', 'ride back said as it is', 'the ride back says when it gets there, and also folds spare time into its own'); });
   // The countdown's own sentence adds up: leaving the last place by its time, the ride there reaches the bags (or other
   // stop on the way) by the time it gives (Nov 23: off the ship and flying out, "Collect your bags by 11:12 am ... From
   // Casa Batlló: taxi or car 26 min, so leave by 11:27 am", 26 min too late, because the bags left at 8:00 were read as the pick-up).

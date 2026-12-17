@@ -435,10 +435,10 @@ function alarmState(d, plan, opt) {
     // No stop at all (straight from the airport to the ship): from the start (or the top of a cable car ridden up), on the
     // plan's own ride with its extra time (Nov 21, Bahamas test trip: "leave by 1:43" from a 47-min estimate while the plan's ride was 1 h with the extra).
     // From the bags left in storage (no stop after them): the place is named, never the step ("From Leave your bags in ...").
-    if (j >= 0 && its[j].place && KEngine.fin(its[j].place.lat)) { from = its[j].type === "fixed" && its[j].head && /bags/i.test(its[j].place.name || "") ? Object.assign({}, its[j].place, { name: "the luggage storage" }) : its[j].place; let m = 0, how = "", line = null; // (line: the timetabled ride the words name, so its own name is said as written)
-      for (let k = j + 1; k < its.length; k++) { const it = its[k]; if (it.type === "travel") { m += it.leg.min || 0; if (!how && it.leg.how) { how = it.leg.how; line = it.leg.transit || null; } }
+    if (j >= 0 && its[j].place && KEngine.fin(its[j].place.lat)) { from = its[j].type === "fixed" && its[j].head && /bags/i.test(its[j].place.name || "") ? Object.assign({}, its[j].place, { name: "the luggage storage" }) : its[j].place; let m = 0, how = "", line = null, getsIn = null; // (line: the timetabled ride the words name, so its own name is said as written)
+      for (let k = j + 1; k < its.length; k++) { const it = its[k]; if (it.type === "travel") { m += it.leg.min || 0; if (!how && it.leg.how) { how = it.leg.how; line = it.leg.transit || null; } if (its[k + 1] && its[k + 1].type === "end") getsIn = rideGetsIn(it.leg); }
         else if (it.type === "fixed" && !/bags/i.test((it.place && it.place.name) || "")) m += (it.place && it.place.minutes) || 0; else if (it.type === "fixed" || it.type === "end") break; }
-      const lt = legTo(from, target); leg = /street route/.test(lt.src || "") && lt.min > m ? lt : { min: m, how: how || lt.how, transit: line || lt.transit, src: "the day plan's own ride back" }; } }
+      const lt = legTo(from, target); leg = /street route/.test(lt.src || "") && lt.min > m ? lt : { min: m, how: how || lt.how, transit: line || lt.transit, src: "the day plan's own ride back", getsIn }; } }
   // One return time, the same before and on the day: the latest safe time back (the plan's cushion before all aboard),
   // never the plan's own finish, which moves whenever stops are added or removed. On the day it counts down from
   // wherever the traveler really is.
@@ -559,7 +559,7 @@ function alarmTick() {
     // so a page holding the countdown never settled (Choose sights, steady-screens check, 2.8 s).
     const kept = new Map(), T = e => e && { get textContent() { return kept.has(e) ? kept.get(e) : e.textContent; }, set textContent(v) { kept.set(e, String(v)); }, get hidden() { return e.hidden; }, set hidden(v) { if (e.hidden !== !!v) e.hidden = !!v; }, set className(v) { if (e.className !== v) e.className = v; } }, cls = (e, c, on) => { if (e && e.classList.contains(c) !== !!on) e.classList.toggle(c, !!on); };
     const el = T(document.getElementById("cdBig")), sub = T(document.getElementById("cdSub")), msg = T(document.getElementById("cdMsg")), srcEl = T(document.getElementById("cdSrc"));
-    const fromTxt = st.src === "GPS" ? "where you are" : st.from.name, legTxt = `${st.leg.transit ? st.leg.how : st.leg.how.toLowerCase()} ${dur(st.leg.min)}`;
+    const fromTxt = st.src === "GPS" ? "where you are" : st.from.name, legTxt = cardRide(st);
     const word = d.type === "port" ? `Be back at the ship by ${fmt(st.backBy)} at the latest, ${dur(shipToPort(d, d.allAboard) - st.backBy)} before all aboard (${d.allAboard}).` : d.type === "embark" ? `${boardAt(d) != null ? `Boarding time ${fmt(boardAt(d))}, all aboard` : "All aboard"} ${d.allAboard}. Be at the terminal by ${fmt(st.backBy)}.` : `${MODES[d.mode].label} at ${d.time}. Be at ${st.point.name} by ${fmt(st.backBy)}.`;
     const R = st.ride, dest = d.type === "departure" ? st.point.name : "the ship";
     const rideTxt = !R ? "" : R.none ? `No ${R.word}${R.where ? " from " + R.where : ""} gets you to ${dest} in time any more. Take a taxi now: about ${dur(R.taxiMin)} by road${R.fare ? `, roughly ${R.sym}${R.fare[0]}–${R.fare[1]} (agree the fare first)` : ""}.`
@@ -727,6 +727,10 @@ function camSheet() {
 }
 if (typeof document !== "undefined") document.addEventListener("change", e => { if (e.target && e.target.id === "camFile" && e.target.files && e.target.files[0]) camLookup(e.target.files[0]); });
 function liveAfterRender() { try { camButton(); alarmTick(); shipMount(); if (gt && !document.getElementById("gtSheet")) gtSheet(); } catch (e) { console.warn("live", e); } }
+// The countdown's ride, in words: its kind and minutes. A ride back timed on a departure says its own minutes from the
+// leave-by to the time it gets there, never the time to the back-by its spare runs to (R-49, E111).
+function cardRide(st) { const L = st.leg, own = KEngine.fin(L.getsIn) && st.leaveBy != null && L.getsIn >= st.leaveBy ? L.getsIn - st.leaveBy : L.min;
+  return `${L.transit ? L.how : L.how.toLowerCase()} ${dur(own)}`; }
 // Test hooks for the safety net (tools/live-check.cjs): point the app at a stand-in server, load a forecast,
 // read what each day's plan did with hours, weather and crowds, and count the alerts raised.
 if (typeof window !== "undefined") window.__kairouteLiveTest = {
@@ -741,7 +745,7 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
   replan: (i, o) => { trip.active = i; return replanNow(trip.days[i], o || {}); },
   render: () => render(),
   wxFor: i => { const d = trip.days[i]; return wxFor(d, cityFor(d)); },
-  alarm: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p); return { now: st.now, leaveBy: st.leaveBy, backBy: st.backBy, live: liveOn(d), src: st.src, from: st.from.name, alerts: liveAlertLog.length }; },
+  alarm: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p); return { now: st.now, leaveBy: st.leaveBy, backBy: st.backBy, live: liveOn(d), src: st.src, from: st.from.name, alerts: liveAlertLog.length, ride: st.leg ? cardRide(st) : null }; },
   siteIdByName: (i, re) => { const s = allSites(cityFor(trip.days[i])).find(x => new RegExp(re).test(x.name)); return s ? s.id : null; },
   bookCount: i => { const p = buildPlan(trip.days[i]); return p && !p.error ? p.items.filter(x => x.type === "stop" && !x.place.along && !x.place.bonus && bookAhead(x.place)).length : 0; },
   // The ride back: where the plan's last leg starts and ends, a timetable to put on it, and the countdown's view of it.
@@ -752,6 +756,6 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
     return p.items.map((it, k) => it.type === "travel" && it.leg.mode !== "walk" ? { k, from: p.items[k - 1].place.name, to: p.items[k + 1].place.name, key: pairKey(p.items[k - 1].place, p.items[k + 1].place) + "|" + wd, how: it.leg.how, kind: legKind(it.leg), far: hav(p.items[k - 1].place, p.items[k + 1].place) >= 4 } : null).filter(Boolean); },
   geo: () => ({ fresh: geoFresh(), age: geoPos && Date.now() - geoPos.at, acc: geoPos && geoPos.acc, watching: liveGeo != null, guideWatch: geoWatch != null, asking: geoAsking, perm: geoPerm }),
   addTransit: (k, opts) => { transitMem[k] = { opts, t: Date.now(), v: TRANSIT_V }; nearGen++; },
-  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, planned: r.planned && r.planned.t, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
+  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, planned: r.planned && r.planned.t, arrives: r.planned ? r.planned.t - r.planned.lead + r.planned.dur : null, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
   siteLL: i => { const p = buildPlan(trip.days[i]), s = p.items.find(x => x.type === "stop" && !x.place.along).place; return { name: s.name, lat: s.lat, lng: s.lng }; }
 };

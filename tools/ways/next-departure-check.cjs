@@ -10,8 +10,12 @@
 //   C. the answer names the day's quickest train by its own number, with the one departure it has (6:35 am), beside
 //      every departure of the kind: the ride back is timed on a later one, the Day plan and the countdown card name
 //      that one, the ride is named by its kind, and its steps are said first to be the 6:35 am departure's (E108).
+// A and C, the ride said as it is (E111): the Day plan's ride back runs from when it leaves to when the departure it is
+// timed on gets there; the time left before the back-by is said as spare, never folded into the ride; the end row, the
+// printed plan and the countdown card say the same.
 // The fit on the page's own engine: a departure already gone is never taken; the latest with the spare is.
-// Copies of the page that ignore the spare, or take a departure already gone, must fail (planted bugs).
+// Copies of the page that ignore the spare, or take a departure already gone, or say the ride back with its spare folded
+// in (E111), must fail (planted bugs).
 // Usage: node tools/ways/next-departure-check.cjs [beta2-site]   (exit 1 on any failure)
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -23,6 +27,7 @@ const trip = { id: 't-next-dep', name: 'Next departure check', active: 1, style:
     { id: 'n2', date: '2027-07-13', destination: 'At sea', type: 'sea', selected: null }] };
 const PIER = [40.8386, 14.2555], LEAD = 6;
 const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + ' ' + (h < 12 ? 'am' : 'pm'); };
+const D = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
 const parse = s => { const m = String(s).match(/(\d{1,2}):(\d{2}) (am|pm)/); if (!m) return null; return (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2]; };
 const SCEN = {
   A: { step: 5, last: 1200, dur: 40, partial: false },
@@ -70,12 +75,42 @@ async function run(html, s) {
     return { title: tx(head).slice(0, 140), subs: [...e.querySelectorAll('.ridesub')].map(tx), chips: [...e.querySelectorAll('.ridechip')].map(tx) }; });
   const fit = await p.evaluate(() => { const it = ((window.__kairouteEngine2()[1] || {}).items || []).filter(x => x.t === 'ride'), r = it[it.length - 1] || {}; return { dep: r.fitDep, leave: r.fitLeave }; });
   const live = await p.evaluate(() => { try { return window.__kairouteLiveTest.ride(1); } catch (e) { return { err: String(e) }; } });
+  const said = await p.evaluate(() => { const rows = [...document.querySelectorAll('#view .tl')], e = rows.filter(r => ((r.querySelector('.dot') || {}).textContent || '') === 'E').pop(), tx = x => x ? x.innerText.replace(/\s+/g, ' ').trim() : null;
+    let card = null, print = null; try { card = window.__kairouteLiveTest.alarm(1); } catch (er) { card = { err: String(er) }; }
+    try { const h = document.createElement('div'); h.innerHTML = window.__kairoutePrintDay(1); const pe = [...h.querySelectorAll('tr.pend')].pop(), pl = [...h.querySelectorAll('tr.pleg')].pop(); print = { end: pe ? pe.querySelector('td').textContent.trim() : null, ride: pl ? pl.textContent.replace(/\s+/g, ' ').trim() : null, all: h.textContent.replace(/\s+/g, ' ').slice(0, 3000) }; } catch (er) { print = { err: String(er).slice(0, 160) }; }
+    return { end: e ? tx(e.querySelector('.time')) : null, card, print }; });
   const txt = await p.evaluate(() => document.body.innerText);
   if (process.env.DUMP) console.log(await p.evaluate(() => { const ep = window.__kairouteEngine2()[1] || {}; let F = null; try { F = window.__kairouteFacts.day(1); } catch (e) { F = String(e); } return JSON.stringify({ F, r49: (window.__r49 || []).slice(-3), endBy: ep.endBy, end: ep.end, tail: (ep.items || []).slice(-4).map(x => ({ t: x.t, at: x.at, min: x.min, kind: x.kind, leaveAt: x.leaveAt, depAt: x.depAt, opts: (x.options || []).map(o => o.id + ':' + o.min) })) }); }));
   await b.close(); sv.close();
   const i = txt.lastIndexOf('Back at the ship'), j = txt.lastIndexOf('Free time', i), tail = j >= 0 && i > j ? txt.slice(j, i) : '';
   if (process.env.DUMP) console.log(txt.slice(Math.max(0, i - 1500), i + 300));
-  return { back, tail, errs, unit, leg, fit, live }; }
+  return { back, tail, errs, unit, leg, fit, live, said }; }
+// E111: the ride back said as it is, on the Day plan, the printed plan and the countdown card.
+function asIs(name, s, r, bad) {
+  const f = r.fit || {}, d = depsOf(s).find(x => x.t === f.dep), L = r.leg, S = r.said || {};
+  if (!d || !L) { bad.push(name + ': NOT TESTED: no ride back timed on a listed departure to read'); return; }
+  const arrive = d.t - LEAD + d.dur, endBy = parse((r.tail.match(/to be back by (\d{1,2}:\d{2} [ap]m)/) || [])[1]), leave = parse((r.tail.match(/Leave here by (\d{1,2}:\d{2} [ap]m)/) || [])[1]);
+  if (endBy == null || leave == null || !(endBy > arrive)) { bad.push(name + ': NOT TESTED: no leave-by and back-by around the ride back'); return; }
+  const m = / · (?:(\d+) h ?)?(?:(\d+) min)? · /.exec(L.title), shown = m && (m[1] || m[2]) ? (+m[1] || 0) * 60 + (+m[2] || 0) : null;
+  if (shown == null) bad.push(name + ': NOT TESTED: the ride back shows no minutes ("' + L.title.slice(0, 80) + '")');
+  else if (leave + shown !== arrive) bad.push(name + ': the ride back reads ' + D(shown) + ' from ' + fmt(leave) + ' (to ' + fmt(leave + shown) + '), but the ' + fmt(d.t) + ' departure gets there at ' + fmt(arrive));
+  const want = 'It gets you there about ' + fmt(arrive) + ', with ' + D(endBy - arrive) + ' to spare before ' + fmt(endBy) + '.';
+  if (!L.subs.some(t => t.includes(want))) bad.push(name + ': the ride back does not say "' + want + '"');
+  if (L.subs.some(t => /Includes [^.]*spare/.test(t))) bad.push(name + ': the ride back folds the time left before ' + fmt(endBy) + ' into its own ("Includes ... spare")');
+  const e = /^(BY|ARRIVE) (\d{1,2}:\d{2} [ap]m)$/i.exec(S.end || '');
+  if (!e) bad.push(name + ': NOT TESTED: no time on the end row ("' + S.end + '")');
+  else if (parse(e[2]) !== (/^by$/i.test(e[1]) ? endBy : arrive)) bad.push(name + ': the end row reads "' + S.end + '"; the ride gets there at ' + fmt(arrive) + ', back by ' + fmt(endBy));
+  const P = S.print || {}; if (process.env.PRINTDUMP) console.log(name + ' print: ' + P.all);
+  if (!P.end || !P.ride) bad.push(name + ': NOT TESTED: no printed plan to read (' + (P.err || 'no end row or ride') + ')');
+  else { // (the printed page writes times as 17:29; under free time its end row is the time to be back by)
+    const h24 = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), pe = /^(by )?(\d{2}:\d{2})$/.exec(P.end), wantP = 'It gets you there about ' + h24(arrive) + ', with ' + D(endBy - arrive) + ' to spare before ' + h24(endBy);
+    if (!pe || pe[2] !== h24(pe[1] ? endBy : arrive)) bad.push(name + ': the printed plan\'s end row reads "' + P.end + '"; the ride gets there at ' + h24(arrive) + ', back by ' + h24(endBy));
+    const pm = /, (?:(\d+) h ?)?(?:(\d+) min)?[:.]/.exec(P.ride), pmin = pm && (pm[1] || pm[2]) ? (+pm[1] || 0) * 60 + (+pm[2] || 0) : null;
+    if (pmin == null || leave + pmin !== arrive) bad.push(name + ': the printed ride back reads ' + (pmin == null ? '?' : D(pmin)) + ' from ' + fmt(leave) + ', but the ' + fmt(d.t) + ' departure gets there at ' + fmt(arrive) + ' ("' + P.ride.slice(0, 60) + '")');
+    if (!P.ride.includes(wantP)) bad.push(name + ': the printed ride back does not say "' + wantP + '" ("' + P.ride.slice(-120) + '")'); }
+  const c = S.card || {}, cm = /(?:(\d+) h ?)?(?:(\d+) min)$/.exec(c.ride || ''), cmin = cm ? (+cm[1] || 0) * 60 + (+cm[2] || 0) : null;
+  if (cmin == null || c.leaveBy == null) bad.push(name + ': NOT TESTED: the countdown card has no ride (' + (c.err || c.ride) + ')');
+  else if (c.leaveBy + cmin !== arrive) bad.push(name + ': the countdown card reads "' + c.ride + '" from ' + fmt(c.leaveBy) + ', but the ' + fmt(d.t) + ' departure gets there at ' + fmt(arrive)); }
 function judge(name, s, r) {
   const bad = [];
   if (r.errs.length) bad.push(name + ': page errors: ' + r.errs.join(' | '));
@@ -104,6 +139,7 @@ function judge(name, s, r) {
     if (!st) bad.push('C: NOT TESTED: the ride back shows no steps to read');
     else if (!st.includes('The line and stops at your time may differ from this way, which the timetable lists for ' + fmt(own) + ': ')) bad.push('C: the ride\'s steps name the ' + fmt(own) + ' train without saying first that they are that departure\'s and may differ at the ride\'s own time ("' + st.slice(0, 110) + '")');
     if (!named.includes(f.dep)) bad.push('C: the Day plan does not name the ' + fmt(f.dep) + ' departure the ride is timed on (names ' + (named.map(fmt).join(', ') || 'none') + ')');
+    asIs('C', s, r, bad);
     return bad;
   }
   if (name === 'A') {
@@ -118,6 +154,7 @@ function judge(name, s, r) {
     if (/No timetable or live traffic confirms/.test(r.tail)) bad.push('A: a timetabled ride says no timetable confirms it');
     // The way's choice shows its own ride door to door, never the time from leaving to the back-by (Dec 9: "1 h 46 min").
     if (!r.tail.includes('Train 1 + 1 change · ' + s.dur + ' min · leave by ' + fmt(leave))) bad.push('A: the train choice does not read "' + s.dur + ' min · leave by ' + fmt(leave) + '"');
+    asIs('A', s, r, bad);
   } else {
     for (const t of named) if (!deps.some(x => x.t === t)) bad.push('B: names a departure ' + fmt(t) + ' that the timetable does not list');
     if (r.back.kind === 'train' && leave != null && !deps.some(x => x.t - LEAD >= leave && x.t - LEAD + x.dur + 15 <= (endBy || 0))) bad.push('B: train back at ' + fmt(leave) + ' with no listed departure that fits');
@@ -158,6 +195,15 @@ function judge(name, s, r) {
   if (!html.includes(STOP)) { console.log('FAIL: the card\'s naming no longer reads as expected (' + STOP + ')'); fails++; }
   const ps = await run(html.replace(STOP, 'const other = false,'), SCEN.C), sbad = judge('C', SCEN.C, ps).filter(x => !/page errors/.test(x)); checks++;
   if (sbad.length) console.log('ok   planted "the card names another train\'s stop" caught: ' + sbad[0]); else { console.log('FAIL planted "the card names another train\'s stop" not caught'); fails++; }
+  // Planted bugs 7-10 (Dec 17, E111): the ride back said with its spare folded in, on each screen that says it.
+  for (const [what, from, to] of [
+    ['the Day plan\'s ride back runs to the back-by', '${dur(nx && nx.type === "end" ? rideShownMin(it.leg, it.time) : it.leg.min)}', '${dur(it.leg.min)}'],
+    ['the ride back folds its spare into its time', 'const gets = last ? rideGetsIn(leg) : null, spare =', 'const gets = null, spare ='],
+    ['the printed page has no free time before the way back', 'freeOn = F && F.left >= 30 && !(plan.dropped || []).length && !(plan.w && plan.w.straight), freeAt', 'freeOn = false, freeAt'],
+    ['the countdown card says the time to the back-by', 'const L = st.leg, own = KEngine.fin(L.getsIn)', 'const L = st.leg, own = false && KEngine.fin(L.getsIn)']]) {
+    if (html.split(from).length !== 2) { console.log('FAIL: planted "' + what + '": the page no longer reads as expected (' + from.slice(0, 60) + ')'); fails++; continue; }
+    const pr2 = await run(html.replace(from, to), SCEN.A), b2 = judge('A', SCEN.A, pr2).filter(x => !/page errors/.test(x)); checks++;
+    if (b2.length) console.log('ok   planted "' + what + '" caught: ' + b2[0]); else { console.log('FAIL planted "' + what + '" not caught'); fails++; } }
   console.log('next-departure check: ' + checks + ' checks, ' + fails + ' failed');
   process.exit(fails ? 1 : 0);
 })();

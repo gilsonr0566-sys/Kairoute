@@ -5,10 +5,10 @@
 const PRINT_LOGO = '<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#123C3A"/><g transform="translate(32,32) scale(0.4629) translate(-52.5,-50.875)"><rect x="14" y="8" width="17" height="84" rx="8.5" fill="#F7F5F0"/><path d="M34,52 L77,88" stroke="#F7F5F0" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="45.5" cy="41" r="4.2" fill="#F0643A"/><circle cx="52.67" cy="34.83" r="4.2" fill="#F0643A"/><circle cx="59.83" cy="28.67" r="4.2" fill="#F0643A"/><circle cx="67" cy="22.5" r="4.2" fill="#F0643A"/><circle cx="77" cy="15" r="9" fill="none" stroke="#F0643A" stroke-width="5.5"/></g></svg>';
 const printDate = (iso, opt) => { if (!iso) return ""; try { return new Date(iso + "T12:00:00").toLocaleDateString("en-US", opt || { weekday: "long", month: "long", day: "numeric", year: "numeric" }); } catch (e) { return iso; } };
 // How to get to the next stop, short and plain.
-function printLeg(leg, endBy) {
+function printLeg(leg, endBy, start, last) {
   if (!leg || leg.km < 0.1) return "";
-  const k = legKind(leg), o = leg.transit;
-  let t = `<b>${esc(leg.how)}</b>, ${dur(leg.min)}${leg.mode === "walk" ? ` (${distTxt(leg.km)})` : ""}`;
+  const k = legKind(leg), o = leg.transit, gets = last ? rideGetsIn(leg) : null; // R-49 (E111): a ride back timed on a departure, said as it is
+  let t = `<b>${esc(leg.how)}</b>, ${dur(last ? rideShownMin(leg, start) : leg.min)}${leg.mode === "walk" ? ` (${distTxt(leg.km)})` : ""}`;
   if (o) {
     const parts = [];
     if (o.from) parts.push(`${o.access && o.access.how === "walk" ? "walk" : "taxi"} ${dur((o.access && o.access.min) || 0)} to ${esc(o.from)}`);
@@ -17,11 +17,14 @@ function printLeg(leg, endBy) {
     if (parts.length) t += `: ${parts.join(", ")}`;
     if (leg.lastMile) t += `. If you miss it, a taxi takes about ${dur(leg.road || leg.min)}`;
   }
-  if (leg.slack) t += `. Includes ${dur(leg.slack)} spare`;
+  if (gets != null && KEngine.fin(endBy) && endBy >= gets) t += `. It gets you there about ${fmt(gets)}, with ${dur(endBy - gets)} to spare before ${fmt(endBy)}`;
+  else if (leg.slack) t += `. Includes ${dur(leg.slack)} spare`;
   return `<tr class="pleg k-${k}"><td></td><td></td><td>${t}.</td></tr>`;
 }
 // A stop's ticket note, when it says to book ahead (timed entry, reservations, sells out).
 const printBook = s => { const t = String((s && s.tickets) || "").trim(); return t && /book|advance|reserv|timed|sell|online|ahead/i.test(t) ? t.length > 180 ? t.slice(0, 177).replace(/\s+\S*$/, "") + "…" : t : ""; };
+// Checks read one day's printed page (tools/ways/next-departure-check.cjs).
+if (typeof window !== "undefined") window.__kairoutePrintDay = i => printDay(trip.days[i], i);
 function printDay(d, i) {
   const n = trip.days.indexOf(d) + 1, head = `<div class="pdhead"><div class="pdnum">Day ${n}</div><div><h2>${esc(placeLabel(d) || "Day " + n)}</h2><div class="pddate">${esc(printDate(d.date))} · ${esc(typeInfo(d.type).short)}</div></div></div>`;
   if (d.type === "sea") return `<section class="pday sea">${head}<p>A day at sea. Nothing to plan ashore.</p></section>`;
@@ -39,11 +42,19 @@ function printDay(d, i) {
   if (fixedTitle(d) && plan.w.tail.length) { try { const st = alarmState(d, plan, { before: true }); if (st && st.leaveBy != null) keys.push(["Leave by", `<b>${fmt(st.leaveBy)}</b>${st.from && st.from.name ? ` from ${esc(st.from.name)}` : ""}`]); keys.push([d.type === "port" ? "Back at the ship by" : "Be there by", fmt(plan.endBy)]); } catch (e) {} }
   else keys.push(["Sightseeing", `${fmt(plan.start)} to ${fmt(plan.endBy)}`]);
   let k = 0;
-  const rows = plan.items.map((it, idx) => {
+  // Free time before the way back, as on the Day plan (R-49, E111: the printed page had the ship reached at 1:59 pm on a
+  // train it said leaves at 4:55 pm, because the way back was printed straight after lunch): the free time sits after the
+  // last stop or meal, the way back starts when it ends, and the end row is the time to be back by.
+  const F = dayFacts(d, plan), freeOn = F && F.left >= 30 && !(plan.dropped || []).length && !(plan.w && plan.w.straight), freeAt = lastAshoreIdx(plan) + 1;
+  const freeShift = freeOn && plan.items[freeAt] && KEngine.fin(plan.items[freeAt].time) && F.leaveBy > plan.items[freeAt].time ? F.leaveBy - plan.items[freeAt].time : 0;
+  const freeRow = freeOn ? `<tr class="pfree"><td class="pt">${fmt(F.leaveBy - F.left)}</td><td class="pt">${fmt(F.leaveBy)}</td><td><span class="pmark">+</span><b>Free time: ${dur(F.left)}</b><div class="psub">Leave by ${fmt(F.leaveBy)} to be back by ${fmt(F.endBy)}.</div></td></tr>` : "";
+  const rows = plan.items.map((it0, idx) => {
+    const it = freeShift && idx >= freeAt && it0.type !== "end" && it0.type !== "evening" ? Object.assign({}, it0, { time: it0.time + freeShift }) : it0, pre = freeOn && idx === freeAt ? freeRow : "";
     const len = it.type === "meal" || it.type === "evening" ? (it.meal && it.meal.len) || 0 : it.type === "stop" || it.type === "fixed" ? (it.place && it.place.minutes) || 0 : 0;
-    const arr = it.type === "start" ? "" : fmt(it.time), lv = it.type === "end" || it.type === "evening" ? "" : it.type === "start" ? fmt(it.time) : len >= 5 ? fmt(it.time + len) : "";
-    const row = (cls, mark, body) => `<tr class="${cls}"><td class="pt">${arr}</td><td class="pt">${lv}</td><td><span class="pmark">${mark}</span>${body}</td></tr>`;
-    if (it.type === "travel") return printLeg(it.leg, plan.endBy);
+    const getsIn = it.type === "end" && plan.items[idx - 1] && plan.items[idx - 1].type === "travel" ? rideGetsIn(plan.items[idx - 1].leg) : null;
+    const arr = it.type === "start" ? "" : it.type === "end" && freeOn ? "by " + fmt(F.endBy) : fmt(getsIn != null && getsIn <= it.time ? getsIn : it.time), lv = it.type === "end" || it.type === "evening" ? "" : it.type === "start" ? fmt(it.time) : len >= 5 ? fmt(it.time + len) : "";
+    const row = (cls, mark, body) => `${pre}<tr class="${cls}"><td class="pt">${arr}</td><td class="pt">${lv}</td><td><span class="pmark">${mark}</span>${body}</td></tr>`;
+    if (it.type === "travel") return pre + printLeg(it.leg, plan.endBy, it.time, !!(plan.items[idx + 1] && plan.items[idx + 1].type === "end"));
     if (it.type === "start") return row("pstart", "S", `<b>${esc(it.label)}</b>`);
     if (it.type === "end") return row("pend", it.place ? "E" : "✓", `<b>${esc(it.label)}</b>${d.type === "port" && d.allAboard ? `<div class="psub">All aboard ${esc(d.allAboard)}. The plan leaves a safety margin before it.</div>` : ""}`);
     if (it.type === "fixed") return row("pfixed", "H", `<b>${esc(it.place.name)}</b>${it.free ? `<div class="psub">Free time until ${fmt(it.time + it.free)}, then collect your bags.</div>` : ""}`);
@@ -59,7 +70,7 @@ function printDay(d, i) {
       const sub = [s.along ? "" : dur(s.minutes), s.mustSee ? "Must-see" : "", it.wait && it.opens != null ? `opens ${KEngine.fin(it.opens) ? fmt(it.opens) : esc(it.opens)}` : ""].filter(Boolean).join(" · ");
       return row(s.bonus || s.along ? "pstop popt" : "pstop", mark, `${it.area ? `<div class="psub"><b>${esc(areaHead(it))}</b></div>` : ""}<b>${esc(tag + (s.areaRest ? "The rest of " + s.name : s.name))}</b>${sub ? `<div class="psub">${sub}</div>` : ""}${bk ? `<div class="pbook">Book ahead: ${esc(bk)}${(u => u ? ` Official tickets: ${esc(u)}` : "")(tixPrint(s, d))}${tixDone(d, s) ? " (booked)" : ""}</div>` : ""}`);
     }
-    return "";
+    return pre;
   }).join("");
   const notes = [plan.dropped.length ? `Didn't fit this day: ${plan.dropped.map(s => esc(s.name)).join(", ")}.` : "", estLine(d) ? esc(estLine(d)) : ""].filter(Boolean);
   return `<section class="pday">${head}
