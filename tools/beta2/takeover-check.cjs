@@ -29,12 +29,13 @@ const log = s => console.log(s);
 //   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
-  'odd044-stay day 2': 'hole', 'odd126-multicity day 4': 'hole', 'odd146-multicity day 4': 'hole', 'odd196-stay day 3': 'hole',
+  'odd032-stay day 3': 'hole', 'odd044-stay day 2': 'hole', 'odd126-multicity day 4': 'hole', 'odd196-stay day 3': 'hole',
   'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order',
 };
 // (Dec 17, R-56, a stay's areas shared out by the hours of each day: 8 listed days became 6. odd032 day 5, odd084 day 4,
-// odd202 day 3 and odd286 day 3 no longer differ; odd126 day 4 and odd146 day 4 now differ by a hole, an earlier day of
-// the stay taking one or two more stops when the later day is the traveler's; odd196 day 3 differs by a hole where it
+// odd202 day 3, odd286 day 3 and odd146 day 4 no longer differ; odd126 day 4 now differs by a hole, an earlier day of
+// the stay taking one more stop when the later day is the traveler's, and odd032 day 3 by its day 2 taking another
+// stop of the same length in place of one; odd196 day 3 differs by a hole where it
 // differed by the order, and odd132 day 3 by lunch at another place as well as by its hole. A day listed with two
 // kinds (hole+order) must still show both. The areas themselves
 // are worked out with nothing picked, the same whatever is ticked: the planted copy below proves it on the saved trips.)

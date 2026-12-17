@@ -31,12 +31,13 @@ const PLANTS = [
 // the release, and so does a listed one that no longer fails (it was fixed: take it off). None is a saved trip's.
 // Read on Dec 17: on the Madrid arrival evening (odd082) the split gives the day the palace, open till 7 pm, but the day
 // holds a pick of the traveler's moved there from a leaving day with no time (the Prado, which it reaches after its last
-// entry); a day with the traveler's picks adds no sight of its own (Nov 18), so the palace is offered, not planned. The
-// others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
+// entry); a day with the traveler's picks adds no sight of its own (Nov 18), so the palace is offered, not planned. In
+// Helsinki (odd088) three days each try the island fortress, which no day reaches before its last entry, and plan none
+// of their own area's sights, the cathedral among them: they are offered. The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
 // sights another day's area keeps), not the stay's split.
 const KNOWN = new Set([
   '1 odd046-multicity day 6 Hyde Park', '1 odd077-cruise day 1 Basilica of Saint John', '1 odd078-multicity day 6 Harbor Lagoon',
-  '1 odd078-multicity day 7 Harbor Lagoon', '1 odd082-multicity day 5 Royal Palace', '1 odd088-stay day 5 Helsinki Olympic Stadium',
+  '1 odd078-multicity day 7 Harbor Lagoon', '1 odd082-multicity day 5 Royal Palace', '1 odd088-stay day 2 Helsinki Cathedral', '1 odd088-stay day 5 Helsinki Cathedral',
   '1 odd093-cruise day 4 Old Lighthouse', '1 odd094-multicity day 5 Cuatro Torres Business Area', '1 odd101-cruise day 3 Western Wall',
 ]);
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;

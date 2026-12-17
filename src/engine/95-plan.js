@@ -338,7 +338,10 @@
       }
       // R-56: a day's area holds sights it can see in its own time: open then (its hours that date, or the hours assumed
       // for a place with a door when none are known), and not shut that day; an open place any time the day has room.
-      const canSee = (i, s) => { const w = wins[i], from = w.sightFrom || w.start, to = E.fin(w.sightTo) ? w.sightTo : w.endBy, need = s.minutes || 30;
+      // Room is the visit and half an hour more to get there and on: with the visit alone, a leaving morning was given
+      // a palace it could just see between opening and its bags, planned only a square before it, and the palace was
+      // planned on no day of the stay (the example trip on the built page, Dec 17).
+      const canSee = (i, s) => { const w = wins[i], from = w.sightFrom || w.start, to = E.fin(w.sightTo) ? w.sightTo : w.endBy, need = (s.minutes || 30) + 30;
         if (!E.fin(from) || !E.fin(to)) return true; if (!E.needsHours(s)) return to - from >= need;
         const f = (days[i].sites || {})[s.id]; if (f && f.closed) return false;
         const known = !!(f && !f.allDay && f.oh && f.oh.spans && f.oh.spans.length), last = known && E.fin(f.oh.last) ? f.oh.last : null;
