@@ -78,7 +78,9 @@ async function scenario(browser, url, size, opts = {}) {
     for (const [k, i] of locked.entries()) { t(shapes2[k] === shapes[k], `day ${i + 1}: new guide data changed a locked day: "${shapes[k].slice(0, 160)}" became "${shapes2[k].slice(0, 160)}"`);
       t((await st(i)) === 'ok', `day ${i + 1}: new guide data turned a locked day's heart to "changed"`); }
     // The new must-sees are real input: a day not locked takes at least one of them somewhere (else this part proves nothing).
-    const control = await p.evaluate(ix => ix.length ? window.__kairouteReady.without(ix[0]) : null, locked);
+    // Each locked day is let go in turn until one does: which day takes one depends on how the planner orders the days
+    // (Dec 17: with the main sight first (R-51) the first day no longer took one, the second did).
+    let control = null; if (!opts.quick) for (const i of locked) { control = await p.evaluate(i => window.__kairouteReady.without(i), i); if (/Heart Test Must-See/.test(control)) break; }
     if (!opts.quick) t(control == null || /Heart Test Must-See/.test(control), 'the new must-sees reached no plan even with a day unlocked: the drift part tests nothing');
     log('old');
     // OLD: a heart saved by an older build (the stops' ids only) whose plan has drifted since holds its stops.

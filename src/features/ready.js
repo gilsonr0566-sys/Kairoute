@@ -136,7 +136,9 @@ if (typeof window !== "undefined") window.__kairouteReady = { state: i => readyS
     dataGen++; planGen++; render(); return ids.map(String); },
   ids: i => { const pl = buildPlan(trip.days[i]); return pl && !pl.error ? pl.stops.map(s => String(s.place.id)) : []; },
   setStart: (i, t) => { trip.days[i].startTime = t; save(); dataGen++; render(); },
-  without: i => { const d = trip.days[i], keep = d.ready; delete d.ready; dataGen++; const s = readyDays().map(x => window.__kairouteReady.shape(trip.days.indexOf(x))).join(" | "); d.ready = keep; dataGen++; render(); return s; },
+  // Only a look (trying: R-28, E97): with the heart off, the day would otherwise be ticked from the plan made meanwhile,
+  // and keep those ticks once its heart is back (Dec 17: the heart check's next part then saw a changed day).
+  without: i => { const d = trip.days[i], keep = d.ready; delete d.ready; dataGen++; let s = ""; try { s = trying(() => readyDays().map(x => window.__kairouteReady.shape(trip.days.indexOf(x))).join(" | ")); } finally { d.ready = keep; dataGen++; } render(); return s; },
   plan: i => { const pl = buildPlan(trip.days[i]); return pl && !pl.error ? { over: !!pl.over, locked: !!pl.locked, why: pl.lockBroken || "", lock: trip.days[i].ready && trip.days[i].ready.lock ? trip.days[i].ready.lock.t : null } : null; },
   newData: i => { const d = trip.days[i], c = cityFor(d), pl = buildPlan(d), first = pl.stops[0].place;
     c.sites.push(Object.assign({}, first, { id: "lock-test-mustsee", name: "Lock Test Must-See", mustSee: true, minutes: 15, quick: false, oh: null, hours: null, closed: null, bonus: false, lat: +first.lat + 0.0006, lng: +first.lng + 0.0006 }));
