@@ -9,6 +9,8 @@
 //  OLD     a heart saved by an older build (only the stops' ids) holds its stops: a stop the planner dropped since comes
 //          back, never "Kairoute took off ...";
 //  TIME    a time the day depends on changed by the traveler (the day's start) re-plans it and says why, in plain words.
+//  EMPTY   a day locked with no stops stays empty when new guide data comes (an open must-see beside where it starts),
+//          and that must-see is real input: with that day's heart off, the day takes it.
 // The check also runs on planted copies of the build (each with one bug of this class) and fails if any goes unseen.
 // Usage: node tools/ui/heart-check.cjs [beta2-site/index.html]. Exit 1 on a failure. No internet, no AI.
 'use strict';
@@ -43,7 +45,23 @@ async function scenario(browser, url, size, opts = {}) {
   const T0 = Date.now(), log = m => { if (process.env.VERBOSE) console.error(`${size.width}px +${Math.round((Date.now() - T0) / 1000)}s ${m}`); };
   try {
     await open();
-    const days = (await all()).filter(([, f]) => / > |^\d/.test(f) && !/^no plan/.test(f)).map(([i]) => i);
+    // EMPTY (the Dec 4 class: an arrival day locked with no stops was never sent to the planner as locked, and new guide data
+    // gave it a chapel). Since R-56 (Dec 17) the sample trip plans a stop on every land day (its Madrid arrival has three),
+    // so the check makes such a day as a traveler does, before any heart is tapped (a lock holds barring a time change:
+    // Richard, Nov 16): a land day late in the trip starts late in the evening, as after a late arrival. The day must start
+    // at the time set (10:30 pm), with an hour or more before it ends, and plan no stop; else it is put back as it was and
+    // the day before it is tried (Dec 17: with half an hour left the day took nothing even when free, so it proved nothing). (Not in the quick runs of the planted copies: they lock only the first days.)
+    let empty = null;
+    if (!opts.quick) { const lands = (await all()).filter(([, f]) => / > |^\d/.test(f) && !/^no plan/.test(f)).map(([i]) => i);
+      for (const i of lands.slice(2, -1).reverse().slice(0, 6)) { for (const at of ['19:00', '22:30']) {
+        const was = await p.evaluate(([i, t]) => window.__kairouteReady.setStart(i, t), [i, at]); await settle();
+        const ids = await p.evaluate(i => window.__kairouteReady.ids(i), i), w = await p.evaluate(i => window.__kairouteReady.win(i), i), f = await p.evaluate(i => window.__kairouteReady.full(i), i);
+        const m = +at.slice(0, 2) * 60 + +at.slice(3);
+        if (!ids.length && w && w.start === m && w.endBy - w.start >= 60 && !w.straight && f && !/^no plan|^error/.test(f)) { empty = i; break; }
+        await p.evaluate(([i, t]) => window.__kairouteReady.setStart(i, t), [i, was]); await settle(); } if (empty != null) break; }
+      t(empty != null, 'no land day of the sample trip could be made a day with no stops (a late start): the empty-lock part tests nothing');
+      log('empty day ' + (empty == null ? 'none' : empty + 1)); }
+    const days = (await all()).filter(([i, f]) => (/ > |^\d/.test(f) || i === empty) && !/^no plan/.test(f)).map(([i]) => i);
     t(days.length >= 5, `the sample trip has days with a plan to lock (found ${days.length})`);
     // TAP: every day, one after another, with a real tap on the heart.
     for (const i of days) {
@@ -82,6 +100,11 @@ async function scenario(browser, url, size, opts = {}) {
     // (Dec 17: with the main sight first (R-51) the first day no longer took one, the second did).
     let control = null; if (!opts.quick) for (const i of locked) { control = await p.evaluate(i => window.__kairouteReady.without(i), i); if (/Heart Test Must-See/.test(control)) break; }
     if (!opts.quick) t(control == null || /Heart Test Must-See/.test(control), 'the new must-sees reached no plan even with a day unlocked: the drift part tests nothing');
+    // The day locked empty: the new data is real input for it (with its heart off for a moment, it plans a stop), so the part
+    // above proves its lock held. (Which new sight it takes is the stay's sharing of sights between its days: Dec 17 it took
+    // the must-see beside another Madrid day's first stop, not the open one beside its own start.)
+    if (!opts.quick && empty != null) { const w = (await p.evaluate(i => window.__kairouteReady.without(i), empty)).split(' | ')[(await p.evaluate(() => window.__kairouteReady.days())).indexOf(empty)] || ''; await settle();
+      t(w.split(' > ').some(x => x && !/^[A-Z][a-z]+: /.test(x)), `day ${empty + 1}: with its heart off, the day locked with no stops still planned no stop ("${w.slice(0, 120)}"): the empty-lock part tests nothing`); }
     log('old');
     // OLD: a heart saved by an older build (the stops' ids only) whose plan has drifted since holds its stops.
     const old = locked[0];
@@ -90,7 +113,7 @@ async function scenario(browser, url, size, opts = {}) {
       t(r.ids.join() === o.join() && r.st === 'ok', `day ${old + 1}: a heart saved by an older build didn't hold its stops (${o.join(', ')} -> ${r.ids.join(', ')}, heart ${r.st})`); }
     log('time');
     // TIME: the traveler changes the day's start: the day is planned for the new time and the screen says why.
-    const land = locked.find(i => i !== old); // (not the day given an older build's heart above: that one kept no times)
+    const land = locked.find(i => i !== old && i !== empty); // (not the day given an older build's heart above: that one kept no times; nor the empty day)
     await p.evaluate(i => window.__kairouteReady.setStart(i, '11:30'), land); await go(land);
     const note = await p.locator('.readychg').first().innerText({ timeout: 5000 }).catch(() => '');
     t(/because the day now starts at/i.test(note), `day ${land + 1}: the day's start changed on a locked day and the note doesn't say so (note: "${note.slice(0, 160)}")`);
@@ -113,10 +136,11 @@ const PLANTS = [
   ['a locked day not held when new data comes', [['if (!drift.length) break; drift.forEach(i => held.add(i)); out = run();', 'break;']]],
   ['a locked day takes new sights', [['const fitPool = d.pinned ? pool.filter(s => d.only.map(String).includes(String(s.id))) : pool;', 'const fitPool = pool;'], ['only: p.picks.slice(), order:', 'only: null, order:']]],
   // Dec 4 gate: a day locked with no stops (an arrival day) was never sent as locked, so new guide data gave it a chapel.
-  // ('no routes': these two run on the app with the measured routes emptied (R-50 ROUTEPACK), where the sample trip's
-  // Madrid sight left over from a held day falls on the empty day 20; with the measured routes nothing does, Dec 9.)
-  ['a day locked empty is not held', [['  return { picks: picks.slice(), order:', '  if (!picks.length) return null; return { picks: picks.slice(), order:']], true, 'no routes'],
-  ['the planner reads a lock with no stops as no lock', [['const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;', 'const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;'], ['lockOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;', 'lockOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;']], true, 'no routes'],
+  // (These two ran on the app with the measured routes emptied until Dec 17, where a Madrid sight left over from a held day
+  // fell on the empty day 20; once that day planned stops (R-56) they went unseen. They now run on the app as it is, on
+  // the day the check makes empty (EMPTY above).)
+  ['a day locked empty is not held', [['  return { picks: picks.slice(), order:', '  if (!picks.length) return null; return { picks: picks.slice(), order:']], true],
+  ['the planner reads a lock with no stops as no lock', [['const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;', 'const pinOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;'], ['lockOf = d => d && d.locked && Array.isArray(d.locked.picks) ? d.locked : null;', 'lockOf = d => d && d.locked && Array.isArray(d.locked.picks) && d.locked.picks.length ? d.locked : null;']], true],
   ['a time change not said', [['function lockWhyNow(d, city) {', 'function lockWhyNow(d, city) { return "";']]],
 ];
 (async () => {

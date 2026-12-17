@@ -125,8 +125,12 @@ if (typeof window !== "undefined") window.__kairouteReady = { state: i => readyS
     return pl.items.filter(x => x.type === "stop" || x.type === "meal" || x.type === "evening").map(x => fmt(x.time) + " " + (x.type === "stop" ? "" : (x.meal && x.meal.label || x.type) + ": ") + (x.place && x.place.name) + " " + (x.type === "stop" ? x.place.minutes : x.meal ? x.meal.len : "") + "m").join(" > ") + " || " + ((pl.engine2 && pl.engine2.explain) || []).join(" / "); },
   // R-43 checks (tools/ui/heart-check.cjs): new guide data on the locked days' places, a heart as an older build saved it,
   // the traveler's change of a day's start, and every day's plan with one day's heart off for a moment.
-  drift: ix => { const done = new Set(); ix.forEach((i, k) => { const d = trip.days[i], c = cityFor(d); if (!c) return; const pl = buildPlan(d); if (!pl || pl.error || !pl.stops.length) return;
-      const f = pl.stops[0].place; c.sites.unshift(Object.assign({}, f, { id: "heart-test-mustsee-" + k, name: "Heart Test Must-See " + (k + 1), mustSee: true, minutes: 20, quick: false, lat: +f.lat + 0.0005, lng: +f.lng + 0.0005, oh: null, hours: null, closed: null, alias: [] }));
+  // A day locked with no stops (the Dec 4 class) gets an open place beside where it starts, which it would take at any hour
+  // if its lock were not held.
+  drift: ix => { const done = new Set(); ix.forEach((i, k) => { const d = trip.days[i], c = cityFor(d); if (!c) return; const pl = buildPlan(d); if (!pl || pl.error) return;
+      if (!pl.stops.length) { const w = dayWindowSafe(d, c), O = w && w.head && w.head[w.head.length - 1], t = allSites(c).find(s => s && !s.far && !s.classic && s.town == null && !s.acrossWater && KEngine.fin(s.lat));
+        if (O && KEngine.fin(O.lat) && t) c.sites.unshift(Object.assign({}, t, { id: "heart-test-mustsee-" + k, name: "Heart Test Must-See Square " + (k + 1), category: "square", kind: "", mustSee: true, minutes: 20, quick: false, indoor: false, lat: +O.lat + 0.0005, lng: +O.lng + 0.0005, oh: null, hours: null, closed: null, alias: [], onWalk: undefined, guide: undefined, srcOnly: false, posDoubt: false, roadGap: 0, show: null, travel: undefined, access: undefined, tickets: undefined, howToSee: undefined })); }
+      else { const f = pl.stops[0].place; c.sites.unshift(Object.assign({}, f, { id: "heart-test-mustsee-" + k, name: "Heart Test Must-See " + (k + 1), mustSee: true, minutes: 20, quick: false, lat: +f.lat + 0.0005, lng: +f.lng + 0.0005, oh: null, hours: null, closed: null, alias: [] })); }
       const r0 = (c.restaurants || []).find(r => r && !r.generic && KEngine.fin(r.lat)); if (r0) pl.stops.forEach((s, n) => c.restaurants.unshift(Object.assign({}, r0, { name: "Heart Test Taverna " + (k + 1) + "-" + (n + 1), lat: +s.place.lat + 0.0002, lng: +s.place.lng + 0.0002 })));
       if (!done.has(c)) { done.add(c); (c.restaurants || []).forEach(r => { r.top = !r.top; r.recommended = !r.recommended; }); } });
     dataGen++; planGen++; render(); },
@@ -135,7 +139,9 @@ if (typeof window !== "undefined") window.__kairouteReady = { state: i => readyS
     const c = cityFor(d), f = pl.stops[0].place; c.sites.unshift(Object.assign({}, f, { id: "heart-test-old", name: "Heart Test Old Must-See", mustSee: true, minutes: 20, quick: false, lat: +f.lat - 0.0005, lng: +f.lng - 0.0005, oh: null, hours: null, closed: null, alias: [] }));
     dataGen++; planGen++; render(); return ids.map(String); },
   ids: i => { const pl = buildPlan(trip.days[i]); return pl && !pl.error ? pl.stops.map(s => String(s.place.id)) : []; },
-  setStart: (i, t) => { trip.days[i].startTime = t; save(); dataGen++; render(); },
+  // The day's own times as the planner reads them (minutes after midnight): the heart check makes a day with no stops.
+  win: i => { const d = trip.days[i], c = d && cityFor(d), w = c && dayWindowSafe(d, c); return w && !w.error ? { start: w.start, endBy: w.endBy, straight: !!w.straight } : null; },
+  setStart: (i, t) => { const was = trip.days[i].startTime; trip.days[i].startTime = t; save(); dataGen++; render(); return was; },
   // Only a look (trying: R-28, E97): with the heart off, the day would otherwise be ticked from the plan made meanwhile,
   // and keep those ticks once its heart is back (Dec 17: the heart check's next part then saw a changed day).
   without: i => { const d = trip.days[i], keep = d.ready; delete d.ready; dataGen++; let s = ""; try { s = trying(() => readyDays().map(x => window.__kairouteReady.shape(trip.days.indexOf(x))).join(" | ")); } finally { d.ready = keep; dataGen++; } render(); return s; },
