@@ -157,7 +157,7 @@ jobs:
       - name: The text kept for a ride answer is the answer's own, kept plans read every ride again, and a changed timetable is planned again (R-25; every saved trip, 5 planted engine copies caught)
         if: always()
         run: node tools/beta2/answer-text-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: The right hour (R-51): a day's main sight is not left behind other stops for nothing, and a day turned for it pays nothing (8 planted engine copies caught)
+      - name: The right hour (R-51), a day's main sight is not left behind other stops for nothing, and a day turned for it pays nothing (8 planted engine copies caught)
         if: always()
         run: node tools/beta2/right-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
