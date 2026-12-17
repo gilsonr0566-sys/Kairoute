@@ -148,7 +148,7 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17)
+    timeout-minutes: 50  # 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -169,6 +169,9 @@ jobs:
       - name: A stay's days share its sights by the hours of each day, and a short day gets the part of town at its door (R-56, E114, 2 planted engine copies caught)
         if: always()
         run: node tools/beta2/stay-split-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: One place is one place, a stop at a place to eat is never a meal or the suggested dinner on another day (R-16, E115, 3 planted engine copies caught)
+        if: always()
+        run: node tools/beta2/same-place-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

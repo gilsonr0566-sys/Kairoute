@@ -358,6 +358,12 @@
     // A locked day's stops are its own (R-43), set only now: the stay's areas above are shared out from the picks as they
     // were before the lock, so locking one day moves no area onto or off another. No other day takes them or its places to eat.
     pins.forEach((p, i) => { if (!p) return; p.picks.forEach(id => ledger.claimSight(id, i, "locked")); Object.values(p.meals || {}).forEach(ns => (ns || []).forEach(n => ledger.claimEat(E.eatKey(n), i, "locked"))); });
+    // A sight the traveler picked for a day that is also a place to eat (the same name within 200 m: a chocolate shop a
+    // guide lists) is that day's place: no other day eats there or is sent there for dinner (R-16, E115).
+    days.forEach((d, i) => { const city = guides[d.city]; if (!city || !wins[i] || wins[i].error || !sel[i].length) return;
+      const keys = new Set(sel[i].map(id => findSite(city, id)).filter(s => s && E.fin(s.lat) && E.fin(s.lng)).map(s => E.eatKey(s.name)));
+      (city.restaurants || []).forEach(r => { const k = E.eatKey(r.name); if (!keys.has(k) || !E.fin(r.lat) || !E.fin(r.lng)) return;
+        if (sel[i].some(id => { const s = findSite(city, id); return s && E.eatKey(s.name) === k && E.fin(s.lat) && E.hav(r, s) <= 0.2; })) ledger.claimEat(k, i, "picked"); }); });
     // Plan one day. again: the day's stops from the first pass, now free to fill from any sight still unused.
     const planDay = (i, again) => {
       const d = pinned[i];
@@ -397,10 +403,15 @@
       const dayEats = (city.restaurants || []).concat(townLunch).filter(r => !E.genericEat(r.name)).sort((a, b) => E.eatKey(a.name).localeCompare(E.eatKey(b.name)));
       const ctx = { single: (byCity.get(d.city) || [i]).length === 1, tr, ledger, dayIdx: i, siteDay, eats: dayEats, eatFacts: E.eatFactsFor(d, dayEats), mealPrefs: E.mealInput(d) };
       if (d.pinned && d.locked.meals) { ctx.eatHeld = {}; for (const m of ["Lunch", "Dinner"]) ctx.eatHeld[m] = new Set((d.locked.meals[m] || []).map(n => E.eatKey(n))); }
+      // One place is one place (R-16, E115): a sight that is also one of the places to eat (the same name within 200 m: a
+      // chocolate shop or a market a guide lists as a sight) is that place to eat while it is a stop, so no other day
+      // eats there or is sent there for dinner; and a day adds it on its own only when no other day eats there.
+      const eatAt = new Map(); { const byKey = new Map(); dayEats.forEach(r => { if (!E.fin(r.lat) || !E.fin(r.lng)) return; const k = E.eatKey(r.name); if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(r); });
+        ranked.forEach(s => { const k = E.eatKey(s.name), rs = byKey.get(k); if (rs && E.fin(s.lat) && E.fin(s.lng) && rs.some(r => E.hav(r, s) <= 0.2)) eatAt.set(String(s.id), k); }); }
       // May this day add a sight on its own? Not one used on another day, picked for another day, or in another
       // day's area, unless that day is already planned and left it over.
       const doneDay = j => j == null || j === i || out[j] != null;
-      ctx.mayAdd = id => ledger.sightFree(id, i) && doneDay(wishDay.get(String(id))) && doneDay(areaDay.get(d.city + "|" + id));
+      ctx.mayAdd = id => ledger.sightFree(id, i) && (!eatAt.has(String(id)) || ledger.eatFree(eatAt.get(String(id)), i)) && doneDay(wishDay.get(String(id))) && doneDay(areaDay.get(d.city + "|" + id));
       const picked = new Set(sel[i].map(String));
       const groups = E.makeGroups(ranked), folded = s => groups.groupOf.get(String(s.id)) != null && !E.ownStop(s, picked);
       // An area walk whose sights with their own tour are stops of their own: the walk keeps only the time between them
@@ -577,7 +588,7 @@
         explain.push((d.wantsOnly ? "Not planned today: " : "") + x.name + " " + (x.needs && x.why === "didn't fit in the time" ? x.needs : x.why) + (w.length ? ". To fit it in: " + E.listWords(w.map(o => o.say), "or") : "") + "."); });
       fit.kept.forEach(s => { if (s.trimmed && !(again && again.kept.some(k => k.trimmed && String(k.id) === String(s.id)))) explain.push("A shorter visit to " + s.name + " (" + dur(s.minutes) + " instead of " + dur(s.trimmed) + ") so the rest of the day fits."); });
       const last = fit.seq.length ? fit.seq[fit.seq.length - 1] : win.head[0];
-      const dinner = E.dinnerAfter(win, win.tail.length ? win.tail[win.tail.length - 1] : last, fit.r.end, ctx, new Set(fit.seq.filter(s => s.eatKey).map(s => s.eatKey)));
+      const dinner = E.dinnerAfter(win, win.tail.length ? win.tail[win.tail.length - 1] : last, fit.r.end, ctx, new Set(fit.seq.filter(s => s.eatKey).map(s => s.eatKey).concat(fit.kept.filter(s => eatAt.has(String(s.id))).map(s => eatAt.get(String(s.id)))))); // (never dinner where the day already stopped: R-16)
       // Out of town: the town itself (a sight inside it names its town), and what its travel guide lists to eat and drink,
       // tastings and local specialties first.
       const outStop = fit.kept.find(k => k.far), townNear = s => (city.farther || []).filter(t => t !== s && !t.town && E.townEats(t).length && E.fin(t.lat) && E.fin(s.lat) && E.hav(t, s) <= 3).sort((x, y) => E.hav(x, s) - E.hav(y, s) || E.byId(x, y))[0];
@@ -685,7 +696,8 @@
       const sightIds = [];
       const byIdHere = new Map(ranked.map(s => [String(s.id), s]));
       fit.kept.forEach(s => { sightIds.push(String(s.id)); (s.folded || []).forEach(x => sightIds.push(String(x.id))); (groups.members.get(String(s.id)) || []).filter(m => !E.ownStop(byIdHere.get(String(m)), picked)).forEach(m => sightIds.push(String(m))); });
-      const eatIds = fit.seq.filter(s => s.eatKey).map(s => s.eatKey).concat(dinner ? [dinner.eatKey] : []);
+      const eatIds = fit.seq.filter(s => s.eatKey).map(s => s.eatKey).concat(dinner ? [dinner.eatKey] : []).concat(fit.kept.filter(s => eatAt.has(String(s.id))).map(s => eatAt.get(String(s.id))));
+      plan.items.forEach(x => { if (x.t === "stop" && eatAt.has(String(x.id))) x.eatPlace = true; }); // (a day planned alone holds it too: zz-engine2.js)
       sightIds.forEach(id => ledger.claimSight(id, i)); eatIds.forEach(k => ledger.claimEat(k, i));
       // Unknown opening hours are never read as open (Nov 19 review), by the one rule above: every planned stop that needs hours
       // and has none known for the date is marked, and the plan says to check.

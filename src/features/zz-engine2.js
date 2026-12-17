@@ -126,7 +126,8 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     // another). Held for the later day too, a day tried with other sights could not eat where the trip's plan would have
     // it eat, and the quick way dropped a sight the full plan fits (Dec 15, the sample trip: the Byzantine Museum in
     // place of the cathedral on the arrival day, lunch beside it at a place a later day had).
-    const eatsOf = j => (((shownMemo.plans[j] || {}).items) || []).filter(x => (x.t === "meal" || x.t === "evening") && x.name && !x.packed && !x.onBoard).map(x => x.name);
+    // (a stop that is also a place to eat is held as one: R-16, E115)
+    const eatsOf = j => (((shownMemo.plans[j] || {}).items) || []).filter(x => (x.t === "meal" || x.t === "evening" || (x.t === "stop" && x.eatPlace)) && x.name && !x.packed && !x.onBoard).map(x => x.name);
     const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;
     const held = own ? trip.days.map((o, j) => j >= ai ? [] : eatsOf(j).filter(n => !own.has(n))) : null;
     const k = keyNow() + "|alone:" + ai + (held ? "|" + strHash(JSON.stringify(held)) : ""), m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }

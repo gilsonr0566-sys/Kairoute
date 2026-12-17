@@ -366,7 +366,7 @@ day 21 2027-07-19 land madrid | 09:00 to 16:16
   14:40 stop: Reina Sofía Museum (Guernica) 75 min
   walk 21 min
   16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
   suggested: National Museum of Anthropology; National Museum of Natural Sciences; Nuevos Ministerios; Plaza de Castilla; Cuatro Torres Business Area; Arco de la Victoria
   says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Torres de Colón on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -758,7 +758,7 @@ day 21 2027-07-19 land madrid | 09:00 to 16:16
   14:40 stop: Reina Sofía Museum (Guernica) 75 min
   walk 21 min
   16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
   suggested: National Museum of Anthropology; National Museum of Natural Sciences; Nuevos Ministerios; Plaza de Castilla; Cuatro Torres Business Area; Arco de la Victoria
   says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Torres de Colón on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -1145,7 +1145,7 @@ day 21 2027-07-19 land madrid | 09:00 to 16:16
   14:40 stop: Reina Sofía Museum (Guernica) 75 min
   walk 21 min
   16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
   suggested: National Museum of Anthropology; National Museum of Natural Sciences; Nuevos Ministerios; Plaza de Castilla; Cuatro Torres Business Area; Arco de la Victoria
   says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Torres de Colón on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -1532,7 +1532,7 @@ day 21 2027-07-19 land madrid | 09:00 to 16:16
   14:40 stop: Reina Sofía Museum (Guernica) 75 min
   walk 21 min
   16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
   suggested: National Museum of Anthropology; National Museum of Natural Sciences; Nuevos Ministerios; Plaza de Castilla; Cuatro Torres Business Area; Arco de la Victoria
   says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Torres de Colón on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -2929,7 +2929,7 @@ day 21 2027-07-19 land madrid | 09:00 to 16:16
   14:40 stop: Reina Sofía Museum (Guernica) 75 min
   walk 21 min
   16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
   suggested: National Museum of Anthropology; National Museum of Natural Sciences; Nuevos Ministerios; Plaza de Castilla; Cuatro Torres Business Area; Arco de la Victoria
   says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Torres de Colón on this date: planned between 9:00 am and 5:00 pm. Check before you go.
@@ -3031,7 +3031,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd079-hop a9a0db6349
 #odd odd080-stay 78f10cb516 187d0780c5
 #odd odd081-cruise 2bfe013c0d e0ca3f98c9 0f3ce5cb71 41dc791265 1bb9181519 a2fb736111
-#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 977d4b7295 3a80e24a00 ae900048b0 0b3ce7aea3
+#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 977d4b7295 3a80e24a00 327c85c7dc 0b3ce7aea3
 #odd odd083-hop 2b02e0f441
 #odd odd084-stay 8c8bc328c0 87c8f557a2 594c1b2f4c 77c90d35d3
 #odd odd085-cruise 468e52af4a 60845dddee dbadc71147 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
@@ -3043,11 +3043,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd091-hop ff3b5109fe
 #odd odd092-stay 01545820ed 8141bc55d6
 #odd odd093-cruise 940c3fbf47 bb2d33a930 ca580fd35d 891132a63a 193bddd51c dd2d67d2a4 3ef2ffdce5 285ed1741b
-#odd odd094-multicity aa828df735 501b66ca03 0f5b6d2f76 03d1e8c73a cdd26d0f65 f67ae6c275 fb17c64871
+#odd odd094-multicity aa828df735 501b66ca03 0f5b6d2f76 03d1e8c73a 6b69a55aae f67ae6c275 ea88af0b2a
 #odd odd095-hop 9c267b8907
 #odd odd096-stay e68980efbb 7e5f3b0453 21f8ffd173
 #odd odd097-cruise 5a5ef450e4 e36197a9b2 1b5763e758 46da14c1b6 4261f28ca7 1fbc223df3 f37019ae8c
-#odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd 7d8d9f98b6 f1f8f9b3f7 d6ae37b2a6
+#odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd bdcfbddca1 01f78921ab d6ae37b2a6
 #odd odd099-hop 33a8d870d8
 #odd odd100-stay 51a70485a1 dec32ff285 1337b626ed
 #odd odd101-cruise a048a99bc4 e76e144bcd 663a9b86a9 faa7c59296 52e5206205 6beb5b9b20 37de23cb3d
@@ -3115,7 +3115,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd163-hop 701315d55f
 #odd odd164-stay 3f83597304 bcbb88de52 f55fc19f0e
 #odd odd165-cruise d606618204 ff9c68f438 6238304055 8dd78a38be 3483a68ba2 13ee5f9b23 aedeb6c9f4
-#odd odd166-multicity 0db1d46de6 0970b50469 fbd8e0959a 49d6084852 78edd5b2b7 0861cd1494 e58142bffa 698ac82509 11975a0c0a 8c354fc1f4 051cb5e514
+#odd odd166-multicity 0db1d46de6 0970b50469 fbd8e0959a 49d6084852 78edd5b2b7 0861cd1494 e58142bffa 698ac82509 11975a0c0a f39863ae9a 051cb5e514
 #odd odd167-hop 3e49172b1d
 #odd odd168-stay d3fc7bed82 877a182e9c 67f690059e a967d2a94f 3ea0abfeb7
 #odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 3bee33f7a1 75b698552c ef8df1a367 3f9a0a9301
@@ -3123,7 +3123,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd171-hop 420378d7c5
 #odd odd172-stay 21bdd95fc9 dc02e72410 47f9f94d2c f5d3bbf8d4
 #odd odd173-cruise 72986d35d4 153dfe0e82 fdb02cf9ca 2fba3ff5f8 c5b8ddcbe5 d01286feef e9ce915cfa 53a4cbff3c
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 1c9681c73f 9957216cc4 5ef285979c f13030e1fd e191c02882
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 1c9681c73f bce9923aca 73ee3a99f1 9a97ecacb4 e191c02882
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay 814c42a0c3 92274f61fb
 #odd odd177-cruise 2759ffb807 31727ae466 1b5763e758 52c629fe54 a09e2b7c80 a78d08656a 58b7928be9 1d07866858
@@ -3135,7 +3135,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd183-hop 8d80fba79d
 #odd odd184-stay 055b175d8d d27013f306
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
-#odd odd186-multicity 82de85c354 c31dce9fd2 6331d8c1ff c26de37565 fba39616ee 010100556a 7088fa41a6 def2896920 b52b3ed86d f6e479efd2 f4af6e5cb9
+#odd odd186-multicity 82de85c354 c31dce9fd2 6331d8c1ff c26de37565 fba39616ee 010100556a 7088fa41a6 def2896920 b52b3ed86d 511794f783 f4af6e5cb9
 #odd odd187-hop d0e58fe2b7
 #odd odd188-stay 017104779b 26a734d5db c91cc61b69 39ce1c5245
 #odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 db43ae6f61 03d4314570 0b352ab47b 2530950d3e 6b24078b00 1cd558e5c8
@@ -3177,7 +3177,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd225-cruise 93f2bc43de 072d8a9e66 f7caa60d9f 4217144cb9 fa3db673db d01286feef dfc8800aad
 #odd odd226-multicity b2b9ec2eeb 6d358bc889 3f689599f1 0f7ae9e598 c820abb432 a77e28f071 aa937361d6 22f78ade23 ee16aab0b5
 #odd odd227-hop 7bdeb54b41
-#odd odd228-stay 994b08dbb9 b38c9efebd 2a696c2b61
+#odd odd228-stay 994b08dbb9 84317e90eb 9c31a2eb50
 #odd odd229-cruise eb3ceb789b 22184c69dd 10bad6f7ac 4217144cb9 8a1f60efc0 1a37f8b0a6
 #odd odd230-multicity 7588f1ccda 16ffc4a4f9 dbae3821e2 db75c02f4a
 #odd odd231-hop 7e6ea597b3
@@ -3199,9 +3199,9 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd247-hop 02cfee6300
 #odd odd248-stay 7f0b4195c4 a4ba5f211f 4d9c0b21a1 a1b616dac3 4f211c26d6
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 6ebb276e48 2e9a233cb1
-#odd odd250-multicity c3d981dafb 0e67ad8a25 42b2e2aa4d 10e7c46aa8 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
+#odd odd250-multicity c3d981dafb 21ea86a091 42b2e2aa4d 10e7c46aa8 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
 #odd odd251-hop 70a55843d7
-#odd odd252-stay 3dcb3f1582 523928d0ca 0124cfadb8 4887d489a5 012e4d731d
+#odd odd252-stay 40233b34d2 3315a1e17a e5d248a34f 4887d489a5 012e4d731d
 #odd odd253-cruise a983fe2af7 2b454e3925 3a3af725f8 4217144cb9 b5083886ce 0f576bd88a 0a1182cb79
 #odd odd254-multicity d4d0712bb6 b5944602f3 10c0b9c9a1 79525b15a5 96ace410e1 0062c40cb4
 #odd odd255-hop dd660b9c2f
@@ -3237,7 +3237,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:46 | leave by --:--
 #odd odd285-cruise e7e3f9ed7c 3499243db6 719762b995 e584986012 c5b8ddcbe5 9285ed9947 d88f6b08a4
 #odd odd286-multicity a6a24743e6 029e8bf34b 761667263f 446d768311 05bfc8b20e 3a7045b3fe 7d83f8fa13 9e3d6d235a
 #odd odd287-hop e483da572d
-#odd odd288-stay f7486bf00c f3f346c85c 6e00e8fea1
+#odd odd288-stay f7486bf00c f3f346c85c f412a0f250
 #odd odd289-cruise 515a3a64b8 d56c286bcf 10bad6f7ac f2183d1f0c aa2c210584 a64e7024f9 902fd01812
 #odd odd290-multicity 1e1e98fa22 b0cb25a232 c05f55d7d1 0b1eab50e0 4f101deeeb 132842b5db
 #odd odd291-hop 0972a8d938

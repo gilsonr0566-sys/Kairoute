@@ -71,7 +71,7 @@ const taken = (b, i, p) => { const c = JSON.parse(JSON.stringify(b)), d = c.days
 // The day planned alone, as the quick checks of Choose sights plan it (zz-engine2.js alonePlans): the places to eat of the
 // days before it held (the trip is planned in date order: the days after it have claimed nothing when it is planned),
 // never a place the day eats at itself.
-const eatsOf = p => (((p || {}).items) || []).filter(x => (x.t === 'meal' || x.t === 'evening') && x.name && !x.packed && !x.onBoard).map(x => x.name);
+const eatsOf = p => (((p || {}).items) || []).filter(x => (x.t === 'meal' || x.t === 'evening' || (x.t === 'stop' && x.eatPlace)) && x.name && !x.packed && !x.onBoard).map(x => x.name);
 const alone = (b, i, P) => { const c = JSON.parse(JSON.stringify(b)), own = new Set(eatsOf(P[i])); c.days = c.days.map((d, j) => j === i ? Object.assign({}, d, { alone: true })
   : j > i ? d : Object.assign({}, d, { heldEats: eatsOf(P[j]).filter(n => !own.has(n)) })); return c; };
 // Every difference on the trips given: [{ key, kind, say }]. only: [[trip, day]] to look at just those days.
