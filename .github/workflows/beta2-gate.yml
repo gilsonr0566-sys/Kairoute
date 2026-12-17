@@ -110,6 +110,9 @@ jobs:
         run: node tools/truth/lock-check.cjs tools/beta2/snapshots 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A place its guide says is open at any hour is never said to have unknown hours, on every Day plan of the example trip (6 planted bugs caught; R-14, E113)
+        if: always()
+        run: node tools/beta2/any-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/reason-numbers-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A day with nothing planned says only what is true, and its free time ends when the traveler must set off (3 planted bugs caught; R-18, R-47, E112)

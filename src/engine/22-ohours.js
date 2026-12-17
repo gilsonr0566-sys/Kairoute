@@ -294,6 +294,9 @@
   // The ONE reading of a place's hours for a date, from every field it has: the map's opening_hours (exact syntax) or
   // written hours, then its closed-days note. ctx: { holiday, prevHoliday, lat, lng, offset }.
   // Answer: { known, closed, spans, last, src, why, seasonChange, allDay }.
+  // Written words for "open at every hour" (an open place's guide): any time, open all the time, open at all hours. A
+  // remark after them may not hold a time or a closing: "Any time, gates close at 8 pm" is read as written hours.
+  E.anyHour = h => { const m = /^\s*(any ?time|open all the time|open at all hours)\s*(?:[;,.(]\s*(.*))?$/i.exec(String(h || "")); return !!m && !/\d|clos|shut|gate|lock|until|\btill\b|sunset|dusk|dark/i.test(m[2] || ""); };
   E.isOsmHours = h => /^\s*(24\/7|((\d{4}|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|week|easter)\b[^;]*?\s)?\(?(\d\d:\d\d|sunrise|sunset|dawn|dusk|off|closed)\b)/.test(String(h || "")) && !/\b(am|pm|daily|closed (?:on )?(?:mon|tue|wed|thu|fri|sat|sun)|to|until|and)\b|[–—]/i.test(String(h || ""));
   // ---------- hours checked against the place's own website (part 1c's list) ----------
   // The checked entry for a place: the same name (or one of its other names) in the same town, or the same spot on the
@@ -353,6 +356,11 @@
     const chk = ctx.checked !== false && E.checkedHoursFor(place, ctx.city);
     if (chk) { const r = E.readCheckedHours(chk, iso, ctx); if (r.known || !r.syntax) return r; }
     const h = String((place && place.hours) || "").trim(), cl = String((place && place.closed) || "").trim();
+    // Hours a guide writes in words as "any time" (a village, an old town's lanes, a harbor) are open at every hour: the
+    // guide's own words, never a condition to check (R-14, E113, Dec 17 2026: read as one, two villages, a row of
+    // windmills and a harbor were planned 9:00 am-5:00 pm as "hours not confirmed, check before you go"). Words only:
+    // the map's "24/7" keeps the placeholder rule below. Day rules (holidays, prayer times) still apply after.
+    if (E.anyHour(h) && !E.isOsmHours(h) && !cl) return { known: true, allDay: true, spans: [[0, 1440]], src: "guide", why: "" };
     // "00:00-00:00", "00:00-24:00" or "24/7" on the map is often a placeholder (an open ground, or a mapper's guess):
     // read as open all day only for places that have no gate.
     if (/^(24\/7|(Mo-Su\s*)?00:00-(00|24):00|open 24 hours|24 ?h(ou)?rs?|always open)$/i.test(h)) return { known: !!ctx.openAir, allDay: true, spans: [[0, 1440]], src: "OpenStreetMap", why: ctx.openAir ? "" : "the map says open round the clock, which for a place with a door is usually a placeholder" };

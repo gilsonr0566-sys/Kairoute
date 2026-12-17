@@ -13,8 +13,12 @@
 // ======================================================================================================
 
 // ---------- 1. Opening hours ----------
+// Open air: its kind or name says an open place (a square, a park, a street, a harbor...) and nothing in it says a door.
+// A lighthouse is not a house (R-14, E113, Dec 17 2026: a harbor "and lighthouse" was read as a place with a door and
+// unknown hours, "planned 9:00 am-5:00 pm, check before you go", while its guide says "Any time").
 const OPEN_AIR_RE = /square|plaza|piazza|park|garden|hill|neighbo|street|promenade|old town|quarter|district|beach|viewpoint|harbou?r|waterfront|bridge|canal|walk|market street|boulevard|avenue|fountain|monument|statue/i;
-const isOpenAir = s => !!s && OPEN_AIR_RE.test((s.category || "") + " " + (s.name || "")) && !/museum|gallery|palace|castle|castel|chateau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb/i.test((s.category || "") + " " + (s.name || ""));
+const DOOR_RE = /museum|gallery|palace|castle|castel|chateau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb/i;
+const isOpenAir = s => { if (!s) return false; const t = (s.category || "") + " " + (s.name || ""); return OPEN_AIR_RE.test(t) && !DOOR_RE.test(t.replace(/lighthouses?/gi, " ")); };
 // ONE reading of hours (Nov 22 2026, "make opening hours and closed days reliable"): the engine's reader (part 2b:
 // the map's hours, written hours, closed-days notes, seasons, sunset) and its calendar rules (part 2c: public
 // holidays, the Sabbath, prayer times, Sunday services), with the place's own country, holidays and clock. The list,
