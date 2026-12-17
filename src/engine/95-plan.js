@@ -336,7 +336,16 @@
           const also = idx.find(i => i !== outing.day && sel[i].some(id => { const s = allById.get(String(id)); return s && s.far && wishDay.get(String(id)) === i; }));
           if (also != null) dayTripAlso.set(outing.day, also); }
       }
-      const split = E.splitAreas(stay.filter(x => !outing || x.i !== outing.day), sights);
+      // R-56: a day's area holds sights it can see in its own time: open then (its hours that date, or the hours assumed
+      // for a place with a door when none are known), and not shut that day; an open place any time the day has room.
+      const canSee = (i, s) => { const w = wins[i], from = w.sightFrom || w.start, to = E.fin(w.sightTo) ? w.sightTo : w.endBy, need = s.minutes || 30;
+        if (!E.fin(from) || !E.fin(to)) return true; if (!E.needsHours(s)) return to - from >= need;
+        const f = (days[i].sites || {})[s.id]; if (f && f.closed) return false;
+        const known = !!(f && !f.allDay && f.oh && f.oh.spans && f.oh.spans.length), last = known && E.fin(f.oh.last) ? f.oh.last : null;
+        const spans = f && f.allDay ? [[0, 1440]] : known ? f.oh.spans : [[f && f.hours && f.hours.sundayAfternoon ? 13 * 60 : E.ASSUME_OPEN, E.ASSUME_CLOSE]];
+        // (entered by its last entry when one is listed, as every stop is: E.hoursFit)
+        return spans.some(([a, b]) => Math.min(b, last != null && last <= b ? last + need : b, to) - Math.max(a, from) >= need); };
+      const split = E.splitAreas(stay.filter(x => !outing || x.i !== outing.day), sights, canSee, home);
       split.forEach((v, k) => areaDay.set(key + "|" + k, v));
       // A sight with its own tour inside an area goes on the day that area is walked: one walk, not two trips.
       // The area's day is the day it was picked for, or the day its area walk falls on.

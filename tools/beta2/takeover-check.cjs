@@ -29,10 +29,15 @@ const log = s => console.log(s);
 //   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
-  'odd032-stay day 5': 'hole', 'odd044-stay day 2': 'hole', 'odd084-stay day 4': 'hole',
-  'odd132-stay day 3': 'hole', 'odd202-multicity day 3': 'hole', 'odd286-multicity day 3': 'hole',
-  'odd148-stay day 2': 'order', 'odd196-stay day 3': 'order',
+  'odd044-stay day 2': 'hole', 'odd126-multicity day 4': 'hole', 'odd146-multicity day 4': 'hole', 'odd196-stay day 3': 'hole',
+  'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order',
 };
+// (Dec 17, R-56, a stay's areas shared out by the hours of each day: 8 listed days became 6. odd032 day 5, odd084 day 4,
+// odd202 day 3 and odd286 day 3 no longer differ; odd126 day 4 and odd146 day 4 now differ by a hole, an earlier day of
+// the stay taking one or two more stops when the later day is the traveler's; odd196 day 3 differs by a hole where it
+// differed by the order, and odd132 day 3 by lunch at another place as well as by its hole. A day listed with two
+// kinds (hole+order) must still show both. The areas themselves
+// are worked out with nothing picked, the same whatever is ticked: the planted copy below proves it on the saved trips.)
 // (Dec 15, R-51: odd135-hop day 1 no longer differs. With the day's main sight first the fit shortens the same visits
 // whoever picked them.)
 // (Dec 15: the eight days that ate at another place when planned alone are gone. Alone, a day was kept from the places
@@ -94,9 +99,9 @@ const caseFails = E => run(E, cases(), CASE.map(([n, d]) => [n, d])).out.filter(
   log(`2 EVERY DAY ${s.days} days of ${saved.length} saved trips, each taken over in turn with the sights the app planned: ${st.length ? 'FAIL ' + st.length : 'ok   the day and every other day plan the same'}`); if (st.length) show(st);
   let oddSay = '';
   if (!ONLY) { const odd = oddTrips(); if (!odd) { log('NOT TESTED: the odd trips could not be made'); bad++; }
-    else { const o = run(E, odd), neu = o.out.filter(x => KNOWN[x.key] !== x.kind), gone = N >= 300 ? Object.keys(KNOWN).filter(k => !o.out.some(x => x.key === k)) : [];
+    else { const o = run(E, odd), listed = x => String(KNOWN[x.key] || '').split('+').includes(x.kind), neu = o.out.filter(x => !listed(x)), gone = N >= 300 ? Object.keys(KNOWN).filter(k => KNOWN[k].split('+').some(kind => !o.out.some(x => x.key === k && x.kind === kind))) : [];
       bad += neu.length + gone.length;
-      log(`            ${o.days} days of ${odd.length} odd trips: ${o.out.length - neu.length} differ as listed in this check (${['visit', 'order', 'hole', 'alone'].map(k => o.out.filter(x => x.kind === k && KNOWN[x.key] === k).length + ' ' + k).join(', ')}), ${neu.length ? 'FAIL ' + neu.length + ' not listed' : 'none new'}`);
+      log(`            ${o.days} days of ${odd.length} odd trips: ${o.out.length - neu.length} differ as listed in this check (${['visit', 'order', 'hole', 'alone'].map(k => o.out.filter(x => x.kind === k && listed(x)).length + ' ' + k).join(', ')}), ${neu.length ? 'FAIL ' + neu.length + ' not listed' : 'none new'}`);
       if (neu.length) show(neu); if (gone.length) log(`       FAIL listed but no longer differing (take them off the list in this check): ${gone.join(', ')}`);
       oddSay = `; on the odd trips ${o.out.filter(x => x.kind === 'alone').length} listed days eat elsewhere alone`; } }
   log(`3 ALONE     ${sa.length ? 'FAIL ' + sa.length : 'ok   on the saved trips every day planned alone for the quick checks is the day of the trip\'s plan: stops, lengths, meals and end' + oddSay}`); if (sa.length) show(sa);

@@ -6,8 +6,11 @@
 // after its own day is planned may still be used by a later day. Pure and order-free: ties break by id.
 (function (E) {
   // days: [{ i, free (minutes), wishes: [sights] }]. sights: the place's sights as they are with nothing picked (with
-  // worth, lat, lng, minutes). Returns Map(sight id -> day index).
-  E.splitAreas = (days, sights) => {
+  // worth, lat, lng, minutes). canSee(i, s), when given: day i's own time holds a visit to s in its hours (R-56: an
+  // arrival evening was given only sights shut by then, and planned nothing beside a palace and a museum open till 7
+  // and 8 pm). home: where the stay's days start. Returns Map(sight id -> day index).
+  E.splitAreas = (days, sights, canSee, home) => {
+    const sees = (i, s) => !canSee || canSee(i, s), most = Math.max(...days.map(d => d.free));
     const out = new Map();
     const list = sights.filter(s => E.fin(s.lat) && E.fin(s.lng)).slice().sort((a, b) => (b.worth || 0) - (a.worth || 0) || E.byId(a, b));
     if (days.length < 2 || !list.length) return out;
@@ -23,7 +26,12 @@
     days.slice().sort((a, b) => b.free - a.free || a.i - b.i).forEach(d => {
       const have = [...seeds.values()];
       let best = null, bestD = -1;
-      for (const s of good) { const dist = have.length ? Math.min(...have.map(p => E.hav(p, s))) : 0; if (dist > bestD + 1e-9) { best = s; bestD = dist; } }
+      // A day's seed is a sight it can see in its own time (any good sight when it can see none). A short day (an arrival
+      // evening, a leaving morning: under 0.6 of the stay's longest) has no time for a far corner of town: its seed is the
+      // good sight it can see nearest where the stay starts its days, not yet a seed.
+      const mine = good.filter(s => sees(d.i, s)), from = mine.length ? mine : good;
+      if (home && E.fin(home.lat) && d.free < 0.6 * most) { const near = from.filter(s => !have.some(p => p.lat === s.lat && p.lng === s.lng)).sort((a, b) => E.hav(home, a) - E.hav(home, b) || E.byId(a, b))[0]; if (near) { seeds.set(d.i, { lat: near.lat, lng: near.lng }); return; } }
+      for (const s of from) { const dist = have.length ? Math.min(...have.map(p => E.hav(p, s))) : 0; if (dist > bestD + 1e-9) { best = s; bestD = dist; } }
       seeds.set(d.i, { lat: best.lat, lng: best.lng });
     });
     // Each day's room: its share of all the sights' minutes, plus a little slack, so no day takes everything.
@@ -31,7 +39,8 @@
     for (const s of list) {
       const k = String(s.id), cost = (s.minutes || 30) + 12;
       const order = days.map(d => ({ i: d.i, dist: E.hav(seeds.get(d.i), s) })).sort((a, b) => a.dist - b.dist || a.i - b.i);
-      const day = (order.find(o => room.get(o.i) >= cost) || order[0]).i;
+      // The nearest day that can see it and has room; else the nearest that can see it; else as before.
+      const day = (order.find(o => sees(o.i, s) && room.get(o.i) >= cost) || order.find(o => sees(o.i, s)) || order.find(o => room.get(o.i) >= cost) || order[0]).i;
       out.set(k, day); room.set(day, room.get(day) - cost);
     }
     // Then the traveler's picks, each to its own day: a pick takes no room from the sights around it, so every sight
