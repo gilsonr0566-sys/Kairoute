@@ -11,6 +11,9 @@
   // and is taken only by the traveler's choice), nor one the map's water check hasn't answered for yet (Nov 21 outside
   // check: an island off the old town was picked and planned by taxi before the check came back).
   const wetOrUnknown = s => !!(s.acrossWater || s.waterPending || E.byBoat(s.travelNote) || E.waterOnly(s));
+  // The words for sights the map is still being asked about (waterPending), on a day with a time to be back (E112).
+  const waterWaitWords = names => (names && names.length ? E.listWords(names, "and") + (names.length > 1 ? " aren't" : " isn't") + " planned yet" : "No sight is planned here yet")
+    + ": the map is still being asked which sights here need a boat, and on a day with a time to be back none is picked until it answers. This plan fills in by itself.";
   function autoPicks(pool, win, ctx) {
     const free = pool.filter(s => !s.far && !s.quick && ctx.mayAdd(s.id) && !(win.hard && wetOrUnknown(s)));
     if (!free.length) return [];
@@ -132,7 +135,7 @@
   // "Castel" was on neither): read from the sight's tags, which the app sets once per sight. Anything not open-air needs
   // hours; a trip out of town is its own place.
   E.needsHours = s => !!s && !s.far && !E.has(s, "open-air");
-  const ACT = /didn't fit|would arrive after|too late to see before|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan/;
+  const ACT = /didn't fit|would arrive after|too late to see before|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan|^The day is yours/;
   // What is known of each place to eat that day: the day's own facts first, else the hours the place has on the map, read
   // for that date (Nov 23 real-map check: 10 of 140 lunches were planned at places shut at that hour, Sorbillo at 11:45 when
   // it opens at noon, because the map hours never reached the planner). Hours this reader can't fully read stay unknown.
@@ -765,12 +768,18 @@
     // Never a silent gap: on a place seen one day only, the sights with their own finished tour or a must-see that no day
     // could fit are named, so the traveler knows they were weighed, not missed.
     const plannedIds = new Set(); out.forEach(p => p && p.items && p.items.forEach(x => { if (x.t === "stop") plannedIds.add(String(x.id)); }));
+    const waterSaid = new Set(); // days whose sights waiting for the map are already said as waiting (E112)
     out.forEach((p, i) => { if (!p || !p.items || p.safe) return; const d = days[i], city = guides[d.city]; if (!city || (byCity.get(d.city) || []).length !== 1) return;
       const said = (p.explain || []).join(" "), left = (city.sites || []).filter(s => E.ownStop(s) && !plannedIds.has(String(s.id)) && !said.includes(s.name));
       if (!left.length) return; p.leftOut = left.map(s => s.id);
       // A sight shut that date is said shut, never "not in today's time" (R-18: the one real reason).
       const shut = left.filter(s => ((d.sites || {})[s.id] || {}).closed); if (shut.length) p.explain = (p.explain || []).concat([E.listWords(shut.map(s => s.name), "and") + (shut.length > 1 ? " are" : " is") + " closed on this date."]);
-      const open = left.filter(s => !shut.includes(s)); if (!open.length) return;
+      // Nor is a sight the map is still being asked about (does it need a boat from here?) "not in today's time": on a day
+      // with a time to be back the app never picks it on its own until the answer is in (autoPicks), and says that
+      // (E112: a ship day of eight hours and three quarters said its palace a short ride away was not in today's time).
+      const wait = wins[i] && wins[i].hard && !d.own ? left.filter(s => !shut.includes(s) && s.waterPending) : [];
+      if (wait.length) { waterSaid.add(i); p.explain = (p.explain || []).concat([waterWaitWords(wait.map(s => s.name))]); }
+      const open = left.filter(s => !shut.includes(s) && !wait.includes(s)); if (!open.length) return;
       const names = open.slice(0, 4).map(s => s.name).concat(open.length > 4 ? [(open.length - 4) + " more"] : []);
       p.explain = (p.explain || []).concat([(d.own ? "Also worth seeing here, not on your list: " : "Also worth seeing here, but not in today's time: ") + E.listWords(names, "and") + "."]); });
     // Never a silent gap of time either: an hour or more left at the end of a day are named as free time,
@@ -788,7 +797,22 @@
       const away = s => Math.min(...near.map(a => tr.min(a, s)));
       const fars = (city.farther || []).filter(s => !s.town && E.fin(s.lat) && !plannedIds.has(String(s.id)) && !said.includes(s.name))
         .map(s => ({ s, need: 2 * away(s) + (s.minutes || 60) })).sort((a, b) => a.need - b.need), far = fars[0];
-      if (!stops.length && !far) { p.explain = (p.explain || []).concat([`Nothing left to plan here: every sight in the guide for ${city.name || "this place"} is on your other day${(byCity.get(d.city) || []).length > 2 ? "s" : ""}. The day is yours until ${E.clock(p.endBy)}.`]); return; }
+      // Nothing planned and no trip out to name: say why only as it is (E112, R-18), and until when the time is free (R-47).
+      // "Every sight is on your other day" only when every sight of the guide here is planned on another day of the stay;
+      // sights the map is still being asked about are said as waiting (above, or here on a stay of several days).
+      // The free time ends when the traveler must set off (collect the bags, leave the last place, leave for the ship or
+      // the airport), never at the time to be there already: on a day with a time to be back and no leave-by worked out,
+      // the time is said as what it is, the time to be back.
+      if (!stops.length && !far) {
+        const others = (byCity.get(d.city) || []).filter(j => j !== i), rest = (city.sites || []).filter(s => !s.far && !s.quick && E.fin(s.lat) && !plannedIds.has(String(s.id)));
+        // (The free-time words are a "free" note, which the Day plan leaves to its free-time row; why nothing is planned is
+        // its own note, shown.)
+        const words = [], L = p.leaveAt, setOff = L ? [L.last, L.bags, L.out].filter(E.fin).reduce((a, b) => Math.min(a, b), Infinity) : Infinity;
+        if (!rest.length && others.length) words.push(`Nothing left to plan here: every sight in the guide for ${city.name || "this place"} is planned on your other day${others.length > 1 ? "s" : ""}.`);
+        else if (win.hard && !d.own && !waterSaid.has(i) && rest.length && rest.every(s => s.waterPending)) p.explain = (p.explain || []).concat([waterWaitWords(null)]);
+        const there = d.type === "embark" ? "the cruise terminal" : d.type === "port" ? "the ship" : "the " + ((E.MODES[d.mode] || E.MODES.flight).word);
+        words.push(E.fin(setOff) && setOff < p.endBy ? `The day is yours until ${E.clock(setOff)}.` : win.hard ? `The day is yours: be back at ${there} by ${E.clock(p.endBy)}.` : `The day is yours until ${E.clock(p.endBy)}.`);
+        p.explain = (p.explain || []).concat([words.join(" ")]); return; }
       let why = "";
       // On a day the traveler made their own, the free time is theirs: no reasons why the app didn't add a trip out.
       if (far && !d.own) why = far.need > free ? ` ${far.s.name} needs about ${hm(far.need)} there and back with the visit, more than the time left.`

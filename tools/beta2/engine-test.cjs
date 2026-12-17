@@ -786,7 +786,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
   ok(E.clock(-17) === '11:43 pm' && E.clock(1440 + 40) === '12:40 am' && E.clock(13 * 60 + 5) === '1:05 pm', 'a clock time never shows a minus sign'); }
 // Each plan line has a kind for the screens (act / free / info), and the app may set the clock format.
 { let n = 0, bad = 0; if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) E.planTrip(JSON.parse(fs.readFileSync(path.join(dir, f)))).forEach(p => { if (!p || !p.explain) return; n++;
-    if (p.explain.some(t => /^(Free time|Time left for|Nothing left to plan)/.test(t) !== (E.explainKind(t) === 'free') || (/didn't fit/.test(t) && E.explainKind(t) !== 'act'))) bad++; });
+    if (p.explain.some(t => /^(Free time|Time left for|Nothing left to plan|The day is yours)/.test(t) !== (E.explainKind(t) === 'free') || (/didn't fit/.test(t) && E.explainKind(t) !== 'act'))) bad++; });
   ok(n > 50 && !bad, `every plan's lines carry their kind (${n} plans, ${bad} wrong)`);
   E.clockFmt = m => 'T' + m; const c = E.clock(600); E.clockFmt = null; ok(c === 'T600' && E.clock(600) === '10:00 am', 'the app can set the clock format; the engine\'s own is am/pm'); }
 // The final check reads the plan itself: a ride of no time between places apart, a guessed ride on a ship day, or a ride

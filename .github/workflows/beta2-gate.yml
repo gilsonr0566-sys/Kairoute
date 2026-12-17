@@ -112,6 +112,9 @@ jobs:
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/reason-numbers-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A day with nothing planned says only what is true, and its free time ends when the traveler must set off (3 planted bugs caught; R-18, R-47, E112)
+        if: always()
+        run: node tools/beta2/empty-day-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: PLACES_DIR=tools/places/data node tools/beta2/lunch-during-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Lunch by 2:30 pm unless the traveler's own picks keep it later, and then said (rules registry R-13, E83)
