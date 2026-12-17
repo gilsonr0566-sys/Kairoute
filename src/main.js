@@ -6660,21 +6660,32 @@ function cardSpotOf(id, self) {
   const cards = [...document.querySelectorAll("#view .sitesmain [data-card]")].filter(cardShown), k = cards.indexOf(el);
   const ref = self ? el : cards[k + 1] || cards[k - 1] || el, rid = ref.dataset.card, top = ref.getBoundingClientRect().top;
   if (!self) spotRef = rid;
+  // Where this keeper left the list. It runs right after a redraw and once more a frame later; a list scrolled in
+  // between by anything else (a scroll with no touch to it, the app's own scroll) is where it was taken, and the old
+  // place is not put back (R-28, Dec 17 release check, Vienna: a card scrolled to was pulled 776 px back to the top
+  // a frame after a redraw). The other screens' keeper does the same (touchSpot). A list made shorter at its end,
+  // which moves the scroll by itself, is not such a scroll.
+  let leftAt = null, madeAt = null;
   return () => { // returns how far the card is still off its place (0 when kept)
     if (gen !== spotGen) return 0;
     const nx = [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(rid)}"]`)].find(cardShown); if (!nx) return 0;
-    const dy = nx.getBoundingClientRect().top - top; if (Math.abs(dy) < 1) return 0;
-    // More than a screen away is not "the card moved a little": the card kept is not where the traveler is looking any
-    // more (a redraw put it elsewhere, or the traveler scrolled). Chasing it flung the list 870-2,200 px (R-28, Nov 28 live).
-    if (Math.abs(dy) > innerHeight) return 0;
     // The panel the card really scrolls in (on tablets the list's own pane); the page only when no panel scrolls.
     let pane = nx.parentElement; while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
-    const scrollIt = d => { if (pane && pane !== document.body) pane.scrollTop += d; else window.scrollBy(0, d); };
+    const inPane = !!pane && pane !== document.body, at = () => inPane ? pane.scrollTop : scrollY;
+    const end = () => inPane ? pane.scrollHeight - pane.clientHeight : document.documentElement.scrollHeight - innerHeight;
+    if (madeAt == null) madeAt = at();
+    else if (Math.abs(at() - leftAt) > 1 && Math.abs(at() - madeAt) > 1 && !(at() < leftAt && at() >= end() - 1) && window.__kairoutePlant !== "chase") return 0;
+    const dy = nx.getBoundingClientRect().top - top; if (Math.abs(dy) < 1) { leftAt = at(); return 0; }
+    // More than a screen away is not "the card moved a little": the card kept is not where the traveler is looking any
+    // more (a redraw put it elsewhere, or the traveler scrolled). Chasing it flung the list 870-2,200 px (R-28, Nov 28 live).
+    if (Math.abs(dy) > innerHeight) { leftAt = at(); return 0; }
+    const scrollIt = d => { if (inPane) pane.scrollTop += d; else window.scrollBy(0, d); };
     scrollIt(dy);
     // Near the end of the list the page may be too short to scroll that far (a card above got shorter): the list keeps
     // room at its end for the rest of the visit, so the card still stays under the finger (Nov 23, Nassau, 25 px).
     const left = nx.getBoundingClientRect().top - top;
     if (left > 1) { listRoom += Math.ceil(left); placeRoom(); scrollIt(nx.getBoundingClientRect().top - top); }
+    leftAt = at();
     return nx.getBoundingClientRect().top - top;
   };
 }

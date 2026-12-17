@@ -222,6 +222,34 @@ const gone = (a, b) => Object.keys(a).filter(id => !(id in b) && a[id] > 60 && a
         caught = !(id in a) || Math.abs(a[id] - before[id]) > 4 || orderOf(before, a) !== orderOf(a, before) || gone(before, a).length > 0;
         await settle(); await p.evaluate(id => { const x = document.querySelector(`input[data-site="${id}"]`); if (x && x.checked) x.click(); }, id); await p.waitForTimeout(400); break; }
       check(`proof: the planted bug "re-sort after a tap" is caught (${size} ${tripName})`, caught === true, caught === null ? 'NOT TESTED: no sight to tick for the proof' : 'the check did not see the card move: it is blind');
+      // A redraw of the list, then a scroll with no touch to it (a screen reader, the app's own scroll) in the same
+      // moment: the list stays where it was scrolled. The keeper's second look a frame later used to put the old place
+      // back (R-28, Dec 17 release check, Vienna: a card scrolled to was pulled 776 px back to the top). Its proof: the
+      // planted bug "chase" (the keeper ignores the scroll) must be seen pulling the list back.
+      const pulled = plant => p.evaluate(async plant => {
+        const c = [...document.querySelectorAll('#view .sitesmain [data-card]')].find(x => x.getClientRects().length && x.getBoundingClientRect().top > 80 && x.getBoundingClientRect().top < innerHeight / 2);
+        if (!c || !window.__kairoutePrefs) return null;
+        let pane = c.parentElement; while (pane && pane !== document.body && !(pane.scrollHeight > pane.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(pane).overflowY))) pane = pane.parentElement;
+        const inPane = !!pane && pane !== document.body, at = () => inPane ? pane.scrollTop : scrollY;
+        window.__kairoutePlant = plant;
+        const r0 = window.__kairoutePlanStat ? window.__kairoutePlanStat().renders : 0;
+        window.__kairoutePrefs({}); // the same screen drawn again, nothing changed
+        const drawn = (window.__kairoutePlanStat ? window.__kairoutePlanStat().renders : 0) - r0;
+        const y0 = at(); if (inPane) pane.scrollTop += 300; else window.scrollBy(0, 300); const y1 = at();
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 200))));
+        const y2 = at(); window.__kairoutePlant = '';
+        if (inPane) pane.scrollTop -= 300; else window.scrollBy(0, -300);
+        return { drawn, moved: y1 - y0, back: y1 - y2 };
+      }, plant);
+      if (caught !== null) {
+        await settle(); const real = await pulled(''); await settle(); const plant = await pulled('chase'); await settle();
+        const tried = r => r && r.drawn > 0 && r.moved >= 100;
+        if (!tried(real) || !tried(plant)) check(`${size} ${tripName}: a redraw just before a scroll with no touch leaves the list where it was scrolled`, false, 'NOT TESTED: ' + JSON.stringify({ real, plant }));
+        else {
+          check(`${size} ${tripName}: a redraw just before a scroll with no touch leaves the list where it was scrolled`, Math.abs(real.back) <= 1, `scrolled ${real.moved} px; a frame later the app pulled it ${real.back} px back`);
+          check(`proof: the planted bug "chase" is caught (${size} ${tripName})`, plant.back > 50, `with the keeper ignoring the scroll, the list moved back only ${plant.back} px: this part is blind`);
+        }
+      }
     }
     await ctx.close();
   }
