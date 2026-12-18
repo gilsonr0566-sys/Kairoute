@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path'), { execSync } = require('child_
 const dir = process.argv[2] || 'parts', needs = JSON.parse(process.env.R || '{}'), ROOT = path.join(__dirname, '..', '..');
 const read = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return ''; } };
 const NAMES = { code: 'Code: secrets, syntax, engine rules, helper AI switch', safety: 'Safety: independent check, odd trips, planted defects', engine: 'Engine rules, opening hours, reasons, lunch',
-  leaks: 'Leaks and stress', phone: 'Phone flow (the real app, phone size)', screen: 'What the traveler sees (screen rules, time zones, no signal, older saved trips, sizes, voices, guard)',
+  leaks: 'Leaks and stress', phone: 'Phone flow (the real app, phone size)', moves: 'Days moved and locked on the phone and tablet (swap, remove, heart)', screen: 'What the traveler sees (screen rules, time zones, no signal, older saved trips, sizes, voices, guard)',
   'odd-screen': 'Odd days on screen, ship days while the water check waits, group trips', words: 'The app says only what is true (first run, day plan, outside text, no paid AI, trip copy, AI honesty)',
   feel: 'What the traveler feels: real finger taps and swipes on phone and tablets (jumps, self-scroll, layout shift, slow and dead taps, Back button)', steady: 'Steady screens on every test trip: redraws move nothing, screens settle, every wait ends, reopening after Exit tour',
   language: "Every screen in the traveler's language: every saved trip, every screen, names in 7 scripts planted in every source",
