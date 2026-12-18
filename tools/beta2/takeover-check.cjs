@@ -29,9 +29,15 @@ const log = s => console.log(s);
 //   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
-  'odd032-stay day 3': 'hole', 'odd044-stay day 2': 'hole', 'odd126-multicity day 4': 'hole', 'odd196-stay day 3': 'hole',
-  'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order',
+  'odd032-stay day 3': 'hole', 'odd044-stay day 2': 'hole', 'odd196-stay day 3': 'hole',
+  'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order', 'odd125-cruise day 2': 'order',
 };
+// (Dec 18, R-56 door rule: a short day's own sights are each worth their walk and fit the day with the ones before them.
+// odd126 day 4 no longer differs: its arrival evening is picked the same whichever day is the traveler's. odd125 day 2, a
+// Rome morning before the ship that now plans five stops (it planned three), differs by its order: the same loop out of
+// the hotel and back, its first four stops the other way round, of equal length but for one minute: the walk from the
+// hotel to the first stop of the app's way round is 5 min in the app's plan and 6 in the traveler's (the same two points, the same
+// distance), and that minute decides which way round. Why one walk is estimated two ways is not yet traced: open, R-21.)
 // (Dec 17, R-56, a stay's areas shared out by the hours of each day: 8 listed days became 6. odd032 day 5, odd084 day 4,
 // odd202 day 3, odd286 day 3 and odd146 day 4 no longer differ; odd126 day 4 now differs by a hole, an earlier day of
 // the stay taking one more stop when the later day is the traveler's, and odd032 day 3 by its day 2 taking another

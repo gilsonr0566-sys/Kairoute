@@ -10,12 +10,15 @@
 // A reading that met nothing to read (no stop that is also a place to eat) is NOT TESTED, never a pass.
 // Usage: node tools/beta2/same-place-check.cjs [--n 120 (odd trips)]
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
+const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '..', '..'), CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; }, N = +arg('n', 120);
 const log = s => console.log(s);
 const PD = path.join(ROOT, 'tools', 'places', 'data'), places = {};
 for (const f of fs.readdirSync(PD).filter(f => f.endsWith('.json'))) { const p = JSON.parse(fs.readFileSync(path.join(PD, f), 'utf8')); places[p.key] = p; }
+// The example trip as the live site gave it to the planner (Dec 18, tools/beta2/live-cases): its Madrid stay is where the
+// rule was found, with the live site's own places to eat.
+const LIVE = path.join(ROOT, 'tools', 'beta2', 'live-cases', 'example-trip-2026-12-18.json.gz');
 // [name, [[the rule's own text in 95-plan.js, what it becomes]]]
 const PLANTS = [
   ['a stop at a place to eat is not held as that place', [['.concat(fit.kept.filter(s => eatAt.has(String(s.id))).map(s => eatAt.get(String(s.id))));\n', ';\n']]],
@@ -54,7 +57,7 @@ function read(E, trips) {
 (async () => {
   const saved = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => { const j = JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')); return { name: f.replace(/\.json$/, ''), bucket: j.bucket || j }; });
   const odd = oddTrips(); if (odd === null) { log('NOT TESTED: the odd trips could not be made'); process.exit(1); }
-  const trips = saved.concat(odd.map((t, k) => ({ name: t.name || 'odd' + k, bucket: t.bucket }))); let bad = 0;
+  const trips = saved.concat(odd.map((t, k) => ({ name: t.name || 'odd' + k, bucket: t.bucket })), [{ name: 'live-example', bucket: JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')) }]); let bad = 0;
   const r = read(engine(null), trips);
   log(`places of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stops} stops, ${r.seen.eatStops} of them at a place to eat`);
   if (r.fails.length) { bad += r.fails.length; log(`FAIL ${r.fails.length}:`); r.fails.slice(0, 15).forEach(f => log('       ' + f)); }

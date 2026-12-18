@@ -19,14 +19,30 @@
     if (!free.length) return [];
     // A skipped lunch gives its time to sightseeing.
     const lunch = lunchWanted(win) && !(ctx.mealPrefs && ctx.mealPrefs.Lunch && ctx.mealPrefs.Lunch.skip);
-    const anchor = free[0], budget = (win.endBy - (win.sightFrom || win.start) - (lunch ? E.MEALS[0].len : 0)) * 0.75;
+    // R-56, the door rule (Dec 18): on a short day of a stay (an arrival evening, a leaving morning) the app's own sights
+    // are each worth their walk. The first is the best one whose way there and back, walked, takes no longer than its
+    // visit and that fits the day on its own; each other one adds a way, walked, of at most half its visit, and the day
+    // still fits with it and the ones before it (else a museum reached after its last entry behind the first sight was
+    // picked, given up by the fit, and an arrival afternoon kept one stop and three hours free while a church and a square
+    // at its door were planned on no day: odd trips, Dec 18). When none is worth its walk, the day is picked as any other. Before, a short day took the best sight of its area however far,
+    // and then every sight within 2.5 km of it while time allowed, in any direction: the example trip's arrival evening in
+    // a capital rode 75 minutes of metro between a square in the north, a chapel in the west and a cafe by the hotel.
+    const from = win.head[win.head.length - 1], to = win.tail.length ? win.tail[0] : from;
+    const door = !!(ctx.short && from && E.fin(from.lat) && to && E.fin(to.lat));
+    const fits = seq => { const r = E.walkDay(E.bestOrder(seq, from, win.tail.length ? win.tail[0] : null, ctx.tr.min), win, ctx.tr.estimate, ctx.siteDay); return !r.over && !r.late; };
+    const worthWalk = s => E.walkedMin(E.hav(from, s) + E.hav(s, to)) <= (s.minutes || 30) && fits([s]);
+    const atDoor = door ? free.find(worthWalk) : null, anchor = atDoor || free[0], budget = (win.endBy - (win.sightFrom || win.start) - (lunch ? E.MEALS[0].len : 0)) * 0.75;
     const near = free.filter(s => E.hav(anchor, s) <= AREA_KM).map(s => ({ s, v: (s.worth || 0) - 20 * E.hav(anchor, s) }))
       .sort((a, b) => b.v - a.v || E.byId(a.s, b.s));
     const out = []; let used = 0;
     // A place seen on one day only: every sight with its own finished guide or a must-see starts in the day, wherever it
     // is in the place; the fit then gives way in order (app additions, shorter visits, lunch on the go, and last a sight).
     if (ctx.single) for (const s of free.filter(s => E.ownStop(s)).sort(E.byId)) { out.push(s); used += (s.minutes || 30) + 12; }
-    for (const { s } of near) if (!out.includes(s)) { const cost = (s.minutes || 30) + 12; if (out.length && used + cost > budget) continue; out.push(s); used += cost; }
+    // (the way a sight adds: the least of setting it between two neighbours of the day's way so far)
+    const addsKm = s => { const r = [from].concat(out, [to]); let k = Infinity; for (let j = 0; j + 1 < r.length; j++) k = Math.min(k, E.hav(r[j], s) + E.hav(s, r[j + 1]) - E.hav(r[j], r[j + 1])); return Math.max(0, k); };
+    if (atDoor) { out.push(anchor); used += (anchor.minutes || 30) + 12; }
+    const worthOn = s => !atDoor || (E.walkedMin(addsKm(s)) <= (s.minutes || 30) / 2 && fits(out.concat([s])));
+    for (const { s } of near) if (!out.includes(s)) { const cost = (s.minutes || 30) + 12; if (out.length && (used + cost > budget || !worthOn(s))) continue; out.push(s); used += cost; }
     return out;
   }
   const dur = m => m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min";
@@ -303,7 +319,7 @@
     const wishDay = new Map();
     for (const i of order) for (const id of sel[i]) if (!wishDay.has(String(id))) wishDay.set(String(id), i);
     // Step 6a: a stay of several days in one place is split into areas, one per day.
-    const areaDay = new Map(), dayTrip = new Map(), dayTripAlso = new Map();
+    const areaDay = new Map(), dayTrip = new Map(), dayTripAlso = new Map(), shortDay = new Set();
     const byCity = new Map();
     days.forEach((d, i) => { const w = wins[i]; if (!w || w.error || w.straight || !guides[d.city]) return; if (!byCity.has(d.city)) byCity.set(d.city, []); byCity.get(d.city).push(i); });
     for (const [key, idx] of [...byCity].sort((a, b) => String(a[0]).localeCompare(String(b[0])))) {
@@ -348,7 +364,9 @@
         const spans = f && f.allDay ? [[0, 1440]] : known ? f.oh.spans : [[f && f.hours && f.hours.sundayAfternoon ? 13 * 60 : E.ASSUME_OPEN, E.ASSUME_CLOSE]];
         // (entered by its last entry when one is listed, as every stop is: E.hoursFit)
         return spans.some(([a, b]) => Math.min(b, last != null && last <= b ? last + need : b, to) - Math.max(a, from) >= need); };
-      const split = E.splitAreas(stay.filter(x => !outing || x.i !== outing.day), sights, canSee, home);
+      const splitDays = stay.filter(x => !outing || x.i !== outing.day), split = E.splitAreas(splitDays, sights, canSee, home);
+      // (its short days: the arrival evening, the leaving morning; the door rule in autoPicks)
+      if (split.size) E.shortDays(splitDays).forEach(j => shortDay.add(j));
       split.forEach((v, k) => areaDay.set(key + "|" + k, v));
       // A sight with its own tour inside an area goes on the day that area is walked: one walk, not two trips.
       // The area's day is the day it was picked for, or the day its area walk falls on.
@@ -401,7 +419,7 @@
         return real.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, kind: "restaurant", amenity: "restaurant", cuisine: x.note || "", fromMap: !!x.fromMap, inTown: t.id, travelNote: tn, ...(x.hours ? { hours: x.hours } : {}) })); });
       // Opening hours of every place lunch can go to, a nearby town's too (Nov 23 gate: Komokieras in Sitges).
       const dayEats = (city.restaurants || []).concat(townLunch).filter(r => !E.genericEat(r.name)).sort((a, b) => E.eatKey(a.name).localeCompare(E.eatKey(b.name)));
-      const ctx = { single: (byCity.get(d.city) || [i]).length === 1, tr, ledger, dayIdx: i, siteDay, eats: dayEats, eatFacts: E.eatFactsFor(d, dayEats), mealPrefs: E.mealInput(d) };
+      const ctx = { single: (byCity.get(d.city) || [i]).length === 1, short: shortDay.has(i), tr, ledger, dayIdx: i, siteDay, eats: dayEats, eatFacts: E.eatFactsFor(d, dayEats), mealPrefs: E.mealInput(d) };
       if (d.pinned && d.locked.meals) { ctx.eatHeld = {}; for (const m of ["Lunch", "Dinner"]) ctx.eatHeld[m] = new Set((d.locked.meals[m] || []).map(n => E.eatKey(n))); }
       // One place is one place (R-16, E115): a sight that is also one of the places to eat (the same name within 200 m: a
       // chocolate shop or a market a guide lists as a sight) is that place to eat while it is a stop, so no other day
