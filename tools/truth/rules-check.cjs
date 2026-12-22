@@ -21,6 +21,7 @@ const PLANTING = new Set(['tools/beta2/includes-check.cjs' /* plants every sight
   'tools/ui/neighbours-screen-check.cjs' /* runs the build with the allowance back at 10 and with the rule off, where the Athens day must fail (R-44) */,
   'tools/ui/part-fold-check.cjs' /* plants parts in every saved trip's grounds and runs the build with the fold switched off, where it must find them (R-16) */,
   'tools/ui/getthere-check.cjs' /* plants 4 get-there bugs on every run (R-40) */,
+  'tools/rides/ride-said-once-check.cjs' /* plants the ride line timed from the stop before, another departure's steps saying its number, and the card giving the same leave-by twice (R-48, R-49) */,
   'tools/ways/next-departure-check.cjs' /* plants the spare ignored, and a departure already gone, when the real departure is picked (R-49) */,
   'tools/ui/steady-sights-check.cjs' /* plants a re-sort after a tap on every run (R-28) */,
   'tools/steps-e2e.cjs' /* takes each of 15 trip details out in turn on every run and must find each asked by its own field (R-41) */,
