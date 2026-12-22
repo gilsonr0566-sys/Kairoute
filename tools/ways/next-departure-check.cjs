@@ -199,7 +199,7 @@ function judge(name, s, r) {
   if (sbad.length) console.log('ok   planted "the card names another train\'s stop" caught: ' + sbad[0]); else { console.log('FAIL planted "the card names another train\'s stop" not caught'); fails++; }
   // Planted bugs 7-10 (Dec 17, E111): the ride back said with its spare folded in, on each screen that says it.
   for (const [what, from, to] of [
-    ['the Day plan\'s ride back runs to the back-by', '${dur(nx && nx.type === "end" ? rideShownMin(it.leg, Math.max(it.time, KEngine.fin(it.leg.fitLeave) ? it.leg.fitLeave : -1)) : it.leg.min)}', '${dur(it.leg.min)}'],
+    ['the Day plan\'s ride back runs to the back-by', '${dur(nx && nx.type === "end" ? rideShownMin(it.leg, it.time) : it.leg.min)}', '${dur(it.leg.min)}'],
     ['the ride back folds its spare into its time', 'const gets = last ? rideGetsIn(leg) : null, spare =', 'const gets = null, spare ='],
     ['the printed page has no free time before the way back', 'freeOn = F && F.left >= 30 && !(plan.dropped || []).length && !(plan.w && plan.w.straight), freeAt', 'freeOn = false, freeAt'],
     ['the countdown card says the time to the back-by', 'const L = st.leg, own = KEngine.fin(L.getsIn)', 'const L = st.leg, own = false && KEngine.fin(L.getsIn)']]) {
