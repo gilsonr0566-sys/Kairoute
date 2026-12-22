@@ -45,6 +45,7 @@
     if (s.closedForGood) return "has closed for good";
     if (s.visitable === false) return "can't be visited inside";
     if (siteDay && siteDay.closed) return "is closed on this date";
+    if (siteDay && siteDay.daylight && win) return "is seen in daylight, " + E.clock(siteDay.daylight.rise) + " to " + E.clock(siteDay.daylight.set) + " that day, not long enough inside today's time (" + E.clock(win.start) + " to " + E.clock(win.endBy) + ") for a visit";
     if (siteDay && siteDay.oh && siteDay.oh.spans && siteDay.oh.spans.length && win) return "is open " + siteDay.oh.spans.map(([a, b]) => E.clock(a) + " to " + E.clock(b)).join(" and ") + " that day, not long enough inside today's time (" + E.clock(win.start) + " to " + E.clock(win.endBy) + ") for a visit";
     return null;
   };

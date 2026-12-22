@@ -192,9 +192,11 @@ function moveClosed(id, to) {
 // "not confirmed" with the hours the plan assumed, and what a holiday, the Sabbath or prayer times do to them.
 const HOURS_SRC = { OpenStreetMap: "OpenStreetMap", guide: "travel guide", rule: "calendar rule", official: "official website" };
 function stopHoursLine(it) {
-  const h = it.hours; if (!h || (!h.need && !h.spans && !h.notes && !h.holiday)) return "";
+  const h = it.hours; if (!h || (!h.need && !h.spans && !h.notes && !h.holiday && !h.daylight)) return "";
   const bits = [];
   if (h.spans && h.spans.length) bits.push(`Open ${esc(spanTxt(h.spans))}${h.last != null ? `, last entry ${fmt(h.last)}` : ""}${it.wait ? " (you start at opening)" : ""}${h.seasonChange ? " (the shorter of its seasonal hours)" : ""} <small>${esc(HOURS_SRC[h.src] || h.src || "listed hours")}</small>`);
+  // A place out in nature is seen in daylight (R-58): the sun's times that day where it stands, never "open".
+  else if (h.daylight) bits.push(`In daylight: sunrise ${fmt(h.daylight[0])}, sunset ${fmt(h.daylight[1])}${it.wait ? " (you start at sunrise)" : ""}`);
   else if (h.unknown) bits.push(`<span class="hoursunk">Hours not confirmed</span>: planned ${fmt(h.planned[0])}–${fmt(h.planned[1])}, check before you go`);
   else if (h.allDay) bits.push("Open all day");
   if (h.holiday) bits.push(`${esc(h.holiday)} (public holiday): hours not confirmed`);

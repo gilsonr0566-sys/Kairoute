@@ -2945,7 +2945,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
   says: Opening hours not confirmed for National Museum of Anthropology and CaixaForum Madrid on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 #odd 300 odd trips (seed 1), one fingerprint per day
-#odd odd001-cruise af65cd92ac 16feb11497 d18ce07d9a 37bfd54db1 0bedde18f5 b63ca2b8ef
+#odd odd001-cruise 3a037d1ddc 16feb11497 d18ce07d9a 37bfd54db1 0bedde18f5 b63ca2b8ef
 #odd odd002-multicity d0ce27ebfc 7b835fc79b 043ef9f80f d3ef98c6a8 e8a777100a 793b4089c9
 #odd odd003-hop ea87dcbec5
 #odd odd004-stay 720e09aec1 9c595ee869 25c140a7e0 81bc701053
@@ -2965,10 +2965,10 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd018-multicity 79fead85d3 c272aec31c c57a988d8b d93e966c5d 390abc3aef a6c84636e4 f0107a7f07
 #odd odd019-hop 0b00220ea5
 #odd odd020-stay 3679db616e c00e47be5f 80be2613fa 665c168a45
-#odd odd021-cruise b9c1db7c08 751166b30d 5f5b080f2d ed5ad7757c dc86967b77 f4bd1e5592 e75a08b8d9 0a4c53fbb7 cbbf9d4e76
-#odd odd022-multicity 722df72ea5 a8e619e984 4755b2452c 6d8d82d781 b94de69ce0 7c6486ca11
+#odd odd021-cruise b9c1db7c08 41bfce8ca9 5f5b080f2d ed5ad7757c caf04848d0 f4bd1e5592 e75a08b8d9 0a4c53fbb7 cbbf9d4e76
+#odd odd022-multicity 722df72ea5 a8e619e984 2aef5cf503 6d8d82d781 b94de69ce0 7c6486ca11
 #odd odd023-hop 9b36d8042e
-#odd odd024-stay 2d19ec2151 e871ed5008
+#odd odd024-stay 0fad9ee9af e871ed5008
 #odd odd025-cruise 7afff9f748 8e21c5b1af 674ccd8e58 41f4e8ea6d 7201524ee2
 #odd odd026-multicity 7e068e6685 a42e913cdc 195aab4a96 a15641f85a 745ae34f66 a5a9d2078a
 #odd odd027-hop a954335f14
@@ -2976,7 +2976,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd029-cruise aa9425cfba 29c3c7e385 1b5763e758 ad8e456583
 #odd odd030-multicity 3488e4b14f 362342ab9b 4f38493650 76b35b479f c004da07d4 4518c0a560
 #odd odd031-hop ffc0e20ca5
-#odd odd032-stay f75f0a4a33 bed188a833 af1ed13ff4 88012707c4 01b1ae67ef
+#odd odd032-stay f75f0a4a33 bed188a833 af1ed13ff4 bfd7c22ca9 ae0d0d6a73
 #odd odd033-cruise f7849c3234 1cf7d164d5 1b5763e758 47e1ea3b94 8610ce4665 1befbc2cfe a0fe2850d0
 #odd odd034-multicity 878ea412dc 4b22f8e7f3 02ac008c6f b9001f148d de833a9b11
 #odd odd035-hop 833cb87f3c
@@ -2990,18 +2990,18 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd043-hop cc83ec4def
 #odd odd044-stay 9a27fac343 8286f40195
 #odd odd045-cruise 540c417747 beee2aeb86 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
-#odd odd046-multicity 245e4a533f b4e93b273d ea4219eab7 d921ee8254 c83cfac356 ec57258b0c a353f51ef5 41cc23497f
+#odd odd046-multicity 2c3d8c53d5 b4e93b273d ea4219eab7 d921ee8254 c83cfac356 ec57258b0c a353f51ef5 41cc23497f
 #odd odd047-hop 51c18d61fe
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
 #odd odd049-cruise 77dc3b5e0e ca3996b6c2 9883a4f0ca f721550df4 18573d238d ae8c0810ae ab1dd90635 42af076d7b
 #odd odd050-multicity f46d526f8c 7b86c7050a ef6cf22c2e 60262e84e3 220a74b17d c97f28c6bc
 #odd odd051-hop 463b2fb862
-#odd odd052-stay 4ff808bead 923d7d1b5e 984d1709eb 744a3e08d8
-#odd odd053-cruise d030347cc8 0f9a937b28 f42e3e7ab3 4217144cb9 918a26bda3 bb9ad6ac87
+#odd odd052-stay 4ff808bead bddeae6a4c 984d1709eb 744a3e08d8
+#odd odd053-cruise aeff5a50c6 b05fbe583d f42e3e7ab3 4217144cb9 918a26bda3 bb9ad6ac87
 #odd odd054-multicity 3b850d9d0f c2faae0823 8fc601868b 2a42c6327a 689af67ecb 821557d553
 #odd odd055-hop 6ad288310a
 #odd odd056-stay 439b226990 ea0ddb1b51 8e0c74c43c
-#odd odd057-cruise d8c9edebad e974ffd95b f5a081016c 240ac2fec0 a9132c1eca e245b399e0 212b9fa33b f04ac95ed9
+#odd odd057-cruise d8c9edebad e974ffd95b f5a081016c 490aea256b a9132c1eca e245b399e0 212b9fa33b f04ac95ed9
 #odd odd058-multicity fa0f8361a2 b51b586403 b13be5dbd1 a5bddcd200 4c21315453 a2e36433ad
 #odd odd059-hop 797ab21613
 #odd odd060-stay da4176862c 4d2aa87858 9808182cae e36c8212d6
@@ -3010,7 +3010,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd063-hop b3d9998501
 #odd odd064-stay 38f284ab33 5c41347e80
 #odd odd065-cruise 8023e0db2e d062999915 91252ba3df 1113181dfc 7d9304c3cd 45173e42d5
-#odd odd066-multicity 46a747e071 64604d3d32 2128920a0c d00a289b3f c7607920b9 e01e293631 14b228a094 7f644328ef 59a48c1f12
+#odd odd066-multicity 46a747e071 64604d3d32 2128920a0c 6d3f46645b c7607920b9 e01e293631 14b228a094 7f644328ef 59a48c1f12
 #odd odd067-hop 42dd9fc8ee
 #odd odd068-stay 6420f55cc4 e2b9600aa3 2f4b7445a0 4c50e51270 7fffeff03b
 #odd odd069-cruise 25a71f3d12 2aac83da94 6c12ab1dfb 63f54d0afc 918a26bda3 c40056473c 60771bf48c af9f70b9c0 862dc44eb1
@@ -3020,21 +3020,21 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd073-cruise f615f6ebae 6355ea3059 2afaf378f3 fb9a0ab9e9 5b7dc0ea99 b9646643b5 6cb823ebca
 #odd odd074-multicity c3d7c026a9 7c12eb6caa 1b2097b786 793bb534ce 3596243aae eb1d6e082e 96d85575d8 00fa6ebb67 e76a54d026
 #odd odd075-hop 4262222d28
-#odd odd076-stay a0a36a9611 bac55617f1 01b4f036ee f0faa82345
-#odd odd077-cruise 9a0d59db98 8484a7af98 8b8affa261 4217144cb9 141b3ba26e ea9b02749a cdb8b9e074 0fd7ca3af1 d2815e3ba1
+#odd odd076-stay a0a36a9611 2607a5443b 01b4f036ee f0faa82345
+#odd odd077-cruise 9a0d59db98 8484a7af98 8b8affa261 4217144cb9 141b3ba26e ea9b02749a 369aeef3d5 0fd7ca3af1 2c00ab910a
 #odd odd078-multicity b85e1bd53c f314e13618 c6d328ccb7 a2c93c4a8c 064df0a42c 5d0efb3fc1 44ea8e18f5 35d74c7df2
 #odd odd079-hop a9a0db6349
-#odd odd080-stay 78f10cb516 187d0780c5
+#odd odd080-stay c65336ac0e 187d0780c5
 #odd odd081-cruise 2bfe013c0d e0ca3f98c9 0f3ce5cb71 41dc791265 1bb9181519 a2fb736111
-#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 977d4b7295 3a80e24a00 327c85c7dc 0b3ce7aea3
+#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 f0f8cf8c54 3a80e24a00 464a72e597 492c264f43
 #odd odd083-hop 2b02e0f441
-#odd odd084-stay 8c8bc328c0 87c8f557a2 594c1b2f4c 77c90d35d3
+#odd odd084-stay 8c8bc328c0 dc195e78a8 412ac2e84e 300f12418e
 #odd odd085-cruise 468e52af4a 60845dddee dbadc71147 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
 #odd odd086-multicity 063b7fe434 7ca113c9ec 19a454a35e 65ecb9498b e01001f90e 3e29f30b6a
 #odd odd087-hop 27264bb024
-#odd odd088-stay 634a61c842 59c33de0c3 4f360cfd61 89c42c6663 672f75dce0
-#odd odd089-cruise d547dd0751 f304792c49 df237319b3 ac87a0b32c 7b7087e716 3121467336 c55a04116c fe681d7288 ddb779262c
-#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 3e2dce0a6a 6364b5ffe5 9080cbf232 7efddd2d48 1c5a6dee0b
+#odd odd088-stay 8cf91de450 bb63d38a2d e58c9115e6 7a248543bb 06b1ae91e0
+#odd odd089-cruise d547dd0751 f304792c49 df237319b3 53f1b2a252 8b8008466a 3121467336 c55a04116c fe681d7288 ddb779262c
+#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 3e2dce0a6a 2bf9846178 9080cbf232 7efddd2d48 1c5a6dee0b
 #odd odd091-hop ff3b5109fe
 #odd odd092-stay 01545820ed 8141bc55d6
 #odd odd093-cruise 940c3fbf47 bb2d33a930 ca580fd35d 891132a63a 193bddd51c dd2d67d2a4 3ef2ffdce5 285ed1741b
@@ -3042,35 +3042,35 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd095-hop 9c267b8907
 #odd odd096-stay e68980efbb 7e5f3b0453 21f8ffd173
 #odd odd097-cruise 5a5ef450e4 e36197a9b2 1b5763e758 46da14c1b6 4261f28ca7 1fbc223df3 f37019ae8c
-#odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd bdcfbddca1 01f78921ab d6ae37b2a6
+#odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd bdcfbddca1 01f78921ab 8386155283
 #odd odd099-hop 33a8d870d8
 #odd odd100-stay 51a70485a1 dec32ff285 1337b626ed
 #odd odd101-cruise a048a99bc4 e76e144bcd 663a9b86a9 faa7c59296 52e5206205 6beb5b9b20 37de23cb3d
 #odd odd102-multicity c23308e48a 23f355e463 dcdb782fb3 7cd5fdc38e 3c61fba1d5 b36a7ed71c
 #odd odd103-hop b7b3e1b7e4
-#odd odd104-stay 006c61b020 3432541c05 39be919d95
-#odd odd105-cruise 83a1ff286a 1343e4b87e f6245c053c f2183d1f0c 42235bd011 3de9ac2009 b65cf382e0 ac2a072e32 a451958f04 1d841920c4
+#odd odd104-stay 57847dbfbf 90cd69b6c1 39be919d95
+#odd odd105-cruise 83a1ff286a 1343e4b87e f6245c053c f2183d1f0c 58da425f06 3de9ac2009 b65cf382e0 ac2a072e32 a451958f04 1d841920c4
 #odd odd106-multicity 23ad9bc73c fe9a556c6e e64852c204 57ba4713ce 4aade33aec b1e38a2e01
 #odd odd107-hop 8f412cd2a0
 #odd odd108-stay 082e4b70bd a6179b8237 0c65d86d86 b269dd6969
 #odd odd109-cruise 4c95f52fc5 2e65d8bdb5 a0b0725e97 090a6a1a40 c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
-#odd odd110-multicity 441ee265f9 f58944ab17 3a97a07f0d 8ed8c14a9a 2c4afe352f
+#odd odd110-multicity 441ee265f9 f58944ab17 65c02ed86c 7c5c63a532 fe24740720
 #odd odd111-hop d3cc43e294
-#odd odd112-stay f8e6dc72f9 8ebd44eef4
+#odd odd112-stay f8e6dc72f9 bd82783e1e
 #odd odd113-cruise e30e165642 0865f5f1b4 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
-#odd odd114-multicity dd62128242 21f9612a38 7f7461792d b7b9489055 31618902e7 c7b6537bd5 703ad9236e fe9564bcec 45004e8bfa 22a8fa32e3 af5c45d185
+#odd odd114-multicity dd62128242 21f9612a38 7f7461792d 8fe4e6305d 31618902e7 c7b6537bd5 703ad9236e fe9564bcec 45004e8bfa 22a8fa32e3 af5c45d185
 #odd odd115-hop b5937765e1
 #odd odd116-stay fe3e39489f 6984cb9cda 6424e39075 a0176d10e2 3af17a48fc
 #odd odd117-cruise 6ebc62d8be 22a17b2966 1b5763e758 333987f7b2 918a26bda3 947ef15b47
 #odd odd118-multicity a784aab25a 19cfd77f2c 8fcfefd16a 70c988e5cb e32b0cf0ca 450cc9ae87
 #odd odd119-hop f0a6fdd3c1
 #odd odd120-stay 11cdaedb04 845e0bb961 b49f1bc2ee
-#odd odd121-cruise f8c3b2bcac c8bfd22d80 debec88f05 4217144cb9 2b1e0b170f bad77915bb 01f8479dfb f2e9e548d4 6d1d14071f
+#odd odd121-cruise f8c3b2bcac c8bfd22d80 debec88f05 4217144cb9 2b1e0b170f d6025d89f9 01f8479dfb f2e9e548d4 6d1d14071f
 #odd odd122-multicity a4636775ee 5e8a56e3b8 40de700339 f650e0d323 705465009b acf35f415a cf39dda94c 06e81bca01 bcec7e1cf6 970f09b206
 #odd odd123-hop e5580320c0
 #odd odd124-stay a49b133cf9 ab3d89db54 f843c97c33
 #odd odd125-cruise cd9aff8bc0 69748be3f8 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 891fa6c306
-#odd odd126-multicity 08aa84ca3c fa5fa05862 232c978f8c 5fdcfef4ca 3d97d7c3f7 a91ae58b36 8e2f73d50a e4da00e825 eb7f0242b8
+#odd odd126-multicity 08aa84ca3c fa5fa05862 232c978f8c ec0058047d bb96114c35 17f9c9a321 7fbfe4b106 e4da00e825 eb7f0242b8
 #odd odd127-hop 9f46bd9f69
 #odd odd128-stay ec366d92a2 76d3271e7b 7f7b53a30f c2464f6806
 #odd odd129-cruise 95963f1f7d e72be420fd 03de09510c 4217144cb9 66a3958a10 b0754ac048 01f8479dfb d43b8008da 5ef7b81699
@@ -3081,63 +3081,63 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd134-multicity 658481bbbd d909146db3 d8ee5fce9c bad2027fd8 b8f1b3aac4 5b7a2c597a f2a674f5b5 b0b7c4aac5
 #odd odd135-hop d08d772b35
 #odd odd136-stay 7b0a915fab ea82bc5557 9713903b18 52d67dd7c4
-#odd odd137-cruise 24cd83b864 3a724a548e 1f617e1ed0 ddb11f0de8 d2e4ab5fd9 a55cd3a0f6 3a0103c3af
-#odd odd138-multicity b5cfc1458f 20226c7aa6 d901c34138 756379eb40 a95784e570 fee9ce779f 0286fd6d3a d2ef6bb647 59f8a86149 2630e82ffe 52bfa160a5
+#odd odd137-cruise 24cd83b864 3a724a548e ff785d250d ddb11f0de8 f6c7289589 a55cd3a0f6 3a0103c3af
+#odd odd138-multicity b5cfc1458f d68c905e00 d901c34138 756379eb40 a95784e570 fee9ce779f 0286fd6d3a d2ef6bb647 59f8a86149 2630e82ffe 52bfa160a5
 #odd odd139-hop a23375154e
 #odd odd140-stay 1841b5f951 f1cbcf5327
 #odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 f9ddc8a7a2 1a00974ff0
-#odd odd142-multicity 13d64dd941 a0c571968e 16e99243f7 31f7137cad d42b84d7ac ddf7c57ffd 1f59bd36cf 7a70ed783b 10d7d9c145 088e704e24
+#odd odd142-multicity 13d64dd941 a0c571968e 16e99243f7 31f7137cad d4aa726937 ddf7c57ffd e9c3a64b09 7a70ed783b 10d7d9c145 088e704e24
 #odd odd143-hop 6a7087dc48
 #odd odd144-stay 2102995a79 3a82bcdf11
 #odd odd145-cruise 43e1ef654d 15dfb24b85 1cc4dded90 70fbc35ce1 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 1386f00c24
-#odd odd146-multicity 8d357a79f4 27a7253dcb 1adc63068f 87a5968a92 5a30907797 4b67f4c13f a18b0410dd 959a17f688
+#odd odd146-multicity 8d357a79f4 27a7253dcb 1adc63068f 87a5968a92 5a30907797 4b67f4c13f a18b0410dd c81c9ab04f
 #odd odd147-hop 7bdeb54b41
 #odd odd148-stay 0313216cf7 7a124aeb55 7c0f53aa15
 #odd odd149-cruise c8027f3df8 f2d7f7ec21 ed6d332b8c eb0b08b97a a35548d452 d01286feef cfea315ccd 284a510d71
-#odd odd150-multicity e7460dd8ee fb572b9ce6 b7c583fafb fbaf6104e4 1b011d3423 2472f4d6c9
+#odd odd150-multicity 961533f100 fb572b9ce6 b7c583fafb fbaf6104e4 1b011d3423 2472f4d6c9
 #odd odd151-hop 05fe849987
-#odd odd152-stay a7805a64ed 70d755798c 1f291a04b7 219a5289c9
+#odd odd152-stay a7805a64ed 70d755798c 1f291a04b7 07d257679d
 #odd odd153-cruise 024b74f2d0 ab70bf2a8c 1b5763e758 2716a2394d bfc8d148d3 d01286feef 01f8479dfb 6e1177d986 0d2f91f20d
 #odd odd154-multicity cd7db3ab49 0c0d5336d2 c5900f6e6a 33b283a3b9 50a9fe39c4 dc9735827b
 #odd odd155-hop dc094d0bc5
-#odd odd156-stay d542a68e9b fbe7f299f4 4869a2f7ef bf3dea936e fa48ea21df
+#odd odd156-stay d542a68e9b 0d1e0d7958 c88d145f4b b92c86b9f5 cb39c24fc3
 #odd odd157-cruise d1717bd352 a426b66367 b4cd75b70e 53cce08fb9 d88189d298 a272d96077 5dfdc19fdf c44d96bf20 db4a5059b7
-#odd odd158-multicity bea64563a2 81aa1abe2a 425507ddd2 37fd58692a
+#odd odd158-multicity bea64563a2 81aa1abe2a 4a7f6f848a 13132b5fd4
 #odd odd159-hop 70cc99d966
 #odd odd160-stay 6601c3bd47 7efb2f6b29 eeba701c64 d2775f98b5
 #odd odd161-cruise f3b701bb2f b162fdd54d 7a82035ca9 77b59ef1c2 58958b4cc2 c4909715a0 7b2b6953a7 b0268290a6 8560f3914a
-#odd odd162-multicity d9112f066e 2fd67c61df 5ccaeeca8a a3eed37c2a
+#odd odd162-multicity 268565e742 2fd67c61df 5ccaeeca8a a3eed37c2a
 #odd odd163-hop 701315d55f
 #odd odd164-stay 3f83597304 bcbb88de52 f55fc19f0e
 #odd odd165-cruise d606618204 ff9c68f438 6238304055 8dd78a38be 3483a68ba2 13ee5f9b23 aedeb6c9f4
-#odd odd166-multicity 0db1d46de6 81732bad7e fbd8e0959a 49d6084852 78edd5b2b7 0861cd1494 e58142bffa 1ad46abcad 11975a0c0a b6babdc192 051cb5e514
+#odd odd166-multicity 0db1d46de6 81732bad7e fbd8e0959a 49d6084852 78edd5b2b7 0861cd1494 e41370b111 1ad46abcad 11975a0c0a b6babdc192 051cb5e514
 #odd odd167-hop 3e49172b1d
 #odd odd168-stay d3fc7bed82 877a182e9c 67f690059e a967d2a94f 3ea0abfeb7
 #odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 3bee33f7a1 75b698552c ef8df1a367 3f9a0a9301
 #odd odd170-multicity 04a6fbc7c1 0fd5c15fd6 0c1dd2ffec 6cd69b6243 a1b5e1af78 6720e02752 f884b099e7 938cd1e3b9
 #odd odd171-hop 420378d7c5
 #odd odd172-stay 21bdd95fc9 dc02e72410 47f9f94d2c f5d3bbf8d4
-#odd odd173-cruise 72986d35d4 153dfe0e82 b369a2ad7d 0ce17a8124 c5b8ddcbe5 d01286feef e9ce915cfa 53a4cbff3c
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 1c9681c73f 86b9462770 73ee3a99f1 9a97ecacb4 e191c02882
+#odd odd173-cruise 72986d35d4 153dfe0e82 b369a2ad7d 0ce17a8124 c5b8ddcbe5 d01286feef e9ce915cfa 5c6c398dc8
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 1c9681c73f 86b9462770 73ee3a99f1 9a97ecacb4 0029e6029c
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay 814c42a0c3 92274f61fb
 #odd odd177-cruise 2759ffb807 31727ae466 1b5763e758 52c629fe54 a09e2b7c80 a78d08656a 58b7928be9 1d07866858
-#odd odd178-multicity 8c7c7e2ca2 f4f27cb6ff 133e27f4fa 7d7000399a 9c26360f31 7507593421 431761f2a2 4ff0696a8e 2a3ee5bab6 66bae1d2e0 9329c5c638 f69faa274e
+#odd odd178-multicity 8c7c7e2ca2 f4f27cb6ff 133e27f4fa 7d7000399a 9c26360f31 7507593421 431761f2a2 4ff0696a8e 2a3ee5bab6 66bae1d2e0 9329c5c638 305bd46d55
 #odd odd179-hop 420378d7c5
-#odd odd180-stay 55bbda6d40 38c7e906f9 faa15196e2 d1c17cdeeb 264acf8c05
+#odd odd180-stay 55bbda6d40 38c7e906f9 faa15196e2 85b688dbb6 264acf8c05
 #odd odd181-cruise 5279faae8e 59f34c0c45 27025d2485 0aed64b772 fb37dc772c 65cb08a1eb 2b9152212e 055b1c5b93
-#odd odd182-multicity 2213858ec0 0ced02b8cb f6eb70d65c 9d5f089c78 b2511ae06b 3474f8d106 d2208c309f 6d6f13d73c
+#odd odd182-multicity 2213858ec0 0ced02b8cb f6eb70d65c 9d5f089c78 b2511ae06b 3474f8d106 d2208c309f 487e8fd7f3
 #odd odd183-hop 8d80fba79d
 #odd odd184-stay 055b175d8d d27013f306
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
-#odd odd186-multicity 82de85c354 c31dce9fd2 6331d8c1ff c26de37565 fba39616ee 010100556a 7088fa41a6 def2896920 b52b3ed86d 511794f783 f4af6e5cb9
+#odd odd186-multicity 82de85c354 c31dce9fd2 6331d8c1ff c26de37565 fba39616ee 010100556a 7088fa41a6 def2896920 48006d35bc 511794f783 f4af6e5cb9
 #odd odd187-hop d0e58fe2b7
 #odd odd188-stay 017104779b 26a734d5db c91cc61b69 39ce1c5245
 #odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 db43ae6f61 03d4314570 0b352ab47b 2530950d3e 6b24078b00 1cd558e5c8
-#odd odd190-multicity 573b7c75e4 af7a641f67 7ac17b2b2e 1f0b703f9b 6e9d62e530 fdf1a3aad5 f072acea37 477a5362dd 11ba48e57d
-#odd odd191-hop e6504c7f2a
+#odd odd190-multicity 1aeff1868d af7a641f67 7ac17b2b2e 1f0b703f9b 6e9d62e530 fdf1a3aad5 f072acea37 477a5362dd 11ba48e57d
+#odd odd191-hop 297a9c546b
 #odd odd192-stay 9d166440e1 f0de3f61ed e49416e660 01c58107f3
-#odd odd193-cruise 5136b201c5 c6b8e79336 1b5763e758 1266bd23ed 341b1360bd d1f796681e
+#odd odd193-cruise 5136b201c5 c6b8e79336 1b5763e758 5c81443d51 341b1360bd d1f796681e
 #odd odd194-multicity 7f1b4dc78d 50e7a4b8fc ee335977bf bf1f9e6beb 6a3519c7aa f9e363ecaf
 #odd odd195-hop 932ad155cb
 #odd odd196-stay bece2ee7cf 7ba2e5d7af 81232b9514
@@ -3146,55 +3146,55 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd199-hop b14977484d
 #odd odd200-stay 203d74de0c 324333211e 80e18d0fd4 ee0bda3c63 5a069626c7
 #odd odd201-cruise b889b70401 3888fc9c12 5c4a153495 d54bd066a6 4c5ad77a3a dab344e03e 9aeba51c35 e2a59f2102 e087860606
-#odd odd202-multicity 851b6181fb 1fd1966b9c 6d79724693 8210662fd7 24d319a49f f62890b85a 618168cbad 97f605c239 e5b1821508 4efb22656d 3a41c5de1a
+#odd odd202-multicity 851b6181fb 1fd1966b9c 6d79724693 0b3e738edf 24d319a49f f62890b85a 618168cbad 97f605c239 e5b1821508 4efb22656d 3a41c5de1a
 #odd odd203-hop 9b53f59b80
-#odd odd204-stay 31fd38764a 3cf9cd9b8e 683d3b47d8 357abafe30
-#odd odd205-cruise 9103905f00 22ae2e5a8b e90660de2a 965f35ce0b c5b8ddcbe5 f4bd1e5592 fbd5843d93 257388da00
+#odd odd204-stay 9d3afe7f88 3cf9cd9b8e 683d3b47d8 357abafe30
+#odd odd205-cruise 9103905f00 22ae2e5a8b b324cd2fd9 965f35ce0b c5b8ddcbe5 f4bd1e5592 fbd5843d93 257388da00
 #odd odd206-multicity 83656660f0 86433c8b0b 7f16ff79b0 bf0ac951b2 5a4b4809d9
 #odd odd207-hop a1bfc59fa4
 #odd odd208-stay bd4149d610 a39034fa99 17780a198d
 #odd odd209-cruise 995169400b 95d783438d 996e3eeee9 7fc43292d5 1721f77c54 9d10b68ef1
 #odd odd210-multicity e4d4a648a7 8b455100cf 8644373c4c 562d8c807d ed8993a2e8 4199647ed8 c2b1b23de8 55b73c39ec
 #odd odd211-hop 84bd77d264
-#odd odd212-stay cd435f399b ef73199d04 93bc9bfb88
+#odd odd212-stay cd435f399b ef73199d04 07f4f58ad7
 #odd odd213-cruise c454152626 187b2e0e74 a1a25303c2 136e10bd89 c1cc06f443 68a9e4fb93
 #odd odd214-multicity 09136a1dc2 cf16f6da58 09acf0af64 b74dda7444 aa979e9acc aa47eacb19 9db36ebda6 dd10eb86a3 cff8affaeb b6e727e228 b0411f682c 77fde5438e
 #odd odd215-hop 101c42cb96
 #odd odd216-stay 10141a6e10 f1e3708fba b41067959e 7803729150
 #odd odd217-cruise 7e01aeee8d fd21da6c09 9230639401 295c89e858
-#odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 6ee23ff520 a32a816bed 64c1ed4867 9ae8cd1c3f
+#odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 46e7a35230 2638b8c922 64c1ed4867 5ea135e740
 #odd odd219-hop 2fadc1e87d
-#odd odd220-stay f4760c4a9c 3e24dbc68a 2b14fb13ae 98a1ec5f60
+#odd odd220-stay f4760c4a9c 89cdcb552f 6f41548886 98a1ec5f60
 #odd odd221-cruise d592d6e011 c07527e00f eb08a0b2a7 f2183d1f0c 918a26bda3 ac1ee709ac
 #odd odd222-multicity 8e8c5abff5 6ed047ff6a 0b36b3d365 4e2bd2ed1e 61e2046948
 #odd odd223-hop 4bd6385e47
 #odd odd224-stay b4c6ab41b0 57ecea88fe 0e8298b472 15ef007034
 #odd odd225-cruise 93f2bc43de 072d8a9e66 f7caa60d9f 4217144cb9 fa3db673db d01286feef dfc8800aad
-#odd odd226-multicity b2b9ec2eeb 6d358bc889 3f689599f1 0f7ae9e598 c820abb432 a77e28f071 aa937361d6 22f78ade23 ee16aab0b5
+#odd odd226-multicity 62121cc50c 66ca3f694d 3f689599f1 0f7ae9e598 c820abb432 a77e28f071 aa937361d6 22f78ade23 ee16aab0b5
 #odd odd227-hop 7bdeb54b41
 #odd odd228-stay 994b08dbb9 9211de4038 9c31a2eb50
 #odd odd229-cruise eb3ceb789b 22184c69dd 10bad6f7ac 4217144cb9 8a1f60efc0 1a37f8b0a6
 #odd odd230-multicity 7588f1ccda 16ffc4a4f9 dbae3821e2 db75c02f4a
 #odd odd231-hop 7e6ea597b3
 #odd odd232-stay 9e58cbcda8 648adddcab
-#odd odd233-cruise bc8dedb7f3 6f27e448ca 9622170668 c683772028 918a26bda3 3d45ff7340 73e73af61b
-#odd odd234-multicity ba9a541dcd 13a6fe6f48 71e37648fb 59883e7bfa
+#odd odd233-cruise bc8dedb7f3 6f27e448ca 9622170668 c683772028 918a26bda3 3d45ff7340 8f9e9d01bd
+#odd odd234-multicity 98f2e24792 13a6fe6f48 71e37648fb 59883e7bfa
 #odd odd235-hop 420378d7c5
-#odd odd236-stay 36f1534fbf 5e91ec4483 3d519c23d4 d9da1cd271
-#odd odd237-cruise feadccaa78 8e21c5b1af 0e3d065b05 8eb682654a 4afb7909bc 0d0fe840fb e199658142
+#odd odd236-stay 36f1534fbf 5e91ec4483 3d519c23d4 2cac70682b
+#odd odd237-cruise feadccaa78 8e21c5b1af 0e3d065b05 8c77159bdb 4afb7909bc 0d0fe840fb e199658142
 #odd odd238-multicity 0aed258254 1a37aeb836 068d2778f0 86b223478e 65da896c0b
 #odd odd239-hop 907cea1ea9
 #odd odd240-stay 9f7391abe0 9396ef088b 4ce672a921 4844eaaf79
 #odd odd241-cruise e99523de4c a6827f32a6 e445934f50 e6a5001cf5 50b11220cd 06ff3439dd e0f4141008
-#odd odd242-multicity ecda4632a9 3412fc5e57 1412bd9036 eb67585862 82bd0d6922 64ab953456 8cf241f3e9
+#odd odd242-multicity 10c1ab8aaf 3412fc5e57 1412bd9036 eb67585862 82bd0d6922 64ab953456 74f8a271f5
 #odd odd243-hop 6d52f5d2cf
 #odd odd244-stay ed75c2c985 54f93f3d94 8520b64278 2d8badb47b
-#odd odd245-cruise 1f4fc080d1 75c2503e7d 111d741d9a 4217144cb9 967ffab2ed e7269e64a0 b5ce1eb5db
-#odd odd246-multicity c4057a4f0c 11571bf0db a6fe55f4da 08e55bf22a 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 474b3029b9 494f1884b2
+#odd odd245-cruise 1f4fc080d1 75c2503e7d 36402d2365 4217144cb9 967ffab2ed e7269e64a0 b5ce1eb5db
+#odd odd246-multicity c4057a4f0c 11571bf0db a6fe55f4da 08e55bf22a 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 674275f1c9 ecb911e87c
 #odd odd247-hop 02cfee6300
 #odd odd248-stay 0557ad94a6 23239bb0fa 6c5266eefe f89bb2229f 22b1164141
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 6ebb276e48 2e9a233cb1
-#odd odd250-multicity c3d981dafb 21ea86a091 42b2e2aa4d 10e7c46aa8 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
+#odd odd250-multicity c3d981dafb 21ea86a091 42b2e2aa4d 7e88e142fc a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
 #odd odd251-hop 70a55843d7
 #odd odd252-stay 40233b34d2 3315a1e17a e5d248a34f 4887d489a5 012e4d731d
 #odd odd253-cruise a983fe2af7 2b454e3925 3a3af725f8 4217144cb9 b5083886ce 0f576bd88a 0a1182cb79
@@ -3204,7 +3204,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd257-cruise 7a36fd02b3 92f257e875 1808bbf65a f2183d1f0c 0ddd42424e 03d3e4223d
 #odd odd258-multicity 118a39239e 2c3ee9ae4c 8b7d8aea78 f02e89d948 73265ec166 03d3e4223d
 #odd odd259-hop a4c689dc4a
-#odd odd260-stay 805c62cb44 aeb34d63f6
+#odd odd260-stay 65716797c0 aeb34d63f6
 #odd odd261-cruise 885b40fbd9 7a4a22e2f3 ce57b234dc 91a54a6eb4 cde2bd422e f9c86dfcff 96f8e1f692
 #odd odd262-multicity 892889d7a8 0139b20386 0a26ff86e6 5dbe08c851 7d450f4708 e9472f8868 4e199992eb a1419c3d03
 #odd odd263-hop 38959f4b9c
@@ -3217,7 +3217,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd270-multicity 0f17133cea f3d5733105 8ece1be59a 4e9e1c456c
 #odd odd271-hop 12fc253e24
 #odd odd272-stay 754dfc2b82 5111de1bd3
-#odd odd273-cruise dd1d870626 ec65b38769 bf92d6a169 64fbbf690b acfe6b05c9 32e17960ff
+#odd odd273-cruise dd1d870626 ec65b38769 f128c8f3f8 b0acaada5f acfe6b05c9 32e17960ff
 #odd odd274-multicity de30c7bf81 9531798215 b68786fb33 a3554947ba 7b9fcf4b2b d9e3aef5df 9fcb5f1c69 a3c6085301 b341fecc9a
 #odd odd275-hop 306088dd7f
 #odd odd276-stay 6c16b9f338 f5c76fcfc5 d17e96d4f6
@@ -3229,19 +3229,19 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd282-multicity a190169490 9a7fbde2bd 83051f1369 4164f807a6 8553d577e9
 #odd odd283-hop b67747ea49
 #odd odd284-stay 8b3b68d1c7 1edf2a1aee f99a26c0c9 862044a062 3251055413
-#odd odd285-cruise e7e3f9ed7c 3499243db6 719762b995 e584986012 c5b8ddcbe5 9285ed9947 d88f6b08a4
+#odd odd285-cruise e7e3f9ed7c 5c4c0f3131 719762b995 e584986012 c5b8ddcbe5 99edab965d d88f6b08a4
 #odd odd286-multicity 5b37982ef9 1c2e72df7a deb5b88abc 446d768311 05bfc8b20e 3a7045b3fe 7d83f8fa13 9e3d6d235a
 #odd odd287-hop e483da572d
 #odd odd288-stay f7486bf00c f3f346c85c f412a0f250
-#odd odd289-cruise 515a3a64b8 d56c286bcf 10bad6f7ac f2183d1f0c aa2c210584 a64e7024f9 902fd01812
+#odd odd289-cruise 515a3a64b8 d56c286bcf 10bad6f7ac f2183d1f0c aa2c210584 1220e94749 902fd01812
 #odd odd290-multicity 1e1e98fa22 b0cb25a232 c05f55d7d1 0b1eab50e0 4f101deeeb 132842b5db
 #odd odd291-hop 0972a8d938
 #odd odd292-stay eec87429f2 8a4021426b 197e6e05fc a29558aec5 6814c284ea
 #odd odd293-cruise ef878e0cae df8044c2cd aa80a6bd44 fe9d575218 1fe4af264a d1650ebdb3
-#odd odd294-multicity 11d3029f55 58c2e57b29 bf6dcfc67a 35576751e5 057af351b0
+#odd odd294-multicity 11d3029f55 b0bb5646cc bf6dcfc67a 35576751e5 057af351b0
 #odd odd295-hop c6e5a5ca09
 #odd odd296-stay 18d0e77f49 d34eec5286 f3b2a1a15f
 #odd odd297-cruise f9e582dd7e 606ec09683 15e91bcaf8 a215a45d80 fa7c5431ac a7957a7c9f d8883c3e6f 57d0b3e604 db37f78cf0
-#odd odd298-multicity b43b2fc4fa 4b47d965db 8a01fd6171 bcdbe19cce fff8607ec9 878f093ffd 65e2f10db6 3ded8471d5
+#odd odd298-multicity b43b2fc4fa 4b47d965db 5949a080ac bcdbe19cce fff8607ec9 35e30259f9 65e2f10db6 3ded8471d5
 #odd odd299-hop 8fdf4a3fac
 #odd odd300-stay b6fab437df fa6cc9e9e1 b6f7d13851 89aa45e543 45ac869fff
