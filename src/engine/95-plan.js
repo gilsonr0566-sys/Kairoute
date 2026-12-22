@@ -128,10 +128,11 @@
       suggest: (fit.suggest || []).slice(), noLunch: fit.noLunch || null, orderExtra: fit.orderExtra || 0 };
   }
   // Step 8: the final guard. Any broken safety rule turns the day into a safe day that says why.
-  function guard(plan, win) {
+  // (siteDay: the day's facts of its sights, so a stop reached too late is said with the limit it misses: R-61.)
+  function guard(plan, win, siteDay) {
     const why = [];
     if (win.hard && plan.end > win.endBy) why.push("would end " + (plan.end - win.endBy) + " min after the time to be back");
-    plan.items.forEach(x => { if (x.t === "stop" && x.late) why.push(x.name + " reached after its last entry"); if (win.hard && x.t === "stop" && x.at + (x.min || 0) > win.endBy) why.push(x.name + " runs past the time to be back"); });
+    plan.items.forEach(x => { if (x.t === "stop" && x.late) why.push(x.name + " reached " + E.lateSaid(siteDay ? E.lateLimit(siteDay(x.id), x.at, x.min) : null)); if (win.hard && x.t === "stop" && x.at + (x.min || 0) > win.endBy) why.push(x.name + " runs past the time to be back"); });
     // Checked from the plan itself, not the planner's word (Nov 19 review): every ride between two places apart takes time;
     // on a ship, train or plane day no ride is a guess (a place not on the map), and the ride back of half an hour or
     // more carries its extra time.
@@ -152,7 +153,7 @@
     }
     return why;
   }
-  E.guardPlan = (plan, win) => guard(plan, win);
+  E.guardPlan = (plan, win, siteDay) => guard(plan, win, siteDay);
   function safeDay(i, win, tr, why) {
     const r = E.walkDay([], win, tr.estimate, null);
     return Object.assign(shortForm(i, win, { seq: [], r }, new Set(), null), { safe: true, explain: ["Kept to the safe minimum: " + why.join("; ") + "."] });
@@ -659,7 +660,7 @@
       { const k = plan.items.findIndex(x => x.t === "stop"), st = plan.items[0];
         if (k > 0 && st && st.t === "start" && plan.items.slice(1, k).every(x => x.t === "ride") && plan.items[k].wait > 20) {
           const w = plan.items[k].wait; st.at += w; plan.items[k].wait = 0; plan.lateStart = w;
-          explain.push(String(plan.items[k].name).split(",")[0] + " opens at " + E.clock(plan.items[k].at) + ", so the day starts at " + E.clock(st.at) + (d.type === "port" ? ": leave the ship then" : "") + "."); } }
+          explain.push(String(plan.items[k].name).split(",")[0] + " " + E.opensSaid(siteDay(plan.items[k].id), plan.items[k].at) + ", so the day starts at " + E.clock(st.at) + (d.type === "port" ? ": leave the ship then" : "") + "."); } }
       // ONE leave-by time on a leaving or boarding day, read off the plan itself (Nov 20 tester: a leaving day showed
       // 8:15 on the badge, 8:29 in the note and 8:44 on the timeline). out: the ride to the station, airport or ship starts;
       // bags: the bags are collected (when that's a stop of its own); last: the last stop or meal is left.
@@ -713,7 +714,9 @@
       // ...and before a stop that isn't open yet (R-52, never a silent gap: Dec 12 guide read, a day that jumped from 1:57 pm
       // to a museum opening at 4:00 pm with nothing said). The first stop's wait is a later start, said above.
       plan.items.forEach((x, k) => { if (x.t !== "stop" || !(x.wait >= E.IDLE_MIN) || !plan.items.slice(0, k).some(y => y.t === "stop" || y.t === "meal" || y.t === "fixed")) return;
-        explain.push("Free time: about " + dur(x.wait) + " before " + String(x.name).split(",")[0] + " opens at " + E.clock(x.at) + ". Linger where you are or look around nearby."); });
+        // (Hours not known said as the hour it is planned from, not confirmed; a place out in nature, the sun: R-61, R-58.)
+        const sd = siteDay(x.id), nm = String(x.name).split(",")[0];
+        explain.push("Free time: about " + dur(x.wait) + " before " + (sd && sd.daylight ? "sunrise at " + E.clock(sd.daylight.rise) + ", to see " + nm + " in daylight" : sd && sd.assumed ? E.clock(x.at) + ", the hour " + nm + " is planned from (its opening hours are not confirmed)" : nm + " opens at " + E.clock(x.at)) + ". Linger where you are or look around nearby."); });
       // Lunch the traveler put after a stop that isn't there: said, never moved without a word (Nov 20: the extra time for
       // the way back can leave no room where it was put).
       { const at = d.mealAt && d.mealAt.Lunch != null ? String(d.mealAt.Lunch) : null, li = plan.items.findIndex(x => x.t === "meal" && x.meal === "Lunch");
@@ -738,7 +741,7 @@
         seenBy.set(String(x.id), new Set(inc.map(m => String(m.id))));
         if (inc.length || f.length) { x.includes = inc.map(m => m.name).concat(f.map(m => m.name)); x.includesIds = inc.map(m => m.id).concat(f.map(m => m.id)); } });
       plan.items.forEach(x => { if (x.t !== "stop") return; const g = groups.groupOf.get(String(x.id)); if (g != null && keptIds.has(String(g))) x.within = (byIdR.get(String(g)) || {}).name; });
-      const bad = guard(plan, win);
+      const bad = guard(plan, win, siteDay);
       if (bad.length) return { plan: safeDay(i, win, tr, bad) };
       const sightIds = [];
       const byIdHere = new Map(ranked.map(s => [String(s.id), s]));

@@ -50,7 +50,9 @@ const firstOnly = p => { const k = p.items.findIndex(x => x.t !== 'start' && x.t
 const idle = p => { const f = firstOnly(p); return p.items.reduce((a, x, k) => a + (k === f ? 0 : x.t === 'stop' || x.t === 'ride' ? x.wait || 0 : x.t === 'meal' && !x.onBoard ? x.early || 0 : 0), 0); };
 // The waits of 20 minutes or more: { k: the item waited for, w: minutes, door: at a stop's door (else before lunch) }.
 const waitsOf = (p, E) => { const f = firstOnly(p), out = []; p.items.forEach((x, k) => { if (k === f) return; const w = x.t === 'stop' ? x.wait || 0 : x.t === 'meal' && x.meal === 'Lunch' && !x.onBoard && x.during == null ? Math.max(x.early || 0, x.freeBefore || 0) : 0; if (w >= E.IDLE_MIN) out.push({ k, w, door: x.t === 'stop' }); }); return out; };
-const said = (p, x) => (p.explain || []).some(l => x.t === 'stop' ? l.includes('before ' + String(x.name).split(',')[0] + ' opens at') : /^Free time: about .* before lunch/i.test(l));
+// (a stop's wait is said with its hours as the day has them, R-61: "before X opens at 4:00 pm", hours not known "before
+// 9:00 am, the hour X is planned from", a place out in nature "before sunrise at 6:45 am, to see X in daylight")
+const said = (p, x) => { const n = String(x.name).split(',')[0]; return (p.explain || []).some(l => x.t === 'stop' ? l.includes('before ' + n + ' opens at') || l.includes(', the hour ' + n + ' is planned from') || l.includes(', to see ' + n + ' in daylight') : /^Free time: about .* before lunch/i.test(l)); };
 const mineDay = d => !(d.order && d.order.length > 1) && !d.pinned && !d.locked && !Array.isArray(d.only);
 // The traveler's own pick: ticked by them on this day, or on another day in the same place (the planner may move a
 // pick to the day of the area it stands in, or off a day it is shut: still theirs).
@@ -109,7 +111,7 @@ function caseFails(E) { const fails = [], cs = cases(); if (cs.length < 3) fails
   for (const t of cs) { let p0; try { p0 = plan(E, t.bucket)[t.only]; } catch (e) { fails.push(`${t.name}: does not plan`); continue; }
     if (t.want === 'keeps') { // the traveler picks what the app planned plus the sight it left out for its wait
       const b = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), places), sites = ((b.cities[t.own.city] || {}).sites || []).concat((b.cities[t.own.city] || {}).farther || []);
-      const left = (p0.explain || []).map(l => (/^(.+?) opens at .*: left out so you aren't kept waiting\. Add it if you'd like to wait for it\.$/.exec(l) || [])[1]).filter(Boolean).map(n => (sites.find(s => s.name === n) || {}).id).filter(id => id != null).map(String);
+      const left = (p0.explain || []).map(l => (/^(.+?) (?:opens at|is planned from|is seen in daylight from sunrise at) .*: left out so you aren't kept waiting\. Add it if you'd like to wait for it\.$/.exec(l) || [])[1]).filter(Boolean).map(n => (sites.find(s => s.name === n) || {}).id).filter(id => id != null).map(String);
       const mine = stops(p0).map(x => String(x.id)).concat(left); if (!left.length) { fails.push(`${t.name}: the day as saved leaves no sight out for its wait, so the case shows nothing (update this check)`); continue; }
       Object.assign(t.own, { selected: mine, mine: mine.slice(), own: true, wantsOnly: false }); const p = plan(E, t.bucket)[t.only], st = stops(p).map(x => String(x.id));
       const kept = left.filter(id => st.includes(id)), waits = p.items.filter(x => x.t === 'stop' && (x.wait || 0) >= E.IDLE_MIN && left.includes(String(x.id)));
