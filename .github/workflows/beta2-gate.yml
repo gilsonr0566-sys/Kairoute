@@ -92,7 +92,7 @@ jobs:
   engine:
     name: "3 Engine: engine rules, opening hours, reasons, lunch"
     runs-on: ubuntu-latest
-    timeout-minutes: 65  # Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
+    timeout-minutes: 65  # Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; Dec 22: 33 min on Dec 18 (run 50306293601), + the daylight check (R-58: about 9 min); before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -118,6 +118,9 @@ jobs:
       - name: A day with nothing planned says only what is true, and its free time ends when the traveler must set off (3 planted bugs caught; R-18, R-47, E112)
         if: always()
         run: node tools/beta2/empty-day-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A place out in nature is planned in daylight and said with the sun, and a sight said closed is closed that date (11 planted bugs caught; R-58, R-18, E122, E123)
+        if: always()
+        run: node tools/beta2/daylight-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: PLACES_DIR=tools/places/data node tools/beta2/lunch-during-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Lunch by 2:30 pm unless the traveler's own picks keep it later, and then said (rules registry R-13, E83)

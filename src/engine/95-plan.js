@@ -151,7 +151,7 @@
   // "Castel" was on neither): read from the sight's tags, which the app sets once per sight. Anything not open-air needs
   // hours; a trip out of town is its own place.
   E.needsHours = s => !!s && !s.far && !E.has(s, "open-air");
-  const ACT = /didn't fit|would arrive after|too late to see before|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan|^The day is yours/;
+  const ACT = /didn't fit|would arrive after|too late to see before|before dark|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan|^The day is yours/;
   // What is known of each place to eat that day: the day's own facts first, else the hours the place has on the map, read
   // for that date (Nov 23 real-map check: 10 of 140 lunches were planned at places shut at that hour, Sorbillo at 11:45 when
   // it opens at noon, because the map hours never reached the planner). Hours this reader can't fully read stay unknown.
@@ -270,7 +270,8 @@
     // guide is right, the day runs up to an hour behind before the ride back).
     const trAll = tr; let trH = null;
     const trHard = () => trH || (trH = E.makeTravel(Object.assign({}, prefs, { keepGuideTime: true }), bucket.legModes, bucket.legs, bucket.transit, bucket.answers, E.piersOf(bucket), bucket.routes));
-    const guides = E.sortFar(bucket.cities || {}), days = bucket.days || [], out = new Array(days.length).fill(null);
+    // R-58: each place out in nature with no hours of its own is seen in daylight that day (E.withDaylight).
+    const guides = E.sortFar(bucket.cities || {}), days = (bucket.days || []).map(d => E.withDaylight(d, guides[d.city])), out = new Array(days.length).fill(null);
     // Each day knows where its place's own sights are, so a gate far from all of them is caught (part 3).
     const spots = key => ((guides[key] || {}).sites || []).filter(s => E.fin(s.lat)).map(s => ({ lat: s.lat, lng: s.lng }));
     const wins = days.map(d => (d.noShore || d.type === "sea") ? null : E.dayWindow(Object.assign({}, d, { siteSpots: spots(d.city), placeName: d.city + " " + ((guides[d.city] || {}).name || "") + " " + (d.typed || "") }), tr));
@@ -296,11 +297,17 @@
     const sel = days.map(d => (d.selected || []).slice()), movedTo = new Map();
     const findSite = (city, id) => city && ((city.sites || []).find(s => String(s.id) === String(id)) || (city.farther || []).find(s => String(s.id) === String(id)));
     const openOn = (s, j) => wins[j] && !wins[j].error && E.allowed(s, prefs, (days[j].sites || {})[s.id] || null, wins[j]);
+    // Why a pick can't be seen on the day it was picked for, as the one real reason (R-18; Dec 22, odd trips: a museum moved
+    // off a leaving morning that ends at 6:30 am was said to be "closed on Friday" when it is open from 10 that day, and a
+    // park, seen only in daylight (R-58), was said closed before sunrise): closed that date; open only outside the day's
+    // time; or, for a place out in nature, daylight only outside it. Said as data (kind) and in words (moveWhy).
+    const offWhy = (s, i) => { const f = (days[i].sites || {})[s.id] || null, w = wins[i], sp = f && !f.closed && f.oh && f.oh.spans && f.oh.spans.length ? f.oh.spans : null;
+      return sp && w && E.fin(w.start) && E.fin(w.endBy) ? { kind: f.daylight ? "dark" : "hours", spans: sp, time: [w.start, w.endBy] } : { kind: "closed" }; };
     // (A locked day gives up no stop of its own and takes only the ones it showed: R-43.)
     days.forEach((d, i) => { if (!wins[i] || wins[i].error) return; const city = guides[d.city];
       for (const id of (d.selected || []).slice().sort()) { if (pinHas(i, id)) continue; const s = findSite(city, id); if (!s || openOn(s, i)) continue;
         const j = days.findIndex((e, k) => k !== i && e.city === d.city && (pins[k] ? pinHas(k, id) : !e.own) && openOn(s, k) && !sel[k].map(String).includes(String(id)));
-        if (j < 0) continue; sel[i] = sel[i].filter(x => String(x) !== String(id)); sel[j].push(id); movedTo.set(String(id), { from: i, to: j, name: s.name }); } });
+        if (j < 0) continue; sel[i] = sel[i].filter(x => String(x) !== String(id)); sel[j].push(id); movedTo.set(String(id), Object.assign({ from: i, to: j, name: s.name }, offWhy(s, i))); } });
     // A pick that stands inside an area picked for another day (a temple on a hilltop site) moves to that day: one
     // walk, not two trips. Never onto or off a locked day; the plan says so.
     days.forEach((d, i) => { if (!wins[i] || wins[i].error) return; const city = guides[d.city]; if (!city) return;
@@ -313,6 +320,11 @@
         movedTo.set(String(id), { from: i, to: j, name: s.name, inside: hs.name, head: String(h) }); } });
     const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dayWord = j => { const t = Date.parse(String(days[j].date || "") + "T12:00:00Z"); return E.fin(t) ? WEEKDAY[new Date(t).getUTCDay()] : "another day"; };
+    // (the words of offWhy: "is closed on Friday", "is open only 10:00 am to 8:00 pm on Friday, outside that day's time
+    // (5:08 am to 6:30 am)", "is seen in daylight, 7:58 am to 8:39 pm on Friday, outside that day's time (...)")
+    const moveWhy = m => { const on = dayWord(m.from), sp = (m.spans || []).map(([a, b]) => E.clock(a) + " to " + E.clock(b)).join(" and "), t = m.time ? " (" + E.clock(m.time[0]) + " to " + E.clock(m.time[1]) + ")" : "";
+      return m.kind === "dark" ? "is seen in daylight, " + sp + " on " + on + ", not long enough inside that day's time" + t : m.kind === "hours" ? "is open only " + sp + " on " + on + ", not long enough inside that day's time" + t : "is closed on " + on; };
+    const openWord = m => m.kind === "dark" ? "a day with daylight for it" : "one of the days it's open";
     // Days are planned in date order, locked or not (R-43: a lock never changes the order, so it changes no other day).
     const order = days.map((d, i) => i);
     // A sight the traveler picked for a day is kept for that day: no other day adds it on its own.
@@ -358,8 +370,9 @@
       // a palace it could just see between opening and its bags, planned only a square before it, and the palace was
       // planned on no day of the stay (the example trip on the built page, Dec 17).
       const canSee = (i, s) => { const w = wins[i], from = w.sightFrom || w.start, to = E.fin(w.sightTo) ? w.sightTo : w.endBy, need = (s.minutes || 30) + 30;
-        if (!E.fin(from) || !E.fin(to)) return true; if (!E.needsHours(s)) return to - from >= need;
-        const f = (days[i].sites || {})[s.id]; if (f && f.closed) return false;
+        // (a place out in nature only in daylight: R-58)
+        const f = (days[i].sites || {})[s.id]; if (!E.fin(from) || !E.fin(to)) return true; if (!E.needsHours(s) && !(f && f.daylight)) return to - from >= need;
+        if (f && f.closed) return false;
         const known = !!(f && !f.allDay && f.oh && f.oh.spans && f.oh.spans.length), last = known && E.fin(f.oh.last) ? f.oh.last : null;
         const spans = f && f.allDay ? [[0, 1440]] : known ? f.oh.spans : [[f && f.hours && f.hours.sundayAfternoon ? 13 * 60 : E.ASSUME_OPEN, E.ASSUME_CLOSE]];
         // (entered by its last entry when one is listed, as every stop is: E.hoursFit)
@@ -460,7 +473,7 @@
         if (win.liftNoTime) { const L = win.liftNoTime; explain.push("There isn't time to ride the " + L.name.toLowerCase() + " up" + (L.top !== "the top" ? " to " + L.top : "") + " and back down today: up, and the queue down, take about " + L.need + " min, and you are ashore from " + E.clock(win.start) + " to be back by " + E.clock(win.endBy) + ". The plan stays by the landing."); }
         if (win.leaveEarly && win.start < 0) explain.push("Your " + (E.MODES[d.mode] || E.MODES.flight).label.toLowerCase() + " leaves early this morning, so you set out the evening before, at " + E.clock(win.start) + ", to be there by " + E.clock(win.endBy) + ". Plan the evening before to end in time.");
         else if (win.leaveEarly) explain.push("The day starts at " + E.clock(win.start) + ", " + win.leaveEarly + " min before your planned start of " + E.clock(win.plannedStart) + ", to be " + (d.type === "embark" ? "at the cruise terminal" : "there") + " by " + E.clock(win.endBy) + ".");
-        for (const [id, m] of movedTo) if (m.from === i) explain.push(m.inside ? m.name + " is inside " + m.inside + ", so it's planned with it on " + dayWord(m.to) + "." : m.name + " is closed on " + dayWord(i) + ", so it's planned on " + dayWord(m.to) + ".");
+        for (const [id, m] of movedTo) if (m.from === i) explain.push(m.inside ? m.name + " is inside " + m.inside + ", so it's planned with it on " + dayWord(m.to) + "." : m.name + " " + moveWhy(m) + ", so it's planned on " + dayWord(m.to) + ".");
         for (const id of sel[i]) {
           // A pick this place's guide doesn't have (a guide replaced, a saved list from another guide) is never dropped in
           // silence: it is counted, and the day says so (Nov 27, a ship day: "the reasons are above" with no reason above).
@@ -726,9 +739,10 @@
       noHours.forEach(x => { x.hoursUnknown = true; });
       // Every stop carries its hours for the date as the plan used them, so the screen shows them (or "not confirmed")
       // beside the stop: the open spans and where they come from, the last entry, and what the calendar does to them.
-      plan.items.forEach(x => { if (x.t !== "stop") return; const sd = rawDay(x.id) || {}, h = sd.hours || {};
-        const own = !x.hoursUnknown && sd.oh && sd.oh.spans && sd.oh.spans.length ? { spans: sd.oh.spans, last: sd.oh.last != null ? sd.oh.last : null, src: h.src || sd.hoursFrom || "" } : null;
-        x.hours = Object.assign({ need: !!needById.get(String(x.id)) }, own || {}, x.hoursUnknown ? { unknown: true, planned: assumeFor(sd)[0], why: h.why || "" } : {}, sd.allDay ? { allDay: true } : {},
+      // (A place out in nature seen in daylight carries the sun's times as daylight, never as opening hours: R-58.)
+      plan.items.forEach(x => { if (x.t !== "stop") return; const sd = rawDay(x.id) || {}, h = sd.hours || {}, dl = sd.daylight;
+        const own = !dl && !x.hoursUnknown && sd.oh && sd.oh.spans && sd.oh.spans.length ? { spans: sd.oh.spans, last: sd.oh.last != null ? sd.oh.last : null, src: h.src || sd.hoursFrom || "" } : null;
+        x.hours = Object.assign({ need: !!needById.get(String(x.id)) }, own || {}, dl ? { daylight: [dl.rise, dl.set] } : {}, x.hoursUnknown ? { unknown: true, planned: assumeFor(sd)[0], why: h.why || "" } : {}, sd.allDay ? { allDay: true } : {},
           h.notes && h.notes.length ? { notes: h.notes.slice() } : {}, h.holidayUnsure ? { holiday: h.holidayUnsure } : {}, h.restUnsure ? { rest: true } : {}, h.seasonChange ? { seasonChange: true } : {}, sd.fromTown ? { fromTown: true } : {}); });
       if (noHours.length) { const sun = noHours.filter(x => x.hours.planned[0] !== E.ASSUME_OPEN), rest = noHours.filter(x => !sun.includes(x)), nm = l => E.listWords(l.slice(0, 3).map(x => String(x.name).split(",")[0]), "and") + (l.length > 3 ? " and " + (l.length - 3) + " more" : "");
         if (rest.length) explain.push("Opening hours not confirmed for " + nm(rest) + " on this date: planned between " + E.clock(E.ASSUME_OPEN) + " and " + E.clock(E.ASSUME_CLOSE) + ". Check before you go.");
@@ -872,7 +886,7 @@
     // on Monday" while Monday had no room for it): otherwise the day it was picked for says it didn't fit there either.
     for (const [id, m] of movedTo) { const p = out[m.from], q = out[m.to]; if (!p || !p.explain) continue;
       const holds = o => !!(o && o.items && (o.items.some(x => x.t === "stop" && (String(x.id) === id || (x.includesIds || []).map(String).includes(id))) || (o.folded || []).map(String).includes(id)));
-      const k = p.explain.findIndex(t => t.startsWith(m.name + (m.inside ? " is inside " : " is closed on ")));
+      const k = p.explain.findIndex(t => t.startsWith(m.name + (m.inside ? " is inside " : " " + moveWhy(m) + ",")));
       // The same as data, on the plan of the day the pick was moved off (movedOut: where it went, the area it stands in,
       // whether that day's plan has it, and the sentence said of it): the sights list reads it, so a sight the planner
       // keeps with its area on another day is never shown as one the day has no time for (R-21; Dec 14, the sample
@@ -880,7 +894,8 @@
       // above "It fits now, with 2 h 14 min to spare").
       // (to: the day's number in the trip, which is what the screens count by; here the days are the stay's own.)
       const tripDay = j => days[j] && days[j].i != null ? days[j].i : j;
-      const mo = { id, to: tripDay(m.to), inside: m.inside || null, head: m.head || null, held: skip(m.to) ? null : holds(q), say: null }; (p.movedOut = p.movedOut || []).push(mo);
+      // (kind: why the day it was picked for can't have it, when it isn't kept with an area: closed, hours or dark)
+      const mo = { id, to: tripDay(m.to), inside: m.inside || null, head: m.head || null, held: skip(m.to) ? null : holds(q), say: null, kind: m.inside ? null : m.kind || "closed" }; (p.movedOut = p.movedOut || []).push(mo);
       const said = () => { mo.say = k >= 0 ? p.explain[k] : null; };
       // (A day planned on its own, for the sights list's trials, has no plan of the other day to ask: the move stands as
       // said, never "it didn't fit that day" of a day that was not planned.)
@@ -888,10 +903,10 @@
       // Picked on another day of the stay too, and planned there: that day is named, never "it didn't fit" (Nov 23 odd-screen:
       // every sight ticked on a leaving day said two sights "didn't fit on Friday" while Thursday's plan had both).
       const other = out.findIndex((o, j) => j !== m.from && j !== m.to && holds(o));
-      if (k >= 0 && other >= 0) { p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ": seen on " + dayWord(other) + "." : m.name + " is closed on " + dayWord(m.from) + ", and it's planned on " + dayWord(other) + "."; mo.to = tripDay(other); mo.held = true; said(); continue; }
+      if (k >= 0 && other >= 0) { p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ": seen on " + dayWord(other) + "." : m.name + " " + moveWhy(m) + ", and it's planned on " + dayWord(other) + "."; mo.to = tripDay(other); mo.held = true; said(); continue; }
       // With the numbers the other day's planner gave (what it needs and what was left there), never a bare "didn't fit".
       const qw = q && q.dropWhy && q.dropWhy[id], num = qw && /\d/.test(qw) ? " (it " + qw + ")" : "";
-      if (k >= 0) p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ", planned on " + dayWord(m.to) + ", but it didn't fit that day" + num + "." : m.name + " is closed on " + dayWord(m.from) + ", and it didn't fit on " + dayWord(m.to) + ", one of the days it's open" + num + "."; said(); }
+      if (k >= 0) p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ", planned on " + dayWord(m.to) + ", but it didn't fit that day" + num + "." : m.name + " " + moveWhy(m) + ", and it didn't fit on " + dayWord(m.to) + ", " + openWord(m) + num + "."; said(); }
     // Every tick is answered on its own day (R-21): a sight ticked on two days and taken by the other one is named here
     // with that day, never left unsaid (odd trips, Nov 25: two churches ticked on Friday and Sunday were explained
     // only on Sunday, and Friday's screen said nothing of them).

@@ -55,16 +55,21 @@ function readTable(E) {
 }
 // Days of the odd trips that still fail the reading, each by the reading's key. The list is exact: a new failure fails
 // the release, and so does a listed one that no longer fails (it was fixed: take it off). None is a saved trip's.
-// Read on Dec 17: on the Madrid arrival evening (odd082) the split gives the day the palace, open till 7 pm, but the day
-// holds a pick of the traveler's moved there from a leaving day with no time (the Prado, which it reaches after its last
-// entry); a day with the traveler's picks adds no sight of its own (Nov 18), so the palace is offered, not planned. In
-// Helsinki (odd088) the long last day tries the island fortress, which it reaches after its last entry, and plans none
-// of its own area's sights, the cathedral among them: they are offered (a short afternoon did the same until Dec 18:
-// a short day now starts at a sight it can walk to, and that afternoon plans two). The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
+// Read on Dec 17: on the Madrid arrival evening (odd082) the split gave the day the palace, open till 7 pm, but the day
+// held a pick of the traveler's moved there from a leaving day with no time (the Prado); a day with the traveler's picks
+// adds no sight of its own (Nov 18), so the palace was offered, not planned (healed Dec 22 by R-58: the leaving morning,
+// 5:08 to 6:30 am, now says the Prado is open only from 10, and the split gives the palace another day). In Helsinki
+// (odd088) a long afternoon (day 4 since R-58, Dec 22; day 5 before) tries the island fortress, which it reaches after
+// its last entry, and plans none of its own area's sights, the cathedral among them: they are offered (a short afternoon
+// did the same until Dec 18: a short day now starts at a sight it can walk to, and that afternoon plans two). Since R-58
+// the stay's 5:30 to 8:00 am morning in March could see the park in daylight from 6:42 am (before R-58 it was planned there
+// at any hour, in the dark), but it plans nothing ("The day is yours until 8:00 am") after trying a sight of 3 h 10 min,
+// and no other day of the stay plans the park. Both are days that try one sight they can't have and plan nothing else
+// (to be fixed next: such a day starts from a sight it can see). The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
 // sights another day's area keeps), not the stay's split.
 const KNOWN = new Set([
   '1 odd046-multicity day 6 Hyde Park', '1 odd077-cruise day 1 Basilica of Saint John', '1 odd078-multicity day 6 Harbor Lagoon',
-  '1 odd078-multicity day 7 Harbor Lagoon', '1 odd082-multicity day 5 Royal Palace', '1 odd088-stay day 5 Helsinki Cathedral',
+  '1 odd078-multicity day 7 Harbor Lagoon', '1 odd088-stay day 3 Sinebrychoff park', '1 odd088-stay day 4 Helsinki Cathedral',
   '1 odd093-cruise day 4 Old Lighthouse', '1 odd094-multicity day 5 Cuatro Torres Business Area', '1 odd101-cruise day 3 Western Wall',
 ]);
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
@@ -86,8 +91,7 @@ function windowOf(p) {
 // Could this day see sight s (its visit and half an hour more inside the day's own time, in its hours that date)?
 function canSee(E, d, s, [from, to]) {
   const need = (s.minutes || 30) + 30; if (!fin(from) || !fin(to) || to - from < need) return false;
-  if (!E.needsHours(s)) return true;
-  const f = (d.sites || {})[s.id]; if (f && f.closed) return false;
+  const f = (d.sites || {})[s.id]; if (!E.needsHours(s) && !(f && f.daylight)) return true; if (f && f.closed) return false;
   const known = !!(f && !f.allDay && f.oh && f.oh.spans && f.oh.spans.length), last = known && fin(f.oh.last) ? f.oh.last : null;
   const spans = f && f.allDay ? [[0, 1440]] : known ? f.oh.spans : [[E.ASSUME_OPEN, E.ASSUME_CLOSE]];
   // (entered by its last entry when one is listed)
@@ -108,7 +112,8 @@ function read(E, trips) {
       const wins = new Map(idx.map(i => [i, windowOf(plans[i])])), longest = Math.max(...idx.map(i => wins.get(i)[1] - wins.get(i)[0]));
       const homeDay = idx.find(i => b.days[i].type !== 'arrival'), st = homeDay != null ? (plans[homeDay].items || []).find(x => x.t === 'start') : null;
       const home = st && fin(st.lat) ? st : null;
-      for (const i of idx) { const d = b.days[i], p = plans[i], w = wins.get(i); if (d.own || d.locked || d.cleared) continue;
+      // (each day's facts as the planner reads them: a place out in nature with no hours of its own is seen in daylight, R-58)
+      for (const i of idx) { const d = E.withDaylight ? E.withDaylight(b.days[i], city) : b.days[i], p = plans[i], w = wins.get(i); if (d.own || d.locked || d.cleared) continue;
         if ((p.explain || []).some(x => /^A day trip to /.test(x))) continue;
         seen.days++; const stops = stopsOf(i), tag = `${t.name} day ${i + 1} ${d.city} (${d.type})`;
         // 1 SEE

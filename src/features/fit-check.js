@@ -95,7 +95,7 @@ const onPlan = (p, id) => !!(p && !p.error && (p.items.some(x => x.type === "sto
 // or open only outside the day's time: inside is null). The plan of the day it was tried on says so as data (movedOut,
 // 95-plan). The list and the tap then say what the planner says, never "Needs 25 min" or "doesn't fit today" of a day
 // that has the time for it (R-21, Dec 14).
-const movedBy = (p, id) => { const m = p && !p.error && p.engine2 && (p.engine2.movedOut || []).find(x => String(x.id) === String(id)), o = m && trip.days[m.to]; return o ? { inside: m.inside, head: m.head, day: o, held: m.held, say: m.say } : null; };
+const movedBy = (p, id) => { const m = p && !p.error && p.engine2 && (p.engine2.movedOut || []).find(x => String(x.id) === String(id)), o = m && trip.days[m.to]; return o ? { inside: m.inside, head: m.head, day: o, held: m.held, say: m.say, kind: m.kind || null } : null; };
 // Planned the same way as the list's marks (fitRefine), so a sight with a tick is never refused when tapped.
 // A day that can't be planned until the traveler answers a question (which pier, when the flight lands) can't be measured:
 // the pick is kept and the day plan asks its question (Nov 20 sweep: a tick on such a day did nothing and said nothing).
@@ -297,12 +297,15 @@ function closedOpen(d, s, from, planner) { // from: the day it was on until this
     .sort((a, b) => (fameW(b) || 1) - (fameW(a) || 1) || hav(a, s) - hav(b, s)).find(x => fitsWith(d, [x.id]));
   let w = null; try { w = dayWindow(d, city); } catch (e) {}
   // (The page's hours give the reason only when they are what says it is closed; the planner's verdict stands without one.)
-  closedState = { d, s, others, alt, why: planner || !closedForDay(s, d, w) ? "" : closedForDayWhy(s, d, w) };
+  // (The planner's move says its one real reason in its own sentence (R-18): closed that date, open only outside the day's
+  // time, or a place out in nature with daylight only outside it (R-58). A place in the dark is never called closed.)
+  const dark = !!(planner && planner.kind === "dark"), said = planner && planner.kind && planner.kind !== "closed" && planner.say ? String(planner.say).replace(/, (so it's|and it's|and it didn't) .*$/, "") : "";
+  closedState = { d, s, others, alt, why: said || (planner || !closedForDay(s, d, w) ? "" : closedForDayWhy(s, d, w)) };
   const old = document.querySelector(".fitbox"); if (old) old.remove();
   document.body.insertAdjacentHTML("beforeend", `<div class="fitbox" data-day="${trip.active}" data-view="${view}" role="dialog" aria-modal="true" aria-labelledby="fitTitle"><div class="sheet" id="fitSheet">
-    <h3 id="fitTitle">${esc(s.name)} is closed on ${esc(fmtDow(d.date))}</h3>
+    <h3 id="fitTitle">${esc(s.name)} ${dark ? "is seen in daylight" : "is closed on " + esc(fmtDow(d.date))}</h3>
     <p>${closedState.why ? esc(closedState.why.replace(/\.$/, "")) + ". " : ""}Kairoute never plans a sight for a day it can't be visited.</p>
-    ${others.length || alt ? `<div class="fitfixes"><p class="lbl">One tap</p>${others.map((o, k) => `<button type="button" class="btn ${k ? "ghost " : ""}fixbtn" data-act="closedday" data-to="${trip.days.indexOf(o)}">Add it to ${esc(fmtDow(o.date))} ${esc(fmtDate(o.date))}, when it's open</button>`).join("")}${alt ? `<button type="button" class="btn ${others.length ? "ghost " : ""}fixbtn" data-act="closedalt">Add ${esc(alt.name)} today instead (open today)</button>` : ""}</div>` : `<p class="mparts"><b>It isn't open on any day you're here.</b></p>`}
+    ${others.length || alt ? `<div class="fitfixes"><p class="lbl">One tap</p>${others.map((o, k) => `<button type="button" class="btn ${k ? "ghost " : ""}fixbtn" data-act="closedday" data-to="${trip.days.indexOf(o)}">Add it to ${esc(fmtDow(o.date))} ${esc(fmtDate(o.date))}${dark ? ", in daylight" : ", when it's open"}</button>`).join("")}${alt ? `<button type="button" class="btn ${others.length ? "ghost " : ""}fixbtn" data-act="closedalt">Add ${esc(alt.name)} today instead (open today)</button>` : ""}</div>` : `<p class="mparts"><b>It isn't open on any day you're here.</b></p>`}
     <div class="row"><button type="button" class="btn ghost" data-act="fitcancel">Keep my day as is</button></div></div></div>`);
   const b = document.querySelector('.fitbox [data-act="closedday"], .fitbox [data-act="closedalt"], .fitbox [data-act="fitcancel"]'); if (b) b.focus({ preventScroll: true });
 }

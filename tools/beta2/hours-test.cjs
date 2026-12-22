@@ -135,7 +135,7 @@ ok(!E.isMosque({ name: 'Mosque of Cristo de la Luz', content: 'built as a small 
 { const dir = path.join(__dirname, 'snapshots'), PD = path.join(__dirname, '..', 'places', 'data'), places = {}; let n = 0; const wrong = [];
   if (fs.existsSync(PD)) for (const g of fs.readdirSync(PD).filter(g => g.endsWith('.json'))) { const q = JSON.parse(fs.readFileSync(path.join(PD, g))); places[q.key] = q; }
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { const s = E.applyPlaces(JSON.parse(fs.readFileSync(path.join(dir, f))), places), ps = E.planTrip(s);
-    ps.forEach((p, i) => (p && p.explain || []).forEach(t => { const m = /^(.+) is (?:closed on \w+|inside .+), so it's planned (?:with it )?on (\w+)\.$/.exec(t); if (!m) return; n++;
+    ps.forEach((p, i) => (p && p.explain || []).forEach(t => { const m = /^(.+?) is (?:closed on \w+|(?:open only|seen in daylight,) .+? not long enough inside that day's time \([^)]*\)|inside .+), so it's planned (?:with it )?on (\w+)\.$/.exec(t); if (!m) return; n++;
       const k = ps.findIndex((q, j) => j !== i && q && q.items && s.days[j].city === s.days[i].city && new Date(s.days[j].date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) === m[2]);
       const q = ps[k]; if (!q || !q.items.some(x => x.t === 'stop' && (x.name === m[1] || (x.includes || []).includes(m[1])))) wrong.push(`${f} day ${i}: "${t}"`); })); }
   ok(!wrong.length, `a move to another day is said only when that day has it (${n} said, wrong: ${wrong.slice(0, 3).join('; ') || 'none'})`); }
