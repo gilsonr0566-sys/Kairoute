@@ -119,7 +119,12 @@
   // The guide's note on how to get out to a place is read only for a ride between the place and where the day is based
   // (a ride from one trip out to another is planned from the map, never from either note).
   const noteFor = (a, b) => a.travelNote && !b.travelNote ? a.travelNote : b.travelNote && !a.travelNote ? b.travelNote : "";
-  // A travel calculator for one trip's preferences. Pure and memoised per pair (the same pair always gives the same answer).
+  // R-60: what a ride reads of the place it starts from and of the place it goes to, besides where they are (see estimate
+  // below; tools/beta2/ride-memo-check.cjs fails on any other property a ride reads, and on any of these the memo misses).
+  E.RIDE_READS = Object.freeze({ from: Object.freeze(["ele", "travelNote", "access", "acrossWater", "startNote", "roadGap"]),
+    to: Object.freeze(["ele", "travelNote", "access", "acrossWater", "startNote", "roadGap", "bags", "backToShip", "deadline"]) });
+  // A travel calculator for one trip's preferences. Pure and memoised per pair (the same pair always gives the same answer,
+  // whichever asks first: R-60).
   // legs: pinned network times from the places database, keyed by pairKey (walking, road and ferry times).
   // lines: public transport lines from the places files (part 1b).
   // answers(a, b): the app's own timetable answers for a ride ([{ id, min, label, mode, steps, access, egress, ... }]),
@@ -193,10 +198,26 @@
     // would have with no shipped timetable at all. A boat never comes from the pack, and the land parts of a boat ride
     // never read it.
     let noPack = false;
+    // R-60: a ride is remembered for everything it is worked out from, never for its two spots alone. Besides where its
+    // two places are, a ride reads of each their height (the climb of a walk), their notes (a place reached by boat, the
+    // pier a guide names, a port's own sea bus or shuttle), whether they are seen only from the water or lie across it,
+    // and how far the place is from the nearest road; of the place it goes to also bags in hand and a time to be back
+    // for a ship, a train or a plane. Two places on the same spot that differ in any of these never share a ride, and a
+    // place whose height isn't known is its own case, never given another's (Dec 22, the take-over check: a hotel with no
+    // height of its own on a square's spot, 25 m up, took the square's 16 min taxi to a basilica 63 m up, or the square
+    // took the hotel's 28 min walk, whichever asked first, so the same day planned another way round).
+    // (The properties of E.RIDE_READS, each read here by its name: read one by one through the list, the saved test trips
+    // took about half as long again to plan, Dec 22. A number not known, a height missing, is its own case too.)
+    const readsOf = (a, b) => [a.ele, a.travelNote, a.access, a.acrossWater, a.startNote, a.roadGap, b.ele, b.travelNote, b.access, b.acrossWater, b.startNote, b.roadGap, b.bags, b.backToShip, b.deadline];
+    const same = (x, y) => x === y || (x !== x && y !== y);
+    const sameReads = (r, a, b) => same(r[0], a.ele) && same(r[1], a.travelNote) && same(r[2], a.access) && same(r[3], a.acrossWater) && same(r[4], a.startNote) && same(r[5], a.roadGap)
+      && same(r[6], b.ele) && same(r[7], b.travelNote) && same(r[8], b.access) && same(r[9], b.acrossWater) && same(r[10], b.startNote) && same(r[11], b.roadGap)
+      && same(r[12], b.bags) && same(r[13], b.backToShip) && same(r[14], b.deadline);
+    const keptFor = (list, a, b) => { if (list) for (const e of list) if (sameReads(e.r, a, b)) return e.v; return null; };
     function estimate(a, b) {
-      // Already worked out for these two spots (only ever kept for two places on the map, neither a cable car's end): the same answer.
+      // Already worked out for these two places (only ever kept for two places on the map, neither a cable car's end): the same answer.
       if (a && b && !a.viaLift && !b.viaLift) { let m = b.bags ? memoBags : (b.backToShip || b.deadline) ? memoEnd : b.fixed ? memoFixed : memo;
-        m = m.get(a.lat); if (m) m = m.get(a.lng); if (m) m = m.get(b.lat); if (m) { const got = m.get(b.lng); if (got) return noPack ? got.noPack || got : got; } }
+        m = m.get(a.lat); if (m) m = m.get(a.lng); if (m) m = m.get(b.lat); if (m) { const got = keptFor(m.get(b.lng), a, b); if (got) return noPack ? got.noPack || got : got; } }
       // A place with no position on the map is never a ride of no time (a 0-minute walk made a day look as if it fit): the
       // ride is a taxi of E.UNKNOWN_RIDE minutes, said to be a guess (Nov 19 review).
       if (!E.hasPos(a) || !E.hasPos(b)) return { mode: "ride", kind: "taxi", how: "Taxi or car", km: null, min: E.UNKNOWN_RIDE, unknown: true, guess: true,
@@ -204,16 +225,17 @@
       // The cable car (or funicular) between a landing and the town above: its own fixed step holds the time.
       const lift = (p, q) => p.viaLift && E.hav(q, p.viaLift) < 0.05;
       if (lift(a, b) || lift(b, a)) return { mode: "lift", kind: "train", how: (a.viaLift || b.viaLift).name || "Cable car", km: 0, min: 0 };
-      // Remembered by the four coordinates (numbers make fast keys), apart for legs that end at a deadline.
+      // Remembered by the four coordinates (numbers make fast keys), apart for legs that end at a deadline, and under them
+      // by what else the ride reads of its two places (R-60, above).
       let m = b.bags ? memoBags : (b.backToShip || b.deadline) ? memoEnd : b.fixed ? memoFixed : memo;
       for (const x of [a.lat, a.lng, b.lat]) { let n = m.get(x); if (!n) { n = new Map(); m.set(x, n); } m = n; }
-      const got = m.get(b.lng); if (got) return noPack ? got.noPack || got : got;
+      let list = m.get(b.lng); const got = keptFor(list, a, b); if (got) return noPack ? got.noPack || got : got;
       // (a ride asked for while another is worked out with no shipped timetable, a boat's land part, is that kind of ride
       // too, and is never remembered as the ride between its two places)
       if (noPack) return Object.freeze(calc(a, b));
       const v = calc(a, b);
       if (E.packOnly(v) || (v.options || []).some(E.packOnly)) { noPack = true; try { v.noPack = Object.freeze(calc(a, b)); } finally { noPack = false; } }
-      Object.freeze(v); m.set(b.lng, v); return v;
+      Object.freeze(v); if (!list) m.set(b.lng, list = []); list.push({ r: readsOf(a, b), v }); return v;
     }
     // The timetable answers for a ride, one per kind: the quickest, or one with fewer changes at most 10 minutes slower,
     // or the very row the traveler chose (Nov 18, an airport ride: three rows of the same metro ride).
