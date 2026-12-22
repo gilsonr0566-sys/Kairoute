@@ -18,8 +18,9 @@
 //            example trip's Madrid arrival evening, as the live site planned it, rode 75 minutes of metro between a square
 //            in the north, a chapel in the west and a cafe by the hotel: the square added 34 minutes of walking for a
 //            30-minute visit.
-//   0 TABLE  the stay's split itself (E.splitAreas) on a made-up stay: two short days never share the doorstep (the two
-//            sights at the door go to one of them, not one each).
+//   0 TABLE  the stay's split itself (E.splitAreas) on made-up stays: two short days never share the doorstep (the two
+//            sights at the door go to one of them, not one each), and a sight one day of the stay can see goes to a day
+//            that can see it (an evening's sight never to the day with the most time, which can't).
 // Odd-trip days that still fail are listed below, exactly. Then planted copies of the engine (55-areas.js, 95-plan.js)
 // must each fail the reading on a day not listed, or the table.
 // A reading that met nothing to read is NOT TESTED, never a pass.
@@ -51,7 +52,19 @@ function readTable(E) {
   const days = [{ i: 0, free: 300, wishes: [] }, { i: 1, free: 540, wishes: [] }, { i: 2, free: 160, wishes: [] }];
   let out; try { out = E.splitAreas(days, sights, null, { lat: 0, lng: 0 }); } catch (e) { return ['0 the split threw: ' + String(e && e.message).slice(0, 120)]; }
   const n = out.get('door-n'), s2 = out.get('door-s');
-  return n == null || s2 == null ? ['0 the split gave the two sights at the door no day'] : n !== s2 ? [`0 two short days share the doorstep: the sight 100 m north of the hotel goes to day ${n + 1}, the one 100 m south to day ${s2 + 1}`] : [];
+  const fails = n == null || s2 == null ? ['0 the split gave the two sights at the door no day'] : n !== s2 ? [`0 two short days share the doorstep: the sight 100 m north of the hotel goes to day ${n + 1}, the one 100 m south to day ${s2 + 1}`] : [];
+  // And a made-up stay of an evening (5 h) and a full day (9 h) around the same hotel (Dec 22): a great sight open only in
+  // the evening 3 km north, a good one open only by day 3 km south, one of each kind 2 km east and west, and the same ring
+  // of lesser ones, open both times. Each goes to a day that can see it. (The split blind to each day's hours gave the
+  // evening's best sight to the full day, the day with the most time, which can't see it. Its only witness on the odd trips,
+  // a Helsinki evening that then planned nothing, was healed by R-59: that evening now starts from a sight it can see.)
+  const sights2 = [S('eve-tower', k * 3, 0, 100), S('day-museum', -k * 3, 0, 90), S('day-gallery', 0, k * 2 / 0.77, 70), S('eve-show', 0, -k * 2 / 0.77, 65)].concat(ring);
+  const when = s => /^eve-/.test(s.id) ? 0 : /^day-/.test(s.id) ? 1 : null, sees = (i, s) => when(s) == null || when(s) === i;
+  let out2; try { out2 = E.splitAreas([{ i: 0, free: 300, wishes: [] }, { i: 1, free: 540, wishes: [] }], sights2, sees, { lat: 0, lng: 0 }); } catch (e) { return fails.concat(['0 the split of the evening stay threw: ' + String(e && e.message).slice(0, 120)]); }
+  for (const s of sights2) { const day = out2.get(String(s.id));
+    if (day == null) fails.push(`0 the split gave ${s.id} no day`);
+    else if (!sees(day, s)) fails.push(`0 the split gives ${s.id}, open only ${when(s) === 0 ? 'in the evening' : 'by day'}, to day ${day + 1}, which can't see it, while day ${when(s) + 1} can`); }
+  return fails;
 }
 // Days of the odd trips that still fail the reading, each by the reading's key. The list is exact: a new failure fails
 // the release, and so does a listed one that no longer fails (it was fixed: take it off). None is a saved trip's.
@@ -59,17 +72,16 @@ function readTable(E) {
 // held a pick of the traveler's moved there from a leaving day with no time (the Prado); a day with the traveler's picks
 // adds no sight of its own (Nov 18), so the palace was offered, not planned (healed Dec 22 by R-58: the leaving morning,
 // 5:08 to 6:30 am, now says the Prado is open only from 10, and the split gives the palace another day). In Helsinki
-// (odd088) a long afternoon (day 4 since R-58, Dec 22; day 5 before) tries the island fortress, which it reaches after
-// its last entry, and plans none of its own area's sights, the cathedral among them: they are offered (a short afternoon
-// did the same until Dec 18: a short day now starts at a sight it can walk to, and that afternoon plans two). Since R-58
-// the stay's 5:30 to 8:00 am morning in March could see the park in daylight from 6:42 am (before R-58 it was planned there
-// at any hour, in the dark), but it plans nothing ("The day is yours until 8:00 am") after trying a sight of 3 h 10 min,
-// and no other day of the stay plans the park. Both are days that try one sight they can't have and plan nothing else
-// (to be fixed next: such a day starts from a sight it can see). The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
+// (odd088) a long afternoon tried the island fortress, which it reached after its last entry, and planned none of its own
+// area's sights, the cathedral among them (healed Dec 22 by R-59: a day starts from the best sight that fits it on its
+// own). Since R-58 the stay's 5:30 to 8:00 am morning in March could see the park in daylight from 6:42 am (before R-58 it
+// was planned there at any hour, in the dark), and the morning still plans nothing ("The day is yours until 8:00 am": it
+// tries a sight of 3 h 10 min), but since R-59 the afternoon built around the cathedral plans the park, so it no longer
+// stands on no day (healed Dec 22). The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
 // sights another day's area keeps), not the stay's split.
 const KNOWN = new Set([
   '1 odd046-multicity day 6 Hyde Park', '1 odd077-cruise day 1 Basilica of Saint John', '1 odd078-multicity day 6 Harbor Lagoon',
-  '1 odd078-multicity day 7 Harbor Lagoon', '1 odd088-stay day 3 Sinebrychoff park', '1 odd088-stay day 4 Helsinki Cathedral',
+  '1 odd078-multicity day 7 Harbor Lagoon',
   '1 odd093-cruise day 4 Old Lighthouse', '1 odd094-multicity day 5 Cuatro Torres Business Area', '1 odd101-cruise day 3 Western Wall',
 ]);
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
@@ -141,7 +153,7 @@ function read(E, trips) {
   const saved = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => { const j = JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')); return { name: f.replace(/\.json$/, ''), bucket: j.bucket || j }; });
   const odd = oddTrips(); if (odd === null) { log('NOT TESTED: the odd trips could not be made'); process.exit(1); }
   const trips = saved.concat(odd.map((t, k) => ({ name: t.name || 'odd' + k, bucket: t.bucket })), [{ name: 'live-example', bucket: JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')) }]); let bad = 0;
-  const t0 = readTable(engine(null)); log(`0 TABLE  a made-up stay with two short days: ${t0.length ? 'FAIL' : 'ok  '} ${t0.length ? t0.join('; ') : 'the two sights at the door go to one short day'}`); bad += t0.length;
+  const t0 = readTable(engine(null)); log(`0 TABLE  made-up stays: ${t0.length ? 'FAIL' : 'ok  '} ${t0.length ? t0.join('; ') : 'the two sights at the door go to one short day; each sight goes to a day that can see it'}`); bad += t0.length;
   const r = read(engine(null), trips);
   log(`stays of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stays} stays, ${r.seen.days} days the app plans, ${r.seen.empty} with time and nothing planned, ${r.seen.short} short days (${r.seen.near} with a sight open then near the door, ${r.seen.way} with two stops or more read for their way)`);
   const neu = r.fails.filter(f => !KNOWN.has(f.key)), gone = [...KNOWN].filter(k => !r.fails.some(f => f.key === k));

@@ -1,4 +1,4 @@
-// R-54 (E120): the leave-by reading of tools/rides/pack-check.cjs, in a file of its own so that the check can plant
+// R-54 (E121): the leave-by reading of tools/rides/pack-check.cjs, in a file of its own so that the check can plant
 // copies of it with the reading broken and read its made-up days (table) through them.
 'use strict';
 const AT = '2026-12-10';
@@ -12,7 +12,7 @@ const lastRide = ep => { const r = (ep && ep.items || []).filter(x => x.t === 'r
 // ends from the same place by another way back carries another extra: the leave-by is held to the ride with no shipped
 // timetable on THIS day, worked out here on its own way back with the ship rule's extra (E.slackFor) from the ride with no
 // answer at all (its own time, the extra of the day it came from taken off). Where the way back is the same, also to the
-// no-answer day's very leave-by, as before (Dec 22, E120: a day of a stay used a shipped train, so the leaving day got
+// no-answer day's very leave-by, as before (Dec 22, E121: a day of a stay used a shipped train, so the leaving day got
 // other stops; its last ride back was the ride with no answer, with its own way back's 20 min extra, and the reading took
 // the 30 min extra of the other day's way back as the ride's).
 const wayBackOf = (E, ep) => { const it = ep.items || [], end = it[it.length - 1]; if (!end || !E.fin(end.lat) || !E.fin(end.lng)) return null; let far = -1, fd = -1;
@@ -60,7 +60,7 @@ function table(E) {
     ['the same way back, the last ride back shorter with nothing shipped', A(taxi(40, 26)), A(), true],
     ['the same way back, a shipped train back leaving later than the ride with no answer', A(train(40)), A(), true],
     ['the same way back, a shipped train back leaving in time', A(train(50)), A(), false],
-    ['another way back, the ride with no answer with that way\'s own extra (E120)', B(), A(), false],
+    ['another way back, the ride with no answer with that way\'s own extra (E121)', B(), A(), false],
     ['another way back, the extra of the other way back', B(taxi(44, 30)), A(), true],
     ['another way back, less extra than that way back is given', B(taxi(30, 16)), A(), true],
     ['another way back, a shipped train back leaving later than the ride with no answer on that way back', B(train(30)), A(), true],

@@ -31,7 +31,20 @@
     const door = !!(ctx.short && from && E.fin(from.lat) && to && E.fin(to.lat));
     const fits = seq => { const r = E.walkDay(E.bestOrder(seq, from, win.tail.length ? win.tail[0] : null, ctx.tr.min), win, ctx.tr.estimate, ctx.siteDay); return !r.over && !r.late; };
     const worthWalk = s => E.walkedMin(E.hav(from, s) + E.hav(s, to)) <= (s.minutes || 30) && fits([s]);
-    const atDoor = door ? free.find(worthWalk) : null, anchor = atDoor || free[0], budget = (win.endBy - (win.sightFrom || win.start) - (lunch ? E.MEALS[0].len : 0)) * 0.75;
+    // R-59: the day's first sight is one it can see (Dec 22, odd trips: an afternoon tried the island fortress, the best
+    // sight left, reached it 25 min after its last entry and planned nothing else, the cathedral of its own area among
+    // the sights left; an arrival afternoon tried the ancient city, which needs about 4 h with its rides where 3 h 30 min
+    // were left, and planned nothing while a basilica and a temple fit): the best of the eight best free sights that fits
+    // the day on its own, else the best as before (the fit then says why it didn't fit). On a day of a stay, a day started
+    // from a sight other than the best is built around it: it goes first, and each other sight joins only while the day
+    // still fits with it and the ones before, none after the first kept an hour at its door (R-52), so the fit never gives
+    // up the sight the day was started from. (Else a morning started from a cemetery that opens at 8, took a square before
+    // it, and the fit gave the cemetery up for the wait; a later day planned it, and the first day's plan then depended on
+    // whether the later day was the traveler's own: R-21, the take-over check, Dec 22.)
+    const keeps = seq => { const r = E.walkDay(E.bestOrder(seq, from, win.tail.length ? win.tail[0] : null, ctx.tr.min), win, ctx.tr.estimate, ctx.siteDay);
+      return !r.over && !r.late && !r.items.some((x, k) => x.t === "stop" && (x.wait || 0) >= E.IDLE_MAX && r.items.slice(0, k).some(y => y.t === "stop")); };
+    const atDoor = door ? free.find(worthWalk) : null, best = atDoor ? null : free.slice(0, 8).find(s => fits([s])), anchor = atDoor || best || free[0];
+    const held = !atDoor && !!best && best !== free[0] && !ctx.single, budget = (win.endBy - (win.sightFrom || win.start) - (lunch ? E.MEALS[0].len : 0)) * 0.75;
     const near = free.filter(s => E.hav(anchor, s) <= AREA_KM).map(s => ({ s, v: (s.worth || 0) - 20 * E.hav(anchor, s) }))
       .sort((a, b) => b.v - a.v || E.byId(a.s, b.s));
     const out = []; let used = 0;
@@ -40,8 +53,8 @@
     if (ctx.single) for (const s of free.filter(s => E.ownStop(s)).sort(E.byId)) { out.push(s); used += (s.minutes || 30) + 12; }
     // (the way a sight adds: the least of setting it between two neighbours of the day's way so far)
     const addsKm = s => { const r = [from].concat(out, [to]); let k = Infinity; for (let j = 0; j + 1 < r.length; j++) k = Math.min(k, E.hav(r[j], s) + E.hav(s, r[j + 1]) - E.hav(r[j], r[j + 1])); return Math.max(0, k); };
-    if (atDoor) { out.push(anchor); used += (anchor.minutes || 30) + 12; }
-    const worthOn = s => !atDoor || (E.walkedMin(addsKm(s)) <= (s.minutes || 30) / 2 && fits(out.concat([s])));
+    if (atDoor || held) { out.push(anchor); used += (anchor.minutes || 30) + 12; }
+    const worthOn = s => atDoor ? E.walkedMin(addsKm(s)) <= (s.minutes || 30) / 2 && fits(out.concat([s])) : !held || keeps(out.concat([s]));
     for (const { s } of near) if (!out.includes(s)) { const cost = (s.minutes || 30) + 12; if (out.length && (used + cost > budget || !worthOn(s))) continue; out.push(s); used += cost; }
     return out;
   }

@@ -30,8 +30,14 @@ const log = s => console.log(s);
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
   'odd032-stay day 3': 'hole', 'odd044-stay day 2': 'hole', 'odd196-stay day 3': 'hole',
-  'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order', 'odd125-cruise day 2': 'order',
+  'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order', 'odd125-cruise day 2': 'order', 'odd126-multicity day 9': 'order',
 };
+// (Dec 22, R-59, a day starts from a sight it can see: odd126 day 9, a Rome day, now differs by its order. Its sights are
+// the same, but the app's day tries a few sights alone first, so the ride from the hotel (no height of its own, on a
+// square's spot, height 25 m) to the basilica (63 m) is now asked from the hotel before the square asks it. The ride
+// memo keeps a ride by the two spots only, while the ride also reads the height of both ends: whichever asks first sets
+// it for both, a 28 min walk (no climb known) or a 16 min taxi (the 38 m climb makes the walk too long). Traced: the same
+// cause as odd125 day 2 below. The next commit keys the memo on what the ride reads and takes both off this list.)
 // (Dec 18, R-56 door rule: a short day's own sights are each worth their walk and fit the day with the ones before them.
 // odd126 day 4 no longer differs: its arrival evening is picked the same whichever day is the traveler's. odd125 day 2, a
 // Rome morning before the ship that now plans five stops (it planned three), differs by its order: the same loop out of
