@@ -32,7 +32,7 @@ const PLANTS = [
   ['daylight said as opening hours', 'engine/95-plan.js', [['const own = !dl && !x.hoursUnknown', 'const own = !x.hoursUnknown']]],
   ['a place out in nature a day cannot plan said as open', 'engine/50-worth.js', [['if (siteDay && siteDay.daylight && win) return', 'if (false) return']]],
   ['a sight moved off its day said closed whatever the reason', 'engine/95-plan.js', [['return m.kind === "dark" ? "is seen in daylight, "', 'return m.kind === "dark" && false ? "is seen in daylight, "'], ['m.kind === "hours" ? "is open only "', 'false ? "is open only "']]],
-  ['a park reached too late said as after its last entry', 'engine/70-day.js', [['return sd && sd.daylight ? "too late to see it before dark" : "after its last entry"; };', 'return "after its last entry"; };']]],
+  ['a park reached too late said as after its last entry', 'engine/20-hours.js', [['if (lim.kind === "dark") return p + "too late to see it before dark" + n;', 'if (lim.kind === "dark") return p + "after its last entry" + n;']]],
   ['the page gives the planner no clock', 'page', [['if (KEngine.fin(hc.offset)) facts.offset = hc.offset;', '']]],
   ['the Day plan shows nothing of daylight', 'page', [['else if (h.daylight) bits.push(', 'else if (false) bits.push(']]],
 ];

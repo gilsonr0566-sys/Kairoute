@@ -16,6 +16,30 @@
     }
     const a = spans[spans.length - 1][0], b = spans[spans.length - 1][1]; return { wait: 0, late: t - Math.min(last != null && last <= b ? last : Infinity, b - need), open: a, close: b };
   };
+  // R-61: a sight's hours are said only as the day's facts have them (R-18). A stop reached too late misses one limit,
+  // and the words name that one: its last entry only when one is listed for the date and is the limit missed; else its
+  // closing, by which the whole visit ends; hours not known for the date are the hours assumed for it (95-plan.js),
+  // said as not confirmed, with those hours; a place out in nature, the sun (R-58). (Dec 22, 342 test trips: 533 of 560
+  // "after its last entry" were of sights with no last entry listed, 289 of them with no hours known at all.)
+  // sd: the sight's facts for the day as the planner reads them; t, len: when the stop is reached and its visit.
+  E.lateLimit = (sd, t, len) => {
+    const oh = sd && sd.oh; if (!oh || !oh.spans || !oh.spans.length) return null;
+    if (sd.daylight) return { kind: "dark", at: sd.daylight.set };
+    if (sd.assumed) return { kind: "assumed", from: oh.spans[0][0], to: oh.spans[oh.spans.length - 1][1] };
+    const f = E.hoursFit(oh, t, len); if (!(f.late > 0)) return null;
+    return oh.last != null && oh.last <= f.close && oh.last <= f.close - Math.max(15, len || 0) ? { kind: "last", at: oh.last } : { kind: "close", at: f.close };
+  };
+  // The limit in words, after "would arrive" or "is reached": pre (how late, "45 min") before it, or post ("12 min") after it.
+  E.lateSaid = (lim, pre, post) => { const p = pre ? pre + " " : "", n = post ? " (" + post + " late)" : "";
+    if (!lim) return p + "too late for its opening hours" + n;
+    if (lim.kind === "dark") return p + "too late to see it before dark" + n;
+    if (lim.kind === "last") return p + "after its last entry at " + E.clock(lim.at) + n;
+    if (lim.kind === "close") return p + "too late to see it before it closes at " + E.clock(lim.at) + n;
+    return p + "too late to see it by " + E.clock(lim.to) + n + ", as its opening hours are not confirmed and it is planned only between " + E.clock(lim.from) + " and " + E.clock(lim.to); };
+  // A stop not open yet when the day reaches it, said after its name ("opens at 4:00 pm"): hours not known, as the hour it
+  // is planned from, not confirmed; a place out in nature, sunrise (R-58).
+  E.opensSaid = (sd, t) => sd && sd.daylight ? "is seen in daylight from sunrise at " + E.clock(sd.daylight.rise)
+    : sd && sd.assumed ? "is planned from " + E.clock(t) + " (its opening hours are not confirmed)" : "opens at " + E.clock(t);
   // Can't be visited on this day at all: closed that date, or open only outside the day's window (under 30 minutes of overlap).
   E.closedForDay = (siteDay, win, minutes) => {
     if (!siteDay) return false; if (siteDay.closed) return true;
