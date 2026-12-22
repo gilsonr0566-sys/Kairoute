@@ -30,8 +30,12 @@ const log = s => console.log(s);
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
   'odd032-stay day 3': 'hole', 'odd044-stay day 2': 'hole', 'odd196-stay day 3': 'hole',
-  'odd132-stay day 3': 'hole+order', 'odd148-stay day 2': 'order', 'odd125-cruise day 2': 'order', 'odd126-multicity day 9': 'order',
+  'odd132-stay day 3': 'hole+order',
 };
+// (Dec 22, R-60, a ride is the same whichever place asks first: odd125 day 2, odd126 day 9 and odd148 day 2 no longer
+// differ. All three were the ride memo: it kept a ride by its two spots only, while the ride also reads the height of both ends (and
+// their notes), so a hotel with no height on a square's spot and the square got each other's ride, whichever asked
+// first. The memo now keeps a ride for everything it reads (tools/beta2/ride-memo-check.cjs).)
 // (Dec 22, R-59, a day starts from a sight it can see: odd126 day 9, a Rome day, now differs by its order. Its sights are
 // the same, but the app's day tries a few sights alone first, so the ride from the hotel (no height of its own, on a
 // square's spot, height 25 m) to the basilica (63 m) is now asked from the hotel before the square asks it. The ride
@@ -43,7 +47,7 @@ const KNOWN = {
 // Rome morning before the ship that now plans five stops (it planned three), differs by its order: the same loop out of
 // the hotel and back, its first four stops the other way round, of equal length but for one minute: the walk from the
 // hotel to the first stop of the app's way round is 5 min in the app's plan and 6 in the traveler's (the same two points, the same
-// distance), and that minute decides which way round. Why one walk is estimated two ways is not yet traced: open, R-21.)
+// distance), and that minute decides which way round. Why one walk is estimated two ways was traced on Dec 22: R-60, below.)
 // (Dec 17, R-56, a stay's areas shared out by the hours of each day: 8 listed days became 6. odd032 day 5, odd084 day 4,
 // odd202 day 3, odd286 day 3 and odd146 day 4 no longer differ; odd126 day 4 now differs by a hole, an earlier day of
 // the stay taking one more stop when the later day is the traveler's, and odd032 day 3 by its day 2 taking another

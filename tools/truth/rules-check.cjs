@@ -38,7 +38,8 @@ const PLANTING = new Set(['tools/beta2/daylight-check.cjs' /* plants 9 engine co
   'tools/worker-ai-gate.mjs' /* plants three helpers with the AI gate's rules read wrong (master switch, minimal mode, today's count) on every run (R-24) */,
   'tools/beta2/screen-gate.cjs' /* plants three builds on every run: trips kept under new names (part D, R-09), the offline helper silent and the saved trip read only online (part C, R-10) */,
   'tools/beta2/group-check.cjs' /* plants a follower planning alone (app) and a helper dropping the owner's changes on every run (R-22) */,
-  'tools/ui/screen-language-check.cjs' /* plants names in 7 scripts in every source and on the page itself, and runs the build with the names rules switched off, where it must find them (R-11) */]);
+  'tools/ui/screen-language-check.cjs' /* plants names in 7 scripts in every source and on the page itself, and runs the build with the names rules switched off, where it must find them (R-11) */,
+  'tools/beta2/ride-memo-check.cjs' /* plants 5 engine copies: the ride memo kept for the two spots only, blind to a height not known, blind to the heights, a ship's ride back kept for a train's, a ride reading more than the memo keeps (R-60) */]);
 const GATE = rd('.github/workflows/beta2-gate.yml');
 const DEFECTS = new Set(['mutants.cjs', 'sight-mutants.cjs'].flatMap(f => (fs.readFileSync(path.join(__dirname, f), 'utf8').match(/id: '([a-z-]+)'/g) || []).map(s => s.slice(5, -1))));
 const SCREEN = (() => { const s = fs.readFileSync(path.join(__dirname, 'screen-rule-proof.cjs'), 'utf8'); return new Set([...s.matchAll(/^  '([^']+)': \[/gm)].map(m => m[1])); })();
