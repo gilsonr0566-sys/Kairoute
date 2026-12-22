@@ -135,9 +135,11 @@ function judge(name, s, r) {
       if (lv.other !== true || lv.where) bad.push('C: the countdown card names the stop of the ' + fmt(own) + ' train ("' + lv.where + '") for the ' + fmt(f.dep) + ' departure, which is not that train\'s own'); }
     if (!L) { bad.push('C: no ride back on the Day plan'); return bad; }
     if (/FR 77/.test(L.title) || L.chips.some(c => /FR 77/.test(c))) bad.push('C: the ' + fmt(f.dep) + ' ride is named after a train that leaves once, at ' + fmt(own) + ' ("' + L.title.slice(0, 70) + '")');
-    const st = L.subs.find(t => /FR 77/.test(t));
+    // (Dec 22: those steps keep each ride's kind and stops but never the other departure's line or train number.)
+    const st = L.subs.find(t => /Pompei Scavi to Napoli Garibaldi/.test(t));
     if (!st) bad.push('C: NOT TESTED: the ride back shows no steps to read');
-    else if (!st.includes('The line and stops at your time may differ from this way, which the timetable lists for ' + fmt(own) + ': ')) bad.push('C: the ride\'s steps name the ' + fmt(own) + ' train without saying first that they are that departure\'s and may differ at the ride\'s own time ("' + st.slice(0, 110) + '")');
+    else { if (!st.includes('The line and stops at your time may differ from this way, which the timetable lists for ' + fmt(own) + ': ')) bad.push('C: the ride\'s steps are the ' + fmt(own) + ' train\'s, without saying first that they are that departure\'s and may differ at the ride\'s own time ("' + st.slice(0, 110) + '")');
+      if (/FR 77/.test(st) || !st.includes('Train: Pompei Scavi to Napoli Garibaldi')) bad.push('C: the steps of the ' + fmt(own) + ' departure name its train ("' + st.slice(0, 160) + '")'); }
     if (!named.includes(f.dep)) bad.push('C: the Day plan does not name the ' + fmt(f.dep) + ' departure the ride is timed on (names ' + (named.map(fmt).join(', ') || 'none') + ')');
     asIs('C', s, r, bad);
     return bad;
@@ -197,7 +199,7 @@ function judge(name, s, r) {
   if (sbad.length) console.log('ok   planted "the card names another train\'s stop" caught: ' + sbad[0]); else { console.log('FAIL planted "the card names another train\'s stop" not caught'); fails++; }
   // Planted bugs 7-10 (Dec 17, E111): the ride back said with its spare folded in, on each screen that says it.
   for (const [what, from, to] of [
-    ['the Day plan\'s ride back runs to the back-by', '${dur(nx && nx.type === "end" ? rideShownMin(it.leg, it.time) : it.leg.min)}', '${dur(it.leg.min)}'],
+    ['the Day plan\'s ride back runs to the back-by', '${dur(nx && nx.type === "end" ? rideShownMin(it.leg, Math.max(it.time, KEngine.fin(it.leg.fitLeave) ? it.leg.fitLeave : -1)) : it.leg.min)}', '${dur(it.leg.min)}'],
     ['the ride back folds its spare into its time', 'const gets = last ? rideGetsIn(leg) : null, spare =', 'const gets = null, spare ='],
     ['the printed page has no free time before the way back', 'freeOn = F && F.left >= 30 && !(plan.dropped || []).length && !(plan.w && plan.w.straight), freeAt', 'freeOn = false, freeAt'],
     ['the countdown card says the time to the back-by', 'const L = st.leg, own = KEngine.fin(L.getsIn)', 'const L = st.leg, own = false && KEngine.fin(L.getsIn)']]) {

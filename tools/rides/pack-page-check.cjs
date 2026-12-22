@@ -130,7 +130,7 @@ async function read(browser, url, first) {
         if (packedRide(b1) && isFinite(b1.fitLeave) && isFinite(b1.fitDep)) {
           seen.reach++; if (b1.fitDep - b1.fitLeave < 5 + gA) fails.push(`day ${di + 1}: the train back leaves ${b1.fitDep - b1.fitLeave} min after the traveler is told to go, and its station is ${5 + gA} min away (5 from the route's own start, which is 1.3 km from the stop)`);
           // The countdown card of the day (the same card that counts down on the day): the last safe train it names.
-          await say(); const R = await p.evaluate(i => window.__kairouteLiveTest.ride(i), di), sub = await p.evaluate(() => (document.getElementById('cdSub') || {}).textContent || ''), m = /Last safe train: (\d{1,2}:\d{2}\s*[ap]m)/i.exec(sub) || /leaves [^:]*? at (\d{1,2}:\d{2}\s*[ap]m): leave for the station by [^.]*\. This is the last train/i.exec(sub);
+          await say(); const R = await p.evaluate(i => window.__kairouteLiveTest.ride(i), di), sub = await p.evaluate(() => (document.getElementById('cdSub') || {}).textContent || ''), m = /Last safe train: (\d{1,2}:\d{2}\s*[ap]m)/i.exec(sub) || /leaves [^:]*? at (\d{1,2}:\d{2}\s*[ap]m)(?:: leave for the station by [^.]*)?\. (?:Check its station and platform before you go\. )?This is the last train/i.exec(sub);
           const hm = t => `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`;
           if (R && R.ride && isFinite(R.ride.last) && m) { seen.safe++;
             if (R.ride.last > b1.fitDep || clock(m[1]) > b1.fitDep) fails.push(`day ${di + 1}: the countdown card calls the ${m[1]} train the last safe one; the plan takes the one at ${hm(b1.fitDep)}, the latest that leaves no later than the ride with no shipped timetable`);
