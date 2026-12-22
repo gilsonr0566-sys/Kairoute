@@ -58,7 +58,7 @@ function judge(r) {
     if (c && t && (d.subs || []).some(x => /It gets you there about /.test(x))) { seen.line++; if (mins(c[1]) !== mins(t[1])) bad.push(at + ': the ride back reads "' + d.title.slice(0, 50) + '" beside its own choice "' + d.chip + '"'); }
     // B. another departure's steps never name a line or train number
     for (const s of d.subs || []) { const k = s.indexOf('The line and stops at your time may differ'); if (k < 0) continue; seen.other++;
-      const part = s.slice(k).split(/ Check the departure before you go\./)[0], n = /(?:^|[:;] |then (?:change to )?)((?:Train|Metro|Bus|Tram|Ferry|Funicular|Coach)[^:;]*\d[^:;]*):/.exec(part);
+      const part = s.slice(k).split(/ Check the departure before you go\./)[0], n = /(?:^|[:;] |then (?:change to )?)((?:Train|Metro|Bus|Tram|Ferry|Funicular|Coach|Cable car)[^:;]*\d[^:;]*):/.exec(part);
       if (n) bad.push(at + ': the steps of another departure name its number ("' + n[1] + '")'); }
     // C. each leave-by once on the countdown card
     if (d.card) { seen.card++; const times = [...d.card.matchAll(/\bleave[^.:]*? by (\d{1,2}:\d{2}(?: ?[ap]m)?)/gi)].map(m => m[1]), twice = times.find((x, j) => times.indexOf(x) !== j);
