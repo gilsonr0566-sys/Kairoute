@@ -1,0 +1,18 @@
+# Days where a left-out sight was said beside another day than the one shown (R-62)
+
+Each file is an odd test trip (`tools/beta2/odd-trips.cjs`, seed 1, made on Dec 23 2026) with the places it was planned
+from applied (`tools/truth/plan-ledger-places.json.gz`), gzipped JSON: the trip exactly as it was planned when the day
+went wrong, so the day stays the same whatever the odd trips or the place files become. Test trips only: no traveler's
+own trip and no personal data. Read by `tools/beta2/said-beside-check.cjs` (part 2, TABLE), which says what each day
+must show.
+
+| File | Day | What went wrong there (before R-62) |
+|---|---|---|
+| `odd001-cruise.json.gz` | 6 | A port day in Naples: "today's other stops already fill the time until 12:30 pm" of a day done at 12:12 pm (the numbers of a draft of the day) |
+| `odd186-multicity.json.gz` | 9 | A day in Madrid: the cathedral fits the day with the park first, at sunrise, and was left out (the try back's three orders miss that one) |
+| `odd097-cruise.json.gz` | 5 | A port day in Hamburg: the museum fits the day with lunch inside its visit, and was left out (the try back's quick test said no) |
+| `odd073-cruise.json.gz` | 3 | A port day in Barcelona: two sights that fill the day's waits were said to need about 10 min of their 45 min visits |
+| `odd142-multicity.json.gz` | 6 | A day in Reykjavik: a museum whose rides there and on are quicker than the ride they replace, told by its rides only, needed 85 min of its 90 min visit |
+| `odd046-multicity.json.gz` | 1 | An arrival night in Istanbul: six sights moved to Saturday said "today's other stops" of Saturday |
+
+Plan one in Node: `E.planTrip(E.applyPlaces(JSON.parse(zlib.gunzipSync(fs.readFileSync(file))), places))`.
