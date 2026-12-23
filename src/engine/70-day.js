@@ -65,17 +65,23 @@
     // A sight's hours for the day are read once and kept for the day's other tries (the timeline only reads them; planning time, Nov 23).
     if (ctx.siteDay && ctx.sdFor !== ctx.siteDay) { const f = ctx.siteDay, m = new Map(); ctx.sdFor = f; ctx.sdKept = id => { if (m.has(id)) return m.get(id); const v = f(id); m.set(id, v); return v; }; }
     const r = E.walkDay(seq, win, ctx.tr.estimate, ctx.siteDay && ctx.sdKept, from);
-    r.lateMeal = r.items.reduce((a, x) => a + (x.lateMeal || 0), 0);
-    // A meal at a time the traveler set is held like a booked table: being late for it costs ten times as much.
-    r.mealPen = r.items.reduce((a, x) => a + (x.lateMeal || 0) * (x.pinned ? 10 : 1), 0);
-    r.lunchLate = r.items.reduce((a, x) => a + (x.t === "meal" && x.meal === "Lunch" && !x.pinned && E.fin(x.at) ? Math.max(0, x.at - E.LUNCH_BY) : 0), 0);
-    // A lunch made shorter than a sit-down lunch is a real loss, not a few minutes saved (Nov 23: with an hour to spare at the
-    // end of the day, the order that squeezed lunch to 35 min to fit one more square won over the order that kept a full lunch
-    // and ended later, and a day with a short lunch and the time to spare now looks for an order that gives it back): each minute lunch loses weighs about as much as a minute riding.
-    r.lunchShort = r.items.reduce((a, x) => a + (x.t === "meal" && x.meal === "Lunch" && !x.booked && !x.chosen && !x.packed && x.min > 0 ? Math.max(0, E.MEALS[0].len - x.min) : 0), 0);
+    // The day's meal sums in one pass over its items (each the same sum, in the same order, as a pass of its own).
+    let lateMeal = 0, mealPen = 0, lunchLate = 0, lunchShort = 0, visitCut = 0;
+    for (const x of r.items) {
+      const lm = x.lateMeal || 0; lateMeal += lm;
+      // A meal at a time the traveler set is held like a booked table: being late for it costs ten times as much.
+      mealPen += lm * (x.pinned ? 10 : 1);
+      if (x.t !== "meal" || x.meal !== "Lunch") continue;
+      if (!x.pinned && E.fin(x.at)) lunchLate += Math.max(0, x.at - E.LUNCH_BY);
+      // A lunch made shorter than a sit-down lunch is a real loss, not a few minutes saved (Nov 23: with an hour to spare at the
+      // end of the day, the order that squeezed lunch to 35 min to fit one more square won over the order that kept a full lunch
+      // and ended later, and a day with a short lunch and the time to spare now looks for an order that gives it back): each minute lunch loses weighs about as much as a minute riding.
+      if (!x.booked && !x.chosen && !x.packed && x.min > 0) lunchShort += Math.max(0, E.MEALS[0].len - x.min);
+    }
     // ...and never at a visit's cost: minutes a visit gives up for lunch weigh more than minutes of lunch (a visit cut in half
     // to keep a full lunch is worse than a quick lunch).
-    r.visitCut = seq.reduce((a, x) => a + (x && x.lunchCut ? x.lunchCut : 0), 0);
+    for (const x of seq) if (x && x.lunchCut) visitCut += x.lunchCut;
+    r.lateMeal = lateMeal; r.mealPen = mealPen; r.lunchLate = lunchLate; r.lunchShort = lunchShort; r.visitCut = visitCut;
     return r;
   }
   // Lunch belongs in a day whose sightseeing runs at least four hours and through the middle of the day.
@@ -137,14 +143,28 @@
     }
     return { skip: !!p.skip, meal, pick };
   };
+  // A walk timed on from another's (from: { r, k }) shares that walk's items up to there. The timeline changes one of
+  // them afterwards only for a boat back that may not sail, on a day with a time to be back: it marks the stop the boat
+  // leaves from (90-timeline.js). A boat back is only ever from a place across the water or reached by boat. So on such a
+  // day with such a place in it (a stop, the day's start or end, or a place to eat), each order tried is timed whole.
+  const wetPlace = p => !!p && (E.byBoat(p.travelNote) || E.waterOnly(p) || !!p.acrossWater), wetEats = new WeakMap();
+  function sharesWalk(order, win, ctx) {
+    if (!win.hard) return true;
+    if (win.head.some(wetPlace) || win.tail.some(wetPlace) || order.some(wetPlace)) return false;
+    const pick = ((ctx.mealPrefs || {}).Lunch || {}).pick; if (pick && wetPlace(pick)) return false;
+    const eats = ctx.eats || []; let w = wetEats.get(eats); if (w === undefined) { w = eats.some(r => wetPlace(r)); wetEats.set(eats, w); }
+    return !w;
+  }
+  E.sharesWalk = sharesWalk; // read by tools/beta2/shortcut-check.cjs
   // Best place for lunch in an ordered day: each gap, each of the nearest places to eat; the lowest penalty wins.
   // quick: a rough check while trying a candidate stop (the nearest place to eat only); the chosen day gets the full search.
   // The same order in the same day window always gets the same lunch, so each is worked out once per day (the
   // move-by-move repair and the fill try many orders more than once).
-  function withLunch(order, win, ctx, quick) {
+  // plain: the order's own walk with no lunch, when the caller has just timed it (the same walk: not timed twice).
+  function withLunch(order, win, ctx, quick, plain) {
     if (!ctx.lunchMemo) ctx.lunchMemo = new WeakMap(); let wm = ctx.lunchMemo.get(win); if (!wm) ctx.lunchMemo.set(win, wm = new Map());
     const key = (quick ? "q" : "f") + order.map(p => p.id + ":" + p.minutes + ":" + p.lat + ":" + p.lng + ":" + (p.far ? 1 : 0) + (p.bonus ? "b" : "") + (p.along ? "a" : "")).join("|");
-    let got = wm.get(key); if (!got) { if (wm.size > 20000) wm.clear(); wm.set(key, got = Object.assign(lunchFor(order, win, ctx, quick), { orderIn: order })); }
+    let got = wm.get(key); if (!got) { if (wm.size > 20000) wm.clear(); wm.set(key, got = Object.assign(lunchFor(order, win, ctx, quick, plain), { orderIn: order })); }
     // The answer carries this call's own stops (the same places, perhaps as other objects).
     if (got.orderIn === order) return got;
     return Object.assign({}, got, { seq: got.seq.map(x => { const j = got.orderIn.indexOf(x); return j >= 0 ? order[j] : x; }) });
@@ -158,8 +178,8 @@
   // A lunch is kept when the place is serving when you arrive, lunch starts in good time, no stop is reached late,
   // the day runs no later past its time to be back, waits stay short, and on a ship, train or plane day the safety margin
   // is untouched. The lowest cost wins: the time a visit loses weighs most, then a shorter lunch, then the detour.
-  function lunchFor(order, win, ctx, quick) {
-    const plain = walk(order, win, ctx), my = E.mealPlan(ctx, "Lunch"), L = my.meal;
+  function lunchFor(order, win, ctx, quick, plain0) {
+    const plain = plain0 || walk(order, win, ctx), my = E.mealPlan(ctx, "Lunch"), L = my.meal;
     // A day emptied of stops plans no lunch of its own (Nov 22 lunch audit: an emptied port day walked 25 minutes each way
     // from the ship for lunch): its free time is the traveler's, unless they chose or booked a place for lunch.
     if (my.skip || !lunchWanted(win) || (!ctx.eats.length && !my.pick) || (!order.length && !my.pick)) return { seq: order, r: plain };
@@ -397,12 +417,16 @@
           if (i === j || j === i - 1 || Math.abs(i - j) > reach) continue; // moving to just before the previous is the same as moving that one after
           const o = order.slice(); const [x] = o.splice(i, 1); o.splice(j, 0, x); cands.push(o); }
         const nMoves = cands.length;
+        // Each order tried is timed on from where it first differs from the order it is tried against: the walk up to there
+        // is that order's own (planning time, Dec 23: the same answers, the first stops of each order not timed again).
+        const base = sharesWalk(order, win, ctx) ? walk(order, win, ctx) : null, from0 = o => { let d = 0; while (d < o.length && o[d] === order[d]) d++; return d; };
         if (!at) for (let i = 0; i < order.length - 2; i++) for (let j = i + 2; j < order.length && j - i <= reach; j++) cands.push(order.slice(0, i).concat(order.slice(i, j + 1).reverse(), order.slice(j + 1)));
         for (const [ci, o] of cands.entries()) {
           if (far.length && near.length && !blockAtEnd(o)) continue;
           // Lunch only adds time, so an order already later or later at a last entry without lunch can't win.
-          const bare = walk(o, win, ctx, Object.assign({ cap: cur.r.over, lateCap: cur.r.late }, ci >= nMoves ? { rideCap: cur.r.rideMin + 1 } : {})); if (bare.over > cur.r.over || bare.late > cur.r.late || (ci >= nMoves && bare.rideMin > cur.r.rideMin + 1)) continue;
-          const c = withLunch(o, win, ctx), p = cost(c);
+          const bare = walk(o, win, ctx, Object.assign(base ? { r: base, k: from0(o) } : {}, { cap: cur.r.over, lateCap: cur.r.late }, ci >= nMoves ? { rideCap: cur.r.rideMin + 1 } : {})); if (bare.over > cur.r.over || bare.late > cur.r.late || (ci >= nMoves && bare.rideMin > cur.r.rideMin + 1)) continue;
+          // (the walk just timed, cut short by none of its limits, is this order's walk with no lunch: lunch is worked out from it)
+          const c = withLunch(o, win, ctx, false, bare), p = cost(c);
           // A reversed run is taken only when it rides no more than the order it replaces (it is there to undo a zig-zag).
           if (ci >= nMoves && c.r.rideMin > cur.r.rideMin + 1) continue;
           // Neighbours side by side (R-44): an order made to keep two picks a short walk apart together is repaired
