@@ -59,7 +59,7 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips
+    timeout-minutes: 60  # the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,6 +73,9 @@ jobs:
         run: |
           NOZIG=1 SLOW_MS=5000 node tools/beta2/odd-trips.cjs --n 300 --seed 1 --warn walk --out odd-trips.json 2>&1 | tee -a "$RUNNER_TEMP/out.log"
           node tools/truth/oracle.cjs --trips odd-trips.json --show 10 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways; 5 planted bugs)
+        if: always()
+        run: node tools/beta2/shortcut-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Planted defects (each a known way the planner has gone wrong; the checks must catch every one)
         if: always()
         run: node tools/truth/mutants.cjs --n 100 2>&1 | tee -a "$RUNNER_TEMP/out.log"
