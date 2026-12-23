@@ -89,6 +89,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   if (typeof window !== "undefined") { window.__kairouteIsles = () => ({ gen: islesGen, keys: Object.keys(islesMem), set: (k, v) => { islesMem[k] = v; islesGen++; nearGen++; } }); window.__kairoutePlacesWithIsles = b => placesWithIsles(b); }
   // The whole trip planned once per change (the traveler's trip, an answer arriving, the guides, the date).
   const recent = new Map(), recentAlone = new Map(); // the quick checks' plans kept apart (see alonePlans)
+  const aloneTravel = {}; // the ride calculator those plans share (R-25, see alonePlans)
   const stat = { calls: 0, keyMs: 0, bucketMs: 0, checkMs: 0, used: 0, planned: 0 };
   window.__kairouteEngine2Stat = () => Object.assign({}, stat, { used: memo.used ? memo.used.size : 0 });
   // Every sight the engine may plan is one the traveler can see and tick: the sights the places files add (the travel
@@ -140,6 +141,9 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     bucket.answers = (a, b) => answerOf(a, b); bucket.answers.text = answerText;
     bucket.routes = (a, b) => typeof routeTimeOf === "function" ? routeTimeOf(a, b) : null;
     if (typeof routeKnown === "function") bucket.routes.known = routeKnown;
+    // R-25: these plans, made one sight at a time, share one ride calculator while everything it was made from and
+    // everything it read is still the same (the planner checks that: 95-plan.js travelFor).
+    bucket.travelKeep = aloneTravel;
     let plans; try { plans = E.planTrip(bucket); } catch (e) { console.warn("Beta 2 engine", e); plans = []; }
     const mm = { k, plans, bucket, used: new Map() }; recentAlone.set(k, mm); if (recentAlone.size > 40) recentAlone.delete(recentAlone.keys().next().value); return mm;
   }
