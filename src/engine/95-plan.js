@@ -959,8 +959,12 @@
       // every sight ticked on a leaving day said two sights "didn't fit on Friday" while Thursday's plan had both).
       const other = out.findIndex((o, j) => j !== m.from && j !== m.to && holds(o));
       if (k >= 0 && other >= 0) { p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ": seen on " + dayWord(other) + "." : m.name + " " + moveWhy(m) + ", and it's planned on " + dayWord(other) + "."; mo.to = tripDay(other); mo.held = true; said(); continue; }
-      // With the numbers the other day's planner gave (what it needs and what was left there), never a bare "didn't fit".
-      const qw = q && q.dropWhy && q.dropWhy[id], num = qw && /\d/.test(qw) ? " (it " + qw + ")" : "";
+      // With the numbers the other day's planner gave (what it needs and what was left there), never a bare "didn't fit",
+      // and said of that day: the reason is the other day's own ("today's other stops", "today's plan runs"), and on this
+      // day's screen "today" is this day (R-62; Dec 23, 342 trips: 48 of 51 such sentences said "today's other stops"
+      // of the day they name).
+      const thatDay = w => String(w).replace(/\btoday's\b/g, "that day's").replace(/\btoday\b/g, "that day");
+      const qw = q && q.dropWhy && q.dropWhy[id], num = qw && /\d/.test(qw) ? " (it " + thatDay(qw) + ")" : "";
       if (k >= 0) p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ", planned on " + dayWord(m.to) + ", but it didn't fit that day" + num + "." : m.name + " " + moveWhy(m) + ", and it didn't fit on " + dayWord(m.to) + ", " + openWord(m) + num + "."; said(); }
     // Every tick is answered on its own day (R-21): a sight ticked on two days and taken by the other one is named here
     // with that day, never left unsaid (odd trips, Nov 25: two churches ticked on Friday and Sunday were explained
