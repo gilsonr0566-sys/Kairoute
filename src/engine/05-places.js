@@ -186,7 +186,9 @@
         for (let i = -1; i <= 1; i++) for (let j = -nj; j <= nj; j++) for (const h of grid.get((la + i) + "," + (ln + j)) || []) { const d = E.hav(p, { lat: h[0], lng: h[1] }); if (d <= bd) { bd = d; best = h; } }
         if (best) p.ele = best[2]; };
       for (const k of Object.keys(city)) if (Array.isArray(city[k])) city[k].forEach(at);
-      for (const d of b.days || []) if (d.city === key) { at(d.point); at(d.hotel); } }
+      // The traveler's own hotel too (d.lodging, Dec 23): a walk from or to it was timed flat, with no climb, where the
+      // places file has the height of its spot (a hotel 38 m below a sight it walks to was timed as flat).
+      for (const d of b.days || []) if (d.city === key) { at(d.point); at(d.hotel); at(d.lodging); } }
     return E.namesIn(b);
   };
   // THE names pass (R-11, Nov 25: "one app-wide rule applied at every source"). Every name the bucket holds for the

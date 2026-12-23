@@ -2,7 +2,7 @@
 # Kept by tools/truth/plan-ledger.cjs. Never edit by hand: run it with --accept and commit the result with the change that caused it.
 
 ## athens-booked
-day 1 2027-06-30 arrival athens | 11:45 to 17:00
+day 1 2027-06-30 arrival athens | 11:45 to 17:01
   11:45 start: Athens Airport (Eleftherios Venizelos)
   Metro M3, Athens Airport (AIA) to Syntagma 69 min
   12:54 fixed: Check in or drop bags 20 min
@@ -12,25 +12,25 @@ day 1 2027-06-30 arrival athens | 11:45 to 17:00
   14:19 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
   walk 4 min
   14:43 stop: Plaka and Anafiotika 30 min
+  walk 9 min
+  15:22 stop: Monastiraki and the flea market 45 min
   walk 5 min
-  15:18 stop: Athens Cathedral and the Little Metropolis 25 min
-  walk 3 min
-  15:46 stop: Panagia Kapnikarea 15 min (hours not confirmed)
+  16:12 stop: Panagia Kapnikarea 15 min (hours not confirmed)
   walk 4 min
-  16:05 stop: Monastiraki and the flea market 45 min
-  walk 10 min
-  17:00 end: Hotel in Plaka 0 min
+  16:31 stop: Athens Cathedral and the Little Metropolis 25 min
+  walk 5 min
+  17:01 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Psaras 75 min
   says: Plaka and Anafiotika gets 30 min, the walk between Agia Ekaterini (St Catherine's Church) and Athens Cathedral and the Little Metropolis, which are stops of their own (on its own it gets 60 min).
   says: Lunch at Daphne's Restaurant is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Agia Ekaterini (St Catherine's Church) and Panagia Kapnikarea on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 14 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
-day 2 2027-07-01 land athens | 09:00 to 15:59
+  says: Free time: about 2 h 13 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+day 2 2027-07-01 land athens | 09:00 to 16:02
   09:00 start: Hotel in Plaka
-  walk 5 min
-  09:05 stop: Theatre of Dionysus 30 min
+  walk 6 min
+  09:06 stop: Theatre of Dionysus 30 min
   walk 8 min
-  09:43 stop: Acropolis and Parthenon 120 min
+  09:44 stop: Acropolis and Parthenon 120 min
   walk 7 min
   12:15 meal Lunch: Booked lunch in Plaka 60 min
   walk 11 min
@@ -39,10 +39,10 @@ day 2 2027-07-01 land athens | 09:00 to 15:59
   14:01 stop: Areopagus (Mars Hill) 25 min
   walk 6 min
   14:32 stop: Ancient Agora 75 min
-  walk 12 min
-  15:59 end: Hotel in Plaka 0 min
+  walk 15 min
+  16:02 end: Hotel in Plaka 0 min
   20:30 evening Dinner: Booked dinner in Psyrri 75 min
-  says: Free time: about 25 min before lunch at 12:15 pm. Linger where you are or look around nearby.
+  says: Free time: about 24 min before lunch at 12:15 pm. Linger where you are or look around nearby.
 day 3 2027-07-02 land athens | 09:00 to 16:05
   09:00 start: Hotel in Plaka
   Metro M1, Monastiraki to Omonia 28 min
@@ -74,27 +74,27 @@ day 4 2027-07-03 land athens | 09:00 to 17:43
   says: A day trip to Ancient Corinth: the main sights of Athens fit on your other days.
   says: In Ancient Corinth, places to eat on the map beside it: Tavernakigamprou, Orestis Cafe or Taverna tou Gambrou (check reviews before you go).
   says: Lunch at Tavernakigamprou is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 5 2027-07-04 embark athens | 09:00 to 16:13 | leave by --:--
+day 5 2027-07-04 embark athens | 09:00 to 16:19 | leave by --:--
   09:00 start: Hotel in Plaka
+  walk 7 min
+  09:07 stop: Roman Agora and Tower of the Winds 40 min
+  walk 20 min
+  10:07 stop: Philopappos Hill 45 min
+  walk 14 min
+  11:06 stop: Acropolis Museum 90 min
+  walk 7 min
+  12:43 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
+  walk 7 min
+  13:25 meal Lunch: Aegli 60 min
+  walk 4 min
+  14:29 stop: National Garden 30 min
   walk 11 min
-  09:11 stop: National Garden 30 min
-  walk 9 min
-  09:50 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
-  walk 7 min
-  10:32 stop: Acropolis Museum 90 min
-  walk 6 min
-  12:08 meal Lunch: Strofi 60 min
-  walk 8 min
-  13:16 stop: Philopappos Hill 45 min
-  walk 16 min
-  14:17 stop: Roman Agora and Tower of the Winds 40 min
-  walk 7 min
-  15:04 fixed: Collect bags 15 min
+  15:10 fixed: Collect bags 15 min
   Taxi or car 54 min (15 kept)
-  16:13 end: Piraeus cruise terminals 0 min
-  says: Lunch at Strofi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave Roman Agora and Tower of the Winds by 4:14 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
-  says: Free time: about 1 h 17 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+  16:19 end: Piraeus cruise terminals 0 min
+  says: Lunch at Aegli is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave National Garden by 4:10 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
+  says: Free time: about 1 h 11 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
 day 6 2027-07-05 port heraklion | 07:30 to 15:14 | leave by --:--
   07:30 start: Heraklion cruise port
   Taxi or car 30 min
@@ -340,53 +340,51 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:30
+day 20 2027-07-18 arrival madrid | 16:00 to 19:18
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 5 min
-  16:39 stop: Chocolatería San Ginés 25 min
-  walk 11 min
-  17:15 stop: Royal Palace 90 min
-  walk 4 min
-  18:49 stop: Almudena Cathedral 25 min
   walk 16 min
-  19:30 end: Hotel near Puerta del Sol 0 min
-  20:00 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 4 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 16:16
-  09:00 start: Hotel near Puerta del Sol
+  16:50 stop: Royal Palace 90 min
+  walk 12 min
+  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  09:06 stop: Plaza Mayor and Puerta del Sol 40 min
-  walk 23 min
-  10:09 stop: Prado Museum 120 min
-  walk 2 min
-  12:11 meal Lunch: Un sabor excepcional 60 min
-  walk 10 min
-  13:21 stop: Retiro Park 60 min
-  walk 19 min
-  14:40 stop: Reina Sofía Museum (Guernica) 75 min
-  walk 21 min
-  16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Mercado de San Miguel 75 min
-  suggested: Madrid Río; Basilica of St. Vincent de Paul; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences; Nuevos Ministerios
-  says: Lunch at Un sabor excepcional is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 1 h 44 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
+  19:18 end: Hotel near Puerta del Sol 0 min
+  19:48 evening Dinner: Casa Labra 75 min
+  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 15:57
   09:00 start: Hotel near Puerta del Sol
-  walk 28 min
-  09:28 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  Metro L2, Sol to Retiro 20 min
+  09:20 stop: Retiro Park 60 min
+  walk 12 min
+  10:32 stop: Prado Museum 120 min
   walk 9 min
-  10:37 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  12:41 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:43 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  15:15 stop: Almudena Cathedral 25 min
+  walk 17 min
+  15:57 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
+  09:00 start: Hotel near Puerta del Sol
   walk 18 min
-  11:25 fixed: Collect bags 15 min
+  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  walk 9 min
+  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  walk 29 min
+  11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
-  12:42 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave CaixaForum Madrid by 11:25 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for National Museum of Anthropology and CaixaForum Madrid on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
+  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
+  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## athens-overfilled
-day 1 2027-06-30 arrival athens | 11:45 to 17:00
+day 1 2027-06-30 arrival athens | 11:45 to 17:01
   11:45 start: Athens Airport (Eleftherios Venizelos)
   Metro M3, Athens Airport (AIA) to Syntagma 69 min
   12:54 fixed: Check in or drop bags 20 min
@@ -396,38 +394,38 @@ day 1 2027-06-30 arrival athens | 11:45 to 17:00
   14:19 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
   walk 4 min
   14:43 stop: Plaka and Anafiotika 30 min
+  walk 9 min
+  15:22 stop: Monastiraki and the flea market 45 min
   walk 5 min
-  15:18 stop: Athens Cathedral and the Little Metropolis 25 min
-  walk 3 min
-  15:46 stop: Panagia Kapnikarea 15 min (hours not confirmed)
+  16:12 stop: Panagia Kapnikarea 15 min (hours not confirmed)
   walk 4 min
-  16:05 stop: Monastiraki and the flea market 45 min
-  walk 10 min
-  17:00 end: Hotel in Plaka 0 min
+  16:31 stop: Athens Cathedral and the Little Metropolis 25 min
+  walk 5 min
+  17:01 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Psaras 75 min
   says: Plaka and Anafiotika gets 30 min, the walk between Agia Ekaterini (St Catherine's Church) and Athens Cathedral and the Little Metropolis, which are stops of their own (on its own it gets 60 min).
   says: Lunch at Daphne's Restaurant is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Agia Ekaterini (St Catherine's Church) and Panagia Kapnikarea on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 14 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Acrocorinth needs about 6 h 27 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
-day 2 2027-07-01 land athens | 09:00 to 15:22
+  says: Free time: about 2 h 13 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Acrocorinth needs about 6 h 27 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
+day 2 2027-07-01 land athens | 09:00 to 15:26
   09:00 start: Hotel in Plaka
-  walk 5 min
-  09:05 stop: Theatre of Dionysus 30 min
-  walk 8 min
-  09:43 stop: Acropolis and Parthenon 120 min
-  walk 4 min
-  11:47 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
-  walk 2 min
-  12:19 meal Lunch: Dionisos Zonar's 60 min
-  walk 5 min
-  13:24 stop: Areopagus (Mars Hill) 25 min
   walk 6 min
-  13:55 stop: Ancient Agora 75 min
-  walk 12 min
-  15:22 end: Hotel in Plaka 0 min
+  09:06 stop: Theatre of Dionysus 30 min
+  walk 8 min
+  09:44 stop: Acropolis and Parthenon 120 min
+  walk 4 min
+  11:48 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
+  walk 2 min
+  12:20 meal Lunch: Dionisos Zonar's 60 min
+  walk 5 min
+  13:25 stop: Areopagus (Mars Hill) 25 min
+  walk 6 min
+  13:56 stop: Ancient Agora 75 min
+  walk 15 min
+  15:26 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Scholarchion 75 min
   says: Lunch at Dionisos Zonar's is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 38 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Acrocorinth needs about 6 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
+  says: Free time: about 2 h 34 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Acrocorinth needs about 6 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
 day 3 2027-07-02 land athens | 09:00 to 16:05
   09:00 start: Hotel in Plaka
   Metro M1, Monastiraki to Omonia 28 min
@@ -465,27 +463,27 @@ day 4 2027-07-03 land athens | 09:00 to 18:03
   says: A shorter visit to Temple of Poseidon at Sounion (1 h instead of 1 h 15 min) so the rest of the day fits.
   says: In Ancient Corinth, places to eat on the map beside it: Tavernakigamprou, Orestis Cafe or Taverna tou Gambrou (check reviews before you go).
   says: Lunch at Taverna tou Gambrou is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 5 2027-07-04 embark athens | 09:00 to 16:13 | leave by --:--
+day 5 2027-07-04 embark athens | 09:00 to 16:19 | leave by --:--
   09:00 start: Hotel in Plaka
+  walk 7 min
+  09:07 stop: Roman Agora and Tower of the Winds 40 min
+  walk 20 min
+  10:07 stop: Philopappos Hill 45 min
+  walk 14 min
+  11:06 stop: Acropolis Museum 90 min
+  walk 7 min
+  12:43 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
+  walk 7 min
+  13:25 meal Lunch: Aegli 60 min
+  walk 4 min
+  14:29 stop: National Garden 30 min
   walk 11 min
-  09:11 stop: National Garden 30 min
-  walk 9 min
-  09:50 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
-  walk 7 min
-  10:32 stop: Acropolis Museum 90 min
-  walk 6 min
-  12:08 meal Lunch: Strofi 60 min
-  walk 8 min
-  13:16 stop: Philopappos Hill 45 min
-  walk 16 min
-  14:17 stop: Roman Agora and Tower of the Winds 40 min
-  walk 7 min
-  15:04 fixed: Collect bags 15 min
+  15:10 fixed: Collect bags 15 min
   Taxi or car 54 min (15 kept)
-  16:13 end: Piraeus cruise terminals 0 min
-  says: Lunch at Strofi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave Roman Agora and Tower of the Winds by 4:14 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
-  says: Free time: about 1 h 17 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Acrocorinth needs about 6 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
+  16:19 end: Piraeus cruise terminals 0 min
+  says: Lunch at Aegli is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave National Garden by 4:10 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
+  says: Free time: about 1 h 11 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Acrocorinth needs about 6 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
 day 6 2027-07-05 port heraklion | 07:30 to 15:14 | leave by --:--
   07:30 start: Heraklion cruise port
   Taxi or car 30 min
@@ -731,92 +729,90 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:30
+day 20 2027-07-18 arrival madrid | 16:00 to 19:18
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 5 min
-  16:39 stop: Chocolatería San Ginés 25 min
-  walk 11 min
-  17:15 stop: Royal Palace 90 min
-  walk 4 min
-  18:49 stop: Almudena Cathedral 25 min
   walk 16 min
-  19:30 end: Hotel near Puerta del Sol 0 min
-  20:00 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 4 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 16:16
-  09:00 start: Hotel near Puerta del Sol
+  16:50 stop: Royal Palace 90 min
+  walk 12 min
+  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  09:06 stop: Plaza Mayor and Puerta del Sol 40 min
-  walk 23 min
-  10:09 stop: Prado Museum 120 min
-  walk 2 min
-  12:11 meal Lunch: Un sabor excepcional 60 min
-  walk 10 min
-  13:21 stop: Retiro Park 60 min
-  walk 19 min
-  14:40 stop: Reina Sofía Museum (Guernica) 75 min
-  walk 21 min
-  16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Mercado de San Miguel 75 min
-  suggested: Madrid Río; Basilica of St. Vincent de Paul; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences; Nuevos Ministerios
-  says: Lunch at Un sabor excepcional is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 1 h 44 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
+  19:18 end: Hotel near Puerta del Sol 0 min
+  19:48 evening Dinner: Casa Labra 75 min
+  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 15:57
   09:00 start: Hotel near Puerta del Sol
-  walk 28 min
-  09:28 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  Metro L2, Sol to Retiro 20 min
+  09:20 stop: Retiro Park 60 min
+  walk 12 min
+  10:32 stop: Prado Museum 120 min
   walk 9 min
-  10:37 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  12:41 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:43 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  15:15 stop: Almudena Cathedral 25 min
+  walk 17 min
+  15:57 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
+  09:00 start: Hotel near Puerta del Sol
   walk 18 min
-  11:25 fixed: Collect bags 15 min
+  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  walk 9 min
+  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  walk 29 min
+  11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
-  12:42 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave CaixaForum Madrid by 11:25 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for National Museum of Anthropology and CaixaForum Madrid on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
+  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
+  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## athens-short
 day 1 2027-06-30 arrival athens | 11:45 to 16:48
   11:45 start: Athens Airport (Eleftherios Venizelos)
   Metro M3, Athens Airport (AIA) to Syntagma 69 min
   12:54 fixed: Check in or drop bags 20 min
-  walk 5 min
-  13:19 meal Lunch: Iliada 60 min
-  walk 6 min
-  14:25 stop: National Garden 30 min
-  walk 6 min
-  15:01 stop: Syntagma Square and the changing of the guard 30 min
-  walk 10 min
-  15:41 stop: Athens Cathedral and the Little Metropolis 25 min
-  walk 5 min
-  16:11 stop: Plaka and Anafiotika 35 min
   walk 2 min
+  13:16 stop: Plaka and Anafiotika 35 min
+  walk 5 min
+  13:56 meal Lunch: Iliada 60 min
+  walk 6 min
+  15:02 stop: National Garden 30 min
+  walk 6 min
+  15:38 stop: Syntagma Square and the changing of the guard 30 min
+  walk 10 min
+  16:18 stop: Athens Cathedral and the Little Metropolis 25 min
+  walk 5 min
   16:48 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Psaras 75 min
   says: Agia Ekaterini (St Catherine's Church) is part of the Plaka and Anafiotika walk: seen on that visit, not a stop of its own today.
   says: Plaka and Anafiotika gets 35 min, the walk to Athens Cathedral and the Little Metropolis, which you picked as a stop of its own (on its own it gets 60 min).
   says: Lunch at Iliada is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 2 2027-07-01 land athens | 09:00 to 15:26
+day 2 2027-07-01 land athens | 09:00 to 15:31
   09:00 start: Hotel in Plaka
-  walk 7 min
-  09:07 stop: Acropolis and Parthenon 120 min
+  walk 12 min
+  09:12 stop: Acropolis and Parthenon 120 min
   walk 4 min
-  11:11 stop: Areopagus (Mars Hill) 25 min
+  11:16 stop: Areopagus (Mars Hill) 25 min
   walk 6 min
-  11:42 stop: Ancient Agora 75 min
+  11:47 stop: Ancient Agora 75 min
   walk 7 min
-  13:04 stop: Monastiraki and the flea market 45 min
+  13:09 stop: Monastiraki and the flea market 45 min
   walk 7 min
-  13:56 meal Lunch: Yiasemi 60 min
+  14:01 meal Lunch: Yiasemi 60 min
   walk 6 min
-  15:02 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
+  15:07 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
   walk 4 min
-  15:26 end: Hotel in Plaka 0 min
+  15:31 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Scholarchion 75 min
   says: Lunch at Yiasemi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Agia Ekaterini (St Catherine's Church) on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 34 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+  says: Free time: about 2 h 29 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
 day 3 2027-07-02 land athens | 09:00 to 16:34
   09:00 start: Hotel in Plaka
   walk 7 min
@@ -1117,53 +1113,51 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:30
+day 20 2027-07-18 arrival madrid | 16:00 to 19:18
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 5 min
-  16:39 stop: Chocolatería San Ginés 25 min
-  walk 11 min
-  17:15 stop: Royal Palace 90 min
-  walk 4 min
-  18:49 stop: Almudena Cathedral 25 min
   walk 16 min
-  19:30 end: Hotel near Puerta del Sol 0 min
-  20:00 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 4 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 16:16
-  09:00 start: Hotel near Puerta del Sol
+  16:50 stop: Royal Palace 90 min
+  walk 12 min
+  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  09:06 stop: Plaza Mayor and Puerta del Sol 40 min
-  walk 23 min
-  10:09 stop: Prado Museum 120 min
-  walk 2 min
-  12:11 meal Lunch: Un sabor excepcional 60 min
-  walk 10 min
-  13:21 stop: Retiro Park 60 min
-  walk 19 min
-  14:40 stop: Reina Sofía Museum (Guernica) 75 min
-  walk 21 min
-  16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Mercado de San Miguel 75 min
-  suggested: Madrid Río; Basilica of St. Vincent de Paul; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences; Nuevos Ministerios
-  says: Lunch at Un sabor excepcional is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 1 h 44 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
+  19:18 end: Hotel near Puerta del Sol 0 min
+  19:48 evening Dinner: Casa Labra 75 min
+  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 15:57
   09:00 start: Hotel near Puerta del Sol
-  walk 28 min
-  09:28 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  Metro L2, Sol to Retiro 20 min
+  09:20 stop: Retiro Park 60 min
+  walk 12 min
+  10:32 stop: Prado Museum 120 min
   walk 9 min
-  10:37 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  12:41 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:43 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  15:15 stop: Almudena Cathedral 25 min
+  walk 17 min
+  15:57 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
+  09:00 start: Hotel near Puerta del Sol
   walk 18 min
-  11:25 fixed: Collect bags 15 min
+  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  walk 9 min
+  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  walk 29 min
+  11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
-  12:42 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave CaixaForum Madrid by 11:25 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for National Museum of Anthropology and CaixaForum Madrid on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
+  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
+  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## corinth-day
-day 1 2027-06-30 arrival athens | 11:45 to 17:00
+day 1 2027-06-30 arrival athens | 11:45 to 17:01
   11:45 start: Athens Airport (Eleftherios Venizelos)
   Metro M3, Athens Airport (AIA) to Syntagma 69 min
   12:54 fixed: Check in or drop bags 20 min
@@ -1173,38 +1167,38 @@ day 1 2027-06-30 arrival athens | 11:45 to 17:00
   14:19 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
   walk 4 min
   14:43 stop: Plaka and Anafiotika 30 min
+  walk 9 min
+  15:22 stop: Monastiraki and the flea market 45 min
   walk 5 min
-  15:18 stop: Athens Cathedral and the Little Metropolis 25 min
-  walk 3 min
-  15:46 stop: Panagia Kapnikarea 15 min (hours not confirmed)
+  16:12 stop: Panagia Kapnikarea 15 min (hours not confirmed)
   walk 4 min
-  16:05 stop: Monastiraki and the flea market 45 min
-  walk 10 min
-  17:00 end: Hotel in Plaka 0 min
+  16:31 stop: Athens Cathedral and the Little Metropolis 25 min
+  walk 5 min
+  17:01 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Psaras 75 min
   says: Plaka and Anafiotika gets 30 min, the walk between Agia Ekaterini (St Catherine's Church) and Athens Cathedral and the Little Metropolis, which are stops of their own (on its own it gets 60 min).
   says: Lunch at Daphne's Restaurant is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Agia Ekaterini (St Catherine's Church) and Panagia Kapnikarea on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 14 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Temple of Poseidon at Sounion needs about 4 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
-day 2 2027-07-01 land athens | 09:00 to 15:22
+  says: Free time: about 2 h 13 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Temple of Poseidon at Sounion needs about 4 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
+day 2 2027-07-01 land athens | 09:00 to 15:26
   09:00 start: Hotel in Plaka
-  walk 5 min
-  09:05 stop: Theatre of Dionysus 30 min
-  walk 8 min
-  09:43 stop: Acropolis and Parthenon 120 min
-  walk 4 min
-  11:47 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
-  walk 2 min
-  12:19 meal Lunch: Dionisos Zonar's 60 min
-  walk 5 min
-  13:24 stop: Areopagus (Mars Hill) 25 min
   walk 6 min
-  13:55 stop: Ancient Agora 75 min
-  walk 12 min
-  15:22 end: Hotel in Plaka 0 min
+  09:06 stop: Theatre of Dionysus 30 min
+  walk 8 min
+  09:44 stop: Acropolis and Parthenon 120 min
+  walk 4 min
+  11:48 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
+  walk 2 min
+  12:20 meal Lunch: Dionisos Zonar's 60 min
+  walk 5 min
+  13:25 stop: Areopagus (Mars Hill) 25 min
+  walk 6 min
+  13:56 stop: Ancient Agora 75 min
+  walk 15 min
+  15:26 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Scholarchion 75 min
   says: Lunch at Dionisos Zonar's is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 38 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Temple of Poseidon at Sounion needs about 4 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
+  says: Free time: about 2 h 34 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Temple of Poseidon at Sounion needs about 4 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
 day 3 2027-07-02 land athens | 09:00 to 16:05
   09:00 start: Hotel in Plaka
   Metro M1, Monastiraki to Omonia 28 min
@@ -1237,27 +1231,27 @@ day 4 2027-07-03 land athens | 09:00 to 18:37
   19:07 evening Dinner: Tavern Kalokerinos 75 min
   says: In Ancient Corinth, places to eat on the map beside it: Tavernakigamprou, Orestis Cafe or Taverna tou Gambrou (check reviews before you go).
   says: Lunch at Castro is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 5 2027-07-04 embark athens | 09:00 to 16:13 | leave by --:--
+day 5 2027-07-04 embark athens | 09:00 to 16:19 | leave by --:--
   09:00 start: Hotel in Plaka
+  walk 7 min
+  09:07 stop: Roman Agora and Tower of the Winds 40 min
+  walk 20 min
+  10:07 stop: Philopappos Hill 45 min
+  walk 14 min
+  11:06 stop: Acropolis Museum 90 min
+  walk 7 min
+  12:43 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
+  walk 7 min
+  13:25 meal Lunch: Aegli 60 min
+  walk 4 min
+  14:29 stop: National Garden 30 min
   walk 11 min
-  09:11 stop: National Garden 30 min
-  walk 9 min
-  09:50 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
-  walk 7 min
-  10:32 stop: Acropolis Museum 90 min
-  walk 6 min
-  12:08 meal Lunch: Strofi 60 min
-  walk 8 min
-  13:16 stop: Philopappos Hill 45 min
-  walk 16 min
-  14:17 stop: Roman Agora and Tower of the Winds 40 min
-  walk 7 min
-  15:04 fixed: Collect bags 15 min
+  15:10 fixed: Collect bags 15 min
   Taxi or car 54 min (15 kept)
-  16:13 end: Piraeus cruise terminals 0 min
-  says: Lunch at Strofi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave Roman Agora and Tower of the Winds by 4:14 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
-  says: Free time: about 1 h 17 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Temple of Poseidon at Sounion needs about 4 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
+  16:19 end: Piraeus cruise terminals 0 min
+  says: Lunch at Aegli is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave National Garden by 4:10 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
+  says: Free time: about 1 h 11 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Temple of Poseidon at Sounion needs about 4 h 29 min there and back with the visit, more than the time left. Also a trip of its own: Delphi, about 9 h 54 min.
 day 6 2027-07-05 port heraklion | 07:30 to 15:14 | leave by --:--
   07:30 start: Heraklion cruise port
   Taxi or car 30 min
@@ -1503,50 +1497,48 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:30
+day 20 2027-07-18 arrival madrid | 16:00 to 19:18
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 5 min
-  16:39 stop: Chocolatería San Ginés 25 min
-  walk 11 min
-  17:15 stop: Royal Palace 90 min
-  walk 4 min
-  18:49 stop: Almudena Cathedral 25 min
   walk 16 min
-  19:30 end: Hotel near Puerta del Sol 0 min
-  20:00 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 4 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 16:16
-  09:00 start: Hotel near Puerta del Sol
+  16:50 stop: Royal Palace 90 min
+  walk 12 min
+  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  09:06 stop: Plaza Mayor and Puerta del Sol 40 min
-  walk 23 min
-  10:09 stop: Prado Museum 120 min
-  walk 2 min
-  12:11 meal Lunch: Un sabor excepcional 60 min
-  walk 10 min
-  13:21 stop: Retiro Park 60 min
-  walk 19 min
-  14:40 stop: Reina Sofía Museum (Guernica) 75 min
-  walk 21 min
-  16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Mercado de San Miguel 75 min
-  suggested: Madrid Río; Basilica of St. Vincent de Paul; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences; Nuevos Ministerios
-  says: Lunch at Un sabor excepcional is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 1 h 44 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
+  19:18 end: Hotel near Puerta del Sol 0 min
+  19:48 evening Dinner: Casa Labra 75 min
+  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 15:57
   09:00 start: Hotel near Puerta del Sol
-  walk 28 min
-  09:28 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  Metro L2, Sol to Retiro 20 min
+  09:20 stop: Retiro Park 60 min
+  walk 12 min
+  10:32 stop: Prado Museum 120 min
   walk 9 min
-  10:37 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  12:41 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:43 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  15:15 stop: Almudena Cathedral 25 min
+  walk 17 min
+  15:57 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
+  09:00 start: Hotel near Puerta del Sol
   walk 18 min
-  11:25 fixed: Collect bags 15 min
+  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  walk 9 min
+  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  walk 29 min
+  11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
-  12:42 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave CaixaForum Madrid by 11:25 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for National Museum of Anthropology and CaixaForum Madrid on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
+  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
+  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## corpus-christi
 day 1 2026-11-11 land corpus christi | 09:00 to 16:14
@@ -1798,7 +1790,7 @@ day 1 2027-05-10 land vienna austria | 09:00 to 17:59
   17:59 end: Hotel in central Vienna, Austria 0 min
   18:30 evening Dinner: Ristorante Firenze Enoteca 75 min
   left out: src-q688704
-  says: Natural History Museum, Vienna needs about 20 min (the visit and the rides to it and on), and today's other stops already fill the time until 6:00 pm.
+  says: Natural History Museum, Vienna needs about 25 min (the visit and the rides to it and on), and today's other stops already fill the time until 6:00 pm.
   says: Opening hours not confirmed for St. Stephen's Cathedral, Ernst-Happel-Stadion and Vienna State Opera house on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-05-11 land vienna austria | 09:00 to 12:47
   09:00 start: Hotel in central Vienna, Austria
@@ -1810,7 +1802,7 @@ day 2 2027-05-11 land vienna austria | 09:00 to 12:47
   12:47 end: Hotel in central Vienna, Austria 0 min
   18:30 evening Dinner: Haas & Haas 75 min
   suggested: Albertina; Innere Stadt; Musikverein; Hundertwasserhaus
-  says: Natural History Museum, Vienna is closed on Tuesday, and it didn't fit on Monday, one of the days it's open (it needs about 20 min (the visit and the rides to it and on), and today's other stops already fill the time until 6:00 pm).
+  says: Natural History Museum, Vienna is closed on Tuesday, and it didn't fit on Monday, one of the days it's open (it needs about 25 min (the visit and the rides to it and on), and today's other stops already fill the time until 6:00 pm).
   says: Free time: about 87 min before lunch at 11:45 am. Linger where you are or look around nearby.
   says: Opening hours not confirmed for Karlskirche on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
@@ -2225,8 +2217,8 @@ day 1 2027-05-15 land venice italy | 09:00 to 14:36
   says: Opening hours not confirmed for Santa Maria Gloriosa dei Frari and St Mark's Basilica on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 3 h 24 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 30 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
 day 2 2027-05-16 land venice italy | 09:00 to 13:38
-  09:52 start: Hotel in central Venice, Italy
-  walk 8 min
+  09:51 start: Hotel in central Venice, Italy
+  walk 9 min
   10:00 stop: Ca' Pesaro 40 min
   walk 8 min
   10:48 stop: Rialto Bridge 30 min
@@ -2238,7 +2230,7 @@ day 2 2027-05-16 land venice italy | 09:00 to 13:38
   13:38 end: Hotel in central Venice, Italy 0 min
   18:30 evening Dinner: Muro Venezia San Stae 75 min
   suggested: Venetian Ghetto; San Zaccaria Church; Il Redentore; Grassi Palace
-  says: Ca' Pesaro opens at 10:00 am, so the day starts at 9:52 am.
+  says: Ca' Pesaro opens at 10:00 am, so the day starts at 9:51 am.
   says: Free time: about 4 h 22 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 30 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
 
 ## g20-dubai
@@ -2413,25 +2405,25 @@ day 2 2027-01-12 port nassau bahamas | 08:30 to 15:51 | leave by --:--
   says: Opening hours not confirmed for Paradise Island on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## noai-city
-day 1 2027-05-04 land paris | 09:00 to 14:11
+day 1 2027-05-04 land paris | 09:00 to 14:13
   09:00 start: Hotel in central Paris
-  walk 6 min
-  09:06 stop: Notre-Dame de Paris 40 min
-  Taxi or car 25 min
-  10:11 stop: Eiffel Tower 40 min
-  Taxi or car 16 min
-  11:07 stop: Arc de Triomphe 40 min
-  Taxi or car 20 min
-  12:07 stop: UNESCO 40 min (hours not confirmed)
   Taxi or car 22 min
-  13:09 meal Lunch: Test Eatery 3-1 60 min
-  walk 2 min
-  14:11 end: Hotel in central Paris 0 min
-  18:30 evening Dinner: Test Eatery 3-0 75 min
+  09:22 stop: UNESCO 40 min (hours not confirmed)
+  walk 22 min
+  10:24 stop: Eiffel Tower 40 min
+  Taxi or car 16 min
+  11:20 stop: Arc de Triomphe 40 min
+  Taxi or car 27 min
+  12:27 stop: Notre-Dame de Paris 40 min
+  walk 3 min
+  13:10 meal Lunch: Test Eatery 3-0 60 min
+  walk 3 min
+  14:13 end: Hotel in central Paris 0 min
+  18:30 evening Dinner: Test Eatery 3-1 75 min
   suggested: Avenue des Champs-Élysées; Les Invalides; Grand Palais; Palais-Royal; Musée d'Orsay; Bibliothèque nationale de France; Sainte Chapelle
   says: Louvre Museum is closed on Tuesday, so it's planned on Wednesday.
   says: Opening hours not confirmed for UNESCO on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 3 h 49 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
+  says: Free time: about 3 h 47 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
 day 2 2027-05-05 land paris | 09:00 to 13:19
   09:00 start: Hotel in central Paris
   Taxi or car 22 min
@@ -2560,7 +2552,7 @@ day 2 2027-05-12 land prague | 09:00 to 12:50
   says: Free time: about 82 min before lunch at 11:45 am. Linger where you are or look around nearby.
 
 ## sample-cruise
-day 1 2027-06-30 arrival athens | 11:45 to 17:00
+day 1 2027-06-30 arrival athens | 11:45 to 17:01
   11:45 start: Athens Airport (Eleftherios Venizelos)
   Metro M3, Athens Airport (AIA) to Syntagma 69 min
   12:54 fixed: Check in or drop bags 20 min
@@ -2570,38 +2562,38 @@ day 1 2027-06-30 arrival athens | 11:45 to 17:00
   14:19 stop: Agia Ekaterini (St Catherine's Church) 20 min (hours not confirmed)
   walk 4 min
   14:43 stop: Plaka and Anafiotika 30 min
+  walk 9 min
+  15:22 stop: Monastiraki and the flea market 45 min
   walk 5 min
-  15:18 stop: Athens Cathedral and the Little Metropolis 25 min
-  walk 3 min
-  15:46 stop: Panagia Kapnikarea 15 min (hours not confirmed)
+  16:12 stop: Panagia Kapnikarea 15 min (hours not confirmed)
   walk 4 min
-  16:05 stop: Monastiraki and the flea market 45 min
-  walk 10 min
-  17:00 end: Hotel in Plaka 0 min
+  16:31 stop: Athens Cathedral and the Little Metropolis 25 min
+  walk 5 min
+  17:01 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Psaras 75 min
   says: Plaka and Anafiotika gets 30 min, the walk between Agia Ekaterini (St Catherine's Church) and Athens Cathedral and the Little Metropolis, which are stops of their own (on its own it gets 60 min).
   says: Lunch at Daphne's Restaurant is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for Agia Ekaterini (St Catherine's Church) and Panagia Kapnikarea on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 14 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
-day 2 2027-07-01 land athens | 09:00 to 15:22
+  says: Free time: about 2 h 13 min left after the last stop, before the day ends (7:14 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+day 2 2027-07-01 land athens | 09:00 to 15:26
   09:00 start: Hotel in Plaka
-  walk 5 min
-  09:05 stop: Theatre of Dionysus 30 min
-  walk 8 min
-  09:43 stop: Acropolis and Parthenon 120 min
-  walk 4 min
-  11:47 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
-  walk 2 min
-  12:19 meal Lunch: Dionisos Zonar's 60 min
-  walk 5 min
-  13:24 stop: Areopagus (Mars Hill) 25 min
   walk 6 min
-  13:55 stop: Ancient Agora 75 min
-  walk 12 min
-  15:22 end: Hotel in Plaka 0 min
+  09:06 stop: Theatre of Dionysus 30 min
+  walk 8 min
+  09:44 stop: Acropolis and Parthenon 120 min
+  walk 4 min
+  11:48 stop: Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 30 min
+  walk 2 min
+  12:20 meal Lunch: Dionisos Zonar's 60 min
+  walk 5 min
+  13:25 stop: Areopagus (Mars Hill) 25 min
+  walk 6 min
+  13:56 stop: Ancient Agora 75 min
+  walk 15 min
+  15:26 end: Hotel in Plaka 0 min
   18:30 evening Dinner: Scholarchion 75 min
   says: Lunch at Dionisos Zonar's is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 38 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+  says: Free time: about 2 h 34 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
 day 3 2027-07-02 land athens | 09:00 to 16:05
   09:00 start: Hotel in Plaka
   Metro M1, Monastiraki to Omonia 28 min
@@ -2633,27 +2625,27 @@ day 4 2027-07-03 land athens | 09:00 to 17:43
   says: A day trip to Ancient Corinth: the main sights of Athens fit on your other days.
   says: In Ancient Corinth, places to eat on the map beside it: Tavernakigamprou, Orestis Cafe or Taverna tou Gambrou (check reviews before you go).
   says: Lunch at Tavernakigamprou is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-day 5 2027-07-04 embark athens | 09:00 to 16:13 | leave by --:--
+day 5 2027-07-04 embark athens | 09:00 to 16:19 | leave by --:--
   09:00 start: Hotel in Plaka
+  walk 7 min
+  09:07 stop: Roman Agora and Tower of the Winds 40 min
+  walk 20 min
+  10:07 stop: Philopappos Hill 45 min
+  walk 14 min
+  11:06 stop: Acropolis Museum 90 min
+  walk 7 min
+  12:43 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
+  walk 7 min
+  13:25 meal Lunch: Aegli 60 min
+  walk 4 min
+  14:29 stop: National Garden 30 min
   walk 11 min
-  09:11 stop: National Garden 30 min
-  walk 9 min
-  09:50 stop: Temple of Olympian Zeus and Hadrian's Arch 35 min
-  walk 7 min
-  10:32 stop: Acropolis Museum 90 min
-  walk 6 min
-  12:08 meal Lunch: Strofi 60 min
-  walk 8 min
-  13:16 stop: Philopappos Hill 45 min
-  walk 16 min
-  14:17 stop: Roman Agora and Tower of the Winds 40 min
-  walk 7 min
-  15:04 fixed: Collect bags 15 min
+  15:10 fixed: Collect bags 15 min
   Taxi or car 54 min (15 kept)
-  16:13 end: Piraeus cruise terminals 0 min
-  says: Lunch at Strofi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave Roman Agora and Tower of the Winds by 4:14 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
-  says: Free time: about 1 h 17 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
+  16:19 end: Piraeus cruise terminals 0 min
+  says: Lunch at Aegli is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave National Garden by 4:10 pm, collect your bags at 4:21 pm, and leave for the cruise terminal by 4:36 pm.
+  says: Free time: about 1 h 11 min left after the last stop, before the time to be back (5:30 pm). Linger where you like. Corinth Canal needs about 3 h 24 min there and back with the visit, more than the time left. Also a trip of its own: Temple of Poseidon at Sounion, about 4 h 29 min.
 day 6 2027-07-05 port heraklion | 07:30 to 15:14 | leave by --:--
   07:30 start: Heraklion cruise port
   Taxi or car 30 min
@@ -2899,58 +2891,56 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:30
+day 20 2027-07-18 arrival madrid | 16:00 to 19:18
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 5 min
-  16:39 stop: Chocolatería San Ginés 25 min
-  walk 11 min
-  17:15 stop: Royal Palace 90 min
-  walk 4 min
-  18:49 stop: Almudena Cathedral 25 min
   walk 16 min
-  19:30 end: Hotel near Puerta del Sol 0 min
-  20:00 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 4 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 16:16
-  09:00 start: Hotel near Puerta del Sol
+  16:50 stop: Royal Palace 90 min
+  walk 12 min
+  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  09:06 stop: Plaza Mayor and Puerta del Sol 40 min
-  walk 23 min
-  10:09 stop: Prado Museum 120 min
-  walk 2 min
-  12:11 meal Lunch: Un sabor excepcional 60 min
-  walk 10 min
-  13:21 stop: Retiro Park 60 min
-  walk 19 min
-  14:40 stop: Reina Sofía Museum (Guernica) 75 min
-  walk 21 min
-  16:16 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Mercado de San Miguel 75 min
-  suggested: Madrid Río; Basilica of St. Vincent de Paul; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences; Nuevos Ministerios
-  says: Lunch at Un sabor excepcional is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 1 h 44 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
+  19:18 end: Hotel near Puerta del Sol 0 min
+  19:48 evening Dinner: Casa Labra 75 min
+  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 15:57
   09:00 start: Hotel near Puerta del Sol
-  walk 28 min
-  09:28 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  Metro L2, Sol to Retiro 20 min
+  09:20 stop: Retiro Park 60 min
+  walk 12 min
+  10:32 stop: Prado Museum 120 min
   walk 9 min
-  10:37 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  12:41 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:43 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  15:15 stop: Almudena Cathedral 25 min
+  walk 17 min
+  15:57 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Chocolatería San Ginés 75 min
+  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
+  09:00 start: Hotel near Puerta del Sol
   walk 18 min
-  11:25 fixed: Collect bags 15 min
+  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
+  walk 9 min
+  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
+  walk 29 min
+  11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
-  12:42 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave CaixaForum Madrid by 11:25 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for National Museum of Anthropology and CaixaForum Madrid on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
+  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
+  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 #odd 300 odd trips (seed 1), one fingerprint per day
-#odd odd001-cruise 3a037d1ddc 16feb11497 d18ce07d9a 37bfd54db1 0bedde18f5 b63ca2b8ef
+#odd odd001-cruise 3a037d1ddc eed51cdd5d d18ce07d9a 37bfd54db1 0bedde18f5 b63ca2b8ef
 #odd odd002-multicity d0ce27ebfc 87d3bfdf07 043ef9f80f d3ef98c6a8 e8a777100a 793b4089c9
 #odd odd003-hop ea87dcbec5
 #odd odd004-stay 720e09aec1 9c595ee869 25c140a7e0 81bc701053
 #odd odd005-cruise f585318ae9 f73ef84a27 03cbe127f9 928c2442bf d3f31873e5 032c08f660 c9c24fa94b 7dca304e6d
-#odd odd006-multicity 89f733e6b3 0775d825b7 e6c8c785c4 576bc99a4d e2d559a6fc 6024d1cb7a bf94ff3db3 4b9c50386c 9fd7b583bf
+#odd odd006-multicity 89f733e6b3 0775d825b7 e6c8c785c4 50500eeae0 e2d559a6fc 6024d1cb7a bf94ff3db3 4b9c50386c 9fd7b583bf
 #odd odd007-hop 907cea1ea9
 #odd odd008-stay 2e67cf2661 7157441aea c7e1a4d088 5c30756e4b e070d5c5b5
 #odd odd009-cruise 804ae8b540 0ad1b17ab5 1b5763e758 07f043ad84 9442fa2e95 68afbac70c
@@ -2968,9 +2958,9 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd021-cruise b9c1db7c08 41bfce8ca9 5f5b080f2d ed5ad7757c caf04848d0 f4bd1e5592 e75a08b8d9 0a4c53fbb7 cbbf9d4e76
 #odd odd022-multicity 722df72ea5 a8e619e984 2aef5cf503 6d8d82d781 b94de69ce0 7c6486ca11
 #odd odd023-hop 9b36d8042e
-#odd odd024-stay eb49f85296 e871ed5008
-#odd odd025-cruise 7afff9f748 8e21c5b1af 674ccd8e58 910966e7ae 7201524ee2
-#odd odd026-multicity bfc39544a1 a42e913cdc 195aab4a96 dbba9f5e79 88fba26a65 a5a9d2078a
+#odd odd024-stay adbd95842b e871ed5008
+#odd odd025-cruise 7afff9f748 8e21c5b1af 674ccd8e58 a0808d4c4e 7201524ee2
+#odd odd026-multicity bfc39544a1 a42e913cdc 195aab4a96 6fab9195ec 745ae34f66 a5a9d2078a
 #odd odd027-hop a954335f14
 #odd odd028-stay 24415329b8 491bc97bd4
 #odd odd029-cruise aa9425cfba 29c3c7e385 1b5763e758 ad8e456583
@@ -2978,39 +2968,39 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd031-hop ffc0e20ca5
 #odd odd032-stay f75f0a4a33 bed188a833 af1ed13ff4 a2388f0531 ae0d0d6a73
 #odd odd033-cruise f7849c3234 1cf7d164d5 1b5763e758 47e1ea3b94 8610ce4665 1befbc2cfe a0fe2850d0
-#odd odd034-multicity 878ea412dc 4b22f8e7f3 02ac008c6f b9001f148d de833a9b11
+#odd odd034-multicity 878ea412dc 4b22f8e7f3 4acd3606f2 b9001f148d de833a9b11
 #odd odd035-hop 833cb87f3c
 #odd odd036-stay 1c2f3d8d48 93a3048c2c
 #odd odd037-cruise c0861e69fd 3d1528c4d3 67876cdb57 c3ea0a78fd e55b6d8fc5 72473f8771 3479dc0805 865df07e87
 #odd odd038-multicity 64186f5a25 d5a48c8d6c c226b3c5be b8fd29fdfa ed573dc124 524cc7097b
 #odd odd039-hop 541d89855a
-#odd odd040-stay 9aa94c4839 cfc426d56a 93e37a6e2d 702924c3a9
+#odd odd040-stay 9aa94c4839 cfc426d56a 0998d1271e 702924c3a9
 #odd odd041-cruise 1e6b34923a a908b8be9c 76fd6604f6 64bcd5a0ec 20b8d920ef
-#odd odd042-multicity 92aefa4b74 ee0d4a5f20 4f93de04aa d9d6506eb7 749137b024 b4b1bac1f0
+#odd odd042-multicity 92aefa4b74 ee0d4a5f20 a149c25009 d9d6506eb7 749137b024 b4b1bac1f0
 #odd odd043-hop cc83ec4def
-#odd odd044-stay 9a27fac343 8286f40195
+#odd odd044-stay 6252d8f291 3ce8020abb
 #odd odd045-cruise 540c417747 beee2aeb86 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
 #odd odd046-multicity 2c3d8c53d5 b4e93b273d ea4219eab7 d921ee8254 c83cfac356 ec57258b0c a353f51ef5 41cc23497f
 #odd odd047-hop 51c18d61fe
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
 #odd odd049-cruise 77dc3b5e0e ca3996b6c2 9883a4f0ca d83e20a5cf 18573d238d ae8c0810ae ab1dd90635 42af076d7b
-#odd odd050-multicity b04db22bb5 7b86c7050a ef6cf22c2e 60262e84e3 220a74b17d c97f28c6bc
+#odd odd050-multicity 1f76c429fc 44167e2802 ef6cf22c2e 60262e84e3 220a74b17d c97f28c6bc
 #odd odd051-hop 463b2fb862
-#odd odd052-stay ef5e6c254a bddeae6a4c de1d908810 744a3e08d8
+#odd odd052-stay ef5e6c254a c6c274e941 de1d908810 744a3e08d8
 #odd odd053-cruise aeff5a50c6 b05fbe583d f42e3e7ab3 4217144cb9 918a26bda3 e3d1651026
-#odd odd054-multicity 3b850d9d0f c2faae0823 312b4614ed 2a42c6327a 689af67ecb 821557d553
+#odd odd054-multicity 3b850d9d0f c2faae0823 312b4614ed 2a42c6327a b4f05041a2 821557d553
 #odd odd055-hop 6ad288310a
 #odd odd056-stay 439b226990 ea0ddb1b51 8e0c74c43c
 #odd odd057-cruise d8c9edebad e974ffd95b f5a081016c ebd64bae15 a9132c1eca e245b399e0 212b9fa33b f04ac95ed9
 #odd odd058-multicity fa0f8361a2 b51b586403 b13be5dbd1 a5bddcd200 4c21315453 a2e36433ad
 #odd odd059-hop 797ab21613
-#odd odd060-stay da4176862c 4d2aa87858 a0053ad8a8 e36c8212d6
+#odd odd060-stay a176958c49 4d2aa87858 a0053ad8a8 e36c8212d6
 #odd odd061-cruise d290c82d8e a5478d670a bfe735dd70 84202e87a9 b2c5dfdf5f 6d9ca7b584
-#odd odd062-multicity c8e49e46e5 7990a3284c 40b19ae28c c1c267648a 5aad0c3421 81574b6f52 ff474d13f4 cc6f8b7840 845663f87d 42650e7a83
+#odd odd062-multicity c8e49e46e5 7990a3284c 40b19ae28c c1c267648a 5aad0c3421 81574b6f52 7ef972f2bf 39adbed38a 3da788328d 42650e7a83
 #odd odd063-hop b3d9998501
-#odd odd064-stay 38f284ab33 5c41347e80
+#odd odd064-stay f40dd674a2 5c41347e80
 #odd odd065-cruise 8023e0db2e d062999915 91252ba3df 1113181dfc 7d9304c3cd 01c98d1dc2
-#odd odd066-multicity 46a747e071 a09f15cc51 2128920a0c 1f356cfb8b c7607920b9 e01e293631 14b228a094 7f644328ef 59a48c1f12
+#odd odd066-multicity 46a747e071 a09f15cc51 2128920a0c 1f356cfb8b c7607920b9 e01e293631 1febf30fba 0be22fdc43 59a48c1f12
 #odd odd067-hop 42dd9fc8ee
 #odd odd068-stay 6420f55cc4 e2b9600aa3 2f4b7445a0 4c50e51270 7fffeff03b
 #odd odd069-cruise 25a71f3d12 2aac83da94 09e52cea4f d4c4644cfb 918a26bda3 c40056473c 60771bf48c af9f70b9c0 862dc44eb1
@@ -3021,12 +3011,12 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd074-multicity c3d7c026a9 7c12eb6caa 1b2097b786 793bb534ce 3596243aae eb1d6e082e 96d85575d8 990400a7a9 e76a54d026
 #odd odd075-hop 4262222d28
 #odd odd076-stay a0a36a9611 2607a5443b 01b4f036ee f0faa82345
-#odd odd077-cruise af4767f2e1 8484a7af98 8b8affa261 4217144cb9 141b3ba26e ea9b02749a 369aeef3d5 0fd7ca3af1 2c00ab910a
+#odd odd077-cruise af4767f2e1 8484a7af98 8b8affa261 4217144cb9 141b3ba26e ea9b02749a 369aeef3d5 52eb26b77e 7e234b8eca
 #odd odd078-multicity b85e1bd53c f314e13618 c6d328ccb7 a2c93c4a8c 064df0a42c 5d0efb3fc1 44ea8e18f5 35d74c7df2
 #odd odd079-hop b6a57723ba
 #odd odd080-stay c65336ac0e 187d0780c5
-#odd odd081-cruise 2bfe013c0d 61e25f864e 85d7426ad1 41dc791265 1bb9181519 a2fb736111
-#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 3841d302f4 3a80e24a00 464a72e597 9e38a7658d
+#odd odd081-cruise 941820340a 61e25f864e 85d7426ad1 41dc791265 1bb9181519 a2fb736111
+#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 4429d09993 3a80e24a00 dbd192814a a7c9f08813
 #odd odd083-hop 2b02e0f441
 #odd odd084-stay 8c8bc328c0 a7f7c68d13 98068aa030 77c90d35d3
 #odd odd085-cruise 468e52af4a 60845dddee dbadc71147 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
@@ -3038,25 +3028,25 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd091-hop ff3b5109fe
 #odd odd092-stay 01545820ed 8141bc55d6
 #odd odd093-cruise 940c3fbf47 bb2d33a930 ca580fd35d 891132a63a 193bddd51c dd2d67d2a4 3ef2ffdce5 285ed1741b
-#odd odd094-multicity aa828df735 501b66ca03 0f5b6d2f76 03d1e8c73a 6b69a55aae f67ae6c275 ea88af0b2a
+#odd odd094-multicity aa828df735 501b66ca03 0f5b6d2f76 03d1e8c73a 6b69a55aae 471fa05be9 ea88af0b2a
 #odd odd095-hop 9c267b8907
 #odd odd096-stay e68980efbb 7e5f3b0453 b4ce6feefa
 #odd odd097-cruise 5a5ef450e4 e36197a9b2 1b5763e758 46da14c1b6 4261f28ca7 1fbc223df3 f37019ae8c
 #odd odd098-multicity 56648c24d9 0789a52410 ac7f2f5cfd bdcfbddca1 01f78921ab 8386155283
 #odd odd099-hop 33a8d870d8
-#odd odd100-stay dc5b7d534d dec32ff285 1337b626ed
+#odd odd100-stay 3b6f198d4b dec32ff285 1337b626ed
 #odd odd101-cruise a048a99bc4 e76e144bcd 663a9b86a9 17d5f597c9 52e5206205 6beb5b9b20 37de23cb3d
-#odd odd102-multicity c23308e48a 23f355e463 dcdb782fb3 7cd5fdc38e 3c61fba1d5 b36a7ed71c
+#odd odd102-multicity c23308e48a 23f355e463 dcdb782fb3 3fe8f1d6ae 3aafeb9df7 b36a7ed71c
 #odd odd103-hop b7b3e1b7e4
 #odd odd104-stay 57847dbfbf 47a203ad6a 39be919d95
 #odd odd105-cruise 83a1ff286a 1343e4b87e f6245c053c f2183d1f0c 58da425f06 3de9ac2009 b65cf382e0 7e76b1a04f 489d4e3709 1d841920c4
 #odd odd106-multicity 23ad9bc73c fe9a556c6e e64852c204 57ba4713ce 4aade33aec b1e38a2e01
 #odd odd107-hop b3c524d202
-#odd odd108-stay 082e4b70bd a6179b8237 0c65d86d86 b269dd6969
-#odd odd109-cruise 4c95f52fc5 2e65d8bdb5 5d7427929d 324ebe1649 c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
+#odd odd108-stay 082e4b70bd a6179b8237 e2a6bd0da8 b269dd6969
+#odd odd109-cruise 4c95f52fc5 5fc373891d 5d7427929d 324ebe1649 c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
 #odd odd110-multicity 441ee265f9 f58944ab17 84060b1fc8 a6f1396cb4 fe24740720
 #odd odd111-hop 2b54b7e780
-#odd odd112-stay f8e6dc72f9 6c71e0a40d
+#odd odd112-stay 848f6f17f9 6c71e0a40d
 #odd odd113-cruise e30e165642 b032affc29 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
 #odd odd114-multicity dd62128242 21f9612a38 7f7461792d 8fe4e6305d 31618902e7 8edf059c73 4735853f87 fe9564bcec cd3ec95f23 22a8fa32e3 af5c45d185
 #odd odd115-hop b5937765e1
@@ -3066,15 +3056,15 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd119-hop f0a6fdd3c1
 #odd odd120-stay 11cdaedb04 845e0bb961 b49f1bc2ee
 #odd odd121-cruise f8c3b2bcac c8bfd22d80 0d6fb63842 4217144cb9 2b1e0b170f 04f0ad9bf1 01f8479dfb 39ee9d73f7 6d1d14071f
-#odd odd122-multicity a4636775ee 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c a46345e7d1 bcec7e1cf6 970f09b206
+#odd odd122-multicity a4636775ee 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c c36f9f0b65 3173672ddd 970f09b206
 #odd odd123-hop e5580320c0
 #odd odd124-stay a49b133cf9 0ac402c077 f843c97c33
-#odd odd125-cruise cd9aff8bc0 6e52cbeacc 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 891fa6c306
-#odd odd126-multicity 08aa84ca3c fa5fa05862 f8fa89f4c5 2ecc948aff bb96114c35 17f9c9a321 7fbfe4b106 e4da00e825 eb7f0242b8
+#odd odd125-cruise 4b48516de2 fb809a060e 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 891fa6c306
+#odd odd126-multicity 08aa84ca3c fa5fa05862 f8fa89f4c5 2ecc948aff bb96114c35 17f9c9a321 7fbfe4b106 e4da00e825 416bddb8dd
 #odd odd127-hop 9f46bd9f69
-#odd odd128-stay ec366d92a2 76d3271e7b 7f7b53a30f c2464f6806
+#odd odd128-stay a384107b16 76d3271e7b 7f7b53a30f ba91d0ba36
 #odd odd129-cruise 95963f1f7d e72be420fd 03de09510c 4217144cb9 66a3958a10 b0754ac048 01f8479dfb d43b8008da 5ef7b81699
-#odd odd130-multicity cdb0ceed14 2138f4d00f fbb184fcb8 6859e1b688 1b22d88b63 71c1c60365
+#odd odd130-multicity cdb0ceed14 3d6efb6e23 fbb184fcb8 6859e1b688 1b22d88b63 71c1c60365
 #odd odd131-hop d88c2d1651
 #odd odd132-stay d5e7a17022 98b37c5832 b8830921d9
 #odd odd133-cruise cd561d5395 2e71b568aa d5bb928aee fa0fe01295 82fed2c454
@@ -3085,15 +3075,15 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd138-multicity b5cfc1458f d68c905e00 d901c34138 756379eb40 98bd605ecd fee9ce779f 0286fd6d3a d2ef6bb647 59f8a86149 2630e82ffe 4dfaaaaaf1
 #odd odd139-hop a23375154e
 #odd odd140-stay 1841b5f951 f1cbcf5327
-#odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 f9ddc8a7a2 40f21d59f0
+#odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 957398274a 1a00974ff0
 #odd odd142-multicity 13d64dd941 175c67b41d 5b504ebd8f 31f7137cad d4aa726937 ddf7c57ffd e9c3a64b09 7a70ed783b 10d7d9c145 088e704e24
 #odd odd143-hop 6a7087dc48
 #odd odd144-stay 2102995a79 4e5e0d86e4
 #odd odd145-cruise 43e1ef654d 15dfb24b85 1cc4dded90 70fbc35ce1 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 1386f00c24
-#odd odd146-multicity 8b8b8bc97d 27a7253dcb 1adc63068f 87a5968a92 5a30907797 4b67f4c13f a18b0410dd c81c9ab04f
+#odd odd146-multicity c261ddaf1c 27a7253dcb 1adc63068f 87a5968a92 5a30907797 4b67f4c13f a18b0410dd c81c9ab04f
 #odd odd147-hop 7bdeb54b41
-#odd odd148-stay 0313216cf7 51d55735b0 7c0f53aa15
-#odd odd149-cruise c8027f3df8 f2d7f7ec21 64afd8ecea eb0b08b97a a35548d452 d01286feef cfea315ccd 284a510d71
+#odd odd148-stay 0313216cf7 1074894c7e 7c0f53aa15
+#odd odd149-cruise bf3289172e f2d7f7ec21 64afd8ecea eb0b08b97a a35548d452 d01286feef cfea315ccd 284a510d71
 #odd odd150-multicity ebca611217 fb572b9ce6 b7c583fafb fbaf6104e4 1b011d3423 2472f4d6c9
 #odd odd151-hop 05fe849987
 #odd odd152-stay a7805a64ed 70d755798c 5cdb55bf18 07d257679d
@@ -3101,16 +3091,16 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd154-multicity cd7db3ab49 0c0d5336d2 c5900f6e6a 33b283a3b9 50a9fe39c4 dc9735827b
 #odd odd155-hop 976e11947d
 #odd odd156-stay d542a68e9b 0d1e0d7958 c88d145f4b b92c86b9f5 cb39c24fc3
-#odd odd157-cruise d1717bd352 a426b66367 e250f3ba5d 7090949bee 1554e6039b a272d96077 9cb456f675 c44d96bf20 db4a5059b7
+#odd odd157-cruise d1717bd352 a426b66367 e250f3ba5d 7090949bee 1554e6039b a272d96077 9cb456f675 c44d96bf20 2e27cb8511
 #odd odd158-multicity bea64563a2 81aa1abe2a 4a7f6f848a 13132b5fd4
 #odd odd159-hop 70cc99d966
 #odd odd160-stay 6601c3bd47 7efb2f6b29 eeba701c64 d2775f98b5
-#odd odd161-cruise 2b92984c1f b162fdd54d 7a82035ca9 77b59ef1c2 58958b4cc2 c4909715a0 7b2b6953a7 b0268290a6 8560f3914a
-#odd odd162-multicity 268565e742 2fd67c61df 5ccaeeca8a a3eed37c2a
+#odd odd161-cruise 3fbbf476be b162fdd54d 7a82035ca9 77b59ef1c2 58958b4cc2 c4909715a0 7b2b6953a7 b0268290a6 8560f3914a
+#odd odd162-multicity 268565e742 2fd67c61df 5ccaeeca8a 25de6fade4
 #odd odd163-hop 701315d55f
 #odd odd164-stay 3f83597304 bcbb88de52 f55fc19f0e
-#odd odd165-cruise d606618204 aafe2a1320 6238304055 8dd78a38be 3483a68ba2 035cfa1cc1 aedeb6c9f4
-#odd odd166-multicity 0db1d46de6 affd67a1c8 fbd8e0959a 49d6084852 78edd5b2b7 0861cd1494 e41370b111 1ad46abcad 11975a0c0a c8b2c80c5c 051cb5e514
+#odd odd165-cruise e2a09f5255 aafe2a1320 6238304055 8dd78a38be 3483a68ba2 035cfa1cc1 aedeb6c9f4
+#odd odd166-multicity 0db1d46de6 affd67a1c8 fbd8e0959a f86222c632 78edd5b2b7 0861cd1494 e41370b111 ec24eaff8d 11975a0c0a 5cf0485be7 051cb5e514
 #odd odd167-hop 3e49172b1d
 #odd odd168-stay d3fc7bed82 877a182e9c 67f690059e a967d2a94f 3ea0abfeb7
 #odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 3bee33f7a1 75b698552c ef8df1a367 3f9a0a9301
@@ -3118,47 +3108,47 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd171-hop 420378d7c5
 #odd odd172-stay c45fbd50c9 dc02e72410 47f9f94d2c f5d3bbf8d4
 #odd odd173-cruise 72986d35d4 153dfe0e82 b369a2ad7d 0ce17a8124 c5b8ddcbe5 d01286feef e9ce915cfa 5c6c398dc8
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 685e2466f5 7f02045ebd 73ee3a99f1 9a97ecacb4 585e57c2f0
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 685e2466f5 f6c0a0c4e3 73ee3a99f1 1fa3d54d36 be60d0f1c5
 #odd odd175-hop 47f7cb19ce
-#odd odd176-stay 814c42a0c3 92274f61fb
-#odd odd177-cruise f2c4ee4408 31727ae466 1b5763e758 52c629fe54 a09e2b7c80 a78d08656a 4cb62e3831 1d07866858
-#odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 9c26360f31 7507593421 431761f2a2 f452ff4078 2a3ee5bab6 66bae1d2e0 340d55c6bd 305bd46d55
+#odd odd176-stay 10aa2ace60 92274f61fb
+#odd odd177-cruise e5b9e63b2a 31727ae466 1b5763e758 52c629fe54 a09e2b7c80 a78d08656a 4cb62e3831 1d07866858
+#odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 9c26360f31 7507593421 431761f2a2 f452ff4078 2a3ee5bab6 66bae1d2e0 1d9bf8e2a6 305bd46d55
 #odd odd179-hop 420378d7c5
-#odd odd180-stay 55bbda6d40 38c7e906f9 faa15196e2 85b688dbb6 264acf8c05
+#odd odd180-stay 55bbda6d40 43b91a749f faa15196e2 85b688dbb6 264acf8c05
 #odd odd181-cruise 1d70d8bc89 59f34c0c45 27025d2485 0aed64b772 fb37dc772c 65cb08a1eb 2b9152212e 055b1c5b93
 #odd odd182-multicity 2213858ec0 0ced02b8cb f6eb70d65c 9d5f089c78 b2511ae06b 3474f8d106 d2208c309f 487e8fd7f3
 #odd odd183-hop 8d80fba79d
-#odd odd184-stay 055b175d8d d27013f306
+#odd odd184-stay f60447cff2 d27013f306
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
 #odd odd186-multicity 82de85c354 c31dce9fd2 1eee5cdefa c26de37565 f5df367b6b 010100556a 7088fa41a6 def2896920 f7a7aa4165 511794f783 f4af6e5cb9
 #odd odd187-hop d0e58fe2b7
-#odd odd188-stay 017104779b 1f1b974c50 c91cc61b69 39ce1c5245
-#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 ebfc85f66e 03d4314570 0b352ab47b 45e3ce377d 28264a6249 1cd558e5c8
-#odd odd190-multicity 1aeff1868d 4e68c9e127 7ac17b2b2e 1f0b703f9b 6e9d62e530 fdf1a3aad5 f072acea37 107bb68812 11ba48e57d
+#odd odd188-stay 017104779b 37ee1a092c c91cc61b69 39ce1c5245
+#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 ebfc85f66e 03d4314570 0b352ab47b 45e3ce377d f529158597 1cd558e5c8
+#odd odd190-multicity 66ff054132 4e68c9e127 c546d977e7 ea21d03755 6e9d62e530 fdf1a3aad5 f072acea37 107bb68812 11ba48e57d
 #odd odd191-hop 628b575a38
-#odd odd192-stay 9d166440e1 9ce22a61af e49416e660 01c58107f3
+#odd odd192-stay 9d166440e1 42c806305d e49416e660 190b517c09
 #odd odd193-cruise 5136b201c5 c6b8e79336 1b5763e758 5c81443d51 46ab873548 d1f796681e
 #odd odd194-multicity 7f1b4dc78d 50e7a4b8fc ee335977bf bf1f9e6beb 6a3519c7aa f9e363ecaf
 #odd odd195-hop 932ad155cb
-#odd odd196-stay c8e20d7602 7ba2e5d7af 81232b9514
+#odd odd196-stay bece2ee7cf 940f5ab411 81232b9514
 #odd odd197-cruise 9f735b7065 72abe6f399 e84f61c2c8 ff942a59a6 c8c58ca96b 017c472bf4 a79f39ffc2 2b57c3db7a
-#odd odd198-multicity dd681c1cb1 8213c61167 84a261a1bc b37cbbab90 519f8baa52 9baf0e9bbe
+#odd odd198-multicity dd681c1cb1 8213c61167 84a261a1bc b37cbbab90 1194348a65 9baf0e9bbe
 #odd odd199-hop b14977484d
-#odd odd200-stay 203d74de0c 324333211e 80e18d0fd4 5a2da9b1ac 5a069626c7
+#odd odd200-stay 203d74de0c 324333211e 80e18d0fd4 309702fca6 5a069626c7
 #odd odd201-cruise 2e1a0305e7 3888fc9c12 5c4a153495 d54bd066a6 4c5ad77a3a dab344e03e 9aeba51c35 25b3c67d24 e087860606
-#odd odd202-multicity 851b6181fb 1fd1966b9c 6d79724693 0b3e738edf 24d319a49f c932b228d9 618168cbad 97f605c239 f04a3676ef 951dba74f3 3a41c5de1a
+#odd odd202-multicity 851b6181fb b0c42c4083 6da5027031 0b3e738edf 24d319a49f c932b228d9 618168cbad 97f605c239 f04a3676ef 951dba74f3 3a41c5de1a
 #odd odd203-hop 9b53f59b80
-#odd odd204-stay 37208e1710 3cf9cd9b8e 54bd817a78 10eb1a29ea
+#odd odd204-stay 457919b987 22beaf23e8 dc9ed0f409 e95c7f002e
 #odd odd205-cruise 9103905f00 22ae2e5a8b b324cd2fd9 965f35ce0b c5b8ddcbe5 f4bd1e5592 fbd5843d93 257388da00
 #odd odd206-multicity 83656660f0 86433c8b0b 7f16ff79b0 bf0ac951b2 6904c4a0df
 #odd odd207-hop a1bfc59fa4
 #odd odd208-stay 73b64071fd a39034fa99 17780a198d
-#odd odd209-cruise 251c16eef0 95d783438d 996e3eeee9 7fc43292d5 1721f77c54 9d10b68ef1
-#odd odd210-multicity e4d4a648a7 8b455100cf f6bdacff91 562d8c807d ed8993a2e8 4199647ed8 c2b1b23de8 55b73c39ec
+#odd odd209-cruise b0dab140ef 95d783438d 996e3eeee9 7fc43292d5 9291ede36e 9d10b68ef1
+#odd odd210-multicity e4d4a648a7 8b455100cf f6bdacff91 562d8c807d ed8993a2e8 4199647ed8 9a764a19ec 780289ef3f
 #odd odd211-hop 84bd77d264
 #odd odd212-stay cd435f399b ef73199d04 c8b1e0d08d
 #odd odd213-cruise c454152626 187b2e0e74 a1a25303c2 136e10bd89 c1cc06f443 68a9e4fb93
-#odd odd214-multicity 09136a1dc2 1e8da83058 09acf0af64 b74dda7444 aa979e9acc aa47eacb19 9db36ebda6 dd10eb86a3 cff8affaeb b6e727e228 b0411f682c 829c699082
+#odd odd214-multicity 09136a1dc2 1e8da83058 09acf0af64 b74dda7444 aa979e9acc aa47eacb19 9db36ebda6 dd10eb86a3 a1a00a6550 c8bd5379d7 0579912d6c 02154ee240
 #odd odd215-hop 101c42cb96
 #odd odd216-stay 10141a6e10 de96903622 b41067959e 7803729150
 #odd odd217-cruise 7e01aeee8d 9e2fdf2681 9230639401 295c89e858
@@ -3168,11 +3158,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd221-cruise d592d6e011 c07527e00f eb08a0b2a7 f2183d1f0c 918a26bda3 ac1ee709ac
 #odd odd222-multicity 431a565390 6ed047ff6a 0b36b3d365 4e2bd2ed1e 5079315d24
 #odd odd223-hop 4bd6385e47
-#odd odd224-stay b4c6ab41b0 57ecea88fe 0e8298b472 15ef007034
+#odd odd224-stay b4c6ab41b0 57ecea88fe 4d59fe2fed 91b2f535fa
 #odd odd225-cruise 93f2bc43de 072d8a9e66 f7caa60d9f 4217144cb9 fa3db673db d01286feef dfc8800aad
 #odd odd226-multicity 62121cc50c 8680ea6d91 939fb0c77b 0f7ae9e598 c820abb432 a77e28f071 aa937361d6 22f78ade23 ee16aab0b5
 #odd odd227-hop 7bdeb54b41
-#odd odd228-stay 994b08dbb9 9211de4038 9c31a2eb50
+#odd odd228-stay 503c02537e 6d954e38fc 9c31a2eb50
 #odd odd229-cruise eb3ceb789b 22184c69dd 10bad6f7ac 4217144cb9 938a292212 1a37f8b0a6
 #odd odd230-multicity e640f9730d 16ffc4a4f9 dbae3821e2 db75c02f4a
 #odd odd231-hop 7e6ea597b3
@@ -3186,37 +3176,37 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd239-hop 907cea1ea9
 #odd odd240-stay 9f7391abe0 9396ef088b 01d0cc3202 4844eaaf79
 #odd odd241-cruise e99523de4c a6827f32a6 e445934f50 ca9f9bc12b 50b11220cd 06ff3439dd e0f4141008
-#odd odd242-multicity 10c1ab8aaf 3412fc5e57 1412bd9036 eb67585862 19a68f8689 64ab953456 f1d0891f57
+#odd odd242-multicity 9b4ce8983e 7d895482b7 1412bd9036 eb67585862 19a68f8689 636816d965 dee7d76cff
 #odd odd243-hop 6d52f5d2cf
 #odd odd244-stay ed75c2c985 54f93f3d94 8520b64278 2d8badb47b
 #odd odd245-cruise 1f4fc080d1 16189b1dff 36402d2365 4217144cb9 967ffab2ed e7269e64a0 b5ce1eb5db
-#odd odd246-multicity c4057a4f0c 11571bf0db e529a7723e 08e55bf22a 92ec31fa09 3e75de6d3f facb046b76 948c728c3d 674275f1c9 ecb911e87c
+#odd odd246-multicity c4057a4f0c 11571bf0db e529a7723e 08e55bf22a 0f2a77851e 3e75de6d3f facb046b76 948c728c3d 674275f1c9 ecb911e87c
 #odd odd247-hop 02cfee6300
-#odd odd248-stay 0557ad94a6 23239bb0fa 6c5266eefe f89bb2229f 22b1164141
+#odd odd248-stay 94cf1cab61 e900e92652 4b834fcdca c4ad7c574e c658e07db6
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 6ebb276e48 2e9a233cb1
-#odd odd250-multicity c3d981dafb 21ea86a091 42b2e2aa4d 7e88e142fc a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
+#odd odd250-multicity 6ccc24924d 21ea86a091 42b2e2aa4d 7e88e142fc a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
 #odd odd251-hop 70a55843d7
-#odd odd252-stay 40233b34d2 3315a1e17a e5d248a34f 4887d489a5 012e4d731d
+#odd odd252-stay dedd4709fb 3315a1e17a e5d248a34f 4887d489a5 012e4d731d
 #odd odd253-cruise a983fe2af7 2b454e3925 7d2cfbc565 4217144cb9 b5083886ce 0f576bd88a dbf1b277a6
-#odd odd254-multicity d4d0712bb6 b5944602f3 3d4725d4ad 79525b15a5 96ace410e1 0062c40cb4
+#odd odd254-multicity d4d0712bb6 b5944602f3 3d4725d4ad 79525b15a5 96ace410e1 8500085176
 #odd odd255-hop dd660b9c2f
 #odd odd256-stay 0d489b8a14 b1f872bcab
 #odd odd257-cruise 7a36fd02b3 92f257e875 1808bbf65a f2183d1f0c 0ddd42424e 03d3e4223d
-#odd odd258-multicity 118a39239e 2c3ee9ae4c 8b7d8aea78 f02e89d948 73265ec166 03d3e4223d
+#odd odd258-multicity 118a39239e 2c3ee9ae4c 78d9c93612 f02e89d948 73265ec166 03d3e4223d
 #odd odd259-hop a4c689dc4a
-#odd odd260-stay 65716797c0 aeb34d63f6
+#odd odd260-stay b005d55aee d50bafd54a
 #odd odd261-cruise 885b40fbd9 7a4a22e2f3 ce57b234dc 91a54a6eb4 cde2bd422e f9c86dfcff 96f8e1f692
-#odd odd262-multicity 892889d7a8 0139b20386 0a26ff86e6 5dbe08c851 7d450f4708 e9472f8868 4e199992eb a1419c3d03
+#odd odd262-multicity ee2e0b196e 0139b20386 0a26ff86e6 5dbe08c851 7d450f4708 e9472f8868 4e199992eb a1419c3d03
 #odd odd263-hop 73d23f5166
 #odd odd264-stay 8b4ec651f4 88231cbd22 a8d0a3dfc5
 #odd odd265-cruise 2fbb6c16db 752057b47b 938b783c38 f152420b7f 788f13b968 351e6492e9 2e8ee84d29
 #odd odd266-multicity f1af342dc4 f1fb16cb2d 8ce94d84e9 1d590bc9b8 f091aaf985 611c854380
 #odd odd267-hop 4ac2114b93
-#odd odd268-stay 82194078a2 268e9f9379 b7bd586798
+#odd odd268-stay 35354765b4 268e9f9379 b7bd586798
 #odd odd269-cruise bcac17735c 2501d29166 1b5763e758 8068d3e4b5 c15aab31af a813ef9134 01f8479dfb 605e1170b9 288d58c25c
 #odd odd270-multicity 22b29b5ba3 f3d5733105 8ece1be59a 4e9e1c456c
 #odd odd271-hop 12fc253e24
-#odd odd272-stay f3e6151f0b b957715b40
+#odd odd272-stay 70f01ddce4 5111de1bd3
 #odd odd273-cruise dd1d870626 ec65b38769 41a8f450b7 b0acaada5f acfe6b05c9 32e17960ff
 #odd odd274-multicity de30c7bf81 9531798215 62a8f9c53c a3554947ba 7b9fcf4b2b d9e3aef5df 9fcb5f1c69 a3c6085301 b341fecc9a
 #odd odd275-hop c40d55cb8c
@@ -3228,13 +3218,13 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd281-cruise b721d4a4d3 893aaf793f 9393707683 1ec06de0fe cdd2ccb026
 #odd odd282-multicity a190169490 9a7fbde2bd 83051f1369 4164f807a6 8553d577e9
 #odd odd283-hop b67747ea49
-#odd odd284-stay 1c4e029a67 1edf2a1aee f99a26c0c9 862044a062 e8823c073d
+#odd odd284-stay 8b3b68d1c7 1edf2a1aee f99a26c0c9 862044a062 e8823c073d
 #odd odd285-cruise e7e3f9ed7c 4dbe35df90 f33c937ba7 e584986012 c5b8ddcbe5 99edab965d d88f6b08a4
-#odd odd286-multicity 5b37982ef9 db402c63fc 7e397d78a7 446d768311 05bfc8b20e 3a7045b3fe 7d83f8fa13 9e3d6d235a
+#odd odd286-multicity b9e6afa7af 4d0788700a e61b86f591 446d768311 05bfc8b20e 3a7045b3fe 7d83f8fa13 9e3d6d235a
 #odd odd287-hop e483da572d
-#odd odd288-stay f7486bf00c f3f346c85c f412a0f250
+#odd odd288-stay f7486bf00c 8141cd0251 f412a0f250
 #odd odd289-cruise 515a3a64b8 d56c286bcf 10bad6f7ac f2183d1f0c 5b4a400ee5 add399a40c 902fd01812
-#odd odd290-multicity 98a1c7ef2f 2d39bd077b c05f55d7d1 0b1eab50e0 4f101deeeb 132842b5db
+#odd odd290-multicity 1e1e98fa22 40018b2e31 c05f55d7d1 0b1eab50e0 4f101deeeb 132842b5db
 #odd odd291-hop 0972a8d938
 #odd odd292-stay eec87429f2 8a4021426b 197e6e05fc a29558aec5 6814c284ea
 #odd odd293-cruise ef878e0cae df8044c2cd a7d8ca357d fe9d575218 1fe4af264a d1650ebdb3
@@ -3242,6 +3232,6 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd295-hop c6e5a5ca09
 #odd odd296-stay 18d0e77f49 d34eec5286 f3b2a1a15f
 #odd odd297-cruise f9e582dd7e d707003dfa 4d585aff47 a215a45d80 48e4e1cbb3 a7957a7c9f d8883c3e6f 57d0b3e604 db37f78cf0
-#odd odd298-multicity b43b2fc4fa 9de4a67e09 5949a080ac bcdbe19cce fff8607ec9 35e30259f9 65e2f10db6 673198b96d
+#odd odd298-multicity b43b2fc4fa 9de4a67e09 5949a080ac bcdbe19cce fff8607ec9 28b15dabc1 65e2f10db6 673198b96d
 #odd odd299-hop 8fdf4a3fac
 #odd odd300-stay d286579dbf aba719a999 b6f7d13851 aa0c271d85 45ac869fff

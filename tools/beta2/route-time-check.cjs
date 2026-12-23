@@ -62,9 +62,10 @@ function run(E) {
     t(wk(upE) && /Uphill: at least 120 m of climb/.test((wk(upE).steps || []).join(' ')), `the walk says "at least" when only its two ends' heights are known (got ${JSON.stringify(wk(upE) && wk(upE).steps)})`);
     t(wk(dnE) && wk(dnE).min < wk(upE).min, `the same walk down is quicker than up (got ${wk(dnE) && wk(dnE).min} down)`);
     // The heights reach the points from the places file (applyPlaces), within 60 m of a reading, never further.
-    const bk = { cities: { hk: { key: 'hk', sites: [{ id: 's1', name: 'Hilltop', lat: 36.425, lng: 25.427 }, { id: 's2', name: 'Far', lat: 36.44, lng: 25.427 }] } }, days: [{ city: 'hk', type: 'land', point: { name: 'Pier', lat: 36.4195, lng: 25.427 } }] };
+    const bk = { cities: { hk: { key: 'hk', sites: [{ id: 's1', name: 'Hilltop', lat: 36.425, lng: 25.427 }, { id: 's2', name: 'Far', lat: 36.44, lng: 25.427 }] } }, days: [{ city: 'hk', type: 'land', point: { name: 'Pier', lat: 36.4195, lng: 25.427 }, lodging: { name: 'Hotel', lat: 36.42505, lng: 25.42705 } }] };
     const ap = E.applyPlaces(bk, { hk: { key: 'hk', heights: [[36.4251, 25.4271, 130], [36.4195, 25.427, 2]] } }), ss = ap.cities.hk.sites;
-    t(ss[0].ele === 130 && ss[1].ele == null && ap.days[0].point.ele === 2, `ground heights from the places file reach the sights and the day's point within 60 m only (got ${ss.map(x => x.ele)}, point ${ap.days[0].point.ele})`); } 
+    t(ss[0].ele === 130 && ss[1].ele == null && ap.days[0].point.ele === 2, `ground heights from the places file reach the sights and the day's point within 60 m only (got ${ss.map(x => x.ele)}, point ${ap.days[0].point.ele})`);
+    t(ap.days[0].lodging.ele === 130, `the traveler's own hotel gets the ground height of its spot too, so a walk from it counts its climb (got ${ap.days[0].lodging.ele})`); } 
     // Far north a degree east is short: a reading 50 m east of a point at 64.1 N (Reykjavik) still reaches it.
     { const n = E.applyPlaces({ cities: { rk: { key: 'rk', sites: [{ id: 'n1', name: 'Hill', lat: 64.1415, lng: -21.9265 }] } }, days: [] }, { rk: { key: 'rk', heights: [[64.1415, -21.9255, 70]] } });
       t(n.cities.rk.sites[0].ele === 70, `a ground height 50 m east at 64 N reaches the point (got ${n.cities.rk.sites[0].ele})`); }
@@ -100,6 +101,7 @@ const PLANTS = [
   ['the ends\' heights ignored with no street route', '10-travel.js', 'd > 0.15 ? { up: Math.max(0, b.ele - a.ele)', 'd > 1e9 ? { up: Math.max(0, b.ele - a.ele)'],
   ['every ground height read for every point', '05-places.js', 'for (let i = -1; i <= 1; i++) for (let j = -nj; j <= nj; j++) for (const h of grid.get((la + i) + "," + (ln + j)) || [])', 'for (const h of H)'],
   ['the places file\'s ground heights never given to the points', '05-places.js', 'if (best) p.ele = best[2]; };', '};'],
+  ['the traveler\'s own hotel left with no ground height', '05-places.js', 'at(d.point); at(d.hotel); at(d.lodging); }', 'at(d.point); at(d.hotel); }'],
 ];
 let blind = 0;
 for (const [name, file, want, to] of PLANTS) {
