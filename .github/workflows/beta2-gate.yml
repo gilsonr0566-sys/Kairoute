@@ -301,6 +301,9 @@ jobs:
       - name: A timetable shipped with the app is used only where it can be true, what the screens say of it holds, its stops are named as on the sign, a full day ends in time for it, and the text the page keeps for a ride answer is the answer's own (R-54, R-49, R-55, R-11, R-25; 13 planted bugs caught)
         if: always()
         run: node tools/rides/pack-page-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The ride back is said once and as it is, on every day of the example trip with a time to be back (R-48, R-49; 2 planted bugs caught)
+        if: always()
+        run: node tools/rides/ride-said-once-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A timetable shipped with the app never moves a leave-by later, and out and back ship together (R-54; saved and 120 odd trips, 7 planted bugs caught)
         if: always()
         run: node tools/rides/pack-check.cjs --n 120 2>&1 | tee -a "$RUNNER_TEMP/out.log"
