@@ -59,7 +59,7 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips
+    timeout-minutes: 60  # the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,6 +73,9 @@ jobs:
         run: |
           NOZIG=1 SLOW_MS=5000 node tools/beta2/odd-trips.cjs --n 300 --seed 1 --warn walk --out odd-trips.json 2>&1 | tee -a "$RUNNER_TEMP/out.log"
           node tools/truth/oracle.cjs --trips odd-trips.json --show 10 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways; 5 planted bugs)
+        if: always()
+        run: node tools/beta2/shortcut-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Planted defects (each a known way the planner has gone wrong; the checks must catch every one)
         if: always()
         run: node tools/truth/mutants.cjs --n 100 2>&1 | tee -a "$RUNNER_TEMP/out.log"
@@ -92,7 +95,7 @@ jobs:
   engine:
     name: "3 Engine: engine rules, opening hours, reasons, lunch"
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
+    timeout-minutes: 65  # Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; Dec 22: 33 min on Dec 18 (run 50306293601), + the daylight check (R-58: about 9 min); before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -101,7 +104,7 @@ jobs:
       - run: sh build-beta2.sh
       - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
         run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
-      - run: (node tools/beta2/engine-test.cjs && node tools/beta2/route-time-check.cjs && node tools/beta2/day-answers-check.cjs && node tools/beta2/own-boat-check.cjs && node tools/beta2/ride-note-check.cjs && node tools/rides/stop-names-check.cjs && node tools/beta2/best-ride-check.cjs && node tools/beta2/neighbours-check.cjs && node tools/truth/real-world-gate.cjs && node tools/routes/no-route-check.cjs && node tools/truth/gtfs-times-test.mjs && node tools/truth/plan-ledger.cjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - run: (node tools/beta2/engine-test.cjs && node tools/beta2/route-time-check.cjs && node tools/beta2/ride-memo-check.cjs && node tools/beta2/day-answers-check.cjs && node tools/beta2/own-boat-check.cjs && node tools/beta2/ride-note-check.cjs && node tools/rides/stop-names-check.cjs && node tools/beta2/best-ride-check.cjs && node tools/beta2/neighbours-check.cjs && node tools/truth/real-world-gate.cjs && node tools/routes/no-route-check.cjs && node tools/truth/gtfs-times-test.mjs && node tools/truth/plan-ledger.cjs) 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Every story has its recording in every voice and shows its sources on the built page (5 planted bugs caught; R-23)
         if: always()
         run: node tools/stories/story-proof-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
@@ -118,6 +121,12 @@ jobs:
       - name: A day with nothing planned says only what is true, and its free time ends when the traveler must set off (3 planted bugs caught; R-18, R-47, E112)
         if: always()
         run: node tools/beta2/empty-day-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A place out in nature is planned in daylight and said with the sun, and a sight said closed is closed that date (11 planted bugs caught; R-58, R-18, E122, E123)
+        if: always()
+        run: node tools/beta2/daylight-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A sight's hours are said only as the app has them, a last entry only when one is listed and hours not known as not confirmed (9 planted bugs caught; R-61, R-18, E126)
+        if: always()
+        run: node tools/beta2/hours-said-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: PLACES_DIR=tools/places/data node tools/beta2/lunch-during-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Lunch by 2:30 pm unless the traveler's own picks keep it later, and then said (rules registry R-13, E83)
@@ -204,7 +213,31 @@ jobs:
         run: node tools/steps-e2e.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always() # R-30: nothing pinned ever covers content (every day of the sample cruise, phone and upright tablet)
         run: SIZES=phone,upright DAYS=all node tools/ui/pinned-band-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - if: always() # R-39: swap two days, remove a day, with real taps on a phone and a tablet (plants 7 bugs every run)
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-phone
+          path: part
+          if-no-files-found: ignore
+  moves:
+    # Split from part 5 on Dec 18 (E118): part 5 took 52 of its 60 minutes on Dec 17 (flow check 13, days moved 13.5,
+    # hearts 3.6), so a slow runner (1.35 times slower on Dec 15) would have cut it off with no fault in the app.
+    name: "5b Days moved and locked on the phone and tablet: swap, remove, heart"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Swap two days, remove a day, with real taps on a phone and a tablet; 7 planted bugs caught (R-39)
         run: node tools/ui/day-moves-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Real taps on the heart of every day, phone and tablet; the Day plan and every other day unchanged; 5 planted lock bugs caught (R-43)
         if: always()
@@ -218,14 +251,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: part-phone
+          name: part-moves
           path: part
           if-no-files-found: ignore
 
   screen:
     name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, sizes, voices, the guard"
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35  # Dec 18 (E118): 19 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 26
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -296,7 +329,7 @@ jobs:
   words:
     name: "8 The app says only what is true: first run, day plan, places it can't reach, no paid AI, trip copy, outside text"
     runs-on: ubuntu-latest
-    timeout-minutes: 35  # the stay check (R-38) adds about 6 min (Nov 28: 26 min against 25)
+    timeout-minutes: 45  # Dec 18 (E118): 28 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 38; before: the stay check (R-38) adds about 6 min (Nov 28: 26 min against 25)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -381,7 +414,7 @@ jobs:
         size: [phone, tablet] # about 45 min each for the 35 saved trips; side by side
         part: [0, 1] # 43 saved trips since the ferry trips (Nov 25): a size took over 75 min, so each runs in two halves
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90  # Dec 18 (E118): 59 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 79
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -535,7 +568,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, engine, leaks, phone, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
+    needs: [code, safety, engine, leaks, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
     if: always()
     runs-on: ubuntu-latest
     steps:

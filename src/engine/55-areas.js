@@ -9,6 +9,15 @@
   // worth, lat, lng, minutes). canSee(i, s), when given: day i's own time holds a visit to s in its hours (R-56: an
   // arrival evening was given only sights shut by then, and planned nothing beside a palace and a museum open till 7
   // and 8 pm). home: where the stay's days start. Returns Map(sight id -> day index).
+  // A short day of a stay (an arrival evening, a leaving morning): under E.SHORT_DAY of the stay's longest day. Its area
+  // starts at the stay's door (below), and the sights the app picks for it on its own are each worth their walk
+  // (95-plan.js, autoPicks: the door rule).
+  E.SHORT_DAY = 0.6;
+  E.SHORT_APART = 1; // km between the seeds of two short days of one stay
+  E.shortDays = days => { const most = Math.max(0, ...days.map(d => d.free)); return new Set(days.length < 2 ? [] : days.filter(d => d.free < E.SHORT_DAY * most).map(d => d.i)); };
+  // Minutes to walk a straight-line distance at an easy pace (4.5 km/h, the streets 1.3 times the straight line): the
+  // yardstick for the way a sight adds to a short day, never a ride's time.
+  E.walkedMin = km => km * 1.3 / 4.5 * 60;
   E.splitAreas = (days, sights, canSee, home) => {
     const sees = (i, s) => !canSee || canSee(i, s), most = Math.max(...days.map(d => d.free));
     const out = new Map();
@@ -21,16 +30,22 @@
     // spread out again around them, so taking over the app's own list for one day in Istanbul (the same sights, now the
     // traveler's) sent the other day across the Bosphorus and left Hagia Sophia and Topkapı on no day at all; on 34 of 69
     // app-picked test days one tick changed another day.
-    const seeds = new Map();
+    const seeds = new Map(), shortSeeds = [];
     const good = list.slice(0, Math.max(1, Math.ceil(list.length / 2)));
     days.slice().sort((a, b) => b.free - a.free || a.i - b.i).forEach(d => {
       const have = [...seeds.values()];
       let best = null, bestD = -1;
       // A day's seed is a sight it can see in its own time (any good sight when it can see none). A short day (an arrival
       // evening, a leaving morning: under 0.6 of the stay's longest) has no time for a far corner of town: its seed is the
-      // good sight it can see nearest where the stay starts its days, not yet a seed.
+      // good sight it can see nearest where the stay starts its days, not yet a seed. Two short days never share the
+      // doorstep (Dec 18): a later one's seed is at least E.SHORT_APART from every short day's seed so far, when it can see
+      // one there. Seeded 150 m apart, the example trip's arrival evening and leaving morning split the sights around the
+      // hotel between them by a few metres either way: each got a ring of sights in every direction, the square at the
+      // door went to the leaving morning, and the arrival evening was sent north and west to the minor ones.
       const mine = good.filter(s => sees(d.i, s)), from = mine.length ? mine : good;
-      if (home && E.fin(home.lat) && d.free < 0.6 * most) { const near = from.filter(s => !have.some(p => p.lat === s.lat && p.lng === s.lng)).sort((a, b) => E.hav(home, a) - E.hav(home, b) || E.byId(a, b))[0]; if (near) { seeds.set(d.i, { lat: near.lat, lng: near.lng }); return; } }
+      if (home && E.fin(home.lat) && d.free < E.SHORT_DAY * most) { const byHome = (a, b) => E.hav(home, a) - E.hav(home, b) || E.byId(a, b), open = from.filter(s => !have.some(p => p.lat === s.lat && p.lng === s.lng));
+        const near = open.filter(s => shortSeeds.every(p => E.hav(p, s) >= E.SHORT_APART)).sort(byHome)[0] || open.sort(byHome)[0];
+        if (near) { seeds.set(d.i, { lat: near.lat, lng: near.lng }); shortSeeds.push(near); return; } }
       for (const s of from) { const dist = have.length ? Math.min(...have.map(p => E.hav(p, s))) : 0; if (dist > bestD + 1e-9) { best = s; bestD = dist; } }
       seeds.set(d.i, { lat: best.lat, lng: best.lng });
     });

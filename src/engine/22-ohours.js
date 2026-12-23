@@ -35,6 +35,31 @@
     const w = Math.acos(cosw) / rad / 360; return { noon, rise: toLocal(Jt - w), set: toLocal(Jt + w), dec };
   };
 
+  // ---------- daylight (R-58, Dec 22 2026) ----------
+  // A place out in nature (a park or garden, a beach, a viewpoint, a hill, a lake, a forest) is seen in daylight: from
+  // sunrise to sunset on the place's own clock, never in the dark (a national park was planned at 8 pm after a 7 pm sunset,
+  // a park at 7:30 am in December an hour before sunrise). Squares, streets, old towns, harbours, bridges and monuments are
+  // not: they are lit and lived in after dark; nor a zoo, an aquarium, a water park or a stadium, which have gates. The
+  // place's own listed hours win (a park open until 10 pm); a guide's "any time" does not (open is not light).
+  const NATURE = /\b(national park|nature|parks?|parque|parc|parco|gardens?|jardin|jard\u00edn|giardino|botanic(al)?|beach(es)?|playa|plage|spiaggia|viewpoint|lookout|mirador|miradouro|belvedere|hills?|mount|mountain|peak|summit|cliffs?|cape|gorge|canyon|waterfalls?|falls|lakes?|lagoon|forest|woods|dunes?|volcano|crater|glacier|valley)\b/i;
+  const NOT_NATURE = /square|plaza|piazza|street|old town|old city|altstadt|innere stadt|innenstadt|centro storico|casco antiguo|vieille ville|quarter|district|neighbo|promenade|waterfront|harbou?r|bridge|fountain|monument|statue|avenue|boulevard|market|\bzoo|aquarium|water ?park|theme park|amusement|stadi(um|on)|arena/i;
+  E.isNature = s => { if (!s || !E.has(s, "open-air")) return false; const t = (s.category || "") + " " + (s.name || ""); return NATURE.test(t) && !NOT_NATURE.test(t); };
+  // Sunrise and sunset for the place on a date, on its own clock (offset: minutes ahead of UTC that day); null when its
+  // clock is not known, or the sun neither rises nor sets that day (nothing is assumed then).
+  E.daylight = (s, iso, offset) => { const x = s && E.fin(s.lat) && E.fin(s.lng) ? E.sunAt(s.lat, s.lng, iso, offset) : null; return x && E.fin(x.rise) && E.fin(x.set) && x.set > x.rise ? { rise: x.rise, set: x.set } : null; };
+  // A day's facts for each place out in nature with no hours of its own that day are the sun's: the planner then waits
+  // for it, fits it and gives it up exactly as a place with hours, and the screens say daylight, never "open". d.offset:
+  // the day's clock, as the app gives it (a zone saved on the day, or the one zone of its country); none, no change.
+  E.withDaylight = (d, city) => {
+    if (!d || !d.date || !E.fin(d.offset) || !city) return d; let sites = null;
+    for (const s of (city.sites || []).concat(city.farther || [])) { if (!E.isNature(s)) continue;
+      const have = (d.sites || {})[s.id]; if (have && (have.closed || (have.oh && have.oh.spans && have.oh.spans.length))) continue;
+      const dl = E.daylight(s, d.date, d.offset); if (!dl) continue;
+      if (!sites) sites = Object.assign({}, d.sites || {});
+      const f = Object.assign({}, have || {}, { oh: { spans: [[dl.rise, dl.set]], last: null }, daylight: dl }); delete f.allDay; sites[s.id] = f; }
+    return sites ? Object.assign({}, d, { sites }) : d;
+  };
+
   // ---------- the map's opening_hours ----------
   const WD = "(?:Su|Mo|Tu|We|Th|Fr|Sa)", MO = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
   const VAR = { sunrise: 1, sunset: 1, dawn: 1, dusk: 1 };

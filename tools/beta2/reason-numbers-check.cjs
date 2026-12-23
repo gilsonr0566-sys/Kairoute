@@ -29,7 +29,8 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
     for (const [id, w] of Object.entries(p.dropWhy || {})) { reasons++; if (!NUM.test(w)) fails.numbers.push(`${f} day ${i} (${label}): ${id} "${w}"`); }
     for (const t of p.explain || []) {
       if (/(didn't fit|doesn't fit|no longer fits|won't fit|can't fit)/i.test(t) && !NUM.test(t)) fails.explain.push(`${f} day ${i} (${label}): "${t}"`);
-      const m = /^(.+?) is closed on \w+, and it didn't fit on (\w+)/.exec(t); if (!m) continue;
+      // (the day it was picked for can't have it: closed that date, or open only, or in daylight only, outside that day's time)
+      const m = /^(.+?) (?:is closed on \w+|is (?:open only|seen in daylight,) .+? not long enough inside that day's time \([^)]*\)), and it didn't fit on (\w+)/.exec(t); if (!m) continue;
       const s = (b.cities[b.days[i].city].sites || []).concat(b.cities[b.days[i].city].farther || []).find(x => x.name === m[1]), j = s ? at(s.id) : -1;
       if (j >= 0) { const wd = WEEK[new Date(Date.parse(b.days[j].date + 'T12:00:00Z')).getUTCDay()]; fails.true.push(`${f} day ${i} (${label}): "${t}" but it is planned on ${wd} (day ${j})`); }
     }

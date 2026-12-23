@@ -57,8 +57,8 @@
     return { kind, groupOf, members, top, within };
   };
   // R-57 (Dec 17): a visit includes only what its time covers. A sight with no door (a fountain, a lane), a quick look
-  // (a quarter of an hour or less) or anything inside a visit with its own gate (the time inside covers what is inside)
-  // is seen in its group's visit. A sight with its own door on an open walk (a square, a quarter, a park) is seen in it
+  // (a quarter of an hour or less) or anything inside a visit with its own gate on the map (the time inside covers what
+  // is inside) is seen in its group's visit. A sight with its own door on an open walk (a square, a quarter, a park) is seen in it
   // only while the walk's planned time holds that visit and half an hour of walking around it (with what was folded into
   // it), most worth first. Any other one is not seen there: the stop never names it as included and the day never holds
   // it as seen (picked on the walk's day, it folds into the walk with its own time: E.foldPicks). Before, every member was
@@ -66,10 +66,15 @@
   // tour. Not yet: the app adds such a sight to a day on its own only as a must-see; else the traveler picks it.
   // h: the visit; ms: its members not planned as stops, most worth first; minutes: the visit's planned time; used: the
   // minutes of what was folded into it. Returns the members it covers.
+  // A gated visit (a door of its own) covers what stands inside it on the map (a chapel in a palace); a sight with its own
+  // door beside it, joined only by a story's walk or a square, has its own entrance and time: named only while the visit's
+  // planned time holds the visit's own time and that sight's (Dec 18, live: a church's 2-hour visit said it included the
+  // museums its story's walk names, which have their own entrance and tickets).
   E.seenInVisit = (h, ms, minutes, used) => {
-    const gated = !!h && !h.far && E.needsHours(h) && !E.isOpenArea(h); let room = (minutes || 0) - 30 - (used || 0); const out = [];
+    const gated = !!h && !h.far && E.needsHours(h) && !E.isOpenArea(h), inside = m => !!h && Array.isArray(m.in) && m.in.map(String).includes(String(h.id));
+    let room = (minutes || 0) - (gated ? (h.minutes || 30) : 30) - (used || 0); const out = [];
     for (const m of ms) { if (!m) continue;
-      if (!h || gated || !E.needsHours(m) || (m.minutes || 30) <= 15) { out.push(m); continue; }
+      if (!h || !E.needsHours(m) || (m.minutes || 30) <= 15 || (gated && inside(m))) { out.push(m); continue; }
       const t = m.minutes || 30; if (t <= room) { out.push(m); room -= t; } }
     return out;
   };

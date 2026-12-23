@@ -53,8 +53,11 @@ async function scenario(browser, url, size, opts = {}) {
     // the day before it is tried (Dec 17: with half an hour left the day took nothing even when free, so it proved nothing). (Not in the quick runs of the planted copies: they lock only the first days.)
     let empty = null;
     if (!opts.quick) { const lands = (await all()).filter(([, f]) => / > |^\d/.test(f) && !/^no plan/.test(f)).map(([i]) => i);
+      // (The day is read with its Day plan open, as the traveler sees it and as its heart then locks it: Dec 22, a Barcelona
+      // evening read before it was opened planned nothing, its one pick still a seeded day trip that can't fit; opened, the
+      // seed is let go and the day plans a market. It was locked with that stop, so the empty-lock plants had no empty day.)
       for (const i of lands.slice(2, -1).reverse().slice(0, 6)) { for (const at of ['19:00', '22:30']) {
-        const was = await p.evaluate(([i, t]) => window.__kairouteReady.setStart(i, t), [i, at]); await settle();
+        const was = await p.evaluate(([i, t]) => window.__kairouteReady.setStart(i, t), [i, at]); await settle(); await go(i);
         const ids = await p.evaluate(i => window.__kairouteReady.ids(i), i), w = await p.evaluate(i => window.__kairouteReady.win(i), i), f = await p.evaluate(i => window.__kairouteReady.full(i), i);
         const m = +at.slice(0, 2) * 60 + +at.slice(3);
         if (!ids.length && w && w.start === m && w.endBy - w.start >= 60 && !w.straight && f && !/^no plan|^error/.test(f)) { empty = i; break; }
@@ -83,6 +86,7 @@ async function scenario(browser, url, size, opts = {}) {
     }
     const locked = days.filter((i, k) => !opts.quick || k <= 3);
     const plans = await all();
+    if (!opts.quick && empty != null) t(!(await p.evaluate(i => window.__kairouteReady.ids(i), empty)).length, `day ${empty + 1}, made a day with no stops, had a stop when its heart was tapped: the empty-lock part tests nothing`);
     // RELOAD
     log('reload'); await open(); const re = await all();
     for (const i of locked) { t((await st(i)) === 'ok', `day ${i + 1}: the heart is not full after the app is opened again (${await st(i)})`);

@@ -140,6 +140,8 @@ function engineBucket(withOld) {
       // The date's calendar in this place: its country, and the public holiday (or the eve of one), from the app's own
       // holiday data (engine part 1b). Unknown (outside the data's years, or a country not known) is left out, never "none".
       const hc = hoursCtx(city, d.date); if (hc.place) facts.cc = hc.place.cc;
+      // The day's clock when its zone is known (R-58: a place out in nature is planned in daylight, by its own sunrise and sunset).
+      if (KEngine.fin(hc.offset)) facts.offset = hc.offset;
       if (hc.hol) facts.holiday = Object.assign({ country: hc.place.name }, hc.hol); else if (hc.hol === null) facts.holiday = null;
     }
     // What's still missing from the bucket for this day. Planning a day waits until its bucket is complete (or says
