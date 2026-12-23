@@ -5,7 +5,8 @@
 // calculator the app keeps for such plans (bucket.travelKeep) only while everything it was made from is the same (the
 // prefs, chosen ways, road times, lines and piers, the very same list of street routes known) and every ride answer and
 // street route it read, read again, is the same; such plans are never kept with the planner's other plans (a kept plan
-// is checked against what it read itself, and a shared calculator reads each ride once for all of them).
+// is checked against what it read itself, and a shared calculator reads each ride once for all of them); one that has
+// read more than E.SHARED_READS_MAX answers and routes is made again (each reuse reads them all again).
 // The rule, read on finished plans:
 //   1 SAME PLANS  every saved trip and the odd trips (tools/beta2/odd-trips.cjs, seed 1): each day is weighed as the Sights
 //                 list weighs its cards (planned alone, no optional stops: the day's own stops, then with each of a few
@@ -16,8 +17,8 @@
 //   3 TABLE       a made-up day planned twice, with something a ride is worked out from changed in between: a ride
 //                 answer, a street route (the app keeping the same list), a street route known near a ride (in a new
 //                 list), the traveler's walking, a chosen way, a road time, a line; an answer only the first plan read
-//                 itself (a later plan's ride came from what the calculator kept); nothing at all; and a day not planned
-//                 alone. The second plan must be the plan made with a calculator of its own, the change must move it
+//                 itself (a later plan's ride came from what the calculator kept); nothing at all; a calculator that has
+//                 read more than the most a reuse reads again; and a day not planned alone. The second plan must be the plan made with a calculator of its own, the change must move it
 //                 (else the row proves nothing), and a new calculator must be made exactly where something changed.
 //   4 PLANTED     copies of the planner with a sharing that isn't exact: the check must fail on each (else it is blind).
 // Usage: node tools/beta2/shared-rides-check.cjs [--trips odd-trips.json] [--n 60] [--k 4] [--only name,name] [--plants k,k]
@@ -37,6 +38,7 @@ const PLANTS = [
   ['the traveler\'s walking left out of what a kept calculator was made from', [['JSON.stringify([prefs, bucket.legModes || null', 'JSON.stringify([bucket.legModes || null']]],
   ['the road times left out of what a kept calculator was made from', [['bucket.legs || null, bucket.transit || null', 'bucket.transit || null']]],
   ['the lines left out of what a kept calculator was made from', [['bucket.transit || null, E.piersOf(bucket)]', 'E.piersOf(bucket)]']]],
+  ['no bound on what a reuse reads again', [['\n      && keep.asked.length + keep.routesAsked.length <= E.SHARED_READS_MAX', '']]],
 ];
 // An engine loaded from a copy of src/ with some texts of the planner replaced (none: the planner as it is).
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
@@ -117,7 +119,8 @@ function table(E, n, R) { const fails = [], C = { lat: 45.0, lng: 10.0 }, at = (
   const T1 = ['s1', 's2', 's3'], T2 = ['s1', 's2', 's3', 's4'], s1 = S[0], s2 = S[1], s3 = S[2];
   const plan = (P, b, app, sel, keep, alone) => { const x = Object.assign({}, b, { days: b.days.map(d => Object.assign({}, d, { selected: sel.slice(), mine: sel.slice() }, alone === false ? {} : { alone: true })) });
     x.answers = app.answers; x.routes = app.routes; if (keep) x.travelKeep = keep; try { return shown(P.planTrip(x)); } catch (e) { return 'does not plan: ' + String(e && e.message).slice(0, 120); } };
-  // [row, what changes (on the app or the day), the first plan's sights, the second's, a new calculator expected, alone]
+  // [row, what changes (on the app or the day), the first plan's sights, the second's, a new calculator expected, alone,
+  //  the app before the first plan, the most a reuse reads again during the row]
   const fast = app => app.setAnswer(s1, s2, 2), slow = app => app.setAnswer(s1, s2, 45);
   const rows = [
     ['nothing changes', null, T1, T2, false],
@@ -129,11 +132,13 @@ function table(E, n, R) { const fails = [], C = { lat: 45.0, lng: 10.0 }, at = (
     ['a road time given for a ride', b => { b.legs = { [E.pairKey(s1, s2)]: { road: true, a: { lat: s1.lat, lng: s1.lng }, b: { lat: s2.lat, lng: s2.lng }, min: 48 }, [E.pairKey(s2, s1)]: { road: true, a: { lat: s2.lat, lng: s2.lng }, b: { lat: s1.lat, lng: s1.lng }, min: 48 } }; }, T1, T2, true],
     ['a metro line between the sights', b => { b.transit = [{ mode: 'subway', ref: '1', name: 'Line 1', stops: [at(0.0004, 0.0004, { name: 'One' }), at(0.018, 0.0005, { name: 'Two' }), at(0.0357, 0.0004, { name: 'Three' })] }]; }, T1, T2, true],
     ['an answer only the first plan read itself changes, then the second plan is weighed again', 'again', T1, T2, true, true, fast],
+    ['a calculator that has read more than the most a reuse reads again (here 3)', null, T1, T2, true, true, null, 3],
     ['a day not planned alone, given the app\'s calculator', null, T1, T2, false, false],
   ];
   let moved = 0;
-  for (const [name, change, sa, sb, renew, alone, before] of rows) {
-    const b = base(), app = appOf(E), keep = {}; if (before) before(app);
+  const max0 = E.SHARED_READS_MAX;
+  for (const [name, change, sa, sb, renew, alone, before, cap] of rows) {
+    const b = base(), app = appOf(E), keep = {}; if (before) before(app); E.SHARED_READS_MAX = cap || max0;
     plan(E, b, app, sa, keep, alone);
     let shared, own, was;
     if (change === 'again') { plan(E, b, app, sb, keep, alone); const k2 = appOf(E); if (before) before(k2); was = plan(R, b, k2, sb, null, alone); slow(app); shared = plan(E, b, app, sb, keep, alone); own = plan(R, b, app, sb, null, alone); }
@@ -144,6 +149,8 @@ function table(E, n, R) { const fails = [], C = { lat: 45.0, lng: 10.0 }, at = (
     const made = keep.made || 0;
     if (alone === false) { if (made) fails.push(`3 TABLE ${name}: the app's calculator was used for a day not planned alone`); }
     else if (made !== (renew ? 2 : 1)) fails.push(`3 TABLE ${name}: ${made} calculator(s) kept where ${renew ? 2 : 1} must be (${renew ? 'a new one once something changed' : 'one, shared'})`); }
+  E.SHARED_READS_MAX = max0;
+  if (!(max0 > 0)) fails.push('3 TABLE the planner keeps no bound on what a reuse reads again (E.SHARED_READS_MAX)');
   return { fails, rows: rows.length, moved };
 }
 (() => {
@@ -163,7 +170,7 @@ function table(E, n, R) { const fails = [], C = { lat: 45.0, lng: 10.0 }, at = (
     log(`2 LESS WORK calculators made: ${st.shared} shared, ${st.own} on their own`);
     if (!(st.shared < st.own)) { bad++; log('FAIL 2 the shared plans made no fewer calculators: the sharing is not in use'); } else log('ok   2 the sharing is in use'); }
   const R = engine(null), g = table(E, n, R);
-  if (g.fails.length) { bad += g.fails.length; g.fails.forEach(f => log('FAIL ' + f)); } else log(`ok   3 TABLE ${g.rows} rows on a made-up day (${g.moved} changes, each moving the plan): the shared calculator plans each the same, and is made again exactly where something changed`);
+  if (g.fails.length) { bad += g.fails.length; g.fails.forEach(f => log('FAIL ' + f)); } else log(`ok   3 TABLE ${g.rows} rows on a made-up day (${g.moved} changes, each moving the plan): the shared calculator plans each the same, and is made again exactly where something changed or it has read more than a reuse reads again`);
   for (const [name, swaps] of PLANTS.filter((x, k) => !JUST.length || JUST.includes(k + 1))) { const c = copyWith(swaps);
     if (c.missing) { bad++; log(`NOT TESTED 4 planted (${name}): its text is not in the planner once (update this check)`); continue; }
     const P = engine(c.src), np = counting(P), gt = table(P, np, R).fails.filter(f => !/NOT TESTED/.test(f));

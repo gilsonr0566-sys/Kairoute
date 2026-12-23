@@ -288,6 +288,10 @@
   // each ride, frozen, for what it reads of its two places (R-60). The reads go to the plan of the moment's own answers and
   // routes. (Dec 23: Choose sights of a test trip's stay day took 2.6 s to settle on the release check's machine, past its
   // 2.5 s; each of its 39 plans worked out every ride of the day again.)
+  // Each reuse reads again everything the calculator has read, so one that has read more than E.SHARED_READS_MAX answers
+  // and routes is made again: on a long visit to one place nothing else would end the list, and a check would come to
+  // cost more than the rides it saves (that day's 39 checks read 3,179; a review note, Dec 23).
+  E.SHARED_READS_MAX = 4000;
   const travelFor = (bucket, prefs) => {
     const make = (p, ans, rts) => E.makeTravel(p, bucket.legModes, bucket.legs, bucket.transit, ans, E.piersOf(bucket), rts), hardPrefs = () => Object.assign({}, prefs, { keepGuideTime: true });
     const keep = bucket.travelKeep;
@@ -298,6 +302,7 @@
     const sig = JSON.stringify([prefs, bucket.legModes || null, bucket.legs || null, bucket.transit || null, E.piersOf(bucket)]);
     keep.cur = { A, R };
     const still = () => keep.tr && keep.sig === sig && keep.known === known && keep.hasA === !!A && keep.hasR === !!R
+      && keep.asked.length + keep.routesAsked.length <= E.SHARED_READS_MAX
       && keep.asked.every(([a, b, was]) => textOf(a, b, T ? undefined : A(a, b)) === was)
       && keep.routesAsked.every(([a, b, was]) => JSON.stringify(R(a, b) || null) === was);
     if (!still()) {
