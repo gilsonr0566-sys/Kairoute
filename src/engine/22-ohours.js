@@ -174,6 +174,11 @@
         // "We 12:00-14:00 off" closes those hours only (the way mappers mean it); a bare "off" closes the day.
         if (R.state === "off" && R.times && spans) { const cut = spansOf(Object.assign({}, R, { state: "open" }), ctx, iso); if (cut.some(x => x == null)) return null;
           spans = spans.flatMap(([a, b]) => cut.reduce((l, [c, d]) => l.flatMap(([p, q]) => d <= p || c >= q ? [[p, q]] : [[p, c], [d, q]].filter(([u, v]) => v > u)), [[a, b]])); continue; }
+        // An added rule that closes ("Mo-Su 11:00-17:00, Mo off", "Mo-Fr 09:00-17:00, PH off") closes the days it names,
+        // as a rule after ";" does: the opening_hours library and the mappers read it so (R-14, Dec 23 2026: read as
+        // adding nothing, a café the map says is shut on Mondays was planned for a Monday lunch, and 8 places in the data
+        // were open on days their map hours close). A rule added after it opens hours again ("..., Mo off, Mo 12:00-14:00").
+        if (R.state === "off" && !R.times && add) { spans = []; unknown = false; comment = R.comment || null; continue; }
         const s = R.state === "off" || R.state === "unknown" ? [] : spansOf(R, ctx, iso); if (s.some(x => x == null)) return null;
         spans = add && spans ? spans.concat(s) : s; unknown = add ? unknown || unsure : unsure; comment = unsure ? (R.comment || "hours unknown") : R.comment || (add ? comment : null);
       }

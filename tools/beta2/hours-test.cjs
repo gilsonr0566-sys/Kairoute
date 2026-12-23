@@ -31,11 +31,19 @@ const osm = [
   ['Tu-Sa 12:00-15:00 Tu-Sa 18:00-22:00', '2027-06-30', '12:00 pm-3:00 pm,6:00 pm-10:00 pm'],
   ['Th-Mo 13:15-15:30, 20:30-23:00; Tu off, We off', '2027-07-03', '1:15 pm-3:30 pm,8:30 pm-11:00 pm'],
   ['Th-Mo 13:15-15:30, 20:30-23:00; Tu off, We off', '2027-06-30', 'closed'],
+  // Dec 23 2026 (R-14, the independent safety check): a closing rule added after a comma closes the days it names, as the
+  // opening_hours library reads it (a café shut on Mondays had been planned for a Monday lunch).
+  ['Mo-Su 11:00-17:00, Mo off', '2027-07-05', 'closed'],
+  ['Mo-Su 11:00-17:00, Mo off', '2027-07-06', '11:00 am-5:00 pm'],
+  ['Mo-Su 07:00-22:00, Sa closed', '2027-07-03', 'closed'],
+  ['Mo-Su 11:00-17:00, Mo off, Mo 12:00-14:00', '2027-07-05', '12:00 pm-2:00 pm'],
+  ['Sep-May 11:00-17:00, Th 11:00-20:00, Mo off; Jun-Aug 11:00-17:00, Th 11:00-18:00, Mo off, Th[1] 11:00-20:00', '2028-01-03', 'closed'],
 ];
 for (const [h, iso, want] of osm) { const got = sp(E.readOsm(h, iso, { holiday: false })); ok(got === want, `map hours "${h}" on ${iso}: ${want} (got ${got})`); }
 // A public holiday the date's status isn't known for: read both ways, unknown when they differ.
 ok(!E.readOsm('Mo-Su 09:00-17:00; PH off', '2027-07-07', {}).known && E.readOsm('Mo-Su 09:00-17:00; PH off', '2027-07-07', { holiday: false }).known, 'PH with the holiday unknown is not confirmed; with it known, read');
 ok(E.readOsm('Mo-Su 09:00-17:00; PH off', '2027-07-07', { holiday: true }).closed, 'PH off on a holiday: closed');
+ok(E.readOsm('Mo-Fr 09:30-19:00, Sa 09:30-18:00, PH off', '2027-12-25', { holiday: true }).closed, 'PH off added after a comma, on a holiday: closed');
 // Sunset times from the sun at the place (Athens, July): about 8:50 pm.
 { const r = E.readOsm('Mo-Su 09:30-sunset', '2027-07-07', { holiday: false, lat: 37.65, lng: 24.02, offset: 180 }); ok(r.known && r.spans[0][1] > 20 * 60 + 35 && r.spans[0][1] < 20 * 60 + 59, `sunset closing at Sounion in July (got ${sp(r)})`);
   ok(!E.readOsm('Mo-Su 09:30-sunset', '2027-07-07', { holiday: false }).known, 'sunset hours with the place\'s clock unknown are not confirmed'); }

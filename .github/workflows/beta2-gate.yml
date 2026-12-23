@@ -30,7 +30,7 @@ jobs:
   code:
     name: "1 Code: secrets, syntax, the engine's own rules, the helper's AI switch"
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # 14 min of checks on Nov 28 (rules registry, engine checks grew): 15 cut it off
+    timeout-minutes: 40  # Dec 23: its checks took 19 to 29 min on the same code (runs 51407858787, 51387628988), and run 51438592480 passed every step and was cut off at 30 min; 14 min of checks on Nov 28 (rules registry, engine checks grew): 15 cut it off
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, filter: 'blob:none' }
@@ -160,12 +160,13 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
+    timeout-minutes: 55  # Dec 23: + the hours library check (R-14: about 5 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      # (the hours library check reads map hours with the opening_hours library: installed with playwright, as one install keeps both)
+      - run: npm i --no-save playwright@1.65.1 opening_hours@3.16.0 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
         run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
@@ -187,6 +188,9 @@ jobs:
       - name: A sight left out of a day is said beside the day shown, with that day's numbers (R-62, E128, 8 planted engine copies caught)
         if: always()
         run: node tools/beta2/said-beside-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year (R-14; 4 planted engine copies caught)
+        if: always()
+        run: node tools/beta2/hours-library-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
