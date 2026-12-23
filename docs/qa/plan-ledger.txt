@@ -2994,7 +2994,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd047-hop 51c18d61fe
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
 #odd odd049-cruise 77dc3b5e0e ca3996b6c2 9883a4f0ca d83e20a5cf 18573d238d 250a7906bd ab1dd90635 42af076d7b
-#odd odd050-multicity b04db22bb5 62ef588fef ef6cf22c2e 60262e84e3 ab25a98e3f c97f28c6bc
+#odd odd050-multicity b04db22bb5 f17d988c78 ef6cf22c2e 60262e84e3 ab25a98e3f c97f28c6bc
 #odd odd051-hop 51d8efbd9f
 #odd odd052-stay ef5e6c254a 9658c54168 de1d908810 744a3e08d8
 #odd odd053-cruise aeff5a50c6 b05fbe583d f42e3e7ab3 4217144cb9 918a26bda3 e3d1651026
@@ -3054,7 +3054,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd107-hop b3c524d202
 #odd odd108-stay 082e4b70bd a6179b8237 0c65d86d86 b269dd6969
 #odd odd109-cruise 4c95f52fc5 2e65d8bdb5 5d7427929d 324ebe1649 c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
-#odd odd110-multicity 3309deb7bb f58944ab17 84060b1fc8 e8d86b28d0 c3aef7a7b0
+#odd odd110-multicity be52f3c3fa f58944ab17 84060b1fc8 e8d86b28d0 c3aef7a7b0
 #odd odd111-hop 2b54b7e780
 #odd odd112-stay f8e6dc72f9 6c71e0a40d
 #odd odd113-cruise e30e165642 b032affc29 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
@@ -3117,12 +3117,12 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd170-multicity 04a6fbc7c1 488dcd2267 0c1dd2ffec 6cd69b6243 2482423c9a 6720e02752 f884b099e7 29740b0f8d
 #odd odd171-hop 420378d7c5
 #odd odd172-stay c45fbd50c9 dc02e72410 47f9f94d2c f5d3bbf8d4
-#odd odd173-cruise bcd73d7902 153dfe0e82 b369a2ad7d 0ce17a8124 c5b8ddcbe5 d01286feef e9ce915cfa 5c6c398dc8
+#odd odd173-cruise 760e38f728 153dfe0e82 b369a2ad7d 0ce17a8124 c5b8ddcbe5 d01286feef e9ce915cfa 5c6c398dc8
 #odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 b4f8c5be5d 7c7af274c1 7f02045ebd 73ee3a99f1 8e38c2c027 585e57c2f0
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay 814c42a0c3 92274f61fb
 #odd odd177-cruise 5675b9b055 31727ae466 1b5763e758 52c629fe54 a09e2b7c80 3c5e1cb942 ce7c7ec035 1d07866858
-#odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 a0e6259537 7507593421 431761f2a2 87a61380c4 2a3ee5bab6 66bae1d2e0 340d55c6bd 305bd46d55
+#odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 681a5a9db6 74617f7d6b 3d46e2b11a b2e6de73a7 2a3ee5bab6 66bae1d2e0 340d55c6bd 305bd46d55
 #odd odd179-hop 420378d7c5
 #odd odd180-stay 55bbda6d40 38c7e906f9 faa15196e2 85b688dbb6 264acf8c05
 #odd odd181-cruise 1ba6f00323 59f34c0c45 27025d2485 1fec94c828 fb37dc772c 65cb08a1eb 2b9152212e fd31b61200
@@ -3132,9 +3132,9 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:42 | leave by --:--
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
 #odd odd186-multicity 82de85c354 c31dce9fd2 1eee5cdefa c26de37565 f5df367b6b 010100556a 7088fa41a6 def2896920 2d9e6accaf 9a3611b7ec f4af6e5cb9
 #odd odd187-hop d0e58fe2b7
-#odd odd188-stay a7a43c514e 37ee1a092c c91cc61b69 39ce1c5245
+#odd odd188-stay a7a43c514e 37ee1a092c d1907c5fc0 39ce1c5245
 #odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 ebfc85f66e 03d4314570 0b352ab47b 45e3ce377d 969da0f063 d278d94218
-#odd odd190-multicity 0f7fc76398 4e68c9e127 08df87f397 1f0b703f9b 6e9d62e530 966768552b c4cb5f00e8 703bd168d9 11ba48e57d
+#odd odd190-multicity d8c2ea6f2c 4e68c9e127 08df87f397 1f0b703f9b 6e9d62e530 966768552b c4cb5f00e8 703bd168d9 11ba48e57d
 #odd odd191-hop 0f378ae3f3
 #odd odd192-stay 9d166440e1 9ce22a61af e49416e660 01c58107f3
 #odd odd193-cruise 5136b201c5 c6b8e79336 1b5763e758 5c81443d51 46ab873548 d1f796681e

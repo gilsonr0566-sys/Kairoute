@@ -18,7 +18,14 @@
 //             The other way (read shut where the library reads open) is counted and its first places named: the app
 //             is cautious there (a mapper's slip the library forgives); it is a follow-up, never a pass.
 //  2 PLANTED  engine copies with the rule broken must fail the table or the data: an added closing rule adding nothing
-//             (as before Dec 23); one closing every day; the hours added after it dropped; "closed" read as open.
+//             (as before Dec 23); one closing every day; the hours added after it dropped; "closed" read as open; typing
+//             slips read as words (as before Dec 23); public holidays on a weekday not read; a rule read only on the
+//             dates it names; a day with no month of its own not read; weeks in brackets split at their comma; hours
+//             read as words losing their closings; day names guessed when read as words.
+//
+// Dec 23, later: read the way the app reads a place's hours (E.readPlaceHours: the map's syntax, then the hours as
+// written words when the syntax can't be read), 15 more places were read open at hours their map closes, by typing
+// slips ("Sa-Su12:00", "Mo - Th", "Sun", "PH Su 09:00", "Tu[1,3]", "Dec 24,25,31") sent to the words reader.
 // Pure Node, no browser, no internet, no AI. Needs the library: npm i --no-save opening_hours@3.16.0
 // Usage: node tools/beta2/hours-library-check.cjs [--days 365]
 process.env.TZ = 'UTC'; // the library reads dates on the machine's clock; the app's reader on the date's own (offset 0 here)
@@ -55,8 +62,9 @@ function libDay(oh, iso) {
   const m = d => d.getUTCHours() * 60 + d.getUTCMinutes() + (d.getUTCSeconds() >= 59 ? 1 : 0);
   return { open: E.mergeSpans(iv.filter(x => !x[2]).map(([a, b]) => [m(a), m(b)])), unsure: iv.filter(x => x[2]).map(([a, b]) => [m(a), m(b)]) };
 }
-// The app's reading of one date (as every hours reading of the app goes: E.readOsm), within the day.
-function appDay(E1, h, iso, ctx) { let r; try { r = E1.readOsm(h, iso, ctx); } catch (e) { return { known: false, why: 'threw ' + e.message }; }
+// The app's reading of one date, the way every place's hours are read (E.readPlaceHours: the map's syntax, and the
+// hours written in words when the syntax can't be read), within the day.
+function appDay(E1, h, iso, ctx, lat, lng) { let r; try { r = E1.readPlaceHours({ hours: h, lat: lat == null ? null : +lat, lng: lng == null ? null : +lng }, iso, Object.assign({ checked: false }, ctx)); } catch (e) { return { known: false, why: 'threw ' + e.message }; }
   return r.known ? { known: true, open: E1.mergeSpans((r.spans || []).map(([a, b]) => [Math.max(0, a), Math.min(1440, b)])) } : { known: false, why: r.why }; }
 const inS = (l, m) => l.some(([a, b]) => m >= a && m < b);
 // Minutes (6 am to 11 pm, every 5) the app reads open while the library is sure it's shut, and the other way.
@@ -87,12 +95,33 @@ const TABLE = [
   ['a closing rule after ";"', 'Tu-Su 10:00-18:00; Mo off', '2027-07-05'],
   ['two closing days after ";" and ","', 'Th-Mo 13:15-15:30, 20:30-23:00; Tu off, We off', '2027-06-30'],
   ['two rules added', 'Mo-Fr 09:00-17:00, Sa 10:00-14:00', '2027-07-03'],
+  // Typing slips the library reads past, read the same (before, as written words: open at hours the map closes).
+  ['a weekday run into its time', 'Mo-Fr 16:30-22:30; Sa-Su12:00-22:30', '2027-01-01'],
+  ['... and its weekend', 'Mo-Fr 16:30-22:30; Sa-Su12:00-22:30', '2027-01-02'],
+  ['spaces around a dash between weekdays', 'Mo - Th 11:30-22:30, Fr 11:30-23:30, Sa 12:00-22:30, Su 17:00-22:30', '2027-01-02'],
+  ['spaces around both dashes, on a weekend', 'Mo - Fr 10:00 - 17:00', '2027-01-02'],
+  ['... and on a weekday', 'Mo - Fr 10:00 - 17:00', '2027-01-04'],
+  ['a weekday in three letters', 'Tu-Sa 10:00-01:00, Sun 12:00-18:00', '2027-01-04'],
+  ['a weekday in capitals', 'We-Sa 12:00-14:00,We-SA 19:00-22:00, Su 19:00-22:00', '2027-01-03'],
+  ['public holidays that fall on a weekday, on that weekday', 'Mo-Sa 08:00-23:00; PH Su 09:00-23:00', '2027-01-03', 'at'],
+  ['... on such a holiday', 'Mo-Sa 08:00-23:00; PH Su 09:00-23:00', '2027-08-15', 'at'],
+  ['weeks of the month in brackets, a week named', '18:00-23:00;Mo off;Tu[1,3] off', '2027-01-05'],
+  ['... a week not named', '18:00-23:00;Mo off;Tu[1,3] off', '2027-01-12'],
+  ['days listed after a month', 'Mo-Su 10:00-18:00; Dec 24-26,31 off', '2027-12-25'],
+  ['... a day the list leaves out', 'Mo-Su 10:00-18:00; Dec 24-26,31 off', '2027-12-30'],
+  ['... a day listed with no month of its own', 'Sep-May 11:00-17:00, Th 11:00-20:00, Mo off; Jun-Aug 11:00-17:00, Th 11:00-18:00, Mo off, Th[1] 11:00-20:00; Dec 24,25,31 off', '2027-12-25'],
+  ['hours the map reader can\'t read keep their closings, on a public holiday', '12:00-15:30 & 19:00-22:30; PH off', '2027-12-25', 'de'],
+  ['... and the hours on another day', '12:00-15:30 & 19:00-22:30; PH off', '2027-12-20', 'de'],
+  // Hours the app can't be sure of: never a claim (the library isn't asked).
+  ['day names the map\'s syntax doesn\'t have are not guessed ("Do": Thursday in German, Sunday in Spanish)', 'Mo-Do 11:30-13:30; Fr 11:30-13:00; PH off', '2027-01-02', 'at', 'unknown'],
+  ['a rule that can\'t be read leaves every day not confirmed, the days it doesn\'t name too', 'Mo-Fr 10:00-17:00; Sa 10:00-1400', '2027-01-04', null, 'unknown'], // (a Monday: neither it nor the day before is the broken rule's)
 ];
 function readTable(E1) {
   const fails = [];
-  for (const [what, h, iso, cc] of TABLE) {
-    const oh = newOH(h, cc), ph = cc ? libPH(cc, iso) : false, pph = cc ? libPH(cc, isoOf(iso, -1)) : false;
-    const lib = libDay(oh, iso), app = appDay(E1, h, iso, { holiday: ph, prevHoliday: pph, offset: 0 });
+  for (const [what, h, iso, cc, want] of TABLE) {
+    const ph = cc ? libPH(cc, iso) : false, pph = cc ? libPH(cc, isoOf(iso, -1)) : false, app = appDay(E1, h, iso, { holiday: ph, prevHoliday: pph, offset: 0 });
+    if (want === 'unknown') { if (app.known) fails.push(`0 TABLE     ${what}: "${h}" on ${iso}: the app reads ${said(app.open)}; it should say "not confirmed"`); continue; }
+    const oh = newOH(h, cc), lib = libDay(oh, iso);
     if (!lib) { fails.push(`0 TABLE     ${what}: the library can't read "${h}" (update this check)`); continue; }
     if (!app.known) { fails.push(`0 TABLE     ${what}: "${h}" on ${iso}: the app doesn't read it (${app.why || 'not known'}); the library reads ${said(lib.open)}`); continue; }
     const d = differ(app, lib);
@@ -125,7 +154,7 @@ function readData(E1, items, onlyWith) {
     st.strings++;
     for (let k = 0; k < DAYS; k++) {
       const iso = isoOf(d0, k), hol = ph ? libPH(info.cc, iso) : false, prev = ph ? libPH(info.cc, isoOf(d0, k - 1)) : false; if (hol == null || prev == null) continue;
-      const app = appDay(E1, h, iso, { holiday: hol, prevHoliday: prev, offset: 0 }); if (!app.known) { st.unknown++; continue; }
+      const app = appDay(E1, h, iso, { holiday: hol, prevHoliday: prev, offset: 0 }, info.lat, info.lng); if (!app.known) { st.unknown++; continue; }
       const lib = libDay(oh, iso); if (!lib) continue; st.dates++;
       const d = differ(app, lib), wd = DOW[new Date(iso + 'T12:00:00Z').getUTCDay()];
       const note = (m) => { const e = m.get(h) || { n: 0, ex: `${iso} (${wd}${hol ? ', a public holiday' : ''}): the app reads ${said(app.open)}, the library ${said(lib.open)}`, from: info.from }; e.n++; m.set(h, e); };
@@ -141,6 +170,13 @@ const PLANTS = [
   ['an added closing rule closes every day', [['if (!ruleHits(R, iso, fl)) continue; matched = true;', 'if (!ruleHits(R, iso, fl) && !(add && R.state === "off" && !R.times)) continue; matched = true;']]],
   ['the hours added after a closing rule dropped', [['comment = R.comment || null; continue; }\n', 'comment = R.comment || null; break; }\n']]],
   ['"closed" read as open', [['out.state = st[1] === "closed" ? "off" : st[1];', 'out.state = st[1] === "closed" ? "open" : st[1];']]],
+  ['typing slips read as written words (as before Dec 23)', [['const h = slips(String(text || "").trim())', 'const h = (String(text || "").trim())']]],
+  ['public holidays on a weekday not read', [['if (m) { out.wd = m[1]; out.wdAnd', 'if (false) { out.wd = m[1]; out.wdAnd']]],
+  ['a rule read only on the dates it names', [['for (const { R } of rules) if (R.times) spansOf(R, null, iso);', 'for (const { R } of rules) if (false) spansOf(R, null, iso);']]],
+  ['a day with no month of its own not read', [['{ if (!mon) throw new Error("day " + part);', '{ throw new Error("day " + part);']]],
+  ['weeks of the month in brackets split at their comma', [['return sel.split(/,(?![^\\[]*\\])/).some(part => {', 'return sel.split(",").some(part => {']]],
+  ['hours read as words lose their closings', [['const shut = offs.length ? E.readOsm(', 'const shut = false ? E.readOsm(']]],
+  ['day names guessed when read as words', [['if (!r.known && r.syntax && /\\b(?!', 'if (false && /\\b(?!']]],
 ];
 const ADDED_CLOSING = /,\s*[^;,|]*\b(off|closed)\b/;
 

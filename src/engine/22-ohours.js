@@ -73,8 +73,13 @@
   // Does a month-day selector ("Apr-Oct", "Apr 01-Oct 31", "Dec 25", "Jun 21-Sep 02", "easter", "2027 May 01") cover the date?
   function mdHit(sel, iso) {
     const p = ymd(iso), md = (mo, d) => mo * 100 + d, today = md(p.m, p.d);
+    // A day named with no month ("Dec 24,25,31", "Dec 24-26,31", "2027 Dec 24,25") is in the month (and year) named
+    // last before it.
+    let mon = null, yr = null;
     return sel.split(",").some(part => {
       part = part.trim(); if (!part) return false;
+      if (/^\d{1,2}(?:\s*-\s*\d{1,2})?$/.test(part)) { if (!mon) throw new Error("day " + part); part = (yr ? yr + " " : "") + mon + " " + part.replace(/\s*-\s*/, "-"); }
+      else { const ms = part.match(new RegExp(MO, "g")), ys = part.match(/\b\d{4}\b/g); if (ms) mon = ms[ms.length - 1]; yr = ys ? ys[ys.length - 1] : null; }
       // "2027 Jan 11-2027 Feb 17": a range with years is read as whole dates.
       let m = /^(\d{4})\s+(\S+(?:\s+\d{1,2})?)\s*-\s*(?:(\d{4})\s+)?(\S+(?:\s+\d{1,2})?)$/.exec(part);
       if (m && new RegExp("^" + MO).test(m[2]) && new RegExp("^" + MO).test(m[4])) { const one = (y, s, end) => { const x = new RegExp("^(" + MO + ")(?:\\s+(\\d{1,2}))?$").exec(s.trim()); if (!x) throw new Error("month " + s);
@@ -94,7 +99,8 @@
   // Does a weekday selector ("Mo-Fr", "Sa,Su", "Su[-1]", "Tu[1,3]", "PH", "SH") cover the date? flags: { ph, sh }.
   function wdHit(sel, iso, fl) {
     const dow = dowOf(iso), p = ymd(iso), lastDay = new Date(Date.UTC(p.y, p.m, 0)).getUTCDate();
-    return sel.split(",").some(part => {
+    // (a comma inside brackets lists weeks of the month, "Tu[1,3]": not another weekday)
+    return sel.split(/,(?![^\[]*\])/).some(part => {
       part = part.trim(); if (part === "PH") return !!fl.ph; if (part === "SH") return !!fl.sh;
       let m = new RegExp("^(" + WD + ")\\[([-\\d,\\s]+)\\]$").exec(part);
       if (m) { if (DAYS.indexOf(m[1]) !== dow) return false; return m[2].split(",").some(k => { k = +k; return k > 0 ? Math.ceil(p.d / 7) === k : Math.ceil((lastDay - p.d + 1) / 7) === -k; }); }
@@ -112,11 +118,15 @@
     let m = new RegExp("^(\\d{4}(?:-\\d{4})?(?:\\s*,\\s*\\d{4}(?:-\\d{4})?)*)(?:\\s*:\\s*|\\s+(?=" + WD + "|PH|SH|\\d\\d:|off|closed|open))").exec(r); if (m) { out.years = m[1]; r = r.slice(m[0].length); }
     // Month-day part: everything up to the weekday or time part, ending at an optional ":".
     const DN = "\\d{1,2}(?!\\d|:\\d)", MDP = "(?:\\d{4}\\s+)?(?:" + MO + "(?:\\s+" + DN + ")?(?:\\s*-\\s*(?:(?:\\d{4}\\s+)?" + MO + "(?:\\s+" + DN + ")?|" + DN + "))?|easter(?:\\s*[+-]\\d+\\s*days?)?)";
-    m = new RegExp("^(" + MDP + "(?:\\s*,\\s*" + MDP + ")*)(?:\\s*:\\s*|\\s+|$)").exec(r);
+    m = new RegExp("^(" + MDP + "(?:\\s*,\\s*(?:" + MDP + "|" + DN + "(?:\\s*-\\s*" + DN + ")?))*)(?:\\s*:\\s*|\\s+|$)").exec(r);
     if (m) { out.md = m[1].trim(); r = r.slice(m[0].length); }
     m = /^week\s+([\d\-,\/\s]+?)(?::\s*|\s+(?=[A-Z]|\d{1,2}:))/.exec(r); if (m) { out.weeks = m[1].trim(); r = r.slice(m[0].length); }
-    m = new RegExp("^((?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH)(?:\\s*,\\s*(?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH))*)(?::\\s*|\\s+|$)").exec(r);
-    if (m) { out.wd = m[1].replace(/\s+/g, ""); r = r.slice(m[0].length); }
+    // "PH Mo-Fr", "PH Su" (a space, not a comma): the public holidays that fall on those weekdays, both must hold.
+    const WDS = WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?";
+    m = new RegExp("^(PH|SH)\\s+(" + WDS + "(?:\\s*,\\s*" + WDS + ")*)(?::\\s*|\\s+|$)").exec(r);
+    if (m) { out.wd = m[1]; out.wdAnd = m[2].replace(/\s+/g, ""); r = r.slice(m[0].length); }
+    else { m = new RegExp("^((?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH)(?:\\s*,\\s*(?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH))*)(?::\\s*|\\s+|$)").exec(r);
+      if (m) { out.wd = m[1].replace(/\s+/g, ""); r = r.slice(m[0].length); } }
     r = r.trim();
     const st = /\b(off|closed|open|unknown)\s*$/.exec(r); if (st) { out.state = st[1] === "closed" ? "off" : st[1]; r = r.slice(0, st.index).trim(); }
     if (r) out.times = r;
@@ -142,6 +152,7 @@
     if (R.md && !mdHit(R.md, iso)) return false;
     if (R.weeks) { const w = isoWeek(iso); if (!R.weeks.split(",").some(x => { const m = /^(\d+)(?:-(\d+))?(?:\/(\d+))?$/.exec(x.trim()); if (!m) throw new Error("week"); const a = +m[1], b = m[2] ? +m[2] : a, s = m[3] ? +m[3] : 1; return w >= a && w <= b && (w - a) % s === 0; })) return false; }
     if (R.wd && !wdHit(R.wd, iso, fl)) return false;
+    if (R.wdAnd && !wdHit(R.wdAnd, iso, fl)) return false;
     return true;
   }
   function spansOf(R, ctx, iso) {
@@ -166,6 +177,10 @@
       // ";" starts a rule that overrides; "," before a selector adds a rule ("Mo-Fr 09:00-17:00, Sa 10:00-14:00").
       const rules = []; g.split(";").forEach(part => { part = part.trim(); if (!part) return;
         splitAdd(part).forEach((b, k) => rules.push({ R: parseRule(b), add: k > 0 })); });
+      // Every rule's times are read on every date, whether or not the rule names the date: a rule read only in part
+      // ("Mo - Fr 10:00 - 17:00", "08:00-01:00Sa-Su 09:00-01:00") makes the hours unreadable on every date, never "closed"
+      // on the dates its broken part would have named (R-14, Dec 23 2026: 5 places in the data were read shut all day).
+      for (const { R } of rules) if (R.times) spansOf(R, null, iso);
       for (const { R, add } of rules) {
         if (!ruleHits(R, iso, fl)) continue; matched = true;
         // A rule that says it isn't sure ("unknown", or a note like "by appointment") makes the date unknown, until a
@@ -192,7 +207,17 @@
     // Two rules written with only a space between them ("Tu-Sa 12:00-15:00 Tu-Sa 18:00-22:00", common on the map) are read as
     // the opening_hours library and the mappers mean them: both apply (Nov 23, the independent lunch check found a lunch
     // at 11:45 at a place opening at noon, whose hours this reader had left unknown).
-    const h = String(text || "").trim().replace(/(\d{1,2}:\d{2}\+?)\s+(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/g, "$1, ")
+    // Typing slips the opening_hours library and the mappers read past (Dec 23 2026, R-14: read as written words instead,
+    // 15 places were read open at hours their map closes): a weekday run into its time ("Sa18:30"), spaces around a
+    // dash ("Mo - Th", "Tu- Sa", "10:00 - 17:00"), a weekday in capitals or three letters ("SA", "Sun"). Outside quoted
+    // notes only.
+    const slips = t => t.split('"').map((x, k) => k % 2 ? x : x
+      .replace(/\b(MO|TU|WE|TH|FR|SA|SU)\b/g, d => d[0] + d[1].toLowerCase())
+      .replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, d => d.slice(0, 2))
+      .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)(?=\d{1,2}:\d\d)/g, "$1 ")
+      .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, "$1-$2")
+      .replace(/(\d{1,2}:\d\d)(?:\s+-\s*|\s*-\s+)(?=\d{1,2}:\d\d)/g, "$1-")).join('"');
+    const h = slips(String(text || "").trim()).replace(/(\d{1,2}:\d{2}\+?)\s+(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/g, "$1, ")
       .replace(/(\d{1,2}:\d{2}\+?)\s+(?=\d{1,2}:\d{2})/g, "$1, "); ctx = ctx || {}; // "12:30-15:00 19:00-22:00": two spans, the comma left out (Nov 23 gate: Lisbon)
     if (!h || !ymd(iso)) return { known: false, why: "" };
     if (/^24\/7$/.test(h)) return { known: true, allDay: true, spans: [[0, 1440]] };
@@ -396,7 +421,17 @@
     if (/^(24\/7|(Mo-Su\s*)?00:00-(00|24):00|open 24 hours|24 ?h(ou)?rs?|always open)$/i.test(h)) return { known: !!ctx.openAir, allDay: true, spans: [[0, 1440]], src: "OpenStreetMap", why: ctx.openAir ? "" : "the map says open round the clock, which for a place with a door is usually a placeholder" };
     // The map's syntax first; hours typed into the map in words ("09:00-16:30, closed Dec 27-Jan 1") are read as words.
     let r = { known: false, why: "" };
-    if (h && E.isOsmHours(h)) { r = Object.assign(E.readOsm(h, iso, ctx), { src: "OpenStreetMap" }); if (!r.known && r.syntax) { const t = E.readText(h, iso, ctx); if (t.known) r = Object.assign(t, { src: "OpenStreetMap" }); } }
+    if (h && E.isOsmHours(h)) { r = Object.assign(E.readOsm(h, iso, ctx), { src: "OpenStreetMap" });
+      // Day names the map's syntax doesn't have ("Mo-Do", "Lu-Ve") are never guessed: "Do" is Thursday in German and
+      // Sunday in Spanish, and read as words such hours were open every day (R-14, Dec 23 2026). Not confirmed.
+      if (!r.known && r.syntax && /\b(?!(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b)[A-Z][a-z]\b/.test(h.replace(/"[^"]*"/g, ""))) r = { known: false, src: "OpenStreetMap", why: "the map's hours name days in a way Kairoute doesn't read (" + h.slice(0, 60) + ")" };
+      else if (!r.known && r.syntax) { const t = E.readText(h, iso, ctx);
+        // Read as words, the map's own closing rules that can be read ("PH off", "Mo off") still close their days (R-14,
+        // Dec 23 2026: "Mo-Do 11:30-13:30; Fr 11:30-13:00; PH off", read as words, was open on a public holiday).
+        const offs = h.split(";").flatMap(part => splitAdd(part)).filter(b => !/["\u0001]|\d:\d\d/.test(b) && /\b(off|closed)\s*$/.test(b));
+        const shut = offs.length ? E.readOsm("Mo-Su 00:00-24:00; " + offs.join("; "), iso, ctx) : null;
+        if (shut && shut.known && shut.closed) r = { known: true, closed: true, spans: [], src: "OpenStreetMap", note: "" };
+        else if (t.known) r = Object.assign(t, { src: "OpenStreetMap" }); } }
     else if (h) r = Object.assign(E.readText(h, iso, ctx), { src: "guide" });
     // The closed-days note ("Closed Mondays", "Closed 25 Dec and 1 Jan", "Closed on public holidays") closes the date
     // when it names it; a note that can't be read leaves the hours as they are but unconfirmed.

@@ -160,7 +160,7 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 55  # Dec 23: + the hours library check (R-14: about 5 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
+    timeout-minutes: 55  # Dec 23: + the hours library check (R-14: about 8 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -188,7 +188,7 @@ jobs:
       - name: A sight left out of a day is said beside the day shown, with that day's numbers (R-62, E128, 8 planted engine copies caught)
         if: always()
         run: node tools/beta2/said-beside-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year (R-14; 4 planted engine copies caught)
+      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 11 planted engine copies caught)
         if: always()
         run: node tools/beta2/hours-library-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report

@@ -38,12 +38,24 @@ const osm = [
   ['Mo-Su 07:00-22:00, Sa closed', '2027-07-03', 'closed'],
   ['Mo-Su 11:00-17:00, Mo off, Mo 12:00-14:00', '2027-07-05', '12:00 pm-2:00 pm'],
   ['Sep-May 11:00-17:00, Th 11:00-20:00, Mo off; Jun-Aug 11:00-17:00, Th 11:00-18:00, Mo off, Th[1] 11:00-20:00', '2028-01-03', 'closed'],
+  // Dec 23 2026 (R-14): typing slips read as the map means them, weeks in brackets, days listed after a month.
+  ['Mo-Fr 16:30-22:30; Sa-Su12:00-22:30', '2027-01-02', '12:00 pm-10:30 pm'],
+  ['Mo - Fr 10:00 - 17:00', '2027-01-02', 'closed'],
+  ['Mo - Fr 10:00 - 17:00', '2027-01-04', '10:00 am-5:00 pm'],
+  ['Tu-Sa 10:00-01:00, Sun 12:00-18:00', '2027-01-04', 'closed'],
+  ['18:00-23:00;Mo off;Tu[1,3] off', '2027-01-05', 'closed'],
+  ['18:00-23:00;Mo off;Tu[1,3] off', '2027-01-12', '6:00 pm-11:00 pm'],
+  ['Mo-Su 10:00-18:00; Dec 24-26,31 off', '2027-12-31', 'closed'],
+  ['Mo-Sa 08:00-23:00; PH Su 09:00-23:00', '2027-01-03', 'closed'],
 ];
 for (const [h, iso, want] of osm) { const got = sp(E.readOsm(h, iso, { holiday: false })); ok(got === want, `map hours "${h}" on ${iso}: ${want} (got ${got})`); }
 // A public holiday the date's status isn't known for: read both ways, unknown when they differ.
 ok(!E.readOsm('Mo-Su 09:00-17:00; PH off', '2027-07-07', {}).known && E.readOsm('Mo-Su 09:00-17:00; PH off', '2027-07-07', { holiday: false }).known, 'PH with the holiday unknown is not confirmed; with it known, read');
 ok(E.readOsm('Mo-Su 09:00-17:00; PH off', '2027-07-07', { holiday: true }).closed, 'PH off on a holiday: closed');
 ok(E.readOsm('Mo-Fr 09:30-19:00, Sa 09:30-18:00, PH off', '2027-12-25', { holiday: true }).closed, 'PH off added after a comma, on a holiday: closed');
+ok(sp(E.readOsm('Mo-Sa 08:00-23:00; PH Su 09:00-23:00', '2027-08-15', { holiday: true })) === '9:00 am-11:00 pm', 'PH Su: a public holiday on a Sunday opens those hours');
+ok(!E.readPlaceHours({ hours: 'Mo-Do 11:30-13:30; Fr 11:30-13:00; PH off' }, '2027-01-02', { holiday: false, checked: false }).known, 'day names the map has no word for ("Mo-Do") are not confirmed, never guessed');
+ok(E.readPlaceHours({ hours: '12:00-15:30 & 19:00-22:30; PH off' }, '2027-12-25', { holiday: true, checked: false }).closed, 'hours read as words keep the map\'s own closing (PH off)');
 // Sunset times from the sun at the place (Athens, July): about 8:50 pm.
 { const r = E.readOsm('Mo-Su 09:30-sunset', '2027-07-07', { holiday: false, lat: 37.65, lng: 24.02, offset: 180 }); ok(r.known && r.spans[0][1] > 20 * 60 + 35 && r.spans[0][1] < 20 * 60 + 59, `sunset closing at Sounion in July (got ${sp(r)})`);
   ok(!E.readOsm('Mo-Su 09:30-sunset', '2027-07-07', { holiday: false }).known, 'sunset hours with the place\'s clock unknown are not confirmed'); }
