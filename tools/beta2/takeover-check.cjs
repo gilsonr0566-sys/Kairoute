@@ -38,7 +38,12 @@ const log = s => console.log(s);
 const KNOWN = {
   'odd196-stay day 3': 'hole',
   'odd132-stay day 3': 'hole+order', 'odd114-multicity day 6': 'hole', 'odd082-multicity day 7': 'hole',
+  'odd082-multicity day 6': 'hole',
 };
+// (Dec 24, the one open-air rule: odd082 day 6 differs by a hole for time as well. Plaza de Olavide, a square now never
+// asked for its opening hours, is planned at the end of day 5, and CaixaForum moves to day 7. Day 5 gives up the Royal
+// Palace, which it would reach 1 h 15 min after it closes, and day 6 plans it; with day 6 the traveler's, day 5 is
+// picked without it from the start and takes CaixaForum as one more stop.)
 // (Dec 24, five sights' official hours: odd082 day 7, a Madrid evening, now differs by a hole for time. CaixaForum, open
 // 10:00-20:00 by its own website (it was "hours not confirmed", planned only 9:00 am-5:00 pm), is planned on day 5's
 // evening, and the stay's other days take what is left. Day 6 gives up the Reina Sofía, which runs it 45 min past its

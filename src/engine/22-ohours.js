@@ -44,6 +44,30 @@
   const NATURE = /\b(national park|nature|parks?|parque|parc|parco|gardens?|jardin|jard\u00edn|giardino|botanic(al)?|beach(es)?|playa|plage|spiaggia|viewpoint|lookout|mirador|miradouro|belvedere|hills?|mount|mountain|peak|summit|cliffs?|cape|gorge|canyon|waterfalls?|falls|lakes?|lagoon|forest|woods|dunes?|volcano|crater|glacier|valley)\b/i;
   const NOT_NATURE = /square|plaza|piazza|street|old town|old city|altstadt|innere stadt|innenstadt|centro storico|casco antiguo|vieille ville|quarter|district|neighbo|promenade|waterfront|harbou?r|bridge|fountain|monument|statue|avenue|boulevard|market|\bzoo|aquarium|water ?park|theme park|amusement|stadi(um|on)|arena/i;
   E.isNature = s => { if (!s || !E.has(s, "open-air")) return false; const t = (s.category || "") + " " + (s.name || ""); return NATURE.test(t) && !NOT_NATURE.test(t); };
+  // Open air (R-14): a place whose kind or name says an open place, and nothing in it says a door. Its opening hours are
+  // never asked: a square is never "hours not confirmed, check before you go", nor kept to the hours assumed for a place
+  // with a door. ONE rule, read by the app (its tags and hours, live.js) and by the planner. A lighthouse is not a house
+  // (E113). A square is often named in its own language, and a village is a village by its kind (E132, Dec 24 2026: a
+  // square named in Portuguese, a port, a bayfront and two villages were told to check their opening hours).
+  const SQUARES = "square|plaza|piazza|platz|\\bpla[\u00e7c]a\\b|\\bpra[\u00e7c]a\\b|\\bpraza\\b|plein|n[\u00e1a]m[\u011be]st[\u00edi]|n[\u00e1a]mestie|\\brynek\\b|\\btrg\\b|meydan[\u0131i]";
+  // ...and so are its streets, bridges, fountains and city gates (Dec 24 2026: a street, a bridge, a fountain and a city
+  // gate, each named in its own language, were asked for their opening hours).
+  const ABROAD = "\\bv[i\u00ed]a\\b|\\bcalle\\b|\\bcarrer\\b|\\brua\\b|\\bstrada\\b|stra(\u00df|ss)e\\b|gasse\\b|\\bulica\\b|\\bcaddesi\\b|\\bsoka[k\u011f]|\\bramblas?\\b|\\bpaseo\\b|\\bpasseig\\b|\\bavenida\\b|\\bavinguda\\b|\\blungomare\\b|\\bcorso\\b|\\bpont\\b|\\bponte\\b|\\bpuente\\b|\\bmost\\b|k\u00f6pr\u00fcs\u00fc|br\u00fccke\\b|\\bfontana\\b|\\bfuente\\b|\\bfontaine\\b|brunnen\\b|\\b(?:porta|puerta|porte)\\b";
+  // Public spaces: open at any hour, by their name alone.
+  const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|street|promenade|old town|quarter|district|neighbo|harbou?r|waterfront|(?:bay|sea|river|lake)front|\\bport of\\b|bridge|canal|market street|boulevard|avenue|fountain", "i");
+  // Open places that can have gates and hours of their own (a park, a garden, a hill, a beach, a walk, a viewpoint, a
+  // monument): open air when a guide lists them with their kind, never by a name alone.
+  const OPEN_RE = new RegExp(PUBLIC_RE.source + "|park|garden|hill|beach|viewpoint|walk|monument|statue", "i");
+  // A door is a door in any language: a museum, a church or a palace named in its own, and a cemetery or a building on a
+  // street of its name (Dec 24 2026: with the squares and streets above read in every language, a church named for its square
+  // must never read as the square, nor a cemetery named for its street as the street).
+  const DOORS_ABROAD = "museo|mus\u00e9e|museu|muzeum|m\u00fazeum|m\u00fczesi|kirche|kirkja|kyrka|kirke|\\bkerk\\b|igreja|iglesia|\u00e9glise|chiesa|duomo|cattedrale|catedral|cath\u00e9drale|kostel|ko\u015bci\u00f3\u0142|crkva|\\bcamii?\\b|palazzo|palacio|palais|palau|pal\u00e1cio|\\bpa\u00e7o|schloss|castillo|kasteel|torre|\\bturm\\b|bas\u00edlica|basilique|convento|kloster|kl\u00e1\u0161ter|teatro|th\u00e9\u00e2tre|biblioteca|biblioth\u00e8que|galleria|galer\u00eda|galerie|sinagoga|synagoge|mezquita|mesquita|moschea|saray|friedhof|cimeti\u00e8re|cimitero|cementerio|cemit\u00e9rio|h\u0159bitov|cmentarz|groblje|mezarl";
+  const DOOR_RE = new RegExp("museum|gallery|palace|castle|castel|chateau|ch\u00e2teau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb|cemetery|graveyard|building|dormitor|" + DOORS_ABROAD, "i");
+  const doorIn = t => DOOR_RE.test(t.replace(/lighthouses?/gi, " "));
+  E.isOpenAir = s => { if (!s) return false; const t = (s.category || "") + " " + (s.name || ""); return !doorIn(t) && (OPEN_RE.test(t) || /^\s*(village|town|hamlet)\s*$/i.test(String(s.category || ""))); };
+  // A sight known by its name alone (one the places file adds to a short guide: its kind isn't known) is open air only
+  // when the name can only be a public space: a hill can be inside a ticketed park, a park can have gates and hours.
+  E.isPublicSpace = s => { if (!s) return false; const t = String(s.name || ""); return !doorIn(t) && PUBLIC_RE.test(t); };
   // Sunrise and sunset for the place on a date, on its own clock (offset: minutes ahead of UTC that day); null when its
   // clock is not known, or the sun neither rises nor sets that day (nothing is assumed then).
   E.daylight = (s, iso, offset) => { const x = s && E.fin(s.lat) && E.fin(s.lng) ? E.sunAt(s.lat, s.lng, iso, offset) : null; return x && E.fin(x.rise) && E.fin(x.set) && x.set > x.rise ? { rise: x.rise, set: x.set } : null; };
