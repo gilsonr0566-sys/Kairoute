@@ -277,13 +277,52 @@
     }
     return out;
   };
+  // R-25: plans made only to weigh one sight at a time (Choose sights plans its day again for each sight it marks, about
+  // 40 times as it opens; the won't-fit box tries each way) work out the same rides, one plan after another. A day
+  // planned alone is given one ride calculator to share with the plans before it (bucket.travelKeep, an object the app
+  // keeps for them; planTrip hands it on only to a day planned alone), and only while everything the calculator was made
+  // from is still the same: the prefs, chosen ways, road times, lines and piers, the very same list of street routes known
+  // (the app makes a new list whenever a route comes in), and every ride answer and street route the calculator has read,
+  // read again and found the same (as a kept plan is checked, R-33). Anything else gets a calculator of its own. A ride
+  // is then the same answer either way: the calculator works only from what it is made from and what it reads, and keeps
+  // each ride, frozen, for what it reads of its two places (R-60). The reads go to the plan of the moment's own answers and
+  // routes. (Dec 23: Choose sights of a test trip's stay day took 2.6 s to settle on the release check's machine, past its
+  // 2.5 s; each of its 39 plans worked out every ride of the day again.)
+  // Each reuse reads again everything the calculator has read, so one that has read more than E.SHARED_READS_MAX answers
+  // and routes is made again: on a long visit to one place nothing else would end the list, and a check would come to
+  // cost more than the rides it saves (that day's 39 checks read 3,179; a review note, Dec 23).
+  E.SHARED_READS_MAX = 4000;
+  const travelFor = (bucket, prefs) => {
+    const make = (p, ans, rts) => E.makeTravel(p, bucket.legModes, bucket.legs, bucket.transit, ans, E.piersOf(bucket), rts), hardPrefs = () => Object.assign({}, prefs, { keepGuideTime: true });
+    const keep = bucket.travelKeep;
+    if (!keep || typeof keep !== "object" || !(bucket.days || []).some(d => d && d.alone)) return { tr: make(prefs, bucket.answers, bucket.routes), hard: () => make(hardPrefs(), bucket.answers, bucket.routes) };
+    const A = typeof bucket.answers === "function" ? bucket.answers : null, R = typeof bucket.routes === "function" ? bucket.routes : null;
+    const T = A && typeof A.text === "function" ? A.text : null, textOf = (a, b, r) => T ? T(a, b) : JSON.stringify(r === undefined ? null : r);
+    const known = R && typeof R.known === "function" ? R.known() : null;
+    const sig = JSON.stringify([prefs, bucket.legModes || null, bucket.legs || null, bucket.transit || null, E.piersOf(bucket)]);
+    keep.cur = { A, R };
+    const still = () => keep.tr && keep.sig === sig && keep.known === known && keep.hasA === !!A && keep.hasR === !!R
+      && keep.asked.length + keep.routesAsked.length <= E.SHARED_READS_MAX
+      && keep.asked.every(([a, b, was]) => textOf(a, b, T ? undefined : A(a, b)) === was)
+      && keep.routesAsked.every(([a, b, was]) => JSON.stringify(R(a, b) || null) === was);
+    if (!still()) {
+      const asked = [], routesAsked = [];
+      const ans = A ? (a, b) => { const r = keep.cur.A(a, b); asked.push([a, b, textOf(a, b, r)]); return r; } : null;
+      const rts = R ? (a, b) => { const r = keep.cur.R(a, b) || null; routesAsked.push([a, b, JSON.stringify(r)]); return r; } : null;
+      if (rts && typeof R.known === "function") rts.known = () => keep.cur.R.known();
+      Object.assign(keep, { sig, known, hasA: !!A, hasR: !!R, asked, routesAsked, ans, rts, hard: null, made: (keep.made || 0) + 1 });
+      keep.tr = make(prefs, ans, rts);
+    }
+    return { tr: keep.tr, hard: () => keep.hard || (keep.hard = make(hardPrefs(), keep.ans, keep.rts)) };
+  };
+  E.travelFor = travelFor; // read by tools/beta2/shared-rides-check.cjs
   const planAllRaw = bucket => {
-    const prefs = bucket.prefs || {}, style = bucket.style || "mix", tr = E.makeTravel(prefs, bucket.legModes, bucket.legs, bucket.transit, bucket.answers, E.piersOf(bucket), bucket.routes), ledger = E.makeLedger();
+    const prefs = bucket.prefs || {}, style = bucket.style || "mix", travel = travelFor(bucket, prefs), tr = travel.tr, ledger = E.makeLedger();
     // On a day with a time to be back (a ship, a train or a plane), a guide's ride time that may be about another spot than
     // the map's is kept on every ride to or from that place, not only the ride back (R-12; Nov 24 review of the rule: if the
     // guide is right, the day runs up to an hour behind before the ride back).
     const trAll = tr; let trH = null;
-    const trHard = () => trH || (trH = E.makeTravel(Object.assign({}, prefs, { keepGuideTime: true }), bucket.legModes, bucket.legs, bucket.transit, bucket.answers, E.piersOf(bucket), bucket.routes));
+    const trHard = () => trH || (trH = travel.hard());
     // R-58: each place out in nature with no hours of its own is seen in daylight that day (E.withDaylight).
     const guides = E.sortFar(bucket.cities || {}), days = (bucket.days || []).map(d => E.withDaylight(d, guides[d.city])), out = new Array(days.length).fill(null);
     // Each day knows where its place's own sights are, so a gate far from all of them is caught (part 3).
@@ -920,8 +959,12 @@
       // every sight ticked on a leaving day said two sights "didn't fit on Friday" while Thursday's plan had both).
       const other = out.findIndex((o, j) => j !== m.from && j !== m.to && holds(o));
       if (k >= 0 && other >= 0) { p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ": seen on " + dayWord(other) + "." : m.name + " " + moveWhy(m) + ", and it's planned on " + dayWord(other) + "."; mo.to = tripDay(other); mo.held = true; said(); continue; }
-      // With the numbers the other day's planner gave (what it needs and what was left there), never a bare "didn't fit".
-      const qw = q && q.dropWhy && q.dropWhy[id], num = qw && /\d/.test(qw) ? " (it " + qw + ")" : "";
+      // With the numbers the other day's planner gave (what it needs and what was left there), never a bare "didn't fit",
+      // and said of that day: the reason is the other day's own ("today's other stops", "today's plan runs"), and on this
+      // day's screen "today" is this day (R-62; Dec 23, 342 trips: 48 of 51 such sentences said "today's other stops"
+      // of the day they name).
+      const thatDay = w => String(w).replace(/\btoday's\b/g, "that day's").replace(/\btoday\b/g, "that day");
+      const qw = q && q.dropWhy && q.dropWhy[id], num = qw && /\d/.test(qw) ? " (it " + thatDay(qw) + ")" : "";
       if (k >= 0) p.explain[k] = m.inside ? m.name + " is inside " + m.inside + ", planned on " + dayWord(m.to) + ", but it didn't fit that day" + num + "." : m.name + " " + moveWhy(m) + ", and it didn't fit on " + dayWord(m.to) + ", " + openWord(m) + num + "."; said(); }
     // Every tick is answered on its own day (R-21): a sight ticked on two days and taken by the other one is named here
     // with that day, never left unsaid (odd trips, Nov 25: two churches ticked on Friday and Sunday were explained
@@ -1022,11 +1065,19 @@
     for (const idx of groups.values()) {
       if (days.some(d => d.alone) && !idx.some(i => days[i].alone)) continue;
       const gk = [...new Set(idx.map(i => days[i].city))], sub = {};
-      for (const k in bucket) if (k !== "days" && k !== "cities" && k !== "answers" && k !== "transit" && k !== "placeNotes") sub[k] = bucket[k];
+      for (const k in bucket) if (k !== "days" && k !== "cities" && k !== "answers" && k !== "transit" && k !== "placeNotes" && k !== "travelKeep") sub[k] = bucket[k];
       sub.days = idx.map(i => days[i].i != null ? days[i] : Object.assign({}, days[i], { i }));
       sub.cities = {}; gk.forEach(k => { if (cities[k]) sub.cities[k] = cities[k]; });
       sub.placeNotes = (bucket.placeNotes || []).filter(n => idx.some(i => n.day === (days[i].i != null ? days[i].i : i)));
       if (bucket.legModes) sub.legModes = groupModes(bucket.legModes, sub);
+      // R-25: a day planned alone with the ride calculator the app keeps for such plans (travelFor). A plan kept here is
+      // checked again before it is used against every answer and route it read, and a shared calculator reads each one
+      // once for every plan it serves (a later plan's rides come from what it kept, unread): so such a plan is neither
+      // kept here nor taken from here. The app keeps its own, for as long as nothing they were made from has changed.
+      if (bucket.travelKeep && typeof bucket.travelKeep === "object" && idx.some(i => days[i].alone)) {
+        if (bucket.answers) sub.answers = bucket.answers; if (bucket.transit) sub.transit = bucket.transit; sub.travelKeep = bucket.travelKeep;
+        const plans = planAll(sub); idx.forEach((i, k) => { const p = plans[k]; if (p) p.i = i; out[i] = p; }); continue;
+      }
       const sig = JSON.stringify(sub) + "|" + lines;
       const store = idx.some(i => days[i].alone) ? keptAlone : kept;
       let got = store.get(sig);

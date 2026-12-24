@@ -594,18 +594,27 @@
   // the fitter itself gives a stop up: the time it adds, the day's end, a last entry missed, lunch lost or late, the
   // margin before a time to be back. A stop that fits beside these stops by every one of them is said to fit, with what
   // it adds and what is left (fits: true): never a reason that isn't so.
-  E.needsBeside = (win, kept, add, ctx) => { const c0 = arrange(kept, win, ctx), c1 = arrange(kept.concat([add]), win, ctx);
-    const t = timeNeeds(win, c1.r.end, c0.r.end); if (t) return { say: t };
-    if (c1.r.over > 0) return { say: "with it, today's plan runs " + hmBy(c1.r.over, up5) + " past " + E.clock(win.endBy) };
+  // sayBeside: the same reason from the day as it stands (c0) and that day with the stop added (c1), both timed in full;
+  // kind says which: time, over, late, lunch, margin or fits. A stop that fills some of the day's waiting adds less than
+  // its own visit: that day is said by how far past its end it would run, never as what the stop needs (R-62; Dec 23,
+  // 342 trips: 89 reasons said "needs about 10 min (the visit and the rides to it and on)" of a 45-minute visit). Each
+  // reason reads after the sight's name and after "it" ("Muo would run today's plan 10 min past 3:45 pm"; Dec 23: "Muo
+  // with it, today's plan runs ..." in the day's notes, "(it with it, ...)" of a sight moved to another day).
+  const sayBeside = (win, c0, c1, add, ctx) => {
+    const t = timeNeeds(win, c1.r.end, c0.r.end);
+    if (t && c1.r.end - c0.r.end < (add.minutes || 0)) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.end - win.endBy, up5) + " past " + E.clock(win.endBy) };
+    if (t) return { kind: "time", say: t };
+    if (c1.r.over > 0) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.over, up5) + " past " + E.clock(win.endBy) };
     const L = c1.r.late ? c1.r.items.find(y => y.t === "stop" && y.late > 0) : null, by = L ? Math.max(1, Math.round(L.late)) : 0;
-    if (L) return { say: String(L.id) === String(add.id) ? "fits in today's free time only " + lateWords(L, ctx, by) + ", whatever the order" : "fits in today's free time only if " + String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by) };
-    if (c1.noLunch === "time" && c0.noLunch !== "time") return { say: "with it, today has no room for lunch (even a quick lunch takes " + E.MEALS[0].quick + " min)" };
+    if (L) return { kind: "late", say: String(L.id) === String(add.id) ? "fits in today's free time only " + lateWords(L, ctx, by) + ", whatever the order" : "fits in today's free time only if " + String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by) };
+    if (c1.noLunch === "time" && c0.noLunch !== "time") return { kind: "lunch", say: "would leave today no room for lunch (even a quick lunch takes " + E.MEALS[0].quick + " min)" };
     const l1 = c1.noLunch ? 0 : E.lunchLateBy(c1), l0 = c0.noLunch ? 0 : E.lunchLateBy(c0);
-    if (l1 > 0 && l1 > l0) return { say: "with it, lunch would start at " + E.clock(E.LUNCH_LATEST + l1) + ", after " + E.clock(E.LUNCH_LATEST) };
+    if (l1 > 0 && l1 > l0) return { kind: "lunch", say: "would make lunch start at " + E.clock(E.LUNCH_LATEST + l1) + ", after " + E.clock(E.LUNCH_LATEST) };
     const spare = win.endBy - c1.r.end, exact = m => Math.round(m);
-    if (win.hard && E.fin(spare) && spare < E.FILL_MARGIN) return { say: "with it, only " + hmBy(spare, Math.floor) + " would be left before " + E.clock(win.endBy) + ", under the " + E.FILL_MARGIN + " min kept free before a time to be back" };
+    if (win.hard && E.fin(spare) && spare < E.FILL_MARGIN) return { kind: "margin", say: "would leave only " + hmBy(spare, Math.floor) + " before " + E.clock(win.endBy) + ", under the " + E.FILL_MARGIN + " min kept free before a time to be back" };
     const adds = Math.max(0, exact(c1.r.end - c0.r.end)), toGo = m => !!(m && m.toGo), quick = toGo(c1.seq.find(x => x.mealOf)) && !toGo(c0.seq.find(x => x.mealOf));
-    return { fits: true, say: "would still fit beside today's stops" + (quick ? " with a quick lunch on the go" : "") + " (it adds " + (adds > 0 ? "about " + hmBy(adds, exact) : "no time") + " to the day, and " + hmBy(win.endBy - c0.r.end, exact) + " is left before " + E.clock(win.endBy) + ")" }; };
+    return { kind: "fits", fits: true, say: "would still fit beside today's stops" + (quick ? " with a quick lunch on the go" : "") + " (it adds " + (adds > 0 ? "about " + hmBy(adds, exact) : "no time") + " to the day, and " + hmBy(win.endBy - c0.r.end, exact) + " is left before " + E.clock(win.endBy) + ")" }; };
+  E.needsBeside = (win, kept, add, ctx) => sayBeside(win, arrange(kept, win, ctx), arrange(kept.concat([add]), win, ctx), add, ctx);
   E.waysToFit = (win, kept, add, ctx) => {
     const fits = c => !c.r.over && !c.r.late && !(win.hard && win.endBy - c.r.end < E.FILL_MARGIN);
     const out = [], all = kept.concat([add]);
@@ -669,6 +678,7 @@
     const got = fitDayOnce(Object.assign({}, d, { order: ids.length > 1 ? ids : null }), win, stops, pool, ctx);
     got.orderExtra = 0; return got;
   }
+  const idsOf = list => list.map(s => String(s.id)).join("|");
   function fitDayOnce(d, win, stops, pool, ctx) {
     ctx.ownOrder = Array.isArray(d.order) && d.order.length > 1 ? d.order.map(String) : null;
     ctx.lunchAt = d.mealAt && d.mealAt.Lunch != null ? String(d.mealAt.Lunch) : null;
@@ -719,9 +729,9 @@
       // A place out in nature is seen in daylight (R-58): said as the sun, never as opening hours.
       const sd = ctx.siteDay ? ctx.siteDay(out.id) : null, dl = sd && sd.daylight, opens = sd && sd.oh && sd.oh.spans && sd.oh.spans.length ? sd.oh.spans[0][0] : null;
       // Given up to make room for lunch: said so, with the numbers of the shortest lunch the day would plan.
-      const LM = E.MEALS[0], lunchWhy = lateLunch ? "with it, lunch would start at " + E.clock(E.LUNCH_LATEST + lateWas0) + ", after " + E.clock(E.LUNCH_LATEST) : "with it, today has no room for lunch (even a quick lunch takes " + LM.quick + " min)";
+      const LM = E.MEALS[0], lunchWhy = lateLunch ? "would make lunch start at " + E.clock(E.LUNCH_LATEST + lateWas0) + ", after " + E.clock(E.LUNCH_LATEST) : "would leave today no room for lunch (even a quick lunch takes " + LM.quick + " min)";
       const tooLate = opens != null && E.fin(win.endBy) && opens + Math.min(out.minutes || 60, 60) > win.endBy;
-      dropped.push({ id: out.id, name: out.name, wish: !!out.wish, wanted: wanted(out), stop: out, why: noBoat.has(String(out.id)) ? "is reached only by boat, and " + noBoat.get(String(out.id)) + ": on a day with a time to be back, the way back is planned only on a sailing a timetable confirms" : tooLate ? (dl ? "is seen in daylight, and the sun rises at " + E.clock(opens) : E.opensSaid(sd, opens)) + ", too late to see before " + E.clock(win.endBy) : why === "late" ? dl ? "would arrive too late to see it before dark (sunset " + E.clock(dl.set) + ")" : "would arrive " + E.lateSaid(lateWas > 0 && lateIt ? E.lateLimit(sd, lateIt.at, lateIt.min) : null, lateWas > 0 ? hm(lateWas, up) : null) : why === "lunch" ? lunchWhy : "didn't fit in the time", needs: timeWhy || (why === "over" && overWas > 0 ? "with it, today's plan runs " + hm(overWas, up) + " past " + E.clock(win.endBy) : null) });
+      dropped.push({ id: out.id, name: out.name, wish: !!out.wish, wanted: wanted(out), stop: out, why: noBoat.has(String(out.id)) ? "is reached only by boat, and " + noBoat.get(String(out.id)) + ": on a day with a time to be back, the way back is planned only on a sailing a timetable confirms" : tooLate ? (dl ? "is seen in daylight, and the sun rises at " + E.clock(opens) : E.opensSaid(sd, opens)) + ", too late to see before " + E.clock(win.endBy) : why === "late" ? dl ? "would arrive too late to see it before dark (sunset " + E.clock(dl.set) + ")" : "would arrive " + E.lateSaid(lateWas > 0 && lateIt ? E.lateLimit(sd, lateIt.at, lateIt.min) : null, lateWas > 0 ? hm(lateWas, up) : null) : why === "lunch" ? lunchWhy : "didn't fit in the time", needs: timeWhy || (why === "over" && overWas > 0 ? "would run today's plan " + hm(overWas, up) + " past " + E.clock(win.endBy) : null) });
     }
     if (cur.roughly) cur = arrange(keep, win, ctx);
     // Room left after the drops: a stop given up earlier comes back when it now fits (wanted ones first, best first).
@@ -739,13 +749,13 @@
       // long enough to have lunch inside it (which shortens the visit) still counts as able to fit (Nov 23 odd-trips run: 35
       // stops tried back on a full Vienna day, each a full repair of the day with its lunches, 3 of the 6 seconds it took).
       if (!ctx.ownOrder && keep.length + 1 > 10 && !someOrderFits(keep.concat([x.stop]), win, ctx)) continue;
-      const next = keep.concat([x.stop]), c = arrange(next, win, ctx);
+      const next = keep.concat([x.stop]), c = arrange(next, win, ctx); x.tried = { ids: idsOf(next), c };
       if (!c.r.over && !c.r.late && !(win.hard && win.endBy - c.r.end < E.FILL_MARGIN) && (c.noLunch !== "time" || cur.noLunch === "time" || wanted(x.stop)) && (!appStop(x.stop) || E.lunchLateBy(c) <= E.lunchLateBy(cur))) { keep = next; cur = c; dropped = dropped.filter(y => y !== x); }
       // Not back only because a stop would then be reached after its last entry, with the day not over: that is the reason
       // said, never "the other stops fill the time" (odd-trips roomleft, Nov 24: a museum given up "for time" on a day with
       // 2 h 12 min free at its end; with it in any order a cathedral was reached 2 min after its last entry).
       else if (c.r.late && !c.r.over && x.why === "didn't fit in the time") { const L = c.r.items.find(y => y.t === "stop" && y.late > 0);
-        if (L) { const by = Math.max(1, Math.round(L.late)); x.why = String(L.id) === String(x.stop.id) ? "fits in today's free time only " + lateWords(L, ctx, by) + ", whatever the order" : "fits in today's free time only if " + String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by); x.needs = null; } }
+        if (L) { const by = Math.max(1, Math.round(L.late)); x.why = String(L.id) === String(x.stop.id) ? "fits in today's free time only " + lateWords(L, ctx, by) + ", whatever the order" : "fits in today's free time only if " + String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by); x.needs = null; x.timeTold = true; } }
     }
     if (cur.noLunch === "time" && lunchWanted(win)) { const t = trimForLunch(keep, win, ctx, cur.r.end); if (t) { keep = t.keep; cur = t.cur; } }
     // R-52, no dead time: a stop the traveler didn't pick never holds the day up at its door. When the best order still
@@ -767,6 +777,49 @@
       const hm = m => m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min";
       dropped.push({ id: s.id, name: s.name, wish: !!s.wish, wanted: wanted(s), stop: s, idle: its[k].wait, why: E.opensSaid(ctx.siteDay ? ctx.siteDay(s.id) : null, its[k].at) + ", and the day would wait about " + hm(Math.round(its[k].wait / 5) * 5) + " for it: left out so you aren't kept waiting. Add it if you'd like to wait for it" });
       keep = next; cur = c; }
+    // R-62: every stop given up for time is said beside the day as it ends up, never beside a draft of it. Each was given
+    // up from a day that still held other stops (the longest first, then the next, the try back, a sight left out for its
+    // wait), so the minutes it needs and the time left were counted with stops that are no longer there (Dec 22, 342
+    // trips: 1,237 of 1,492 such reasons gave other numbers than the day shown, "today's other stops already fill the time
+    // until 12:30 pm" on a day done at 12:12 pm, "runs 29 h 5 min past 7:00 pm" on a day 25 min short). Each is told again
+    // with the day's own stops, in E.needsBeside's order when it is timed in full (below). One that fits after all comes
+    // back, as the try back takes one (that try times most of its tries the quick way, in three orders, and can miss the
+    // order that fits: a cathedral left out of a morning that fits it with the park first, at sunrise), and the others are
+    // told again beside the day it makes. A stop the try back timed beside these same stops is not timed again (the same
+    // stops make the same day).
+    const timed = (next, x) => { const ids = idsOf(next), c = x.tried && x.tried.ids === ids ? x.tried.c : arrange(next, win, ctx); if (!mine || !waits(c)) return c; const f = filled(next); return E.fillsWait(f, c) ? f : c; };
+    const keptBy = c => !c.r.over && !c.r.late && !(win.hard && win.endBy - c.r.end < E.FILL_MARGIN);
+    const waitsOut = c => { const its = c.r.items, k = its.findIndex((x, i) => x.t === "stop" && (x.wait || 0) >= E.IDLE_MAX && its.slice(0, i).some(y => y.t === "stop" || y.t === "meal"));
+      const s = k < 0 ? null : keep.concat(dropped.map(y => y.stop)).find(p => String(p.id) === String(its[k].id)); return !!(mine && s && appStop(s) && !s.mustSee && !E.has(s, "must-see")); };
+    const toldForTime = x => x.why === "didn't fit in the time" || (x.timeTold && /^fits in today's free time only /.test(x.why));
+    // Most of them are far from fitting. Such a stop is told by what its visit and rides add at its best place in the
+    // day's own order (the visit and the rides to it and on, as the reason says, and never less than the visit: the rides
+    // there and on can be quicker than the ride they replace) and the time left after the day's last stop. It is timed in
+    // full only when that, less all the time the day could give it (its waits, the wait at its first door, its lunch) and
+    // 15 minutes more, is still within the time left (Dec 23, 342 trips: timing every one in full made planning 10%
+    // slower, with the same stops left in and out as this way). One near fitting is always timed in full: telling it from
+    // fewer orders (the try back's quick test of the orders near the day's best one, timed with no lunch) said three sights
+    // didn't fit that the day fits with them (Dec 23, 342 trips).
+    const roomIn = c => E.idleSum(c) + ((c.r.items.find(y => y.t === "stop") || {}).wait || 0) + ((c.r.items.find(y => y.t === "meal" && y.meal === "Lunch") || {}).min || 0);
+    const tell = (x, b) => { if (b.kind === "late") { x.why = b.say; x.needs = null; x.timeTold = true; }
+      else { x.why = "didn't fit in the time"; x.needs = b.fits ? b.say + ": add it if you'd like" : b.say; x.fitsNow = !!b.fits; } };
+    for (let pass = 0; pass < 3; pass++) {
+      let back = null;
+      const pts = [win.head[win.head.length - 1]].concat(cur.r.items.filter(y => y.t === "stop").map(y => keep.find(k => String(k.id) === String(y.id))).filter(Boolean)), endP = win.tail.length ? win.tail[0] : null, room = roomIn(cur), left = win.endBy - cur.r.end;
+      const rideIn = add => { let best = Infinity; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = i + 1 < pts.length ? pts[i + 1] : endP, c = ctx.tr.min(a, add) + (add.minutes || 0) + (b ? ctx.tr.min(add, b) - ctx.tr.min(a, b) : 0); if (c < best) best = c; } return Math.round(best); };
+      for (const x of dropped) {
+        if (!toldForTime(x)) continue;
+        const next = keep.concat([x.stop]);
+        if (!(x.tried && x.tried.ids === idsOf(next))) { const xr = rideIn(x.stop), say = E.fin(xr) && E.fin(left) && xr - left > room + 15 ? timeNeeds(win, cur.r.end + Math.max(xr, x.stop.minutes || 0), cur.r.end) : null;
+          if (say) { x.why = "didn't fit in the time"; x.needs = say; x.fitsNow = false; continue; } }
+        const c1 = timed(next, x);
+        if (keptBy(c1) && (c1.noLunch !== "time" || cur.noLunch === "time" || wanted(x.stop)) && (!appStop(x.stop) || E.lunchLateBy(c1) <= E.lunchLateBy(cur)) && !(waitsOut(c1) && !waitsOut(cur))) { back = { x, next, c1 }; break; }
+        tell(x, sayBeside(win, cur, c1, x.stop, ctx));
+      }
+      if (!back) break;
+      keep = back.next; cur = back.c1; dropped = dropped.filter(y => y !== back.x);
+    }
+    dropped.forEach(x => { delete x.tried; delete x.timeTold; });
     // Spare time is the traveler's (Nov 18, Richard: "I wouldn't do the suggested options. Just let them select to fill
     // the spots."): the app never adds a sight on its own. It names the best unused sights nearby that would still fit,
     // each checked with the day as it is, for the traveler to add if they like. The day itself is only their picks.

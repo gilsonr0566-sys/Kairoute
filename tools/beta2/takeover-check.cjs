@@ -9,8 +9,10 @@
 // traveler's own, alone, with the other days' places to eat held: that day must be the one on screen too.
 // Reads finished plans only: every day of every saved test trip, planned as the app's own picks; then each planned day
 // in turn with its stops (and the parts seen inside them) as the traveler's list.
-//   1 CASE      four days that showed a cause each (a day out in Rome, a town walk in Portsmouth, a walk in Mykonos
-//               with a stop inside it given up, a second try in Prague)
+//   1 CASE      five days that showed a cause each (a day out in Rome, a town walk in Portsmouth, a walk in Mykonos
+//               with a stop inside it given up, a second try in Prague, a walk in Barcelona with a stop inside it given
+//               up: kept Dec 23, when with the last pass of R-62 the planted copy of a second try that asks for every
+//               pick again no longer showed on the Mykonos or the Prague day; here it plans the walk 10 min short)
 //   2 EVERY DAY every saved trip: 0 differences. 300 odd trips: none but the ones listed below with their cause
 //               (the list is exact: a new one fails, and so does one that no longer differs, until it is taken off)
 //   3 ALONE     the day planned alone as the quick checks plan it: the same stops, lengths, meals and end
@@ -106,7 +108,8 @@ function run(E, trips, only) { const out = []; let days = 0;
       if (!A || flow(A) !== flow(P1[i]) || A.end !== P1[i].end) out.push({ key, kind: 'alone', say: `${key}: planned alone for the quick checks it is another day than in the trip's plan: ${flow(P1[i])} (ends ${P1[i].end})  ->  ${A ? flow(A) + ' (ends ' + A.end + ')' : 'no plan'}` }); } }
   return { out, days }; }
 const CASE = [['odd202-multicity', 1, 'a long arrival day in Rome taken over: the stay\'s day out stays where it was'], ['odd156-stay', 5, 'Portsmouth with eight of its sights as stops: the walk between them keeps its hour'],
-  ['odd081-cruise', 5, 'a short morning in Mykonos: the lanes get their time back for the church given up inside them'], ['odd135-hop', 2, 'Prague: the second try never swaps a stop for the one the walk passes']];
+  ['odd081-cruise', 5, 'a short morning in Mykonos: the lanes get their time back for the church given up inside them'], ['odd135-hop', 2, 'Prague: the second try never swaps a stop for the one the walk passes'],
+  ['odd065-cruise', 3, 'a port day in Barcelona: the Gothic Quarter walk gets its hour back for the stop given up inside it']];
 const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')) }));
 const caseFails = E => run(E, cases(), CASE.map(([n, d]) => [n, d])).out.filter(x => x.kind !== 'alone').map(x => x.say);
 (async () => {
