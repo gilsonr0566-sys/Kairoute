@@ -489,7 +489,9 @@
           if (bare.over > cur.r.over || bare.late > cur.r.late || (b0 != null && b0 > now - E.MAIN_GAIN)) continue;
           let c = withLunch(o, win, ctx, quick); if (needs(c)) ({ order: o, cur: c } = repair(o, c, false, true));
           const then = startOf(c.r), l0 = lunchAt(cur), l1 = lunchAt(c);
-          if (then == null || then > now - E.MAIN_GAIN || worse(c, cur) || c.r.rideMin > cur.r.rideMin + E.MAIN_RIDE || c.r.end > cur.r.end + (win.hard ? E.MAIN_RIDE : E.SIDE_END_MIN)) continue;
+          // "No more over" is also read on the clock: a turn that ends the day further past its time to be back than the day
+          // already ended is paid for, even inside the walk's own allowance for being over (r.over 0 both ways; Dec 24 gate).
+          if (then == null || then > now - E.MAIN_GAIN || worse(c, cur) || (c.r.end > win.endBy && c.r.end > Math.max(cur.r.end, win.endBy)) || c.r.rideMin > cur.r.rideMin + E.MAIN_RIDE || c.r.end > cur.r.end + (win.hard ? E.MAIN_RIDE : E.SIDE_END_MIN)) continue;
           if ((l0 != null && l1 != null && l1 > Math.max(l0 + E.SIDE_END_MIN, E.MAIN_LUNCH)) || (c.r.lunchLate || 0) > (cur.r.lunchLate || 0) || (c.r.visitCut || 0) - (cur.r.visitCut || 0) > Math.max(0, eaten(c) - eaten(cur)) || E.idleBlocks(c) > E.idleBlocks(cur) || (!split0 && E.splitNeighbours && E.splitNeighbours(o)) || (win.hard && back(o) > back(order) + E.MAIN_RIDE) || (win.hard && backMissOf(c) && !backMissOf(cur))) continue;
           if (!best || then < best.then - 1e-9) best = { o, c, then }; }
         if (best) { order = best.o; cur = best.c; } } }
