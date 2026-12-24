@@ -160,7 +160,7 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 55  # Dec 23: + the hours library check (R-14: about 8 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
+    timeout-minutes: 75  # Dec 24: run 51467358340 passed every step in 55.5 min and was cut off at 55 (right-hour 17.5, stress 10.1, hours library 8.6, answer-text 5.7, stay 4.5, said-beside 4.0, same-place 3.6 min), the same part took 28 and 40 min on other runners that day (51456587219, 51515825378), and a runner 1.35 times slower than the slowest needs 75; + the written-hours check (R-14: under a minute); Dec 23: + the hours library check (R-14: about 8 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -191,6 +191,9 @@ jobs:
       - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 11 planted engine copies caught)
         if: always()
         run: node tools/beta2/hours-library-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Hours written in words are read for the days they name and no others, and another language's day names are never read as known (R-14; a table with hand-written answers and every string the app reads as words, every day of a week; 13 planted engine copies caught)
+        if: always()
+        run: node tools/beta2/hours-words-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

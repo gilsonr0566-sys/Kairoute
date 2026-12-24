@@ -9,13 +9,15 @@
 // traveler's own, alone, with the other days' places to eat held: that day must be the one on screen too.
 // Reads finished plans only: every day of every saved test trip, planned as the app's own picks; then each planned day
 // in turn with its stops (and the parts seen inside them) as the traveler's list.
-//   1 CASE      seven days that showed a cause each (a day out in Rome, a town walk in Portsmouth, a walk in Mykonos
+//   1 CASE      eight days that showed a cause each (a day out in Rome, a town walk in Portsmouth, a walk in Mykonos
 //               with a stop inside it given up, a second try in Prague, a walk in Barcelona with a stop inside it given
 //               up: kept Dec 23, when with the last pass of R-62 the planted copy of a second try that asks for every
 //               pick again no longer showed on the Mykonos or the Prague day; here it plans the walk 10 min short;
 //               a Jerusalem afternoon that gave up its best sight for a lesser one beside it, and a Kyoto arrival
 //               morning whose 9 am sights gave way one by one for the hour of the day: kept Dec 24, both shown by the
-//               gate on the second hours fix, each changed by another day being taken over)
+//               gate on the second hours fix, each changed by another day being taken over; and the short Jerusalem
+//               afternoon before that day: kept Dec 24, when with hours written in words read for the days they name
+//               (R-14) the planted copy of a late stop given up whatever it is worth no longer showed on the first)
 //   2 EVERY DAY every saved trip: 0 differences. 300 odd trips: none but the ones listed below with their cause
 //               (the list is exact: a new one fails, and so does one that no longer differs, until it is taken off)
 //   3 ALONE     the day planned alone as the quick checks plan it: the same stops, lengths, meals and end
@@ -127,6 +129,7 @@ const CASE = [['odd202-multicity', 1, 'a long arrival day in Rome taken over: th
   ['odd081-cruise', 5, 'a short morning in Mykonos: the lanes get their time back for the church given up inside them'], ['odd135-hop', 2, 'Prague: the second try never swaps a stop for the one the walk passes'],
   ['odd065-cruise', 3, 'a port day in Barcelona: the Gothic Quarter walk gets its hour back for the stop given up inside it'],
   ['odd032-stay', 4, 'a Jerusalem afternoon two days before the day taken over keeps its best sight, whichever lesser one is still free beside it'],
+  ['odd032-stay', 3, 'a short Jerusalem afternoon the day before the day taken over keeps its must-see sight, whichever lesser one is still free beside it'],
   ['odd178-multicity', 7, 'a Kyoto arrival morning two days before the day taken over keeps its 9 am sights after a temple open from 6 am']];
 const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')) }));
 const caseFails = E => run(E, cases(), CASE.map(([n, d]) => [n, d])).out.filter(x => x.kind !== 'alone').map(x => x.say);

@@ -115,6 +115,11 @@ const TABLE = [
   // Hours the app can't be sure of: never a claim (the library isn't asked).
   ['day names the map\'s syntax doesn\'t have are not guessed ("Do": Thursday in German, Sunday in Spanish)', 'Mo-Do 11:30-13:30; Fr 11:30-13:00; PH off', '2027-01-02', 'at', 'unknown'],
   ['a rule that can\'t be read leaves every day not confirmed, the days it doesn\'t name too', 'Mo-Fr 10:00-17:00; Sa 10:00-1400', '2027-01-04', null, 'unknown'], // (a Monday: neither it nor the day before is the broken rule's)
+  // Rows where the written-hours reader can't stand in for the map's own reading (Dec 24: once that reader read day names
+  // right, a slip, a closing or an unknown day name was read right by it too, and three planted bugs here went unseen):
+  ['a typing slip with a rule only the map\'s syntax has (the first Monday of the month)', 'Mo - Fr 10:00 - 17:00; Mo[1] off', '2027-01-11'],
+  ['a map\'s closing kept when another rule can\'t be read ("PH -1 day"; the first Tuesday of the month)', 'Mo-Fr 10:00-17:00; PH -1 day 10:00-12:00; Tu[1] off', '2027-03-02', 'de'],
+  ['a day name the map\'s syntax doesn\'t have, alone ("Cs": Thursday in Hungarian)', 'Mo-Fr 10:00-17:00; Cs 10:00-12:00', '2027-01-07', null, 'unknown'],
 ];
 function readTable(E1) {
   const fails = [];
