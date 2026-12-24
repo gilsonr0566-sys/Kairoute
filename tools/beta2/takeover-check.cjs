@@ -37,8 +37,13 @@ const log = s => console.log(s);
 //          day B the traveler's, day A is picked without it from the start and takes one more stop or another one
 const KNOWN = {
   'odd196-stay day 3': 'hole',
-  'odd132-stay day 3': 'hole+order', 'odd114-multicity day 6': 'hole',
+  'odd132-stay day 3': 'hole+order', 'odd114-multicity day 6': 'hole', 'odd082-multicity day 7': 'hole',
 };
+// (Dec 24, five sights' official hours: odd082 day 7, a Madrid evening, now differs by a hole for time. CaixaForum, open
+// 10:00-20:00 by its own website (it was "hours not confirmed", planned only 9:00 am-5:00 pm), is planned on day 5's
+// evening, and the stay's other days take what is left. Day 6 gives up the Reina Sofía, which runs it 45 min past its
+// end, and day 7 plans it; with day 7 the traveler's, day 6 is picked without it from the start, and its free hour
+// before the Prado opens takes Torres de Colón.)
 // (Dec 23, E127: odd044 day 2 no longer differs once the traveler's hotel takes its ground height, which changes how
 // that stay's days are planned; why it now matches was not read further.)
 // (Dec 24, the gate on the second hours fix: odd032 day 4, a Jerusalem stay, and odd178 day 7, a Kyoto stay, newly

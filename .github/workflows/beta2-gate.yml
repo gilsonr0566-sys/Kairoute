@@ -127,7 +127,7 @@ jobs:
       - name: A place out in nature is planned in daylight and said with the sun, and a sight said closed is closed that date (11 planted bugs caught; R-58, R-18, E122, E123)
         if: always()
         run: node tools/beta2/daylight-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A sight's hours are said only as the app has them, a last entry only when one is listed and hours not known as not confirmed (9 planted bugs caught; R-61, R-18, E126)
+      - name: A sight's hours are said only as the app has them, a last entry only when one is listed and hours not known as not confirmed (10 planted bugs caught; R-61, R-18, E126, E131)
         if: always()
         run: node tools/beta2/hours-said-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
