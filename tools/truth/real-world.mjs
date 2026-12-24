@@ -83,11 +83,23 @@ if (ttAsks.length) { const dir = GTFS && fs.existsSync(path.join(GTFS, 'catalogs
 
 // ---- 3. Compare
 const rows = [], notChecked = {}; let lastB = 0;
+// A taxi BRouter's public server won't route (its time or memory guard, or an end it can't join: Dec 24, the taxis back
+// to Barcelona's cruise pier, Dubrovnik's port and Istanbul's airport on three runs) is asked of OSRM's public demo
+// server, another router the app never uses (the app's street routes come from Valhalla), by car on empty roads, like
+// BRouter's car-fast. OSRM joins each end to its nearest road itself.
+async function osrmCar(r) { await sleep(1500);
+  const u = `https://router.project-osrm.org/route/v1/driving/${r.from.lng},${r.from.lat};${r.to.lng},${r.to.lat}?overview=false`;
+  const res = await fetch(u, { headers: { 'User-Agent': 'kairoute-test (ride time check)' }, signal: AbortSignal.timeout(60000) }); if (!res.ok) throw new Error('osrm ' + res.status);
+  const j = await res.json(), t = j.routes && j.routes[0]; if (j.code !== 'Ok' || !t) throw new Error('osrm: ' + (j.code || 'no route'));
+  const snap = (j.waypoints || []).reduce((a, w) => a + (w.distance || 0), 0), moved = Math.round(snap);
+  // The metres from each end to its road are added at a port road's 20 km/h, as BRouter's moved ends are.
+  return { km: t.distance / 1000 + snap / 1000, sec: t.duration + snap / (20 / 3.6), moved: moved >= 20 ? moved : 0 }; }
 const pace = async (t, gap) => { const w = t + gap - Date.now(); if (w > 0) await sleep(w); return Date.now(); };
 for (const [, group] of asks) { const r = group[0], row = { ...r, n: group.length, back: group.some(x => x.back) };
   try {
     if (r.kind === 'walk') { lastB = await pace(lastB, 2500); const b = await brouterNear(r, 'hiking-mountain'); row.realKm = +b.km.toFixed(2); row.up = b.up; row.real = Math.round(b.km / 4.5 * 60 + (b.up > 0 ? b.up / 10 : 0)); row.src = 'BRouter foot, 4.5 km/h' + (b.up >= 30 ? ` and 1 min per 10 m of the ${Math.round(b.up)} m climb` : '') + (b.moved ? `, last ${b.moved} m to the street added` : ''); row.planned = r.min; }
-    else if (r.kind === 'taxi') { lastB = await pace(lastB, 2500); const b = await brouterNear(r, 'car-fast'); row.realKm = +b.km.toFixed(2); row.real = Math.round(b.sec / 60); row.src = 'BRouter car, empty roads' + (b.moved ? `, last ${b.moved} m to the street added` : ''); row.planned = r.min; }
+    else if (r.kind === 'taxi') { lastB = await pace(lastB, 2500); let b, via = 'BRouter car, empty roads'; try { b = await brouterNear(r, 'car-fast'); } catch (e) { if (!/watchdog|memory limit|island|no track/i.test(e.message)) throw e; b = await osrmCar(r); via = 'OSRM car (its public demo server; BRouter: ' + String(e.message).slice(0, 40) + '), empty roads'; }
+      row.realKm = +b.km.toFixed(2); row.real = Math.round(b.sec / 60); row.src = via + (b.moved ? `, last ${b.moved} m to the street added` : ''); row.planned = r.min; }
     else if (TT.test(r.kind)) { const j = tt.get(r); if (!j) throw new Error('timetable files: the catalog of open feeds was not given (--gtfs-catalog)'); if (j.err) { if (r.kind === 'ferry' && /no open feed|no timetabled boat/.test(j.err)) { (notChecked[r.kind] = notChecked[r.kind] || []).push(row); continue; } throw new Error(j.err); }
       row.real = Math.round(j.min); row.src = j.src; row.planned = r.min + r.wait; }
     else { (notChecked[r.kind] = notChecked[r.kind] || []).push(row); continue; }
