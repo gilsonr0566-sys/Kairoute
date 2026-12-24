@@ -1196,7 +1196,8 @@ function bumpWhy(d, b) {
   try { const city = cityFor(d), s = city && allSites(city).find(x => x.id === b.id); if (!s) return "";
     if (shutOn(d, s)) return "is closed on " + fmtDow(d.date) + " " + fmtDate(d.date);
     const plan = buildPlan(d), need = plan && !plan.error ? fitCostOf(plan, s) : null, t = plan && !plan.error ? timeLeft(plan, d) : null;
-    if (need && t && need.min > t.left) { const up = Math.ceil(need.min / 5) * 5, dn = Math.floor(t.left / 5) * 5, near = up - dn < 5; return "needs about " + dur(near ? need.min : up) + " (the visit and the rides to it and on), and " + ((near ? t.left : dn) > 0 ? "with today's other stops only " + dur(near ? t.left : dn) + " is left" : "today's other stops leave no time") + " before " + fmt(plan.endBy); }
+    // (the day's other stops named only on a day that has some, R-62)
+    if (need && t && need.min > t.left) { const up = Math.ceil(need.min / 5) * 5, dn = Math.floor(t.left / 5) * 5, near = up - dn < 5, others = (plan.items || []).some(x => x.type === "stop" || x.type === "meal"); return "needs about " + dur(near ? need.min : up) + " (the visit and the rides to it and on), and " + ((near ? t.left : dn) > 0 ? (others ? "with today's other stops only " : "only ") + dur(near ? t.left : dn) + " is left" : others ? "today's other stops leave no time" : "no time is left") + " before " + fmt(plan.endBy); }
   } catch (e) {}
   return "";
 }
@@ -1894,15 +1895,16 @@ function planAdded(plan, d) {
 const inclNames = s => (Array.isArray(s && s.includes) ? s.includes : []).map(x => typeof x === "string" ? x : x && x.name).filter(Boolean);
 const inclLine = s => { const n = inclNames(s); return n.length ? `<div class="sub incl">Includes ${esc(E2words(n))}</div>` : ""; };
 const E2words = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
-// "X needs about 1 h 30 min (...), and with today's other stops only 0 min is left before 4:00 pm.", one per sight the
-// day had no room for: said once, as one line naming them all (Nov 22 live walk: a boarding day showed 21 such notes).
-const NOROOM = /^(?:Not planned today: )?(.+?) needs about (.+?) \(the visit and the rides to it and on\), and with today's other stops only (.+?) is left before (.+?)\.$/;
+// "X needs about 1 h 30 min (...), and with today's other stops only 0 min is left before 4:00 pm." (on a day with no other
+// stop: "and only 0 min is left"), one per sight the day had no room for: said once, as one line naming them all (Nov 22
+// live walk: a boarding day showed 21 such notes).
+const NOROOM = /^(?:Not planned today: )?(.+?) needs about (.+?) \(the visit and the rides to it and on\), and (with today's other stops )?only (.+?) is left before (.+?)\.$/;
 function noRoomGroup(say) {
   const hits = say.map(x => [x, NOROOM.exec(x.t)]).filter(([x, m]) => m && x.k !== "act");
-  const zero = m => /^0 min$/.test(m[3]);
-  const fix = (x, m) => zero(m) ? Object.assign({}, x, { t: `Not planned today: ${m[1]} needs about ${m[2]}, and today's other stops leave no time before ${m[4]}.` }) : x;
+  const zero = m => /^0 min$/.test(m[4]);
+  const fix = (x, m) => zero(m) ? Object.assign({}, x, { t: `Not planned today: ${m[1]} needs about ${m[2]}, and ${m[3] ? "today's other stops leave no time" : "no time is left"} before ${m[5]}.` }) : x;
   if (hits.length < 2) return say.map(x => { const m = NOROOM.exec(x.t); return m && x.k !== "act" ? fix(x, m) : x; });
-  const ends = [...new Set(hits.map(([, m]) => m[4]))], at = say.indexOf(hits[0][0]), drop = new Set(hits.map(([x]) => x));
+  const ends = [...new Set(hits.map(([, m]) => m[5]))], at = say.indexOf(hits[0][0]), drop = new Set(hits.map(([x]) => x));
   const line = { k: "info", t: `Not planned today, no room left before ${ends.join(" or ")}: ${E2words(hits.map(([, m]) => `${m[1]} (about ${m[2]})`))}. Choose sights shows what would make room.` };
   return say.filter((x, k) => !drop.has(x) || k === at).map(x => drop.has(x) ? line : x);
 }

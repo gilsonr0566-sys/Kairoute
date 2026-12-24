@@ -101,7 +101,12 @@ const OLD = /\b(Choose|Change) stops\b/;
     const grp = ts => p.evaluate(ts => window.__kairouteNoteGroup ? window.__kairouteNoteGroup(ts) : ts, ts); // no grouping at all: the notes as they come
     const g = await grp([n('A'), 'Other note.', n('B'), n('C')]), one = await grp([n('A')]);
     ok('notes: sights with no room are said in one line', g.length === 2 && /A .*B .*C/.test(g[0]), `notes: ${JSON.stringify(g)}`);
-    ok('notes: never "only 0 min is left"', ![...g, ...one].some(x => /only 0 min/.test(x)), `notes: ${JSON.stringify(one)}`); }
+    ok('notes: never "only 0 min is left"', ![...g, ...one].some(x => /only 0 min/.test(x)), `notes: ${JSON.stringify(one)}`);
+    // ...and the same on a day with no other stop, where the time left is said plainly (R-62, Dec 24)
+    const n2 = x => `Not planned today: ${x} needs about 1 h 30 min (the visit and the rides to it and on), and only 0 min is left before 16:00.`;
+    const g2 = await grp([n2('A'), 'Other note.', n2('B')]), one2 = await grp([n2('A')]);
+    ok('notes: sights with no room on a day with no other stop are said in one line', g2.length === 2 && /A .*B/.test(g2[0]), `notes: ${JSON.stringify(g2)}`);
+    ok('notes: a day with no other stop is never said to have other stops', ![...g2, ...one2].some(x => /only 0 min|other stops/.test(x)) && /no time is left before 16:00/.test(one2[0] || ''), `notes: ${JSON.stringify(one2)}`); }
   // 10. Voices: each guide voice plays its own recording of the stop shown.
   { let found = false;
     for (const D of days) { await go(p, 'guide', D.i); const sel = p.locator('#view select[data-guidepick]').first(); if (!(await sel.count())) continue;

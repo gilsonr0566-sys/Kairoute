@@ -185,7 +185,7 @@ jobs:
       - name: One place is one place, a stop at a place to eat is never a meal or the suggested dinner on another day (R-16, E115, 3 planted engine copies caught)
         if: always()
         run: node tools/beta2/same-place-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A sight left out of a day is said beside the day shown, with that day's numbers (R-62, E128, 8 planted engine copies caught)
+      - name: A sight left out of a day is said beside the day shown, with that day's numbers and only what it has (R-62, E128, E134, 9 planted engine copies caught)
         if: always()
         run: node tools/beta2/said-beside-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 11 planted engine copies caught)
