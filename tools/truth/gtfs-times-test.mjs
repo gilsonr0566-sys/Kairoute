@@ -53,11 +53,19 @@ async function run(modFile) {
     try { F = await M.readFeed(zip, BOX, o.wd, new Date(o.today + 'T00:00:00Z')); const j = M.least(M.network([F]), ride); got = j ? Math.round(j.min * 100) / 100 : null; } catch (e) { got = 'error ' + e.message; }
     const ok = (want == null ? got == null : typeof got === 'number' && Math.abs(got - want) <= 0.05) && (!o.dated || (F && F.dated === o.dated));
     out.push({ name, want, got, ok }); }
+  // A ride whose own kind's timetable here has ended is not timed by another kind of line (Dec 24, Barcelona: a metro
+  // ride "timed" by a train and a bus while the metro file had run out). On the feed above, case 1 rides M1 and M2
+  // (metro) and case 6 the bus.
+  try { const F = await M.readFeed(zip, BOX, 3, new Date('2026-11-24T00:00:00Z')), N = M.network([F]), m = M.least(N, CASES[0][2]), b = M.least(N, CASES[5][2]);
+    for (const [name, kind, types, dated, want] of [['own kind: metro ride on metro lines, file ended', 'metro', m.types, true, false], ['own kind: metro ride timed by a bus only, file ended', 'metro', b.types, true, true],
+      ['own kind: metro ride timed by a bus only, files current', 'metro', b.types, false, false], ['own kind: bus ride on a bus, file ended', 'bus', b.types, true, false]]) {
+      const got = M.ownKindMissing(kind, types, dated); out.push({ name, want: want ? 'not checked' : 'counted', got: got ? 'not checked' : 'counted', ok: got === want }); } }
+  catch (e) { out.push({ name: 'own kind', want: 'read', got: 'error ' + e.message, ok: false }); }
   return out;
 }
 let fail = 0;
 const real = await run(path.join(HERE, 'gtfs-times.mjs'));
-for (const r of real) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.name}: ${r.got == null ? 'no connection' : r.got + ' min'}${r.ok ? '' : ` (by hand: ${r.want == null ? 'no connection' : r.want + ' min'})`}`); if (!r.ok) fail++; }
+for (const r of real) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.name}: ${r.got == null ? 'no connection' : typeof r.got === 'string' ? r.got : r.got + ' min'}${r.ok ? '' : ` (by hand: ${r.want == null ? 'no connection' : r.want + ' min'})`}`); if (!r.ok) fail++; }
 // The catalog: the smallest area that holds both ends comes first; a broken world-wide box and a dead feed are left out.
 { const M = await import(pathToFileURL(path.join(HERE, 'gtfs-times.mjs')).href), cdir = path.join(tmp, 'cat'); fs.mkdirSync(cdir);
   const feed = (id, box, extra) => fs.writeFileSync(path.join(cdir, id + '.json'), JSON.stringify(Object.assign({ mdb_source_id: id, provider: 'P' + id, location: { bounding_box: { minimum_latitude: box[0], minimum_longitude: box[1], maximum_latitude: box[2], maximum_longitude: box[3] } }, urls: { latest: 'https://example.org/' + id + '.zip' } }, extra || {})));
@@ -73,6 +81,7 @@ const PLANTS = [
   ['"every N minutes" lines read as one departure', 'if (!fq) push(t.st, 0, rt); else', 'if (true) push(t.st, 0, rt); else'],
   ['a ferry compared with any ride', 'if (boat && !isBoat(c.route.type)) continue;', ''],
   ['the walk to the stop not counted', 'const walkSec = km => km * 1.3 / WALK_KMH * 3600', 'const walkSec = km => 0'],
+  ['a ride of one kind timed by any line once its timetable has ended', 'return !!(dated && own && !(types || []).some(t => own(t)));', 'return false;'],
 ];
 for (const [name, a, b] of PLANTS) {
   if (!src.includes(a)) { console.log(`FAIL planted "${name}": the text it changes is gone from gtfs-times.mjs`); fail++; continue; }
