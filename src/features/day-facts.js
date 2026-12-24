@@ -70,6 +70,19 @@ function lastAshoreIdx(plan) {
 // said; the screens say to be back by the time instead (on a ship, train or flight day), or that the day ends then.
 function noWayBack(plan, F) { return !!(F && F.leaveBy != null && F.endBy != null && F.leaveBy >= F.endBy); }
 const backWhere = (d, plan) => d.type === "port" ? "the ship" : d.type === "embark" ? "the cruise terminal" : (fixedPointName(d, plan) || "your " + ((typeof MODES !== "undefined" && MODES[d.mode] || {}).label || "ride").toLowerCase());
+// What the free time row says of the way back after it (R-47): every time of it, so the row names the banner's own
+// leave-by whichever place the countdown counts from. With bags collected on the way, that is the time to leave here,
+// to collect them and to leave for the ship, the terminal or the airport, as the plan's own note says them (Dec 24 gate,
+// the sample trip's Athens boarding day: its last stop 33 m from the hotel where the bags wait, so the countdown counted
+// from the hotel, LEAVE BY 11:06 am, while the row said only "Leave here by 10:49 am").
+function freeWayBack(d, plan, F) {
+  const LA = plan && plan.engine2 && plan.engine2.leaveAt, back = `to be back by ${fmt(F.endBy)}`;
+  if (LA && KEngine.fin(LA.bags) && KEngine.fin(LA.out) && LA.out > F.leaveBy) {
+    const to = `leave for ${esc(backWhere(d, plan))} by ${fmt(LA.out)} ${back}.`;
+    return LA.bags > F.leaveBy ? `Leave here by ${fmt(F.leaveBy)}, collect your bags at ${fmt(LA.bags)}, and ${to}` : `Collect your bags at ${fmt(LA.bags)} and ${to}`;
+  }
+  return `Leave here by ${fmt(F.leaveBy)} ${back}.`;
+}
 function dayFacts(d, plan) {
   if (!d || !plan || plan.error) return null;
   const fixed = typeof fixedTitle === "function" && !!fixedTitle(d) && plan.w && plan.w.tail && plan.w.tail.length;
