@@ -38,8 +38,17 @@ const log = s => console.log(s);
 const KNOWN = {
   'odd196-stay day 3': 'hole',
   'odd132-stay day 3': 'hole+order', 'odd114-multicity day 6': 'hole', 'odd082-multicity day 7': 'hole',
-  'odd082-multicity day 6': 'hole+order',
+  'odd174-multicity day 9': 'hole',
 };
+// (Dec 24, E136, the test trips plan each checked sight with its hours for the day's own date, as the app reads them:
+// odd082 day 6 no longer differs. Day 5, a Madrid evening on Monday Mar 29 2027 from 4:15 pm, no longer holds the Royal
+// Palace: by its own website it closes at 6:00 pm that day, 1 h 45 min after the day starts, too little for its 90 min
+// visit and the way there and on (the hours the trip kept were another date's), so day 5 is picked the same whichever
+// day is the traveler's. odd174 day 9 now differs by a hole
+// for time: day 6, a Madrid arrival afternoon on Jan 3 2028, picks the Prado and leaves it out (its hours were checked
+// more than a year before that date, so they are not confirmed and it is planned only 9:00 am-5:00 pm: it would arrive
+// 2 h 50 min too late), and day 9 plans it; with day 9 the traveler's, day 6 is picked without it from the start and
+// takes Plaza de Olavide as one more stop.)
 // (Dec 24, the one open-air rule: odd082 day 6 differs by a hole for time, and by where it eats. Day 5, the stay's
 // arrival evening, gives up the Royal Palace, which it would reach 50 min after it closes, and day 6 plans it; with day 6
 // the traveler's, day 5 is picked without it from the start and takes CaixaForum and Plaza de Olavide, a square now
@@ -144,7 +153,8 @@ const CASE = [['odd202-multicity', 1, 'a long arrival day in Rome taken over: th
   ['odd032-stay', 4, 'a Jerusalem afternoon two days before the day taken over keeps its best sight, whichever lesser one is still free beside it'],
   ['odd032-stay', 3, 'a short Jerusalem afternoon the day before the day taken over keeps its must-see sight, whichever lesser one is still free beside it'],
   ['odd178-multicity', 7, 'a Kyoto arrival morning two days before the day taken over keeps its 9 am sights after a temple open from 6 am']];
-const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')) }));
+// (each kept day planned with the facts it was kept with: tools/beta2/engine.cjs, keptFacts)
+const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: Object.assign(JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')), { keptFacts: true }) }));
 const caseFails = E => run(E, cases(), CASE.map(([n, d]) => [n, d])).out.filter(x => x.kind !== 'alone').map(x => x.say);
 (async () => {
   const E = engine(null), saved = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f.replace(/\.json$/, ''), bucket: JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')) })).filter(t => !ONLY || ONLY.split(',').includes(t.name));

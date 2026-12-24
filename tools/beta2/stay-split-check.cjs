@@ -77,10 +77,13 @@ function readTable(E) {
 // own). Since R-58 the stay's 5:30 to 8:00 am morning in March could see the park in daylight from 6:42 am (before R-58 it
 // was planned there at any hour, in the dark), and the morning still plans nothing ("The day is yours until 8:00 am": it
 // tries a sight of 3 h 10 min), but since R-59 the afternoon built around the cathedral plans the park, so it no longer
-// stands on no day (healed Dec 22). The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
+// stands on no day (healed Dec 22). On the Kusadasi arrival evening (odd077) the Basilica of Saint John was read open
+// till 7 pm, the summer hours its trip was saved with, on a day in November; read for the day's own date (Dec 24, E136),
+// its official winter hours close it at 5:30 pm, before the day is free at 5:32 pm, so the day can't see it (healed).
+// The others were not read one by one: their class is the day itself (its fitting, its open-air places with no hours,
 // sights another day's area keeps), not the stay's split.
 const KNOWN = new Set([
-  '1 odd046-multicity day 6 Hyde Park', '1 odd077-cruise day 1 Basilica of Saint John', '1 odd078-multicity day 6 Harbor Lagoon',
+  '1 odd046-multicity day 6 Hyde Park', '1 odd078-multicity day 6 Harbor Lagoon',
   '1 odd078-multicity day 7 Harbor Lagoon',
   '1 odd093-cruise day 4 Old Lighthouse', '1 odd094-multicity day 5 Cuatro Torres Business Area', '1 odd101-cruise day 3 Western Wall',
 ]);
@@ -152,7 +155,7 @@ function read(E, trips) {
 (async () => {
   const saved = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => { const j = JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')); return { name: f.replace(/\.json$/, ''), bucket: j.bucket || j }; });
   const odd = oddTrips(); if (odd === null) { log('NOT TESTED: the odd trips could not be made'); process.exit(1); }
-  const trips = saved.concat(odd.map((t, k) => ({ name: t.name || 'odd' + k, bucket: t.bucket })), [{ name: 'live-example', bucket: JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')) }]); let bad = 0;
+  const trips = saved.concat(odd.map((t, k) => ({ name: t.name || 'odd' + k, bucket: t.bucket })), [{ name: 'live-example', bucket: Object.assign(JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')), { keptFacts: true }) }]); let bad = 0;
   const t0 = readTable(engine(null)); log(`0 TABLE  made-up stays: ${t0.length ? 'FAIL' : 'ok  '} ${t0.length ? t0.join('; ') : 'the two sights at the door go to one short day; each sight goes to a day that can see it'}`); bad += t0.length;
   const r = read(engine(null), trips);
   log(`stays of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stays} stays, ${r.seen.days} days the app plans, ${r.seen.empty} with time and nothing planned, ${r.seen.short} short days (${r.seen.near} with a sight open then near the door, ${r.seen.way} with two stops or more read for their way)`);

@@ -47,6 +47,7 @@ const places = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'tools
 const log = s => console.log(s);
 const DAY = path.join('engine', '70-day.js'), PLAN = path.join('engine', '95-plan.js');
 // Planted copies: [name, file, [[text in the planner, what it becomes], ...]]. Each must make the check fail.
+const HARNESS = 'tools/beta2/engine.cjs'; // (a plant in the test harness, not the engine)
 const PLANTS = [
   ['no last pass: each reason as counted when its sight came off', DAY, [['for (let pass = 0; pass < 3; pass++) {', 'for (let pass = 0; pass < 0; pass++) {']]],
   ['no take back: a sight that fits the final day stays out', DAY, [['{ back = { x, next, c1 }; break; }', '{ tell(x, sayBeside(win, cur, c1, x.stop, ctx)); continue; }']]],
@@ -57,6 +58,8 @@ const PLANTS = [
   ['a far sight said with its rides only, less than its visit', DAY, [['cur.r.end + Math.max(xr, x.stop.minutes || 0)', 'cur.r.end + xr']]],
   ['a moved sight said with "today" of the day it names', PLAN, [['" (it " + thatDay(qw) + ")"', '" (it " + qw + ")"']]],
   ['the day\'s other stops named of a day with none', DAY, [['const hasOthers = r => !!(r && r.items && r.items.some(x => x.t === "stop" || x.t === "meal"));', 'const hasOthers = r => true;']]],
+  // (Dec 24, E136: the test harness, tools/beta2/engine.cjs, plans a kept day with the facts it was kept with)
+  ['a kept day planned with its hours read again for its date, no longer the day it was kept for', HARNESS, [['if (b.keptFacts || ', 'if (']]],
 ];
 // An engine loaded from a copy of src/ (none: the planner as it is).
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
@@ -66,6 +69,12 @@ function copyWith(file, swaps) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(
   const f = path.join(tmp, 'src', file); let txt = fs.readFileSync(f, 'utf8'), missing = 0;
   for (const [from, to] of swaps) { if (txt.split(from).length !== 2) { missing++; continue; } txt = txt.replace(from, () => to); }
   fs.writeFileSync(f, txt); return { src: path.join(tmp, 'src'), missing }; }
+// The test harness planted in a copy beside it, loading the engine as it is.
+function harnessWith(swaps) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'said-beside-harness-')); copies.push(tmp); let txt = fs.readFileSync(path.join(__dirname, 'engine.cjs'), 'utf8'), missing = 0;
+  for (const [from, to] of swaps) { if (txt.split(from).length !== 2) { missing++; continue; } txt = txt.replace(from, () => to); }
+  const f = path.join(tmp, 'engine.cjs'); fs.writeFileSync(f, txt); fs.copyFileSync(path.join(__dirname, 'place-country.cjs'), path.join(tmp, 'place-country.cjs')); return { harness: f, missing }; }
+function harnessEngine(f) { delete require.cache[f]; const was = process.env.ENGINE_SRC; process.env.ENGINE_SRC = path.join(ROOT, 'src');
+  try { return require(f); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
 // The words, as the planner writes them (a moved sight's reason says "that day's").
 const DUR = '((?:\\d+ h)?\\s*(?:\\d+ min)?)', CLK = '(\\d{1,2}:\\d\\d [ap]m)', WHOSE = "(?:today's|that day's)";
 const RE = { only: new RegExp('(?:with ' + WHOSE + ' other stops )?only ' + DUR + ' is left before ' + CLK), fill: new RegExp('(?:' + WHOSE + ' other stops already fill the time until|no time is left before) ' + CLK),
@@ -144,7 +153,7 @@ const TABLE = [
 ];
 function table(E) { const fails = [], seen = blank(); let rows = 0;
   for (const row of TABLE) { const f = path.join(CASES, row.file); if (!fs.existsSync(f)) { fails.push(`TABLE ${row.file}: the kept trip is missing`); continue; }
-    let r; try { r = plan(E, JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8'))); } catch (e) { fails.push(`TABLE ${row.file}: does not plan`); continue; }
+    let r; try { r = plan(E, Object.assign(JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8')), { keptFacts: true })); } catch (e) { fails.push(`TABLE ${row.file}: does not plan`); continue; }
     const name = 'TABLE ' + row.file.replace(/\.json\.gz$/, ''), i = row.day - 1, p = r.P[i], s0 = Object.assign(blank(), { trips: 1, days: r.P.length }), all = readTrip(E, name, r.b, r.P, s0).filter(x => x.startsWith(`${name} day ${row.day}`)); rows++;
     if (!p || !p.items) { fails.push(`${name} day ${row.day}: no plan`); continue; }
     const rs = reasons(E, r.b, r.P).filter(x => x.i === i), stops = p.items.filter(x => x.t === 'stop'), sights = new Map();
@@ -185,8 +194,8 @@ const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.t
   // 3: each planted copy read on the kept days, the saved trips and the first odd trips.
   const few = list.filter((t, k) => k < saved + Math.min(PN, odd));
   for (const [k, [name, file, swaps]] of PLANTS.entries()) { if (JUST.length && !JUST.includes(k + 1)) continue;
-    const c = copyWith(file, swaps); if (c.missing) { bad++; log(`NOT TESTED planted ${k + 1} (${name}): its text is not in ${file} once (update this check)`); continue; }
-    const P2 = engine(c.src), m = table(P2).fails; let n = m.length, first = m[0];
+    const c = file === HARNESS ? harnessWith(swaps) : copyWith(file, swaps); if (c.missing) { bad++; log(`NOT TESTED planted ${k + 1} (${name}): its text is not in ${file} once (update this check)`); continue; }
+    const P2 = c.harness ? harnessEngine(c.harness) : engine(c.src), m = table(P2).fails; let n = m.length, first = m[0];
     if (!n) { const r = readAll(P2, few).fails; n = r.length; first = r[0]; }
     if (n) log(`planted caught ${k + 1}: ${name}: ${n} failure(s) (${String(first).slice(0, 170)})`); else { bad++; log(`planted MISSED ${k + 1}: ${name}: the check found nothing`); } }
   copies.forEach(d => fs.rmSync(d, { recursive: true, force: true }));
