@@ -31,9 +31,11 @@ const log = s => console.log(s);
 //   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
 //          traveler's, day A is picked without it from the start and takes one more stop
 const KNOWN = {
-  'odd032-stay day 3': 'hole', 'odd044-stay day 2': 'hole', 'odd196-stay day 3': 'hole',
+  'odd032-stay day 3': 'hole', 'odd196-stay day 3': 'hole',
   'odd132-stay day 3': 'hole+order',
 };
+// (Dec 23, E127: odd044 day 2 no longer differs once the traveler's hotel takes its ground height, which changes how
+// that stay's days are planned; why it now matches was not read further.)
 // (Dec 22, R-60, a ride is the same whichever place asks first: odd125 day 2, odd126 day 9 and odd148 day 2 no longer
 // differ. All three were the ride memo: it kept a ride by its two spots only, while the ride also reads the height of both ends (and
 // their notes), so a hotel with no height on a square's spot and the square got each other's ride, whichever asked
