@@ -33,6 +33,11 @@ const isBoat = t => t === 4 || (t >= 1000 && t < 1100) || (t >= 1200 && t < 1300
 // ---- 1. The catalog: which feeds cover a place
 // dir: catalogs/sources/gtfs/schedule of the Mobility Database catalog. extra: [{ provider, bbox: [minLat, minLng,
 // maxLat, maxLng], url }] for official feeds the catalog lacks (tools/truth/gtfs-extra-feeds.json).
+// GTFS route types of each kind of ride (basic types and the extended ones: 100-117 rail, 400-405 metro, 700-716 bus,
+// 900-906 tram, 1000/1200 water).
+export const KIND_TYPES = { metro: t => t === 1 || (t >= 400 && t <= 405), train: t => t === 2 || (t >= 100 && t <= 117), bus: t => t === 3 || (t >= 700 && t <= 716) || t === 11,
+  tram: t => t === 0 || (t >= 900 && t <= 906), ferry: t => t === 4 || t === 1000 || t === 1200 };
+export function ownKindMissing(kind, types, dated) { const own = KIND_TYPES[kind]; return !!(dated && own && !(types || []).some(t => own(t))); }
 export function loadCatalog(dir, extra) {
   const out = [];
   if (dir && fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
@@ -153,10 +158,10 @@ export function least(N, ride) {
       for (const [j, w] of N.foot[c.to]) { const a = c.arr + w + CHANGE_SEC; if (a < S[j]) { S[j] = a; L[j] = lv; P[j] = k; } }
     }
     for (const [b, e] of egr) { if (PA[b] < 0) continue; const total = A[b] + e - LA[b];
-      if (!best || total < best.sec) { const lines = []; let k = PA[b], guard = 0; while (k >= 0 && guard++ < 12) { const c = C[k]; lines.unshift(c.route.name); k = P[C[TE[c.trip]].from]; }
-        best = { sec: total, lines: lines.filter((x, i, a) => x !== a[i - 1]), dep: LA[b] }; } }
+      if (!best || total < best.sec) { const lines = [], types = []; let k = PA[b], guard = 0; while (k >= 0 && guard++ < 12) { const c = C[k]; lines.unshift(c.route.name); types.unshift(c.route.type); k = P[C[TE[c.trip]].from]; }
+        best = { sec: total, lines: lines.filter((x, i, a) => x !== a[i - 1]), types, dep: LA[b] }; } }
   }
-  return best ? { min: best.sec / 60, lines: best.lines.join(' + '), dep: best.dep } : null;
+  return best ? { min: best.sec / 60, lines: best.lines.join(' + '), types: best.types, dep: best.dep } : null;
 }
 
 // ---- 4. The whole thing for a list of rides (grouped by place, so each feed is read once per place and weekday)
@@ -178,6 +183,11 @@ export async function gtfsTimes(rides, { catalog, tmp = fs.mkdtempSync(path.join
     for (const r of g.rides) { const j = least(N, r);
       if (!j) { out.set(r, { err: r.kind === 'ferry' ? 'timetable files: no timetabled boat between these two places' : 'timetable files: no connection between these two places' }); continue; }
       const prov = [...read.values()].map(F => F.feed.provider + (F.dated ? ` (timetable ended ${F.dated})` : '')).join(', ');
+      // A ride of a kind whose own timetable here has run out is not timed by another kind of line (Dec 24: Barcelona's
+      // metro file ended Dec 6 and its last day held 102 legs, so a metro ride on line 3 was "timed" by a train and a bus,
+      // 40 min, and failed the release gate as planned too fast). With a file past its end, the journey must ride at
+      // least one line of the ride's own kind, else the ride is not checked.
+      if (ownKindMissing(r.kind, j.types, [...read.values()].some(F => F.dated))) { out.set(r, { err: `timetable files: a ${r.kind} timetable here has ended, and the least journey found (${j.lines}) rides no ${r.kind} line` }); continue; }
       out.set(r, { min: j.min, lines: j.lines, src: `Operator timetable (GTFS): ${j.lines}; feeds read: ${prov}`, dated: [...read.values()].some(F => F.dated) }); }
   }
   return out;
