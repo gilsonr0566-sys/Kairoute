@@ -111,6 +111,36 @@ no events are held, so no day can be confirmed), Père Lachaise (only the winter
 Of the rest, most are open places that need no hours (squares, villages, harbours, a pond, districts) and seven are not
 sights at all (offices, a stadium, a home: the E82 class).
 
+## Fourth reading, Dec 24 2026, evening
+
+Open places no longer count as sights that need opening hours (the one open-air rule, E132: squares, streets, bridges,
+fountains and city gates, in their own language too), so the test trips plan 173 sights that need hours (181 before).
+Two more sights now have official hours (`tools/places/hours-checked.json`, 198 places):
+
+| Sight | Official hours |
+|---|---|
+| National Library of the Czech Republic (the Clementinum), Prague | the guided tour of its Baroque Library Hall, Meridian Hall and Astronomical Tower, run by Prague City Tourism: January to March 26 every day 10:00-18:00, March 27 to September 9:00-20:00, October to December 9:00-19:00 (tours about 50 min; last tour, holidays and the year not stated) |
+| The Dubai Fountain | an open place whose point is its show: shows Saturday to Thursday at 1:00 and 1:30 pm, Fridays at 2:00 and 2:30 pm, every 30 min from 6:00 to 11:00 pm every day, as The Dubai Mall and Emaar publish (read as the times a 30-minute visit sees a show; it was planned at 10:12 am, E135) |
+
+| What a traveler gets | Third reading | With the open-air rule | Now |
+|---|---|---|---|
+| Sights with opening hours checked on the official website | 121 of 181 | 121 of 173 | **122 of 173** |
+
+The plan ledger shows what they do to the test trips: 22 days on 19 trips. The saved Dubai trip sees the fountain at its
+1:00 pm show (the day starts at 11:05 am, and says why); the library is planned inside its hours and left out of a
+January morning before it opens at 10:00. One odd Dubai day now spends its morning free before lunch and leaves the
+aquarium out: the planner handles a half-hour window poorly, next to fix.
+
+Looked up on Dec 24 and left not confirmed: Wickersham House in Juneau (the state's page says only "open for summer
+season, May through September"), the Knesset (the city's tourism page with tour times shows no date and contradicts
+itself), the Franciscan Monastery, Sponza Palace, the Synagogue and Fort Lovrijenac in Dubrovnik (no hours on the
+tourist board's or the walls society's pages), and the Municipal Market in Chania (reopened on Dec 4 2026 after its
+restoration, no hours published).
+
+Found while checking: the test trips plan with the opening hours saved with each trip, and the odd trips copy a saved
+day's hours onto other dates, so checked official hours often never reach the test plans, while the app reads them
+first (20 stops on 162 test trips planned outside them in the tests). Next fix.
+
 ## Where it goes
 
 The hourly report leads with this score: the headline, then each number with its change since the last report. The

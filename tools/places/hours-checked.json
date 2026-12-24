@@ -3577,5 +3577,38 @@
   "checked": "2026-12-24",
   "kind": "other",
   "holidays_known": true
+ },
+ {
+  "place": "Dubai",
+  "name": "The Dubai Fountain",
+  "aliases": [
+   "Dubai Fountain"
+  ],
+  "lat": 25.195186,
+  "lng": 55.275061,
+  "opening_hours": "Sa-Th 13:00-13:30,18:00-23:00; Fr 14:00-14:30,18:00-23:00",
+  "notes": "Show times on the official pages of The Dubai Mall and of Emaar, which runs the fountain: afternoon shows Saturday to Thursday at 1:00 pm and 1:30 pm, Friday at 2:00 pm and 2:30 pm; evening shows every day every 30 minutes from 6:00 pm to 11:00 pm. Read as the times a visit sees a show: a 30-minute visit inside them sees at least one. Ramadan times and holidays not stated.",
+  "source_url": "https://thedubaimall.com/en/entertain-detail/dubai-fountain",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "other",
+  "wikidata": "Q2384491"
+ },
+ {
+  "place": "Prague",
+  "name": "National Library of the Czech Republic",
+  "aliases": [
+   "Clementinum",
+   "Klementinum"
+  ],
+  "lat": 50.08667,
+  "lng": 14.41583,
+  "opening_hours": "Jan 01-Mar 26 10:00-18:00; Mar 27-Sep 30 09:00-20:00; Oct 01-Dec 31 09:00-19:00",
+  "notes": "The public visit is the guided tour of the Baroque Library Hall, the Meridian Hall and the Astronomical Tower in the Clementinum, run by Prague City Tourism. Its official page: January to March 26 every day 10:00-18:00; March 27 to September every day 09:00-20:00; October to December every day 09:00-19:00 (prague.eu lists the same three). Tours about 50 minutes, limited in capacity. Last tour, public holidays and the year the dates are for not stated.",
+  "source_url": "https://www.praguecitytourism.cz/en/our-services/the-towers-of-prague/visit-our-towers/the-clementinum-astronomical-tower-and-baroque-library-19514",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "library",
+  "wikidata": "Q1967876"
  }
 ]

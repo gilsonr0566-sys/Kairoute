@@ -2247,22 +2247,23 @@ day 1 2027-07-20 land dubai uae | 09:00 to 16:39
   says: Lunch is at 3:10 pm, later than usual, to fit in the sights before it. Leaving out Al Bastakiya would let lunch start by 2:30 pm.
   says: Opening hours not confirmed for Grand Mosque, Al Bastakiya and Emirates Towers on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 1 h 21 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
-day 2 2027-07-21 land dubai uae | 09:00 to 13:05
-  09:00 start: Hotel in central Dubai, UAE
+day 2 2027-07-21 land dubai uae | 09:00 to 15:21
+  11:05 start: Hotel in central Dubai, UAE
   Taxi or car 38 min
-  09:38 stop: Burj Khalifa 30 min (hours not confirmed)
-  walk 4 min
-  10:12 stop: The Dubai Fountain 30 min
+  11:43 stop: Burj Khalifa 30 min (hours not confirmed)
   walk 8 min
-  10:50 stop: Dubai Aquarium and Underwater Zoo 30 min
-  Taxi or car 37 min
-  11:57 meal Lunch: Aden Restaurant for Mandi, Madhbi & Madghod 60 min
-  walk 8 min
-  13:05 end: Hotel in central Dubai, UAE 0 min
+  12:21 stop: Dubai Aquarium and Underwater Zoo 30 min
+  walk 9 min
+  13:00 stop: The Dubai Fountain 30 min
+  Taxi or car 20 min
+  13:50 meal Lunch: Al Fresco Italian 60 min
+  Taxi or car 31 min
+  15:21 end: Hotel in central Dubai, UAE 0 min
   18:30 evening Dinner: Sharda Vegetarian Restaurant 75 min
-  suggested: Iranian Mosque, Bur Dubai; Deira Clocktower; Safa Park; Jumeirah Beach
+  suggested: Iranian Mosque, Bur Dubai
+  says: The Dubai Fountain opens at 1:00 pm, so the day starts at 11:05 am.
   says: Opening hours not confirmed for Burj Khalifa on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 4 h 55 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
+  says: Free time: about 2 h 39 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
 
 ## live-cococay
 day 1 2027-01-13 sea | no plan
@@ -2498,34 +2499,35 @@ day 4 2027-01-14 port nassau bahamas | 10:30 to 12:58 | leave by --:--
   says: Leave for the ship by 1:32 pm.
 
 ## noai-prague
-day 1 2027-05-11 land prague | 09:00 to 17:21
+day 1 2027-05-11 land prague | 09:00 to 17:15
   09:00 start: Hotel in central Prague
-  walk 2 min
-  09:02 stop: National Library of the Czech Republic 40 min (hours not confirmed)
-  walk 5 min
-  09:47 stop: Charles Bridge 30 min
-  walk 13 min
-  10:30 stop: Prague Astronomical Clock 40 min
-  walk 3 min
-  11:13 stop: Church of Our Lady before Týn 30 min
-  walk 4 min
-  11:47 meal Lunch: Test Eatery 2-0 60 min
-  walk 3 min
-  12:50 stop: Old Town 30 min
-  Taxi or car 18 min
-  13:38 stop: Vyšehrad 40 min (hours not confirmed)
+  Taxi or car 19 min
+  09:19 stop: Vyšehrad 40 min (hours not confirmed)
   walk 22 min
-  14:40 stop: Dancing House 40 min
+  10:21 stop: Dancing House 40 min
   Taxi or car 17 min
-  15:37 stop: St. Vitus Cathedral 30 min
+  11:18 stop: St. Vitus Cathedral 30 min
   walk 2 min
-  16:09 stop: Prague Castle 50 min
-  walk 22 min
-  17:21 end: Hotel in central Prague 0 min
+  11:50 stop: Prague Castle 50 min
+  walk 16 min
+  12:56 stop: Charles Bridge 30 min
+  walk 3 min
+  13:29 meal Lunch: Kamenný Most 60 min
+  walk 8 min
+  14:37 stop: Old Town 30 min
+  walk 7 min
+  15:14 stop: Church of Our Lady before Týn 30 min
+  walk 3 min
+  15:47 stop: Prague Astronomical Clock 40 min
+  walk 6 min
+  16:33 stop: National Library of the Czech Republic 40 min
+  walk 2 min
+  17:15 end: Hotel in central Prague 0 min
   18:30 evening Dinner: Test Eatery 2-1 75 min
-  suggested: Powder Tower; House of the Black Our Lady
+  suggested: Powder Tower; Wenceslas Square; House of the Black Our Lady; Lennon Wall
   says: Old Town gets 30 min, the walk to Prague Astronomical Clock, which you picked as a stop of its own (on its own it gets 40 min).
-  says: Opening hours not confirmed for National Library of the Czech Republic and Vyšehrad on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Lunch at Kamenný Most is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Opening hours not confirmed for Vyšehrad on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-05-12 land prague | 09:00 to 12:50
   09:00 start: Hotel in central Prague
   walk 5 min
@@ -2536,7 +2538,7 @@ day 2 2027-05-12 land prague | 09:00 to 12:50
   11:45 meal Lunch: Test Eatery 3-0 60 min
   walk 5 min
   12:50 end: Hotel in central Prague 0 min
-  18:30 evening Dinner: Test Eatery 3-1 75 min
+  18:30 evening Dinner: Test Eatery 2-0 75 min
   suggested: Powder Tower; Wenceslas Square; National Museum in Prague; House of the Black Our Lady
   says: Free time: about 82 min before lunch at 11:45 am. Linger where you are or look around nearby.
 
@@ -2966,11 +2968,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd042-multicity e61f65f904 78ff0ef252 83d742783a a6ace2c216 749137b024 44ad01d4f0
 #odd odd043-hop cc83ec4def
 #odd odd044-stay 6252d8f291 3ce8020abb
-#odd odd045-cruise 540c417747 6c02535803 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
+#odd odd045-cruise 121b299ac3 6c02535803 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
 #odd odd046-multicity 488a2ac4f3 ba4adc5936 ea4219eab7 f6f80628cb c83cfac356 ec57258b0c f2fa0a7ef0 41cc23497f
 #odd odd047-hop 51c18d61fe
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
-#odd odd049-cruise 77dc3b5e0e ca3996b6c2 9883a4f0ca aea165c4cf 18573d238d 250a7906bd ab1dd90635 03668c61d3
+#odd odd049-cruise 77dc3b5e0e ca3996b6c2 9883a4f0ca aea165c4cf 18573d238d 250a7906bd 3e58281fc2 03668c61d3
 #odd odd050-multicity 1f76c429fc fc5710511b ef6cf22c2e 9554d88b00 ab25a98e3f c97f28c6bc
 #odd odd051-hop 51d8efbd9f
 #odd odd052-stay 3974852dd7 8917a97dee de1d908810 744a3e08d8
@@ -3006,9 +3008,9 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd082-multicity 8a0cd72be7 f9046732be ef2176d207 d0fb8e0137 4f74e8439a 3a80e24a00 a3ed177812 feb313fe4d
 #odd odd083-hop 2b02e0f441
 #odd odd084-stay a5d5f3111e 1ae3595b1d ca7441dfd6 57670f7d41
-#odd odd085-cruise 468e52af4a 60845dddee ae222f70a6 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
+#odd odd085-cruise 468e52af4a 9800a028bd ae222f70a6 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
 #odd odd086-multicity 063b7fe434 7ca113c9ec 7f2abfdd02 65ecb9498b d3c7e6fec4 3e29f30b6a
-#odd odd087-hop 84cab2997c
+#odd odd087-hop dbf34a9db2
 #odd odd088-stay 8cf91de450 bb63d38a2d b2dae30826 64ff848ce5 31882c9a2a
 #odd odd089-cruise d547dd0751 f304792c49 df237319b3 53f1b2a252 86f638f450 634505a48b c55a04116c 01917450dc ddb779262c
 #odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 ebd93c560e 8bad92ce25 9080cbf232 7efddd2d48 1c5a6dee0b
@@ -3016,7 +3018,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd092-stay 01545820ed 8141bc55d6
 #odd odd093-cruise 431184e1af bb2d33a930 13d4aaeddb 891132a63a 193bddd51c dd2d67d2a4 caca599aa0 285ed1741b
 #odd odd094-multicity aa828df735 501b66ca03 dcc9b49036 03d1e8c73a 6b69a55aae 69e1062f45 ea88af0b2a
-#odd odd095-hop 9c267b8907
+#odd odd095-hop 8b1892f7f0
 #odd odd096-stay e68980efbb 7e5f3b0453 e64d88dab0
 #odd odd097-cruise 5a5ef450e4 e36197a9b2 1b5763e758 7e2b37a237 838ea55c96 1fbc223df3 f37019ae8c
 #odd odd098-multicity 56648c24d9 2bcde6ed4d ac7f2f5cfd bdcfbddca1 f0eb38141d 8386155283
@@ -3026,7 +3028,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd102-multicity 398cf99cc8 23f355e463 dcdb782fb3 3fe8f1d6ae 3aafeb9df7 6c0fb30a7e
 #odd odd103-hop b7b3e1b7e4
 #odd odd104-stay 57847dbfbf 47a203ad6a 39be919d95
-#odd odd105-cruise 9ee418f743 1343e4b87e f6245c053c f2183d1f0c 72ef832934 3de9ac2009 b65cf382e0 7e76b1a04f 82b0a6a32e 1404c2f797
+#odd odd105-cruise 9ee418f743 1343e4b87e f6245c053c f2183d1f0c 72ef832934 3de9ac2009 b65cf382e0 7e76b1a04f e447317a03 1404c2f797
 #odd odd106-multicity 1a8ca6d4d7 fe9a556c6e e64852c204 57ba4713ce 4aade33aec b1e38a2e01
 #odd odd107-hop b3c524d202
 #odd odd108-stay 082e4b70bd a6179b8237 e2a6bd0da8 6f62aac056
@@ -3037,12 +3039,12 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd113-cruise e30e165642 b032affc29 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
 #odd odd114-multicity dd62128242 21f9612a38 7f7461792d 8fe4e6305d 31618902e7 8edf059c73 4735853f87 55e73ae905 ab6b479868 dfc493dd4d af5c45d185
 #odd odd115-hop b5937765e1
-#odd odd116-stay bb261456ef e6319405b3 2fc535c2c6 269e7c4dec f93dd04a4b
+#odd odd116-stay 1dc472e092 e6319405b3 2fc535c2c6 81e8617f8c f93dd04a4b
 #odd odd117-cruise 6ebc62d8be 22a17b2966 1b5763e758 2c3667138d 918a26bda3 947ef15b47
 #odd odd118-multicity a784aab25a 7cd48626f1 8fcfefd16a 70c988e5cb d3a2a0523b 450cc9ae87
-#odd odd119-hop f0a6fdd3c1
+#odd odd119-hop 3c6f8ef6e1
 #odd odd120-stay 11cdaedb04 845e0bb961 b49f1bc2ee
-#odd odd121-cruise f8c3b2bcac c8bfd22d80 381318332a 4217144cb9 4cabefbced 948fb660c9 01f8479dfb 39ee9d73f7 b09127d74e
+#odd odd121-cruise f8c3b2bcac b26bef8044 381318332a 4217144cb9 4cabefbced 948fb660c9 01f8479dfb 39ee9d73f7 b09127d74e
 #odd odd122-multicity a9961a8c0c 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c c36f9f0b65 3173672ddd 970f09b206
 #odd odd123-hop e5580320c0
 #odd odd124-stay a49b133cf9 63f3ecdcfe f843c97c33
@@ -3056,10 +3058,10 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd132-stay d43580c61c aed7a09a06 ed33cfd426
 #odd odd133-cruise cd561d5395 0bb88aa79c d5bb928aee fa0fe01295 82fed2c454
 #odd odd134-multicity 658481bbbd 8305233179 41a012be93 bad2027fd8 b8f1b3aac4 298db88ac5 c6eb5e12c1 b0b7c4aac5
-#odd odd135-hop e1fb36eef8
+#odd odd135-hop 4aa7778505
 #odd odd136-stay 44c4498f2d ea82bc5557 9713903b18 76a9aff130
 #odd odd137-cruise 24cd83b864 3a724a548e ff785d250d ddb11f0de8 1bd1c0d387 a55cd3a0f6 3a0103c3af
-#odd odd138-multicity b5cfc1458f d68c905e00 d901c34138 756379eb40 98bd605ecd 57d14fef3f 0a585bd336 d2ef6bb647 59f8a86149 33316d93c8 4dfaaaaaf1
+#odd odd138-multicity b5cfc1458f d68c905e00 d901c34138 756379eb40 98bd605ecd 57d14fef3f 0a585bd336 d2ef6bb647 59f8a86149 7205805532 4dfaaaaaf1
 #odd odd139-hop a23375154e
 #odd odd140-stay 020dbfe9a3 f1cbcf5327
 #odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 957398274a 1a00974ff0
@@ -3067,7 +3069,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd143-hop c55fe74d1c
 #odd odd144-stay 2102995a79 4e5e0d86e4
 #odd odd145-cruise 43e1ef654d 15dfb24b85 7b5163c396 70fbc35ce1 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 e708f08222
-#odd odd146-multicity 902b67bb6d 27a7253dcb 1adc63068f 87a5968a92 3e0bcd04fe 4c3c175ea4 a18b0410dd bf88f187ba
+#odd odd146-multicity 902b67bb6d 27a7253dcb 1adc63068f 87a5968a92 35772961cf 4c3c175ea4 a18b0410dd bf88f187ba
 #odd odd147-hop 7bdeb54b41
 #odd odd148-stay 5014e13c25 2f9a50a3e3 7c0f53aa15
 #odd odd149-cruise bf3289172e f2d7f7ec21 64afd8ecea eb0b08b97a a35548d452 d01286feef cfea315ccd 284a510d71
@@ -3134,7 +3136,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd210-multicity e4d4a648a7 c6820b9955 cb874787e8 562d8c807d ed8993a2e8 4199647ed8 9a764a19ec 780289ef3f
 #odd odd211-hop 77fb4cfee1
 #odd odd212-stay cd435f399b ef73199d04 c8b1e0d08d
-#odd odd213-cruise c454152626 187b2e0e74 f268c88a86 8492edf0d5 c1cc06f443 ca69775053
+#odd odd213-cruise c454152626 187b2e0e74 f268c88a86 8492edf0d5 c1cc06f443 576125505d
 #odd odd214-multicity a9676327a8 1e8da83058 13398ed5e1 b74dda7444 a8b932182a aa47eacb19 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f ee45a0e327 bd07bc1c6e
 #odd odd215-hop 101c42cb96
 #odd odd216-stay 10141a6e10 de96903622 b41067959e 7803729150
@@ -3158,7 +3160,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd234-multicity 7b0dedda9f 9e1b52e92d 4bb6d07aed f39dfbeddc
 #odd odd235-hop 420378d7c5
 #odd odd236-stay 7cb0cd39f4 5e91ec4483 3d519c23d4 2cac70682b
-#odd odd237-cruise 261e5cfa81 8e21c5b1af f4b84ac001 8c77159bdb 6854ee6601 40de7d90c4 e199658142
+#odd odd237-cruise e397ad4159 8e21c5b1af f4b84ac001 8c77159bdb 6854ee6601 40de7d90c4 e199658142
 #odd odd238-multicity 0aed258254 1a37aeb836 068d2778f0 86b223478e 9654b8198e
 #odd odd239-hop 907cea1ea9
 #odd odd240-stay 4e03e11553 9396ef088b 8d14e24282 4844eaaf79
@@ -3167,7 +3169,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd243-hop 7492491a51
 #odd odd244-stay ed75c2c985 54f93f3d94 8520b64278 2d8badb47b
 #odd odd245-cruise 1f4fc080d1 93015dcf74 36402d2365 4217144cb9 967ffab2ed e7269e64a0 b5ce1eb5db
-#odd odd246-multicity f21e2fa2e1 f97cc014f6 a7bcbbf04a 5d5848118d 474a0efb85 3e75de6d3f facb046b76 dc896df46c 8b4580ddad e5811b6c51
+#odd odd246-multicity f21e2fa2e1 f97cc014f6 8c24f8c64c 5d5848118d 474a0efb85 3e75de6d3f facb046b76 dc896df46c 8b4580ddad e5811b6c51
 #odd odd247-hop 02cfee6300
 #odd odd248-stay 3ac4a99df7 3a6276ee0d 5ecf66ca7f c4ad7c574e 02c73cdeff
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 8e8c48647d 2e9a233cb1
@@ -3196,7 +3198,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd272-stay 70f01ddce4 5111de1bd3
 #odd odd273-cruise dd1d870626 d2c965f4d1 d48992b057 af4a3bf08a ca99c0bb2f 9cebe78531
 #odd odd274-multicity de30c7bf81 9531798215 6772eb6f6c a3554947ba 7b9fcf4b2b 0633746e5c 9fcb5f1c69 a3c6085301 9b2220f573
-#odd odd275-hop d25a6b43df
+#odd odd275-hop 693cfea6ee
 #odd odd276-stay 6c16b9f338 f5c76fcfc5 d17e96d4f6
 #odd odd277-cruise 3e76780008 f7fb35221b 2f3d53ba32 41e8fc4e48 918a26bda3 b493b40355 bae7e4b994 519f59d471 e8cd19027e
 #odd odd278-multicity 5fb59895cd 1abd352672 b24eb6d82d 3ed6b70ec0 6a4a8bbfa5 14182c5d2c a9b99919e1
@@ -3221,4 +3223,4 @@ day 22 2027-07-20 departure madrid | 09:00 to 13:00 | leave by --:--
 #odd odd297-cruise f9e582dd7e d707003dfa 9c06280731 e4c7885e93 48e4e1cbb3 a7957a7c9f d8883c3e6f 57d0b3e604 14cfd8abdb
 #odd odd298-multicity b43b2fc4fa d908be611b 5949a080ac bcdbe19cce fff8607ec9 28b15dabc1 65e2f10db6 673198b96d
 #odd odd299-hop 8fdf4a3fac
-#odd odd300-stay d286579dbf aba719a999 b6f7d13851 aa0c271d85 45ac869fff
+#odd odd300-stay d286579dbf 074e6a762a b6f7d13851 5f2c1400e5 45ac869fff

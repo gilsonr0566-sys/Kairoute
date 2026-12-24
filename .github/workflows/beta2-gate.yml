@@ -116,7 +116,7 @@ jobs:
         run: node tools/truth/lock-check.cjs tools/beta2/snapshots 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips (14 planted bugs caught; R-14, E113, E132)
+      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips, and an open place with its own official hours planned inside them (15 planted bugs caught; R-14, E113, E132, E135)
         if: always()
         run: node tools/beta2/any-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
