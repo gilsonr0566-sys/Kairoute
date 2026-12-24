@@ -1,0 +1,973 @@
+{
+ "size": "phone",
+ "device": "Galaxy S24 Ultra (412 x 915)",
+ "url": "https://gilsonr0566-sys.github.io/Kairoute-Beta2/",
+ "started": "2026-12-24T15:46:23.475Z",
+ "steps": [
+  {
+   "step": "screen",
+   "name": "open",
+   "pic": "00-open.jpg",
+   "cls": 0.004,
+   "y": 0,
+   "h": 1485,
+   "head": "kairouteBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "open",
+   "label": "coach Next",
+   "firstMs": 23,
+   "settleMs": 23,
+   "eventMs": 40,
+   "moved": 12,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "open",
+   "label": "coach Next",
+   "firstMs": 22,
+   "settleMs": 22,
+   "eventMs": 40,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "open",
+   "label": "coach Next",
+   "firstMs": 15,
+   "settleMs": 15,
+   "eventMs": 40,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "open",
+   "label": "coach Next",
+   "firstMs": 17,
+   "settleMs": 17,
+   "eventMs": 40,
+   "moved": null,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "home",
+   "pic": "01-home.jpg",
+   "cls": 0.004,
+   "y": 0,
+   "h": 1485,
+   "head": "kairouteBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "home",
+   "height": 1485,
+   "reached": 570
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "home",
+   "label": "Open the example trip",
+   "firstMs": 2298,
+   "settleMs": 2298,
+   "eventMs": 2344,
+   "moved": null,
+   "selfScroll": 0,
+   "cls": 0.109
+  },
+  {
+   "step": "screen",
+   "name": "trip",
+   "pic": "02-trip.jpg",
+   "cls": 0.109,
+   "y": 0,
+   "h": 5241,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "trip",
+   "height": 5241,
+   "reached": 4326
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "trip",
+   "label": "day 0 (arrival Athens)",
+   "firstMs": 830,
+   "settleMs": 2574,
+   "eventMs": 880,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day0-arrival",
+   "pic": "03-day0-arrival.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 3608,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "day0-arrival",
+   "height": 3608,
+   "reached": 2693
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day0-arrival",
+   "label": "day 1 (land Athens)",
+   "firstMs": 87,
+   "settleMs": 733,
+   "eventMs": 144,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day1-land",
+   "pic": "04-day1-land.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 3610,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "day1-land",
+   "height": 3610,
+   "reached": 2695
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day1-land",
+   "label": "day 4 (embark Athens)",
+   "firstMs": 690,
+   "settleMs": 4120,
+   "eventMs": 752,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day4-embark",
+   "pic": "05-day4-embark.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 3917,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "day4-embark",
+   "height": 3917,
+   "reached": 3002
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day4-embark",
+   "label": "day 5 (port Heraklion)",
+   "firstMs": 111,
+   "settleMs": 2707,
+   "eventMs": 152,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day5-port",
+   "pic": "06-day5-port.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 4125,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "day5-port",
+   "height": 4125,
+   "reached": 3210
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day5-port",
+   "label": "day 10 (sea At sea)",
+   "firstMs": 56,
+   "settleMs": 378,
+   "eventMs": 96,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day10-sea",
+   "pic": "07-day10-sea.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 1288,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "day10-sea",
+   "height": 1288,
+   "reached": 374
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day10-sea",
+   "label": "day 18 (departure Barcelona)",
+   "firstMs": 124,
+   "settleMs": 1674,
+   "eventMs": 176,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day18-departure",
+   "pic": "08-day18-departure.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 4191,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "day18-departure",
+   "height": 4191,
+   "reached": 3276
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day18-departure",
+   "label": "day 1",
+   "firstMs": 136,
+   "settleMs": 2314,
+   "eventMs": 208,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day1-before-choose",
+   "pic": "09-day1-before-choose.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 3610,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "day1-before-choose",
+   "label": "Choose sights",
+   "firstMs": 87,
+   "settleMs": 8000,
+   "eventMs": 128,
+   "moved": null,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "choose-sights-day1",
+   "pic": "10-choose-sights-day1.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 5198,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "choose-sights-day1",
+   "height": 5198,
+   "reached": 4284
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "filter Must-sees",
+   "firstMs": 29,
+   "settleMs": 29,
+   "eventMs": 40,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "filter Famous",
+   "firstMs": 36,
+   "settleMs": 36,
+   "eventMs": 48,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "filter Local favorites",
+   "firstMs": 27,
+   "settleMs": 27,
+   "eventMs": 40,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "filter All",
+   "firstMs": 41,
+   "settleMs": 41,
+   "eventMs": 56,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "untick plaka ()",
+   "firstMs": 8,
+   "settleMs": 8,
+   "eventMs": 32,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "tick back plaka",
+   "firstMs": 18,
+   "settleMs": 18,
+   "eventMs": 40,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "label": "tick roman-agora ()",
+   "firstMs": 14,
+   "settleMs": 14,
+   "eventMs": 40,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "choose-sights-day1-after",
+   "pic": "11-choose-sights-day1-after.jpg",
+   "cls": 0.002,
+   "y": 1231,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "choose-sights-day1-after",
+   "label": "\"Needs ...\" (ways to fit it in)",
+   "firstMs": 33,
+   "settleMs": 3532,
+   "eventMs": 48,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "fit-box-day1",
+   "pic": "12-fit-box-day1.jpg",
+   "cls": 0,
+   "y": 3468,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "after-close-fit-box-day1",
+   "pic": "13-after-close-fit-box-day1.jpg",
+   "cls": 0,
+   "y": 3468,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "day1-after-choose",
+   "pic": "14-day1-after-choose.jpg",
+   "cls": 0,
+   "y": 4284,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "stop-open-day1",
+   "pic": "15-stop-open-day1.jpg",
+   "cls": 0.001,
+   "y": 0,
+   "h": 5198,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "stop-open-day1",
+   "label": "day 5",
+   "firstMs": null,
+   "settleMs": 0,
+   "eventMs": 32,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "day5-before-choose",
+   "pic": "16-day5-before-choose.jpg",
+   "cls": 0.001,
+   "y": 4038,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "choose-sights-day5",
+   "pic": "17-choose-sights-day5.jpg",
+   "cls": 0.001,
+   "y": 4038,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "choose-sights-day5",
+   "height": 5198,
+   "reached": 4284
+  },
+  {
+   "step": "screen",
+   "name": "choose-sights-day5-after",
+   "pic": "18-choose-sights-day5-after.jpg",
+   "cls": 0.002,
+   "y": 1357,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "fit-box-day5",
+   "pic": "19-fit-box-day5.jpg",
+   "cls": 0.002,
+   "y": 3524,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "after-close-fit-box-day5",
+   "pic": "20-after-close-fit-box-day5.jpg",
+   "cls": 0.002,
+   "y": 3614,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "day5-after-choose",
+   "pic": "21-day5-after-choose.jpg",
+   "cls": 0.002,
+   "y": 4284,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "stop-open-day5",
+   "pic": "22-stop-open-day5.jpg",
+   "cls": 0.002,
+   "y": 0,
+   "h": 5198,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "guide",
+   "pic": "23-guide.jpg",
+   "cls": 0.003,
+   "y": 4075,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "guide",
+   "height": 5198,
+   "reached": 4284
+  },
+  {
+   "step": "screen",
+   "name": "journal",
+   "pic": "24-journal.jpg",
+   "cls": 0.004,
+   "y": 4095,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "journal",
+   "height": 5198,
+   "reached": 4284
+  },
+  {
+   "step": "screen",
+   "name": "settings",
+   "pic": "25-settings.jpg",
+   "cls": 0.005,
+   "y": 4097,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "settings",
+   "height": 5198,
+   "reached": 4284
+  },
+  {
+   "step": "screen",
+   "name": "trip-again",
+   "pic": "26-trip-again.jpg",
+   "cls": 0.006,
+   "y": 4059,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "trip-again",
+   "label": "day 5",
+   "firstMs": null,
+   "settleMs": 0,
+   "eventMs": 32,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "before-back",
+   "pic": "27-before-back.jpg",
+   "cls": 0,
+   "y": 784,
+   "h": 5199,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "after-phone-back",
+   "pic": "28-after-phone-back.jpg",
+   "cls": 0.001,
+   "y": 0,
+   "h": 3610,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "reopened",
+   "pic": "29-reopened.jpg",
+   "cls": 0.009,
+   "y": 0,
+   "h": 1485,
+   "head": "kairouteBeta 2"
+  },
+  {
+   "step": "screen",
+   "name": "offline-open",
+   "pic": "30-offline-open.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 1485,
+   "head": "kairouteBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "offline-open",
+   "label": "Continue trip",
+   "firstMs": 508,
+   "settleMs": 2130,
+   "eventMs": 544,
+   "moved": null,
+   "selfScroll": 0,
+   "cls": 0.109
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "offline-open",
+   "label": "offline day 5",
+   "firstMs": 82,
+   "settleMs": 1053,
+   "eventMs": 120,
+   "moved": 0,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "offline-day",
+   "pic": "31-offline-day.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 4125,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "scroll",
+   "where": "offline-day",
+   "height": 4125,
+   "reached": 3210
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "offline-day",
+   "label": "offline Choose sights",
+   "firstMs": 47,
+   "settleMs": 278,
+   "eventMs": 64,
+   "moved": null,
+   "selfScroll": 0,
+   "cls": 0
+  },
+  {
+   "step": "screen",
+   "name": "offline-choose",
+   "pic": "32-offline-choose.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 3250,
+   "head": "kairoute\nBeta 2"
+  },
+  {
+   "step": "tap",
+   "size": "phone",
+   "where": "offline-choose",
+   "label": "offline Guide",
+   "firstMs": 38,
+   "settleMs": 47,
+   "eventMs": 56,
+   "moved": 0,
+   "selfScroll": -2335,
+   "cls": 0.001
+  },
+  {
+   "step": "screen",
+   "name": "offline-guide",
+   "pic": "33-offline-guide.jpg",
+   "cls": 0,
+   "y": 0,
+   "h": 5683,
+   "head": "kairoute\nBeta 2"
+  }
+ ],
+ "fails": [
+  {
+   "size": "phone",
+   "where": "home",
+   "kind": "SLOW",
+   "what": "tapped \"Open the example trip\": 2344 ms before anything showed (limit 500)"
+  },
+  {
+   "size": "phone",
+   "where": "trip",
+   "kind": "SHIFT",
+   "what": "layout shift 0.11 while this screen opened and was used (limit 0.1)",
+   "src": [
+    "main \"THU JUL 15 · BARCELONA · ARRIVING Barcel\" 0->100"
+   ]
+  },
+  {
+   "size": "phone",
+   "where": "trip",
+   "kind": "SLOW",
+   "what": "tapped \"day 0 (arrival Athens)\": 880 ms before anything showed (limit 500)"
+  },
+  {
+   "size": "phone",
+   "where": "trip",
+   "kind": "SLOW",
+   "what": "tapped \"day 0 (arrival Athens)\": the screen kept changing for 2574 ms (limit 2500)"
+  },
+  {
+   "size": "phone",
+   "where": "day1-land",
+   "kind": "SLOW",
+   "what": "tapped \"day 4 (embark Athens)\": 752 ms before anything showed (limit 500)"
+  },
+  {
+   "size": "phone",
+   "where": "day1-land",
+   "kind": "SLOW",
+   "what": "tapped \"day 4 (embark Athens)\": the screen kept changing for 4120 ms (limit 2500)"
+  },
+  {
+   "size": "phone",
+   "where": "day4-embark",
+   "kind": "SLOW",
+   "what": "tapped \"day 5 (port Heraklion)\": the screen kept changing for 2707 ms (limit 2500)"
+  },
+  {
+   "size": "phone",
+   "where": "day1-before-choose",
+   "kind": "DRIFT",
+   "what": "tapped \"Choose sights\": the screen was still changing 8 s later"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day1",
+   "kind": "COVERED",
+   "what": "\"untick roman-agora\" is covered by #cardSheet where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day1-after",
+   "kind": "SLOW",
+   "what": "tapped \"\"Needs ...\" (ways to fit it in)\": the screen kept changing for 3532 ms (limit 2500)"
+  },
+  {
+   "size": "phone",
+   "where": "fit-box-day1",
+   "kind": "COVERED",
+   "what": "\"close the box\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "after-close-fit-box-day1",
+   "kind": "STUCK",
+   "what": "the \"ways to fit it in\" box could not be closed"
+  },
+  {
+   "size": "phone",
+   "where": "after-close-fit-box-day1",
+   "kind": "COVERED",
+   "what": "\"Back to my day plan\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "day1-after-choose",
+   "kind": "COVERED",
+   "what": "\"open stop Must-sees\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "stop-open-day1",
+   "kind": "DEAD",
+   "what": "tapped \"day 5\" and nothing on the screen changed"
+  },
+  {
+   "size": "phone",
+   "where": "stop-open-day1",
+   "kind": "COVERED",
+   "what": "\"Day plan tab\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"filter Must-sees\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"filter Famous\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"filter Local favorites\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"filter All\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"untick plaka ()\" is covered by div.row where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"tick back plaka\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"tick roman-agora ()\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5",
+   "kind": "COVERED",
+   "what": "\"untick roman-agora\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "choose-sights-day5-after",
+   "kind": "COVERED",
+   "what": "\"\"Needs ...\" (ways to fit it in)\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "fit-box-day5",
+   "kind": "COVERED",
+   "what": "\"close the box\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "after-close-fit-box-day5",
+   "kind": "STUCK",
+   "what": "the \"ways to fit it in\" box could not be closed"
+  },
+  {
+   "size": "phone",
+   "where": "after-close-fit-box-day5",
+   "kind": "COVERED",
+   "what": "\"Back to my day plan\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "day5-after-choose",
+   "kind": "COVERED",
+   "what": "\"open stop Must-sees\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "stop-open-day5",
+   "kind": "COVERED",
+   "what": "\"Guide tab\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "guide",
+   "kind": "COVERED",
+   "what": "\"Journal tab\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "journal",
+   "kind": "COVERED",
+   "what": "\"Settings tab\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "settings",
+   "kind": "COVERED",
+   "what": "\"Trip tab\" is covered by div.fitbox where a finger would tap it, even in the middle of the screen"
+  },
+  {
+   "size": "phone",
+   "where": "trip-again",
+   "kind": "DEAD",
+   "what": "tapped \"day 5\" and nothing on the screen changed"
+  },
+  {
+   "size": "phone",
+   "where": "offline-open",
+   "kind": "SLOW",
+   "what": "tapped \"Continue trip\": 544 ms before anything showed (limit 500)"
+  }
+ ],
+ "notes": [
+  "[choose-sights-day1] 28 sights listed, 6 ticked",
+  "[choose-sights-day1] not on screen to tap: tick monastiraki (More nearby (6))",
+  "[choose-sights-day1] not on screen to tap: untick monastiraki",
+  "[day5-before-choose] not on screen to tap: Choose sights",
+  "[choose-sights-day5] 28 sights listed, 6 ticked",
+  "[choose-sights-day5] not on screen to tap: tick monastiraki (More nearby (6))",
+  "[choose-sights-day5] not on screen to tap: untick monastiraki",
+  "[guide] no play button visible",
+  "[tour] no Start the tour button on the Guide screen"
+ ],
+ "errors": [],
+ "refused": {
+  "/islands": 155,
+  "/landing": 99,
+  "/roadway": 40,
+  "/ratings": 5,
+  "/grating": 9,
+  "/events": 8
+ },
+ "passed": {
+  "/sources": 66,
+  "/route": 113,
+  "/transit": 179,
+  "/places": 5,
+  "/voyage": 16,
+  "/x/near": 28,
+  "/departures": 1,
+  "/bookcheck": 1,
+  "/facts": 2
+ },
+ "screens": 34,
+ "version": "57e75f7a-1798120405",
+ "days": 22,
+ "finished": "2026-12-24T16:00:49.294Z",
+ "video": "phone-walk.webm"
+}
