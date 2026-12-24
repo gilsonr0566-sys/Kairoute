@@ -700,6 +700,11 @@
         if (k > 0 && st && st.t === "start" && plan.items.slice(1, k).every(x => x.t === "ride") && plan.items[k].wait > 20) {
           const w = plan.items[k].wait; st.at += w; plan.items[k].wait = 0; plan.lateStart = w;
           explain.push(String(plan.items[k].name).split(",")[0] + " " + E.opensSaid(siteDay(plan.items[k].id), plan.items[k].at) + ", so the day starts at " + E.clock(st.at) + (d.type === "port" ? ": leave the ship then" : "") + "."); } }
+      // ...and when stops come before that door, they end as it opens (R-52, E.slideDay): the day starts later all the
+      // same, and says so the same way.
+      if (fit.r.slid && !plan.lateStart) { const st = plan.items[0], door = plan.items.find(x => x.t === "stop" && String(x.id) === String(fit.r.slid.id));
+        if (st && st.t === "start" && door) { plan.lateStart = fit.r.slid.by;
+          explain.push(String(door.name).split(",")[0] + " " + E.opensSaid(siteDay(door.id), door.at) + ", so the day starts at " + E.clock(st.at) + (d.type === "port" ? ": leave the ship then" : "") + "."); } }
       // ONE leave-by time on a leaving or boarding day, read off the plan itself (Nov 20 tester: a leaving day showed
       // 8:15 on the badge, 8:29 in the note and 8:44 on the timeline). out: the ride to the station, airport or ship starts;
       // bags: the bags are collected (when that's a stop of its own); last: the last stop or meal is left.

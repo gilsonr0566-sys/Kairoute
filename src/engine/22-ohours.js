@@ -44,6 +44,30 @@
   const NATURE = /\b(national park|nature|parks?|parque|parc|parco|gardens?|jardin|jard\u00edn|giardino|botanic(al)?|beach(es)?|playa|plage|spiaggia|viewpoint|lookout|mirador|miradouro|belvedere|hills?|mount|mountain|peak|summit|cliffs?|cape|gorge|canyon|waterfalls?|falls|lakes?|lagoon|forest|woods|dunes?|volcano|crater|glacier|valley)\b/i;
   const NOT_NATURE = /square|plaza|piazza|street|old town|old city|altstadt|innere stadt|innenstadt|centro storico|casco antiguo|vieille ville|quarter|district|neighbo|promenade|waterfront|harbou?r|bridge|fountain|monument|statue|avenue|boulevard|market|\bzoo|aquarium|water ?park|theme park|amusement|stadi(um|on)|arena/i;
   E.isNature = s => { if (!s || !E.has(s, "open-air")) return false; const t = (s.category || "") + " " + (s.name || ""); return NATURE.test(t) && !NOT_NATURE.test(t); };
+  // Open air (R-14): a place whose kind or name says an open place, and nothing in it says a door. Its opening hours are
+  // never asked: a square is never "hours not confirmed, check before you go", nor kept to the hours assumed for a place
+  // with a door. ONE rule, read by the app (its tags and hours, live.js) and by the planner. A lighthouse is not a house
+  // (E113). A square is often named in its own language, and a village is a village by its kind (E132, Dec 24 2026: a
+  // square named in Portuguese, a port, a bayfront and two villages were told to check their opening hours).
+  const SQUARES = "square|plaza|piazza|platz|\\bpla[\u00e7c]a\\b|\\bpra[\u00e7c]a\\b|\\bpraza\\b|plein|n[\u00e1a]m[\u011be]st[\u00edi]|n[\u00e1a]mestie|\\brynek\\b|\\btrg\\b|meydan[\u0131i]";
+  // ...and so are its streets, bridges, fountains and city gates (Dec 24 2026: a street, a bridge, a fountain and a city
+  // gate, each named in its own language, were asked for their opening hours).
+  const ABROAD = "\\bv[i\u00ed]a\\b|\\bcalle\\b|\\bcarrer\\b|\\brua\\b|\\bstrada\\b|stra(\u00df|ss)e\\b|gasse\\b|\\bulica\\b|\\bcaddesi\\b|\\bsoka[k\u011f]|\\bramblas?\\b|\\bpaseo\\b|\\bpasseig\\b|\\bavenida\\b|\\bavinguda\\b|\\blungomare\\b|\\bcorso\\b|\\bpont\\b|\\bponte\\b|\\bpuente\\b|\\bmost\\b|k\u00f6pr\u00fcs\u00fc|br\u00fccke\\b|\\bfontana\\b|\\bfuente\\b|\\bfontaine\\b|brunnen\\b|\\b(?:porta|puerta|porte)\\b";
+  // Public spaces: open at any hour, by their name alone.
+  const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|street|promenade|old town|quarter|district|neighbo|harbou?r|waterfront|(?:bay|sea|river|lake)front|\\bport of\\b|bridge|canal|market street|boulevard|avenue|fountain", "i");
+  // Open places that can have gates and hours of their own (a park, a garden, a hill, a beach, a walk, a viewpoint, a
+  // monument): open air when a guide lists them with their kind, never by a name alone.
+  const OPEN_RE = new RegExp(PUBLIC_RE.source + "|park|garden|hill|beach|viewpoint|walk|monument|statue", "i");
+  // A door is a door in any language: a museum, a church or a palace named in its own, and a cemetery or a building on a
+  // street of its name (Dec 24 2026: with the squares and streets above read in every language, a church named for its square
+  // must never read as the square, nor a cemetery named for its street as the street).
+  const DOORS_ABROAD = "museo|mus\u00e9e|museu|muzeum|m\u00fazeum|m\u00fczesi|kirche|kirkja|kyrka|kirke|\\bkerk\\b|igreja|iglesia|\u00e9glise|chiesa|duomo|cattedrale|catedral|cath\u00e9drale|kostel|ko\u015bci\u00f3\u0142|crkva|\\bcamii?\\b|palazzo|palacio|palais|palau|pal\u00e1cio|\\bpa\u00e7o|schloss|castillo|kasteel|torre|\\bturm\\b|bas\u00edlica|basilique|convento|kloster|kl\u00e1\u0161ter|teatro|th\u00e9\u00e2tre|biblioteca|biblioth\u00e8que|galleria|galer\u00eda|galerie|sinagoga|synagoge|mezquita|mesquita|moschea|saray|friedhof|cimeti\u00e8re|cimitero|cementerio|cemit\u00e9rio|h\u0159bitov|cmentarz|groblje|mezarl";
+  const DOOR_RE = new RegExp("museum|gallery|palace|castle|castel|chateau|ch\u00e2teau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb|cemetery|graveyard|building|dormitor|" + DOORS_ABROAD, "i");
+  const doorIn = t => DOOR_RE.test(t.replace(/lighthouses?/gi, " "));
+  E.isOpenAir = s => { if (!s) return false; const t = (s.category || "") + " " + (s.name || ""); return !doorIn(t) && (OPEN_RE.test(t) || /^\s*(village|town|hamlet)\s*$/i.test(String(s.category || ""))); };
+  // A sight known by its name alone (one the places file adds to a short guide: its kind isn't known) is open air only
+  // when the name can only be a public space: a hill can be inside a ticketed park, a park can have gates and hours.
+  E.isPublicSpace = s => { if (!s) return false; const t = String(s.name || ""); return !doorIn(t) && PUBLIC_RE.test(t); };
   // Sunrise and sunset for the place on a date, on its own clock (offset: minutes ahead of UTC that day); null when its
   // clock is not known, or the sun neither rises nor sets that day (nothing is assumed then).
   E.daylight = (s, iso, offset) => { const x = s && E.fin(s.lat) && E.fin(s.lng) ? E.sunAt(s.lat, s.lng, iso, offset) : null; return x && E.fin(x.rise) && E.fin(x.set) && x.set > x.rise ? { rise: x.rise, set: x.set } : null; };
@@ -73,8 +97,13 @@
   // Does a month-day selector ("Apr-Oct", "Apr 01-Oct 31", "Dec 25", "Jun 21-Sep 02", "easter", "2027 May 01") cover the date?
   function mdHit(sel, iso) {
     const p = ymd(iso), md = (mo, d) => mo * 100 + d, today = md(p.m, p.d);
+    // A day named with no month ("Dec 24,25,31", "Dec 24-26,31", "2027 Dec 24,25") is in the month (and year) named
+    // last before it.
+    let mon = null, yr = null;
     return sel.split(",").some(part => {
       part = part.trim(); if (!part) return false;
+      if (/^\d{1,2}(?:\s*-\s*\d{1,2})?$/.test(part)) { if (!mon) throw new Error("day " + part); part = (yr ? yr + " " : "") + mon + " " + part.replace(/\s*-\s*/, "-"); }
+      else { const ms = part.match(new RegExp(MO, "g")), ys = part.match(/\b\d{4}\b/g); if (ms) mon = ms[ms.length - 1]; yr = ys ? ys[ys.length - 1] : null; }
       // "2027 Jan 11-2027 Feb 17": a range with years is read as whole dates.
       let m = /^(\d{4})\s+(\S+(?:\s+\d{1,2})?)\s*-\s*(?:(\d{4})\s+)?(\S+(?:\s+\d{1,2})?)$/.exec(part);
       if (m && new RegExp("^" + MO).test(m[2]) && new RegExp("^" + MO).test(m[4])) { const one = (y, s, end) => { const x = new RegExp("^(" + MO + ")(?:\\s+(\\d{1,2}))?$").exec(s.trim()); if (!x) throw new Error("month " + s);
@@ -94,7 +123,8 @@
   // Does a weekday selector ("Mo-Fr", "Sa,Su", "Su[-1]", "Tu[1,3]", "PH", "SH") cover the date? flags: { ph, sh }.
   function wdHit(sel, iso, fl) {
     const dow = dowOf(iso), p = ymd(iso), lastDay = new Date(Date.UTC(p.y, p.m, 0)).getUTCDate();
-    return sel.split(",").some(part => {
+    // (a comma inside brackets lists weeks of the month, "Tu[1,3]": not another weekday)
+    return sel.split(/,(?![^\[]*\])/).some(part => {
       part = part.trim(); if (part === "PH") return !!fl.ph; if (part === "SH") return !!fl.sh;
       let m = new RegExp("^(" + WD + ")\\[([-\\d,\\s]+)\\]$").exec(part);
       if (m) { if (DAYS.indexOf(m[1]) !== dow) return false; return m[2].split(",").some(k => { k = +k; return k > 0 ? Math.ceil(p.d / 7) === k : Math.ceil((lastDay - p.d + 1) / 7) === -k; }); }
@@ -112,11 +142,15 @@
     let m = new RegExp("^(\\d{4}(?:-\\d{4})?(?:\\s*,\\s*\\d{4}(?:-\\d{4})?)*)(?:\\s*:\\s*|\\s+(?=" + WD + "|PH|SH|\\d\\d:|off|closed|open))").exec(r); if (m) { out.years = m[1]; r = r.slice(m[0].length); }
     // Month-day part: everything up to the weekday or time part, ending at an optional ":".
     const DN = "\\d{1,2}(?!\\d|:\\d)", MDP = "(?:\\d{4}\\s+)?(?:" + MO + "(?:\\s+" + DN + ")?(?:\\s*-\\s*(?:(?:\\d{4}\\s+)?" + MO + "(?:\\s+" + DN + ")?|" + DN + "))?|easter(?:\\s*[+-]\\d+\\s*days?)?)";
-    m = new RegExp("^(" + MDP + "(?:\\s*,\\s*" + MDP + ")*)(?:\\s*:\\s*|\\s+|$)").exec(r);
+    m = new RegExp("^(" + MDP + "(?:\\s*,\\s*(?:" + MDP + "|" + DN + "(?:\\s*-\\s*" + DN + ")?))*)(?:\\s*:\\s*|\\s+|$)").exec(r);
     if (m) { out.md = m[1].trim(); r = r.slice(m[0].length); }
     m = /^week\s+([\d\-,\/\s]+?)(?::\s*|\s+(?=[A-Z]|\d{1,2}:))/.exec(r); if (m) { out.weeks = m[1].trim(); r = r.slice(m[0].length); }
-    m = new RegExp("^((?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH)(?:\\s*,\\s*(?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH))*)(?::\\s*|\\s+|$)").exec(r);
-    if (m) { out.wd = m[1].replace(/\s+/g, ""); r = r.slice(m[0].length); }
+    // "PH Mo-Fr", "PH Su" (a space, not a comma): the public holidays that fall on those weekdays, both must hold.
+    const WDS = WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?";
+    m = new RegExp("^(PH|SH)\\s+(" + WDS + "(?:\\s*,\\s*" + WDS + ")*)(?::\\s*|\\s+|$)").exec(r);
+    if (m) { out.wd = m[1]; out.wdAnd = m[2].replace(/\s+/g, ""); r = r.slice(m[0].length); }
+    else { m = new RegExp("^((?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH)(?:\\s*,\\s*(?:" + WD + "(?:\\[[-\\d,\\s]+\\])?(?:-" + WD + ")?|PH|SH))*)(?::\\s*|\\s+|$)").exec(r);
+      if (m) { out.wd = m[1].replace(/\s+/g, ""); r = r.slice(m[0].length); } }
     r = r.trim();
     const st = /\b(off|closed|open|unknown)\s*$/.exec(r); if (st) { out.state = st[1] === "closed" ? "off" : st[1]; r = r.slice(0, st.index).trim(); }
     if (r) out.times = r;
@@ -142,6 +176,7 @@
     if (R.md && !mdHit(R.md, iso)) return false;
     if (R.weeks) { const w = isoWeek(iso); if (!R.weeks.split(",").some(x => { const m = /^(\d+)(?:-(\d+))?(?:\/(\d+))?$/.exec(x.trim()); if (!m) throw new Error("week"); const a = +m[1], b = m[2] ? +m[2] : a, s = m[3] ? +m[3] : 1; return w >= a && w <= b && (w - a) % s === 0; })) return false; }
     if (R.wd && !wdHit(R.wd, iso, fl)) return false;
+    if (R.wdAnd && !wdHit(R.wdAnd, iso, fl)) return false;
     return true;
   }
   function spansOf(R, ctx, iso) {
@@ -166,6 +201,10 @@
       // ";" starts a rule that overrides; "," before a selector adds a rule ("Mo-Fr 09:00-17:00, Sa 10:00-14:00").
       const rules = []; g.split(";").forEach(part => { part = part.trim(); if (!part) return;
         splitAdd(part).forEach((b, k) => rules.push({ R: parseRule(b), add: k > 0 })); });
+      // Every rule's times are read on every date, whether or not the rule names the date: a rule read only in part
+      // ("Mo - Fr 10:00 - 17:00", "08:00-01:00Sa-Su 09:00-01:00") makes the hours unreadable on every date, never "closed"
+      // on the dates its broken part would have named (R-14, Dec 23 2026: 5 places in the data were read shut all day).
+      for (const { R } of rules) if (R.times) spansOf(R, null, iso);
       for (const { R, add } of rules) {
         if (!ruleHits(R, iso, fl)) continue; matched = true;
         // A rule that says it isn't sure ("unknown", or a note like "by appointment") makes the date unknown, until a
@@ -174,6 +213,11 @@
         // "We 12:00-14:00 off" closes those hours only (the way mappers mean it); a bare "off" closes the day.
         if (R.state === "off" && R.times && spans) { const cut = spansOf(Object.assign({}, R, { state: "open" }), ctx, iso); if (cut.some(x => x == null)) return null;
           spans = spans.flatMap(([a, b]) => cut.reduce((l, [c, d]) => l.flatMap(([p, q]) => d <= p || c >= q ? [[p, q]] : [[p, c], [d, q]].filter(([u, v]) => v > u)), [[a, b]])); continue; }
+        // An added rule that closes ("Mo-Su 11:00-17:00, Mo off", "Mo-Fr 09:00-17:00, PH off") closes the days it names,
+        // as a rule after ";" does: the opening_hours library and the mappers read it so (R-14, Dec 23 2026: read as
+        // adding nothing, a café the map says is shut on Mondays was planned for a Monday lunch, and 8 places in the data
+        // were open on days their map hours close). A rule added after it opens hours again ("..., Mo off, Mo 12:00-14:00").
+        if (R.state === "off" && !R.times && add) { spans = []; unknown = false; comment = R.comment || null; continue; }
         const s = R.state === "off" || R.state === "unknown" ? [] : spansOf(R, ctx, iso); if (s.some(x => x == null)) return null;
         spans = add && spans ? spans.concat(s) : s; unknown = add ? unknown || unsure : unsure; comment = unsure ? (R.comment || "hours unknown") : R.comment || (add ? comment : null);
       }
@@ -187,7 +231,17 @@
     // Two rules written with only a space between them ("Tu-Sa 12:00-15:00 Tu-Sa 18:00-22:00", common on the map) are read as
     // the opening_hours library and the mappers mean them: both apply (Nov 23, the independent lunch check found a lunch
     // at 11:45 at a place opening at noon, whose hours this reader had left unknown).
-    const h = String(text || "").trim().replace(/(\d{1,2}:\d{2}\+?)\s+(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/g, "$1, ")
+    // Typing slips the opening_hours library and the mappers read past (Dec 23 2026, R-14: read as written words instead,
+    // 15 places were read open at hours their map closes): a weekday run into its time ("Sa18:30"), spaces around a
+    // dash ("Mo - Th", "Tu- Sa", "10:00 - 17:00"), a weekday in capitals or three letters ("SA", "Sun"). Outside quoted
+    // notes only.
+    const slips = t => t.split('"').map((x, k) => k % 2 ? x : x
+      .replace(/\b(MO|TU|WE|TH|FR|SA|SU)\b/g, d => d[0] + d[1].toLowerCase())
+      .replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g, d => d.slice(0, 2))
+      .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)(?=\d{1,2}:\d\d)/g, "$1 ")
+      .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, "$1-$2")
+      .replace(/(\d{1,2}:\d\d)(?:\s+-\s*|\s*-\s+)(?=\d{1,2}:\d\d)/g, "$1-")).join('"');
+    const h = slips(String(text || "").trim()).replace(/(\d{1,2}:\d{2}\+?)\s+(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/g, "$1, ")
       .replace(/(\d{1,2}:\d{2}\+?)\s+(?=\d{1,2}:\d{2})/g, "$1, "); ctx = ctx || {}; // "12:30-15:00 19:00-22:00": two spans, the comma left out (Nov 23 gate: Lisbon)
     if (!h || !ymd(iso)) return { known: false, why: "" };
     if (/^24\/7$/.test(h)) return { known: true, allDay: true, spans: [[0, 1440]] };
@@ -221,6 +275,12 @@
   // ---------- written hours (guides, Wikivoyage) ----------
   // Written hours are turned into the map's form, then read by the same rules. Words that change the meaning but
   // aren't understood ("except during services", "by appointment", "varies") make the hours unknown, never ignored.
+  const D2 = d => d[0].toUpperCase() + d.slice(1);
+  // Day names and closings in other languages, which written hours aren't translated from: a range or list of short day
+  // names ("lu-ve", "so - do", "ma-vr": any two short words joined as a range, since English days and months are written
+  // as the map writes them by then), one right before a time, a full day name, or a word for closed.
+  const F2 = "lu|ma|me|mi|je|ju|ve|vi|di|do|so|gi|po|út|st|čt|pá|ne|sá|lun|mer|mié|mie|jeu|jue|ven|vie|sam|sáb|sab|dim|dom|seg|ter|qua|qui|sex|pon|wt|śr|czw|pt|sob|nie|pzt|sal|çar|per|cum|cmt|paz|wo|vr|za|zo|ti|ke|pe|man|tir|ons|tor|fre|lør|lör|søn|sön|mån|tis|uto|sri|čet|pet|sub|ned";
+  const FOREIGN_DAYS = new RegExp("(?<!\\p{L})(?:\\p{Ll}{2,3}\\.?\\s*-\\s*\\p{Ll}{2,3}(?!\\p{L})|(?:" + F2 + ")\\.?\\s*(?:-|,|/|&)\\s*(?:" + F2 + "|Mo|Tu|We|Th|Fr|Sa|Su)(?!\\p{L})|(?:Mo|Tu|We|Th|Fr|Sa|Su)\\s*(?:-|,|/|&)\\s*(?:" + F2 + ")(?!\\p{L})|(?:" + F2 + ")\\.?\\s*\\d\\d:\\d\\d|(?:lunes|martes|miércoles|jueves|viernes|sábado|domingo|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|segunda|terça|quarta|quinta|sexta|fechado|cerrado|chiuso|fermé|geschlossen|ruhetag|zavřeno|kapalı)(?!\\p{L}))", "u");
   const FULLDAY = [["sundays?|sun\\.?", "Su"], ["mondays?|mon\\.?", "Mo"], ["tuesdays?|tues?\\.?", "Tu"], ["wednesdays?|wed\\.?", "We"], ["thursdays?|thurs?\\.?|thu\\.?", "Th"], ["fridays?|fri\\.?", "Fr"], ["saturdays?|sat\\.?", "Sa"]];
   const MONTHS = [["january|jan\\.?", "Jan"], ["february|feb\\.?", "Feb"], ["march|mar\\.?", "Mar"], ["april|apr\\.?", "Apr"], ["may", "May"], ["june|jun\\.?", "Jun"], ["july|jul\\.?", "Jul"], ["august|aug\\.?", "Aug"], ["september|sept?\\.?", "Sep"], ["october|oct\\.?", "Oct"], ["november|nov\\.?", "Nov"], ["december|dec\\.?", "Dec"]];
   const UNSURE = /appointment|request|varies|vary|variable|irregular|depend|during (?:services|mass|prayers?|events?|ceremon)|except (?:during|for (?:services|mass|events))|weather|seasonal|subject to|when (?:there|open)|not open to|tours? only|guided only|private|reservation only|ring|call ahead|by arrangement|occasionally|sometimes|some days|certain days|usually|typically|generally|currently closed|temporarily|renovation|restoration|closed until|reopen/i;
@@ -230,12 +290,16 @@
   const seasonOf = (iso, lat) => { const m = ymd(iso).m, south = E.fin(lat) && lat < -10, mm = south ? ((m + 5) % 12) + 1 : m;
     return mm >= 6 && mm <= 8 ? ["summer"] : mm === 12 || mm <= 3 || mm === 11 ? ["winter"] : ["summer", "winter"]; };
   function toOsm(text, season) {
-    let t = " " + String(text || "").toLowerCase().replace(/[–—−‒]/g, "-").replace(/\u00a0/g, " ").replace(/\s+/g, " ") + " ";
+    let t = " " + String(text || "").toLowerCase().replace(/[–—−‒]/g, "-").replace(/[ː∶：]/g, ":").replace(/\u00a0/g, " ").replace(/\s+/g, " ") + " ";
     // Times: "9am", "9.30 a.m.", "noon", "midnight", "9h30", "17h" -> "09:30"
+    // A two-letter day glued to its time ("Mo-Fr11:30-13:30") is read apart (R-14, Dec 24 2026).
+    t = t.replace(/\b(mo|tu|we|th|fr|sa|su)(?=\d{1,2}[:.]\d\d)/g, "$1 ");
     t = t.replace(/\bnoon\b|\bmidday\b/g, "12:00").replace(/\bmidnight\b/g, "24:00");
     t = t.replace(/(\d{1,2})h(\d{2})?\b/g, (_, h, m) => h + ":" + (m || "00"));
     t = t.replace(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?![a-z])/g, (_, h, m, ap) => { let x = +h % 12; if (/^p/.test(ap)) x += 12; return String(x).padStart(2, "0") + ":" + (m || "00"); });
+    t = t.replace(/\b(\d{1,2}) : (\d{2})\b/g, "$1:$2"); // "12 : 00"
     t = t.replace(/\b(\d{1,2})[:.](\d{2})\b/g, (_, h, m) => String(+h).padStart(2, "0") + ":" + m);
+    t = t.replace(/(\d\d:\d\d)(?=[a-z])/g, "$1 "); // "08:00-01:00sa-su" (R-14, Dec 24 2026)
     // "an hour before sunset", "sunset", "dusk": the sun's times, as the map writes them
     t = t.replace(/\b(?:about |around |approximately )?(an?|one|two|1|2|half an?|30 min(?:utes)?|45 min(?:utes)?) ?(hours?|hrs?|h)? before (sunset|dusk)\b/g, (_, n, u, w) => { const m = /half|30/.test(n) ? 30 : /45/.test(n) ? 45 : /two|2/.test(n) ? 120 : 60; return "{" + w + "-" + String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0") + "}"; });
     t = t.replace(/\b(?:until |till |to )?(sunset|dusk)\b(?![-:)])/g, " $1").replace(/\b(sunrise|dawn)\b(?![-:)])/g, "$1");
@@ -248,11 +312,18 @@
     t = t.replace(/\b(daily|every ?day|7 days(?: a week)?|all week|seven days(?: a week)?)\b/g, " Mo-Su ").replace(/\bweekdays\b/g, " Mo-Fr ").replace(/\b(weekends?|sat(?:urday)?s? (?:and|&) sun(?:day)?s?)\b/g, " Sa,Su ");
     t = t.replace(/\b(public|bank|national|religious) holidays?\b|\bholidays\b/g, " PH ");
     for (const [re, d] of FULLDAY) t = t.replace(new RegExp("\\b(?:" + re + ")(?![a-z])", "g"), d);
+    // Two-letter days as the map writes them, lowercased above ("su-th", "Tu-Fr", "tu-Sa 12:00"): days when they stand as
+    // days (a range or list of them, or right before a time), never as words. Before, they were dropped and the hours read
+    // as every day ("Su-Th 9AM-9PM" open on Friday and Saturday; R-14, Dec 24 2026).
+    t = t.replace(/\b(mo|tu|we|th|fr|sa|su)(\s*(?:-|,|\/|&)\s*)(mo|tu|we|th|fr|sa|su|Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (_, a, x, b) => D2(a) + x + D2(b))
+      .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)(\s*(?:-|,|\/|&)\s*)(mo|tu|we|th|fr|sa|su)\b/g, (_, a, x, b) => a + x + D2(b))
+      .replace(/\b(mo|tu|we|th|fr|sa|su)(?=\s*(?:\d\d:\d\d|off\b|closed\b))/g, D2).replace(/\bph\b/g, "PH");
     for (const [re, m] of MONTHS) t = t.replace(new RegExp("\\b(?:" + re + ")(?![a-z])", "g"), m);
     t = t.replace(/(Su|Mo|Tu|We|Th|Fr|Sa)\s*(?:-|to|through|thru|until)\s*(Su|Mo|Tu|We|Th|Fr|Sa)/g, "$1-$2").replace(/(Su|Mo|Tu|We|Th|Fr|Sa)\s*(?:,|&|and|\/)\s*(?=(Su|Mo|Tu|We|Th|Fr|Sa)\b)/g, "$1,");
     t = t.replace(/(Su|Mo|Tu|We|Th|Fr|Sa)\s*(?:,|&|and|\/)\s*(?=(Su|Mo|Tu|We|Th|Fr|Sa)\b)/g, "$1,");
-    t = t.replace(new RegExp("(" + MO + ")\\s*(\\d{1,2})?\\s*(?:-|to|through|until)\\s*(" + MO + ")\\s*(\\d{1,2})?", "g"), (_, a, ad, b, bd) => a + (ad ? " " + ad.padStart(2, "0") : "") + "-" + b + (bd ? " " + bd.padStart(2, "0") : ""));
-    t = t.replace(new RegExp("(\\d{1,2})\\s+(" + MO + ")\\b", "g"), (_, d, m) => m + " " + d.padStart(2, "0")); // "25 Dec" -> "Dec 25"
+    // (a time after a month is no day of it, and the space after the range stays: "Jul Aug 08:15", "Apr-Aug Tu-Su"; R-14, Dec 24 2026)
+    t = t.replace(new RegExp("(" + MO + ")(?:\\s*(\\d{1,2})(?![:\\d]))?\\s*(?:-|to|through|until)\\s*(" + MO + ")(?:\\s*(\\d{1,2})(?![:\\d]))?", "g"), (_, a, ad, b, bd) => a + (ad ? " " + ad.padStart(2, "0") : "") + "-" + b + (bd ? " " + bd.padStart(2, "0") : ""));
+    t = t.replace(new RegExp("(?<![:\\d])(\\d{1,2})\\s+(" + MO + ")\\b", "g"), (_, d, m) => m + " " + d.padStart(2, "0")); // "25 Dec" -> "Dec 25" (never a time's minutes: "16:00 Oct-Apr")
     // Seasons: "summer" and "winter" (with "high/low season") become the side that holds for this date.
     t = t.replace(/\bnon-summer\b/g, " @winter ").replace(/\b(high season|peak season|summer(?: time| months| season)?|in summer)\b/g, " @summer ").replace(/\b(low season|off[- ]season|winter(?: time| months| season)?|in winter)\b/g, " @winter ");
     t = t.replace(/(\d\d:\d\d)\s*(?:&|and|\+|\/)\s*(?=\d\d:\d\d)/g, "$1, ");
@@ -271,19 +342,35 @@
     const rules = [], offs = []; let unsure = UNSURE.test(t);
     if (shorter && season === shorter) return { osm: "", unsure: true, last, why: shorter + " hours are shorter and not listed" };
     if (shorter && !/@(summer|winter)/.test(t)) t = t; // the main hours hold outside the shorter season
-    const clauses = t.split(/[;.\n]|\)\s*|\(|,\s*(?=(?:closed|shut|except|Su|Mo|Tu|We|Th|Fr|Sa|@|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|PH)\b)/).map(x => x.trim()).filter(Boolean);
+    // A comma in a list of days ("Mon, Wed-Fri 11:00-18:00") is no new clause: split there, only the last day kept its
+    // hours and the others read shut (R-14, Dec 24 2026).
+    const clauses = t.split(/[;.\n]|\)\s*|\(|(?<!\b(?:Su|Mo|Tu|We|Th|Fr|Sa|PH|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: \d\d)?)),\s*(?=(?:closed|shut|except|Su|Mo|Tu|We|Th|Fr|Sa|@|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|PH)\b)/).map(x => x.trim()).filter(Boolean);
     let lastSeason = null;
     for (let c of clauses) {
       const sm = /@(summer|winter)/.exec(c); const sea = sm ? sm[1] : (/^(?:to|until|till)\s+\d\d:\d\d/.test(c) ? lastSeason : null); if (sm) lastSeason = sm[1];
       if (sea && season && sea !== season) continue; // the other season's hours
       c = c.replace(/@(summer|winter)/g, " ").trim();
-      const closed = /\b(closed|shut|except|no entry|not open)\b/.test(c);
+      const closed = /\b(closed|shut|except|no entry|not open)\b|\boff$/.test(c);
       const days = (c.match(/\b(?:Su|Mo|Tu|We|Th|Fr|Sa)(?:-(?:Su|Mo|Tu|We|Th|Fr|Sa))?(?:,(?:Su|Mo|Tu|We|Th|Fr|Sa)(?:-(?:Su|Mo|Tu|We|Th|Fr|Sa))?)*\b|\bPH\b/g) || []).join(",");
-      const mons = (c.match(new RegExp("\\b" + MO + "(?: \\d\\d)?(?:-" + MO + "(?: \\d\\d)?)?\\b", "g")) || []).join(",");
+      const mons = (c.match(new RegExp("\\b" + MO + "(?: \\d\\d(?![:\\d])(?:,\\s?\\d\\d?(?![:\\d]))*)?(?:-" + MO + "(?: \\d\\d(?![:\\d]))?)?\\b", "g")) || []).join(",");
       const spans = (c.match(/(?:\d\d:\d\d|sunrise|dawn)-(?:\d\d:\d\d|sunset|dusk|\{(?:sunset|dusk)-\d\d:\d\d\})/g) || []).join(",").replace(/\{/g, "(").replace(/\}/g, ")");
       // "(to 20:00 in summer)", "summer 20:00": the season's closing time
       const until = !spans && /(?:^|\s)(?:to|until|till|closes(?: at)?)?\s*(\d\d:\d\d)\s*$/.exec(c);
+      // Days and dates listed as closings ("closed Mondays and Dec 27-Jan 1") close each, not only Mondays in those dates
+      // (R-14, Dec 24 2026: read as one, the place was open every other Monday of the year).
+      const each = days && mons && new RegExp("(?:Su|Mo|Tu|We|Th|Fr|Sa|PH)\\s*(?:,|&|\\band\\b)\\s*" + MO + "|" + MO + "(?:\\s*\\d\\d)?(?:-" + MO + "(?:\\s*\\d\\d)?)?\\s*(?:,|&|\\band\\b)\\s*(?:Su|Mo|Tu|We|Th|Fr|Sa|PH)\\b").test(c);
+      if (closed && each) { offs.push(days + " off", mons + " off"); continue; }
       if (closed) { if (days || mons) offs.push((mons ? mons + (days ? " " : "") : "") + (days || "") + " off"); else if (!/\b(closed|shut) (?:to|for) (?:visitors|tourists) during\b/.test(c)) unsure = true; continue; }
+      // Day names or a closing in another language beside the hours ("Mi-Sa 18:00-02:00", "Domingo fechado") aren't
+      // translated, and are never read as every day: not confirmed (R-14, Dec 24 2026).
+      if (FOREIGN_DAYS.test(c)) unsure = true;
+      // Days or months with numbers that aren't read as hours ("Fr-Sa 12 - 2 am", "Sa 10.00 Uhr") are never left out: a day
+      // left out was read shut, or open with the other days' hours (R-14, Dec 24 2026).
+      if (!spans && !closed && (days || /\b(?:mo|tu|we|th|fr|sa|su)\b/.test(c)) && /\d/.test(c.replace(new RegExp(MO + " \\d\\d", "g"), " ").replace(/\b\d{4}\b/g, " "))) unsure = true;
+      // A clause of hours alone right after one with days is more hours on those days ("Wed-Sun 13:00-16:00; 20:00-23:30"),
+      // never every day (R-14, Dec 24 2026: read the map's way, it was open Mondays and Tuesdays 20:00-23:30).
+      const prev = rules[rules.length - 1];
+      if (spans && !days && !mons && !sea && prev && prev.sel && prev.spans) { prev.spans += "," + spans; continue; }
       if (spans) { rules.push({ sel: (mons ? mons + ": " : "") + (days ? days + " " : ""), spans }); continue; }
       if (until && sea) { rules.push({ until: until[1] }); continue; }
       if (/\d\d:\d\d/.test(c) || /\b(open|hours)\b/.test(c) && !/^open$/.test(c)) { if (!/^(open|hours|opening hours|open daily|daily)?\s*$/.test(c.replace(/Mo-Su|\b(?:Su|Mo|Tu|We|Th|Fr|Sa)\b/g, "").trim())) unsure = true; }
@@ -391,7 +478,17 @@
     if (/^(24\/7|(Mo-Su\s*)?00:00-(00|24):00|open 24 hours|24 ?h(ou)?rs?|always open)$/i.test(h)) return { known: !!ctx.openAir, allDay: true, spans: [[0, 1440]], src: "OpenStreetMap", why: ctx.openAir ? "" : "the map says open round the clock, which for a place with a door is usually a placeholder" };
     // The map's syntax first; hours typed into the map in words ("09:00-16:30, closed Dec 27-Jan 1") are read as words.
     let r = { known: false, why: "" };
-    if (h && E.isOsmHours(h)) { r = Object.assign(E.readOsm(h, iso, ctx), { src: "OpenStreetMap" }); if (!r.known && r.syntax) { const t = E.readText(h, iso, ctx); if (t.known) r = Object.assign(t, { src: "OpenStreetMap" }); } }
+    if (h && E.isOsmHours(h)) { r = Object.assign(E.readOsm(h, iso, ctx), { src: "OpenStreetMap" });
+      // Day names the map's syntax doesn't have ("Mo-Do", "Lu-Ve") are never guessed: "Do" is Thursday in German and
+      // Sunday in Spanish, and read as words such hours were open every day (R-14, Dec 23 2026). Not confirmed.
+      if (!r.known && r.syntax && /\b(?!(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b)[A-Z][a-z]\b/.test(h.replace(/"[^"]*"/g, ""))) r = { known: false, src: "OpenStreetMap", why: "the map's hours name days in a way Kairoute doesn't read (" + h.slice(0, 60) + ")" };
+      else if (!r.known && r.syntax) { const t = E.readText(h, iso, ctx);
+        // Read as words, the map's own closing rules that can be read ("PH off", "Mo off") still close their days (R-14,
+        // Dec 23 2026: "Mo-Do 11:30-13:30; Fr 11:30-13:00; PH off", read as words, was open on a public holiday).
+        const offs = h.split(";").flatMap(part => splitAdd(part)).filter(b => !/["\u0001]|\d:\d\d/.test(b) && /\b(off|closed)\s*$/.test(b));
+        const shut = offs.length ? E.readOsm("Mo-Su 00:00-24:00; " + offs.join("; "), iso, ctx) : null;
+        if (shut && shut.known && shut.closed) r = { known: true, closed: true, spans: [], src: "OpenStreetMap", note: "" };
+        else if (t.known) r = Object.assign(t, { src: "OpenStreetMap" }); } }
     else if (h) r = Object.assign(E.readText(h, iso, ctx), { src: "guide" });
     // The closed-days note ("Closed Mondays", "Closed 25 Dec and 1 Jan", "Closed on public holidays") closes the date
     // when it names it; a note that can't be read leaves the hours as they are but unconfirmed.

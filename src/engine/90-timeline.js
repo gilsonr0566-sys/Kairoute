@@ -216,4 +216,29 @@
     const end = clock, over = end - win.endBy;
     return { items, end, late, waits, rideMin, over: over > (win.hard || win.strict ? 0 : 5) ? over : 0, states };
   };
+  // R-52, no dead time (Dec 24 2026): a day never waits at a door it could simply start later for. Its first wait of
+  // E.IDLE_MIN minutes or more at a stop's door, when only stops and the plain rides between them come before it (no
+  // meal, no fixed step, no boat, no ride on a timetable): { k: the door's place in the day's items, by: the minutes the
+  // day can start later (that wait and any shorter one before it), id: the door's }. Null when there is none. (Dec 24,
+  // test trips: a square open at any hour planned at 7:02 am, and the cathedral after it, which opens at 9:30 am, given
+  // up for its 1 h 40 min wait; a park walked at sunrise, and then 2 h 11 min at a cathedral's door.)
+  const plainRide = x => !x.wait && !x.parts && !x.noRun && !x.noConfirm && x.depAt == null && x.fitLeave == null && !x.firstBoat && !x.unsure;
+  E.slideOf = r => { if (!r || r.cut || !r.items) return null; const its = r.items; let w = 0, n = 0;
+    for (let k = 1; k < its.length; k++) { const x = its[k];
+      if (x.t === "ride") { if (!plainRide(x)) return null; continue; }
+      if (x.t !== "stop" || x.late || x.noBoat) return null;
+      if (n && (x.wait || 0) >= E.IDLE_MIN) return { k, by: w + x.wait, id: x.id };
+      w += x.wait || 0; n++; }
+    return null; };
+  // The day r started that much later: walkFrom(win) walks the same order in the window given. Taken only when it is the
+  // same day without the wait: the same stops and rides at the same lengths, none late or shut, the door no longer
+  // waited at, and every time from the door on as it was (so the way back, lunch and every leave-by are unchanged). It
+  // weighs as the wait it takes away (E.dayCost), so an order is never chosen for a later start it allows. Null: it can't.
+  E.slideDay = (r, win, walkFrom) => { const s = E.slideOf(r); if (!s || !E.fin(win.start)) return null;
+    const b = walkFrom(Object.assign({}, win, { start: win.start + s.by }));
+    const same = !!b && !b.cut && b.late <= r.late && b.over <= r.over && b.end === r.end && b.rideMin === r.rideMin && b.items.length === r.items.length
+      && !!b.items[s.k] && (b.items[s.k].wait || 0) < E.IDLE_MIN && r.items.every((x, i) => { const y = b.items[i];
+        return x.t === y.t && String(x.id) === String(y.id) && x.min === y.min && !y.late === !x.late && !y.shut === !x.shut && !y.noRun === !x.noRun
+          && (x.t !== "ride" || (x.mode === y.mode && x.kind === y.kind && x.note === y.note)) && (i < s.k || x.at === y.at); });
+    if (!same) return null; b.waits = r.waits; b.slid = { by: s.by, id: s.id }; return b; };
 })(KEngine);

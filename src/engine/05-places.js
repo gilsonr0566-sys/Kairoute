@@ -31,6 +31,9 @@
     const b = copy(bucket), notes = b.placeNotes = [];
     const guides = b.cities || {};
     for (const [key, city] of Object.entries(guides)) {
+      // Open air by the one rule today (E.isOpenAir), also for a list saved before a word was added to it (R-14, E132).
+      const airy = s => s && !E.has(s, "open-air") && E.isOpenAir(s) ? Object.assign({}, s, { tags: (s.tags || []).filter(t => t !== "indoor" && t !== "inside-or-out").concat("open-air") }) : s;
+      if (Array.isArray(city.sites)) city.sites = city.sites.map(airy); if (Array.isArray(city.farther)) city.farther = city.farther.map(airy);
       const P = places && places[key]; if (!P) continue;
       // Public transport lines mapped around the place: every leg they serve offers them (part 1b).
       if ((P.transit || []).length) b.transit = (b.transit || []).concat(P.transit);
@@ -83,7 +86,7 @@
         const bare = n => key(n).replace(/^the /, ""), within = (big, small) => small.split(" ").length >= 2 && (" " + big + " ").includes(" " + small + " ");
         const more = P.guideSights.filter(x => x && x.name).filter(x => !x.closedForGood && !(x.noEn && !E.readable(E.latin(x.name))) && E.fin(x.lat) && ![...(city.sites || []), ...(city.farther || [])].some(s => [x.name, x.en].filter(Boolean).some(n => key(s.name) === key(n) || within(bare(s.name), bare(n))) || (E.fin(s.lat) && E.hav(s, x) <= 0.15)))
           .map((x, n) => Object.assign({ id: "wv~" + (x.wikidata || nameId(x)), name: x.en || (x.noEn ? "Local sight" : x.name), ...(x.en || x.noEn ? { local: E.latin(x.name) } : {}), lat: x.lat, lng: x.lng, minutes: /museum|museo|musei|musée|museu|muzeum|galler/i.test(x.name) ? 60 : 30,
-            editions: x.editions || 0, unesco: !!x.unesco, tags: ["from-guide"], category: "Sight", fromGuide: true, blurb: x.note || "" }, x.web ? { web: x.web } : {}, x.posDoubt ? { posDoubt: true } : {})).filter((x, i, a) => a.findIndex(y => y.id === x.id) === i);
+            editions: x.editions || 0, unesco: !!x.unesco, tags: ["from-guide"].concat(E.isPublicSpace({ name: x.en || x.name }) ? ["open-air"] : []), category: "Sight", fromGuide: true, blurb: x.note || "" }, x.web ? { web: x.web } : {}, x.posDoubt ? { posDoubt: true } : {})).filter((x, i, a) => a.findIndex(y => y.id === x.id) === i);
         // Filled up to 30 sights, the best known first (a guide page can list 170: too many to choose from on a phone,
         // and slow to plan).
         more.sort((x, y) => (y.unesco ? 1 : 0) - (x.unesco ? 1 : 0) || (y.editions || 0) - (x.editions || 0) || x.id.localeCompare(y.id));
