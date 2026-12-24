@@ -804,6 +804,9 @@
       for (let n = 0, k0 = ks, c0 = c; n < 4; n++) {
         const its = c0.r.items, k = its.findIndex((x, i) => x.t === "stop" && (x.wait || 0) >= E.IDLE_MAX && its.slice(0, i).some(y => y.t === "stop" || y.t === "meal"));
         const s = k < 0 ? null : k0.find(p => String(p.id) === String(its[k].id)); if (!s || !appStop(s) || s.mustSee || E.has(s, "must-see")) break;
+        // ...and never for a wait the day can start later for (the stops before it then end as its door opens,
+        // E.slideDay): that wait is the hour's, as at the day's first stop (Dec 24 2026)
+        { const sl = E.slideOf(c0.r); if (sl && sl.k === k && E.slideDay(c0.r, win, w => walk(c0.seq, w, ctx))) break; }
         const next = k0.filter(p => p !== s), c1 = filled(next); if (c1.r.over || c1.r.late || (c1.noLunch === "time" && c0.noLunch !== "time")) break;
         run.push({ s, wait: its[k].wait, at: its[k].at }); k0 = next; c0 = c1;
         const v = base - E.idleSum(c1) - E.IDLE_MAX * run.length; if (v >= best.v) best = { n: run.length, keep: next, cur: c1, v };
@@ -911,6 +914,8 @@
         .sort((a, b) => (a.s.worth || 0) - (b.s.worth || 0) || a.at - b.at || E.byId(a.s, b.s));
       lateLunch = { at, place: meal ? meal.name : null, without: tries.length ? tries[0].s.name : null, then: tries.length ? tries[0].at : null };
     }
+    // R-52: the day starts later when stops come before its first wait (E.slideDay): the same day, without the wait.
+    { const b = E.slideDay(cur.r, win, w => walk(cur.seq, w, ctx)); if (b) cur = Object.assign({}, cur, { r: b }); }
     return { seq: cur.seq, r: cur.r, kept: keep, dropped, suggest, noLunch: lunchWanted(win) ? cur.noLunch || null : null, orderExtra, lateLunch };
   }
   // A dinner suggestion after a land day: the nearest open place to eat not used on another day.

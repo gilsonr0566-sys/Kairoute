@@ -558,7 +558,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: No dead time in the middle of a day the app orders, on every saved trip and 300 odd trips; 6 planted bugs caught (R-52)
+      - name: No dead time in the middle of a day the app orders, and no wait the day could start later for, on every saved trip and 300 odd trips; 10 planted bugs caught (R-52, E129, E133)
         run: node tools/beta2/idle-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A day taken over with the same sights plans the same trip, and the quick checks weigh the day on screen; 5 planted bugs caught (R-21)
         if: always()
