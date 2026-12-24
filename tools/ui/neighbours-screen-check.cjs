@@ -7,7 +7,8 @@
 //   1 SCREEN    the Athens day with the Acropolis, the Acropolis Museum, Lycabettus Hill and Panagia Kapnikarea picked: the
 //               museum is the stop just before or after the Acropolis, and every pick is planned.
 //   1b NO ROUTES the same with none of the routes measured at build time (R-50 pack emptied).
-//   2 PLANTED   the same, with no measured routes, on copies of the built app (a) with the allowance back at 10 minutes (the live escape) and (b) with
+//   1c ENGINE   the page's own engine plans a saved test day the rule decides (Corpus Christi: two art places 429 m apart together).
+//   2 PLANTED   the same (1b and 1c), on copies of the built app (a) with the allowance back at 10 minutes (the live escape) and (b) with
 //               the rule switched off: each must fail, else the check is blind.
 // Usage: node tools/ui/neighbours-screen-check.cjs [beta2-site/index.html]
 'use strict';
@@ -46,6 +47,22 @@ async function readDay(browser, file) {
     return { stops: R.parse(text).rows.filter(r => /^\d+$/.test(r.key)).map(r => r.name) };
   } finally { await ctx.close(); srv.close(); }
 }
+// The same rule read on the page's own engine (KEngine, as built) with a saved test trip it decides: the Corpus Christi
+// day of art places, where the Art Center and the Bayfront 429 m apart are planned together only by the rule
+// (tools/beta2/neighbours-check.cjs part 3 finds it). Since the traveler's own hotel takes its ground height (E127,
+// Dec 23), the Athens day above is ordered with the museum beside the Acropolis even with the rule off, so the planted
+// copies need this second day to be caught.
+const TABLE = { file: 'corpus-christi.json', day: 1, a: 'Art Center of Corpus Christi', b: 'The Bayfront' };
+async function engineDay(browser, file) {
+  const srv = await serve(file), ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
+  try { await ctx.addInitScript(SEED, [JSON.stringify(trip())]); await ctx.route(u => !/^http:\/\/localhost/.test(String(u)), r => r.fulfill({ status: 503, body: '' }));
+    const p = await ctx.newPage(); await p.goto(srv.url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500);
+    const b = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'beta2', 'corpus', TABLE.file), 'utf8'));
+    const st = await p.evaluate(([b, i]) => { if (typeof KEngine === 'undefined' || !KEngine.planTrip) return null; const d = KEngine.planTrip(b)[i]; return d && d.items ? d.items.filter(x => x.t === 'stop').map(x => x.name) : null; }, [b, TABLE.day]).catch(() => null);
+    return st ? { stops: st } : { untested: "the page's engine did not plan the day" };
+  } finally { await ctx.close(); srv.close(); }
+}
+const judgeTable = st => { const i = st.indexOf(TABLE.a), j = st.indexOf(TABLE.b); return i < 0 || j < 0 ? `not planned: ${[TABLE.a, TABLE.b].filter(n => !st.includes(n)).join(', ')}` : Math.abs(i - j) === 1 ? null : `${TABLE.a} and ${TABLE.b} are split: ${st.join(' > ')}`; };
 const judge = stops => { const at = n => stops.findIndex(s => s === n || s.startsWith(n)), miss = Object.values(PICKS).filter(n => at(n) < 0);
   if (miss.length) return `not planned: ${miss.join(', ')} (the day: ${stops.join(' > ')})`;
   return Math.abs(at(PICKS.acropolis) - at(PICKS.acromuseum)) === 1 ? null : `the Acropolis Museum is not next to the Acropolis: ${stops.join(' > ')}`; };
@@ -65,12 +82,16 @@ const judge = stops => { const at = n => stops.findIndex(s => s === n || s.start
     const d0 = await readDay(browser, f0);
     if (d0.untested) { log(`NOT TESTED 1b NO ROUTES: ${d0.untested}`); bad++; }
     else { const why = judge(d0.stops); if (why) { log(`FAIL 1b NO ROUTES Athens day 2: ${why}`); bad++; } else log(`1b NO ROUTES ok  the same day with no measured routes: ${d0.stops.join(' > ')}`); }
+    const t0 = await engineDay(browser, FILE);
+    if (t0.untested) { log(`NOT TESTED 1c ENGINE: ${t0.untested}`); bad++; }
+    else { const why = judgeTable(t0.stops); if (why) { log(`FAIL 1c ENGINE ${TABLE.file} day ${TABLE.day + 1}: ${why}`); bad++; } else log(`1c ENGINE    ok  the page's own engine, ${TABLE.file} day ${TABLE.day + 1}: ${t0.stops.join(' > ')}`); }
     for (const [what, from, to] of PLANTS) {
       if (html.split(from).length !== 2) { log(`NOT TESTED 2 PLANTED (${what}): its text is not in the built app once (update this check)`); bad++; continue; }
       const f = path.join(tmp, 'index.html'); fs.writeFileSync(f, html.replace(from, to));
-      const m = await readDay(browser, f);
-      if (m.untested) { log(`NOT TESTED 2 PLANTED (${what}): ${m.untested}`); bad++; continue; }
-      const why = judge(m.stops); if (why) log(`2 PLANTED   caught (${what}): ${why}`); else { bad++; log(`2 PLANTED   MISSED (${what}): the day still reads ${m.stops.join(' > ')}`); }
+      const m = await readDay(browser, f), t = await engineDay(browser, f);
+      if (m.untested && t.untested) { log(`NOT TESTED 2 PLANTED (${what}): ${m.untested}; ${t.untested}`); bad++; continue; }
+      const why = (!m.untested && judge(m.stops)) || (!t.untested && judgeTable(t.stops));
+      if (why) log(`2 PLANTED   caught (${what}): ${why}`); else { bad++; log(`2 PLANTED   MISSED (${what}): the Athens day reads ${m.stops ? m.stops.join(' > ') : '?'}; ${TABLE.file} day ${TABLE.day + 1} reads ${t.stops ? t.stops.join(' > ') : '?'}`); }
     }
     fs.rmSync(tmp, { recursive: true, force: true });
   } finally { await browser.close(); }
