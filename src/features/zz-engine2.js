@@ -24,11 +24,16 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   const tripDates = () => { const seen = new Map(); for (const dt of (trip.days || []).map(d => d.date).filter(Boolean).sort()) { const t = Date.parse(dt + "T12:00:00Z"); if (!KEngine.fin(t)) continue; const k = dayKind(new Date(t).getUTCDay()); if (!seen.has(k)) seen.set(k, dt); } return [...seen.values()]; };
   // Asked for thousands of rides on every replan: each pair's answer is kept until an answer arrives (nearGen) or the
   // trip's dates change.
-  let peekMemo = new Map(), peekGen = ""; const peekLast = new Map();
-  const peek = (a, b) => { const g = nearGen + "|" + packGen + "|" + (trip.days || []).length + "|" + ((trip.days || [])[0] || {}).date; if (g !== peekGen) { peekGen = g; peekMemo = new Map(); }
-    const k = a.lat + "," + a.lng + ">" + b.lat + "," + b.lng; if (peekMemo.has(k)) return peekMemo.get(k);
+  // (R-25: what keys the kept answers is compared part by part, and each place's part of a pair's key is written once and
+  // kept with the place while its position stays the same; the trip's dates are read once for all the answers kept)
+  let peekMemo = new Map(), peekDates = null, pgN, pgP, pgL, pgD; const peekLast = new Map(), peekAt = new WeakMap();
+  const peekPos = p => { const c = p && typeof p === "object" ? peekAt.get(p) : null; if (c && c.lat === p.lat && c.lng === p.lng) return c.s;
+    const s = p.lat + "," + p.lng; if (p && typeof p === "object") peekAt.set(p, { lat: p.lat, lng: p.lng, s }); return s; };
+  const peek = (a, b) => { const ds = trip.days || [], d0 = String((ds[0] || {}).date), n = String(nearGen), pk = String(packGen);
+    if (n !== pgN || pk !== pgP || ds.length !== pgL || d0 !== pgD) { pgN = n; pgP = pk; pgL = ds.length; pgD = d0; peekMemo = new Map(); peekDates = null; }
+    const k = peekPos(a) + ">" + peekPos(b); if (peekMemo.has(k)) return peekMemo.get(k);
     const was = planDate; let r = null; transitPeek = true;
-    try { for (const dt of tripDates().concat([null])) { planDate = dt; r = transitFor(a, b); if (r && r.length) break; } } finally { transitPeek = false; planDate = was; }
+    try { for (const dt of (peekDates || (peekDates = tripDates())).concat([null])) { planDate = dt; r = transitFor(a, b); if (r && r.length) break; } } finally { transitPeek = false; planDate = was; }
     r = withPack(r, a, b); // R-54: the timetable that came with the app, while no live answer has lines (ride-pack.js)
     // R-25: read again after a change elsewhere and found to be the very same rides (each kept ride is one object, so the
     // same ride is the same object), the list handed out before stands, and with it the text written for it (answerText).

@@ -175,15 +175,16 @@ function cases() { const out = [], rd = f => JSON.parse(fs.readFileSync(path.joi
   { const c = rd('g19-venice'), i = c.days.findIndex(d => d.date === '2027-05-16'); if (i >= 0) out.push({ name: 'a Venice day with a wait before lunch', bucket: c, only: i, want: 'fills' }); }
   // Dec 24: a Kyoto arrival at 5:55 am with nothing picked, an odd trip kept for the take-over check: a temple open from
   // 6 am first, and four sights that open at 9 after it. They stay, and the wait before them is said.
-  { const f = path.join(__dirname, 'takeover-cases', 'odd178-multicity.json'); if (fs.existsSync(f)) { const c = asApp(JSON.parse(fs.readFileSync(f, 'utf8'))), i = c.days.findIndex(d => d.date === '2028-01-02' && d.city === 'kyoto japan');
+  { const f = path.join(__dirname, 'takeover-cases', 'odd178-multicity.json'); if (fs.existsSync(f)) { const c = asApp(Object.assign(JSON.parse(fs.readFileSync(f, 'utf8')), { keptFacts: true })), i = c.days.findIndex(d => d.date === '2028-01-02' && d.city === 'kyoto japan');
       if (i >= 0) out.push({ name: 'a Kyoto arrival morning, a temple open from 6 am first', bucket: c, only: i, want: 'hour' }); } }
   // Dec 24: two mornings whose first stops come before a door that opens later, odd trips kept for this check (idle-cases):
   // a Lisbon morning, a square open at any hour first, then the cathedral, which opens at 9:30 (it was given up for its
   // 1 h 39 min wait, and before that waited for); a Barcelona day in port, squares first, then a basilica that opens at
   // 9:00. Each starts later, the same from that door on, and says so.
   for (const [f, date, door, what] of [['odd248-stay', '2027-03-26', 'Lisbon Cathedral', 'a Lisbon morning, a square before a cathedral that opens at 9:30'], ['odd189-cruise', '2027-03-15', 'Sagrada Família', 'a Barcelona day in port, squares before a basilica that opens at 9:00']]) {
-    const p = path.join(__dirname, 'idle-cases', f + '.json'); if (!fs.existsSync(p)) continue; const c = JSON.parse(fs.readFileSync(p, 'utf8')), i = c.days.findIndex(d => d.date === date);
+    const p = path.join(__dirname, 'idle-cases', f + '.json'); if (!fs.existsSync(p)) continue; const c = Object.assign(JSON.parse(fs.readFileSync(p, 'utf8')), { keptFacts: true }), i = c.days.findIndex(d => d.date === date);
     if (i >= 0) out.push({ name: what, bucket: c, only: i, want: 'later', door }); }
+  // (each kept day planned with the facts it was kept with: tools/beta2/engine.cjs, keptFacts)
   return out; }
 function caseFails(E) { const fails = [], cs = cases(); if (cs.length < 6) fails.push('the saved case days are not in the test trips any more (update this check)');
   for (const t of cs) { let p0; try { p0 = plan(E, t.bucket)[t.only]; } catch (e) { fails.push(`${t.name}: does not plan`); continue; }

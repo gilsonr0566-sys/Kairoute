@@ -93,9 +93,9 @@ jobs:
           if-no-files-found: ignore
 
   engine:
-    name: "3 Engine: engine rules, opening hours, reasons, lunch"
+    name: "3 Engine: engine rules, rides, the plan ledger, locks"
     runs-on: ubuntu-latest
-    timeout-minutes: 65  # Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; Dec 22: 33 min on Dec 18 (run 50306293601), + the daylight check (R-58: about 9 min); before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
+    timeout-minutes: 65  # Dec 25: the part took 68 min (run 51687463444: every step passed and the part was cut off at 65; the any-hour check took 9.4 min, 1.5 on Dec 24, with its planted copies of the engine that plan all 162 test trips), so its opening-hours, daylight, reasons, lunch and names steps moved to part 3b; the steps left took 39 min that day (engine checks 31.1, locks 2.9, shared rides 2.8); Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; Dec 22: 33 min on Dec 18 (run 50306293601), + the daylight check (R-58: about 9 min); before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -114,9 +114,34 @@ jobs:
       - name: Locking a day never changes a plan (every saved trip, every heart tap, then new guide data; 5 planted lock bugs caught; R-43)
         if: always()
         run: node tools/truth/lock-check.cjs tools/beta2/snapshots 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-engine
+          path: part
+          if-no-files-found: ignore
+
+  hours:
+    name: "3b Engine: opening hours, daylight, reasons, lunch, names"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45  # Dec 25: moved out of part 3, where these steps took 29 min (run 51687463444: any-hour 9.4, daylight 9.1, empty day 2.4, lunch during a visit 2.1, names 2.0, hours said 1.6, reason numbers 1.4, late lunch 0.9 min), and setting up takes about 2 min; a runner 1.35 times slower needs 42
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
+        run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
       - if: always()
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips (14 planted bugs caught; R-14, E113, E132)
+      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips, and every stop at a place with its own checked hours planned inside them that date (19 planted bugs caught; R-14, E113, E132, E135, E136)
         if: always()
         run: node tools/beta2/any-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
@@ -153,7 +178,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: part-engine
+          name: part-hours
           path: part
           if-no-files-found: ignore
 
@@ -185,7 +210,7 @@ jobs:
       - name: One place is one place, a stop at a place to eat is never a meal or the suggested dinner on another day (R-16, E115, 3 planted engine copies caught)
         if: always()
         run: node tools/beta2/same-place-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A sight left out of a day is said beside the day shown, with that day's numbers (R-62, E128, 8 planted engine copies caught)
+      - name: A sight left out of a day is said beside the day shown, with that day's numbers and only what it has (R-62, E128, E134, E136, 9 planted engine copies and a planted copy of the test harness caught)
         if: always()
         run: node tools/beta2/said-beside-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 11 planted engine copies caught)
@@ -581,7 +606,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, engine, leaks, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
+    needs: [code, safety, engine, hours, leaks, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
     if: always()
     runs-on: ubuntu-latest
     steps:

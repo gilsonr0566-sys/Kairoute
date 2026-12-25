@@ -599,9 +599,13 @@
   // daylight, too late to see it before dark (R-58: a park has no last entry; Dec 22, odd trips: a botanic garden "only
   // after its last entry"). by: how late, in minutes.
   const lateWords = (L, ctx, by) => E.lateSaid(E.lateLimit(L && ctx && ctx.siteDay ? ctx.siteDay(L.id) : null, L.at, L.min), null, by + " min");
-  const timeNeeds = (win, endWith, endWithout) => { const down = m => Math.floor(m / 5) * 5, exact = m => Math.round(m);
+  // The day's other stops are named only on a day that has some (others: a stop or a meal besides the sight): on a day of
+  // rides and fixed steps alone the time left is said plainly (R-62, Dec 24 2026: a night arrival, a taxi and a check-in,
+  // said that "today's other stops already fill the time"; 221 notes on 79 test days said it of a day with no stop).
+  const hasOthers = r => !!(r && r.items && r.items.some(x => x.t === "stop" || x.t === "meal"));
+  const timeNeeds = (win, endWith, endWithout, others) => { const down = m => Math.floor(m / 5) * 5, exact = m => Math.round(m);
     const addMin = endWith - endWithout, leftMin = win.endBy - endWithout, close = up5(addMin) <= down(leftMin) || up5(addMin) - down(leftMin) < 5;
-    return E.fin(addMin) && E.fin(leftMin) && addMin > leftMin && addMin > 0 ? "needs about " + hmBy(addMin, close ? exact : up5) + " (the visit and the rides to it and on), and " + (Math.max(0, close ? exact(leftMin) : down(leftMin)) > 0 ? "with today's other stops only " + hmBy(leftMin, close ? exact : down) + " is left before " : "today's other stops already fill the time until ") + E.clock(win.endBy) : null; };
+    return E.fin(addMin) && E.fin(leftMin) && addMin > leftMin && addMin > 0 ? "needs about " + hmBy(addMin, close ? exact : up5) + " (the visit and the rides to it and on), and " + (Math.max(0, close ? exact(leftMin) : down(leftMin)) > 0 ? (others ? "with today's other stops only " : "only ") + hmBy(leftMin, close ? exact : down) + " is left before " : others ? "today's other stops already fill the time until " : "no time is left before ") + E.clock(win.endBy) : null; };
   // The reason for a stop given up on a day that was then planned again without it (95-plan.js: a walk given its time
   // back), counted beside the day as it now stands and never carried from the plan that was thrown away. In the order
   // the fitter itself gives a stop up: the time it adds, the day's end, a last entry missed, lunch lost or late, the
@@ -614,7 +618,7 @@
   // reason reads after the sight's name and after "it" ("Muo would run today's plan 10 min past 3:45 pm"; Dec 23: "Muo
   // with it, today's plan runs ..." in the day's notes, "(it with it, ...)" of a sight moved to another day).
   const sayBeside = (win, c0, c1, add, ctx) => {
-    const t = timeNeeds(win, c1.r.end, c0.r.end);
+    const t = timeNeeds(win, c1.r.end, c0.r.end, hasOthers(c0.r));
     if (t && c1.r.end - c0.r.end < (add.minutes || 0)) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.end - win.endBy, up5) + " past " + E.clock(win.endBy) };
     if (t) return { kind: "time", say: t };
     if (c1.r.over > 0) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.over, up5) + " past " + E.clock(win.endBy) };
@@ -747,7 +751,7 @@
       // What it needs rounds up and what is left rounds down (to 5 minutes), so the two never read the same; when they
       // would, the exact minutes are said.
       const hm = hmBy, up = up5;
-      const timeWhy = timeNeeds(win, endWith, c.r.end);
+      const timeWhy = timeNeeds(win, endWith, c.r.end, hasOthers(c.r));
       // The real reason (Fable review #13: a museum "didn't fit" when it simply opens too late for the day): a sight that
       // opens too late to be seen before the day's end says so.
       // A place out in nature is seen in daylight (R-58): said as the sun, never as opening hours.
@@ -850,7 +854,7 @@
       for (const x of dropped) {
         if (!toldForTime(x)) continue;
         const next = keep.concat([x.stop]);
-        if (!(x.tried && x.tried.ids === idsOf(next))) { const xr = rideIn(x.stop), say = E.fin(xr) && E.fin(left) && xr - left > room + 15 ? timeNeeds(win, cur.r.end + Math.max(xr, x.stop.minutes || 0), cur.r.end) : null;
+        if (!(x.tried && x.tried.ids === idsOf(next))) { const xr = rideIn(x.stop), say = E.fin(xr) && E.fin(left) && xr - left > room + 15 ? timeNeeds(win, cur.r.end + Math.max(xr, x.stop.minutes || 0), cur.r.end, hasOthers(cur.r)) : null;
           if (say) { x.why = "didn't fit in the time"; x.needs = say; x.fitsNow = false; continue; } }
         const c1 = timed(next, x);
         if (keptBy(c1) && (c1.noLunch !== "time" || cur.noLunch === "time" || wanted(x.stop)) && (!appStop(x.stop) || E.lunchLateBy(c1) <= E.lunchLateBy(cur)) && !(waitsOut(next, c1) && !waitsOut(keep, cur))) { back = { x, next, c1 }; break; }

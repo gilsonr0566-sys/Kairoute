@@ -165,7 +165,7 @@
   // "Castel" was on neither): read from the sight's tags, which the app sets once per sight. Anything not open-air needs
   // hours; a trip out of town is its own place.
   E.needsHours = s => !!s && !s.far && !E.has(s, "open-air");
-  const ACT = /didn't fit|would arrive after|too late to see before|before dark|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back/i, FREE = /^Free time|^Time left for|^Nothing left to plan|^The day is yours/;
+  const ACT = /didn't fit|would arrive after|too late to see before|before dark|is closed on|Boats keep their own timetable|^Bring lunch|where you put it|when you locked the day|lunch is back on board|no room for lunch|take a boat back|Not planned on your other days/i, FREE = /^Free time|^Time left for|^Nothing left to plan|^The day is yours/;
   // What is known of each place to eat that day: the day's own facts first, else the hours the place has on the map, read
   // for that date (Nov 23 real-map check: 10 of 140 lunches were planned at places shut at that hour, Sorbillo at 11:45 when
   // it opens at noon, because the map hours never reached the planner). Hours this reader can't fully read stay unknown.
@@ -384,7 +384,7 @@
     const wishDay = new Map();
     for (const i of order) for (const id of sel[i]) if (!wishDay.has(String(id))) wishDay.set(String(id), i);
     // Step 6a: a stay of several days in one place is split into areas, one per day.
-    const areaDay = new Map(), dayTrip = new Map(), dayTripAlso = new Map(), shortDay = new Set();
+    const areaDay = new Map(), dayTrip = new Map(), dayTripAlso = new Map(), shortDay = new Set(), dayOutSaid = new Map();
     const byCity = new Map();
     days.forEach((d, i) => { const w = wins[i]; if (!w || w.error || w.straight || !guides[d.city]) return; if (!byCity.has(d.city)) byCity.set(d.city, []); byCity.get(d.city).push(i); });
     for (const [key, idx] of [...byCity].sort((a, b) => String(a[0]).localeCompare(String(b[0])))) {
@@ -558,7 +558,10 @@
           // (With a trip out of town the traveler picked on another day of the stay, the other days hold less of the
           // town: no promise that its main sights fit there, and the way to take this day back, said plainly.)
           const town = String(city.name || "this place").split(",")[0], also = dayTripAlso.get(i);
-          if (picks.length) explain.push("A day trip to " + (place.townName || place.name) + (also != null ? ". You picked a trip out of town on " + dayWord(also) + " too: untick " + (place.townName || place.name) + " on this day if you'd rather spend it in " + town + "." : ": the main sights of " + town + " fit on your other days."));
+          // (what it says of the other days is read against their plans once every day is planned: R-56, below)
+          const outSay = picks.length ? "A day trip to " + (place.townName || place.name) + ": the main sights of " + town + " fit on your other days." : "";
+          if (picks.length && also == null) dayOutSaid.set(i, { key: d.city, place: place.townName || place.name, town, say: outSay });
+          if (picks.length) explain.push(also != null ? "A day trip to " + (place.townName || place.name) + ". You picked a trip out of town on " + dayWord(also) + " too: untick " + (place.townName || place.name) + " on this day if you'd rather spend it in " + town + "." : outSay);
         }
         if (!d.own && (!picks || !picks.length)) picks = wishes.length ? wishes : autoPicks(pool, win, ctx);
         // A day with a set list of stops (a group day: the stops the group's owner has, d.only, in their order, d.order) is
@@ -984,6 +987,18 @@
         const tk = out.findIndex((o, j) => says(o, j) && (days[j].selected || []).map(String).includes(id)), told = on >= 0 ? -1 : tk >= 0 ? tk : out.findIndex(says);
         const ticked = j => (days[j].selected || []).map(String).includes(id);
         p.explain = (p.explain || []).concat([on >= 0 ? (ticked(on) ? `${sx.name} is ticked on ${dayWord(on)} too, and planned that day.` : `${sx.name} is planned on ${dayWord(on)}.`) : told >= 0 ? (ticked(told) ? `${sx.name} is ticked on ${dayWord(told)} too: see that day for why it isn't planned.` : `${sx.name}: see ${dayWord(told)} for why it isn't planned.`) : `${sx.name} is ticked but isn't planned today.`]); } });
+    // R-56: a day out the app chose says the place's main sights fit on the stay's other days only when they do: every
+    // must-see sight of the place that the traveler's preferences allow is planned on a day of the stay, as a stop or seen
+    // inside one. Otherwise the day names the ones planned on no day, and how to take the day back. (Dec 25, 300 odd trips:
+    // 9 of the 16 days out said so while a must-see was planned on no day; a three-day stay in a capital gave its one full
+    // day to a day out and left its cathedral, its palace, its opera and two great museums on no day.) A day planned alone
+    // for the quick checks has no other day planned to read: its words stay as they are, and it is never the day shown.
+    if (only < 0) dayOutSaid.forEach((o, i) => { const p = out[i]; if (!p || !p.explain) return; const k = p.explain.indexOf(o.say); if (k < 0) return;
+      const seen = new Set(); (byCity.get(o.key) || []).forEach(j => { const q = out[j]; if (!q || !q.items) return;
+        q.items.forEach(x => { if (x.t === "stop" && x.id != null) { seen.add(String(x.id)); (x.includesIds || []).forEach(y => seen.add(String(y))); } });
+        (q.folded || []).forEach(y => seen.add(String(y && y.id != null ? y.id : y))); });
+      const miss = ((guides[o.key] || {}).sites || []).filter(s => s.mustSee && !s.far && E.allowed(s, prefs, null, null) && !seen.has(String(s.id)));
+      if (miss.length) p.explain[k] = "A day trip to " + o.place + ". Not planned on your other days in " + o.town + ": " + E.listWords(miss.map(s => s.name), "and") + ". Pick " + (miss.length > 1 ? "them" : "it") + " for this day if you'd rather spend it in " + o.town + "."; });
     // A sight offered for free time is never one planned on any day.
     out.forEach(p => { if (p && p.suggest) p.suggest = p.suggest.filter(x => !plannedIds.has(String(x.id))); });
     // Each thing said once.
