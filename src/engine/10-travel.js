@@ -389,7 +389,10 @@
         // By road: a taxi or car, on the road network's time when the places database has it, else the road estimate.
         // The guide's own time for the ride (a winding road it knows) is the floor, never the label.
         if (d >= 0.6 || !opts.length) {
-          const r = pinned && pinned.mode !== "walk" && pinned.mode !== "boat" ? { km: pinned.km || d * 1.3, min: Math.round(pinned.min) } : rCar ? ((g, c) => c.min > g.min ? c : g)(road(d), { km: rCar.km, min: Math.round(rCar.min * 1.15 + 10), routed: true }) : road(d);
+          // A known road route is timed on the router (x1.15 + 10 min). On a ride to a time that can't move (the way back to
+          // a ship, train or plane, or a fixed booking) the straight-line guess stays the floor. On any other ride the route
+          // stands (real-world check, Dec 25: the floor planned town taxis at 2.5 to 4 times their measured time).
+          const r = pinned && pinned.mode !== "walk" && pinned.mode !== "boat" ? { km: pinned.km || d * 1.3, min: Math.round(pinned.min) } : rCar ? ((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)(road(d), { km: rCar.km, min: Math.round(rCar.min * 1.15 + 10), routed: true }) : road(d);
           // A guide's ride time far beyond the road to the map point (over twice it, and 30 min more) is about another spot
           // than the one on the map (real-world check, Nov 24: a ranch "about 1 hour 30 minutes" from the city, mapped 10 km
           // out, a 13 min drive): not used, and said. On the way to a ship, train or plane the longer time is kept (the place
