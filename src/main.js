@@ -6648,7 +6648,9 @@ let spotRef = null; // the card kept in place after the last tick, kept in place
 function viewSpot() {
   const vis = x => cardShown(x) && x.getBoundingClientRect().top > 0 && x.getBoundingClientRect().top < innerHeight;
   const r = spotRef && [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(spotRef)}"]`)].find(vis);
-  const c = r || [...document.querySelectorAll("#view .sitesmain [data-card]")].find(x => cardShown(x) && x.getBoundingClientRect().top > (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pinh")) || 0) + 60);
+  // (the pinned bar's height read once, not for every card above it; a card's place on screen is read before its folds)
+  const below = r ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pinh")) || 0) + 60;
+  const c = r || [...document.querySelectorAll("#view .sitesmain [data-card]")].find(x => x.getBoundingClientRect().top > below && cardShown(x));
   return c ? cardSpotOf(c.dataset.card, true) : () => {};
 }
 // Ticking keeps your place in the list: the card that followed the ticked one stays where it was on screen.
@@ -7115,7 +7117,11 @@ async function fetchRoutes(legs, then) {
 // ride shorter than the guess). routeTimeOf(a, b) gives { foot: { km, up, down }, car: { km, min } } as known so far
 // (up, down: the metres a walk climbs and drops, from the helper's height reading; null when it has none).
 const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false, rtVer = 0, rtUnreached = false; // rtVer: bumped when a known route is replaced (same count, new values)
-const rtKey = (m, a, b) => m + ":" + (+a.lat).toFixed(4) + "," + (+a.lng).toFixed(4) + ">" + (+b.lat).toFixed(4) + "," + (+b.lng).toFixed(4);
+const rtAt = p => (+p.lat).toFixed(4) + "," + (+p.lng).toFixed(4), rtKey = (m, a, b) => m + ":" + rtAt(a) + ">" + rtAt(b);
+// R-25: every look at a kept plan asks again for each street route it read (thousands on a tick), so each place's part
+// of the key is written once and kept with the place, while its position stays the same (the same text as rtKey writes).
+const rtAtKept = new WeakMap(), rtAtOf = p => { const c = p && typeof p === "object" ? rtAtKept.get(p) : null; if (c && c.lat === p.lat && c.lng === p.lng) return c.s;
+  const s = rtAt(p); if (p && typeof p === "object") rtAtKept.set(p, { lat: p.lat, lng: p.lng, s }); return s; };
 // R-50: the routes measured at build time (tools/routes/pack.cjs, shipped as ROUTEPACK) are known from the start, so a ride
 // planned before the helper answers, or while it is out of reach, is timed from its real route, never the straight line
 // (E88). Both ways round: the way back has the climb as its way down. A route the helper or the device gives later replaces it.
@@ -7136,7 +7142,7 @@ if (typeof ROUTEPACK !== "undefined" && Array.isArray(ROUTEPACK)) for (const [m,
 function routeKnown() { if (!rtKnownList) rtKnownList = [...rtByPair.values()]; return rtKnownList; }
 // R-50: no street route can come in now (no signal, no helper, or the helper did not answer the last time it was asked).
 function routesUnreachable() { return !freeAI || (typeof navigator !== "undefined" && navigator.onLine === false) || rtUnreached; }
-function routeTimeOf(a, b) { const f = rtMem.get(rtKey("foot", a, b)), c = rtMem.get(rtKey("car", a, b)); return f || c ? { foot: f || null, car: c || null } : null; }
+function routeTimeOf(a, b) { const k = rtAtOf(a) + ">" + rtAtOf(b), f = rtMem.get("foot:" + k), c = rtMem.get("car:" + k); return f || c ? { foot: f || null, car: c || null } : null; }
 async function askRouteTimes(pairs) {
   for (const [m, a, b] of pairs) { const k = rtKey(m, a, b); if (rtAsked.has(k) || rtMem.has(k)) continue; rtAsked.add(k);
     const kept = await kv.get("rt:" + k).catch(() => null);
