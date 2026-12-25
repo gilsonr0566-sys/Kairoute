@@ -2255,5 +2255,92 @@
    15.55633,
    19
   ]
- ]
+ ],
+ "islands": {
+  "centre": {
+   "id": "3606197225",
+   "name": "Sicily"
+  },
+  "towns": {
+   "taormina-far": {
+    "island": {
+     "id": "3606197225",
+     "name": "Sicily"
+    },
+    "across": false
+   },
+   "rhegium-far": {
+    "island": null,
+    "across": false
+   }
+  },
+  "sites": {
+   "duomo-me": {
+    "island": {
+     "id": "3606197225",
+     "name": "Sicily"
+    },
+    "across": false
+   },
+   "annunziata": {
+    "island": {
+     "id": "3606197225",
+     "name": "Sicily"
+    },
+    "across": false
+   },
+   "museo-me": {
+    "island": {
+     "id": "3606197225",
+     "name": "Sicily"
+    },
+    "across": false
+   }
+  },
+  "shapes": [
+   {
+    "id": "w59980923",
+    "name": "an island",
+    "rings": [
+     [
+      38.019,
+      15.44133,
+      38.019,
+      15.4415,
+      38.01908,
+      15.4415,
+      38.01908,
+      15.44133,
+      38.019,
+      15.44133
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w274281092",
+    "name": "an island",
+    "rings": [
+     [
+      38.09401,
+      15.63501,
+      38.09401,
+      15.63531,
+      38.09428,
+      15.63531,
+      38.09428,
+      15.63501,
+      38.09401,
+      15.63501
+     ]
+    ],
+    "walk": null
+   }
+  ],
+  "centreShape": null,
+  "big": [
+   "Sicily"
+  ],
+  "km": 25
+ }
 }

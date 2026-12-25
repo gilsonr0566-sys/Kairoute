@@ -1,5 +1,5 @@
 // R-33: a walk or taxi whose real route is known is never planned on the straight-line guess. Made-up rides only (no
-// internet): a walk whose street route goes round the water, a taxi over a mountain road, and the floor (a route
+// internet): a walk whose street route goes round the water, a taxi over a mountain road, and the floor (on the way back to a ship, a route
 // shorter than the guess never shortens it), and hills (E48): a walk's time adds 1 min for every 10 m it climbs and
 // 1 min for every 30 m of a steep way down, says so on the ride, and a big climb is not walked when a ride is quicker;
 // a walk with no known climb never gets a guessed one. Then copies of the engine are planted on every run (real routes
@@ -29,7 +29,41 @@ function run(E) {
   t(taxi(m).min >= 38 * 1.15 + 10 - 1, `a taxi over a mountain road (router 25.5 km, 38 min) is planned with traffic and start-up, about 54 min (got ${taxi(m).min}; guess ${taxi(g).min})`);
   t(taxi(m).source === 'roads', `that taxi time says it comes from the road map, not an estimate (got ${taxi(m).source})`);
   const fl = (p, q) => (p === b && q === c) || (p === c && q === b) ? { car: { km: 12, min: 5 } } : null, f = E.makeTravel({}, {}, null, null, null, null, fl).estimate(b, c);
-  t(taxi(f).min >= taxi(g).min, `a route shorter than the guess never shortens the ride (got ${taxi(f).min}, guess ${taxi(g).min})`);
+  // The guess is the floor only on a ride to a time that can't move (E142): the way back to a ship keeps it; an ordinary
+  // ride is timed on its route (5 min empty roads: 5 x 1.15 + 10 = 16 min, not the 11.8 km guess).
+  t(taxi(f).min === Math.round(5 * 1.15 + 10) && taxi(f).min < taxi(g).min, `an ordinary taxi is timed on its known route, not the straight-line guess (got ${taxi(f).min}, route 16, guess ${taxi(g).min})`);
+  const cb = Object.assign({}, c, { backToShip: true }), gb = E.makeTravel({}, {}, null, null, null, null).estimate(b, cb);
+  const fb = E.makeTravel({}, {}, null, null, null, null, (p, q) => (p === b && q === cb) || (p === cb && q === b) ? { car: { km: 12, min: 5 } } : null).estimate(b, cb);
+  t(taxi(fb).min >= taxi(gb).min, `on the way back to a ship a route shorter than the guess never shortens the ride (got ${taxi(fb).min}, guess ${taxi(gb).min})`);
+  // A guide's time for another way (a bus with its waits) is not a taxi's time (E143): it sets no floor on an ordinary
+  // taxi, and stays the floor on the way back to a ship.
+  { const h = { name: 'Hotel', lat: 64.1402, lng: -21.9079 }, town = { name: 'Harbour town', lat: 64.0667, lng: -21.95, travelNote: 'Bus from the main square, about 50 min one way' };
+    const rr = (p, q) => E.hav(p, h) < 0.05 || E.hav(q, h) < 0.05 ? { car: { km: 10.7, min: 17 } } : null, tx = r => (r.opts || []).find(o => o.kind === 'taxi') || r;
+    const plainT = tx(E.makeTravel({}, {}, null, null, null, null, rr).estimate(town, h)), backT = tx(E.makeTravel({}, {}, null, null, null, null, rr).estimate(town, Object.assign({ backToShip: true }, h)));
+    t(plainT.min < 50, `a guide's 50 min by bus is not the floor of a 17 min taxi (got ${plainT.min})`);
+    const bare = Object.assign({}, town); delete bare.travelNote; const backN = tx(E.makeTravel({}, {}, null, null, null, null, rr).estimate(bare, Object.assign({ backToShip: true }, h)));
+    t(backT.min >= 50 && backT.min > backN.min, `on the way back to a ship the guide's 50 min stays the floor (got ${backT.min}; with no guide time ${backN.min})`); }
+  // The same on the island side of a boat back (E142 review): the ride to the island's pier must make a sailing back.
+  { const ship = { name: 'Ship dock', lat: 37.46, lng: 25.326 }, ipier = { name: 'Island pier', lat: 37.40, lng: 25.24 }, sight = { name: 'Isle sight', lat: 37.396, lng: 25.29, acrossWater: 'Isle', travelNote: 'About 40 minutes by boat from the ship dock.' };
+    const piers = [Object.assign({}, ship), ipier], nearP = (p, q) => E.hav(p, q) < 0.05;
+    const short = (p, q) => (nearP(p, sight) && nearP(q, ipier)) || (nearP(q, sight) && nearP(p, ipier)) ? { car: { km: 2.2, min: 2 } } : null;
+    const land = r => ((r.parts || []).find(x => !x.boat) || {});
+    const backR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(sight, Object.assign({ backToShip: true }, ship)), backG = E.makeTravel({}, {}, null, null, null, piers).estimate(sight, Object.assign({ backToShip: true }, ship));
+    const plainR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(sight, Object.assign({}, ship));
+    t(land(backR).min != null && land(backR).min >= land(backG).min, `on the way back to a ship by boat, the ride to the island's pier keeps the guess as its floor (got ${land(backR).min}, guess ${land(backG).min})`);
+    // And the way out to a fixed booking on the island: the ride from its pier on to the booking keeps the floor.
+    const isleEnd = r => ((r.parts || []).filter(x => !x.boat).slice(-1)[0] || {}), shipA = Object.assign({}, ship);
+    const toFixR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(shipA, Object.assign({ fixed: true }, sight)), toFixG = E.makeTravel({}, {}, null, null, null, piers).estimate(shipA, Object.assign({ fixed: true }, sight));
+    t(isleEnd(toFixR).min != null && isleEnd(toFixR).min >= isleEnd(toFixG).min, `to a fixed booking on an island, the ride from its pier keeps the guess as its floor (got ${isleEnd(toFixR).min}, guess ${isleEnd(toFixG).min})`);
+    // And the ride to this side's pier on the way out to a fixed end across the water (it must make the sailing out).
+    const lpier = { name: 'Old port', lat: 37.43, lng: 25.36 }, piers2 = [lpier, ipier], start = { name: 'Hotel', lat: 37.452, lng: 25.39 };
+    const shortL = (p, q) => (nearP(p, start) && nearP(q, lpier)) || (nearP(q, start) && nearP(p, lpier)) ? { car: { km: 3, min: 2 } } : null;
+    const first = r => ((r.parts || []).find(x => !x.boat) || {});
+    const outR = E.makeTravel({}, {}, null, null, null, piers2, shortL).estimate(start, Object.assign({ fixed: true }, sight)), outG = E.makeTravel({}, {}, null, null, null, piers2).estimate(start, Object.assign({ fixed: true }, sight));
+    const outPlain = E.makeTravel({}, {}, null, null, null, piers2, shortL).estimate(start, Object.assign({}, sight));
+    t(first(outR).min != null && first(outR).min >= first(outG).min, `on the way out to a fixed booking across the water, the ride to the pier keeps the guess as its floor (got ${first(outR).min}, guess ${first(outG).min})`);
+    t(first(outPlain).min != null && first(outPlain).min < first(outG).min, `on an ordinary boat ride out, the ride to the pier is timed on its route (got ${first(outPlain).min}, guess ${first(outG).min})`);
+    t(land(plainR).min != null && land(plainR).min < land(backG).min, `on an ordinary boat ride from an island, the ride to its pier is timed on its route (got ${land(plainR).min}, guess ${land(backG).min})`); }
   // Plans kept from before a street route arrived are made again with it (live check, Nov 25, Kotor: the app held the
   // 48 min road up the mountain, and the plan kept the 31 min guess). The same saved trip is planned with no route known,
   // then again once routes are known for its long rides: no taxi on a known route may keep the guess.
@@ -102,6 +136,13 @@ const PLANTS = [
   ['every ground height read for every point', '05-places.js', 'for (let i = -1; i <= 1; i++) for (let j = -nj; j <= nj; j++) for (const h of grid.get((la + i) + "," + (ln + j)) || [])', 'for (const h of H)'],
   ['the places file\'s ground heights never given to the points', '05-places.js', 'if (best) p.ele = best[2]; };', '};'],
   ['the traveler\'s own hotel left with no ground height', '05-places.js', 'at(d.point); at(d.hotel); at(d.lodging); }', 'at(d.point); at(d.hotel); }'],
+  ['the straight-line guess kept as the floor on every ride', '10-travel.js', '((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)', '((g, c) => g.min > c.min ? g : c)'],
+  ['the island pier ride on the way back left without the floor', '10-travel.js', 'land0(plainPt(a), Bend)) : null;', 'land0(plainPt(a), B)) : null;'],
+  ['the island ride on to a fixed booking left without the floor', '10-travel.js', 'land0(B, E.toFixedEnd(b) ? Object.assign({ fixed: true }, plainPt(b)) : plainPt(b))', 'land0(B, plainPt(b))'],
+  ['the ride to the pier on the way out to a fixed end left without the floor', '10-travel.js', 'land0(a, E.toFixedEnd(b) ? Object.assign({ fixed: true }, L) : L)', 'land0(a, L)'],
+  ['a guide\'s time for a bus taken as the taxi\'s floor', '10-travel.js', 'const said0 = d > 5 && !(byOther && !hardEnd && !E.toFixedEnd(b)) ? saidMin(note) : 0;', 'const said0 = d > 5 ? saidMin(note) : 0;'],
+  ['a guide\'s bus time dropped on the way back to a ship', '10-travel.js', 'const said0 = d > 5 && !(byOther && !hardEnd && !E.toFixedEnd(b)) ? saidMin(note) : 0;', 'const said0 = d > 5 && !byOther ? saidMin(note) : 0;'],
+  ['the floor dropped on the way back to a ship', '10-travel.js', '((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)', '((g, c) => c)'],
 ];
 let blind = 0;
 for (const [name, file, want, to] of PLANTS) {

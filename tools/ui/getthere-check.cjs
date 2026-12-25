@@ -103,7 +103,12 @@ const PLANTS = { 'gt-no-deadline': 'a ship day with no time left is not warned',
       // Across the water: an island the map's paths don't reach, 7-10 km off; the place on it is reached by boat.
       if (kind === 'ship') {
         await p.evaluate(([i, c]) => { const k = window.__kairouteCityOf(i).city.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), la = c.lat, ln = c.lng + 0.09, e = 0.01;
-          window.__kairouteIsles().set(k, { shapes: [{ id: 'test-isle', name: 'Test Isle', walk: false, rings: [[la - e, ln - e, la - e, ln + e, la + e, ln + e, la + e, ln - e, la - e, ln - e]] }], centreShape: 'mainland' }); }, [i, centre]);
+          const isle = { id: 'test-isle', name: 'Test Isle', walk: false, rings: [[la - e, ln - e, la - e, ln + e, la + e, ln + e, la + e, ln - e, la - e, ln - e]] };
+          window.__kairouteIsles().set(k, { shapes: [isle], centreShape: 'mainland' });
+          // A place whose own file holds island outlines (every place file does, E141) plans with those, not the helper's:
+          // the test island goes into the file's outlines too.
+          const P = window.PLACES2 && window.PLACES2[k];
+          if (P && P.islands && Array.isArray(P.islands.shapes)) window.PLACES2 = Object.assign({}, window.PLACES2, { [k]: Object.assign({}, P, { islands: Object.assign({}, P.islands, { shapes: P.islands.shapes.concat([isle]) }) }) }); }, [i, centre]);
         await p.evaluate(() => { const c = document.querySelector('[data-act="gtback"]'); if (c) c.click(); }); await p.waitForTimeout(300);
         await type('Isola Test Cafe', true);
         if (!(await pick(/Isola Test Cafe/))) bad(L, 'the island place is not listed'); else { const w = await ways();

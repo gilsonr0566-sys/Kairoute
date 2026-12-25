@@ -43,6 +43,18 @@ async function run(file) {
   const askSeen = membersLost(asks[0][1].replace(/out geom;`, 45000\)/, 'out tags geom;`, 45000)'));
   console.log(`planted (island outline question drops relation members): ${askSeen ? 'caught' : 'NOT caught - BLIND'}`);
   if (!askSeen) bad.push('the planted island question with "out tags geom" was not seen');
+  // Every place file has asked the map for its island outlines (E141: 33 of 36 had none, so a stop on an island no path
+  // reaches, such as one off the city's shore, was planned by taxi wherever the helper was not asked, as in every test).
+  // "shapes" may be empty (no island within reach) but must be there. Planted: the same files with one file's outlines
+  // taken away.
+  const DATA = path.join(ROOT, 'tools/places/data'), files = fs.readdirSync(DATA).filter(f => f.endsWith('.json')).map(f => [f, JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))]);
+  const noOutlines = fl => fl.filter(([, d]) => !(d.islands && Array.isArray(d.islands.shapes))).map(([f]) => f);
+  const missing = noOutlines(files); if (missing.length) bad.push(`${missing.length} of ${files.length} place files never asked the map for island outlines: ${missing.join(', ')}`);
+  const withShapes = files.find(([, d]) => d.islands && Array.isArray(d.islands.shapes) && d.islands.shapes.length);
+  const outSeen = !!withShapes && noOutlines(files.map(([f, d]) => f === withShapes[0] ? [f, Object.assign({}, d, { islands: undefined })] : [f, d])).length > missing.length;
+  console.log(`planted (a place file with its island outlines taken away): ${outSeen ? 'caught' : 'NOT caught - BLIND'}`);
+  if (!outSeen) bad.push('the planted place file with no island outlines was not seen');
+  console.log(`island outlines: ${files.length - missing.length} of ${files.length} place files`);
   for (const m of bad) console.log('FAIL ' + m);
   console.log(`planted (helper outlines left out): ${seen ? 'caught' : 'NOT caught - BLIND'}`);
   console.log(`isles-any-city-check: ${bad.length ? bad.length + ' failed' : 'all passed'}`);

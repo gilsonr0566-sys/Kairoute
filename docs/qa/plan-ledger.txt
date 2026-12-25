@@ -293,7 +293,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   18:30 evening Dinner: El Nacional 75 min
   suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
-  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
   09:00 start: Hotel near Plaça de Catalunya
   Metro L2, Passeig de Gràcia to Sagrada Família 18 min
@@ -325,7 +325,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   18:30 evening Dinner: Nineteen 75 min
   suggested: Plaça de Catalunya; Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
-  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   09:00 start: Hotel near Plaça de Catalunya
   Metro L3, Catalunya to Vallcarca 30 min
@@ -681,7 +681,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   18:30 evening Dinner: El Nacional 75 min
   suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
-  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
   09:00 start: Hotel near Plaça de Catalunya
   Metro L2, Passeig de Gràcia to Sagrada Família 18 min
@@ -713,7 +713,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   18:30 evening Dinner: Nineteen 75 min
   suggested: Plaça de Catalunya; Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
-  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   09:00 start: Hotel near Plaça de Catalunya
   Metro L3, Catalunya to Vallcarca 30 min
@@ -1064,7 +1064,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   18:30 evening Dinner: El Nacional 75 min
   suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
-  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
   09:00 start: Hotel near Plaça de Catalunya
   Metro L2, Passeig de Gràcia to Sagrada Família 18 min
@@ -1096,7 +1096,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   18:30 evening Dinner: Nineteen 75 min
   suggested: Plaça de Catalunya; Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
-  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   09:00 start: Hotel near Plaça de Catalunya
   Metro L3, Catalunya to Vallcarca 30 min
@@ -1447,7 +1447,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   18:30 evening Dinner: El Nacional 75 min
   suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
-  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
   09:00 start: Hotel near Plaça de Catalunya
   Metro L2, Passeig de Gràcia to Sagrada Família 18 min
@@ -1479,7 +1479,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   18:30 evening Dinner: Nineteen 75 min
   suggested: Plaça de Catalunya; Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
-  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   09:00 start: Hotel near Plaça de Catalunya
   Metro L3, Catalunya to Vallcarca 30 min
@@ -1801,22 +1801,22 @@ day 2 2027-05-11 land vienna austria | 09:00 to 12:47
   says: Free time: about 87 min before lunch at 11:45 am. Linger where you are or look around nearby.
 
 ## g03-lisbon
-day 1 2027-05-10 land lisbon portugal | 09:00 to 15:11
+day 1 2027-05-10 land lisbon portugal | 09:00 to 15:37
   09:00 start: Hotel in central Lisbon, Portugal
-  Taxi or car 85 min
-  10:25 stop: Mafra 145 min
-  walk 7 min
-  12:57 meal Lunch: Restaurantes Olaza Real 35 min
-  Taxi or car 57 min
-  14:29 stop: Praça do Comércio 40 min
+  Taxi or car 56 min
+  09:56 stop: Mafra 180 min
+  Taxi or car 56 min
+  13:52 meal Lunch: RIB - Beef & Wine Lisboa 60 min
+  walk 3 min
+  14:55 stop: Praça do Comércio 40 min
   walk 2 min
-  15:11 end: Hotel in central Lisbon, Portugal 0 min
-  18:30 evening Dinner: RIB - Beef & Wine Lisboa 75 min
+  15:37 end: Hotel in central Lisbon, Portugal 0 min
+  18:30 evening Dinner: Juicy 75 min
   suggested: 25 de Abril Bridge; Palace of Mafra; Padrão dos Descobrimentos; Estrela Basilica; Lisbon Cathedral; São Bento Palace
   says: Belém Tower is closed on Monday, so it's planned on Tuesday.
   says: Jerónimos Monastery is closed on Monday, so it's planned on Tuesday.
   says: In Mafra, the travel guide suggests Churrasqueira Povoense.
-  says: Free time: about 2 h 49 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Ericeira needs about 4 h 16 min there and back with the visit, more than the time left. Also a trip of its own: Sintra, about 5 h 40 min.
+  says: Free time: about 2 h 23 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Ericeira needs about 4 h 16 min there and back with the visit, more than the time left. Also a trip of its own: Sintra, about 4 h 30 min.
 day 2 2027-05-11 land lisbon portugal | 09:00 to 13:41
   09:00 start: Hotel in central Lisbon, Portugal
   Taxi or car 33 min
@@ -1829,10 +1829,10 @@ day 2 2027-05-11 land lisbon portugal | 09:00 to 13:41
   12:35 meal Lunch: Antiga Wine Bar 60 min
   walk 6 min
   13:41 end: Hotel in central Lisbon, Portugal 0 min
-  18:30 evening Dinner: Juicy 75 min
+  18:30 evening Dinner: Yuki Ramen 75 min
   suggested: Lisbon Cathedral; 25 de Abril Bridge; Padrão dos Descobrimentos; National Museum of Ancient Art
   says: Santa Justa Lift is closed on this date.
-  says: Free time: about 4 h 19 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Sintra needs about 5 h 40 min there and back with the visit, more than the time left. Also a trip of its own: Ericeira, about 6 h 10 min.
+  says: Free time: about 4 h 19 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Sintra needs about 4 h 46 min there and back with the visit, more than the time left. Also a trip of its own: Ericeira, about 5 h 4 min.
 
 ## g04-barcelona
 day 1 2027-05-15 sea | no plan
@@ -1888,7 +1888,7 @@ day 2 2027-08-11 land edinburgh scotland | 09:00 to 13:35
   13:35 end: Hotel in central Edinburgh, Scotland 0 min
   18:30 evening Dinner: Roti King 75 min
   suggested: National Museum of Scotland; National Library of Scotland; St Mary's Cathedral; HMY Britannia
-  says: Free time: about 4 h 25 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Linlithgow needs about 5 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Gullane, about 5 h 30 min.
+  says: Free time: about 4 h 25 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Linlithgow needs about 4 h 46 min there and back with the visit, more than the time left. Also a trip of its own: Gullane, about 4 h 48 min.
 
 ## g06-kyoto
 day 1 2027-04-06 land kyoto japan | 09:00 to 16:17
@@ -1909,21 +1909,22 @@ day 1 2027-04-06 land kyoto japan | 09:00 to 16:17
   16:17 end: Hotel in central Kyoto, Japan 0 min
   18:30 evening Dinner: Nowvelle vagne Kyoto 75 min
   suggested: Nijō Castle; Nishi Hongan-ji Temple; Heian Jingū; Kyoto National Museum; Shimogamo Shrine; Ninna-ji Temple
-  says: Free time: about 1 h 43 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Osaka needs about 5 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Koka, about 6 h 10 min.
-day 2 2027-04-07 land kyoto japan | 09:00 to 17:55
+  says: Free time: about 1 h 43 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Koka needs about 5 h 4 min there and back with the visit, more than the time left. Also a trip of its own: Osaka, about 5 h 6 min.
+day 2 2027-04-07 land kyoto japan | 09:00 to 16:56
   09:00 start: Hotel in central Kyoto, Japan
-  Taxi or car 24 min
-  09:24 stop: Tō-ji Temple 40 min
+  Taxi or car 40 min
+  09:40 stop: Uji 180 min
+  Taxi or car 45 min
+  13:25 meal Lunch: The Table of Petite Coron 60 min
+  walk 8 min
+  14:33 stop: Tō-ji Temple 40 min
   Taxi or car 34 min
-  10:38 stop: Ryōan-ji Temple 40 min
-  walk 2 min
-  11:45 meal Lunch: Ryoanji Yudofu - Seigenin 60 min
-  Taxi or car 65 min
-  13:50 stop: Uji 180 min
-  Taxi or car 65 min
-  17:55 end: Hotel in central Kyoto, Japan 0 min
+  15:47 stop: Ryōan-ji Temple 40 min
+  Taxi or car 29 min
+  16:56 end: Hotel in central Kyoto, Japan 0 min
   18:30 evening Dinner: Bungalow Terramachi 75 min
-  says: Free time: about 25 min before lunch at 11:45 am. Linger where you are or look around nearby.
+  suggested: Nijō Castle; Ninna-ji Temple; Shimogamo Shrine; Nishi Hongan-ji Temple
+  says: Free time: about 1 h 4 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Koka needs about 5 h 2 min there and back with the visit, more than the time left. Also a trip of its own: Osaka, about 5 h 10 min.
 
 ## g07-lehavre
 day 1 2027-06-11 sea | no plan
@@ -1942,7 +1943,7 @@ day 1 2027-05-20 arrival southampton england | 14:15 to 17:24
   17:24 end: Hotel in central Southampton, England 0 min
   18:30 evening Dinner: Roosters Piri Piri 75 min
   says: Opening hours not confirmed for Carnival Corporation and World Sailing on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 42 min left after the last stop, before the day ends (8:06 pm). Linger where you like. Winchester needs about 4 h 50 min there and back with the visit, more than the time left. Also a trip of its own: New Forest, about 5 h.
+  says: Free time: about 2 h 42 min left after the last stop, before the day ends (8:06 pm). Linger where you like. New Forest needs about 4 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Winchester, about 4 h 22 min.
 day 2 2027-05-21 embark southampton england | 09:00 to 13:40 | leave by --:--
   09:00 start: Hotel in central Southampton, England
   walk 17 min
@@ -1958,7 +1959,7 @@ day 2 2027-05-21 embark southampton england | 09:00 to 13:40 | leave by --:--
   suggested: Bargate; Southampton Tudor House and Garden; Central Parks; Solent Sky
   says: Leave Mexigo by 2:10 pm, collect your bags at 2:14 pm, and leave for the cruise terminal by 2:29 pm.
   says: Opening hours not confirmed for Southampton Castle and Netley Castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 20 min left after the last stop, before the time to be back (3:00 pm). Linger where you like. Winchester needs about 4 h 50 min there and back with the visit, more than the time left. Also a trip of its own: New Forest, about 5 h.
+  says: Free time: about 1 h 20 min left after the last stop, before the time to be back (3:00 pm). Linger where you like. New Forest needs about 4 h 18 min there and back with the visit, more than the time left. Also a trip of its own: Winchester, about 4 h 20 min.
 
 ## g09-kotor
 day 1 2027-07-07 sea | no plan
@@ -2009,7 +2010,7 @@ day 2 2027-07-09 port dubrovnik croatia | 08:30 to 15:32 | leave by --:--
   15:32 end: Port of Portoc 0 min
   says: Leave for the ship by 4:36 pm.
   says: Opening hours not confirmed for Lovrijenac, Franciscan Church and Monastery and St Blaise's Church and 2 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 43 min left after the last stop, before the time to be back (5:15 pm). Linger where you like. Cavtat needs about 5 h 20 min there and back with the visit, more than the time left.
+  says: Free time: about 1 h 43 min left after the last stop, before the time to be back (5:15 pm). Linger where you like. Cavtat needs about 4 h 20 min there and back with the visit, more than the time left.
 
 ## g11-juneau
 day 1 2027-06-14 sea | no plan
@@ -2143,30 +2144,28 @@ day 2 2027-05-15 port jerusalem from haifa israel | 06:30 to 16:41 | leave by --
   says: The Knesset is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 7:06 am: leave the ship then.
   says: Leave for the ship by 4:45 pm.
   says: Opening hours not confirmed for The Knesset on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 2 h 34 min left after the last stop, before the time to be back (7:15 pm). Linger where you like. Abu Ghosh needs about 4 h 40 min there and back with the visit, more than the time left. Also a trip of its own: Tel Aviv, about 5 h 40 min.
+  says: Free time: about 2 h 34 min left after the last stop, before the time to be back (7:15 pm). Linger where you like. Abu Ghosh needs about 4 h there and back with the visit, more than the time left. Also a trip of its own: Tel Aviv, about 5 h 34 min.
 
 ## g18-reykjavik
-day 1 2027-01-19 land reykjavik iceland | 09:00 to 18:04
-  09:44 start: Hotel in central Reykjavik, Iceland
-  walk 16 min
-  10:00 stop: Hallgrímskirkja 40 min
-  walk 14 min
-  10:54 stop: Tjörnin 40 min (hours not confirmed)
-  walk 5 min
-  11:45 meal Lunch: Shanghai 20 min
-  walk 4 min
-  12:09 stop: Icelandic Phallological Museum 90 min
-  Taxi or car 50 min
-  14:29 stop: Hafnarfjörður 165 min
-  Taxi or car 50 min
-  18:04 end: Hotel in central Reykjavik, Iceland 0 min
-  18:34 evening Dinner: Potturinn og Pannan 75 min
-  left out: src-q116492
-  says: Viðey fits in today's free time only if Hallgrímskirkja is reached too late to see it before it closes at 5:00 pm (46 min late).
-  says: A shorter visit to Hafnarfjörður (2 h 45 min instead of 3 h) so the rest of the day fits.
+day 1 2027-01-19 land reykjavik iceland | 09:00 to 18:02
+  09:00 start: Hotel in central Reykjavik, Iceland
+  Taxi or car 24 min
+  09:24 stop: Viðey 40 min (hours not confirmed)
+  Taxi or car 26 min
+  10:30 stop: Hallgrímskirkja 40 min
+  walk 15 min
+  11:25 stop: Icelandic Phallological Museum 55 min
+  walk 2 min
+  12:22 meal Lunch: Bæjarins beztu pylsur 35 min
+  walk 8 min
+  13:05 stop: Tjörnin 40 min (hours not confirmed)
+  Taxi or car 39 min
+  14:24 stop: Hafnarfjörður 180 min
+  Taxi or car 38 min
+  18:02 end: Hotel in central Reykjavik, Iceland 0 min
+  18:32 evening Dinner: Potturinn og Pannan 75 min
   says: In Hafnarfjörður, the travel guide suggests Tilveran, Viking village or Súfistinn.
-  says: Hallgrímskirkja opens at 10:00 am, so the day starts at 9:44 am.
-  says: Opening hours not confirmed for Tjörnin on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Viðey and Tjörnin on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-01-20 land reykjavik iceland | 09:00 to 14:05
   09:43 start: Hotel in central Reykjavik, Iceland
   Taxi or car 17 min
@@ -2178,7 +2177,7 @@ day 2 2027-01-20 land reykjavik iceland | 09:00 to 14:05
   walk 5 min
   14:05 end: Hotel in central Reykjavik, Iceland 0 min
   18:30 evening Dinner: Restó 75 min
-  suggested: Viðey; Alþingishúsið; Landakotskirkja; Perlan
+  suggested: Alþingishúsið; Landakotskirkja; Perlan; Reykjavík Cathedral
   says: National Museum of Iceland opens at 10:00 am, so the day starts at 9:43 am.
   says: Opening hours not confirmed for Imagine Peace Tower on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 3 h 55 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
@@ -2204,7 +2203,7 @@ day 1 2027-05-15 land venice italy | 09:00 to 14:36
   14:36 end: Hotel in central Venice, Italy 0 min
   18:30 evening Dinner: Al Cafetier 75 min
   suggested: Il Redentore; Correr Museum; Grassi Palace; Santa Maria dei Miracoli Church, Venice; Venetian Ghetto
-  says: Free time: about 3 h 24 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 30 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
+  says: Free time: about 3 h 24 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
 day 2 2027-05-16 land venice italy | 09:00 to 13:38
   09:51 start: Hotel in central Venice, Italy
   walk 9 min
@@ -2218,9 +2217,9 @@ day 2 2027-05-16 land venice italy | 09:00 to 13:38
   walk 21 min
   13:38 end: Hotel in central Venice, Italy 0 min
   18:30 evening Dinner: Muro Venezia San Stae 75 min
-  suggested: Venetian Ghetto; San Zaccaria Church; Il Redentore; Grassi Palace
+  suggested: Venetian Ghetto; San Zaccaria Church; Il Redentore; Grassi Palace; Mestre
   says: Ca' Pesaro opens at 10:00 am, so the day starts at 9:51 am.
-  says: Free time: about 4 h 22 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 30 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
+  says: Free time: about 4 h 22 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre (about 4 h 20 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Padua, about 4 h 54 min.
 
 ## g20-dubai
 day 1 2027-07-20 land dubai uae | 09:00 to 16:39
@@ -2331,45 +2330,44 @@ day 1 2027-05-11 land hamburg germany | 09:00 to 17:37
   Taxi or car 33 min
   17:37 end: Hotel in central Hamburg, Germany 0 min
   18:30 evening Dinner: Old Commercial Room 75 min
-  suggested: Domkirche St. Marien; Elbe Tunnel; Monument to the X-ray and Radium Martyrs of All Nations
+  suggested: Domkirche St. Marien; Elbe Tunnel
   says: Museum für Hamburgische Geschichte is closed on this date.
   says: Museum of Art and Crafts Hamburg opens at 10:00 am, so the day starts at 9:41 am.
   says: Opening hours not confirmed for Chilehaus and Speicherstadt on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 2 2027-05-12 land hamburg germany | 09:00 to 18:05
+day 2 2027-05-12 land hamburg germany | 09:00 to 18:01
   09:00 start: Hotel in central Hamburg, Germany
   walk 7 min
   09:07 stop: St. Michaelis Church, Hamburg 30 min (hours not confirmed)
   Taxi or car 16 min
   10:00 stop: Hamburger Kunsthalle 40 min
   Taxi or car 20 min
-  11:00 stop: St. Pauli 53 min (hours not confirmed)
+  11:00 stop: St. Pauli 90 min (hours not confirmed)
   walk 2 min
-  11:55 meal Lunch: Ustam 35 min
-  Taxi or car 100 min
-  14:10 stop: Itzehoe 135 min
-  Taxi or car 100 min
-  18:05 end: Hotel in central Hamburg, Germany 0 min
-  18:35 evening Dinner: Nom 75 min
-  says: A shorter visit to Itzehoe (2 h 15 min instead of 3 h) so the rest of the day fits.
+  12:32 meal Lunch: Ustam 20 min
+  Taxi or car 64 min
+  13:56 stop: Itzehoe 180 min
+  Taxi or car 65 min
+  18:01 end: Hotel in central Hamburg, Germany 0 min
+  18:31 evening Dinner: Nom 75 min
+  suggested: Lombard Bridge
   says: In Itzehoe, the travel guide suggests Restaurant Himmel+Erde, Ristorante La Grappa or Sabai Jai.
   says: Lunch at Ustam is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Opening hours not confirmed for St. Michaelis Church and St. Pauli on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 3 2027-05-13 land hamburg germany | 09:00 to 17:54
+day 3 2027-05-13 land hamburg germany | 09:00 to 18:05
   09:00 start: Hotel in central Hamburg, Germany
-  Taxi or car 90 min
-  10:30 stop: Buxtehude 98 min
-  walk 2 min
-  12:10 meal Lunch: Amadeus 35 min
-  Taxi or car 90 min
-  14:15 stop: Tierpark Hagenbeck 40 min
+  Taxi or car 67 min
+  10:07 stop: Buxtehude 180 min
+  Taxi or car 55 min
+  14:02 meal Lunch: Flamingo Lodge 20 min
+  walk 4 min
+  14:26 stop: Tierpark Hagenbeck 40 min
   Taxi or car 34 min
-  15:29 stop: St. Catherine's Church, Hamburg 30 min
+  15:40 stop: St. Catherine's Church, Hamburg 30 min
   walk 8 min
-  16:07 stop: International Maritime Museum Hamburg 90 min
+  16:18 stop: International Maritime Museum Hamburg 90 min
   Taxi or car 17 min
-  17:54 end: Hotel in central Hamburg, Germany 0 min
-  18:30 evening Dinner: Petit Bonheur 75 min
-  says: A shorter visit to Buxtehude (2 h 15 min instead of 3 h) so the rest of the day fits.
+  18:05 end: Hotel in central Hamburg, Germany 0 min
+  18:35 evening Dinner: Petit Bonheur 75 min
   says: In Buxtehude, the travel guide suggests Amadeus, Hase & Igel or Hase & Igel.
 
 ## live-nassau
@@ -2835,7 +2833,7 @@ day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   18:30 evening Dinner: El Nacional 75 min
   suggested: Pont del Bisbe; Plaça de Catalunya; Palau de la Música Catalana; Parc de la Ciutadella; Tibidabo
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
-  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 3 h 53 min left after the last stop, before the day ends (6:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 17 2027-07-16 land barcelona | 09:00 to 16:49
   09:00 start: Hotel near Plaça de Catalunya
   Metro L2, Passeig de Gràcia to Sagrada Família 18 min
@@ -2867,7 +2865,7 @@ day 18 2027-07-17 land barcelona | 09:30 to 14:37
   18:30 evening Dinner: Nineteen 75 min
   suggested: Plaça de Catalunya; Parc de la Ciutadella; Montjuïc Castle; Barceloneta beach; Palau de la Música Catalana
   says: Bring lunch for 12:44 pm at Montserrat monastery: places to eat there aren't in the guide yet.
-  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 50 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
+  says: Free time: about 2 h 53 min left after the last stop, before the day ends (5:30 pm). Linger where you like. Tibidabo (about 2 h 32 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Sitges, about 3 h 48 min.
 day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   09:00 start: Hotel near Plaça de Catalunya
   Metro L3, Catalunya to Vallcarca 30 min
@@ -2926,43 +2924,43 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 
 #odd 300 odd trips (seed 1), one fingerprint per day
 #odd odd001-cruise a98bc13d6f eed51cdd5d 3515d47706 04469d4c51 a80ad17508 6a7fa68e25
-#odd odd002-multicity d0ce27ebfc 87d3bfdf07 043ef9f80f 6f524fa646 e8a777100a 793b4089c9
+#odd odd002-multicity d0ce27ebfc 87d3bfdf07 23f33756ff 6f524fa646 e752193500 793b4089c9
 #odd odd003-hop eafbc3ac5a
 #odd odd004-stay 720e09aec1 9c595ee869 25c140a7e0 d26cd0167f
-#odd odd005-cruise f585318ae9 80e2822fc7 03cbe127f9 1e5673649e d3f31873e5 13924f5ad7 c9c24fa94b c99d1a87e9
+#odd odd005-cruise f585318ae9 80e2822fc7 fb49921972 1e5673649e d3f31873e5 13924f5ad7 c9c24fa94b c99d1a87e9
 #odd odd006-multicity 89f733e6b3 171c549400 e6c8c785c4 50500eeae0 e2d559a6fc 19f9a84c31 6ecf6239f3 4b9c50386c f6ef371468
 #odd odd007-hop 907cea1ea9
 #odd odd008-stay 2e67cf2661 7157441aea c7e1a4d088 5c30756e4b e070d5c5b5
-#odd odd009-cruise 804ae8b540 0ad1b17ab5 1b5763e758 07f043ad84 9442fa2e95 68afbac70c
+#odd odd009-cruise 804ae8b540 1f002afb25 1b5763e758 07f043ad84 9442fa2e95 68afbac70c
 #odd odd010-multicity 87d7234929 b0a3137402 619c2e411a 148a1c9ba9 b7aaaa4aa5 c5276dd7bf
-#odd odd011-hop ff3a928cf4
+#odd odd011-hop 82ae105e2f
 #odd odd012-stay 5a940520aa be522a42f1 71b4858cfa
 #odd odd013-cruise 5bf77cecc9 9ad527dd27 9cd2887f2f e00f62d616 2042a5330f
-#odd odd014-multicity 15bce6ac47 9a47e9ff66 f200ef39a6 94bf1071bf 100125a597 663cae03ad
+#odd odd014-multicity 15bce6ac47 21be2c7b98 f200ef39a6 94bf1071bf 100125a597 663cae03ad
 #odd odd015-hop f4fabb15f9
 #odd odd016-stay 96846c8465 3b31321886 e4d381e6ac 8404c7b91d 3a72f9fa0e
 #odd odd017-cruise 9c5e183714 b91e65f8c2 10f0b7fdc7 00394662b1 c30adb84ea 282f97a8b9 62ed2a67ea 16d2e417b8 476a777a55 ac943b12ec 20bfb38749
 #odd odd018-multicity 79fead85d3 c272aec31c c57a988d8b 0f0f62de14 390abc3aef a6c84636e4 46e998a9ca
 #odd odd019-hop 0b00220ea5
 #odd odd020-stay 9aceab93e1 b211b5c8e4 66edfb18c3 665c168a45
-#odd odd021-cruise b9c1db7c08 06d205f71b 3a328ddb84 8d2bc71c90 a9e099da94 f4bd1e5592 e75a08b8d9 c15b413611 cbbf9d4e76
-#odd odd022-multicity 722df72ea5 a8e619e984 46fbaccf17 3973e096e4 cd2f903050 7c6486ca11
+#odd odd021-cruise b9c1db7c08 06d205f71b 3a328ddb84 8d2bc71c90 a9e099da94 f4bd1e5592 e75a08b8d9 c15b413611 1c8e8a3fd4
+#odd odd022-multicity 722df72ea5 c38c1ea19b 46fbaccf17 3973e096e4 cd2f903050 7c6486ca11
 #odd odd023-hop 9b36d8042e
 #odd odd024-stay aa7401d253 d0448a07c1
 #odd odd025-cruise 7afff9f748 8e21c5b1af 674ccd8e58 b6600d7bd6 4b60acc3da
-#odd odd026-multicity 8ee876a46f a42e913cdc b9acfe269d 5b4abfa01f 6bc1a3fe2b a5a9d2078a
+#odd odd026-multicity d5af079a40 a42e913cdc b9acfe269d 5b4abfa01f 6bc1a3fe2b a5a9d2078a
 #odd odd027-hop bce6c0d001
 #odd odd028-stay 24415329b8 491bc97bd4
 #odd odd029-cruise aa9425cfba 29c3c7e385 1b5763e758 ad8e456583
-#odd odd030-multicity 3488e4b14f bfb6003738 4f38493650 cebc3e4569 c004da07d4 4518c0a560
+#odd odd030-multicity e4b384f636 bfb6003738 4f38493650 cebc3e4569 c004da07d4 16b61310f3
 #odd odd031-hop ffc0e20ca5
-#odd odd032-stay f75f0a4a33 bed188a833 a9fb6ee239 39dad33d29 ae0d0d6a73
+#odd odd032-stay 97708f1067 bed188a833 bf8c895cb3 39dad33d29 caa70970f7
 #odd odd033-cruise f7849c3234 1cf7d164d5 1b5763e758 99304f47b6 8610ce4665 1befbc2cfe a0fe2850d0
 #odd odd034-multicity 878ea412dc 7c6d91f8ba 2538b89ce5 fb85118c65 de833a9b11
 #odd odd035-hop 833cb87f3c
 #odd odd036-stay 1c2f3d8d48 93a3048c2c
-#odd odd037-cruise c0861e69fd 6b1e824179 8933580639 081b4cdbaf e55b6d8fc5 e11668a0cc 3479dc0805 c236e067f8
-#odd odd038-multicity d627dc4e64 d5a48c8d6c c226b3c5be b8fd29fdfa ed573dc124 63a74dcb66
+#odd odd037-cruise c0861e69fd 6b1e824179 8933580639 229f3500f6 5a59869901 e11668a0cc 3479dc0805 c236e067f8
+#odd odd038-multicity d627dc4e64 d5a48c8d6c e64906ee57 b8fd29fdfa ed573dc124 63a74dcb66
 #odd odd039-hop 541d89855a
 #odd odd040-stay 0d3f291d8e a154710818 87379747f0 702924c3a9
 #odd odd041-cruise a19b515968 a908b8be9c 535223662c f825c9f0b5 e2a05abc97
@@ -2971,14 +2969,14 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd044-stay 6252d8f291 3ce8020abb
 #odd odd045-cruise 121b299ac3 6c02535803 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
 #odd odd046-multicity cfa11d5ef6 f7c75ae2bd 2fc325ff38 0a08937338 c83cfac356 ec57258b0c f2fa0a7ef0 41cc23497f
-#odd odd047-hop cae1b3b3e3
+#odd odd047-hop f49d00b575
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
-#odd odd049-cruise 46267ce5b5 ca3996b6c2 9883a4f0ca d95da2ac79 18573d238d 250a7906bd 3e58281fc2 03668c61d3
-#odd odd050-multicity 1f76c429fc fc5710511b ef6cf22c2e 9554d88b00 ab25a98e3f c97f28c6bc
+#odd odd049-cruise 2a4a8654f6 ca3996b6c2 9883a4f0ca d95da2ac79 18573d238d 250a7906bd 3e58281fc2 03668c61d3
+#odd odd050-multicity 1f76c429fc fc5710511b ef6cf22c2e 9554d88b00 ab25a98e3f 820586257f
 #odd odd051-hop 51d8efbd9f
-#odd odd052-stay 3974852dd7 8917a97dee de1d908810 744a3e08d8
-#odd odd053-cruise b8d1648df3 b05fbe583d 7107d36956 4217144cb9 918a26bda3 e3d1651026
-#odd odd054-multicity 3b850d9d0f 499e61021b 312b4614ed 2a42c6327a b4f05041a2 821557d553
+#odd odd052-stay 3974852dd7 8917a97dee de1d908810 0c5c42ae40
+#odd odd053-cruise b8d1648df3 2b72632d1c 7107d36956 4217144cb9 918a26bda3 e3d1651026
+#odd odd054-multicity 3b850d9d0f e7a735fb3d 312b4614ed 2a42c6327a b4f05041a2 821557d553
 #odd odd055-hop 6ad288310a
 #odd odd056-stay da3ed570a9 ea0ddb1b51 8e0c74c43c
 #odd odd057-cruise d8c9edebad e974ffd95b f19c7cbbc1 ebd64bae15 b82e5ba57b e245b399e0 212b9fa33b f04ac95ed9
@@ -2990,7 +2988,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd063-hop b3d9998501
 #odd odd064-stay 3c5a2812ae 75dabde15b
 #odd odd065-cruise 8023e0db2e d062999915 5d2a4a68e8 1a16ea0e6a 67c754133b 01c98d1dc2
-#odd odd066-multicity 46a747e071 18b697192f 2128920a0c 1f356cfb8b c7607920b9 e01e293631 685c489c9b b7261266ca 59a48c1f12
+#odd odd066-multicity 7ce4ba7a2e 18b697192f 0ecc95ab60 1f356cfb8b c7607920b9 e01e293631 6e4df54cbf b7261266ca 59a48c1f12
 #odd odd067-hop 42dd9fc8ee
 #odd odd068-stay 6420f55cc4 e2b9600aa3 2f4b7445a0 4c50e51270 7fffeff03b
 #odd odd069-cruise 25a71f3d12 3dcc22b9f2 09e52cea4f d4c4644cfb 918a26bda3 86aa2e66df 60771bf48c af9f70b9c0 862dc44eb1
@@ -3002,7 +3000,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd075-hop 4262222d28
 #odd odd076-stay a0a36a9611 a49a6109c0 01b4f036ee f0faa82345
 #odd odd077-cruise a1edb13918 8484a7af98 8b8affa261 4217144cb9 504a59c7c6 ea9b02749a 87f495670a d6e357df49 51a69b684b
-#odd odd078-multicity b85e1bd53c 9d8bedd59a 6b6a5ee875 a2c93c4a8c 064df0a42c 5d0efb3fc1 44ea8e18f5 35d74c7df2
+#odd odd078-multicity 139de85fed 9d8bedd59a 6b6a5ee875 a2c93c4a8c 064df0a42c 5d0efb3fc1 44ea8e18f5 35d74c7df2
 #odd odd079-hop b6a57723ba
 #odd odd080-stay 3fcc76fc63 187d0780c5
 #odd odd081-cruise 23d91b43bf 47eee45e13 6ebcb9a75f 41dc791265 1bb9181519 a2fb736111
@@ -3010,11 +3008,11 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd083-hop 2b02e0f441
 #odd odd084-stay a5d5f3111e aca53fc2f8 060ee555a7 1a5534605b
 #odd odd085-cruise 468e52af4a 9800a028bd ae222f70a6 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
-#odd odd086-multicity 063b7fe434 7ca113c9ec 7f2abfdd02 65ecb9498b d3c7e6fec4 3e29f30b6a
+#odd odd086-multicity 063b7fe434 7ca113c9ec 7f2abfdd02 65ecb9498b 8bb381b7ef 3e29f30b6a
 #odd odd087-hop dbf34a9db2
 #odd odd088-stay 8cf91de450 bb63d38a2d b2dae30826 64ff848ce5 31882c9a2a
 #odd odd089-cruise d547dd0751 f304792c49 3ffdcee344 53f1b2a252 86f638f450 634505a48b c55a04116c 01917450dc ddb779262c
-#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 ebd93c560e 8bad92ce25 9080cbf232 7efddd2d48 1c5a6dee0b
+#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 ebd93c560e 8bad92ce25 37b2abe889 83a97816bc 3a09eadc5c
 #odd odd091-hop ff3b5109fe
 #odd odd092-stay 01545820ed 8141bc55d6
 #odd odd093-cruise ea6f3170a9 bb2d33a930 13d4aaeddb 891132a63a 193bddd51c dd2d67d2a4 caca599aa0 285ed1741b
@@ -3024,8 +3022,8 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd097-cruise 5a5ef450e4 32f68da6dd 1b5763e758 b9529f2b44 838ea55c96 1fbc223df3 f37019ae8c
 #odd odd098-multicity 56648c24d9 2bcde6ed4d ac7f2f5cfd bdcfbddca1 f0eb38141d 8386155283
 #odd odd099-hop 33a8d870d8
-#odd odd100-stay d60827d930 743f914c85 8951296639
-#odd odd101-cruise a048a99bc4 e76e144bcd 8f4bbe9560 ce5181e2f6 52e5206205 f8227beb5a 9873fc199e
+#odd odd100-stay d60827d930 f50cbb7ff9 8951296639
+#odd odd101-cruise a048a99bc4 e76e144bcd 8f4bbe9560 573e41e6bc c682f08b5f f8227beb5a 9873fc199e
 #odd odd102-multicity 398cf99cc8 23f355e463 dcdb782fb3 3fe8f1d6ae 3aafeb9df7 6c0fb30a7e
 #odd odd103-hop b7b3e1b7e4
 #odd odd104-stay 57847dbfbf 47a203ad6a 39be919d95
@@ -3038,18 +3036,18 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd111-hop 2b54b7e780
 #odd odd112-stay fc42dd03eb 6304d82b15
 #odd odd113-cruise e30e165642 d6c4e0d1c4 1b5763e758 b120330b3b 918a26bda3 c6a7a74602 8736dc6700
-#odd odd114-multicity dd62128242 21f9612a38 7f7461792d 8fe4e6305d 31618902e7 8edf059c73 4735853f87 55e73ae905 ab6b479868 dfc493dd4d af5c45d185
+#odd odd114-multicity dd62128242 21f9612a38 7f7461792d 7ec0748b2e 31618902e7 8edf059c73 4735853f87 55e73ae905 ab6b479868 dfc493dd4d af5c45d185
 #odd odd115-hop b5937765e1
 #odd odd116-stay 1dc472e092 e6319405b3 2fc535c2c6 81e8617f8c f93dd04a4b
-#odd odd117-cruise 6ebc62d8be 22a17b2966 1b5763e758 2c3667138d 918a26bda3 947ef15b47
-#odd odd118-multicity a784aab25a 7cd48626f1 8fcfefd16a 70c988e5cb d3a2a0523b 450cc9ae87
+#odd odd117-cruise 6ebc62d8be 4641071492 1b5763e758 2c3667138d 918a26bda3 947ef15b47
+#odd odd118-multicity cd6db34ac6 7cd48626f1 75a1bf96cc 70c988e5cb d3a2a0523b 450cc9ae87
 #odd odd119-hop 3c6f8ef6e1
 #odd odd120-stay b16b473129 845e0bb961 8ea1d89e44
-#odd odd121-cruise f8c3b2bcac b26bef8044 381318332a 4217144cb9 4cabefbced 0b432acca6 01f8479dfb 39ee9d73f7 b09127d74e
+#odd odd121-cruise f8c3b2bcac b26bef8044 ac20b35729 4217144cb9 4cabefbced 0b432acca6 01f8479dfb 39ee9d73f7 b09127d74e
 #odd odd122-multicity a9961a8c0c 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c c36f9f0b65 3173672ddd 970f09b206
 #odd odd123-hop e5580320c0
-#odd odd124-stay a49b133cf9 63f3ecdcfe f843c97c33
-#odd odd125-cruise c57394e7c1 411513a8c9 1b5763e758 a967e11072 da8700828a b94d03a706 891fa6c306
+#odd odd124-stay e3b551e9f8 63f3ecdcfe 10724a8e7f
+#odd odd125-cruise c57394e7c1 411513a8c9 1b5763e758 a967e11072 da8700828a b94d03a706 6bf9aa1b1b
 #odd odd126-multicity 571978050e fa5fa05862 71854b6847 657b1621df bb96114c35 17f9c9a321 6df282265b 04d0ed4213 416bddb8dd
 #odd odd127-hop 9f46bd9f69
 #odd odd128-stay a384107b16 76d3271e7b 7f7b53a30f ba91d0ba36
@@ -3061,8 +3059,8 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd134-multicity 658481bbbd 8305233179 41a012be93 bad2027fd8 b8f1b3aac4 298db88ac5 c6eb5e12c1 b0b7c4aac5
 #odd odd135-hop 4aa7778505
 #odd odd136-stay 44c4498f2d ea82bc5557 9713903b18 76a9aff130
-#odd odd137-cruise 24cd83b864 3a724a548e ff785d250d ddb11f0de8 40d662bda0 a55cd3a0f6 3a0103c3af
-#odd odd138-multicity b5cfc1458f d68c905e00 d901c34138 756379eb40 98bd605ecd 57eaf1f6fe 0a585bd336 d2ef6bb647 59f8a86149 7205805532 4dfaaaaaf1
+#odd odd137-cruise 24cd83b864 3a724a548e e015e194d9 e3445ef536 40d662bda0 a55cd3a0f6 3a0103c3af
+#odd odd138-multicity b5cfc1458f 5a0b46727a d901c34138 756379eb40 98bd605ecd 57eaf1f6fe 0a585bd336 d2ef6bb647 59f8a86149 7205805532 4dfaaaaaf1
 #odd odd139-hop a23375154e
 #odd odd140-stay 020dbfe9a3 f1cbcf5327
 #odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 957398274a 1a00974ff0
@@ -3070,81 +3068,81 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd143-hop c55fe74d1c
 #odd odd144-stay 2102995a79 4e5e0d86e4
 #odd odd145-cruise 43e1ef654d 15dfb24b85 7b5163c396 9f05fb4edf 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 e708f08222
-#odd odd146-multicity 902b67bb6d 27a7253dcb 1adc63068f 87a5968a92 35772961cf 4c3c175ea4 a18b0410dd bf88f187ba
+#odd odd146-multicity 902b67bb6d 16470134d8 c46d120ad6 02d895bb77 35772961cf 4c3c175ea4 a18b0410dd bf88f187ba
 #odd odd147-hop 7bdeb54b41
 #odd odd148-stay 5488a43525 582d62a203 7c0f53aa15
 #odd odd149-cruise bf3289172e f2d7f7ec21 2309e88f2f e37ba50604 a35548d452 d01286feef cfea315ccd 284a510d71
-#odd odd150-multicity 2e09016963 fb572b9ce6 b7c583fafb 7515ddc228 1b011d3423 2472f4d6c9
+#odd odd150-multicity 2e09016963 063c6da05d b7c583fafb 79c50e290c 1b011d3423 2472f4d6c9
 #odd odd151-hop 05fe849987
-#odd odd152-stay a7805a64ed df35a727f6 5cdb55bf18 07d257679d
+#odd odd152-stay a7805a64ed df35a727f6 5cdb55bf18 3951e0f0e3
 #odd odd153-cruise 7c6ef1d127 ab70bf2a8c 1b5763e758 39eea10ac1 2b0dab23ed d01286feef 01f8479dfb 6e1177d986 f8af140ac4
 #odd odd154-multicity cd7db3ab49 0c0d5336d2 c5900f6e6a 33b283a3b9 50a9fe39c4 dc9735827b
 #odd odd155-hop 976e11947d
-#odd odd156-stay 99a55806a4 01eb35eff1 c990539e95 b92c86b9f5 cb39c24fc3
+#odd odd156-stay 99a55806a4 efbb424c76 e85c29deac b92c86b9f5 831fbe2eff
 #odd odd157-cruise fba9e1c7c1 a426b66367 e250f3ba5d 2efcfa6895 a46462e36e a272d96077 f20bec6efa c44d96bf20 2e27cb8511
 #odd odd158-multicity bea64563a2 81aa1abe2a 9aebcfa7c9 3e150f5d20
 #odd odd159-hop 9e189af88e
-#odd odd160-stay 63fc26388e 7efb2f6b29 eeba701c64 d2775f98b5
+#odd odd160-stay 63fc26388e c694a137ef eeba701c64 d2775f98b5
 #odd odd161-cruise f6a3e9f67a b162fdd54d 885ea05d15 77b59ef1c2 c641f6e5f5 c4909715a0 7b2b6953a7 c64912c38c 8560f3914a
-#odd odd162-multicity 7bd7e411c9 6c1ff92d35 5ccaeeca8a 53a9e7dfe0
+#odd odd162-multicity 7bd7e411c9 6c1ff92d35 d5a22fb97d b16c20a12d
 #odd odd163-hop 701315d55f
 #odd odd164-stay 3f83597304 bcbb88de52 f55fc19f0e
 #odd odd165-cruise 7fc170e06a f9dd5f70bf 6238304055 8dd78a38be 3483a68ba2 c2d9bbb12a 0fd14b0430
-#odd odd166-multicity 0db1d46de6 70c31a16fa 3aa6989745 f86222c632 78edd5b2b7 0861cd1494 549514e86b abb3cf7557 11975a0c0a ababe59db9 051cb5e514
+#odd odd166-multicity 74dcc075d0 6b25500858 3aa6989745 f86222c632 78edd5b2b7 0861cd1494 549514e86b abb3cf7557 11975a0c0a ababe59db9 051cb5e514
 #odd odd167-hop 061aa55de0
 #odd odd168-stay 0e49f5a4d8 1b0e0a2037 ef1eb26361 a967d2a94f 3ea0abfeb7
-#odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 e4cb2ae9e4 eadf60dabc 13d08d8f5d 3f9a0a9301
+#odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 e4cb2ae9e4 11e48e66ed 13d08d8f5d 3f9a0a9301
 #odd odd170-multicity 6440861135 488dcd2267 0c1dd2ffec 6cd69b6243 2482423c9a 6720e02752 f884b099e7 e55805970d
 #odd odd171-hop 420378d7c5
 #odd odd172-stay c45fbd50c9 dc02e72410 47f9f94d2c f5d3bbf8d4
 #odd odd173-cruise 878fbc4815 153dfe0e82 b369a2ad7d 63d913b2cd c5b8ddcbe5 d01286feef e9ce915cfa b61ec7f67a
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 8e1789e0df 82dcd5e955 a54f0120d4 73ee3a99f1 2f3f4cbf9e 82ad30cc29
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 d58344adc3 82dcd5e955 a54f0120d4 73ee3a99f1 2f3f4cbf9e 82ad30cc29
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay 3b80dd24ce 92274f61fb
 #odd odd177-cruise c7d2832c62 9a62f9cd9a 1b5763e758 52c629fe54 42c3208956 3c5e1cb942 9d004c67d6 1d07866858
 #odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 681a5a9db6 0a08a79b71 3d46e2b11a b2e6de73a7 2a3ee5bab6 66bae1d2e0 ebdb81cb54 305bd46d55
 #odd odd179-hop 420378d7c5
-#odd odd180-stay 55bbda6d40 a3fd3b1408 faa15196e2 85b688dbb6 865e1ee5bb
-#odd odd181-cruise 1ba6f00323 6d54e5413b 27025d2485 7278f1cf8b fb37dc772c 65cb08a1eb 2b9152212e 2f582c1e02
+#odd odd180-stay cafb9d62a9 d7910bd805 402af9fa96 973d1919a3 865e1ee5bb
+#odd odd181-cruise 1ba6f00323 6d54e5413b 27025d2485 7278f1cf8b fb37dc772c 65cb08a1eb 0a2cd6fcb3 2f582c1e02
 #odd odd182-multicity 2213858ec0 0ced02b8cb f6eb70d65c c4e886c2e3 b2511ae06b 3474f8d106 d2208c309f 487e8fd7f3
 #odd odd183-hop 8d80fba79d
 #odd odd184-stay b49e9ef07b 23132fe516
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
 #odd odd186-multicity 5bf749c1a9 c31dce9fd2 1eee5cdefa 8cb893989a 30031aec2b 78b8e58a81 bf95092614 def2896920 bfeb2a1be6 d6321b138b 7cd5290574
-#odd odd187-hop d0e58fe2b7
-#odd odd188-stay a7a43c514e 37ee1a092c d1907c5fc0 3878f65fc0
+#odd odd187-hop 50d5795995
+#odd odd188-stay 3c157519ce 37ee1a092c 2636ef8bb5 45045c9375
 #odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 d32eb5ad9f 03d4314570 f860ca6a2c 0fbb44af12 6ec965728d 59392a3107
-#odd odd190-multicity 5a40d03484 4e68c9e127 55462c5169 ea21d03755 6e9d62e530 d40511234e c4cb5f00e8 703bd168d9 11ba48e57d
+#odd odd190-multicity 5a40d03484 3f8bcc0aa5 55462c5169 ea21d03755 6e9d62e530 d40511234e 37379c38d4 703bd168d9 3555c90bb9
 #odd odd191-hop 641e2cf9e0
 #odd odd192-stay 9d166440e1 42c806305d e49416e660 190b517c09
-#odd odd193-cruise f498691c89 c6b8e79336 1b5763e758 5c81443d51 46ab873548 d1f796681e
-#odd odd194-multicity 7f1b4dc78d 50e7a4b8fc e363194fda bf1f9e6beb ced4266a2b 1905527922
-#odd odd195-hop 932ad155cb
+#odd odd193-cruise f498691c89 c6b8e79336 1b5763e758 133508954b 46ab873548 d1f796681e
+#odd odd194-multicity 7f1b4dc78d 50e7a4b8fc e363194fda 6db6b0c5dd c9b73b6b47 1905527922
+#odd odd195-hop 489e2a1b0a
 #odd odd196-stay 85a1f7135b 9956ebcbb2 81232b9514
 #odd odd197-cruise 9f735b7065 449ec5d396 e84f61c2c8 ff942a59a6 3c35356fdf e063fc9fc0 a79f39ffc2 2b57c3db7a
-#odd odd198-multicity dd681c1cb1 8213c61167 3030d61461 b37cbbab90 1194348a65 9baf0e9bbe
+#odd odd198-multicity dd681c1cb1 8213c61167 3030d61461 0a31a06938 40ec462ea5 9baf0e9bbe
 #odd odd199-hop b14977484d
 #odd odd200-stay 8f07d42bfb ad32174f2d 93b3df65a2 309702fca6 5a069626c7
 #odd odd201-cruise 2e1a0305e7 3888fc9c12 af68eac809 d54bd066a6 4c5ad77a3a dab344e03e 9aeba51c35 4f6b6c64ad e087860606
 #odd odd202-multicity 28374a5366 a426d09dee c3056d7112 0b3e738edf 4114fff7df 2202a7d6b4 e26d96b3ce 791255de66 f04a3676ef 951dba74f3 3a41c5de1a
 #odd odd203-hop 7b9bed348f
-#odd odd204-stay a9e7ecbc7a f6e2d9da56 d9d07045ea 1f9529c868
+#odd odd204-stay dcfa6000ad f6e2d9da56 d9d07045ea 1f9529c868
 #odd odd205-cruise 9103905f00 22ae2e5a8b c604f1a4a4 22dc90c962 c5b8ddcbe5 f4bd1e5592 fbd5843d93 9b0a840a77
 #odd odd206-multicity 83656660f0 86433c8b0b 90cf1b1181 bf0ac951b2 998e0ba463
 #odd odd207-hop a1bfc59fa4
 #odd odd208-stay de42e9ea54 dbb9907dfa d045b489f1
 #odd odd209-cruise bfd2349078 95d783438d 996e3eeee9 7fc43292d5 0ca098861c 3077720a5b
-#odd odd210-multicity e4d4a648a7 c6820b9955 cb874787e8 562d8c807d ed8993a2e8 4199647ed8 9a764a19ec 780289ef3f
+#odd odd210-multicity b4329815d3 c6820b9955 cb874787e8 562d8c807d ed8993a2e8 4199647ed8 9a764a19ec 780289ef3f
 #odd odd211-hop 77fb4cfee1
-#odd odd212-stay cd435f399b ef73199d04 c8b1e0d08d
+#odd odd212-stay cd435f399b ef73199d04 d77d2866e9
 #odd odd213-cruise 660d254995 187b2e0e74 f268c88a86 250869e82a c1cc06f443 576125505d
-#odd odd214-multicity a9676327a8 6d130372a7 13398ed5e1 b74dda7444 a8b932182a aa47eacb19 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f ee45a0e327 bd07bc1c6e
+#odd odd214-multicity f63a3c0761 6d130372a7 13398ed5e1 b74dda7444 a8b932182a c6ad6e21c5 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f 666518ed02 bd07bc1c6e
 #odd odd215-hop 101c42cb96
-#odd odd216-stay 10141a6e10 de96903622 b41067959e 7803729150
+#odd odd216-stay da9d85e20d de96903622 c33d5e5a47 7803729150
 #odd odd217-cruise 7e01aeee8d 9e2fdf2681 7771f8f96a 295c89e858
 #odd odd218-multicity dd4ea38d5b b59aa05654 1bcf440d47 2cb7b99e53 0350f73cb0 2e43b70e9c 71c4d0e877 8cbad10c17
 #odd odd219-hop 470a18b333
-#odd odd220-stay f4760c4a9c 89cdcb552f d3113b2ab3 423e0d07d0
+#odd odd220-stay e8f2db5013 89cdcb552f d3113b2ab3 423e0d07d0
 #odd odd221-cruise d592d6e011 2bb082388d d011e6b22d f2183d1f0c 918a26bda3 ac1ee709ac
 #odd odd222-multicity 431a565390 6ed047ff6a 785ea134b4 1622f89429 df0e706dd9
 #odd odd223-hop 4bd6385e47
@@ -3156,23 +3154,23 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd229-cruise eb3ceb789b 22184c69dd 10bad6f7ac 4217144cb9 dbcf98f707 3e5b3bf7f8
 #odd odd230-multicity 97eae44d9a 2db01c4d3b 8cce4e3038 db75c02f4a
 #odd odd231-hop 666e5de5b7
-#odd odd232-stay 9e58cbcda8 7f982a4d59
+#odd odd232-stay 91a7321e94 6f5fa8b629
 #odd odd233-cruise ca732d8c11 6f27e448ca 9c3eeaae02 78caad9e2e 918a26bda3 3d45ff7340 d79397f72f
 #odd odd234-multicity 6651b54dc4 9fedd19539 4bb6d07aed f39dfbeddc
 #odd odd235-hop 420378d7c5
-#odd odd236-stay 7cb0cd39f4 5e91ec4483 3d519c23d4 2cac70682b
+#odd odd236-stay 06320c9e61 5e91ec4483 e00f69776d 5b2f53d371
 #odd odd237-cruise e397ad4159 8e21c5b1af cbdd2098b9 bbffadbfae 6854ee6601 40de7d90c4 e199658142
-#odd odd238-multicity 0aed258254 1a37aeb836 068d2778f0 86b223478e 9654b8198e
+#odd odd238-multicity 6e365c42f6 1a37aeb836 068d2778f0 86b223478e 9654b8198e
 #odd odd239-hop 907cea1ea9
-#odd odd240-stay 4e03e11553 9396ef088b 8d14e24282 4844eaaf79
+#odd odd240-stay 4e03e11553 bbfda768e5 8d14e24282 4844eaaf79
 #odd odd241-cruise e99523de4c 249407ba30 3070b50c26 b9348f2582 2785c941ad 06ff3439dd d769bc02b7
 #odd odd242-multicity e745cbdbd1 f48775f236 8d4db1a038 eb67585862 78cbee50f6 6a4df8afe7 3271b2b878
 #odd odd243-hop 7492491a51
 #odd odd244-stay ed75c2c985 54f93f3d94 8520b64278 2d8badb47b
-#odd odd245-cruise 1f4fc080d1 93015dcf74 36402d2365 4217144cb9 967ffab2ed e7269e64a0 b5ce1eb5db
-#odd odd246-multicity f21e2fa2e1 f97cc014f6 8c24f8c64c 5d5848118d 474a0efb85 3e75de6d3f 4eb6330bdb dc896df46c 8b4580ddad e5811b6c51
+#odd odd245-cruise 1f4fc080d1 93015dcf74 a7eb2e3a62 4217144cb9 545689f1b0 e7269e64a0 b5ce1eb5db
+#odd odd246-multicity f21e2fa2e1 f97cc014f6 8c24f8c64c 5d5848118d 474a0efb85 3e75de6d3f 4eb6330bdb f2c2336a90 fe45bacf3e e5811b6c51
 #odd odd247-hop 02cfee6300
-#odd odd248-stay 3ac4a99df7 3a6276ee0d 5ecf66ca7f c4ad7c574e 02c73cdeff
+#odd odd248-stay 3ac4a99df7 0a6c6c2e6e 5ecf66ca7f 31a84b9bb0 9b2d56678d
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 8e8c48647d 2e9a233cb1
 #odd odd250-multicity 3f23123a83 21ea86a091 86156ed073 8071e9dbd4 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
 #odd odd251-hop 47d85a808e
@@ -3182,7 +3180,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd255-hop dd660b9c2f
 #odd odd256-stay 0d489b8a14 b1f872bcab
 #odd odd257-cruise 7a36fd02b3 92f257e875 1808bbf65a f2183d1f0c 0ddd42424e 03d3e4223d
-#odd odd258-multicity cb8dd2a721 2c3ee9ae4c 78d9c93612 f02e89d948 73265ec166 03d3e4223d
+#odd odd258-multicity 04133f00b7 fc27117bdb b0c440f280 f02e89d948 73265ec166 03d3e4223d
 #odd odd259-hop b696ae6be0
 #odd odd260-stay b0e4b30c96 52de5acb03
 #odd odd261-cruise 885b40fbd9 7a4a22e2f3 ce57b234dc 0fc95c89f8 cde2bd422e a0bbef1db0 96f8e1f692
@@ -3194,7 +3192,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd267-hop 4ac2114b93
 #odd odd268-stay 35354765b4 268e9f9379 b7bd586798
 #odd odd269-cruise bcac17735c 2501d29166 1b5763e758 8068d3e4b5 c15aab31af a813ef9134 01f8479dfb 70a54f5a21 288d58c25c
-#odd odd270-multicity 22b29b5ba3 f4e974514c 8ece1be59a 4e9e1c456c
+#odd odd270-multicity bba4a8fd6b f4e974514c 8ece1be59a 4e9e1c456c
 #odd odd271-hop 454d618dc3
 #odd odd272-stay 70f01ddce4 5111de1bd3
 #odd odd273-cruise dd1d870626 75073934e7 d48992b057 af4a3bf08a f3be60c083 9cebe78531
@@ -3204,24 +3202,24 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd277-cruise 6f2c65b615 f7fb35221b 393000198b 90b2157106 918a26bda3 b493b40355 bae7e4b994 519f59d471 e8cd19027e
 #odd odd278-multicity 5fb59895cd 1abd352672 a1221565b9 1a05284839 6a4a8bbfa5 14182c5d2c a9b99919e1
 #odd odd279-hop 0dc37b50c4
-#odd odd280-stay f7ba3cf86a b77d2c8ea1 6279532f6a
+#odd odd280-stay ef63627dd7 bbd5f7a7e1 71862f8cbc
 #odd odd281-cruise b721d4a4d3 69076fe49b fb29e38f02 1ec06de0fe cdd2ccb026
 #odd odd282-multicity a190169490 9a7fbde2bd 83051f1369 4164f807a6 8553d577e9
 #odd odd283-hop b67747ea49
 #odd odd284-stay 5e466633e1 6d102857b3 f99a26c0c9 862044a062 26f5227dc6
-#odd odd285-cruise e7e3f9ed7c 71000f03ca 8b4cc5fce8 e584986012 c5b8ddcbe5 fa732411bf d88f6b08a4
-#odd odd286-multicity ece0e73b99 cd9c2d19c7 e61b86f591 446d768311 05bfc8b20e 3a7045b3fe f99e88009a 9e3d6d235a
+#odd odd285-cruise e7e3f9ed7c 71000f03ca 8b4cc5fce8 345e1ac22d c5b8ddcbe5 fa732411bf d88f6b08a4
+#odd odd286-multicity 3358aaac03 cd9c2d19c7 bf9b1c0c66 446d768311 05bfc8b20e 3a7045b3fe f99e88009a 9e3d6d235a
 #odd odd287-hop 2d8ec5243a
 #odd odd288-stay 236fdd936a e714907967 4346bd1519
 #odd odd289-cruise 515a3a64b8 6ecdc8bae0 10bad6f7ac f2183d1f0c 4039dcec2f 2d2239a09f 8bbaedcb5d
-#odd odd290-multicity bf04ef750b a4a22810e5 c05f55d7d1 0b1eab50e0 fd7e45d03c 132842b5db
+#odd odd290-multicity bf04ef750b a4a22810e5 c05f55d7d1 0b1eab50e0 fd7e45d03c eaa1eba4b4
 #odd odd291-hop 0972a8d938
 #odd odd292-stay eec87429f2 8a4021426b 197e6e05fc a79ae3d2a7 6814c284ea
 #odd odd293-cruise ef878e0cae df8044c2cd a7d8ca357d c5bf46b00a 1fe4af264a d1650ebdb3
-#odd odd294-multicity 11d3029f55 b0bb5646cc 69d0378375 35576751e5 057af351b0
+#odd odd294-multicity 11d3029f55 b0bb5646cc 69d0378375 ee3d253d57 057af351b0
 #odd odd295-hop 0c6d8ac7c1
-#odd odd296-stay cc730833de 3e88c6f2db f3b2a1a15f
+#odd odd296-stay cc730833de 3e88c6f2db c21daa4e40
 #odd odd297-cruise f9e582dd7e 76f5832774 9c06280731 e4c7885e93 cc89e4d0e9 a7957a7c9f d8883c3e6f 57d0b3e604 8c986d9353
-#odd odd298-multicity b43b2fc4fa d908be611b 5949a080ac bcdbe19cce fff8607ec9 28b15dabc1 65e2f10db6 673198b96d
+#odd odd298-multicity b43b2fc4fa d908be611b e2f33dc015 bcdbe19cce f792cb1a0f 0168ac92f4 65e2f10db6 673198b96d
 #odd odd299-hop 8fdf4a3fac
 #odd odd300-stay d286579dbf 074e6a762a b6f7d13851 5f2c1400e5 45ac869fff
