@@ -43,6 +43,18 @@ function run(E) {
     const backR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(sight, Object.assign({ backToShip: true }, ship)), backG = E.makeTravel({}, {}, null, null, null, piers).estimate(sight, Object.assign({ backToShip: true }, ship));
     const plainR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(sight, Object.assign({}, ship));
     t(land(backR).min != null && land(backR).min >= land(backG).min, `on the way back to a ship by boat, the ride to the island's pier keeps the guess as its floor (got ${land(backR).min}, guess ${land(backG).min})`);
+    // And the way out to a fixed booking on the island: the ride from its pier on to the booking keeps the floor.
+    const isleEnd = r => ((r.parts || []).filter(x => !x.boat).slice(-1)[0] || {}), shipA = Object.assign({}, ship);
+    const toFixR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(shipA, Object.assign({ fixed: true }, sight)), toFixG = E.makeTravel({}, {}, null, null, null, piers).estimate(shipA, Object.assign({ fixed: true }, sight));
+    t(isleEnd(toFixR).min != null && isleEnd(toFixR).min >= isleEnd(toFixG).min, `to a fixed booking on an island, the ride from its pier keeps the guess as its floor (got ${isleEnd(toFixR).min}, guess ${isleEnd(toFixG).min})`);
+    // And the ride to this side's pier on the way out to a fixed end across the water (it must make the sailing out).
+    const lpier = { name: 'Old port', lat: 37.43, lng: 25.36 }, piers2 = [lpier, ipier], start = { name: 'Hotel', lat: 37.452, lng: 25.39 };
+    const shortL = (p, q) => (nearP(p, start) && nearP(q, lpier)) || (nearP(q, start) && nearP(p, lpier)) ? { car: { km: 3, min: 2 } } : null;
+    const first = r => ((r.parts || []).find(x => !x.boat) || {});
+    const outR = E.makeTravel({}, {}, null, null, null, piers2, shortL).estimate(start, Object.assign({ fixed: true }, sight)), outG = E.makeTravel({}, {}, null, null, null, piers2).estimate(start, Object.assign({ fixed: true }, sight));
+    const outPlain = E.makeTravel({}, {}, null, null, null, piers2, shortL).estimate(start, Object.assign({}, sight));
+    t(first(outR).min != null && first(outR).min >= first(outG).min, `on the way out to a fixed booking across the water, the ride to the pier keeps the guess as its floor (got ${first(outR).min}, guess ${first(outG).min})`);
+    t(first(outPlain).min != null && first(outPlain).min < first(outG).min, `on an ordinary boat ride out, the ride to the pier is timed on its route (got ${first(outPlain).min}, guess ${first(outG).min})`);
     t(land(plainR).min != null && land(plainR).min < land(backG).min, `on an ordinary boat ride from an island, the ride to its pier is timed on its route (got ${land(plainR).min}, guess ${land(backG).min})`); }
   // Plans kept from before a street route arrived are made again with it (live check, Nov 25, Kotor: the app held the
   // 48 min road up the mountain, and the plan kept the 31 min guess). The same saved trip is planned with no route known,
@@ -118,6 +130,8 @@ const PLANTS = [
   ['the traveler\'s own hotel left with no ground height', '05-places.js', 'at(d.point); at(d.hotel); at(d.lodging); }', 'at(d.point); at(d.hotel); }'],
   ['the straight-line guess kept as the floor on every ride', '10-travel.js', '((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)', '((g, c) => g.min > c.min ? g : c)'],
   ['the island pier ride on the way back left without the floor', '10-travel.js', 'land0(plainPt(a), Bend)) : null;', 'land0(plainPt(a), B)) : null;'],
+  ['the island ride on to a fixed booking left without the floor', '10-travel.js', 'land0(B, E.toFixedEnd(b) ? Object.assign({ fixed: true }, plainPt(b)) : plainPt(b))', 'land0(B, plainPt(b))'],
+  ['the ride to the pier on the way out to a fixed end left without the floor', '10-travel.js', 'land0(a, E.toFixedEnd(b) ? Object.assign({ fixed: true }, L) : L)', 'land0(a, L)'],
   ['the floor dropped on the way back to a ship', '10-travel.js', '((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)', '((g, c) => c)'],
 ];
 let blind = 0;
