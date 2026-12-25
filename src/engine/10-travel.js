@@ -281,11 +281,14 @@
       const lp = named ? { q: named, d: E.hav(land, named) } : routed || nearestPier(land, E.PIER_KM);
       const useL = lp && lp.d >= E.PIER_AT, useB = bp && bp.d >= E.PIER_AT && (!lp || E.hav(lp.q, bp.q) > 1);
       if (!useL && !useB) return null;
-      const L = useL ? { lat: lp.q.lat, lng: lp.q.lng } : null, B = useB ? { lat: bp.q.lat, lng: bp.q.lng } : null, out = boatEnd === b;
+      const out = boatEnd === b, L = useL ? { lat: lp.q.lat, lng: lp.q.lng } : null;
+      // On the way back to a time that can't move, the ride to the island's pier must make a sailing back too: it keeps the
+      // straight-line floor (E142 review), as the ride on to the end does.
+      const B = useB ? { lat: bp.q.lat, lng: bp.q.lng } : null, Bend = B && !out && E.toFixedEnd(b) ? Object.assign({ fixed: true }, B) : B;
       // The ride on land to (or from) the pier is planned as any ride (walk, its lines, a taxi); on the island the pier
       // and the place are on the same land, so it is a walk or a ride, never another boat.
       const land0 = (x, y) => { const g = estimate(x, y); return g.noPack || g; }; // R-54: never on a timetable that came with the app
-      const gL = useL ? (out ? land0(a, L) : land0(L, b)) : null, gB = useB ? (out ? land0(B, plainPt(b)) : land0(plainPt(a), B)) : null;
+      const gL = useL ? (out ? land0(a, L) : land0(L, b)) : null, gB = useB ? (out ? land0(B, plainPt(b)) : land0(plainPt(a), Bend)) : null;
       const from = out ? (lp && lp.q.name) : (bp && bp.q.name), at = out ? (bp && bp.q.name) : (lp && lp.q.name);
       const boat = { boat: true, from: out ? (useL ? lp.q.name : null) : (useB ? bp.q.name : null), at: out ? (useB ? bp.q.name : null) : (useL ? lp.q.name : null) };
       const parts = out ? [gL && groundOf(gL, lp.q.name, true, L), Object.assign(boat, useB ? { to: B } : {}), gB && groundOf(gB, bp.q.name, false)]
@@ -389,7 +392,10 @@
         // By road: a taxi or car, on the road network's time when the places database has it, else the road estimate.
         // The guide's own time for the ride (a winding road it knows) is the floor, never the label.
         if (d >= 0.6 || !opts.length) {
-          const r = pinned && pinned.mode !== "walk" && pinned.mode !== "boat" ? { km: pinned.km || d * 1.3, min: Math.round(pinned.min) } : rCar ? ((g, c) => c.min > g.min ? c : g)(road(d), { km: rCar.km, min: Math.round(rCar.min * 1.15 + 10), routed: true }) : road(d);
+          // A known road route is timed on the router (x1.15 + 10 min). On a ride to a time that can't move (the way back to
+          // a ship, train or plane, or a fixed booking) the straight-line guess stays the floor. On any other ride the route
+          // stands (real-world check, Dec 25: the floor planned town taxis at 2.5 to 4 times their measured time).
+          const r = pinned && pinned.mode !== "walk" && pinned.mode !== "boat" ? { km: pinned.km || d * 1.3, min: Math.round(pinned.min) } : rCar ? ((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)(road(d), { km: rCar.km, min: Math.round(rCar.min * 1.15 + 10), routed: true }) : road(d);
           // A guide's ride time far beyond the road to the map point (over twice it, and 30 min more) is about another spot
           // than the one on the map (real-world check, Nov 24: a ranch "about 1 hour 30 minutes" from the city, mapped 10 km
           // out, a 13 min drive): not used, and said. On the way to a ship, train or plane the longer time is kept (the place

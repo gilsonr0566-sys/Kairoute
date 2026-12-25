@@ -16988,5 +16988,473 @@
    2.16582,
    40
   ]
- ]
+ ],
+ "islands": {
+  "centre": null,
+  "towns": {
+   "montserrat": {
+    "island": null,
+    "across": false
+   },
+   "sitges": {
+    "island": null,
+    "across": false
+   },
+   "girona": {
+    "island": null,
+    "across": false
+   },
+   "tibidabo": {
+    "island": null,
+    "across": false
+   }
+  },
+  "sites": {
+   "sagrada": {
+    "island": null,
+    "across": false
+   },
+   "parkguell": {
+    "island": null,
+    "across": false
+   },
+   "batllo": {
+    "island": null,
+    "across": false
+   },
+   "pedrera": {
+    "island": null,
+    "across": false
+   },
+   "gothic": {
+    "island": null,
+    "across": false
+   },
+   "rambla": {
+    "island": null,
+    "across": false
+   },
+   "picasso": {
+    "island": null,
+    "across": false
+   },
+   "smdm": {
+    "island": null,
+    "across": false
+   },
+   "palau": {
+    "island": null,
+    "across": false
+   },
+   "santpau": {
+    "island": null,
+    "across": false
+   },
+   "bunkers": {
+    "island": null,
+    "across": false
+   },
+   "gracia": {
+    "island": null,
+    "across": false
+   },
+   "santantoni": {
+    "island": null,
+    "across": false
+   },
+   "ciutadella": {
+    "island": null,
+    "across": false
+   },
+   "barceloneta": {
+    "island": null,
+    "across": false
+   },
+   "montjuic": {
+    "island": null,
+    "across": false
+   },
+   "mnac": {
+    "island": null,
+    "across": false
+   },
+   "born": {
+    "island": null,
+    "across": false
+   },
+   "placareial": {
+    "island": null,
+    "across": false
+   },
+   "bisbe": {
+    "island": null,
+    "across": false
+   },
+   "amatller": {
+    "island": null,
+    "across": false
+   },
+   "arc": {
+    "island": null,
+    "across": false
+   },
+   "colom": {
+    "island": null,
+    "across": false
+   },
+   "catalunya": {
+    "island": null,
+    "across": false
+   },
+   "palauguell": {
+    "island": null,
+    "across": false
+   },
+   "src-q159848": {
+    "island": null,
+    "across": false
+   },
+   "src-q336246": {
+    "island": null,
+    "across": false
+   },
+   "src-q17155": {
+    "island": null,
+    "across": false
+   },
+   "src-q746333": {
+    "island": null,
+    "across": false
+   },
+   "src-q275715": {
+    "island": null,
+    "across": false
+   },
+   "src-q861252": {
+    "island": null,
+    "across": false
+   },
+   "src-q1067140": {
+    "island": null,
+    "across": false
+   },
+   "src-q867072": {
+    "island": null,
+    "across": false
+   },
+   "src-q1147977": {
+    "island": null,
+    "across": false
+   },
+   "src-q807915": {
+    "island": null,
+    "across": false
+   },
+   "src-q2330791": {
+    "island": null,
+    "across": false
+   },
+   "src-q616238": {
+    "island": null,
+    "across": false
+   },
+   "src-q1062480": {
+    "island": null,
+    "across": false
+   },
+   "src-q2447148": {
+    "island": null,
+    "across": false
+   },
+   "src-q2013874": {
+    "island": null,
+    "across": false
+   },
+   "src-q1519964": {
+    "island": null,
+    "across": false
+   },
+   "src-q1200948": {
+    "island": null,
+    "across": false
+   },
+   "src-q1286354": {
+    "island": null,
+    "across": false
+   },
+   "src-q1321526": {
+    "island": null,
+    "across": false
+   },
+   "src-q1968399": {
+    "island": null,
+    "across": false
+   },
+   "src-q595553": {
+    "island": null,
+    "across": false
+   },
+   "src-q11682430": {
+    "island": null,
+    "across": false
+   },
+   "src-q2605209": {
+    "island": null,
+    "across": false
+   },
+   "src-q2101038": {
+    "island": null,
+    "across": false
+   },
+   "src-q1167101": {
+    "island": null,
+    "across": false
+   },
+   "src-q5668717": {
+    "island": null,
+    "across": false
+   },
+   "src-q6062641": {
+    "island": null,
+    "across": false
+   }
+  },
+  "shapes": [
+   {
+    "id": "w293065810",
+    "name": "an island",
+    "rings": [
+     [
+      41.38613,
+      2.19133,
+      41.38613,
+      2.19136,
+      41.38615,
+      2.19136,
+      41.38615,
+      2.19133,
+      41.38613,
+      2.19133
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w304758984",
+    "name": "Illa del Molí",
+    "rings": [
+     [
+      41.30515,
+      2.13062,
+      41.30535,
+      2.13014,
+      41.30468,
+      2.13053,
+      41.30484,
+      2.1309,
+      41.30515,
+      2.13062
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w317100323",
+    "name": "an island",
+    "rings": [
+     [
+      41.28108,
+      2.07018,
+      41.28135,
+      2.06955,
+      41.28065,
+      2.06807,
+      41.28127,
+      2.06957,
+      41.28108,
+      2.07018
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w317104984",
+    "name": "an island",
+    "rings": [
+     [
+      41.28777,
+      2.05676,
+      41.28777,
+      2.05697,
+      41.28798,
+      2.05697,
+      41.28798,
+      2.05676,
+      41.28777,
+      2.05676
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w536666569",
+    "name": "an island",
+    "rings": [
+     [
+      41.38824,
+      2.18676,
+      41.38824,
+      2.18685,
+      41.38831,
+      2.18685,
+      41.38831,
+      2.18676,
+      41.38824,
+      2.18676
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w1157636918",
+    "name": "an island",
+    "rings": [
+     [
+      41.38853,
+      2.18707,
+      41.38853,
+      2.18717,
+      41.3886,
+      2.18717,
+      41.3886,
+      2.18707,
+      41.38853,
+      2.18707
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w1377835801",
+    "name": "Illa del llac",
+    "rings": [
+     [
+      41.47871,
+      2.30345,
+      41.47871,
+      2.30363,
+      41.47891,
+      2.30363,
+      41.47891,
+      2.30345,
+      41.47871,
+      2.30345
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w1520130942",
+    "name": "an island",
+    "rings": [
+     [
+      41.37438,
+      2.09695,
+      41.37438,
+      2.09702,
+      41.37442,
+      2.09702,
+      41.37442,
+      2.09695,
+      41.37438,
+      2.09695
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "w1534795445",
+    "name": "an island",
+    "rings": [
+     [
+      41.45996,
+      2.18859,
+      41.45996,
+      2.18909,
+      41.46112,
+      2.18909,
+      41.46112,
+      2.18859,
+      41.45996,
+      2.18859
+     ]
+    ],
+    "walk": null
+   },
+   {
+    "id": "r7333419",
+    "name": "Moll Adossat",
+    "rings": [
+     [
+      41.33392,
+      2.17117,
+      41.32634,
+      2.16937,
+      41.31711,
+      2.17236,
+      41.31705,
+      2.1728,
+      41.32643,
+      2.16989,
+      41.35083,
+      2.17548,
+      41.36326,
+      2.18347,
+      41.36522,
+      2.18301,
+      41.34907,
+      2.17192,
+      41.34881,
+      2.17222,
+      41.33863,
+      2.17002,
+      41.33859,
+      2.1696,
+      41.33841,
+      2.16998,
+      41.3384,
+      2.16956,
+      41.33839,
+      2.16997,
+      41.3382,
+      2.16951,
+      41.3382,
+      2.16993,
+      41.33768,
+      2.16982,
+      41.3378,
+      2.17099,
+      41.33556,
+      2.1705,
+      41.33512,
+      2.17109,
+      41.3341,
+      2.17084,
+      41.33419,
+      2.17013,
+      41.33462,
+      2.17013,
+      41.33418,
+      2.16996,
+      41.33392,
+      2.17117
+     ]
+    ],
+    "walk": true
+   }
+  ],
+  "centreShape": null,
+  "big": [],
+  "km": 25
+ }
 }

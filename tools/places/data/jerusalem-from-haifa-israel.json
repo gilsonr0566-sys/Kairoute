@@ -3312,5 +3312,112 @@
    35.21909,
    785
   ]
- ]
+ ],
+ "islands": {
+  "centre": null,
+  "towns": {
+   "abu-ghosh-far": {
+    "island": null,
+    "across": false
+   },
+   "tel-aviv-far": {
+    "island": null,
+    "across": false
+   }
+  },
+  "sites": {
+   "src-q172077": {
+    "island": null,
+    "across": false
+   },
+   "src-q12192963": {
+    "island": null,
+    "across": false
+   },
+   "src-q134821": {
+    "island": null,
+    "across": false
+   },
+   "src-q133396": {
+    "island": null,
+    "across": false
+   },
+   "src-q46815": {
+    "island": null,
+    "across": false
+   },
+   "src-q187702": {
+    "island": null,
+    "across": false
+   },
+   "src-q2909160": {
+    "island": null,
+    "across": false
+   },
+   "src-q126130": {
+    "island": null,
+    "across": false
+   },
+   "src-q156591": {
+    "island": null,
+    "across": false
+   },
+   "src-q206161": {
+    "island": null,
+    "across": false
+   },
+   "src-q558093": {
+    "island": null,
+    "across": false
+   },
+   "src-q632602": {
+    "island": null,
+    "across": false
+   },
+   "src-q1177765": {
+    "island": null,
+    "across": false
+   },
+   "src-q333594": {
+    "island": null,
+    "across": false
+   },
+   "src-q1430185": {
+    "island": null,
+    "across": false
+   },
+   "src-q1238436": {
+    "island": null,
+    "across": false
+   },
+   "src-q1936208": {
+    "island": null,
+    "across": false
+   },
+   "src-q1499131": {
+    "island": null,
+    "across": false
+   },
+   "src-q1245538": {
+    "island": null,
+    "across": false
+   },
+   "src-q1861408": {
+    "island": null,
+    "across": false
+   },
+   "src-q2599091": {
+    "island": null,
+    "across": false
+   },
+   "src-q830746": {
+    "island": null,
+    "across": false
+   }
+  },
+  "shapes": [],
+  "centreShape": null,
+  "big": [],
+  "km": 25
+ }
 }

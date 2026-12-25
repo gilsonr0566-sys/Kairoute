@@ -12,8 +12,11 @@ export async function brouter(r, profile) { // the public server asks for patien
 // time for this alone). Then the stuck end is moved along the straight line towards the other end, 150 m and then 400 m,
 // until the router joins it to a street, and the metres moved are added back (on foot at 4.5 km/h, by car at 20 km/h, a
 // port road's pace), so the real time is the router's plus that last bit, never less.
+// The server's time guard ("operation killed by thread-priority-watchdog") ends the same way: the router searches the
+// whole map for an end it can't join (Dec 24: the taxis to Barcelona's cruise pier, Dubrovnik's port and Istanbul's
+// airport, rides back on ship and flight days, had no real time on two runs for this alone), so it is tried the same way.
 export async function brouterNear(r, profile) {
-  try { return await brouter(r, profile); } catch (e) { if (!/island|no track found/i.test(e.message)) throw e;
+  try { return await brouter(r, profile); } catch (e) { if (!/island|no track found|watchdog/i.test(e.message)) throw e;
     const mv = (p, q, m) => { const d = hav(p, q) * 1000; if (d < m * 2) return null; const f = m / d; return { lat: p.lat + (q.lat - p.lat) * f, lng: p.lng + (q.lng - p.lng) * f }; };
     for (const m of [150, 400]) for (const ends of /target island/i.test(e.message) ? [['to'], ['from', 'to']] : [['to'], ['from'], ['from', 'to']]) {
       const a = ends.includes('from') ? mv(r.from, r.to, m) : r.from, z = ends.includes('to') ? mv(r.to, r.from, m) : r.to; if (!a || !z) continue;
