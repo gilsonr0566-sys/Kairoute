@@ -18,6 +18,12 @@
 //            example trip's Madrid arrival evening, as the live site planned it, rode 75 minutes of metro between a square
 //            in the north, a chapel in the west and a cafe by the hotel: the square added 34 minutes of walking for a
 //            30-minute visit.
+//   4 OUT    (Dec 25, E144) a day out the app chose says the place's main sights fit on the stay's other days only when
+//            they do: every must-see sight of the place that the traveler's preferences allow is planned on a day of the
+//            stay, as a stop or seen inside one. Otherwise it names exactly the ones planned on no day. (On 300 odd trips 9
+//            of the 16 days out said so while a must-see was planned on no day: a three-day Vienna stay gave its one full
+//            day to Bratislava and left St. Stephen's, the Hofburg, the Opera, the Belvedere and the Kunsthistorisches
+//            Museum on no day.)
 //   0 TABLE  the stay's split itself (E.splitAreas) on made-up stays: two short days never share the doorstep (the two
 //            sights at the door go to one of them, not one each), and a sight one day of the stay can see goes to a day
 //            that can see it (an evening's sight never to the day with the most time, which can't).
@@ -38,6 +44,9 @@ const PLANTS = [
   ['a short day sent to the far side of town', '55-areas.js', [['if (home && E.fin(home.lat) && d.free < E.SHORT_DAY * most) {', 'if (false) {']]],
   ['two short days seeded side by side at the door (the split before Dec 18)', '55-areas.js', [['shortSeeds.every(p => E.hav(p, s) >= E.SHORT_APART)', 'true']]],
   ['a short day takes its sights however far their walk (the door rule off)', '95-plan.js', [['const door = !!(ctx.short && from && E.fin(from.lat) && to && E.fin(to.lat));', 'const door = false;']]],
+  // (Dec 25, E144: a day out's word on the other days)
+  ['a day out says the main sights fit whatever the other days plan', '95-plan.js', [['if (only < 0) dayOutSaid.forEach(', 'if (false) dayOutSaid.forEach(']]],
+  ['the sights a day out costs counted on the days before it only', '95-plan.js', [['(byCity.get(o.key) || []).forEach(j => { const q = out[j];', '(byCity.get(o.key) || []).filter(j => j < i).forEach(j => { const q = out[j];']]],
 ];
 // The example trip as the live site gave it to the planner (Dec 18): its Madrid stay is where the way rule was found.
 const LIVE = path.join(ROOT, 'tools', 'beta2', 'live-cases', 'example-trip-2026-12-18.json.gz');
@@ -113,9 +122,11 @@ function canSee(E, d, s, [from, to]) {
   return spans.some(([a, b]) => Math.min(b, last != null && last <= b ? last + need : b, to) - Math.max(a, from) >= need);
 }
 function read(E, trips) {
-  const fails = [], seen = { trips: 0, stays: 0, days: 0, empty: 0, short: 0, near: 0, way: 0 };
+  const fails = [], seen = { trips: 0, stays: 0, days: 0, empty: 0, short: 0, near: 0, way: 0, outs: 0, outTold: 0 };
   for (const t of trips) {
-    let b, plans; try { b = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), places); plans = E.planTrip(b); } catch (e) { continue; }
+    // (a trip that does not plan is a failure, never a trip left out: Dec 25, a first version of the day-out words threw on a
+    // day out with no sight to plan, and this reading skipped the trip)
+    let b, plans; try { b = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), places); plans = E.planTrip(b); } catch (e) { fails.push({ key: `P ${t.name}`, text: `P ${t.name}: does not plan (${String(e && e.message).slice(0, 120)})` }); continue; }
     seen.trips++;
     const byCity = new Map(); b.days.forEach((d, i) => { if (d && d.city && plans[i] && plans[i].items && !plans[i].straight) { if (!byCity.has(d.city)) byCity.set(d.city, []); byCity.get(d.city).push(i); } });
     for (const [key, idx] of byCity) { if (idx.length < 2) continue; seen.stays++;
@@ -127,6 +138,15 @@ function read(E, trips) {
       const wins = new Map(idx.map(i => [i, windowOf(plans[i])])), longest = Math.max(...idx.map(i => wins.get(i)[1] - wins.get(i)[0]));
       const homeDay = idx.find(i => b.days[i].type !== 'arrival'), st = homeDay != null ? (plans[homeDay].items || []).find(x => x.t === 'start') : null;
       const home = st && fin(st.lat) ? st : null;
+      // 4 OUT: what a day out says of the stay's other days, read against their plans (stops, the sights seen inside them
+      // and those folded into them), for the place's must-see sights the traveler's preferences allow.
+      { const seenIds = new Set(); idx.forEach(i => { stopsOf(i).forEach(x => { if (x.id != null) seenIds.add(String(x.id)); (x.includesIds || []).forEach(y => seenIds.add(String(y))); });
+          (plans[i].folded || []).forEach(y => seenIds.add(String(y && y.id != null ? y.id : y))); });
+        const miss = (city.sites || []).filter(s => s.mustSee && !s.far && E.allowed(s, b.prefs || {}, null, null) && !seenIds.has(String(s.id))), want = E.listWords(miss.map(s => s.name), 'and');
+        for (const i of idx) { const ex = plans[i].explain || [], out = ex.find(x => /^A day trip to /.test(x)); if (!out) continue; const tag = `${t.name} day ${i + 1} ${b.days[i].city}`;
+          if (/ fit on your other days\.$/.test(out)) { seen.outs++; if (miss.length) fails.push({ key: `4 ${t.name} day ${i + 1} fit`, text: `4 ${tag}: says "${out}" while ${want} ${miss.length > 1 ? 'are' : 'is'} planned on no day of the stay` }); }
+          else { const m = / Not planned on your other days in [^:]+: (.+)\. Pick (?:it|them) for this day if you'd rather spend it in [^.]+\.$/.exec(out); if (!m) continue; seen.outs++; seen.outTold++;
+            if (m[1] !== want) fails.push({ key: `4 ${t.name} day ${i + 1} told`, text: `4 ${tag}: names ${m[1]} as planned on no day of the stay, while the plans leave out ${want || 'no must-see sight'}` }); } } }
       // (each day's facts as the planner reads them: a place out in nature with no hours of its own is seen in daylight, R-58)
       for (const i of idx) { const d = E.withDaylight ? E.withDaylight(b.days[i], city) : b.days[i], p = plans[i], w = wins.get(i); if (d.own || d.locked || d.cleared) continue;
         if ((p.explain || []).some(x => /^A day trip to /.test(x))) continue;
@@ -158,13 +178,13 @@ function read(E, trips) {
   const trips = saved.concat(odd.map((t, k) => ({ name: t.name || 'odd' + k, bucket: t.bucket })), [{ name: 'live-example', bucket: Object.assign(JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')), { keptFacts: true }) }]); let bad = 0;
   const t0 = readTable(engine(null)); log(`0 TABLE  made-up stays: ${t0.length ? 'FAIL' : 'ok  '} ${t0.length ? t0.join('; ') : 'the two sights at the door go to one short day; each sight goes to a day that can see it'}`); bad += t0.length;
   const r = read(engine(null), trips);
-  log(`stays of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stays} stays, ${r.seen.days} days the app plans, ${r.seen.empty} with time and nothing planned, ${r.seen.short} short days (${r.seen.near} with a sight open then near the door, ${r.seen.way} with two stops or more read for their way)`);
+  log(`stays of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stays} stays, ${r.seen.days} days the app plans, ${r.seen.empty} with time and nothing planned, ${r.seen.short} short days (${r.seen.near} with a sight open then near the door, ${r.seen.way} with two stops or more read for their way), ${r.seen.outs} days out (${r.seen.outTold} naming main sights planned on no day)`);
   const neu = r.fails.filter(f => !KNOWN.has(f.key)), gone = [...KNOWN].filter(k => !r.fails.some(f => f.key === k));
   log(`     ${r.fails.length - neu.length} odd-trip days fail as listed in this check (${KNOWN.size} listed)`);
   if (gone.length) { bad += gone.length; log(`FAIL ${gone.length} listed day(s) no longer fail: take them off the list in this check`); gone.forEach(k => log('       ' + k)); }
   if (neu.length) { bad += neu.length; log(`FAIL ${neu.length}:`); neu.slice(0, 15).forEach(f => log('       ' + f.text + '   [' + f.key + ']')); }
-  else if (!r.seen.stays || !r.seen.empty || !r.seen.short || !r.seen.near || !r.seen.way) { bad++; log('NOT TESTED: no stay day of each kind to read'); }
-  else if (!gone.length) log('ok   no day of a stay sits empty beside a sight it could see that another day takes, no short day goes to the far side of town past sights open at its door, and every stop of a short day is worth its walk');
+  else if (!r.seen.stays || !r.seen.empty || !r.seen.short || !r.seen.near || !r.seen.way || !r.seen.outs || !r.seen.outTold || r.seen.outTold === r.seen.outs) { bad++; log('NOT TESTED: no stay day of each kind to read'); }
+  else if (!gone.length) log('ok   no day of a stay sits empty beside a sight it could see that another day takes, no short day goes to the far side of town past sights open at its door, every stop of a short day is worth its walk, and no day out says the main sights fit on the other days unless they do, nor names any but the ones planned on no day');
   for (const [name, file, swaps] of PLANTS) {
     const src = fs.readFileSync(path.join(ROOT, 'src', 'engine', file), 'utf8');
     if (swaps.some(([a]) => src.split(a).length !== 2)) { bad++; log(`NOT TESTED planted (${name}): the rule's text is not in ${file} once (update this check)`); continue; }
