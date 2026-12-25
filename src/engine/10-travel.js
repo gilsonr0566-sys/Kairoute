@@ -400,7 +400,13 @@
           // than the one on the map (real-world check, Nov 24: a ranch "about 1 hour 30 minutes" from the city, mapped 10 km
           // out, a 13 min drive): not used, and said. On the way to a ship, train or plane the longer time is kept (the place
           // may really be that far), and said too.
-          const said0 = d > 5 ? saidMin(note) : 0, hardEnd = !!(b.backToShip || b.deadline || (prefs && prefs.keepGuideTime));
+          // A time the guide gives for another way on land (a bus, a train: its waits and stops in it) is not the taxi's time:
+          // it never sets the taxi's floor, except on a ride to a time that can't move (a boat named keeps it: the water may be in
+          // the way) (E143: "Bus ..., about 50 min" planned
+          // a 17 min taxi at 50).
+          const hardEnd = !!(b.backToShip || b.deadline || (prefs && prefs.keepGuideTime));
+          const kindsSaid = note ? E.noteKinds(note) : [], byOther = kindsSaid.length > 0 && !kindsSaid.includes("ferry") && !/\b(cars?|drive|driving|taxis?|roads?)\b/i.test(note);
+          const said0 = d > 5 && !(byOther && !hardEnd && !E.toFixedEnd(b)) ? saidMin(note) : 0;
           if (said0 > 2 * r.min && said0 - r.min >= 30) offMap = { said: said0, road: r.min, km: d, kept: hardEnd };
           const said = offMap && !hardEnd ? 0 : said0;
           // A stop far from any road a car can drive (a car-free old town on the water, Round 1: taxis between the
