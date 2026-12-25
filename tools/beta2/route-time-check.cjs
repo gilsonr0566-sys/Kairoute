@@ -43,6 +43,10 @@ function run(E) {
     const backR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(sight, Object.assign({ backToShip: true }, ship)), backG = E.makeTravel({}, {}, null, null, null, piers).estimate(sight, Object.assign({ backToShip: true }, ship));
     const plainR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(sight, Object.assign({}, ship));
     t(land(backR).min != null && land(backR).min >= land(backG).min, `on the way back to a ship by boat, the ride to the island's pier keeps the guess as its floor (got ${land(backR).min}, guess ${land(backG).min})`);
+    // And the way out to a fixed booking on the island: the ride from its pier on to the booking keeps the floor.
+    const isleEnd = r => ((r.parts || []).filter(x => !x.boat).slice(-1)[0] || {}), shipA = Object.assign({}, ship);
+    const toFixR = E.makeTravel({}, {}, null, null, null, piers, short).estimate(shipA, Object.assign({ fixed: true }, sight)), toFixG = E.makeTravel({}, {}, null, null, null, piers).estimate(shipA, Object.assign({ fixed: true }, sight));
+    t(isleEnd(toFixR).min != null && isleEnd(toFixR).min >= isleEnd(toFixG).min, `to a fixed booking on an island, the ride from its pier keeps the guess as its floor (got ${isleEnd(toFixR).min}, guess ${isleEnd(toFixG).min})`);
     t(land(plainR).min != null && land(plainR).min < land(backG).min, `on an ordinary boat ride from an island, the ride to its pier is timed on its route (got ${land(plainR).min}, guess ${land(backG).min})`); }
   // Plans kept from before a street route arrived are made again with it (live check, Nov 25, Kotor: the app held the
   // 48 min road up the mountain, and the plan kept the 31 min guess). The same saved trip is planned with no route known,
@@ -118,6 +122,7 @@ const PLANTS = [
   ['the traveler\'s own hotel left with no ground height', '05-places.js', 'at(d.point); at(d.hotel); at(d.lodging); }', 'at(d.point); at(d.hotel); }'],
   ['the straight-line guess kept as the floor on every ride', '10-travel.js', '((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)', '((g, c) => g.min > c.min ? g : c)'],
   ['the island pier ride on the way back left without the floor', '10-travel.js', 'land0(plainPt(a), Bend)) : null;', 'land0(plainPt(a), B)) : null;'],
+  ['the island ride on to a fixed booking left without the floor', '10-travel.js', 'land0(B, E.toFixedEnd(b) ? Object.assign({ fixed: true }, plainPt(b)) : plainPt(b))', 'land0(B, plainPt(b))'],
   ['the floor dropped on the way back to a ship', '10-travel.js', '((g, c) => E.toFixedEnd(b) && g.min > c.min ? g : c)', '((g, c) => c)'],
 ];
 let blind = 0;
