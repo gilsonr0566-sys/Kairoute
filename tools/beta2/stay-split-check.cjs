@@ -61,6 +61,14 @@
 //            ended hours early: an arrival afternoon in Prague kept 3 h 42 min free and planned none of the castle, the
 //            cathedral and the bridge it suggested. A first look over the stay said a day's old leave-by beside its new one,
 //            and added a sight on a leaving day while the map was still being asked whether it needs a boat.)
+//   7 PICKS  (Dec 25, E147) a sight the traveler picked for a day of the stay is theirs to place: a day the app plans
+//            on its own plans it only when each day it was picked for leaves it out for want of time, that is, none of them
+//            could see it in the free time after its last stop (its visit and half an hour more, in its hours that date;
+//            on a day with a time to be back, a sight across water, reached by boat or still waiting for the map's answer
+//            is not read). (On 300 odd trips, 10 sights picked for one day were planned on another day of the app's while
+//            the day they were picked for ended with time for them: a Sydney arrival afternoon had no time for two of the
+//            sights picked for it and for a later day; the day between them, the app's own, planned the two, and the
+//            later day planned nothing, 11 hours free.)
 //   0 TABLE  the stay's split itself (E.splitAreas) on made-up stays: two short days never share the doorstep (the two
 //            sights at the door go to one of them, not one each), and a sight one day of the stay can see goes to a day
 //            that can see it (an evening's sight never to the day with the most time, which can't).
@@ -106,6 +114,12 @@ const PLANTS = [
   ["the last look keeps what a day said of itself before (its leave-by and its hours said twice)", '95-plan.js', [['explain.push(...(again.notes || again.explain));', 'explain.push(...again.explain);']], 'look'],
   ['the last look adds a sight across water or still waiting for the map on a day with a time to be back', '95-plan.js', [['&& ledger.sightFree(s.id, j) && !(done[j].win.hard && wetOrUnknown(s)))', '&& ledger.sightFree(s.id, j))']], 'look'],
   ['the last look takes a day that gave a stop up (the stop no longer said not to fit)', '95-plan.js', [['&& !was.fit.dropped.length); };', '); };']], 'look'],
+  // (Dec 25, E138: a day given picks moved off the day they were picked for)
+  ["a day given picks moved off another day plans them alone (the app's own sights dropped)", '95-plan.js', [['if (!d.own && (!picks || !picks.length) && wishes.length && wishes.every(s => s.moved) && !Array.isArray(d.only)) {', 'if (false) {']]],
+  // (Dec 25, E147: a sight picked for more than one day)
+  ['a day of the app\'s takes a pick while a later day it was picked for, still to be planned, has room for it', '95-plan.js', [['&& !laterWish(id) &&', '&&']]],
+  ['a pick shared with a day that can see it moved to a day of the app\'s', '95-plan.js', [['if (kept >= 0) {', 'if (false) {']]],
+  ["a later day's room read with the picks earlier days already planned still in it", '95-plan.js', [['roomAt.set(j, hasRoom(j, id => { const on = ledger.sightDay(id); return on != null && on !== j; }))', 'roomAt.set(j, hasRoom(j))']]],
 ];
 // The example trip as the live site gave it to the planner (Dec 18): its Madrid stay is where the way rule was found.
 const LIVE = path.join(ROOT, 'tools', 'beta2', 'live-cases', 'example-trip-2026-12-18.json.gz');
@@ -156,16 +170,17 @@ function readTable(E) {
 // flown in the day the ship sails (no sightseeing). Every day of the stay is now read for its picks (healed in the check).
 // Read on Dec 25, since 5a and 6a read every stay (the stay's last look; before, no stay with a day of the traveler's own
 // was read): three days the app plans on its own were given a pick of the traveler's, moved off the day it was picked for,
-// and plan that pick only, the app's own sights dropped (E138, open: the next fix). Heraklion's arrival day (odd026 day 3)
-// has the Venetian harbor and Koules fortress, closed on the Tuesday it was picked for; Nassau's day in port (odd077 day
-// 6) has Fort Fincastle and Pirates of Nassau, picked for a call from 8 pm to 12:45 am; Jerusalem's leaving day (odd090 day
-// 9) has the Israel Museum, picked for an arrival at 12:10 am. Each ends hours early beside the must-sees it suggests.
+// and planned that pick only, the app's own sights dropped (E138). Heraklion's arrival day (odd026 day 3) had the Venetian
+// harbor and Koules fortress, closed on the Tuesday it was picked for; Nassau's day in port (odd077 day 6) had Fort
+// Fincastle and Pirates of Nassau, picked for a call from 8 pm to 12:45 am; Jerusalem's leaving day (odd090 day 9) had the
+// Israel Museum, picked for an arrival at 12:10 am. Each ended hours early beside the must-sees it suggested (healed Dec 25:
+// such a day is built around the moved picks with sights of its own, R-21). And the Madrid arrival morning of odd094 (day
+// 5, 5:55 to 10:31 am) planned nothing beside the business district's towers, open then: it was given El Escorial, moved
+// off a Wednesday it is closed and too far for the morning (healed Dec 25, E147: the monastery stays with the leaving day
+// it was picked for too, which can see it, and the morning plans a museum of its own).
 const KNOWN = new Set([
   '1 odd046-multicity day 6 Hyde Park',
-  '1 odd093-cruise day 4 Old Lighthouse', '1 odd094-multicity day 5 Cuatro Torres Business Area',
-  '5a odd026-multicity day 3 Palace of Knossos', '5a odd026-multicity day 3 Heraklion Archaeological Museum', '5a odd026-multicity day 3 Church of Saint Titus',
-  '6a odd077-cruise day 6 Ardastra Gardens, Zoo and Conservation Centre', '6a odd077-cruise day 6 National Art Gallery of The Bahamas', '6a odd077-cruise day 6 Cable Beach',
-  '5a odd090-multicity day 9 The Knesset',
+  '1 odd093-cruise day 4 Old Lighthouse',
 ]);
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
   try { const K = require('./engine.cjs'); return K.E || K; } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
@@ -175,7 +190,10 @@ function engine(src) { const k = require.resolve('./engine.cjs'); delete require
 // odd205 (a Hong Kong boarding day) and odd266 (a Sydney leaving day): a day with a time to be back beside must-sees still
 // waiting for the map's answer, which the stay's last look must never add there (6b, Dec 25; its first witness, an
 // Istanbul leaving day of the saved trips, no longer takes a sight once the look keeps a day's places to eat).
-const WITNESS = ['odd242-multicity', 'odd205-cruise', 'odd266-multicity'];
+// odd156 (a Southampton stay: SeaCity Museum, picked for an evening that can't see it and for a later day that can) and
+// odd250 (a Madrid stay: the Reina Sofia and the Royal Palace, picked for a leaving morning that can't see them and for a
+// day that can): a pick shared with a day that can see it, moved to a day of the app's instead (7, Dec 25).
+const WITNESS = ['odd242-multicity', 'odd205-cruise', 'odd266-multicity', 'odd156-stay', 'odd250-multicity'];
 function oddTrips() { if (!(N > 0)) return []; const f = path.join(os.tmpdir(), `stay-odd-${process.pid}.json`);
   cp.spawnSync(process.execPath, [path.join(__dirname, 'odd-trips.cjs'), '--n', String(Math.max(N, 300)), '--seed', '1', '--out', f], { env: Object.assign({}, process.env, { MAKE_ONLY: '1', ENGINE_SRC: '' }), encoding: 'utf8', maxBuffer: 1 << 26 });
   if (!fs.existsSync(f)) return null; const t = JSON.parse(fs.readFileSync(f, 'utf8')); fs.rmSync(f, { force: true });
@@ -204,7 +222,7 @@ function canSee(E, d, s, [from, to]) {
   return spans.some(([a, b]) => Math.min(b, last != null && last <= b ? last + need : b, to) - Math.max(a, from) >= need);
 }
 function read(E, trips, other, noLook) {
-  const fails = [], seen = { trips: 0, stays: 0, days: 0, empty: 0, short: 0, near: 0, way: 0, outs: 0, outTold: 0, last: 0, lastLeft: 0, lastMoved: 0, look: 0, lookLeft: 0, lookMoved: 0 };
+  const fails = [], seen = { trips: 0, stays: 0, days: 0, empty: 0, short: 0, near: 0, way: 0, outs: 0, outTold: 0, last: 0, lastLeft: 0, lastMoved: 0, look: 0, lookLeft: 0, lookMoved: 0, picks: 0 };
   for (const t of trips) {
     // (a trip that does not plan is a failure, never a trip left out: Dec 25, a first version of the day-out words threw on a
     // day out with no sight to plan, and this reading skipped the trip)
@@ -322,6 +340,18 @@ function read(E, trips, other, noLook) {
           for (const [re, what] of [[/^Leave .+ by \d{1,2}:\d{2} [ap]m/, 'its leave-by'], [/^Opening hours not confirmed for /, 'its opening hours not confirmed'], [/, so the day starts at /, 'its late start'], [/^Free time: about .+ left after the last stop/, 'its free time after the last stop']]) {
             const n = (p.explain || []).filter(x => re.test(x)).length; if (n > 1) why.push(`it says ${what} ${n} times`); }
           if (why.length) fails.push({ key: `6b ${t.name} day ${i + 1}`, text: `6b ${tag}: the stay's last look plans ${added.map(y => y.name).join(', ') || 'other stops'} here, and ${why.join('; ')}` }); } }
+      // 7 PICKS: a sight a day the app plans on its own plans, picked by the traveler for another day of the stay: that day
+      // plans it, or could not see it in the free time after its last stop (on a day with a time to be back, a sight across
+      // water, by boat or still waiting for the map is not read, E112)
+      { const appOwn = i => { const d = b.days[i]; return !d.own && !d.locked && !d.cleared && !(d.selected || []).length && d.fillTime !== false && !Array.isArray(d.only); };
+        const has = (i, id) => stopsOf(i).some(x => String(x.id) === id || (x.includesIds || []).map(String).includes(id)) || (plans[i].folded || []).some(y => String(y && y.id != null ? y.id : y) === id);
+        for (const a of idx) { if (!appOwn(a)) continue;
+          for (const x of stopsOf(a)) { const id = String(x.id), s = byId.get(id) || (city.farther || []).find(z => String(z.id) === id); if (!s) continue;
+            for (const k of idx) { const dk = b.days[k]; if (k === a || !(dk.selected || []).map(String).includes(id)) continue; seen.picks++;
+              if (has(k, id) || (hard(k) && wet(s))) continue;
+              const w = wins.get(k), st = stopsOf(k), lastEnd = st.length ? st[st.length - 1].at + (st[st.length - 1].min || 0) : w[0], span = [Math.max(w[0], lastEnd), w[1]];
+              if (canSee(E, E.withDaylight ? E.withDaylight(dk, city) : dk, s, span))
+                fails.push({ key: `7 ${t.name} day ${a + 1} ${s.name}`, text: `7 ${t.name} day ${a + 1} ${b.days[a].city} (${b.days[a].type}): the app plans ${s.name} here, which the traveler picked for day ${k + 1} (${dk.type}), and that day leaves it out though it ends with ${Math.round(span[1] - span[0])} min free after its last stop and could see it then` }); } } } }
       // (each day's facts as the planner reads them: a place out in nature with no hours of its own is seen in daylight, R-58)
       for (const i of idx) { const d = E.withDaylight ? E.withDaylight(b.days[i], city) : b.days[i], p = plans[i], w = wins.get(i); if (d.own || d.locked || d.cleared) continue;
         if ((p.explain || []).some(x => /^A day trip to /.test(x))) continue;
@@ -368,7 +398,7 @@ function read(E, trips, other, noLook) {
     fs.rmSync(dir, { recursive: true, force: true }); m.engine = E0; return m; })();
   if (!noLook) { log("NOT TESTED 6b: the stay's last look is not in 95-plan.js once (update this check)"); bad++; }
   const r = read(engine(null), trips, noReach, noLook);
-  log(`stays of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stays} stays, ${r.seen.days} days the app plans, ${r.seen.empty} with time and nothing planned, ${r.seen.short} short days (${r.seen.near} with a sight open then near the door, ${r.seen.way} with two stops or more read for their way), ${r.seen.outs} days out (${r.seen.outTold} naming main sights planned on no day), ${r.seen.last} last full days the app plans (${r.seen.lastLeft} suggesting a must-see planned on no day, ${r.seen.lastMoved} planned otherwise than with nothing reached for), ${r.seen.look} other full days the app plans on its own (${r.seen.lookLeft} suggesting a must-see planned on no day), ${r.seen.lookMoved} days planned otherwise than with the stay's last look off`);
+  log(`stays of ${r.seen.trips} trips (${saved.length} saved, ${odd.length} odd): ${r.seen.stays} stays, ${r.seen.days} days the app plans, ${r.seen.empty} with time and nothing planned, ${r.seen.short} short days (${r.seen.near} with a sight open then near the door, ${r.seen.way} with two stops or more read for their way), ${r.seen.outs} days out (${r.seen.outTold} naming main sights planned on no day), ${r.seen.last} last full days the app plans (${r.seen.lastLeft} suggesting a must-see planned on no day, ${r.seen.lastMoved} planned otherwise than with nothing reached for), ${r.seen.look} other full days the app plans on its own (${r.seen.lookLeft} suggesting a must-see planned on no day), ${r.seen.lookMoved} days planned otherwise than with the stay's last look off, ${r.seen.picks} sights the app plans on its own days read against the other days they were picked for`);
   const neu = r.fails.filter(f => !KNOWN.has(f.key)), gone = [...KNOWN].filter(k => !r.fails.some(f => f.key === k));
   const realKeys = new Set(r.fails.map(f => f.key));
   // (what the engine with the stay's last look off fails on its own: the reach's plant is read past it)
@@ -376,8 +406,8 @@ function read(E, trips, other, noLook) {
   log(`     ${r.fails.length - neu.length} odd-trip days fail as listed in this check (${KNOWN.size} listed)`);
   if (gone.length) { bad += gone.length; log(`FAIL ${gone.length} listed day(s) no longer fail: take them off the list in this check`); gone.forEach(k => log('       ' + k)); }
   if (neu.length) { bad += neu.length; log(`FAIL ${neu.length}:`); neu.slice(0, 15).forEach(f => log('       ' + f.text + '   [' + f.key + ']')); }
-  else if (!r.seen.stays || !r.seen.empty || !r.seen.short || !r.seen.near || !r.seen.way || !r.seen.outs || !r.seen.outTold || r.seen.outTold === r.seen.outs || !r.seen.last || !r.seen.lastLeft || !r.seen.lastMoved || !r.seen.look || !r.seen.lookLeft || !r.seen.lookMoved) { bad++; log('NOT TESTED: no stay day of each kind to read'); }
-  else if (!gone.length) log('ok   no day of a stay sits empty beside a sight it could see that another day takes, no short day goes to the far side of town past sights open at its door, every stop of a short day is worth its walk, and no day out says the main sights fit on the other days unless they do, nor names any but the ones planned on no day, and the last full day of a stay plans the must-sees it has room for and no day reaches beyond its part of town at its lunch, its visits or its free time, nor does any full day the app plans keep hours free beside a must-see it suggests that no day plans, and the stay\'s last look adds only must-sees no day plans, to days that hold them as planned');
+  else if (!r.seen.stays || !r.seen.empty || !r.seen.short || !r.seen.near || !r.seen.way || !r.seen.outs || !r.seen.outTold || r.seen.outTold === r.seen.outs || !r.seen.last || !r.seen.lastLeft || !r.seen.lastMoved || !r.seen.look || !r.seen.lookLeft || !r.seen.lookMoved || !r.seen.picks) { bad++; log('NOT TESTED: no stay day of each kind to read'); }
+  else if (!gone.length) log('ok   no day of a stay sits empty beside a sight it could see that another day takes, no short day goes to the far side of town past sights open at its door, every stop of a short day is worth its walk, and no day out says the main sights fit on the other days unless they do, nor names any but the ones planned on no day, and the last full day of a stay plans the must-sees it has room for and no day reaches beyond its part of town at its lunch, its visits or its free time, nor does any full day the app plans keep hours free beside a must-see it suggests that no day plans, and the stay\'s last look adds only must-sees no day plans, to days that hold them as planned, and no day the app plans takes a sight picked for a day that has time to see it');
   for (const [name, file, swaps, inside] of PLANTS) {
     const src = fs.readFileSync(path.join(ROOT, 'src', 'engine', file), 'utf8');
     if (swaps.some(([a]) => src.split(a).length !== 2)) { bad++; log(`NOT TESTED planted (${name}): the rule's text is not in ${file} once (update this check)`); continue; }
