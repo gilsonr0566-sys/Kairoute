@@ -30,7 +30,7 @@ const PLANTS = [
   ['the day yours until the time to be back', [['words.push(E.fin(setOff) && setOff < p.endBy ? ', 'words.push(false ? '], [' : win.hard ? `The day is yours: be back at', ' : false ? `The day is yours: be back at']]],
   ['a sight waiting for the map said not in today\'s time', [['const wait = wins[i] && wins[i].hard && !d.own ? left.filter(', 'const wait = false ? left.filter(']]],
   // (read on the odd trips too: the saved trips hold no day it empties)
-  ['a day starting from its best sight whether or not it fits', [['best = atDoor ? null : free.slice(0, 8).find(s => fits([s])),', 'best = null,']], true],
+  ['a day starting from its best sight whether or not it fits', [['best = atDoor ? null : free.slice(0, 8).find(s => fits(seed.concat([s]))),', 'best = null,']], true],
 ];
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
   try { return require('./engine.cjs'); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
