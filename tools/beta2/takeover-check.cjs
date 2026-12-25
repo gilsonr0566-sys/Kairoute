@@ -9,7 +9,7 @@
 // traveler's own, alone, with the other days' places to eat held: that day must be the one on screen too.
 // Reads finished plans only: every day of every saved test trip, planned as the app's own picks; then each planned day
 // in turn with its stops (and the parts seen inside them) as the traveler's list.
-//   1 CASE      eight days that showed a cause each (a day out in Rome, a day trip to Portsmouth, a walk in Mykonos
+//   1 CASE      nine days that showed a cause each (a day out in Rome, a day trip to Portsmouth, a walk in Mykonos
 //               with a stop inside it given up, a second try in Prague, a walk in Barcelona with a stop inside it given
 //               up: kept Dec 23, when with the last pass of R-62 the planted copy of a second try that asks for every
 //               pick again no longer showed on the Mykonos or the Prague day; here it plans the walk 10 min short;
@@ -17,11 +17,13 @@
 //               morning whose 9 am sights gave way one by one for the hour of the day: kept Dec 24, both shown by the
 //               gate on the second hours fix, each changed by another day being taken over; and the short Jerusalem
 //               afternoon before that day: kept Dec 24, when with hours written in words read for the days they name
-//               (R-14) the planted copy of a late stop given up whatever it is worth no longer showed on the first)
+//               (R-14) the planted copy of a late stop given up whatever it is worth no longer showed on the first);
+//               and a Helsinki day the stay's last look gives a must-see once every day is planned: kept Dec 25, when
+//               that look first planned the day again with the next day's places to eat held, and it lunched elsewhere)
 //   2 EVERY DAY every saved trip: 0 differences. 300 odd trips: none but the ones listed below with their cause
 //               (the list is exact: a new one fails, and so does one that no longer differs, until it is taken off)
 //   3 ALONE     the day planned alone as the quick checks plan it: the same stops, lengths, meals and end
-//   4 PLANTED   the same on seven copies of the engine, one rule put back as it was in each. The check must fail on
+//   4 PLANTED   the same on eight copies of the engine, one rule put back as it was in each. The check must fail on
 //               each (else it is blind).
 // Usage: node tools/beta2/takeover-check.cjs [--n 300] [--only trip,trip (to look at a few; the planted part still runs)]
 'use strict';
@@ -116,6 +118,13 @@ const PLANTS = [
   // (Dec 24: two rules of the fit that let one day plan another way by what another day had taken)
   ['a late stop given up whatever it is worth', [['70-day.js', ': (why === "late" && keep.length <= 12 && lateFix(', ': (false && keep.length <= 12 && lateFix(']], 'case'],
   ['a sight gives way for a wait that is not its own', [['70-day.js', 'if (v >= best.v) best = { n: run.length, keep: next, cur: c1, v };', 'best = { n: run.length, keep: next, cur: c1, v };']], 'case'],
+  // (Dec 25: the stay's last look, R-56, gives a must-see no day planned to a day the app planned on its own once every day is
+  // planned. Planned again then, with the places to eat of the days after it held, a Helsinki day given the Olympic Stadium
+  // lunched elsewhere than where the next day dines; taken over with it, the day was planned in date order and lunched
+  // there. A day the look plans again is planned as in date order, the next days' places to eat free, and keeps the
+  // sight only where it eats where it ate: the planted copy is the look as it was. Without the second half alone, a day
+  // eats where a later day does: tools/beta2/same-place-check.cjs reads that.)
+  ['the stay\'s last look plans a day again with the next days\' places to eat held, whatever it then eats', [['95-plan.js', 'const after = done.map((r, k) => k > j && r && r.eatIds && r.eatIds.length ? k : -1).filter(k => k >= 0);', 'const after = [];'], ['95-plan.js', 'const keep = ok && sameEats;', 'const keep = ok;']], 'case'],
 ];
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
   try { return require('./engine.cjs'); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
@@ -156,7 +165,8 @@ const CASE = [['odd202-multicity', 1, 'a long arrival day in Rome taken over: th
   ['odd065-cruise', 3, 'a port day in Barcelona: the Gothic Quarter walk gets its hour back for the stop given up inside it'],
   ['odd032-stay', 4, 'a Jerusalem afternoon two days before the day taken over keeps its best sight, whichever lesser one is still free beside it'],
   ['odd032-stay', 3, 'a short Jerusalem afternoon the day before the day taken over keeps its must-see sight, whichever lesser one is still free beside it'],
-  ['odd178-multicity', 7, 'a Kyoto arrival morning two days before the day taken over keeps its 9 am sights after a temple open from 6 am']];
+  ['odd178-multicity', 7, 'a Kyoto arrival morning two days before the day taken over keeps its 9 am sights after a temple open from 6 am'],
+  ['odd094-multicity', 2, 'a Helsinki day the stay\'s last look gives a must-see eats where it ate, so the next day dines where it did']];
 // (each kept day planned with the facts it was kept with: tools/beta2/engine.cjs, keptFacts)
 const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: Object.assign(JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')), { keptFacts: true }) }));
 const caseFails = E => run(E, cases(), CASE.map(([n, d]) => [n, d])).out.filter(x => x.kind !== 'alone').map(x => x.say);
