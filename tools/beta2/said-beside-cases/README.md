@@ -14,5 +14,7 @@ must show.
 | `odd073-cruise.json.gz` | 3 | A port day in Barcelona: two sights that fill the day's waits were said to need about 10 min of their 45 min visits |
 | `odd142-multicity.json.gz` | 6 | A day in Reykjavik: a museum whose rides there and on are quicker than the ride they replace, told by its rides only, needed 85 min of its 90 min visit |
 | `odd046-multicity.json.gz` | 1 | An arrival night in Istanbul: six sights moved to Saturday said "today's other stops" of Saturday |
+| `odd130-multicity.json.gz` | 2 | A Saturday evening in Paris from 5:00 pm: Père Lachaise Cemetery (closes 5:30 pm), the Louvre, the Musée d'Orsay and the Panthéon (close at 6:00 pm) were said to need more time than the day's other stops leave, when their hours keep them out of the day wherever they go. Made Dec 26 2026 with each day's checked hours read into it (the check plans it as kept) |
+| `odd209-cruise.json.gz` | 1 | An arrival afternoon in Madrid: the Royal Palace (last entry 5:00 pm), reached after the taxi from the airport and the check-in; a first draft of the rule counted from the landing at 4:15 pm and said 5 min too late, not 1 h 15 min. Made Dec 26 2026 as above |
 
 Plan one in Node: `E.planTrip(E.applyPlaces(JSON.parse(zlib.gunzipSync(fs.readFileSync(file))), places))`.

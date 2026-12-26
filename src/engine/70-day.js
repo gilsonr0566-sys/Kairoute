@@ -599,6 +599,28 @@
   // daylight, too late to see it before dark (R-58: a park has no last entry; Dec 22, odd trips: a botanic garden "only
   // after its last entry"). by: how late, in minutes.
   const lateWords = (L, ctx, by) => E.lateSaid(E.lateLimit(L && ctx && ctx.siteDay ? ctx.siteDay(L.id) : null, L.at, L.min), null, by + " min");
+  // A stop its hours keep out of the day wherever it goes (R-62, the mirror of a sight that opens too late for the day's
+  // end, fitDayOnce): reached first, as the day's only stop after its fixed steps (a flight in, a check-in), with the
+  // shortest visit the day could give it (a sight the app chose, cut a third at a time to SHORT_MIN; a town out for the
+  // day, to half its time), it would still be reached after the last moment its hours allow, its last entry or its
+  // closing less the visit. It is said by those hours as the day's facts have them (R-61: its last entry, its closing,
+  // the hours assumed for it as not confirmed, the sun), never as a matter of the day's other stops, which don't keep it
+  // out (Dec 26 2026: on a day from 5:00 pm, a cemetery that closes at 5:30 pm "needs about 1 h 5 min (the visit and the
+  // rides to it and on), and today's other stops already fill the time until 7:30 pm"; on the saved and 300 odd test
+  // trips, 111 reasons on 41 days: 25 said as a matter of time, 43 as fitting "only too late ..., whatever the order",
+  // and 43 "would arrive ..." with the minutes of a draft of the day, 21 of them more than the first stop's, "5 h 30 min
+  // too late" of a museum reached 15 min too late). The words, or null when its hours allow it as the day's first stop.
+  const shortest = s => { const base = s.trimmed || s.minutes || 0;
+    if (s.far && E.has(s, "day-trip")) return base >= 90 ? Math.min(s.minutes || 0, Math.round(base / 2 / 15) * 15) : s.minutes || 0;
+    let t = s; for (let k = 0; k < 8 && trimmable(t); k++) t = Object.assign({}, t, { minutes: t.minutes - cut(t), trimmed: base }); return t.minutes || 0; };
+  const shutOut = (s, win, ctx) => { const sd = ctx.siteDay ? ctx.siteDay(s.id) : null, oh = sd && sd.oh;
+    if (!oh || !oh.spans || !oh.spans.length || !E.fin(win.start)) return null;
+    // (reached as the day's only stop: after the day's fixed steps, a flight in and a check-in, and the ride from them)
+    const len = shortest(s), need = Math.max(15, len), it = walk([Object.assign({}, s, { minutes: len })], win, ctx).items.find(x => x.t === "stop" && String(x.id) === String(s.id));
+    const t = it && E.fin(it.at) ? it.at - (it.wait || 0) : null;
+    if (!E.fin(t) || !oh.spans.every(([, b]) => t > Math.min(oh.last != null && oh.last <= b ? oh.last : Infinity, b - need))) return null;
+    const f = E.hoursFit(oh, t, len); if (!(f.late > 0)) return null;
+    return "can't be seen today, even as the day's first stop: it is reached " + E.lateSaid(E.lateLimit(sd, t, len), hmBy(f.late, up5)); };
   // The day's other stops are named only on a day that has some (others: a stop or a meal besides the sight): on a day of
   // rides and fixed steps alone the time left is said plainly (R-62, Dec 24 2026: a night arrival, a taxi and a check-in,
   // said that "today's other stops already fill the time"; 221 notes on 79 test days said it of a day with no stop).
@@ -612,12 +634,14 @@
   // margin before a time to be back. A stop that fits beside these stops by every one of them is said to fit, with what
   // it adds and what is left (fits: true): never a reason that isn't so.
   // sayBeside: the same reason from the day as it stands (c0) and that day with the stop added (c1), both timed in full;
-  // kind says which: time, over, late, lunch, margin or fits. A stop that fills some of the day's waiting adds less than
-  // its own visit: that day is said by how far past its end it would run, never as what the stop needs (R-62; Dec 23,
-  // 342 trips: 89 reasons said "needs about 10 min (the visit and the rides to it and on)" of a 45-minute visit). Each
-  // reason reads after the sight's name and after "it" ("Muo would run today's plan 10 min past 3:45 pm"; Dec 23: "Muo
-  // with it, today's plan runs ..." in the day's notes, "(it with it, ...)" of a sight moved to another day).
+  // kind says which: hours (its hours keep it out wherever it goes, shutOut), time, over, late, lunch, margin or fits.
+  // A stop that fills some of the day's waiting adds less than its own visit: that day is said by how far past its end
+  // it would run, never as what the stop needs (R-62; Dec 23, 342 trips: 89 reasons said "needs about 10 min (the visit
+  // and the rides to it and on)" of a 45-minute visit). Each reason reads after the sight's name and after "it" ("Muo
+  // would run today's plan 10 min past 3:45 pm"; Dec 23: "Muo with it, today's plan runs ..." in the day's notes, "(it
+  // with it, ...)" of a sight moved to another day).
   const sayBeside = (win, c0, c1, add, ctx) => {
+    { const sh = shutOut(add, win, ctx); if (sh) return { kind: "hours", say: sh }; }
     const t = timeNeeds(win, c1.r.end, c0.r.end, hasOthers(c0.r));
     if (t && c1.r.end - c0.r.end < (add.minutes || 0)) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.end - win.endBy, up5) + " past " + E.clock(win.endBy) };
     if (t) return { kind: "time", say: t };
@@ -759,7 +783,9 @@
       // Given up to make room for lunch: said so, with the numbers of the shortest lunch the day would plan.
       const LM = E.MEALS[0], lunchWhy = lateLunch ? "would make lunch start at " + E.clock(E.LUNCH_LATEST + lateWas0) + ", after " + E.clock(E.LUNCH_LATEST) : "would leave today no room for lunch (even a quick lunch takes " + LM.quick + " min)";
       const tooLate = opens != null && E.fin(win.endBy) && opens + Math.min(out.minutes || 60, 60) > win.endBy;
-      dropped.push({ id: out.id, name: out.name, wish: !!out.wish, wanted: wanted(out), stop: out, why: noBoat.has(String(out.id)) ? "is reached only by boat, and " + noBoat.get(String(out.id)) + ": on a day with a time to be back, the way back is planned only on a sailing a timetable confirms" : tooLate ? (dl ? "is seen in daylight, and the sun rises at " + E.clock(opens) : E.opensSaid(sd, opens)) + ", too late to see before " + E.clock(win.endBy) : why === "late" && lateWas > 0 ? dl ? "would arrive too late to see it before dark (sunset " + E.clock(dl.set) + ")" : "would arrive " + E.lateSaid(lateWas > 0 && lateIt ? E.lateLimit(sd, lateIt.at, lateIt.min) : null, lateWas > 0 ? hm(lateWas, up) : null) : why === "lunch" ? lunchWhy : "didn't fit in the time", needs: timeWhy || (why === "over" && overWas > 0 ? "would run today's plan " + hm(overWas, up) + " past " + E.clock(win.endBy) : null) });
+      // ...and one its hours keep out of the day wherever it goes, even reached first: said by those hours (shutOut)
+      const shut = noBoat.has(String(out.id)) || tooLate ? null : shutOut(out, win, ctx);
+      dropped.push({ id: out.id, name: out.name, wish: !!out.wish, wanted: wanted(out), stop: out, shut: !!shut, why: noBoat.has(String(out.id)) ? "is reached only by boat, and " + noBoat.get(String(out.id)) + ": on a day with a time to be back, the way back is planned only on a sailing a timetable confirms" : tooLate ? (dl ? "is seen in daylight, and the sun rises at " + E.clock(opens) : E.opensSaid(sd, opens)) + ", too late to see before " + E.clock(win.endBy) : shut || (why === "late" && lateWas > 0 ? dl ? "would arrive too late to see it before dark (sunset " + E.clock(dl.set) + ")" : "would arrive " + E.lateSaid(lateWas > 0 && lateIt ? E.lateLimit(sd, lateIt.at, lateIt.min) : null, lateWas > 0 ? hm(lateWas, up) : null) : why === "lunch" ? lunchWhy : "didn't fit in the time"), needs: shut ? null : timeWhy || (why === "over" && overWas > 0 ? "would run today's plan " + hm(overWas, up) + " past " + E.clock(win.endBy) : null) });
     }
     if (cur.roughly) cur = arrange(keep, win, ctx);
     // Room left after the drops: a stop given up earlier comes back when it now fits (wanted ones first, best first).
@@ -770,6 +796,8 @@
       // The shortest way round is not always the order that fits: a stop that opens later fits after the day's other stops,
       // not first (odd-trips roomleft, Nov 26: a library opening at 9 was put first on a 7:30 to 10:00 day, waited, ran the
       // day over, and was never tried back). It is tried after and before the stops as kept too.
+      // Nor one its hours keep out of the day wherever it goes (shutOut): no order brings it back.
+      if (x.shut) continue;
       const quickOver = order => E.walkDay(order, win, ctx.tr.estimate, ctx.siteDay).over > 0, kept = cur.r.items.filter(y => y.t === "stop").map(y => keep.find(k => String(k.id) === String(y.id))).filter(Boolean);
       if ((x.stop.minutes || 0) > win.endBy - cur.r.end + 30 || (quickOver(E.bestOrder(keep.concat([x.stop]), win.head[win.head.length - 1], win.tail.length ? win.tail[0] : null, ctx.tr.min)) && quickOver(kept.concat([x.stop])) && quickOver([x.stop].concat(kept)))) continue;
       // Nor, on a day of more than 10 stops (one pass of single moves and reversed runs repairs it), one that runs the day over
@@ -845,7 +873,8 @@
     // fewer orders (the try back's quick test of the orders near the day's best one, timed with no lunch) said three sights
     // didn't fit that the day fits with them (Dec 23, 342 trips).
     const roomIn = c => E.idleSum(c) + ((c.r.items.find(y => y.t === "stop") || {}).wait || 0) + ((c.r.items.find(y => y.t === "meal" && y.meal === "Lunch") || {}).min || 0);
-    const tell = (x, b) => { if (b.kind === "late") { x.why = b.say; x.needs = null; x.timeTold = true; }
+    const tell = (x, b) => { if (b.kind === "hours") { x.why = b.say; x.needs = null; x.shut = true; x.fitsNow = false; }
+      else if (b.kind === "late") { x.why = b.say; x.needs = null; x.timeTold = true; }
       else { x.why = "didn't fit in the time"; x.needs = b.fits ? b.say + ": add it if you'd like" : b.say; x.fitsNow = !!b.fits; } };
     for (let pass = 0; pass < 3; pass++) {
       let back = null;
@@ -863,7 +892,7 @@
       if (!back) break;
       keep = back.next; cur = back.c1; dropped = dropped.filter(y => y !== back.x);
     }
-    dropped.forEach(x => { delete x.tried; delete x.timeTold; });
+    dropped.forEach(x => { delete x.tried; delete x.timeTold; delete x.shut; });
     // Spare time is the traveler's (Nov 18, Richard: "I wouldn't do the suggested options. Just let them select to fill
     // the spots."): the app never adds a sight on its own. It names the best unused sights nearby that would still fit,
     // each checked with the day as it is, for the traveler to add if they like. The day itself is only their picks.

@@ -141,6 +141,27 @@ Found while checking: the test trips plan with the opening hours saved with each
 day's hours onto other dates, so checked official hours often never reach the test plans, while the app reads them
 first (20 stops on 162 test trips planned outside them in the tests). Next fix.
 
+## Fifth reading, Dec 26 2026
+
+The test trips plan with each sight's checked hours for the day's own date, as the app does (E136). One more sight now
+has official hours (`tools/places/hours-checked.json`, 199 places):
+
+| Sight | Official hours |
+|---|---|
+| Père Lachaise Cemetery, Paris | the City of Paris, which runs it: from November 6 to March 15, Monday to Friday 8:00 am-5:30 pm, Saturday 8:30 am-5:30 pm, Sunday 9:00 am-5:30 pm, open every day of the year, public holidays included (its page for this winter); from March 16 to November 5 the same openings to 6:00 pm, Sunday and public holidays from 9:00 am (the city's own printed plan of the cemetery, 2024); no one is let in during the last 15 minutes |
+
+| What a traveler gets | Before | Now |
+|---|---|---|
+| Sights with opening hours checked on the official website | 121 of 173 | **122 of 173** |
+
+It was left not confirmed on Dec 24 because only the winter table was found then. The plan ledger shows 5 days on 5
+trips: two no longer say its hours are not confirmed, one (a night arrival from 1:05 am to 2:17 am) says it is open only
+8:00 am to 6:00 pm on that Friday and is planned on the Monday, and two give it up for its hours. One of those had said
+it "needs about 1 h 5 min" and that the day's other stops fill the time, on a Saturday from 5:00 pm when it closes at
+5:30 pm; the Louvre and the Musée d'Orsay were said so on the same evening. A sight its hours keep out of the day
+wherever it goes is now said by those hours ("can't be seen today, even as the day's first stop: it is reached 35 min
+too late to see it before it closes at 5:30 pm"): 111 reasons on 41 days of the test trips change so (R-62, E151).
+
 ## Where it goes
 
 The hourly report leads with this score: the headline, then each number with its change since the last report. The

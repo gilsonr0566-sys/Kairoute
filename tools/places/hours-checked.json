@@ -3610,5 +3610,26 @@
   "checked": "2026-12-24",
   "kind": "library",
   "wikidata": "Q1967876"
+ },
+ {
+  "place": "Paris",
+  "name": "Père Lachaise Cemetery",
+  "aliases": [
+   "Cimetière du Père-Lachaise",
+   "Père-Lachaise Cemetery",
+   "Pere Lachaise Cemetery",
+   "Père Lachaise"
+  ],
+  "lat": 48.86111,
+  "lng": 2.39417,
+  "opening_hours": "Mar 16-Nov 05: Mo-Fr 08:00-18:00; Mar 16-Nov 05: Sa 08:30-18:00; Mar 16-Nov 05: Su,PH 09:00-18:00; Nov 06-Mar 15: Mo-Fr 08:00-17:30; Nov 06-Mar 15: Sa 08:30-17:30; Nov 06-Mar 15: Su,PH 09:00-17:30",
+  "last_entry": "15 min before closing",
+  "notes": "The City of Paris, which runs the cemetery: from November 6 to March 15, Monday to Friday 8:00 am-5:30 pm, Saturday 8:30 am-5:30 pm, Sunday 9:00 am-5:30 pm, open every day of the year, public holidays included (its page for November 6 2026 to March 15 2027); from March 16 to November 5 the same openings to 6:00 pm, Sunday and public holidays from 9:00 am (the city's printed plan of the cemetery, 2024, whose winter table matches the page). A public holiday is read as a Sunday all year. The public is no longer let in a quarter of an hour before closing. Some columbarium galleries and the tomb of Héloïse and Abélard are closed for works (to February and August 2027).",
+  "source_url": "https://www.paris.fr/lieux/cimetiere-du-pere-lachaise-4080",
+  "source_kind": "official",
+  "kind": "other",
+  "holidays_known": true,
+  "checked": "2026-12-26",
+  "wikidata": "Q311"
  }
 ]
