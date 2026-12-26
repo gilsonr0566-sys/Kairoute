@@ -2249,7 +2249,7 @@ day 1 2027-07-20 land dubai uae | 09:00 to 16:39
 day 2 2027-07-21 land dubai uae | 09:00 to 15:21
   11:05 start: Hotel in central Dubai, UAE
   Taxi or car 38 min
-  11:43 stop: Burj Khalifa 30 min (hours not confirmed)
+  11:43 stop: Burj Khalifa 30 min
   walk 8 min
   12:21 stop: Dubai Aquarium and Underwater Zoo 30 min
   walk 9 min
@@ -2259,9 +2259,8 @@ day 2 2027-07-21 land dubai uae | 09:00 to 15:21
   Taxi or car 31 min
   15:21 end: Hotel in central Dubai, UAE 0 min
   18:30 evening Dinner: Sharda Vegetarian Restaurant 75 min
-  suggested: Iranian Mosque, Bur Dubai
+  suggested: Iranian Mosque, Bur Dubai; Deira Clocktower
   says: The Dubai Fountain opens at 1:00 pm, so the day starts at 11:05 am.
-  says: Opening hours not confirmed for Burj Khalifa on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 39 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
 
 ## live-cococay
@@ -3026,7 +3025,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd102-multicity 398cf99cc8 23f355e463 dcdb782fb3 3fe8f1d6ae 3aafeb9df7 6c0fb30a7e
 #odd odd103-hop b7b3e1b7e4
 #odd odd104-stay 57847dbfbf ed27d05173 39be919d95
-#odd odd105-cruise 9ee418f743 1343e4b87e f6245c053c f2183d1f0c 72ef832934 3de9ac2009 b65cf382e0 7e76b1a04f e447317a03 1404c2f797
+#odd odd105-cruise 9ee418f743 1343e4b87e f6245c053c f2183d1f0c 72ef832934 3de9ac2009 b65cf382e0 7e76b1a04f 70d98903d7 1404c2f797
 #odd odd106-multicity 0dccec30a4 fe9a556c6e e64852c204 912f1025c2 caafd4172e b1e38a2e01
 #odd odd107-hop 578233bb34
 #odd odd108-stay 082e4b70bd a6179b8237 e2a6bd0da8 6f62aac056
@@ -3037,12 +3036,12 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd113-cruise e30e165642 d6c4e0d1c4 1b5763e758 b120330b3b 918a26bda3 c6a7a74602 8736dc6700
 #odd odd114-multicity dd62128242 21f9612a38 7f7461792d 7ec0748b2e 31618902e7 8edf059c73 4735853f87 55e73ae905 ab6b479868 dfc493dd4d af5c45d185
 #odd odd115-hop b5937765e1
-#odd odd116-stay 1dc472e092 e6319405b3 2fc535c2c6 81e8617f8c f93dd04a4b
+#odd odd116-stay 1643419250 e6319405b3 4eae235ebb b765dee4af f93dd04a4b
 #odd odd117-cruise 6ebc62d8be 4641071492 1b5763e758 2c3667138d 918a26bda3 947ef15b47
 #odd odd118-multicity cd6db34ac6 7cd48626f1 75a1bf96cc 70c988e5cb fad85627ba 450cc9ae87
 #odd odd119-hop 3c6f8ef6e1
 #odd odd120-stay b16b473129 845e0bb961 8ea1d89e44
-#odd odd121-cruise f8c3b2bcac b26bef8044 ac20b35729 4217144cb9 4cabefbced 5545fac34f 01f8479dfb 39ee9d73f7 b09127d74e
+#odd odd121-cruise f8c3b2bcac cc668a023f ac20b35729 4217144cb9 4cabefbced 5545fac34f 01f8479dfb 39ee9d73f7 b09127d74e
 #odd odd122-multicity a9961a8c0c 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c c36f9f0b65 3173672ddd 970f09b206
 #odd odd123-hop e5580320c0
 #odd odd124-stay e3b551e9f8 63f3ecdcfe 10724a8e7f
@@ -3059,15 +3058,15 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd135-hop 4aa7778505
 #odd odd136-stay 44c4498f2d ea82bc5557 899cc659b0 764acce44b
 #odd odd137-cruise 7b9bff34b1 1c6e4bd1f1 e015e194d9 e3445ef536 40d662bda0 a55cd3a0f6 3a0103c3af
-#odd odd138-multicity b5cfc1458f 60a6447233 d901c34138 756379eb40 98bd605ecd 57eaf1f6fe 0a585bd336 d2ef6bb647 59f8a86149 7205805532 4dfaaaaaf1
+#odd odd138-multicity b5cfc1458f 60a6447233 d901c34138 756379eb40 98bd605ecd 57eaf1f6fe 0a585bd336 d2ef6bb647 59f8a86149 1ace45723c 4dfaaaaaf1
 #odd odd139-hop a23375154e
 #odd odd140-stay 020dbfe9a3 f1cbcf5327
-#odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 957398274a 1a00974ff0
+#odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 f01288d190 1a00974ff0
 #odd odd142-multicity 13d64dd941 175c67b41d 5b504ebd8f 31f7137cad a42597c8ba 0297224466 400b466cd8 7a70ed783b fd8cc73367 088e704e24
 #odd odd143-hop c55fe74d1c
 #odd odd144-stay 2102995a79 4e5e0d86e4
 #odd odd145-cruise 43e1ef654d 15dfb24b85 7b5163c396 9f05fb4edf 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 e708f08222
-#odd odd146-multicity 87259cf30e 16470134d8 c46d120ad6 02d895bb77 1a902dc28c 4c3c175ea4 a18b0410dd bf88f187ba
+#odd odd146-multicity 87259cf30e 16470134d8 c46d120ad6 02d895bb77 a317092960 a0586883e4 a18b0410dd bf88f187ba
 #odd odd147-hop 7bdeb54b41
 #odd odd148-stay 5488a43525 582d62a203 49ed723efb
 #odd odd149-cruise bf3289172e f2d7f7ec21 2309e88f2f e37ba50604 a35548d452 d01286feef cfea315ccd 284a510d71

@@ -94,7 +94,30 @@
     const s = ctx && E.sunAt(ctx.lat, ctx.lng, iso, ctx.offset, /dawn|dusk/.test(m[1]) ? 6 : 0.833); if (!s || s.rise == null) return null;
     const base = /sunrise|dawn/.test(m[1]) ? s.rise : s.set; return base + (m[2] ? (m[2] === "-" ? -1 : 1) * (+m[3] * 60 + +m[4]) : 0);
   }
-  // Does a month-day selector ("Apr-Oct", "Apr 01-Oct 31", "Dec 25", "Jun 21-Sep 02", "easter", "2027 May 01") cover the date?
+  // One end of a date range, for a year, as yyyymmdd: "Aug 31", or a moving date: "Mar Su[-1]" (the last Sunday of
+  // March), "Oct Tu[2]" (the second Tuesday of October), "Mar Su[-1] +1 day" (the Monday after it; up to 6 days, as the library reads it).
+  const END = new RegExp("^(" + MO + ")\\s+(?:(\\d{1,2})|(" + WD + ")\\[(-?[1-5])\\])(?:\\s*([+-])\\s*([1-6])\\s*days?)?$");
+  function endOn(e, y) {
+    const mo = MON.indexOf(e[1]) + 1, last = new Date(Date.UTC(y, mo, 0)).getUTCDate(); let d = e[2] ? +e[2] : null;
+    if (d == null) { const w = DAYS.indexOf(e[3]), n = +e[4];
+      d = n > 0 ? 1 + (w - new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 7) % 7 + 7 * (n - 1) : last - (new Date(Date.UTC(y, mo - 1, last)).getUTCDay() - w + 7) % 7 - 7 * (-n - 1);
+      if (d < 1 || d > last) throw new Error("date " + e[0]); }
+    // (a day added or taken that crosses into another year is not read: the library reads it otherwise)
+    const x = new Date(Date.UTC(y, mo - 1, d) + (e[5] ? (e[5] === "-" ? -1 : 1) * e[6] * 864e5 : 0)); if (x.getUTCFullYear() !== y) throw new Error("date " + e[0]);
+    return x.getUTCFullYear() * 10000 + (x.getUTCMonth() + 1) * 100 + x.getUTCDate();
+  }
+  // A date range from or to a moving date ("Mar Su[-1]-Aug 31": from the last Sunday of March; "Mar 16-Oct Su[-1]"),
+  // read as the opening_hours library reads it; a range that ends before it starts runs into the next year
+  // ("Oct Su[-1]-Mar Su[-1]"). Months and then a weekday ("Apr-Oct Su[-1]") is no such range: the weekday of each month.
+  // A year on either end is not read (the library reads one only in some places): such hours stay not confirmed.
+  function movingHit(part, p) {
+    const m = new RegExp("^(.+?)\\s*-\\s*(" + MO + "\\b.*)$").exec(part), a = m && END.exec(m[1].trim()), b = m && END.exec(m[2].trim());
+    if (!a || !b) throw new Error("range " + part);
+    const t = p.y * 10000 + p.m * 100 + p.d;
+    return [p.y - 1, p.y].some(y => { const lo = endOn(a, y); let hi = endOn(b, y); if (hi < lo) hi = endOn(b, y + 1); return t >= lo && t <= hi; });
+  }
+  // Does a month-day selector ("Apr-Oct", "Apr 01-Oct 31", "Dec 25", "Jun 21-Sep 02", "easter", "2027 May 01",
+  // "Mar Su[-1]-Aug 31") cover the date?
   function mdHit(sel, iso) {
     const p = ymd(iso), md = (mo, d) => mo * 100 + d, today = md(p.m, p.d);
     // A day named with no month ("Dec 24,25,31", "Dec 24-26,31", "2027 Dec 24,25") is in the month (and year) named
@@ -102,6 +125,7 @@
     let mon = null, yr = null;
     return sel.split(",").some(part => {
       part = part.trim(); if (!part) return false;
+      if (new RegExp(WD + "\\[").test(part)) { const ms = part.match(new RegExp(MO, "g")); mon = ms[ms.length - 1]; yr = null; return movingHit(part, p); }
       if (/^\d{1,2}(?:\s*-\s*\d{1,2})?$/.test(part)) { if (!mon) throw new Error("day " + part); part = (yr ? yr + " " : "") + mon + " " + part.replace(/\s*-\s*/, "-"); }
       else { const ms = part.match(new RegExp(MO, "g")), ys = part.match(/\b\d{4}\b/g); if (ms) mon = ms[ms.length - 1]; yr = ys ? ys[ys.length - 1] : null; }
       // "2027 Jan 11-2027 Feb 17": a range with years is read as whole dates.
@@ -141,7 +165,11 @@
     const out = { years: null, md: null, weeks: null, wd: null, times: null, state: "open", comment };
     let m = new RegExp("^(\\d{4}(?:-\\d{4})?(?:\\s*,\\s*\\d{4}(?:-\\d{4})?)*)(?:\\s*:\\s*|\\s+(?=" + WD + "|PH|SH|\\d\\d:|off|closed|open))").exec(r); if (m) { out.years = m[1]; r = r.slice(m[0].length); }
     // Month-day part: everything up to the weekday or time part, ending at an optional ":".
-    const DN = "\\d{1,2}(?!\\d|:\\d)", MDP = "(?:\\d{4}\\s+)?(?:" + MO + "(?:\\s+" + DN + ")?(?:\\s*-\\s*(?:(?:\\d{4}\\s+)?" + MO + "(?:\\s+" + DN + ")?|" + DN + "))?|easter(?:\\s*[+-]\\d+\\s*days?)?)";
+    // A date range from or to a moving date ("Mar Su[-1]-Aug 31", "Mar 16-Oct Su[-1]", "Mar Su[-1] +1 day-Oct 31") is one
+    // month-day selector, as the opening_hours library reads it (R-14, Dec 26 2026: such hours were read as not
+    // confirmed, or as the last Sunday alone, open on no other day of the range).
+    const DN = "\\d{1,2}(?!\\d|:\\d)", ON = MO + "\\s+", MOVE = ON + WD + "\\[-?[1-5]\\](?:\\s*[+-]\\s*[1-6]\\s*days?\\b)?";
+    const MDP = "(?:" + MOVE + "\\s*-\\s*(?:" + MOVE + "|" + ON + DN + ")|" + ON + DN + "\\s*-\\s*" + MOVE + "|(?:\\d{4}\\s+)?(?:" + MO + "(?:\\s+" + DN + ")?(?:\\s*-\\s*(?:(?:\\d{4}\\s+)?" + MO + "(?:\\s+" + DN + ")?|" + DN + "))?|easter(?:\\s*[+-]\\d+\\s*days?)?))";
     m = new RegExp("^(" + MDP + "(?:\\s*,\\s*(?:" + MDP + "|" + DN + "(?:\\s*-\\s*" + DN + ")?))*)(?:\\s*:\\s*|\\s+|$)").exec(r);
     if (m) { out.md = m[1].trim(); r = r.slice(m[0].length); }
     m = /^week\s+([\d\-,\/\s]+?)(?::\s*|\s+(?=[A-Z]|\d{1,2}:))/.exec(r); if (m) { out.weeks = m[1].trim(); r = r.slice(m[0].length); }

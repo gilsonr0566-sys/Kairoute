@@ -175,6 +175,32 @@ it "needs about 1 h 5 min" and that the day's other stops fill the time, on a Sa
 wherever it goes is now said by those hours ("can't be seen today, even as the day's first stop: it is reached 35 min
 too late to see it before it closes at 5:30 pm"): 111 reasons on 41 days of the test trips change so (R-62, E151).
 
+## Sixth reading, Dec 26 2026 (later)
+
+Ten sights moved from second-hand hours to their official websites' (`tools/places/hours-checked.json`, read on
+Dec 26; each entry names its page):
+
+| Sight | Official hours, and what changed |
+|---|---|
+| Prado Museum, Madrid | the museum's own page: the same hours; entry up to 30 minutes before closing (the last entry was not known) |
+| Colosseum, Rome | the archaeological park's page: its summer hours run from the last Sunday of March and its winter hours from the last Sunday of October; the old dates were 2026's, a day (March) and six days (October) off in 2027 (E153: the app could not read such dates until now) |
+| Arc de Triomphe, Paris | the monument's page: open on Christmas Day and New Year's Day with an early closing, not closed; closed on 8 May and 14 July; 11 November not confirmed (closed that morning) |
+| Sansevero Chapel, Naples | the museum's page: the same hours; this season's Christmas and New Year days |
+| Barcelona Cathedral | the cathedral's page: the same visiting hours; last entry 45 minutes before closing (on Sundays the page lets visitors in until 30 minutes before); public holidays and the eves of the main feasts not confirmed (the page doesn't say which holidays count) |
+| Jerónimos Monastery and Belém Tower, Lisbon | the monuments' own page: the same hours and closed days |
+| Kinkaku-ji and Ginkaku-ji, Kyoto | the head temple's page: the same hours |
+| Burj Khalifa, At the Top, Dubai | the official ticket site: 10 am to 9 pm, last entry 8:15 pm (was not confirmed); 31 December not confirmed |
+
+The Eiffel Tower's own site gives only the coming days, so it stays second-hand; its 31 December is now not confirmed
+(both official pages say it closes early that day). The other second-hand sights have no official page that could be
+read (the Istanbul mosques, St Mark's Basilica, the Israel Museum and others).
+
+| What a traveler gets | Before | Now |
+|---|---|---|
+| Sights with opening hours checked on the official website | 89 of 173 | **99 of 173** |
+| Sights with hours from a second-hand source only, not yet from their official page | 33 of 173 | **23 of 173** |
+| Places fully checked | 3 of 35 | 3 of 35 |
+
 ## Where it goes
 
 The hourly report leads with this score: the headline, then each number with its change since the last report. The
