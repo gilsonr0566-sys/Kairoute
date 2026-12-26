@@ -12,6 +12,11 @@
 //                 "Rynek", "náměstí"), a port, a bayfront and a village by its kind are open air (E132, Dec 24 2026);
 //                 a zoo, an aquarium or a water park is a place with gates and hours of its own, whatever its kind or
 //                 name says beside ("Zoo or park", "...Gardens, Zoo and ...", "Tierpark", "Waterpark") (E155, Dec 26 2026).
+//                 An old town by the words for one in English and in its own language ("Old City of ...", "Historic
+//                 Centre of ...", "Altstadt", "Centro Storico", "Vieille Ville", "Gamla stan") is open air, its walls
+//                 and its town hall are not (E158, Dec 26 2026).
+//   2b THE SOURCES the built page's kind for an item of the sources: an old town and a viewpoint are open air; an
+//                 island, a cave and a cemetery stay plain sights (they can have boats, gates and hours) (E158).
 //   2a THE RULE   the same table read by the engine's one rule (E.isOpenAir), and names alone (a sight the places file
 //                 adds, its kind not known): a square, a fountain or a harbor is open air, a hill or a park is not (they
 //                 can have gates and hours: a hill inside a ticketed park).
@@ -81,8 +86,11 @@ const PLANTS = [ // [name, file in src (engine), 'page' or 'harness' (tools/beta
   ['a test day planned with the hours kept when its trip was saved', 'harness', [['upClock(b); upHours(b, fill); }', 'upClock(b); }']], ['plans']],
   ['a test day read with no country for its public holidays', 'harness', [['place = E.countryOf([c.country].concat(placeCountry(SRC, d.city, c.name), [d.country, c.name, d.typed, d.city]))', 'place = E.countryOf([c.country, d.country, c.name, d.typed, d.city])']], ['plans']],
   ['a test day\'s open place read again when it is planned, taking the engine\'s own hours away', 'harness', [['if (open && !fill) continue;', '']], ['plans']],
-  ['a street, a bridge, a fountain or a city gate in its own language read as a place with a door', 'engine/22-ohours.js', [['const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|street|', 'const PUBLIC_RE = new RegExp(SQUARES + "|street|']], ['rule', 'plans']],
+  ['a street, a bridge, a fountain or a city gate in its own language read as a place with a door', 'engine/22-ohours.js', [['const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|" + OLD_TOWNS + "|street|', 'const PUBLIC_RE = new RegExp(SQUARES + "|" + OLD_TOWNS + "|street|']], ['rule', 'plans']],
   ['a door named in another language read as open air', 'engine/22-ohours.js', [['|dormitor|" + GATES + "|" + DOORS_ABROAD, "i");', '|dormitor|" + GATES + "", "i");']], ['rule']],
+  // (Dec 26 2026, E158: an old town by the words for one; an old town and a viewpoint from the sources)
+  ['an old town by the words for one read as a place with a door', 'engine/22-ohours.js', [['"|" + OLD_TOWNS + "|street|', '"|street|']], ['rule', 'plans']],
+  ['an old town or a viewpoint from the sources shown as a plain sight', 'page', [['[/^old-town$/, "Old town", 60], [/^viewpoint$/, "Viewpoint", 20]];', '];']]],
   // (Dec 26 2026, E157: a place found on the checked list by its Wikidata id, whatever its source names it)
   ['a sight its source names differently never finding its checked hours by its Wikidata id', 'engine/22-ohours.js', [['const q = qidOf(place); if (q && BYWD.has(q)) return BYWD.get(q);', 'const q = null;']], ['plans']],
   // (Dec 26 2026, E156: the test trips plan a built-in guide's sights with its own words for their hours, for the day's date)
@@ -143,9 +151,19 @@ const WORDS = [ // [place, open air?]
   [{ name: 'Thrill Waterpark', category: 'Park or garden' }, false], [{ name: 'Lagoon Water Park', category: 'Park or garden' }, false], [{ name: 'Acquario di Genova', category: 'Sight' }, false],
   [{ name: 'Parque Zoológico', category: 'Park' }, false], [{ name: 'Sea Life Aquarium', category: 'Landmark' }, false], [{ name: 'Adventure theme park', category: 'Park' }, false],
   [{ name: 'City park', category: 'Park' }, true], [{ name: 'Botanic garden', category: 'Park or garden' }, true],
+  // (E158: an old town by the words for one, in English and in its own language; its walls, its town hall and a museum are doors)
+  [{ name: 'Old City of Dubrovnik', category: 'Sight' }, true], [{ name: 'Historic Centre of Naples', category: 'Sight' }, true], [{ name: 'Centro Storico', category: 'Sight' }, true],
+  [{ name: 'Lübecker Altstadt', category: 'Sight' }, true], [{ name: 'Vieille Ville', category: 'Sight' }, true], [{ name: 'Gamla stan', category: 'Sight' }, true], [{ name: 'Ciutat Vella', category: 'Sight' }, true],
+  [{ name: 'Old City Walls', category: 'Sight' }, false], [{ name: 'Old City Hall', category: 'Sight' }, false], [{ name: 'Altstadt Museum', category: 'Museum' }, false],
+  [{ name: 'Testopolis', category: 'Old town' }, true], [{ name: 'Testopolis lookout', category: 'Viewpoint' }, true],
 ];
+// An item of the sources, its kinds as the helper sends them: [item, kind it is shown as, open air?] (E158)
+const SRC_ITEMS = [[{ name: 'Testopolis Vecchia', kinds: ['old-town', 'settlement'] }, 'Old town', true], [{ name: 'Belvedere Testa', kinds: ['viewpoint'] }, 'Viewpoint', true],
+  [{ name: 'Testa Island', kinds: ['island'] }, 'Sight', false], [{ name: 'Testa Grotto', kinds: ['natural'] }, 'Sight', false], [{ name: 'Testa Cemetery', kinds: ['cemetery'] }, 'Sight', false]]
+  .map(([x, k, o]) => [Object.assign({ sl: 40, src: ['Wikivoyage (English)', 'Wikidata (Wikipedia in many languages)'] }, x), k, o]);
 // A name alone (a sight the places file adds, its kind not known): [name, open air?]
 const NAMES = [['Central Plaza', true], ['Fountain of Neptune', true], ['Old Harbour', true], ['Market Street', true], ['Praça do Comércio', true], ['Port of Hamburg', true],
+  ['Old City of Jerusalem', true], ['Historic Centre of Prague', true], ['Old City Walls', false],
   ['Palatine Hill', false], ['Zabeel Park', false], ['City Beach', false], ['Botanical Garden', false], ['Harbour House Museum', false], ['Town Hall Square', false],
   // streets, bridges, fountains and city gates in their own language; doors in theirs (Dec 24 2026)
   ['Via Giulia', true], ['La Rambla', true], ['Carrer Petritxol', true], ['Kärntner Straße', true], ['Getreidegasse', true], ['Ponte Sisto', true],
@@ -157,7 +175,7 @@ function readRule(E) { const fails = [], seen = { words: 0, names: 0 };
   for (const [n, want] of NAMES) { seen.names++; let v; try { v = E.isPublicSpace({ name: n }); } catch (e) { v = 'threw'; } if (v !== want) fails.push(`2a the name alone "${n}" read as ${v === true ? 'open air' : v === false ? 'a place with a door' : v}`); }
   return { fails, seen }; }
 // 4 THE PLANS: this check's own reading of a public space by its name (written apart from the app's rule).
-const PUBLIC_OWN = /\b(square|plaza|piazza|street|harbou?r|waterfront|bayfront|seafront|fountain|boulevard|avenue|promenade)\b|platz\b|plein\b|\bpra[çc]a\b|\bpla[çc]a\b|\brynek\b|\btrg\b|n[áa]m[ěe]st[íi]|meydan[ıi]|\bport of\b|\b(via|vía|calle|carrer|rua|strada|ulica|caddesi|rambla|ramblas|paseo|passeig|avenida|avinguda|lungomare|corso|pont|ponte|puente|most|fontana|fuente|fontaine|porta|puerta|porte)\b|stra(ß|ss)e\b|gasse\b|brücke\b|brunnen\b|köprüsü|\bsoka[kğ]/i;
+const PUBLIC_OWN = /\b(square|plaza|piazza|street|harbou?r|waterfront|bayfront|seafront|fountain|boulevard|avenue|promenade)\b|platz\b|plein\b|\bpra[çc]a\b|\bpla[çc]a\b|\brynek\b|\btrg\b|n[áa]m[ěe]st[íi]|meydan[ıi]|\bport of\b|\b(via|vía|calle|carrer|rua|strada|ulica|caddesi|rambla|ramblas|paseo|passeig|avenida|avinguda|lungomare|corso|pont|ponte|puente|most|fontana|fuente|fontaine|porta|puerta|porte)\b|stra(ß|ss)e\b|gasse\b|brücke\b|brunnen\b|köprüsü|\bsoka[kğ]|\bold town\b|old city(?! ?walls?| ?gates?)|historic (?:centre|center|quarter|district)|altstadt\b|centro storico|vieille ville|ciutat vella|gamla stan/i;
 const DOOR_OWN = /museum|gallery|palace|castle|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|hall|theat|tomb|\bhouse\b|museo|musée|museu|muzeum|múzeum|müzesi|kirche|kirkja|kyrka|igreja|iglesia|église|chiesa|duomo|cattedrale|catedral|cathédrale|kostel|kościół|crkva|camii|palazzo|palacio|palais|palau|palácio|schloss|castello|castillo|castelo|torre|basílica|basilique|teatro|théâtre|biblioteca|bibliothèque|galleria|galería|galerie|sinagoga|synagoge|mezquita|mesquita|moschea|saray|cemetery|friedhof|cimitero|cementerio|cimetière|building|dormitor/i;
 // 4c: this check's own reading of a place with gates and hours of its own by its kind or name (written apart from the app's).
 const GATES_OWN = /\b(zoos?|zoological|zoologica|zoologico|zoológico|zoologischer|tierpark|aquarium|acquario|acuario|aquário|oceanarium|oceanário|dolphinarium|delfinario)\b|water ?park|aqua ?park|theme park|amusement park|safari park|wildlife park/i;
@@ -234,6 +252,9 @@ async function readPage(browser, url, onlyDays) {
     // 2 THE WORDS
     const oa = await p.evaluate(W => W.map(([s]) => { try { return window.__kairouteLive.isOpenAir(s); } catch (e) { return 'threw'; } }), WORDS);
     WORDS.forEach(([s, want], k) => { seen.words++; if (oa[k] !== want) fails.push(`2 "${s.name}" (${s.category}) read as ${oa[k] === true ? 'open air' : oa[k] === false ? 'a place with a door' : oa[k]}`); });
+    // 2b THE SOURCES: the kind the page shows an item of the sources as, and the open-air rule on it
+    const sk = await p.evaluate(X => X.map(([x]) => { try { const k = window.__kairouteSrcKind(x); return [k, window.__kairouteLive.isOpenAir({ name: x.name, category: k })]; } catch (e) { return ['threw: ' + e.message, null]; } }), SRC_ITEMS);
+    SRC_ITEMS.forEach(([x, kind, open], k) => { seen.src = (seen.src || 0) + 1; if (sk[k][0] !== kind || sk[k][1] !== open) fails.push(`2b the sources' "${x.name}" (${x.kinds.join(', ')}) is shown as "${sk[k][0]}"${sk[k][1] ? ', open air' : ', a place with a door'}: it is a "${kind}"${open ? ', open air' : ', a place with a door'}`); });
     // 3 THE SCREENS: the stops each day plans, from the trip's own guides
     const anyNames = new Set((await p.evaluate(() => { try { return window.__kairouteLive.allSites().map(s => [s.name, s.hours, s.closed]); } catch (e) { return []; } })).filter(([, h, c]) => saysAnyHour(h, c)).map(([n]) => n));
     if (!anyNames.size) fails.push('3 the page has no guide with a place open at any hour (NOT TESTED)');
@@ -275,8 +296,9 @@ async function readPage(browser, url, onlyDays) {
   if (!fs.existsSync(FILE)) { log('NOT TESTED 2-3: no built app (run sh build-beta2.sh)'); process.exit(1); }
   const { chromium } = require('playwright'); const browser = await chromium.launch(), html = fs.readFileSync(FILE, 'utf8');
   const srv = await serve(FILE), r = await readPage(browser, srv.url); srv.close();
-  log(`2-3 THE PAGE   ${r.seen.words} words read; example trip: ${r.seen.days} days, ${r.seen.stops} stops, ${r.seen.anyStops} of them open at any hour by their guide (days ${r.seen.anyDays.map(i => i + 1).join(', ')})`);
+  log(`2-3 THE PAGE   ${r.seen.words} words read, ${r.seen.src || 0} items of the sources; example trip: ${r.seen.days} days, ${r.seen.stops} stops, ${r.seen.anyStops} of them open at any hour by their guide (days ${r.seen.anyDays.map(i => i + 1).join(', ')})`);
   if (r.fails.length) { bad += r.fails.length; r.fails.slice(0, 12).forEach(f => log('FAIL ' + f)); }
+  else if (!r.seen.src) { bad++; log('NOT TESTED 2b: the page has no reading of the sources\' kinds'); }
   else if (!r.seen.words || !r.seen.anyStops) { bad++; log('NOT TESTED 3: no stop open at any hour was planned on the example trip'); }
   else log('ok   no stop its guide says is open at any hour is said to have unknown hours on the Day plan or its card, and a lighthouse is not a door');
   for (const [name, where, swaps, parts] of PLANTS) {

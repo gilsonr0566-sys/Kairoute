@@ -95,6 +95,8 @@ function srcNotPlace(x) {
   return false;
 }
 if (typeof window !== "undefined") window.__kairouteNotPlace = x => srcNotPlace(x);
+// (the kind a source's item is shown as, read by tools/beta2/any-hour-check.cjs)
+if (typeof window !== "undefined") window.__kairouteSrcKind = x => srcKindOf(x)[1];
 // A day trip may be a town, a village or an island: what is no place to go for a day is what is no place at all (an
 // object, an organisation, an event, a region, a word), or gone.
 const farNotPlace = x => !!x && (x.gone || (!srcHas2(x, /^(settlement|admin-area|island)$/) && srcNotPlace(x)));
@@ -150,7 +152,11 @@ const SRC_KIND_FACTS = [
   [/^art-museum$/, "Museum", 90], [/^mosque$/, "Mosque", 30], [/^synagogue$/, "Synagogue", 30], [/^(cathedral|church|chapel|monastery)$/, "Church", 30], [/^(archaeological|ancient-city|amphitheatre|mausoleum)$/, "Ancient site", 60], [/^temple$/, "Temple", 45],
   [/^(castle|fortification)$/, "Castle or fort", 50], [/^palace$/, "Palace", 50], [/^(skyscraper|observation-deck|tower)$/, "Tower", 40], [/^museum$/, "Museum", 90], [/^(theatre|opera-house|concert-hall)$/, "Theatre", 30],
   [/^(zoo|aquarium|amusement-park)$/, "Zoo or park", 150], [/^(park|garden)$/, "Park or garden", 40], [/^market$/, "Market", 40], [/^beach$/, "Beach", 90], [/^square$/, "Square", 15],
-  [/^(stadium|arena|sports-venue)$/, "Stadium", 45], [/^(bridge|statue|fountain|monument)$/, "Landmark", 10]];
+  [/^(stadium|arena|sports-venue)$/, "Stadium", 45], [/^(bridge|statue|fountain|monument)$/, "Landmark", 10],
+  // An old town or a historic district is walked, and a viewpoint is open air: by the one open-air rule, never asked for
+  // opening hours (Dec 26 2026, E158: with no kind of ours they were plain sights, asked for hours and kept to 9 am-5 pm).
+  // An island, a mountain, a cave or spring and a cemetery stay plain sights: they can have boats, gates and hours.
+  [/^old-town$/, "Old town", 60], [/^viewpoint$/, "Viewpoint", 20]];
 // A Shinto shrine is a temple to the encyclopedia's class tree but a shrine to everyone visiting: its name says which.
 // When the facts are known but name no kind of ours, a name word is trusted only where it can't contradict them: "Basilica
 // Cistern" is no church, a "Park" stadium no garden (Nov 23 card review). Otherwise it is a plain "Sight", which is always true.

@@ -53,8 +53,12 @@
   // ...and so are its streets, bridges, fountains and city gates (Dec 24 2026: a street, a bridge, a fountain and a city
   // gate, each named in its own language, were asked for their opening hours).
   const ABROAD = "\\bv[i\u00ed]a\\b|\\bcalle\\b|\\bcarrer\\b|\\brua\\b|\\bstrada\\b|stra(\u00df|ss)e\\b|gasse\\b|\\bulica\\b|\\bcaddesi\\b|\\bsoka[k\u011f]|\\bramblas?\\b|\\bpaseo\\b|\\bpasseig\\b|\\bavenida\\b|\\bavinguda\\b|\\blungomare\\b|\\bcorso\\b|\\bpont\\b|\\bponte\\b|\\bpuente\\b|\\bmost\\b|k\u00f6pr\u00fcs\u00fc|br\u00fccke\\b|\\bfontana\\b|\\bfuente\\b|\\bfontaine\\b|brunnen\\b|\\b(?:porta|puerta|porte)\\b";
+  // ...and so is an old town by the words for one, in English and in its own language (Dec 26 2026, E158: an old city, a
+  // historic centre and an old town named in its own language were read as places with a door, asked for their opening
+  // hours and kept to 9 am-5 pm, so never planned in an evening). Its walls and gates are not the town: they keep theirs.
+  const OLD_TOWNS = "old city(?! ?walls?| ?gates?)|old quarter|historic (?:centre|center|quarter|district)|altstadt\\b|centro storico|centro hist[o\u00f3]rico|casco (?:antiguo|viejo|hist[o\u00f3]rico)|vieille ville|ciutat vella|stare miasto|star[e\u00e9] m[e\u011b]sto|gamla stan";
   // Public spaces: open at any hour, by their name alone.
-  const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|street|promenade|old town|quarter|district|neighbo|harbou?r|waterfront|(?:bay|sea|river|lake)front|\\bport of\\b|bridge|canal|market street|boulevard|avenue|fountain", "i");
+  const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|" + OLD_TOWNS + "|street|promenade|old town|quarter|district|neighbo|harbou?r|waterfront|(?:bay|sea|river|lake)front|\\bport of\\b|bridge|canal|market street|boulevard|avenue|fountain", "i");
   // Open places that can have gates and hours of their own (a park, a garden, a hill, a beach, a walk, a viewpoint, a
   // monument): open air when a guide lists them with their kind, never by a name alone.
   const OPEN_RE = new RegExp(PUBLIC_RE.source + "|park|garden|hill|beach|viewpoint|walk|monument|statue", "i");
