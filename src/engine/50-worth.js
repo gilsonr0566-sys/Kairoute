@@ -46,7 +46,9 @@
     if (s.visitable === false) return "can't be visited inside";
     if (siteDay && siteDay.closed) return "is closed on this date";
     if (siteDay && siteDay.daylight && win) return "is seen in daylight, " + E.clock(siteDay.daylight.rise) + " to " + E.clock(siteDay.daylight.set) + " that day, not long enough inside today's time (" + E.clock(win.start) + " to " + E.clock(win.endBy) + ") for a visit";
-    if (siteDay && siteDay.oh && siteDay.oh.spans && siteDay.oh.spans.length && win) return "is open " + siteDay.oh.spans.map(([a, b]) => E.clock(a) + " to " + E.clock(b)).join(" and ") + " that day, not long enough inside today's time (" + E.clock(win.start) + " to " + E.clock(win.endBy) + ") for a visit";
+    // Hours not known for a sight with a door are the hours assumed for it, said as that (R-61, Dec 24 2026: on 162 test
+    // trips, 124 of 206 such sentences said a sight "is open 9:00 am to 5:00 pm that day" when no hours were known for it).
+    if (siteDay && siteDay.oh && siteDay.oh.spans && siteDay.oh.spans.length && win) return (siteDay.assumed ? "is planned only " + siteDay.oh.spans.map(([a, b]) => "between " + E.clock(a) + " and " + E.clock(b)).join(" or ") + " (its opening hours are not confirmed)," : "is open " + siteDay.oh.spans.map(([a, b]) => E.clock(a) + " to " + E.clock(b)).join(" and ") + " that day,") + " not long enough inside today's time (" + E.clock(win.start) + " to " + E.clock(win.endBy) + ") for a visit";
     return null;
   };
   // A worth-ordered list with a fixed tie-break (by id), so the answer never depends on input order.

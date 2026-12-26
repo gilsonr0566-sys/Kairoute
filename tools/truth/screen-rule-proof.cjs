@@ -2,7 +2,7 @@
 // every error found"). A rule that never fires protects nothing, and a rule nobody has seen fail can be broken by a later
 // edit without anyone noticing. For EVERY rule in src/features/screen-rules.js this plants the bug the rule is about into a
 // real day plan as the phone shows it (tools/truth/screen-fixtures.json: Naples port day, Barcelona arrival, Barcelona
-// leaving by train, saved from the sample trip) and checks:
+// leaving by train, saved from the sample trip; and its Athens boarding day with one sight beside the hotel, Dec 24) and checks:
 //   - the clean page does not trip the rule (no false alarm on a good day);
 //   - the planted page does trip it.
 // A rule with no planted proof here fails the check, so a new screen rule can't be added without one.
@@ -90,6 +90,9 @@ const MORE = [
   ['points are places', 'naples', rep('The opera house and the Galleria 9:27 am\n', 'Arrival 9:20 am\nThe opera house and the Galleria 9:27 am\n')],
   ['points are places', 'naples', rep('The opera house and the Galleria 9:27 am\n', 'The opera house and the Galleria 9:27 am\nBefore you go 9:33 am\n')],
   ['points are places', 'naples', rep('The opera house and the Galleria 9:27 am\n', 'The opera house and the Galleria 9:27 am\nSunset 9:33 am\n')],
+  // (R-47, Dec 24 gate: the sight 33 m from the hotel, so the countdown counts from the bags, LEAVE BY 11:06 am, and the
+  // free time row says only when to leave the sight)
+  ['free time names the leave-by', 'board', rep('Leave here by 10:49 am, collect your bags at 10:51 am, and leave for the cruise terminal by 11:06 am to be back by 12:00 pm.', 'Leave here by 10:49 am to be back by 12:00 pm.')],
 ];
 for (const [rule, f, plant] of MORE) {
   const fx = FX[f]; let txt; try { txt = plant(fx.text); } catch (e) { bad++; console.log(`BROKEN      ${rule}: ${e.message}`); continue; }
@@ -101,6 +104,9 @@ const KEEP = [
   ['no silent gap', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:29 pm\n+\nFree time: 31 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Naples Cathedral and the Chapel of San Gennaro opens at 12:45 pm: leave by 12:29 pm to be there then. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')(t).replace('ARRIVE\n12:14 pm', 'ARRIVE\n12:45 pm')],
   ['free time names the leave-by', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:29 pm\n+\nFree time: 31 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Naples Cathedral and the Chapel of San Gennaro opens at 12:45 pm: leave by 12:29 pm to be there then. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')(t).replace('ARRIVE\n12:14 pm', 'ARRIVE\n12:45 pm')],
   ['free time names the leave-by', 'naples', rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20 pm\n+\nFree time: 22 min\nYours to spend as you like near Santa Maria del Carmine Maggiore. Leave by 12:20 pm for lunch at Sorbillo at 12:56 pm. Leave for the ship by 5:18 pm at the latest. See what fits\nWalk · 16 min · 0.7 mi')],
+  // With bags on the way back the row names each of its times: the banner's own leave-by among them, one leave-by said.
+  ['free time names the leave-by', 'board', t => t],
+  ['one leave-by', 'board', t => t],
   ['free time names the leave-by', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20\n+\nFree time: 22 min\nYours to spend as you like. Leave by 12:20 for lunch at Sorbillo at 12:56. Leave for the ship by 17:18 at the latest.\nWalk · 16 min · 0.7 mi')(t).replace('\nestimate\n5:18 pm\n', '\nestimate\n17:18\n')],
 ];
 for (const [rule, f, plant] of KEEP) {

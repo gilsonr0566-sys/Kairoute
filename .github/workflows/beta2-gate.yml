@@ -93,9 +93,9 @@ jobs:
           if-no-files-found: ignore
 
   engine:
-    name: "3 Engine: engine rules, opening hours, reasons, lunch"
+    name: "3 Engine: engine rules, rides, the plan ledger, locks"
     runs-on: ubuntu-latest
-    timeout-minutes: 65  # Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; Dec 22: 33 min on Dec 18 (run 50306293601), + the daylight check (R-58: about 9 min); before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
+    timeout-minutes: 65  # Dec 25: the part took 68 min (run 51687463444: every step passed and the part was cut off at 65; the any-hour check took 9.4 min, 1.5 on Dec 24, with its planted copies of the engine that plan all 162 test trips), so its opening-hours, daylight, reasons, lunch and names steps moved to part 3b; the steps left took 39 min that day (engine checks 31.1, locks 2.9, shared rides 2.8); Dec 18 (E118): 41 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 56; Dec 22: 33 min on Dec 18 (run 50306293601), + the daylight check (R-58: about 9 min); before: 35 cut it off on Dec 1 (run 46650013719); day-answers-check plans every saved trip 6 times (5 plants)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -114,9 +114,34 @@ jobs:
       - name: Locking a day never changes a plan (every saved trip, every heart tap, then new guide data; 5 planted lock bugs caught; R-43)
         if: always()
         run: node tools/truth/lock-check.cjs tools/beta2/snapshots 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-engine
+          path: part
+          if-no-files-found: ignore
+
+  hours:
+    name: "3b Engine: opening hours, daylight, reasons, lunch, names"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45  # Dec 25: moved out of part 3, where these steps took 29 min (run 51687463444: any-hour 9.4, daylight 9.1, empty day 2.4, lunch during a visit 2.1, names 2.0, hours said 1.6, reason numbers 1.4, late lunch 0.9 min), and setting up takes about 2 min; a runner 1.35 times slower needs 42
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
+        run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
       - if: always()
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A place its guide says is open at any hour is never said to have unknown hours, on every Day plan of the example trip (6 planted bugs caught; R-14, E113)
+      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips, and every stop at a place with its own checked hours planned inside them that date (19 planted bugs caught; R-14, E113, E132, E135, E136)
         if: always()
         run: node tools/beta2/any-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
@@ -127,7 +152,7 @@ jobs:
       - name: A place out in nature is planned in daylight and said with the sun, and a sight said closed is closed that date (11 planted bugs caught; R-58, R-18, E122, E123)
         if: always()
         run: node tools/beta2/daylight-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A sight's hours are said only as the app has them, a last entry only when one is listed and hours not known as not confirmed (9 planted bugs caught; R-61, R-18, E126)
+      - name: A sight's hours are said only as the app has them, a last entry only when one is listed and hours not known as not confirmed (10 planted bugs caught; R-61, R-18, E126, E131)
         if: always()
         run: node tools/beta2/hours-said-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
@@ -153,14 +178,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: part-engine
+          name: part-hours
           path: part
           if-no-files-found: ignore
 
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 55  # Dec 23: + the hours library check (R-14: about 5 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
+    timeout-minutes: 75  # Dec 24: run 51467358340 passed every step in 55.5 min and was cut off at 55 (right-hour 17.5, stress 10.1, hours library 8.6, answer-text 5.7, stay 4.5, said-beside 4.0, same-place 3.6 min), the same part took 28 and 40 min on other runners that day (51456587219, 51515825378), and a runner 1.35 times slower than the slowest needs 75; + the written-hours check (R-14: under a minute); Dec 23: + the hours library check (R-14: about 8 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -185,12 +210,15 @@ jobs:
       - name: One place is one place, a stop at a place to eat is never a meal or the suggested dinner on another day (R-16, E115, 3 planted engine copies caught)
         if: always()
         run: node tools/beta2/same-place-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A sight left out of a day is said beside the day shown, with that day's numbers (R-62, E128, 8 planted engine copies caught)
+      - name: A sight left out of a day is said beside the day shown, with that day's numbers and only what it has (R-62, E128, E134, E136, 9 planted engine copies and a planted copy of the test harness caught)
         if: always()
         run: node tools/beta2/said-beside-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year (R-14; 4 planted engine copies caught)
+      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 11 planted engine copies caught)
         if: always()
         run: node tools/beta2/hours-library-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Hours written in words are read for the days they name and no others, and another language's day names are never read as known (R-14; a table with hand-written answers and every string the app reads as words, every day of a week; 13 planted engine copies caught)
+        if: always()
+        run: node tools/beta2/hours-words-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
@@ -555,7 +583,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: No dead time in the middle of a day the app orders, on every saved trip and 300 odd trips; 6 planted bugs caught (R-52)
+      - name: No dead time in the middle of a day the app orders, and no wait the day could start later for, on every saved trip and 300 odd trips; 10 planted bugs caught (R-52, E129, E133)
         run: node tools/beta2/idle-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A day taken over with the same sights plans the same trip, and the quick checks weigh the day on screen; 5 planted bugs caught (R-21)
         if: always()
@@ -578,7 +606,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, engine, leaks, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
+    needs: [code, safety, engine, hours, leaks, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
     if: always()
     runs-on: ubuntu-latest
     steps:

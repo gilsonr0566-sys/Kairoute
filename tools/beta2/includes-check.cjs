@@ -104,7 +104,7 @@ function readTrips(E, trips) {
 // the visit, it does not stand inside it on the map, and it is not a stop of its own that day): the check's own reading.
 function readLive(E) {
   const fails = [], seen = { trips: 0, stops: 0, named: 0, door: 0, gated: 0, met: 0 };
-  let b, plans; try { b = E.applyPlaces(JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')), places); plans = E.planTrip(b); }
+  let b, plans; try { b = E.applyPlaces(Object.assign(JSON.parse(zlib.gunzipSync(fs.readFileSync(LIVE)).toString('utf8')), { keptFacts: true }), places); /* as the live site gave it: its facts as kept */ plans = E.planTrip(b); }
   catch (e) { fails.push('3 the live trip could not be planned: ' + String(e && e.message).slice(0, 160)); return { fails, seen }; }
   seen.trips = 1; readPlans(plans, b, 'live example trip', seen, fails);
   plans.forEach((p, i) => { if (!p || !p.items) return; const d = b.days[i] || {}, all = ((b.cities || {})[d.city] || {}).sites || [];

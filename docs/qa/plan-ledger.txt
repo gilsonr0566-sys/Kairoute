@@ -136,29 +136,28 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:58 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  walk 3 min
-  09:18 stop: Fira caldera path 60 min
+  walk 7 min
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
   Taxi or car 35 min
-  10:53 stop: Oia village 120 min (hours not confirmed)
+  10:53 stop: Oia village 120 min
   walk 2 min
-  12:55 meal Lunch: Terpsi 35 min
-  Taxi or car 44 min
-  14:14 stop: Pyrgos village 60 min (hours not confirmed)
+  12:55 meal Lunch: Terpsi 60 min
+  Taxi or car 47 min
+  14:42 stop: Akrotiri prehistoric town 75 min
   Taxi or car 30 min
-  15:44 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 37 min
-  17:36 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  16:27 stop: Pyrgos village 60 min
+  Taxi or car 26 min
+  17:53 fixed: Cable car down (the queue is longest when ships leave) 50 min
   Cable car 15 min (15 kept)
-  18:41 end: Fira old port (tender landing) 0 min
+  18:58 end: Fira old port (tender landing) 0 min
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 5:33 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave for the ship by 5:44 pm.
 day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   walk 20 min
@@ -183,7 +182,7 @@ day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
 day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 32 min
-  09:02 stop: Venetian harbor and lighthouse 60 min (hours not confirmed)
+  09:02 stop: Venetian harbor and lighthouse 60 min
   walk 4 min
   10:06 stop: Firkas fortress and Maritime Museum 40 min
   walk 7 min
@@ -199,31 +198,28 @@ day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   suggested: Souda Bay War Cemetery
   says: Lunch at cafe kafe is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 4:28 pm.
-  says: Opening hours not confirmed for Venetian harbor and lighthouse on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 1 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Souda Bay War Cemetery (about 44 min there and back with the visit) fits in the time left: pick it to plan it. Also a trip of its own: Balos lagoon, about 5 h 36 min.
 day 11 2027-07-10 sea | no plan
-day 12 2027-07-11 port messina | 08:30 to 15:13 | leave by --:--
-  08:57 start: Messina cruise terminal
-  walk 3 min
-  09:00 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+day 12 2027-07-11 port messina | 08:30 to 14:48 | leave by --:--
+  08:30 start: Messina cruise terminal
+  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 28 min
+  09:00 stop: Regional Museum of Messina 75 min
+  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 30 min
+  10:45 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
   walk 2 min
-  10:02 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
-  walk 5 min
-  10:37 stop: Messina Cathedral and the astronomical clock 50 min
+  11:02 stop: Messina Cathedral and the astronomical clock 50 min
   walk 2 min
-  11:29 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
-  walk 0 min
-  11:45 meal Lunch: La Piazzetta 60 min
-  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 30 min
-  13:15 stop: Regional Museum of Messina 75 min
-  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 43 min (15 kept)
-  15:13 end: Messina cruise terminal 0 min
-  suggested: Santa Maria Alemanna; Fountain of Neptune; Sant'Eustochia; Madonna della Lettera
-  says: Lunch at La Piazzetta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Galleria Vittorio Emanuele III is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 8:57 am: leave the ship then.
-  says: Leave for the ship by 4:02 pm.
-  says: Opening hours not confirmed for Galleria Vittorio Emanuele III, Palazzo del Monte di Pietà and Santissima Annunziata dei Catalani on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 32 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
+  11:54 meal Lunch: Osteria del Campanile 60 min
+  walk 4 min
+  12:58 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
+  walk 2 min
+  13:30 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+  walk 18 min (15 kept)
+  14:48 end: Messina cruise terminal 0 min
+  says: Lunch at Osteria del Campanile is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 4:27 pm.
+  says: Opening hours not confirmed for Santissima Annunziata dei Catalani, Palazzo del Monte di Pietà and Galleria Vittorio Emanuele III on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 57 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
 day 13 2027-07-12 port naples | 07:30 to 16:57 | leave by --:--
   08:36 start: Stazione Marittima (Naples cruise terminal)
   Metro Line 1, Municipio to Duomo 24 min
@@ -255,7 +251,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   Train FL5, Civitavecchia to Roma San Pietro 115 min
   09:25 stop: Vatican Museums 60 min
   walk 10 min
-  10:35 stop: Saint Peter's Square 30 min (hours not confirmed)
+  10:35 stop: Saint Peter's Square 30 min
   walk 9 min
   11:14 stop: St Peter's Basilica 55 min
   walk 5 min
@@ -274,7 +270,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   19:25 end: Civitavecchia cruise port 0 min
   says: Lunch at La Pilotta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:51 pm.
-  says: Opening hours not confirmed for Saint Peter's Square and Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 15 2027-07-14 sea | no plan
 day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   08:00 start: Moll Adossat cruise terminals
@@ -340,48 +336,51 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:18
+day 20 2027-07-18 arrival madrid | 16:00 to 18:38
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 16 min
-  16:50 stop: Royal Palace 90 min
-  walk 12 min
-  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  19:18 end: Hotel near Puerta del Sol 0 min
-  19:48 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 15:57
+  16:40 stop: Plaza Mayor and Puerta del Sol 40 min
+  walk 3 min
+  17:23 stop: Chocolatería San Ginés 25 min
+  walk 13 min
+  18:01 stop: Gran Vía 30 min
+  walk 7 min
+  18:38 end: Hotel near Puerta del Sol 0 min
+  19:08 evening Dinner: Casa Labra 75 min
+  suggested: Royal Chapel of St. Anthony of La Florida; Plaza de Castilla; Plaza de Olavide
+  says: Free time: about 2 h 56 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 16:59
+  09:42 start: Hotel near Puerta del Sol
+  walk 18 min
+  10:00 stop: Prado Museum 120 min
+  walk 9 min
+  12:09 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:11 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  14:43 stop: Almudena Cathedral 25 min
+  walk 4 min
+  15:12 stop: Royal Palace 90 min
+  walk 17 min
+  16:59 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
+  suggested: Nuevos Ministerios; Madrid Río; Casa Gallardo; Arco de la Victoria; Torres de Colón
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Prado Museum opens at 10:00 am, so the day starts at 9:42 am.
+  says: Free time: about 1 h 1 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
   09:00 start: Hotel near Puerta del Sol
   Metro L2, Sol to Retiro 20 min
   09:20 stop: Retiro Park 60 min
-  walk 12 min
-  10:32 stop: Prado Museum 120 min
-  walk 9 min
-  12:41 meal Lunch: Sanabria 60 min
-  walk 2 min
-  13:43 stop: Reina Sofía Museum (Guernica) 75 min
-  Taxi or car 17 min
-  15:15 stop: Almudena Cathedral 25 min
-  walk 17 min
-  15:57 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
-  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
-  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
-  09:00 start: Hotel near Puerta del Sol
-  walk 18 min
-  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
-  walk 9 min
-  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
-  walk 29 min
+  walk 16 min
+  10:36 stop: CaixaForum Madrid 30 min
+  walk 20 min
   11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
   12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave CaixaForum Madrid by 11:23 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
 
 ## athens-overfilled
 day 1 2027-06-30 arrival athens | 11:45 to 17:01
@@ -525,29 +524,28 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:58 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  walk 3 min
-  09:18 stop: Fira caldera path 60 min
+  walk 7 min
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
   Taxi or car 35 min
-  10:53 stop: Oia village 120 min (hours not confirmed)
+  10:53 stop: Oia village 120 min
   walk 2 min
-  12:55 meal Lunch: Terpsi 35 min
-  Taxi or car 44 min
-  14:14 stop: Pyrgos village 60 min (hours not confirmed)
+  12:55 meal Lunch: Terpsi 60 min
+  Taxi or car 47 min
+  14:42 stop: Akrotiri prehistoric town 75 min
   Taxi or car 30 min
-  15:44 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 37 min
-  17:36 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  16:27 stop: Pyrgos village 60 min
+  Taxi or car 26 min
+  17:53 fixed: Cable car down (the queue is longest when ships leave) 50 min
   Cable car 15 min (15 kept)
-  18:41 end: Fira old port (tender landing) 0 min
+  18:58 end: Fira old port (tender landing) 0 min
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 5:33 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave for the ship by 5:44 pm.
 day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   walk 20 min
@@ -572,7 +570,7 @@ day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
 day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 32 min
-  09:02 stop: Venetian harbor and lighthouse 60 min (hours not confirmed)
+  09:02 stop: Venetian harbor and lighthouse 60 min
   walk 4 min
   10:06 stop: Firkas fortress and Maritime Museum 40 min
   walk 7 min
@@ -588,31 +586,28 @@ day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   suggested: Souda Bay War Cemetery
   says: Lunch at cafe kafe is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 4:28 pm.
-  says: Opening hours not confirmed for Venetian harbor and lighthouse on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 1 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Souda Bay War Cemetery (about 44 min there and back with the visit) fits in the time left: pick it to plan it. Also a trip of its own: Balos lagoon, about 5 h 36 min.
 day 11 2027-07-10 sea | no plan
-day 12 2027-07-11 port messina | 08:30 to 15:13 | leave by --:--
-  08:57 start: Messina cruise terminal
-  walk 3 min
-  09:00 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+day 12 2027-07-11 port messina | 08:30 to 14:48 | leave by --:--
+  08:30 start: Messina cruise terminal
+  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 28 min
+  09:00 stop: Regional Museum of Messina 75 min
+  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 30 min
+  10:45 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
   walk 2 min
-  10:02 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
-  walk 5 min
-  10:37 stop: Messina Cathedral and the astronomical clock 50 min
+  11:02 stop: Messina Cathedral and the astronomical clock 50 min
   walk 2 min
-  11:29 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
-  walk 0 min
-  11:45 meal Lunch: La Piazzetta 60 min
-  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 30 min
-  13:15 stop: Regional Museum of Messina 75 min
-  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 43 min (15 kept)
-  15:13 end: Messina cruise terminal 0 min
-  suggested: Santa Maria Alemanna; Fountain of Neptune; Sant'Eustochia; Madonna della Lettera
-  says: Lunch at La Piazzetta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Galleria Vittorio Emanuele III is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 8:57 am: leave the ship then.
-  says: Leave for the ship by 4:02 pm.
-  says: Opening hours not confirmed for Galleria Vittorio Emanuele III, Palazzo del Monte di Pietà and Santissima Annunziata dei Catalani on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 32 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
+  11:54 meal Lunch: Osteria del Campanile 60 min
+  walk 4 min
+  12:58 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
+  walk 2 min
+  13:30 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+  walk 18 min (15 kept)
+  14:48 end: Messina cruise terminal 0 min
+  says: Lunch at Osteria del Campanile is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 4:27 pm.
+  says: Opening hours not confirmed for Santissima Annunziata dei Catalani, Palazzo del Monte di Pietà and Galleria Vittorio Emanuele III on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 57 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
 day 13 2027-07-12 port naples | 07:30 to 16:57 | leave by --:--
   08:36 start: Stazione Marittima (Naples cruise terminal)
   Metro Line 1, Municipio to Duomo 24 min
@@ -644,7 +639,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   Train FL5, Civitavecchia to Roma San Pietro 115 min
   09:25 stop: Vatican Museums 60 min
   walk 10 min
-  10:35 stop: Saint Peter's Square 30 min (hours not confirmed)
+  10:35 stop: Saint Peter's Square 30 min
   walk 9 min
   11:14 stop: St Peter's Basilica 55 min
   walk 5 min
@@ -663,7 +658,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   19:25 end: Civitavecchia cruise port 0 min
   says: Lunch at La Pilotta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:51 pm.
-  says: Opening hours not confirmed for Saint Peter's Square and Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 15 2027-07-14 sea | no plan
 day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   08:00 start: Moll Adossat cruise terminals
@@ -729,48 +724,51 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:18
+day 20 2027-07-18 arrival madrid | 16:00 to 18:38
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 16 min
-  16:50 stop: Royal Palace 90 min
-  walk 12 min
-  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  19:18 end: Hotel near Puerta del Sol 0 min
-  19:48 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 15:57
+  16:40 stop: Plaza Mayor and Puerta del Sol 40 min
+  walk 3 min
+  17:23 stop: Chocolatería San Ginés 25 min
+  walk 13 min
+  18:01 stop: Gran Vía 30 min
+  walk 7 min
+  18:38 end: Hotel near Puerta del Sol 0 min
+  19:08 evening Dinner: Casa Labra 75 min
+  suggested: Royal Chapel of St. Anthony of La Florida; Plaza de Castilla; Plaza de Olavide
+  says: Free time: about 2 h 56 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 16:59
+  09:42 start: Hotel near Puerta del Sol
+  walk 18 min
+  10:00 stop: Prado Museum 120 min
+  walk 9 min
+  12:09 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:11 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  14:43 stop: Almudena Cathedral 25 min
+  walk 4 min
+  15:12 stop: Royal Palace 90 min
+  walk 17 min
+  16:59 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
+  suggested: Nuevos Ministerios; Madrid Río; Casa Gallardo; Arco de la Victoria; Torres de Colón
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Prado Museum opens at 10:00 am, so the day starts at 9:42 am.
+  says: Free time: about 1 h 1 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
   09:00 start: Hotel near Puerta del Sol
   Metro L2, Sol to Retiro 20 min
   09:20 stop: Retiro Park 60 min
-  walk 12 min
-  10:32 stop: Prado Museum 120 min
-  walk 9 min
-  12:41 meal Lunch: Sanabria 60 min
-  walk 2 min
-  13:43 stop: Reina Sofía Museum (Guernica) 75 min
-  Taxi or car 17 min
-  15:15 stop: Almudena Cathedral 25 min
-  walk 17 min
-  15:57 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
-  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
-  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
-  09:00 start: Hotel near Puerta del Sol
-  walk 18 min
-  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
-  walk 9 min
-  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
-  walk 29 min
+  walk 16 min
+  10:36 stop: CaixaForum Madrid 30 min
+  walk 20 min
   11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
   12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave CaixaForum Madrid by 11:23 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
 
 ## athens-short
 day 1 2027-06-30 arrival athens | 11:45 to 16:48
@@ -909,29 +907,28 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:58 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  walk 3 min
-  09:18 stop: Fira caldera path 60 min
+  walk 7 min
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
   Taxi or car 35 min
-  10:53 stop: Oia village 120 min (hours not confirmed)
+  10:53 stop: Oia village 120 min
   walk 2 min
-  12:55 meal Lunch: Terpsi 35 min
-  Taxi or car 44 min
-  14:14 stop: Pyrgos village 60 min (hours not confirmed)
+  12:55 meal Lunch: Terpsi 60 min
+  Taxi or car 47 min
+  14:42 stop: Akrotiri prehistoric town 75 min
   Taxi or car 30 min
-  15:44 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 37 min
-  17:36 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  16:27 stop: Pyrgos village 60 min
+  Taxi or car 26 min
+  17:53 fixed: Cable car down (the queue is longest when ships leave) 50 min
   Cable car 15 min (15 kept)
-  18:41 end: Fira old port (tender landing) 0 min
+  18:58 end: Fira old port (tender landing) 0 min
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 5:33 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave for the ship by 5:44 pm.
 day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   walk 20 min
@@ -956,7 +953,7 @@ day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
 day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 32 min
-  09:02 stop: Venetian harbor and lighthouse 60 min (hours not confirmed)
+  09:02 stop: Venetian harbor and lighthouse 60 min
   walk 4 min
   10:06 stop: Firkas fortress and Maritime Museum 40 min
   walk 7 min
@@ -972,31 +969,28 @@ day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   suggested: Souda Bay War Cemetery
   says: Lunch at cafe kafe is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 4:28 pm.
-  says: Opening hours not confirmed for Venetian harbor and lighthouse on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 1 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Souda Bay War Cemetery (about 44 min there and back with the visit) fits in the time left: pick it to plan it. Also a trip of its own: Balos lagoon, about 5 h 36 min.
 day 11 2027-07-10 sea | no plan
-day 12 2027-07-11 port messina | 08:30 to 15:13 | leave by --:--
-  08:57 start: Messina cruise terminal
-  walk 3 min
-  09:00 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+day 12 2027-07-11 port messina | 08:30 to 14:48 | leave by --:--
+  08:30 start: Messina cruise terminal
+  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 28 min
+  09:00 stop: Regional Museum of Messina 75 min
+  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 30 min
+  10:45 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
   walk 2 min
-  10:02 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
-  walk 5 min
-  10:37 stop: Messina Cathedral and the astronomical clock 50 min
+  11:02 stop: Messina Cathedral and the astronomical clock 50 min
   walk 2 min
-  11:29 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
-  walk 0 min
-  11:45 meal Lunch: La Piazzetta 60 min
-  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 30 min
-  13:15 stop: Regional Museum of Messina 75 min
-  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 43 min (15 kept)
-  15:13 end: Messina cruise terminal 0 min
-  suggested: Santa Maria Alemanna; Fountain of Neptune; Sant'Eustochia; Madonna della Lettera
-  says: Lunch at La Piazzetta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Galleria Vittorio Emanuele III is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 8:57 am: leave the ship then.
-  says: Leave for the ship by 4:02 pm.
-  says: Opening hours not confirmed for Galleria Vittorio Emanuele III, Palazzo del Monte di Pietà and Santissima Annunziata dei Catalani on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 32 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
+  11:54 meal Lunch: Osteria del Campanile 60 min
+  walk 4 min
+  12:58 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
+  walk 2 min
+  13:30 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+  walk 18 min (15 kept)
+  14:48 end: Messina cruise terminal 0 min
+  says: Lunch at Osteria del Campanile is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 4:27 pm.
+  says: Opening hours not confirmed for Santissima Annunziata dei Catalani, Palazzo del Monte di Pietà and Galleria Vittorio Emanuele III on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 57 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
 day 13 2027-07-12 port naples | 07:30 to 16:57 | leave by --:--
   08:36 start: Stazione Marittima (Naples cruise terminal)
   Metro Line 1, Municipio to Duomo 24 min
@@ -1028,7 +1022,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   Train FL5, Civitavecchia to Roma San Pietro 115 min
   09:25 stop: Vatican Museums 60 min
   walk 10 min
-  10:35 stop: Saint Peter's Square 30 min (hours not confirmed)
+  10:35 stop: Saint Peter's Square 30 min
   walk 9 min
   11:14 stop: St Peter's Basilica 55 min
   walk 5 min
@@ -1047,7 +1041,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   19:25 end: Civitavecchia cruise port 0 min
   says: Lunch at La Pilotta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:51 pm.
-  says: Opening hours not confirmed for Saint Peter's Square and Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 15 2027-07-14 sea | no plan
 day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   08:00 start: Moll Adossat cruise terminals
@@ -1113,48 +1107,51 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:18
+day 20 2027-07-18 arrival madrid | 16:00 to 18:38
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 16 min
-  16:50 stop: Royal Palace 90 min
-  walk 12 min
-  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  19:18 end: Hotel near Puerta del Sol 0 min
-  19:48 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 15:57
+  16:40 stop: Plaza Mayor and Puerta del Sol 40 min
+  walk 3 min
+  17:23 stop: Chocolatería San Ginés 25 min
+  walk 13 min
+  18:01 stop: Gran Vía 30 min
+  walk 7 min
+  18:38 end: Hotel near Puerta del Sol 0 min
+  19:08 evening Dinner: Casa Labra 75 min
+  suggested: Royal Chapel of St. Anthony of La Florida; Plaza de Castilla; Plaza de Olavide
+  says: Free time: about 2 h 56 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 16:59
+  09:42 start: Hotel near Puerta del Sol
+  walk 18 min
+  10:00 stop: Prado Museum 120 min
+  walk 9 min
+  12:09 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:11 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  14:43 stop: Almudena Cathedral 25 min
+  walk 4 min
+  15:12 stop: Royal Palace 90 min
+  walk 17 min
+  16:59 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
+  suggested: Nuevos Ministerios; Madrid Río; Casa Gallardo; Arco de la Victoria; Torres de Colón
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Prado Museum opens at 10:00 am, so the day starts at 9:42 am.
+  says: Free time: about 1 h 1 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
   09:00 start: Hotel near Puerta del Sol
   Metro L2, Sol to Retiro 20 min
   09:20 stop: Retiro Park 60 min
-  walk 12 min
-  10:32 stop: Prado Museum 120 min
-  walk 9 min
-  12:41 meal Lunch: Sanabria 60 min
-  walk 2 min
-  13:43 stop: Reina Sofía Museum (Guernica) 75 min
-  Taxi or car 17 min
-  15:15 stop: Almudena Cathedral 25 min
-  walk 17 min
-  15:57 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
-  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
-  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
-  09:00 start: Hotel near Puerta del Sol
-  walk 18 min
-  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
-  walk 9 min
-  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
-  walk 29 min
+  walk 16 min
+  10:36 stop: CaixaForum Madrid 30 min
+  walk 20 min
   11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
   12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave CaixaForum Madrid by 11:23 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
 
 ## corinth-day
 day 1 2027-06-30 arrival athens | 11:45 to 17:01
@@ -1293,29 +1290,28 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:58 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  walk 3 min
-  09:18 stop: Fira caldera path 60 min
+  walk 7 min
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
   Taxi or car 35 min
-  10:53 stop: Oia village 120 min (hours not confirmed)
+  10:53 stop: Oia village 120 min
   walk 2 min
-  12:55 meal Lunch: Terpsi 35 min
-  Taxi or car 44 min
-  14:14 stop: Pyrgos village 60 min (hours not confirmed)
+  12:55 meal Lunch: Terpsi 60 min
+  Taxi or car 47 min
+  14:42 stop: Akrotiri prehistoric town 75 min
   Taxi or car 30 min
-  15:44 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 37 min
-  17:36 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  16:27 stop: Pyrgos village 60 min
+  Taxi or car 26 min
+  17:53 fixed: Cable car down (the queue is longest when ships leave) 50 min
   Cable car 15 min (15 kept)
-  18:41 end: Fira old port (tender landing) 0 min
+  18:58 end: Fira old port (tender landing) 0 min
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 5:33 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave for the ship by 5:44 pm.
 day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   walk 20 min
@@ -1340,7 +1336,7 @@ day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
 day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 32 min
-  09:02 stop: Venetian harbor and lighthouse 60 min (hours not confirmed)
+  09:02 stop: Venetian harbor and lighthouse 60 min
   walk 4 min
   10:06 stop: Firkas fortress and Maritime Museum 40 min
   walk 7 min
@@ -1356,31 +1352,28 @@ day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   suggested: Souda Bay War Cemetery
   says: Lunch at cafe kafe is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 4:28 pm.
-  says: Opening hours not confirmed for Venetian harbor and lighthouse on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 1 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Souda Bay War Cemetery (about 44 min there and back with the visit) fits in the time left: pick it to plan it. Also a trip of its own: Balos lagoon, about 5 h 36 min.
 day 11 2027-07-10 sea | no plan
-day 12 2027-07-11 port messina | 08:30 to 15:13 | leave by --:--
-  08:57 start: Messina cruise terminal
-  walk 3 min
-  09:00 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+day 12 2027-07-11 port messina | 08:30 to 14:48 | leave by --:--
+  08:30 start: Messina cruise terminal
+  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 28 min
+  09:00 stop: Regional Museum of Messina 75 min
+  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 30 min
+  10:45 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
   walk 2 min
-  10:02 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
-  walk 5 min
-  10:37 stop: Messina Cathedral and the astronomical clock 50 min
+  11:02 stop: Messina Cathedral and the astronomical clock 50 min
   walk 2 min
-  11:29 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
-  walk 0 min
-  11:45 meal Lunch: La Piazzetta 60 min
-  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 30 min
-  13:15 stop: Regional Museum of Messina 75 min
-  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 43 min (15 kept)
-  15:13 end: Messina cruise terminal 0 min
-  suggested: Santa Maria Alemanna; Fountain of Neptune; Sant'Eustochia; Madonna della Lettera
-  says: Lunch at La Piazzetta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Galleria Vittorio Emanuele III is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 8:57 am: leave the ship then.
-  says: Leave for the ship by 4:02 pm.
-  says: Opening hours not confirmed for Galleria Vittorio Emanuele III, Palazzo del Monte di Pietà and Santissima Annunziata dei Catalani on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 32 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
+  11:54 meal Lunch: Osteria del Campanile 60 min
+  walk 4 min
+  12:58 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
+  walk 2 min
+  13:30 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+  walk 18 min (15 kept)
+  14:48 end: Messina cruise terminal 0 min
+  says: Lunch at Osteria del Campanile is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 4:27 pm.
+  says: Opening hours not confirmed for Santissima Annunziata dei Catalani, Palazzo del Monte di Pietà and Galleria Vittorio Emanuele III on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 57 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
 day 13 2027-07-12 port naples | 07:30 to 16:57 | leave by --:--
   08:36 start: Stazione Marittima (Naples cruise terminal)
   Metro Line 1, Municipio to Duomo 24 min
@@ -1412,7 +1405,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   Train FL5, Civitavecchia to Roma San Pietro 115 min
   09:25 stop: Vatican Museums 60 min
   walk 10 min
-  10:35 stop: Saint Peter's Square 30 min (hours not confirmed)
+  10:35 stop: Saint Peter's Square 30 min
   walk 9 min
   11:14 stop: St Peter's Basilica 55 min
   walk 5 min
@@ -1431,7 +1424,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   19:25 end: Civitavecchia cruise port 0 min
   says: Lunch at La Pilotta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:51 pm.
-  says: Opening hours not confirmed for Saint Peter's Square and Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 15 2027-07-14 sea | no plan
 day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   08:00 start: Moll Adossat cruise terminals
@@ -1497,48 +1490,51 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:18
+day 20 2027-07-18 arrival madrid | 16:00 to 18:38
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 16 min
-  16:50 stop: Royal Palace 90 min
-  walk 12 min
-  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  19:18 end: Hotel near Puerta del Sol 0 min
-  19:48 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 15:57
+  16:40 stop: Plaza Mayor and Puerta del Sol 40 min
+  walk 3 min
+  17:23 stop: Chocolatería San Ginés 25 min
+  walk 13 min
+  18:01 stop: Gran Vía 30 min
+  walk 7 min
+  18:38 end: Hotel near Puerta del Sol 0 min
+  19:08 evening Dinner: Casa Labra 75 min
+  suggested: Royal Chapel of St. Anthony of La Florida; Plaza de Castilla; Plaza de Olavide
+  says: Free time: about 2 h 56 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 16:59
+  09:42 start: Hotel near Puerta del Sol
+  walk 18 min
+  10:00 stop: Prado Museum 120 min
+  walk 9 min
+  12:09 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:11 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  14:43 stop: Almudena Cathedral 25 min
+  walk 4 min
+  15:12 stop: Royal Palace 90 min
+  walk 17 min
+  16:59 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
+  suggested: Nuevos Ministerios; Madrid Río; Casa Gallardo; Arco de la Victoria; Torres de Colón
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Prado Museum opens at 10:00 am, so the day starts at 9:42 am.
+  says: Free time: about 1 h 1 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
   09:00 start: Hotel near Puerta del Sol
   Metro L2, Sol to Retiro 20 min
   09:20 stop: Retiro Park 60 min
-  walk 12 min
-  10:32 stop: Prado Museum 120 min
-  walk 9 min
-  12:41 meal Lunch: Sanabria 60 min
-  walk 2 min
-  13:43 stop: Reina Sofía Museum (Guernica) 75 min
-  Taxi or car 17 min
-  15:15 stop: Almudena Cathedral 25 min
-  walk 17 min
-  15:57 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
-  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
-  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
-  09:00 start: Hotel near Puerta del Sol
-  walk 18 min
-  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
-  walk 9 min
-  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
-  walk 29 min
+  walk 16 min
+  10:36 stop: CaixaForum Madrid 30 min
+  walk 20 min
   11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
   12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave CaixaForum Madrid by 11:23 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
 
 ## corpus-christi
 day 1 2026-11-11 land corpus christi | 09:00 to 16:14
@@ -1557,7 +1553,7 @@ day 1 2026-11-11 land corpus christi | 09:00 to 16:14
 day 2 2026-11-12 land corpus christi | 09:00 to 15:36
   09:00 start: Hotel near Bayfront
   walk 0 min
-  09:00 stop: The Bayfront 70 min (hours not confirmed)
+  09:00 stop: The Bayfront 70 min
   walk 7 min
   10:17 stop: Art Center of Corpus Christi 60 min
   walk 11 min
@@ -1570,9 +1566,8 @@ day 2 2026-11-12 land corpus christi | 09:00 to 15:36
   15:36 end: Hotel near Bayfront 0 min
   18:30 evening Dinner: Harrison's Landing 75 min
   folded in: mirador-de-la-flor
-  suggested: Artesian Park; Corpus Christi Cathedral
+  suggested: Corpus Christi Museum of Science and History; Artesian Park; Corpus Christi Cathedral; Texas State Museum of Asian Cultures and Education Center
   says: Mirador de la Flor is right beside The Bayfront: seen on that visit (10 min more), not a stop of its own.
-  says: Opening hours not confirmed for The Bayfront on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 24 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Nueces Bay needs about 2 h 58 min there and back with the visit, more than the time left. Also a trip of its own: Port Aransas, about 7 h 2 min.
 day 3 2026-11-13 land corpus christi | 09:00 to 18:00
   09:00 start: Hotel near Bayfront
@@ -1585,7 +1580,7 @@ day 3 2026-11-13 land corpus christi | 09:00 to 18:00
   Taxi or car 37 min
   18:00 end: Hotel near Bayfront 0 min
   18:30 evening Dinner: Marty McPies 75 min
-  says: A day trip to King Ranch: the main sights of Corpus Christi fit on your other days.
+  says: A day trip to King Ranch. Not planned on your other days in Corpus Christi: South Texas Botanical Gardens & Nature Center. Pick it for this day if you'd rather spend it in Corpus Christi.
   says: Bring lunch for 1:10 pm at Padre Island: places to eat there aren't in the guide yet.
   says: A shorter visit to King Ranch (3 h 30 min instead of 6 h) so the rest of the day fits.
 
@@ -1771,7 +1766,7 @@ day 2 2027-05-14 land istanbul turkey | 09:00 to 12:58
 day 1 2027-05-10 land vienna austria | 09:00 to 17:59
   09:00 start: Hotel in central Vienna, Austria
   walk 2 min
-  09:02 stop: St. Stephen's Cathedral 30 min (hours not confirmed)
+  09:02 stop: St. Stephen's Cathedral 30 min
   Taxi or car 23 min
   09:55 stop: Ernst-Happel-Stadion 40 min (hours not confirmed)
   Taxi or car 38 min
@@ -1791,11 +1786,11 @@ day 1 2027-05-10 land vienna austria | 09:00 to 17:59
   18:30 evening Dinner: Ristorante Firenze Enoteca 75 min
   left out: src-q688704
   says: Natural History Museum, Vienna needs about 1 h 35 min (the visit and the rides to it and on), and today's other stops already fill the time until 6:00 pm.
-  says: Opening hours not confirmed for St. Stephen's Cathedral, Ernst-Happel-Stadion and Vienna State Opera house on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Ernst-Happel-Stadion and Vienna State Opera house on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-05-11 land vienna austria | 09:00 to 12:47
   09:00 start: Hotel in central Vienna, Austria
   walk 19 min
-  09:19 stop: Karlskirche 40 min (hours not confirmed)
+  09:19 stop: Karlskirche 40 min
   walk 19 min
   11:45 meal Lunch: Aida 60 min
   walk 2 min
@@ -1804,7 +1799,6 @@ day 2 2027-05-11 land vienna austria | 09:00 to 12:47
   suggested: Albertina; Innere Stadt; Musikverein; Hundertwasserhaus
   says: Natural History Museum, Vienna is closed on Tuesday, and it didn't fit on Monday, one of the days it's open (it needs about 1 h 35 min (the visit and the rides to it and on), and that day's other stops already fill the time until 6:00 pm).
   says: Free time: about 87 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Karlskirche on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## g03-lisbon
 day 1 2027-05-10 land lisbon portugal | 09:00 to 15:37
@@ -1814,7 +1808,7 @@ day 1 2027-05-10 land lisbon portugal | 09:00 to 15:37
   Taxi or car 56 min
   13:52 meal Lunch: RIB - Beef & Wine Lisboa 60 min
   walk 3 min
-  14:55 stop: Praça do Comércio 40 min (hours not confirmed)
+  14:55 stop: Praça do Comércio 40 min
   walk 2 min
   15:37 end: Hotel in central Lisbon, Portugal 0 min
   18:30 evening Dinner: Juicy 75 min
@@ -1822,9 +1816,8 @@ day 1 2027-05-10 land lisbon portugal | 09:00 to 15:37
   says: Belém Tower is closed on Monday, so it's planned on Tuesday.
   says: Jerónimos Monastery is closed on Monday, so it's planned on Tuesday.
   says: In Mafra, the travel guide suggests Churrasqueira Povoense.
-  says: Opening hours not confirmed for Praça do Comércio on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 23 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Ericeira needs about 4 h 16 min there and back with the visit, more than the time left. Also a trip of its own: Sintra, about 4 h 30 min.
-day 2 2027-05-11 land lisbon portugal | 09:00 to 14:19
+day 2 2027-05-11 land lisbon portugal | 09:00 to 13:41
   09:00 start: Hotel in central Lisbon, Portugal
   Taxi or car 33 min
   09:33 stop: Jerónimos Monastery 30 min
@@ -1832,35 +1825,33 @@ day 2 2027-05-11 land lisbon portugal | 09:00 to 14:19
   10:22 stop: Belém Tower 40 min
   Taxi or car 36 min
   11:38 stop: Castle of Saint George 50 min
-  walk 10 min
-  12:38 stop: Santa Justa Lift 30 min (hours not confirmed)
+  walk 7 min
+  12:35 meal Lunch: Antiga Wine Bar 60 min
   walk 6 min
-  13:14 meal Lunch: Da Prata 52 60 min
-  walk 5 min
-  14:19 end: Hotel in central Lisbon, Portugal 0 min
+  13:41 end: Hotel in central Lisbon, Portugal 0 min
   18:30 evening Dinner: Yuki Ramen 75 min
   suggested: Lisbon Cathedral; 25 de Abril Bridge; Padrão dos Descobrimentos; National Museum of Ancient Art
-  says: Opening hours not confirmed for Santa Justa Lift on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 3 h 41 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Sintra needs about 4 h 44 min there and back with the visit, more than the time left. Also a trip of its own: Ericeira, about 5 h 4 min.
+  says: Santa Justa Lift is closed on this date.
+  says: Free time: about 4 h 19 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Sintra needs about 4 h 46 min there and back with the visit, more than the time left. Also a trip of its own: Ericeira, about 5 h 4 min.
 
 ## g04-barcelona
 day 1 2027-05-15 sea | no plan
-day 2 2027-05-16 port barcelona | 08:30 to 17:03 | leave by --:--
+day 2 2027-05-16 port barcelona | 08:30 to 16:59 | leave by --:--
   08:30 start: Moll Adossat cruise terminals
   Taxi or car 26 min
-  09:00 stop: Casa Batlló 60 min
+  08:56 stop: Casa Batlló 60 min
   Metro L3, Passeig de Gràcia to Vallcarca 27 min
-  10:27 stop: Park Güell 75 min
+  10:23 stop: Park Güell 75 min
   Taxi or car 18 min
-  12:00 stop: Sagrada Família 55 min
+  11:56 stop: Sagrada Família 55 min
   walk 6 min
-  13:01 meal Lunch: Piazzolla 35 min
+  12:57 meal Lunch: Piazzolla 35 min
   Metro L4, Verdaguer to Jaume I 21 min
-  13:57 stop: Museu Picasso 75 min
+  13:53 stop: Museu Picasso 75 min
   walk 8 min
-  15:20 stop: Gothic Quarter & Cathedral 60 min
+  15:16 stop: Gothic Quarter & Cathedral 60 min
   Taxi or car 43 min (20 kept)
-  17:03 end: Moll Adossat cruise terminals 0 min
+  16:59 end: Moll Adossat cruise terminals 0 min
   says: Pont del Bisbe is part of the Gothic Quarter & Cathedral walk: seen on that visit, not a stop of its own today.
   says: Leave for the ship by 4:32 pm.
   says: La Rambla & La Boqueria market and Mercat de Sant Antoni are closed on this date.
@@ -2006,7 +1997,7 @@ day 2 2027-07-09 port dubrovnik croatia | 08:30 to 15:32 | leave by --:--
   walk 4 min
   10:20 stop: St Blaise's Church 30 min (hours not confirmed)
   walk 2 min
-  10:52 stop: Dubrovnik Cathedral 30 min (hours not confirmed)
+  10:52 stop: Dubrovnik Cathedral 30 min
   walk 2 min
   11:24 stop: Sponza Palace 50 min (hours not confirmed)
   walk 2 min
@@ -2018,28 +2009,27 @@ day 2 2027-07-09 port dubrovnik croatia | 08:30 to 15:32 | leave by --:--
   Taxi or car 39 min (15 kept)
   15:32 end: Port of Portoc 0 min
   says: Leave for the ship by 4:36 pm.
-  says: Opening hours not confirmed for Lovrijenac, Franciscan Church and Monastery and St Blaise's Church and 3 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Lovrijenac, Franciscan Church and Monastery and St Blaise's Church and 2 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 1 h 43 min left after the last stop, before the time to be back (5:15 pm). Linger where you like. Cavtat needs about 4 h 20 min there and back with the visit, more than the time left.
 
 ## g11-juneau
 day 1 2027-06-14 sea | no plan
 day 2 2027-06-15 port juneau alaska | 07:30 to 12:47 | leave by --:--
-  08:49 start: Captain of the Port
+  07:30 start: Captain of the Port
   walk 11 min
-  09:00 stop: Alaska State Capitol 40 min (hours not confirmed)
+  08:00 stop: Alaska State Capitol 40 min
   walk 2 min
-  09:42 stop: St. Nicholas Russian Orthodox Church 30 min
+  09:00 stop: St. Nicholas Russian Orthodox Church 30 min
   walk 3 min
-  10:15 stop: Wickersham House 40 min (hours not confirmed)
+  09:33 stop: Wickersham House 40 min (hours not confirmed)
   walk 11 min
   11:45 meal Lunch: Seong's Sushi Bar & Chinese 60 min
   walk 2 min
   12:47 end: Captain of the Port 0 min
   suggested: Juneau Arts & Humanities Council; Alaska State Centennial Museum; Goldbelt Tram; Sealaska Heritage Institute
-  says: Alaska State Capitol is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 8:49 am: leave the ship then.
   says: Leave for the ship by 7:13 pm.
-  says: Free time: about 39 min before lunch at 11:45 am. Linger where you are or look around nearby.
-  says: Opening hours not confirmed for Alaska State Capitol and Wickersham House on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 81 min before lunch at 11:45 am. Linger where you are or look around nearby.
+  says: Opening hours not confirmed for Wickersham House on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## g12-ketchikan
 day 1 2027-06-15 sea | no plan
@@ -2052,13 +2042,12 @@ day 2 2027-06-16 port ketchikan alaska | 06:30 to 11:43 | leave by --:--
   walk 10 min
   08:52 stop: Tongass Historical Museum 90 min
   walk 4 min
-  10:26 stop: Southeast Alaska Discovery Center 40 min (hours not confirmed)
+  10:26 stop: Southeast Alaska Discovery Center 40 min
   walk 37 min (15 kept)
   11:43 end: Ketchikan Harbor Seaplane Base 0 min
   12:15 meal Lunch: Back on board 30 min
   says: Lunchtime is too close to the time to be back at the ship (12:15 pm) to sit down ashore, so lunch is back on board at 12:15 pm.
   says: Leave for the ship by 11:38 am.
-  says: Opening hours not confirmed for Southeast Alaska Discovery Center on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 
 ## g13-grandturk
 day 1 2027-02-09 sea | no plan
@@ -2197,7 +2186,7 @@ day 2 2027-01-20 land reykjavik iceland | 09:00 to 14:05
 day 1 2027-05-15 land venice italy | 09:00 to 14:36
   09:00 start: Hotel in central Venice, Italy
   walk 3 min
-  09:03 stop: Santa Maria Gloriosa dei Frari 30 min (hours not confirmed)
+  09:03 stop: Santa Maria Gloriosa dei Frari 30 min
   walk 11 min
   09:44 stop: Gallerie dell'Accademia 40 min
   walk 9 min
@@ -2207,14 +2196,13 @@ day 1 2027-05-15 land venice italy | 09:00 to 14:36
   walk 9 min
   11:54 stop: Doge's Palace 50 min
   walk 2 min
-  12:46 stop: St Mark's Basilica 30 min (hours not confirmed)
+  12:46 stop: St Mark's Basilica 30 min
   walk 2 min
   13:18 meal Lunch: Leone D'Oro 60 min
   walk 18 min
   14:36 end: Hotel in central Venice, Italy 0 min
   18:30 evening Dinner: Al Cafetier 75 min
   suggested: Il Redentore; Correr Museum; Grassi Palace; Santa Maria dei Miracoli Church, Venice; Venetian Ghetto
-  says: Opening hours not confirmed for Santa Maria Gloriosa dei Frari and St Mark's Basilica on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 3 h 24 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre needs about 4 h 20 min there and back with the visit, more than the time left. Also a trip of its own: Padua, about 4 h 54 min.
 day 2 2027-05-16 land venice italy | 09:00 to 13:38
   09:51 start: Hotel in central Venice, Italy
@@ -2258,22 +2246,23 @@ day 1 2027-07-20 land dubai uae | 09:00 to 16:39
   says: Lunch is at 3:10 pm, later than usual, to fit in the sights before it. Leaving out Al Bastakiya would let lunch start by 2:30 pm.
   says: Opening hours not confirmed for Grand Mosque, Al Bastakiya and Emirates Towers on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 1 h 21 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
-day 2 2027-07-21 land dubai uae | 09:00 to 13:05
-  09:00 start: Hotel in central Dubai, UAE
+day 2 2027-07-21 land dubai uae | 09:00 to 15:21
+  11:05 start: Hotel in central Dubai, UAE
   Taxi or car 38 min
-  09:38 stop: Burj Khalifa 30 min (hours not confirmed)
-  walk 4 min
-  10:12 stop: The Dubai Fountain 30 min (hours not confirmed)
+  11:43 stop: Burj Khalifa 30 min (hours not confirmed)
   walk 8 min
-  10:50 stop: Dubai Aquarium and Underwater Zoo 30 min
-  Taxi or car 37 min
-  11:57 meal Lunch: Aden Restaurant for Mandi, Madhbi & Madghod 60 min
-  walk 8 min
-  13:05 end: Hotel in central Dubai, UAE 0 min
+  12:21 stop: Dubai Aquarium and Underwater Zoo 30 min
+  walk 9 min
+  13:00 stop: The Dubai Fountain 30 min
+  Taxi or car 20 min
+  13:50 meal Lunch: Al Fresco Italian 60 min
+  Taxi or car 31 min
+  15:21 end: Hotel in central Dubai, UAE 0 min
   18:30 evening Dinner: Sharda Vegetarian Restaurant 75 min
-  suggested: Iranian Mosque, Bur Dubai; Deira Clocktower; Safa Park; Jumeirah Beach
-  says: Opening hours not confirmed for Burj Khalifa and The Dubai Fountain on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 4 h 55 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
+  suggested: Iranian Mosque, Bur Dubai
+  says: The Dubai Fountain opens at 1:00 pm, so the day starts at 11:05 am.
+  says: Opening hours not confirmed for Burj Khalifa on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 2 h 39 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
 
 ## live-cococay
 day 1 2027-01-13 sea | no plan
@@ -2295,29 +2284,29 @@ day 2 2027-01-14 port perfect day at cococay bahamas | 07:30 to 12:53 | leave by
 
 ## live-hamburg-port
 day 1 2027-05-15 sea | no plan
-day 2 2027-05-16 port hamburg germany | 08:30 to 16:52 | leave by --:--
+day 2 2027-05-16 port hamburg germany | 08:30 to 16:50 | leave by --:--
   08:30 start: Cruise Center Altona
-  Taxi or car 26 min
-  09:00 stop: Chilehaus 40 min (hours not confirmed)
-  walk 15 min
-  09:55 stop: Speicherstadt 40 min (hours not confirmed)
+  Taxi or car 23 min
+  09:00 stop: Speicherstadt 40 min (hours not confirmed)
   walk 12 min
-  10:47 stop: Port of Hamburg 40 min (hours not confirmed)
+  09:52 stop: Port of Hamburg 40 min
   walk 3 min
-  11:30 stop: Elbphilharmonie 40 min
+  10:35 stop: Elbphilharmonie 40 min
   Taxi or car 17 min
-  12:27 stop: Hamburger Kunsthalle 40 min
-  Taxi or car 19 min
-  13:26 meal Lunch: Ustam 35 min
+  11:32 stop: Hamburger Kunsthalle 40 min
+  walk 13 min
+  12:25 stop: Chilehaus 40 min (hours not confirmed)
+  Taxi or car 20 min
+  13:25 meal Lunch: Ustam 35 min
   walk 2 min
-  14:03 stop: St. Pauli 54 min (hours not confirmed)
+  14:02 stop: St. Pauli 53 min (hours not confirmed)
   Taxi or car 30 min
-  15:27 stop: Volksparkstadion 40 min
+  15:25 stop: Volksparkstadion 40 min
   Taxi or car 45 min (15 kept)
-  16:52 end: Cruise Center Altona 0 min
+  16:50 end: Cruise Center Altona 0 min
   says: Lunch at Ustam is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 4:30 pm.
-  says: Opening hours not confirmed for Chilehaus, Speicherstadt and Port of Hamburg and 1 more on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Speicherstadt, Chilehaus and St. Pauli on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Museum für Hamburgische Geschichte is closed on this date.
   says: Also worth seeing here, but not in today's time: Museum of Art and Crafts Hamburg and International Maritime Museum Hamburg.
 
@@ -2335,7 +2324,7 @@ day 1 2027-05-11 land hamburg germany | 09:00 to 17:37
   walk 7 min
   14:25 stop: Elbphilharmonie 40 min
   walk 3 min
-  15:08 stop: Port of Hamburg 40 min (hours not confirmed)
+  15:08 stop: Port of Hamburg 40 min
   Taxi or car 36 min
   16:24 stop: Volksparkstadion 40 min
   Taxi or car 33 min
@@ -2344,7 +2333,7 @@ day 1 2027-05-11 land hamburg germany | 09:00 to 17:37
   suggested: Domkirche St. Marien; Elbe Tunnel
   says: Museum für Hamburgische Geschichte is closed on this date.
   says: Museum of Art and Crafts Hamburg opens at 10:00 am, so the day starts at 9:41 am.
-  says: Opening hours not confirmed for Chilehaus, Speicherstadt and Port of Hamburg on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Chilehaus and Speicherstadt on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-05-12 land hamburg germany | 09:00 to 18:01
   09:00 start: Hotel in central Hamburg, Germany
   walk 7 min
@@ -2508,34 +2497,35 @@ day 4 2027-01-14 port nassau bahamas | 10:30 to 12:58 | leave by --:--
   says: Leave for the ship by 1:32 pm.
 
 ## noai-prague
-day 1 2027-05-11 land prague | 09:00 to 17:21
+day 1 2027-05-11 land prague | 09:00 to 17:15
   09:00 start: Hotel in central Prague
-  walk 2 min
-  09:02 stop: National Library of the Czech Republic 40 min (hours not confirmed)
-  walk 5 min
-  09:47 stop: Charles Bridge 30 min
-  walk 13 min
-  10:30 stop: Prague Astronomical Clock 40 min
-  walk 3 min
-  11:13 stop: Church of Our Lady before Týn 30 min
-  walk 4 min
-  11:47 meal Lunch: Test Eatery 2-0 60 min
-  walk 3 min
-  12:50 stop: Old Town 30 min
-  Taxi or car 18 min
-  13:38 stop: Vyšehrad 40 min (hours not confirmed)
+  Taxi or car 19 min
+  09:19 stop: Vyšehrad 40 min (hours not confirmed)
   walk 22 min
-  14:40 stop: Dancing House 40 min
+  10:21 stop: Dancing House 40 min
   Taxi or car 17 min
-  15:37 stop: St. Vitus Cathedral 30 min
+  11:18 stop: St. Vitus Cathedral 30 min
   walk 2 min
-  16:09 stop: Prague Castle 50 min
-  walk 22 min
-  17:21 end: Hotel in central Prague 0 min
+  11:50 stop: Prague Castle 50 min
+  walk 16 min
+  12:56 stop: Charles Bridge 30 min
+  walk 3 min
+  13:29 meal Lunch: Kamenný Most 60 min
+  walk 8 min
+  14:37 stop: Old Town 30 min
+  walk 7 min
+  15:14 stop: Church of Our Lady before Týn 30 min
+  walk 3 min
+  15:47 stop: Prague Astronomical Clock 40 min
+  walk 6 min
+  16:33 stop: National Library of the Czech Republic 40 min
+  walk 2 min
+  17:15 end: Hotel in central Prague 0 min
   18:30 evening Dinner: Test Eatery 2-1 75 min
-  suggested: Powder Tower; House of the Black Our Lady
+  suggested: Powder Tower; Wenceslas Square; House of the Black Our Lady; Lennon Wall
   says: Old Town gets 30 min, the walk to Prague Astronomical Clock, which you picked as a stop of its own (on its own it gets 40 min).
-  says: Opening hours not confirmed for National Library of the Czech Republic and Vyšehrad on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Lunch at Kamenný Most is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Opening hours not confirmed for Vyšehrad on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 2 2027-05-12 land prague | 09:00 to 12:50
   09:00 start: Hotel in central Prague
   walk 5 min
@@ -2546,7 +2536,7 @@ day 2 2027-05-12 land prague | 09:00 to 12:50
   11:45 meal Lunch: Test Eatery 3-0 60 min
   walk 5 min
   12:50 end: Hotel in central Prague 0 min
-  18:30 evening Dinner: Test Eatery 3-1 75 min
+  18:30 evening Dinner: Test Eatery 2-0 75 min
   suggested: Powder Tower; Wenceslas Square; National Museum in Prague; House of the Black Our Lady
   says: Free time: about 82 min before lunch at 11:45 am. Linger where you are or look around nearby.
 
@@ -2686,29 +2676,28 @@ day 7 2027-07-06 port kusadasi | 09:30 to 17:09 | leave by --:--
   says: Bring lunch for 1:41 pm at Ancient Ephesus: places to eat there aren't in the guide yet.
   says: Leave for the ship by 5:09 pm.
   says: Opening hours not confirmed for Pigeon Island castle on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-day 8 2027-07-07 port santorini | 08:00 to 18:41 | leave by --:--
+day 8 2027-07-07 port santorini | 08:00 to 18:58 | leave by --:--
   08:00 start: Fira old port (tender landing)
   Cable car 0 min
   08:00 fixed: Cable car up (with the queue) 20 min
-  walk 10 min
-  08:30 stop: Museum of Prehistoric Thera 45 min
-  walk 3 min
-  09:18 stop: Fira caldera path 60 min
+  walk 7 min
+  08:27 stop: Fira caldera path 60 min
+  walk 6 min
+  09:33 stop: Museum of Prehistoric Thera 45 min
   Taxi or car 35 min
-  10:53 stop: Oia village 120 min (hours not confirmed)
+  10:53 stop: Oia village 120 min
   walk 2 min
-  12:55 meal Lunch: Terpsi 35 min
-  Taxi or car 44 min
-  14:14 stop: Pyrgos village 60 min (hours not confirmed)
+  12:55 meal Lunch: Terpsi 60 min
+  Taxi or car 47 min
+  14:42 stop: Akrotiri prehistoric town 75 min
   Taxi or car 30 min
-  15:44 stop: Akrotiri prehistoric town 75 min
-  Taxi or car 37 min
-  17:36 fixed: Cable car down (the queue is longest when ships leave) 50 min
+  16:27 stop: Pyrgos village 60 min
+  Taxi or car 26 min
+  17:53 fixed: Cable car down (the queue is longest when ships leave) 50 min
   Cable car 15 min (15 kept)
-  18:41 end: Fira old port (tender landing) 0 min
+  18:58 end: Fira old port (tender landing) 0 min
   says: Lunch at Terpsi is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Leave for the ship by 5:33 pm.
-  says: Opening hours not confirmed for Oia village and Pyrgos village on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave for the ship by 5:44 pm.
 day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
   08:30 start: Mykonos new port (Tourlos)
   walk 20 min
@@ -2733,7 +2722,7 @@ day 9 2027-07-08 port mykonos | 08:30 to 13:17 | leave by --:--
 day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   08:30 start: Souda Bay cruise port
   Taxi or car 32 min
-  09:02 stop: Venetian harbor and lighthouse 60 min (hours not confirmed)
+  09:02 stop: Venetian harbor and lighthouse 60 min
   walk 4 min
   10:06 stop: Firkas fortress and Maritime Museum 40 min
   walk 7 min
@@ -2749,31 +2738,28 @@ day 10 2027-07-09 port chania | 08:30 to 14:44 | leave by --:--
   suggested: Souda Bay War Cemetery
   says: Lunch at cafe kafe is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 4:28 pm.
-  says: Opening hours not confirmed for Venetian harbor and lighthouse on this date: planned between 9:00 am and 5:00 pm. Check before you go.
   says: Free time: about 2 h 1 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Souda Bay War Cemetery (about 44 min there and back with the visit) fits in the time left: pick it to plan it. Also a trip of its own: Balos lagoon, about 5 h 36 min.
 day 11 2027-07-10 sea | no plan
-day 12 2027-07-11 port messina | 08:30 to 15:13 | leave by --:--
-  08:57 start: Messina cruise terminal
-  walk 3 min
-  09:00 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+day 12 2027-07-11 port messina | 08:30 to 14:48 | leave by --:--
+  08:30 start: Messina cruise terminal
+  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 28 min
+  09:00 stop: Regional Museum of Messina 75 min
+  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 30 min
+  10:45 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
   walk 2 min
-  10:02 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
-  walk 5 min
-  10:37 stop: Messina Cathedral and the astronomical clock 50 min
+  11:02 stop: Messina Cathedral and the astronomical clock 50 min
   walk 2 min
-  11:29 stop: Santissima Annunziata dei Catalani 15 min (hours not confirmed)
-  walk 0 min
-  11:45 meal Lunch: La Piazzetta 60 min
-  Tram Line 28, Municipio to Brasile / Imbarchi Caronte 30 min
-  13:15 stop: Regional Museum of Messina 75 min
-  Tram Line 28, Brasile / Imbarchi Caronte to Municipio 43 min (15 kept)
-  15:13 end: Messina cruise terminal 0 min
-  suggested: Santa Maria Alemanna; Fountain of Neptune; Sant'Eustochia; Madonna della Lettera
-  says: Lunch at La Piazzetta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Galleria Vittorio Emanuele III is planned from 9:00 am (its opening hours are not confirmed), so the day starts at 8:57 am: leave the ship then.
-  says: Leave for the ship by 4:02 pm.
-  says: Opening hours not confirmed for Galleria Vittorio Emanuele III, Palazzo del Monte di Pietà and Santissima Annunziata dei Catalani on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 32 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
+  11:54 meal Lunch: Osteria del Campanile 60 min
+  walk 4 min
+  12:58 stop: Palazzo del Monte di Pietà 30 min (hours not confirmed)
+  walk 2 min
+  13:30 stop: Galleria Vittorio Emanuele III 60 min (hours not confirmed)
+  walk 18 min (15 kept)
+  14:48 end: Messina cruise terminal 0 min
+  says: Lunch at Osteria del Campanile is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Leave for the ship by 4:27 pm.
+  says: Opening hours not confirmed for Santissima Annunziata dei Catalani, Palazzo del Monte di Pietà and Galleria Vittorio Emanuele III on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Free time: about 1 h 57 min left after the last stop, before the time to be back (4:45 pm). Linger where you like. Reggio Calabria (ancient Rhegium) needs about 4 h 34 min there and back with the visit, more than the time left. Also a trip of its own: Taormina, about 6 h 12 min.
 day 13 2027-07-12 port naples | 07:30 to 16:57 | leave by --:--
   08:36 start: Stazione Marittima (Naples cruise terminal)
   Metro Line 1, Municipio to Duomo 24 min
@@ -2805,7 +2791,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   Train FL5, Civitavecchia to Roma San Pietro 115 min
   09:25 stop: Vatican Museums 60 min
   walk 10 min
-  10:35 stop: Saint Peter's Square 30 min (hours not confirmed)
+  10:35 stop: Saint Peter's Square 30 min
   walk 9 min
   11:14 stop: St Peter's Basilica 55 min
   walk 5 min
@@ -2824,7 +2810,7 @@ day 14 2027-07-13 port rome from civitavecchia | 07:30 to 19:25 | leave by --:--
   19:25 end: Civitavecchia cruise port 0 min
   says: Lunch at La Pilotta is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
   says: Leave for the ship by 5:51 pm.
-  says: Opening hours not confirmed for Saint Peter's Square and Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Opening hours not confirmed for Palazzo della Cancelleria on this date: planned between 9:00 am and 5:00 pm. Check before you go.
 day 15 2027-07-14 sea | no plan
 day 16 2027-07-15 arrival barcelona | 08:00 to 14:37
   08:00 start: Moll Adossat cruise terminals
@@ -2890,347 +2876,350 @@ day 19 2027-07-18 departure barcelona | 09:00 to 12:05 | leave by --:--
   12:05 end: Barcelona Sants station 0 min
   suggested: Plaça de Catalunya
   says: Leave Park Güell by 11:10 am, collect your bags at 11:40 am, and leave for the station by 11:55 am.
-day 20 2027-07-18 arrival madrid | 16:00 to 19:18
+day 20 2027-07-18 arrival madrid | 16:00 to 18:38
   16:00 start: Madrid Atocha station
   Metro L1, Atocha to Sol 14 min
   16:14 fixed: Check in or drop bags 20 min
-  walk 16 min
-  16:50 stop: Royal Palace 90 min
-  walk 12 min
-  18:32 stop: Plaza Mayor and Puerta del Sol 40 min
   walk 6 min
-  19:18 end: Hotel near Puerta del Sol 0 min
-  19:48 evening Dinner: Casa Labra 75 min
-  says: Free time: about 2 h 16 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
-day 21 2027-07-19 land madrid | 09:00 to 15:57
+  16:40 stop: Plaza Mayor and Puerta del Sol 40 min
+  walk 3 min
+  17:23 stop: Chocolatería San Ginés 25 min
+  walk 13 min
+  18:01 stop: Gran Vía 30 min
+  walk 7 min
+  18:38 end: Hotel near Puerta del Sol 0 min
+  19:08 evening Dinner: Casa Labra 75 min
+  suggested: Royal Chapel of St. Anthony of La Florida; Plaza de Castilla; Plaza de Olavide
+  says: Free time: about 2 h 56 min left after the last stop, before the day ends (9:34 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 56 min.
+day 21 2027-07-19 land madrid | 09:00 to 16:59
+  09:42 start: Hotel near Puerta del Sol
+  walk 18 min
+  10:00 stop: Prado Museum 120 min
+  walk 9 min
+  12:09 meal Lunch: Sanabria 60 min
+  walk 2 min
+  13:11 stop: Reina Sofía Museum (Guernica) 75 min
+  Taxi or car 17 min
+  14:43 stop: Almudena Cathedral 25 min
+  walk 4 min
+  15:12 stop: Royal Palace 90 min
+  walk 17 min
+  16:59 end: Hotel near Puerta del Sol 0 min
+  18:30 evening Dinner: Mercado de San Miguel 75 min
+  suggested: Nuevos Ministerios; Madrid Río; Casa Gallardo; Arco de la Victoria; Torres de Colón
+  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
+  says: Prado Museum opens at 10:00 am, so the day starts at 9:42 am.
+  says: Free time: about 1 h 1 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
+day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
   09:00 start: Hotel near Puerta del Sol
   Metro L2, Sol to Retiro 20 min
   09:20 stop: Retiro Park 60 min
-  walk 12 min
-  10:32 stop: Prado Museum 120 min
-  walk 9 min
-  12:41 meal Lunch: Sanabria 60 min
-  walk 2 min
-  13:43 stop: Reina Sofía Museum (Guernica) 75 min
-  Taxi or car 17 min
-  15:15 stop: Almudena Cathedral 25 min
-  walk 17 min
-  15:57 end: Hotel near Puerta del Sol 0 min
-  18:30 evening Dinner: Chocolatería San Ginés 75 min
-  suggested: Chocolatería San Ginés; Madrid Río; Casa Gallardo; Cuatro Torres Business Area; Arco de la Victoria; National Museum of Natural Sciences
-  says: Lunch at Sanabria is a place to eat on the map beside your stops (the guide names none on your way): check reviews before you go.
-  says: Free time: about 2 h 3 min left after the last stop, before the day ends (6:00 pm). Linger where you like. El Escorial monastery needs about 5 h 36 min there and back with the visit, more than the time left. Also a trip of its own: Toledo, about 7 h 42 min.
-day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
-  09:00 start: Hotel near Puerta del Sol
-  walk 18 min
-  09:18 stop: CaixaForum Madrid 30 min (hours not confirmed)
-  walk 9 min
-  09:57 stop: National Museum of Anthropology 60 min (hours not confirmed)
-  walk 29 min
+  walk 16 min
+  10:36 stop: CaixaForum Madrid 30 min
+  walk 20 min
   11:26 fixed: Collect bags 15 min
   Taxi or car 62 min (15 kept)
   12:43 end: Madrid-Barajas Airport, Terminal 4 0 min
-  says: Leave National Museum of Anthropology by 11:14 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
-  says: Opening hours not confirmed for CaixaForum Madrid and National Museum of Anthropology on this date: planned between 9:00 am and 5:00 pm. Check before you go.
+  says: Leave CaixaForum Madrid by 11:23 am, collect your bags at 11:43 am, and leave for the airport by 11:58 am.
 
 #odd 300 odd trips (seed 1), one fingerprint per day
-#odd odd001-cruise 3a037d1ddc eed51cdd5d d18ce07d9a 37bfd54db1 0bedde18f5 2060980f81
-#odd odd002-multicity d0ce27ebfc 87d3bfdf07 23f33756ff d3ef98c6a8 e752193500 793b4089c9
-#odd odd003-hop ea87dcbec5
-#odd odd004-stay 720e09aec1 9c595ee869 25c140a7e0 81bc701053
-#odd odd005-cruise f585318ae9 80e2822fc7 fb49921972 4d0f5a8765 d3f31873e5 3c594f1bf8 c9c24fa94b 476099de0b
-#odd odd006-multicity 89f733e6b3 0775d825b7 e6c8c785c4 50500eeae0 e2d559a6fc dca1013687 fcaeb2d925 4b9c50386c f6ef371468
+#odd odd001-cruise a98bc13d6f eed51cdd5d 3515d47706 04469d4c51 a80ad17508 6a7fa68e25
+#odd odd002-multicity d0ce27ebfc 87d3bfdf07 23f33756ff 6f524fa646 e752193500 793b4089c9
+#odd odd003-hop eafbc3ac5a
+#odd odd004-stay 720e09aec1 9c595ee869 25c140a7e0 d26cd0167f
+#odd odd005-cruise f585318ae9 80e2822fc7 fb49921972 1e5673649e d3f31873e5 13924f5ad7 c9c24fa94b c99d1a87e9
+#odd odd006-multicity 89f733e6b3 171c549400 e6c8c785c4 50500eeae0 e2d559a6fc 19f9a84c31 6ecf6239f3 4b9c50386c f6ef371468
 #odd odd007-hop 907cea1ea9
 #odd odd008-stay 2e67cf2661 7157441aea c7e1a4d088 5c30756e4b e070d5c5b5
 #odd odd009-cruise 804ae8b540 1f002afb25 1b5763e758 07f043ad84 9442fa2e95 68afbac70c
-#odd odd010-multicity 87d7234929 d81994dd95 619c2e411a 148a1c9ba9 b7aaaa4aa5 c5276dd7bf
+#odd odd010-multicity 87d7234929 b0a3137402 619c2e411a 148a1c9ba9 b7aaaa4aa5 c5276dd7bf
 #odd odd011-hop 82ae105e2f
-#odd odd012-stay 3ddf0be3f6 07a1635a34 71b4858cfa
+#odd odd012-stay 5a940520aa be522a42f1 71b4858cfa
 #odd odd013-cruise 5bf77cecc9 9ad527dd27 9cd2887f2f e00f62d616 2042a5330f
 #odd odd014-multicity 15bce6ac47 21be2c7b98 f200ef39a6 94bf1071bf 100125a597 663cae03ad
 #odd odd015-hop f4fabb15f9
-#odd odd016-stay c8a1fbef3f 3b31321886 e4d381e6ac 8404c7b91d 3a72f9fa0e
-#odd odd017-cruise 96eabe93fe b91e65f8c2 10f0b7fdc7 d5cc8b5c4a 8711295041 933c3d04a7 ddb603cd40 8af93a17d6 476a777a55 ac943b12ec 20bfb38749
-#odd odd018-multicity 79fead85d3 c272aec31c c57a988d8b d93e966c5d 390abc3aef a6c84636e4 f0107a7f07
+#odd odd016-stay 96846c8465 3b31321886 e4d381e6ac 8404c7b91d 3a72f9fa0e
+#odd odd017-cruise 9c5e183714 b91e65f8c2 10f0b7fdc7 00394662b1 c30adb84ea 282f97a8b9 62ed2a67ea 16d2e417b8 476a777a55 ac943b12ec 20bfb38749
+#odd odd018-multicity 79fead85d3 c272aec31c c57a988d8b 0f0f62de14 390abc3aef a6c84636e4 46e998a9ca
 #odd odd019-hop 0b00220ea5
-#odd odd020-stay 9aceab93e1 b211b5c8e4 80be2613fa 665c168a45
-#odd odd021-cruise b9c1db7c08 41bfce8ca9 5f5b080f2d ed5ad7757c caf04848d0 f4bd1e5592 e75a08b8d9 c15b413611 1c8e8a3fd4
-#odd odd022-multicity 722df72ea5 c38c1ea19b 2aef5cf503 6d8d82d781 b94de69ce0 7c6486ca11
+#odd odd020-stay 9aceab93e1 b211b5c8e4 66edfb18c3 665c168a45
+#odd odd021-cruise b9c1db7c08 06d205f71b 3a328ddb84 8d2bc71c90 a9e099da94 f4bd1e5592 e75a08b8d9 c15b413611 1c8e8a3fd4
+#odd odd022-multicity 722df72ea5 c38c1ea19b 46fbaccf17 3973e096e4 cd2f903050 7c6486ca11
 #odd odd023-hop 9b36d8042e
-#odd odd024-stay adbd95842b a0d7f8a17e
-#odd odd025-cruise 7afff9f748 8e21c5b1af 674ccd8e58 0a477d9243 7201524ee2
-#odd odd026-multicity 9b733a1bf1 a42e913cdc 195aab4a96 6fab9195ec 745ae34f66 a5a9d2078a
-#odd odd027-hop 8564f70187
+#odd odd024-stay aa7401d253 d0448a07c1
+#odd odd025-cruise 7afff9f748 8e21c5b1af 674ccd8e58 b6600d7bd6 4b60acc3da
+#odd odd026-multicity d5af079a40 a42e913cdc b9acfe269d 79ce261cb2 6bc1a3fe2b a5a9d2078a
+#odd odd027-hop bce6c0d001
 #odd odd028-stay 24415329b8 491bc97bd4
 #odd odd029-cruise aa9425cfba 29c3c7e385 1b5763e758 ad8e456583
-#odd odd030-multicity e4b384f636 bfb6003738 4f38493650 ff97878a76 c004da07d4 16b61310f3
+#odd odd030-multicity 792a41e67f bfb6003738 4f38493650 cebc3e4569 c004da07d4 16b61310f3
 #odd odd031-hop ffc0e20ca5
-#odd odd032-stay 97708f1067 bed188a833 b8bedd5347 39dad33d29 caa70970f7
-#odd odd033-cruise f7849c3234 1cf7d164d5 1b5763e758 47e1ea3b94 8610ce4665 1befbc2cfe a0fe2850d0
-#odd odd034-multicity 878ea412dc 4b22f8e7f3 4acd3606f2 b9001f148d de833a9b11
+#odd odd032-stay 97708f1067 bed188a833 bf8c895cb3 39dad33d29 caa70970f7
+#odd odd033-cruise f7849c3234 1cf7d164d5 1b5763e758 99304f47b6 8610ce4665 1befbc2cfe a0fe2850d0
+#odd odd034-multicity 878ea412dc 7c6d91f8ba 2538b89ce5 fb85118c65 de833a9b11
 #odd odd035-hop 833cb87f3c
 #odd odd036-stay 1c2f3d8d48 93a3048c2c
-#odd odd037-cruise c0861e69fd 3d1528c4d3 99b26276f2 ae875cb65a 5a59869901 72473f8771 3479dc0805 865df07e87
-#odd odd038-multicity d627dc4e64 d5a48c8d6c e64906ee57 b8fd29fdfa ed573dc124 524cc7097b
+#odd odd037-cruise c0861e69fd 6b1e824179 8933580639 229f3500f6 5a59869901 e11668a0cc 3479dc0805 c236e067f8
+#odd odd038-multicity d627dc4e64 d5a48c8d6c e64906ee57 b8fd29fdfa ed573dc124 63a74dcb66
 #odd odd039-hop 541d89855a
-#odd odd040-stay 9aa94c4839 cfc426d56a 0998d1271e 702924c3a9
+#odd odd040-stay 0d3f291d8e a154710818 87379747f0 702924c3a9
 #odd odd041-cruise a19b515968 a908b8be9c 535223662c f825c9f0b5 e2a05abc97
-#odd odd042-multicity af0c3d69c3 ee0d4a5f20 a149c25009 d9d6506eb7 749137b024 b4b1bac1f0
-#odd odd043-hop cc83ec4def
+#odd odd042-multicity c33c734c45 57be9e20fa 46b1c74e51 a80b8b6d32 749137b024 44ad01d4f0
+#odd odd043-hop cb05e9c5b3
 #odd odd044-stay 6252d8f291 3ce8020abb
-#odd odd045-cruise 540c417747 58b99195a0 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
-#odd odd046-multicity d18b83019f ba4adc5936 ea4219eab7 f6f80628cb c83cfac356 ec57258b0c a353f51ef5 41cc23497f
-#odd odd047-hop 6bc1da406a
+#odd odd045-cruise 121b299ac3 6c02535803 1b5763e758 f2183d1f0c c5b8ddcbe5 e9523ad8a8 9e4fd7096b
+#odd odd046-multicity cfa11d5ef6 f7c75ae2bd 2fc325ff38 0a08937338 c83cfac356 ec57258b0c f2fa0a7ef0 41cc23497f
+#odd odd047-hop f49d00b575
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
-#odd odd049-cruise e7dc966341 ca3996b6c2 9883a4f0ca d83e20a5cf 18573d238d 250a7906bd ab1dd90635 42af076d7b
-#odd odd050-multicity 1f76c429fc ad705edd2c ef6cf22c2e 60262e84e3 ab25a98e3f 820586257f
+#odd odd049-cruise 2a4a8654f6 ca3996b6c2 9883a4f0ca d95da2ac79 18573d238d 250a7906bd 3e58281fc2 03668c61d3
+#odd odd050-multicity 1f76c429fc fc5710511b ef6cf22c2e 9554d88b00 ab25a98e3f 820586257f
 #odd odd051-hop 51d8efbd9f
-#odd odd052-stay ef5e6c254a 8917a97dee de1d908810 0c5c42ae40
-#odd odd053-cruise aeff5a50c6 2b72632d1c f42e3e7ab3 4217144cb9 918a26bda3 e3d1651026
-#odd odd054-multicity 3b850d9d0f 1cae823dbc 312b4614ed 2a42c6327a b4f05041a2 821557d553
+#odd odd052-stay 3974852dd7 8917a97dee de1d908810 0c5c42ae40
+#odd odd053-cruise b8d1648df3 2b72632d1c 7107d36956 4217144cb9 918a26bda3 e3d1651026
+#odd odd054-multicity 3b850d9d0f e7a735fb3d 312b4614ed 2a42c6327a b4f05041a2 821557d553
 #odd odd055-hop 6ad288310a
 #odd odd056-stay da3ed570a9 ea0ddb1b51 8e0c74c43c
-#odd odd057-cruise d8c9edebad e974ffd95b f19c7cbbc1 ebd64bae15 bad0589adf e245b399e0 212b9fa33b f04ac95ed9
-#odd odd058-multicity fa0f8361a2 b51b586403 b13be5dbd1 a5bddcd200 4c21315453 a2e36433ad
+#odd odd057-cruise d8c9edebad e974ffd95b f19c7cbbc1 ebd64bae15 b82e5ba57b e245b399e0 212b9fa33b f04ac95ed9
+#odd odd058-multicity fa0f8361a2 e9a2bf0ea1 b13be5dbd1 b00d553264 4c21315453 a2e36433ad
 #odd odd059-hop 797ab21613
-#odd odd060-stay a176958c49 4d2aa87858 a0053ad8a8 e36c8212d6
+#odd odd060-stay 787d240577 4d2aa87858 6a66a072c9 e36c8212d6
 #odd odd061-cruise d290c82d8e a5478d670a bfe735dd70 e7eb8dea43 b2c5dfdf5f 6d9ca7b584
-#odd odd062-multicity c8e49e46e5 6c790a1955 40b19ae28c e492c88b20 5aad0c3421 81574b6f52 7ef972f2bf 39adbed38a 3da788328d 42650e7a83
+#odd odd062-multicity c8e49e46e5 6c790a1955 40b19ae28c 87327ad109 5aad0c3421 81574b6f52 df785899bd 89f13195d4 2e0e80c42a 5e5e58712b
 #odd odd063-hop b3d9998501
-#odd odd064-stay f40dd674a2 5c41347e80
-#odd odd065-cruise 8023e0db2e d062999915 91252ba3df d9335da88a 7d9304c3cd 01c98d1dc2
-#odd odd066-multicity 7ce4ba7a2e a09f15cc51 0ecc95ab60 1f356cfb8b c7607920b9 e01e293631 eaee521ade 0be22fdc43 59a48c1f12
+#odd odd064-stay 3c5a2812ae 75dabde15b
+#odd odd065-cruise 8023e0db2e d062999915 5d2a4a68e8 1a16ea0e6a 67c754133b 01c98d1dc2
+#odd odd066-multicity 7ce4ba7a2e 18b697192f 0ecc95ab60 1f356cfb8b c7607920b9 e01e293631 6e4df54cbf b7261266ca 59a48c1f12
 #odd odd067-hop 42dd9fc8ee
 #odd odd068-stay 6420f55cc4 e2b9600aa3 2f4b7445a0 4c50e51270 7fffeff03b
-#odd odd069-cruise 25a71f3d12 2aac83da94 09e52cea4f d4c4644cfb 918a26bda3 c40056473c 60771bf48c af9f70b9c0 862dc44eb1
-#odd odd070-multicity 7dbe739b80 2b90ae6da4 04f9e1302c 38799c3bb5 64983951f2 670d926a74 120d80cbd2 da88982a0a
+#odd odd069-cruise 25a71f3d12 3dcc22b9f2 09e52cea4f d4c4644cfb 918a26bda3 86aa2e66df 60771bf48c af9f70b9c0 862dc44eb1
+#odd odd070-multicity 2e2a34e370 2b90ae6da4 04f9e1302c 38799c3bb5 64983951f2 1185d45129 120d80cbd2 da88982a0a
 #odd odd071-hop fac5f00709
 #odd odd072-stay 01b2e3dccc 30a6530ef6
-#odd odd073-cruise f615f6ebae 6355ea3059 8c322f2669 d428af47ca 5b7dc0ea99 b9646643b5 3f4efd9892
-#odd odd074-multicity c3d7c026a9 7c12eb6caa 1b2097b786 793bb534ce 3596243aae eb1d6e082e 96d85575d8 990400a7a9 e76a54d026
+#odd odd073-cruise f615f6ebae 6355ea3059 8e83bffab6 d428af47ca 61216a850f b9646643b5 65fb1c89e3
+#odd odd074-multicity 95e7b3ff90 e0b0d41eba 1b2097b786 793bb534ce 3596243aae eb1d6e082e 96d85575d8 68b24b4d18 5254daae70
 #odd odd075-hop 4262222d28
-#odd odd076-stay a0a36a9611 2607a5443b 01b4f036ee f0faa82345
-#odd odd077-cruise af4767f2e1 8484a7af98 8b8affa261 4217144cb9 141b3ba26e ea9b02749a 369aeef3d5 5bb0b47714 7e234b8eca
-#odd odd078-multicity 139de85fed 20d9baf887 c6d328ccb7 a2c93c4a8c 064df0a42c 5d0efb3fc1 44ea8e18f5 35d74c7df2
+#odd odd076-stay a0a36a9611 a49a6109c0 01b4f036ee f0faa82345
+#odd odd077-cruise a1edb13918 8484a7af98 8b8affa261 4217144cb9 504a59c7c6 ea9b02749a 87f495670a d6e357df49 51a69b684b
+#odd odd078-multicity 139de85fed 9d8bedd59a 6b6a5ee875 a2c93c4a8c 064df0a42c 5d0efb3fc1 44ea8e18f5 35d74c7df2
 #odd odd079-hop b6a57723ba
-#odd odd080-stay c65336ac0e 187d0780c5
-#odd odd081-cruise b48c19bdab 47eee45e13 5a1cea6ea2 41dc791265 1bb9181519 a2fb736111
-#odd odd082-multicity 8a0cd72be7 f9046732be 9f88cb6f81 d0fb8e0137 4429d09993 3a80e24a00 dbd192814a a7c9f08813
+#odd odd080-stay 3fcc76fc63 187d0780c5
+#odd odd081-cruise 23d91b43bf 47eee45e13 6ebcb9a75f 41dc791265 1bb9181519 a2fb736111
+#odd odd082-multicity 8a0cd72be7 f9046732be ef2176d207 d0fb8e0137 3ea3d87af7 3a80e24a00 1d9a28bb30 4b25f78506
 #odd odd083-hop 2b02e0f441
-#odd odd084-stay 8c8bc328c0 a7f7c68d13 98068aa030 77c90d35d3
-#odd odd085-cruise 468e52af4a 60845dddee ae222f70a6 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
-#odd odd086-multicity 063b7fe434 7ca113c9ec d44b81b5d8 65ecb9498b 34d30f5fed 3e29f30b6a
-#odd odd087-hop 84cab2997c
+#odd odd084-stay a5d5f3111e aca53fc2f8 060ee555a7 1a5534605b
+#odd odd085-cruise 468e52af4a 9800a028bd ae222f70a6 3fe861312d 8eaf3b4eba e0aeeae655 770f0e16b0 2a769b5c9b cc7fc2ac5b
+#odd odd086-multicity 063b7fe434 7ca113c9ec 7f2abfdd02 65ecb9498b 8bb381b7ef 3e29f30b6a
+#odd odd087-hop dbf34a9db2
 #odd odd088-stay 8cf91de450 bb63d38a2d b2dae30826 64ff848ce5 31882c9a2a
-#odd odd089-cruise d547dd0751 f304792c49 df237319b3 53f1b2a252 8b8008466a 634505a48b c55a04116c 01917450dc ddb779262c
-#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 55d19418ed 2bf9846178 37b2abe889 83a97816bc 3a09eadc5c
+#odd odd089-cruise d547dd0751 f304792c49 3ffdcee344 53f1b2a252 86f638f450 634505a48b c55a04116c 01917450dc ddb779262c
+#odd odd090-multicity 0701270829 8618b41ff1 6fe89abec0 fd958b1d53 ebd93c560e 8bad92ce25 37b2abe889 83a97816bc 3a09eadc5c
 #odd odd091-hop ff3b5109fe
 #odd odd092-stay 01545820ed 8141bc55d6
-#odd odd093-cruise 431184e1af bb2d33a930 13d4aaeddb 891132a63a 193bddd51c dd2d67d2a4 caca599aa0 285ed1741b
-#odd odd094-multicity aa828df735 501b66ca03 dcc9b49036 03d1e8c73a 6b69a55aae 471fa05be9 ea88af0b2a
-#odd odd095-hop 9c267b8907
-#odd odd096-stay e68980efbb 7e5f3b0453 64db973db2
-#odd odd097-cruise 5a5ef450e4 e36197a9b2 1b5763e758 7e2b37a237 be0df5fa50 1fbc223df3 f37019ae8c
-#odd odd098-multicity 56648c24d9 c23e7cb1cd ac7f2f5cfd bdcfbddca1 01f78921ab 8386155283
+#odd odd093-cruise ea6f3170a9 bb2d33a930 13d4aaeddb 891132a63a 193bddd51c dd2d67d2a4 caca599aa0 285ed1741b
+#odd odd094-multicity aa828df735 501b66ca03 dcc9b49036 03d1e8c73a d615307dee 69e1062f45 b5e5d7ec8a
+#odd odd095-hop 8b1892f7f0
+#odd odd096-stay e68980efbb 7e5f3b0453 22eed38d4e
+#odd odd097-cruise 5a5ef450e4 32f68da6dd 1b5763e758 b9529f2b44 838ea55c96 1fbc223df3 f37019ae8c
+#odd odd098-multicity 56648c24d9 2bcde6ed4d ac7f2f5cfd bdcfbddca1 f0eb38141d 8386155283
 #odd odd099-hop 33a8d870d8
-#odd odd100-stay 3b6f198d4b 7a1459ee4a 1337b626ed
-#odd odd101-cruise a048a99bc4 e76e144bcd e5117bf5b6 74f52a6b1c c682f08b5f 6beb5b9b20 9873fc199e
-#odd odd102-multicity c23308e48a 23f355e463 dcdb782fb3 3fe8f1d6ae 3aafeb9df7 b36a7ed71c
+#odd odd100-stay d60827d930 f50cbb7ff9 8951296639
+#odd odd101-cruise a048a99bc4 e76e144bcd 8f4bbe9560 573e41e6bc c682f08b5f f8227beb5a 9873fc199e
+#odd odd102-multicity 398cf99cc8 23f355e463 dcdb782fb3 3fe8f1d6ae 3aafeb9df7 6c0fb30a7e
 #odd odd103-hop b7b3e1b7e4
 #odd odd104-stay 57847dbfbf 47a203ad6a 39be919d95
-#odd odd105-cruise 9ee418f743 1343e4b87e f6245c053c f2183d1f0c b83d823b47 3de9ac2009 b65cf382e0 7e76b1a04f 489d4e3709 1404c2f797
-#odd odd106-multicity 23ad9bc73c fe9a556c6e e64852c204 57ba4713ce 4aade33aec b1e38a2e01
-#odd odd107-hop b3c524d202
-#odd odd108-stay 082e4b70bd a6179b8237 e2a6bd0da8 b269dd6969
-#odd odd109-cruise 4c95f52fc5 5fc373891d 5d7427929d 324ebe1649 c7ff081ee3 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
-#odd odd110-multicity 3309deb7bb f58944ab17 84060b1fc8 e8d86b28d0 c3aef7a7b0
+#odd odd105-cruise 9ee418f743 1343e4b87e f6245c053c f2183d1f0c 72ef832934 3de9ac2009 b65cf382e0 7e76b1a04f e447317a03 1404c2f797
+#odd odd106-multicity 0dccec30a4 fe9a556c6e e64852c204 912f1025c2 caafd4172e b1e38a2e01
+#odd odd107-hop 578233bb34
+#odd odd108-stay 082e4b70bd a6179b8237 e2a6bd0da8 6f62aac056
+#odd odd109-cruise 4c95f52fc5 1165807f2d 5d7427929d 03136e4048 34a7b9cf47 31df13200f 33021430d7 24f9b86fbe 860a5ba6bb
+#odd odd110-multicity 2e6b43af06 f58944ab17 84060b1fc8 e8d86b28d0 35130ec856
 #odd odd111-hop 2b54b7e780
-#odd odd112-stay 848f6f17f9 6c71e0a40d
-#odd odd113-cruise e30e165642 b032affc29 1b5763e758 b29b96060d 918a26bda3 c6a7a74602 8736dc6700
-#odd odd114-multicity dd62128242 21f9612a38 7f7461792d 7ec0748b2e 31618902e7 8edf059c73 4735853f87 fe9564bcec ab6b479868 22a8fa32e3 af5c45d185
+#odd odd112-stay fc42dd03eb 6304d82b15
+#odd odd113-cruise e30e165642 d6c4e0d1c4 1b5763e758 b120330b3b 918a26bda3 c6a7a74602 8736dc6700
+#odd odd114-multicity dd62128242 21f9612a38 7f7461792d 7ec0748b2e 31618902e7 8edf059c73 4735853f87 55e73ae905 ab6b479868 dfc493dd4d af5c45d185
 #odd odd115-hop b5937765e1
-#odd odd116-stay d54cccac59 e6319405b3 6424e39075 a0176d10e2 3af17a48fc
+#odd odd116-stay 1dc472e092 e6319405b3 2fc535c2c6 81e8617f8c f93dd04a4b
 #odd odd117-cruise 6ebc62d8be 4641071492 1b5763e758 2c3667138d 918a26bda3 947ef15b47
 #odd odd118-multicity cd6db34ac6 7cd48626f1 75a1bf96cc 70c988e5cb d3a2a0523b 450cc9ae87
-#odd odd119-hop f0a6fdd3c1
-#odd odd120-stay 11cdaedb04 845e0bb961 b49f1bc2ee
-#odd odd121-cruise f8c3b2bcac c8bfd22d80 3b865c3046 4217144cb9 41d2793587 34db0a2bc5 01f8479dfb 39ee9d73f7 124cdf24b9
-#odd odd122-multicity 12ff0e693b 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c c36f9f0b65 3173672ddd 970f09b206
+#odd odd119-hop 3c6f8ef6e1
+#odd odd120-stay b16b473129 845e0bb961 8ea1d89e44
+#odd odd121-cruise f8c3b2bcac b26bef8044 ac20b35729 4217144cb9 4cabefbced 0b432acca6 01f8479dfb 39ee9d73f7 b09127d74e
+#odd odd122-multicity a9961a8c0c 5e8a56e3b8 40de700339 f650e0d323 a10379a817 acf35f415a cf39dda94c c36f9f0b65 3173672ddd 970f09b206
 #odd odd123-hop e5580320c0
 #odd odd124-stay e3b551e9f8 63f3ecdcfe 10724a8e7f
-#odd odd125-cruise 4b48516de2 fb809a060e 1b5763e758 77f853f1e3 bdb6c3553a b94d03a706 6bf9aa1b1b
-#odd odd126-multicity 08aa84ca3c fa5fa05862 71854b6847 657b1621df bb96114c35 17f9c9a321 7fbfe4b106 e4da00e825 416bddb8dd
+#odd odd125-cruise c57394e7c1 411513a8c9 1b5763e758 a967e11072 da8700828a b94d03a706 6bf9aa1b1b
+#odd odd126-multicity 571978050e fa5fa05862 71854b6847 657b1621df bb96114c35 17f9c9a321 6df282265b 04d0ed4213 416bddb8dd
 #odd odd127-hop 9f46bd9f69
 #odd odd128-stay a384107b16 76d3271e7b 7f7b53a30f ba91d0ba36
 #odd odd129-cruise 95963f1f7d e72be420fd 03de09510c 4217144cb9 d308c1e710 7c911ca3b5 01f8479dfb d43b8008da 5ef7b81699
-#odd odd130-multicity cdb0ceed14 f01659fa1c fbb184fcb8 6859e1b688 1b22d88b63 71c1c60365
+#odd odd130-multicity 0ce21363e4 53065c88bb fbb184fcb8 6859e1b688 1b22d88b63 6a5256ba28
 #odd odd131-hop d88c2d1651
-#odd odd132-stay d5e7a17022 aed7a09a06 ed33cfd426
-#odd odd133-cruise cd561d5395 2e71b568aa d5bb928aee fa0fe01295 82fed2c454
-#odd odd134-multicity 658481bbbd 8305233179 a867181990 bad2027fd8 b8f1b3aac4 5b7a2c597a c6eb5e12c1 b0b7c4aac5
-#odd odd135-hop e1fb36eef8
+#odd odd132-stay d43580c61c aed7a09a06 ed33cfd426
+#odd odd133-cruise cd561d5395 6a3f3141b5 d5bb928aee fa0fe01295 82fed2c454
+#odd odd134-multicity 658481bbbd 8305233179 41a012be93 bad2027fd8 b8f1b3aac4 298db88ac5 c6eb5e12c1 b0b7c4aac5
+#odd odd135-hop 4aa7778505
 #odd odd136-stay 44c4498f2d ea82bc5557 9713903b18 76a9aff130
-#odd odd137-cruise 24cd83b864 3a724a548e e015e194d9 e3445ef536 af1d59dd7e a55cd3a0f6 3a0103c3af
-#odd odd138-multicity b5cfc1458f 5a0b46727a d901c34138 756379eb40 98bd605ecd fee9ce779f 0a585bd336 d2ef6bb647 59f8a86149 2630e82ffe 4dfaaaaaf1
+#odd odd137-cruise 24cd83b864 3a724a548e e015e194d9 e3445ef536 40d662bda0 a55cd3a0f6 3a0103c3af
+#odd odd138-multicity b5cfc1458f 5a0b46727a d901c34138 756379eb40 98bd605ecd 57eaf1f6fe 0a585bd336 d2ef6bb647 59f8a86149 7205805532 4dfaaaaaf1
 #odd odd139-hop a23375154e
 #odd odd140-stay 020dbfe9a3 f1cbcf5327
 #odd odd141-cruise fd8d95b8aa 8e21c5b1af 1b5763e758 957398274a 1a00974ff0
-#odd odd142-multicity 13d64dd941 175c67b41d 5b504ebd8f 31f7137cad d4aa726937 0297224466 c93cf60e90 7a70ed783b bd2a745106 088e704e24
+#odd odd142-multicity 13d64dd941 175c67b41d 5b504ebd8f 31f7137cad a42597c8ba 0297224466 400b466cd8 7a70ed783b fd8cc73367 088e704e24
 #odd odd143-hop c55fe74d1c
 #odd odd144-stay 2102995a79 4e5e0d86e4
-#odd odd145-cruise 43e1ef654d 15dfb24b85 76abe5f08b 70fbc35ce1 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 628327fc2f
-#odd odd146-multicity c261ddaf1c 16470134d8 c46d120ad6 02d895bb77 5a30907797 4b67f4c13f a18b0410dd b8a07ff458
+#odd odd145-cruise 43e1ef654d 15dfb24b85 7b5163c396 9f05fb4edf 918a26bda3 f4bd1e5592 bae7e4b994 01225345e4 e708f08222
+#odd odd146-multicity 902b67bb6d 16470134d8 c46d120ad6 02d895bb77 35772961cf 4c3c175ea4 a18b0410dd bf88f187ba
 #odd odd147-hop 7bdeb54b41
-#odd odd148-stay 0313216cf7 1074894c7e 7c0f53aa15
-#odd odd149-cruise bf3289172e f2d7f7ec21 64afd8ecea eb0b08b97a a35548d452 d01286feef cfea315ccd 284a510d71
-#odd odd150-multicity 2e09016963 063c6da05d b7c583fafb 19b8655f70 1b011d3423 2472f4d6c9
+#odd odd148-stay 5488a43525 582d62a203 49ed723efb
+#odd odd149-cruise bf3289172e f2d7f7ec21 2309e88f2f e37ba50604 a35548d452 d01286feef cfea315ccd 284a510d71
+#odd odd150-multicity 2e09016963 063c6da05d b7c583fafb 79c50e290c 1b011d3423 2472f4d6c9
 #odd odd151-hop 05fe849987
 #odd odd152-stay a7805a64ed df35a727f6 5cdb55bf18 3951e0f0e3
-#odd odd153-cruise 024b74f2d0 ab70bf2a8c 1b5763e758 cb4832af77 bfc8d148d3 d01286feef 01f8479dfb 6e1177d986 0d2f91f20d
+#odd odd153-cruise 7c6ef1d127 ab70bf2a8c 1b5763e758 39eea10ac1 2b0dab23ed d01286feef 01f8479dfb 6e1177d986 f8af140ac4
 #odd odd154-multicity cd7db3ab49 0c0d5336d2 c5900f6e6a 33b283a3b9 50a9fe39c4 dc9735827b
 #odd odd155-hop 976e11947d
-#odd odd156-stay 99a55806a4 e7097d9bad c14b66ff86 b92c86b9f5 831fbe2eff
-#odd odd157-cruise d1717bd352 a426b66367 e250f3ba5d 7090949bee b109c357f9 a272d96077 9cb456f675 c44d96bf20 2e27cb8511
-#odd odd158-multicity bea64563a2 81aa1abe2a 4a7f6f848a 13132b5fd4
+#odd odd156-stay 99a55806a4 efbb424c76 e85c29deac b92c86b9f5 831fbe2eff
+#odd odd157-cruise fba9e1c7c1 a426b66367 e250f3ba5d 2efcfa6895 a46462e36e a272d96077 f20bec6efa c44d96bf20 2e27cb8511
+#odd odd158-multicity bea64563a2 81aa1abe2a 9aebcfa7c9 3e150f5d20
 #odd odd159-hop 9e189af88e
 #odd odd160-stay 63fc26388e c694a137ef eeba701c64 d2775f98b5
-#odd odd161-cruise 3fbbf476be b162fdd54d 7a82035ca9 77b59ef1c2 8035aa74ab c4909715a0 7b2b6953a7 b0268290a6 8560f3914a
-#odd odd162-multicity 268565e742 2fd67c61df d5a22fb97d 385b8ef519
+#odd odd161-cruise f6a3e9f67a b162fdd54d 885ea05d15 77b59ef1c2 c641f6e5f5 c4909715a0 7b2b6953a7 c64912c38c 8560f3914a
+#odd odd162-multicity 7bd7e411c9 6c1ff92d35 d5a22fb97d b16c20a12d
 #odd odd163-hop 701315d55f
 #odd odd164-stay 3f83597304 bcbb88de52 f55fc19f0e
-#odd odd165-cruise 7fc170e06a aafe2a1320 6238304055 8dd78a38be 3483a68ba2 809eca7593 aedeb6c9f4
-#odd odd166-multicity 74dcc075d0 affd67a1c8 fbd8e0959a f86222c632 78edd5b2b7 0861cd1494 e41370b111 ec24eaff8d 11975a0c0a 5cf0485be7 051cb5e514
+#odd odd165-cruise 7fc170e06a f9dd5f70bf 6238304055 8dd78a38be 3483a68ba2 c2d9bbb12a 0fd14b0430
+#odd odd166-multicity 74dcc075d0 6b25500858 3aa6989745 f86222c632 78edd5b2b7 0861cd1494 549514e86b abb3cf7557 11975a0c0a ababe59db9 051cb5e514
 #odd odd167-hop 061aa55de0
-#odd odd168-stay d3fc7bed82 877a182e9c a2a93682eb a967d2a94f 3ea0abfeb7
-#odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 3bee33f7a1 5c5bd81b19 b558db3339 3f9a0a9301
-#odd odd170-multicity 04a6fbc7c1 488dcd2267 0c1dd2ffec 6cd69b6243 2482423c9a 6720e02752 f884b099e7 29740b0f8d
+#odd odd168-stay 0e49f5a4d8 1b0e0a2037 ef1eb26361 a967d2a94f 3ea0abfeb7
+#odd odd169-cruise d67bda7d14 6e84b3af43 1b5763e758 e4cb2ae9e4 11e48e66ed 13d08d8f5d 3f9a0a9301
+#odd odd170-multicity 6440861135 488dcd2267 0c1dd2ffec 85c05df0b6 2482423c9a 6720e02752 f884b099e7 e55805970d
 #odd odd171-hop 420378d7c5
 #odd odd172-stay c45fbd50c9 dc02e72410 47f9f94d2c f5d3bbf8d4
-#odd odd173-cruise bcd73d7902 153dfe0e82 b369a2ad7d 0ce17a8124 c5b8ddcbe5 d01286feef e9ce915cfa 5c6c398dc8
-#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 ab695f2c34 7c7af274c1 f6c0a0c4e3 73ee3a99f1 fb5a138681 be60d0f1c5
+#odd odd173-cruise 878fbc4815 153dfe0e82 b369a2ad7d 63d913b2cd c5b8ddcbe5 d01286feef e9ce915cfa b61ec7f67a
+#odd odd174-multicity e03cbb5303 dae2555d13 d527ddb120 d58344adc3 82dcd5e955 a54f0120d4 73ee3a99f1 2f3f4cbf9e 82ad30cc29
 #odd odd175-hop 47f7cb19ce
-#odd odd176-stay 10aa2ace60 92274f61fb
-#odd odd177-cruise e1f4c640b6 31727ae466 1b5763e758 52c629fe54 a09e2b7c80 3c5e1cb942 ce7c7ec035 1d07866858
-#odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 a0e6259537 7507593421 431761f2a2 87a61380c4 2a3ee5bab6 66bae1d2e0 1d9bf8e2a6 305bd46d55
+#odd odd176-stay 3b80dd24ce 92274f61fb
+#odd odd177-cruise c7d2832c62 9a62f9cd9a 1b5763e758 52c629fe54 42c3208956 3c5e1cb942 9d004c67d6 1d07866858
+#odd odd178-multicity b5a5bedd09 f4f27cb6ff 133e27f4fa 0a76a7eb07 681a5a9db6 0a08a79b71 3d46e2b11a b2e6de73a7 2a3ee5bab6 66bae1d2e0 ebdb81cb54 305bd46d55
 #odd odd179-hop 420378d7c5
-#odd odd180-stay cafb9d62a9 6c1423768b 402af9fa96 973d1919a3 264acf8c05
-#odd odd181-cruise 1ba6f00323 59f34c0c45 27025d2485 1fec94c828 fb37dc772c 65cb08a1eb 0a2cd6fcb3 fd31b61200
-#odd odd182-multicity 2213858ec0 0ced02b8cb f6eb70d65c d15358dd4e b2511ae06b 3474f8d106 d2208c309f 487e8fd7f3
+#odd odd180-stay cafb9d62a9 d7910bd805 402af9fa96 973d1919a3 865e1ee5bb
+#odd odd181-cruise 1ba6f00323 6d54e5413b 27025d2485 7278f1cf8b fb37dc772c 65cb08a1eb 0a2cd6fcb3 2f582c1e02
+#odd odd182-multicity 2213858ec0 0ced02b8cb f6eb70d65c c4e886c2e3 b2511ae06b 3474f8d106 d2208c309f 487e8fd7f3
 #odd odd183-hop 8d80fba79d
-#odd odd184-stay b49e9ef07b d27013f306
+#odd odd184-stay b49e9ef07b 23132fe516
 #odd odd185-cruise 0d1ffcd9fe 8e21c5b1af 1b5763e758 ec123cc627
-#odd odd186-multicity 82de85c354 c31dce9fd2 1eee5cdefa c26de37565 f5df367b6b 010100556a 7088fa41a6 def2896920 2d9e6accaf 9a3611b7ec f4af6e5cb9
+#odd odd186-multicity 5bf749c1a9 c31dce9fd2 1eee5cdefa 8cb893989a 30031aec2b 78b8e58a81 bf95092614 def2896920 bfeb2a1be6 d6321b138b 7cd5290574
 #odd odd187-hop 50d5795995
-#odd odd188-stay 3c157519ce 37ee1a092c e05e741075 d90e307c84
-#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 ebfc85f66e 03d4314570 0b352ab47b 45e3ce377d 610a58e6dc d278d94218
-#odd odd190-multicity e88cbd90cc 3f8bcc0aa5 55462c5169 ea21d03755 6e9d62e530 966768552b 37379c38d4 703bd168d9 3555c90bb9
-#odd odd191-hop 0f378ae3f3
+#odd odd188-stay 3c157519ce 37ee1a092c 2636ef8bb5 45045c9375
+#odd odd189-cruise 7a068f4ce5 8e21c5b1af 68565438b2 d32eb5ad9f 03d4314570 f860ca6a2c 0fbb44af12 6ec965728d 59392a3107
+#odd odd190-multicity 5a40d03484 3f8bcc0aa5 55462c5169 ea21d03755 6e9d62e530 d40511234e 37379c38d4 703bd168d9 3555c90bb9
+#odd odd191-hop 641e2cf9e0
 #odd odd192-stay 9d166440e1 42c806305d e49416e660 190b517c09
-#odd odd193-cruise 5136b201c5 c6b8e79336 1b5763e758 133508954b 46ab873548 d1f796681e
-#odd odd194-multicity 7f1b4dc78d 50e7a4b8fc e363194fda 6db6b0c5dd 900e597418 9f43a93b65
+#odd odd193-cruise f498691c89 c6b8e79336 1b5763e758 133508954b 46ab873548 d1f796681e
+#odd odd194-multicity 7f1b4dc78d 50e7a4b8fc e363194fda 6db6b0c5dd c9b73b6b47 1905527922
 #odd odd195-hop 489e2a1b0a
-#odd odd196-stay 85a1f7135b 940f5ab411 81232b9514
-#odd odd197-cruise 9f735b7065 816b2c249f e84f61c2c8 ff942a59a6 4a866f113e ad9dcc602e a79f39ffc2 2b57c3db7a
-#odd odd198-multicity dd681c1cb1 8213c61167 86e1589c2f 0a31a06938 40ec462ea5 9baf0e9bbe
+#odd odd196-stay 85a1f7135b 9956ebcbb2 81232b9514
+#odd odd197-cruise 9f735b7065 449ec5d396 e84f61c2c8 ff942a59a6 3c35356fdf e063fc9fc0 a79f39ffc2 2b57c3db7a
+#odd odd198-multicity dd681c1cb1 8213c61167 3030d61461 0a31a06938 40ec462ea5 9baf0e9bbe
 #odd odd199-hop b14977484d
-#odd odd200-stay 203d74de0c 324333211e 80e18d0fd4 309702fca6 5a069626c7
-#odd odd201-cruise 2e1a0305e7 3888fc9c12 5c4a153495 d54bd066a6 4c5ad77a3a dab344e03e 9aeba51c35 a8a91d41a5 e087860606
-#odd odd202-multicity 851b6181fb b0c42c4083 6da5027031 0b3e738edf 24d319a49f c932b228d9 618168cbad 97f605c239 f04a3676ef 951dba74f3 3a41c5de1a
+#odd odd200-stay 8f07d42bfb ad32174f2d 93b3df65a2 309702fca6 5a069626c7
+#odd odd201-cruise 2e1a0305e7 3888fc9c12 af68eac809 d54bd066a6 4c5ad77a3a dab344e03e 9aeba51c35 4f6b6c64ad e087860606
+#odd odd202-multicity 28374a5366 a426d09dee c3056d7112 0b3e738edf 4114fff7df 2202a7d6b4 e26d96b3ce 791255de66 f04a3676ef 951dba74f3 3a41c5de1a
 #odd odd203-hop 7b9bed348f
-#odd odd204-stay 5dab49a9af 48e239a22e 6fbf48f4f2 2c19e2c7ba
-#odd odd205-cruise 9103905f00 22ae2e5a8b b324cd2fd9 d1ff02423d c5b8ddcbe5 f4bd1e5592 fbd5843d93 26fc1736df
-#odd odd206-multicity 83656660f0 86433c8b0b 7f16ff79b0 bf0ac951b2 998e0ba463
+#odd odd204-stay dcfa6000ad f6e2d9da56 d9d07045ea 1f9529c868
+#odd odd205-cruise 9103905f00 22ae2e5a8b c604f1a4a4 22dc90c962 c5b8ddcbe5 f4bd1e5592 fbd5843d93 9b0a840a77
+#odd odd206-multicity 83656660f0 86433c8b0b 90cf1b1181 bf0ac951b2 998e0ba463
 #odd odd207-hop a1bfc59fa4
-#odd odd208-stay 5137a2c887 a39034fa99 17780a198d
-#odd odd209-cruise 80fedcaa3f 95d783438d 996e3eeee9 7fc43292d5 ee454b5591 9d10b68ef1
+#odd odd208-stay de42e9ea54 dbb9907dfa d045b489f1
+#odd odd209-cruise bfd2349078 95d783438d 996e3eeee9 7fc43292d5 0ca098861c 3077720a5b
 #odd odd210-multicity b4329815d3 c6820b9955 cb874787e8 562d8c807d ed8993a2e8 4199647ed8 9a764a19ec 780289ef3f
-#odd odd211-hop 40eea464c5
+#odd odd211-hop 77fb4cfee1
 #odd odd212-stay cd435f399b ef73199d04 d77d2866e9
-#odd odd213-cruise c454152626 187b2e0e74 a1a25303c2 8492edf0d5 c1cc06f443 68a9e4fb93
-#odd odd214-multicity e9590b3fce 1e8da83058 09acf0af64 b74dda7444 aa979e9acc c6ad6e21c5 9db36ebda6 dd10eb86a3 a1a00a6550 c8bd5379d7 2df64df8b3 163792d43d
+#odd odd213-cruise 660d254995 187b2e0e74 f268c88a86 250869e82a c1cc06f443 576125505d
+#odd odd214-multicity f63a3c0761 6d130372a7 13398ed5e1 752ed96df7 a8b932182a c6ad6e21c5 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f 666518ed02 bd07bc1c6e
 #odd odd215-hop 101c42cb96
 #odd odd216-stay da9d85e20d de96903622 c33d5e5a47 7803729150
-#odd odd217-cruise 7e01aeee8d 9e2fdf2681 278d51f2e1 295c89e858
-#odd odd218-multicity dd4ea38d5b 8c9495d388 1bcf440d47 c90ec4f281 0350f73cb0 2e43b70e9c 71c4d0e877 67c4debbc1
+#odd odd217-cruise 7e01aeee8d 9e2fdf2681 7771f8f96a 295c89e858
+#odd odd218-multicity dd4ea38d5b b59aa05654 1bcf440d47 2cb7b99e53 0350f73cb0 2e43b70e9c 71c4d0e877 8cbad10c17
 #odd odd219-hop 470a18b333
-#odd odd220-stay e8f2db5013 89cdcb552f 6f41548886 423e0d07d0
-#odd odd221-cruise d592d6e011 c07527e00f eb08a0b2a7 f2183d1f0c 918a26bda3 ac1ee709ac
-#odd odd222-multicity 431a565390 6ed047ff6a 0388aa432c 8225b3d16b 5079315d24
+#odd odd220-stay e8f2db5013 89cdcb552f d3113b2ab3 423e0d07d0
+#odd odd221-cruise d592d6e011 2bb082388d d011e6b22d f2183d1f0c 918a26bda3 ac1ee709ac
+#odd odd222-multicity 431a565390 6ed047ff6a 785ea134b4 1622f89429 df0e706dd9
 #odd odd223-hop 4bd6385e47
-#odd odd224-stay b4c6ab41b0 57ecea88fe 4d59fe2fed 91b2f535fa
-#odd odd225-cruise 93f2bc43de 072d8a9e66 93eb92627a 4217144cb9 1e7542fede d01286feef dfc8800aad
-#odd odd226-multicity 62121cc50c 9bcf5953e0 939fb0c77b 0f7ae9e598 c820abb432 a77e28f071 aa937361d6 22f78ade23 ee16aab0b5
+#odd odd224-stay d19a9fa87e b9d9ca075d 8ff573482d b7e57ee0a6
+#odd odd225-cruise 93f2bc43de 072d8a9e66 3fdda34189 4217144cb9 c961a20463 d01286feef dfc8800aad
+#odd odd226-multicity 15dbff54dd 9bcf5953e0 939fb0c77b f1b8dfc4ef c820abb432 a77e28f071 aa937361d6 50c951be22 ee16aab0b5
 #odd odd227-hop 7bdeb54b41
-#odd odd228-stay 503c02537e 6d954e38fc 9c31a2eb50
+#odd odd228-stay 744bfe2945 025742f2c9 9c31a2eb50
 #odd odd229-cruise eb3ceb789b 22184c69dd 10bad6f7ac 4217144cb9 dbcf98f707 3e5b3bf7f8
-#odd odd230-multicity e640f9730d 16ffc4a4f9 dbae3821e2 db75c02f4a
-#odd odd231-hop 7e6ea597b3
+#odd odd230-multicity 97eae44d9a 2db01c4d3b 8cce4e3038 db75c02f4a
+#odd odd231-hop 666e5de5b7
 #odd odd232-stay 91a7321e94 6f5fa8b629
-#odd odd233-cruise bc8dedb7f3 6f27e448ca 9622170668 78caad9e2e 918a26bda3 3d45ff7340 f86a700228
-#odd odd234-multicity 2d0917d576 848ddd8eb7 71e37648fb 8614239f5d
+#odd odd233-cruise ca732d8c11 6f27e448ca 9c3eeaae02 78caad9e2e 918a26bda3 3d45ff7340 d79397f72f
+#odd odd234-multicity 6651b54dc4 9fedd19539 4bb6d07aed f39dfbeddc
 #odd odd235-hop 420378d7c5
-#odd odd236-stay b1961e328e 5e91ec4483 e00f69776d 5b2f53d371
-#odd odd237-cruise 261e5cfa81 8e21c5b1af f52ae86dab 8c77159bdb 8d1b9d6256 40de7d90c4 e199658142
+#odd odd236-stay 06320c9e61 5e91ec4483 c3ac50a527 5b2f53d371
+#odd odd237-cruise e397ad4159 8e21c5b1af cbdd2098b9 bbffadbfae 6854ee6601 40de7d90c4 e199658142
 #odd odd238-multicity 6e365c42f6 1a37aeb836 068d2778f0 86b223478e 9654b8198e
 #odd odd239-hop 907cea1ea9
-#odd odd240-stay 9f7391abe0 bbfda768e5 8d14e24282 4844eaaf79
-#odd odd241-cruise e99523de4c c88af4cbe7 3070b50c26 ca9f9bc12b 50b11220cd 06ff3439dd 8436d4a2a4
-#odd odd242-multicity 9b4ce8983e 7d895482b7 1412bd9036 eb67585862 19a68f8689 636816d965 dee7d76cff
+#odd odd240-stay 4e03e11553 bbfda768e5 8d14e24282 4844eaaf79
+#odd odd241-cruise e99523de4c 249407ba30 3070b50c26 b9348f2582 2785c941ad 06ff3439dd d769bc02b7
+#odd odd242-multicity e745cbdbd1 f48775f236 8d4db1a038 eb67585862 78cbee50f6 6a4df8afe7 3271b2b878
 #odd odd243-hop 7492491a51
 #odd odd244-stay ed75c2c985 54f93f3d94 8520b64278 2d8badb47b
-#odd odd245-cruise 1f4fc080d1 16189b1dff a7eb2e3a62 4217144cb9 545689f1b0 e7269e64a0 b5ce1eb5db
-#odd odd246-multicity f21e2fa2e1 f97cc014f6 0cbcfd4ebb 5d5848118d 2596c1af14 3e75de6d3f facb046b76 a135925e9e fe45bacf3e ecb911e87c
+#odd odd245-cruise 1f4fc080d1 93015dcf74 a7eb2e3a62 4217144cb9 545689f1b0 e7269e64a0 74eb04c6fe
+#odd odd246-multicity f21e2fa2e1 f97cc014f6 8c24f8c64c 5d5848118d 474a0efb85 3e75de6d3f 4eb6330bdb f2c2336a90 fe45bacf3e e5811b6c51
 #odd odd247-hop 02cfee6300
-#odd odd248-stay 94cf1cab61 dde0bb113a 4b834fcdca 31a84b9bb0 8035523475
+#odd odd248-stay 3ac4a99df7 0a6c6c2e6e 5ecf66ca7f 31a84b9bb0 9b2d56678d
 #odd odd249-cruise dadcb82159 8e21c5b1af b00e2cc975 4217144cb9 8e8c48647d 2e9a233cb1
-#odd odd250-multicity 6ccc24924d 21ea86a091 42b2e2aa4d de5ae95cc6 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
-#odd odd251-hop 70a55843d7
-#odd odd252-stay dedd4709fb 3315a1e17a e5d248a34f 4887d489a5 012e4d731d
-#odd odd253-cruise a983fe2af7 2b454e3925 7d2cfbc565 4217144cb9 b5083886ce 0f576bd88a 93af17c785
-#odd odd254-multicity d4d0712bb6 b5944602f3 3d4725d4ad 79525b15a5 96ace410e1 8500085176
+#odd odd250-multicity 3f23123a83 21ea86a091 86156ed073 8071e9dbd4 a70e1086a7 c5ccd807e5 37be1c8603 adee60e178 8560f3914a
+#odd odd251-hop 47d85a808e
+#odd odd252-stay dedd4709fb 8a55028821 d072068329 4887d489a5 6a41c06717
+#odd odd253-cruise a983fe2af7 5194986222 7d2cfbc565 4217144cb9 b5083886ce 0f576bd88a 93af17c785
+#odd odd254-multicity d4d0712bb6 b5944602f3 95b22488d4 79525b15a5 96ace410e1 8500085176
 #odd odd255-hop dd660b9c2f
 #odd odd256-stay 0d489b8a14 b1f872bcab
 #odd odd257-cruise 7a36fd02b3 92f257e875 1808bbf65a f2183d1f0c 0ddd42424e 03d3e4223d
-#odd odd258-multicity 04133f00b7 fc27117bdb b0c440f280 f02e89d948 73265ec166 03d3e4223d
+#odd odd258-multicity 04133f00b7 87e2f9d79c b0c440f280 f02e89d948 73265ec166 03d3e4223d
 #odd odd259-hop b696ae6be0
-#odd odd260-stay b0e4b30c96 d50bafd54a
-#odd odd261-cruise 885b40fbd9 7a4a22e2f3 ce57b234dc bbf977a348 cde2bd422e a0bbef1db0 96f8e1f692
-#odd odd262-multicity ee2e0b196e 2ec20863bc 0a26ff86e6 2f7e174e27 7d450f4708 e9472f8868 4e199992eb a1419c3d03
+#odd odd260-stay b0e4b30c96 52de5acb03
+#odd odd261-cruise 885b40fbd9 7a4a22e2f3 ce57b234dc 0fc95c89f8 cde2bd422e a0bbef1db0 96f8e1f692
+#odd odd262-multicity d8bbaf3159 827b7daee3 0a26ff86e6 2f7e174e27 7d450f4708 e9472f8868 4e199992eb da812dcad3
 #odd odd263-hop 73d23f5166
-#odd odd264-stay 8b4ec651f4 88231cbd22 a8d0a3dfc5
-#odd odd265-cruise 2fbb6c16db 752057b47b 938b783c38 f152420b7f 788f13b968 351e6492e9 2e8ee84d29
+#odd odd264-stay cb5687d019 88231cbd22 a8d0a3dfc5
+#odd odd265-cruise 2fbb6c16db 752057b47b b964cfac41 f152420b7f 788f13b968 351e6492e9 529ff39a42
 #odd odd266-multicity 63d3c72c07 f1fb16cb2d 8ce94d84e9 1d590bc9b8 f091aaf985 611c854380
 #odd odd267-hop 4ac2114b93
 #odd odd268-stay 35354765b4 268e9f9379 b7bd586798
-#odd odd269-cruise bcac17735c 2501d29166 1b5763e758 8068d3e4b5 c15aab31af a813ef9134 01f8479dfb 605e1170b9 288d58c25c
-#odd odd270-multicity bba4a8fd6b f3d5733105 8ece1be59a 4e9e1c456c
-#odd odd271-hop 1f148d7661
+#odd odd269-cruise bcac17735c 2501d29166 1b5763e758 8068d3e4b5 c15aab31af a813ef9134 01f8479dfb 70a54f5a21 288d58c25c
+#odd odd270-multicity bba4a8fd6b f4e974514c 8ece1be59a 4e9e1c456c
+#odd odd271-hop 454d618dc3
 #odd odd272-stay 70f01ddce4 5111de1bd3
-#odd odd273-cruise dd1d870626 d2c965f4d1 41a8f450b7 a97fb823bc 872e2e3d88 32e17960ff
-#odd odd274-multicity de30c7bf81 9531798215 62a8f9c53c a3554947ba 7b9fcf4b2b d9e3aef5df 9fcb5f1c69 a3c6085301 b341fecc9a
-#odd odd275-hop d25a6b43df
+#odd odd273-cruise dd1d870626 75073934e7 d48992b057 af4a3bf08a f3be60c083 9cebe78531
+#odd odd274-multicity de30c7bf81 9531798215 6772eb6f6c a3554947ba 7b9fcf4b2b 0633746e5c 9fcb5f1c69 a3c6085301 8eeace575a
+#odd odd275-hop 693cfea6ee
 #odd odd276-stay 6c16b9f338 f5c76fcfc5 d17e96d4f6
-#odd odd277-cruise 3e76780008 f7fb35221b 2f3d53ba32 41e8fc4e48 918a26bda3 b493b40355 bae7e4b994 519f59d471 80acc7425c
-#odd odd278-multicity f2b0ca46b7 1abd352672 b24eb6d82d 3ed6b70ec0 6a4a8bbfa5 14182c5d2c a9b99919e1
+#odd odd277-cruise 6f2c65b615 f7fb35221b 393000198b 90b2157106 918a26bda3 b493b40355 bae7e4b994 519f59d471 e8cd19027e
+#odd odd278-multicity 5fb59895cd 1abd352672 a1221565b9 1a05284839 6a4a8bbfa5 14182c5d2c a9b99919e1
 #odd odd279-hop 0dc37b50c4
 #odd odd280-stay ef63627dd7 bbd5f7a7e1 71862f8cbc
-#odd odd281-cruise b721d4a4d3 69076fe49b ce7f9328e3 1ec06de0fe cdd2ccb026
+#odd odd281-cruise b721d4a4d3 69076fe49b fb29e38f02 1ec06de0fe cdd2ccb026
 #odd odd282-multicity a190169490 9a7fbde2bd 83051f1369 4164f807a6 8553d577e9
 #odd odd283-hop b67747ea49
-#odd odd284-stay 59eb690fb1 52fbeca04f f99a26c0c9 862044a062 e8823c073d
-#odd odd285-cruise e7e3f9ed7c 4dbe35df90 f33c937ba7 345e1ac22d c5b8ddcbe5 99edab965d d88f6b08a4
-#odd odd286-multicity 6755bdf9b3 4d0788700a bf9b1c0c66 446d768311 05bfc8b20e 3a7045b3fe 7d83f8fa13 9e3d6d235a
-#odd odd287-hop afbc78b540
-#odd odd288-stay f7486bf00c 8141cd0251 f412a0f250
-#odd odd289-cruise 515a3a64b8 6ecdc8bae0 10bad6f7ac f2183d1f0c 5b4a400ee5 add399a40c 8bbaedcb5d
-#odd odd290-multicity 1e1e98fa22 40018b2e31 c05f55d7d1 0b1eab50e0 4f101deeeb eaa1eba4b4
+#odd odd284-stay 5e466633e1 6d102857b3 f99a26c0c9 862044a062 26f5227dc6
+#odd odd285-cruise e7e3f9ed7c 71000f03ca 8b4cc5fce8 345e1ac22d c5b8ddcbe5 fa732411bf d88f6b08a4
+#odd odd286-multicity 3358aaac03 cd9c2d19c7 bf9b1c0c66 446d768311 05bfc8b20e 3a7045b3fe f99e88009a 9e3d6d235a
+#odd odd287-hop 2d8ec5243a
+#odd odd288-stay 236fdd936a e714907967 4346bd1519
+#odd odd289-cruise 515a3a64b8 6ecdc8bae0 10bad6f7ac f2183d1f0c 4039dcec2f 2d2239a09f 8bbaedcb5d
+#odd odd290-multicity bf04ef750b a4a22810e5 c05f55d7d1 0b1eab50e0 fd7e45d03c eaa1eba4b4
 #odd odd291-hop 0972a8d938
-#odd odd292-stay eec87429f2 8a4021426b 197e6e05fc a29558aec5 6814c284ea
-#odd odd293-cruise ef878e0cae df8044c2cd a7d8ca357d badf3b9dfc 1fe4af264a d1650ebdb3
+#odd odd292-stay eec87429f2 8a4021426b 197e6e05fc a79ae3d2a7 6814c284ea
+#odd odd293-cruise ef878e0cae df8044c2cd a7d8ca357d c5bf46b00a 1fe4af264a d1650ebdb3
 #odd odd294-multicity 11d3029f55 b0bb5646cc 69d0378375 ee3d253d57 057af351b0
-#odd odd295-hop 3b139b3fb8
+#odd odd295-hop 0c6d8ac7c1
 #odd odd296-stay cc730833de 3e88c6f2db c21daa4e40
-#odd odd297-cruise f9e582dd7e d707003dfa 9c06280731 e4c7885e93 48e4e1cbb3 a7957a7c9f d8883c3e6f 57d0b3e604 db37f78cf0
+#odd odd297-cruise f9e582dd7e 76f5832774 9c06280731 e4c7885e93 cc89e4d0e9 a7957a7c9f d8883c3e6f 57d0b3e604 8c986d9353
 #odd odd298-multicity b43b2fc4fa d908be611b e2f33dc015 bcdbe19cce f792cb1a0f 0168ac92f4 65e2f10db6 673198b96d
 #odd odd299-hop 8fdf4a3fac
-#odd odd300-stay d286579dbf aba719a999 b6f7d13851 aa0c271d85 45ac869fff
+#odd odd300-stay d286579dbf 074e6a762a b6f7d13851 5f2c1400e5 45ac869fff

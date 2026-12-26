@@ -1196,7 +1196,8 @@ function bumpWhy(d, b) {
   try { const city = cityFor(d), s = city && allSites(city).find(x => x.id === b.id); if (!s) return "";
     if (shutOn(d, s)) return "is closed on " + fmtDow(d.date) + " " + fmtDate(d.date);
     const plan = buildPlan(d), need = plan && !plan.error ? fitCostOf(plan, s) : null, t = plan && !plan.error ? timeLeft(plan, d) : null;
-    if (need && t && need.min > t.left) { const up = Math.ceil(need.min / 5) * 5, dn = Math.floor(t.left / 5) * 5, near = up - dn < 5; return "needs about " + dur(near ? need.min : up) + " (the visit and the rides to it and on), and " + ((near ? t.left : dn) > 0 ? "with today's other stops only " + dur(near ? t.left : dn) + " is left" : "today's other stops leave no time") + " before " + fmt(plan.endBy); }
+    // (the day's other stops named only on a day that has some, R-62)
+    if (need && t && need.min > t.left) { const up = Math.ceil(need.min / 5) * 5, dn = Math.floor(t.left / 5) * 5, near = up - dn < 5, others = (plan.items || []).some(x => x.type === "stop" || x.type === "meal"); return "needs about " + dur(near ? need.min : up) + " (the visit and the rides to it and on), and " + ((near ? t.left : dn) > 0 ? (others ? "with today's other stops only " : "only ") + dur(near ? t.left : dn) + " is left" : others ? "today's other stops leave no time" : "no time is left") + " before " + fmt(plan.endBy); }
   } catch (e) {}
   return "";
 }
@@ -1894,15 +1895,16 @@ function planAdded(plan, d) {
 const inclNames = s => (Array.isArray(s && s.includes) ? s.includes : []).map(x => typeof x === "string" ? x : x && x.name).filter(Boolean);
 const inclLine = s => { const n = inclNames(s); return n.length ? `<div class="sub incl">Includes ${esc(E2words(n))}</div>` : ""; };
 const E2words = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
-// "X needs about 1 h 30 min (...), and with today's other stops only 0 min is left before 4:00 pm.", one per sight the
-// day had no room for: said once, as one line naming them all (Nov 22 live walk: a boarding day showed 21 such notes).
-const NOROOM = /^(?:Not planned today: )?(.+?) needs about (.+?) \(the visit and the rides to it and on\), and with today's other stops only (.+?) is left before (.+?)\.$/;
+// "X needs about 1 h 30 min (...), and with today's other stops only 0 min is left before 4:00 pm." (on a day with no other
+// stop: "and only 0 min is left"), one per sight the day had no room for: said once, as one line naming them all (Nov 22
+// live walk: a boarding day showed 21 such notes).
+const NOROOM = /^(?:Not planned today: )?(.+?) needs about (.+?) \(the visit and the rides to it and on\), and (with today's other stops )?only (.+?) is left before (.+?)\.$/;
 function noRoomGroup(say) {
   const hits = say.map(x => [x, NOROOM.exec(x.t)]).filter(([x, m]) => m && x.k !== "act");
-  const zero = m => /^0 min$/.test(m[3]);
-  const fix = (x, m) => zero(m) ? Object.assign({}, x, { t: `Not planned today: ${m[1]} needs about ${m[2]}, and today's other stops leave no time before ${m[4]}.` }) : x;
+  const zero = m => /^0 min$/.test(m[4]);
+  const fix = (x, m) => zero(m) ? Object.assign({}, x, { t: `Not planned today: ${m[1]} needs about ${m[2]}, and ${m[3] ? "today's other stops leave no time" : "no time is left"} before ${m[5]}.` }) : x;
   if (hits.length < 2) return say.map(x => { const m = NOROOM.exec(x.t); return m && x.k !== "act" ? fix(x, m) : x; });
-  const ends = [...new Set(hits.map(([, m]) => m[4]))], at = say.indexOf(hits[0][0]), drop = new Set(hits.map(([x]) => x));
+  const ends = [...new Set(hits.map(([, m]) => m[5]))], at = say.indexOf(hits[0][0]), drop = new Set(hits.map(([x]) => x));
   const line = { k: "info", t: `Not planned today, no room left before ${ends.join(" or ")}: ${E2words(hits.map(([, m]) => `${m[1]} (about ${m[2]})`))}. Choose sights shows what would make room.` };
   return say.filter((x, k) => !drop.has(x) || k === at).map(x => drop.has(x) ? line : x);
 }
@@ -6646,7 +6648,9 @@ let spotRef = null; // the card kept in place after the last tick, kept in place
 function viewSpot() {
   const vis = x => cardShown(x) && x.getBoundingClientRect().top > 0 && x.getBoundingClientRect().top < innerHeight;
   const r = spotRef && [...document.querySelectorAll(`#view .sitesmain [data-card="${CSS.escape(spotRef)}"]`)].find(vis);
-  const c = r || [...document.querySelectorAll("#view .sitesmain [data-card]")].find(x => cardShown(x) && x.getBoundingClientRect().top > (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pinh")) || 0) + 60);
+  // (the pinned bar's height read once, not for every card above it; a card's place on screen is read before its folds)
+  const below = r ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pinh")) || 0) + 60;
+  const c = r || [...document.querySelectorAll("#view .sitesmain [data-card]")].find(x => x.getBoundingClientRect().top > below && cardShown(x));
   return c ? cardSpotOf(c.dataset.card, true) : () => {};
 }
 // Ticking keeps your place in the list: the card that followed the ticked one stays where it was on screen.
@@ -7113,7 +7117,11 @@ async function fetchRoutes(legs, then) {
 // ride shorter than the guess). routeTimeOf(a, b) gives { foot: { km, up, down }, car: { km, min } } as known so far
 // (up, down: the metres a walk climbs and drops, from the helper's height reading; null when it has none).
 const rtMem = new Map(), rtAsked = new Set(); let rtQueue = [], rtBusy = false, rtVer = 0, rtUnreached = false; // rtVer: bumped when a known route is replaced (same count, new values)
-const rtKey = (m, a, b) => m + ":" + (+a.lat).toFixed(4) + "," + (+a.lng).toFixed(4) + ">" + (+b.lat).toFixed(4) + "," + (+b.lng).toFixed(4);
+const rtAt = p => (+p.lat).toFixed(4) + "," + (+p.lng).toFixed(4), rtKey = (m, a, b) => m + ":" + rtAt(a) + ">" + rtAt(b);
+// R-25: every look at a kept plan asks again for each street route it read (thousands on a tick), so each place's part
+// of the key is written once and kept with the place, while its position stays the same (the same text as rtKey writes).
+const rtAtKept = new WeakMap(), rtAtOf = p => { const c = p && typeof p === "object" ? rtAtKept.get(p) : null; if (c && c.lat === p.lat && c.lng === p.lng) return c.s;
+  const s = rtAt(p); if (p && typeof p === "object") rtAtKept.set(p, { lat: p.lat, lng: p.lng, s }); return s; };
 // R-50: the routes measured at build time (tools/routes/pack.cjs, shipped as ROUTEPACK) are known from the start, so a ride
 // planned before the helper answers, or while it is out of reach, is timed from its real route, never the straight line
 // (E88). Both ways round: the way back has the climb as its way down. A route the helper or the device gives later replaces it.
@@ -7134,7 +7142,7 @@ if (typeof ROUTEPACK !== "undefined" && Array.isArray(ROUTEPACK)) for (const [m,
 function routeKnown() { if (!rtKnownList) rtKnownList = [...rtByPair.values()]; return rtKnownList; }
 // R-50: no street route can come in now (no signal, no helper, or the helper did not answer the last time it was asked).
 function routesUnreachable() { return !freeAI || (typeof navigator !== "undefined" && navigator.onLine === false) || rtUnreached; }
-function routeTimeOf(a, b) { const f = rtMem.get(rtKey("foot", a, b)), c = rtMem.get(rtKey("car", a, b)); return f || c ? { foot: f || null, car: c || null } : null; }
+function routeTimeOf(a, b) { const k = rtAtOf(a) + ">" + rtAtOf(b), f = rtMem.get("foot:" + k), c = rtMem.get("car:" + k); return f || c ? { foot: f || null, car: c || null } : null; }
 async function askRouteTimes(pairs) {
   for (const [m, a, b] of pairs) { const k = rtKey(m, a, b); if (rtAsked.has(k) || rtMem.has(k)) continue; rtAsked.add(k);
     const kept = await kv.get("rt:" + k).catch(() => null);
@@ -7495,7 +7503,7 @@ function renderPlan(d) {
   // Choose sights list, never a second list here (outside review, Nov 20: the two lists disagreed).
   const F = dayFacts(d, plan), freeOn = F && F.left >= 30 && !(plan.dropped || []).length && !(plan.w && plan.w.straight); // straight to the ship: the time to spare is margin, not free time
   const freeCard = freeOn ? `<div class="tl freetime"><div class="time"><span class="ta">Until</span><span class="tt">${fmt(F.leaveBy)}</span></div><div class="rail"><div class="dot bonusdot">+</div></div><div class="what"><div class="nm">Free time: ${dur(F.left)}</div>
-        <div class="sub">${F.fixed ? (noWayBack(plan, F) ? `Yours to spend as you like. Nothing is planned away from here, so leave in time from wherever you go: be back at ${esc(backWhere(d, plan))} by ${fmt(F.endBy)}.` : `Yours to spend as you like. Leave here by ${fmt(F.leaveBy)} to be back by ${fmt(F.endBy)}.`) : "Yours to spend as you like."} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>` : "";
+        <div class="sub">${F.fixed ? (noWayBack(plan, F) ? `Yours to spend as you like. Nothing is planned away from here, so leave in time from wherever you go: be back at ${esc(backWhere(d, plan))} by ${fmt(F.endBy)}.` : `Yours to spend as you like. ${freeWayBack(d, plan, F)}`) : "Yours to spend as you like."} <button type="button" class="linkbtn" data-goto="sites">See what fits</button></div></div></div>` : "";
   let freeShown = false;
   // Free time sits where it is spent: right after the last stop or meal, before the way back with its fixed steps
   // (collecting bags, a cable car's queue down) (screen check, Nov 22: free time printed after bags were collected).

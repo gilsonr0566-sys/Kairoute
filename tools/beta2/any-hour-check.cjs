@@ -8,30 +8,64 @@
 //                 ("24/7", "00:00-24:00") on a place with a door stays a placeholder, never open all day; a closing,
 //                 a gate or a time after the words, or a closed-days note, is never read away.
 //   2 THE WORDS   the built page's reading of a place with no door: a harbor and its lighthouse is open air; a museum,
-//                 a theatre or a lighthouse on its own keeps its door.
+//                 a theatre or a lighthouse on its own keeps its door; a square in its own language ("Praça", "-platz",
+//                 "Rynek", "náměstí"), a port, a bayfront and a village by its kind are open air (E132, Dec 24 2026).
+//   2a THE RULE   the same table read by the engine's one rule (E.isOpenAir), and names alone (a sight the places file
+//                 adds, its kind not known): a square, a fountain or a harbor is open air, a hill or a park is not (they
+//                 can have gates and hours: a hill inside a ticketed park).
 //   3 THE SCREENS the built app on its example trip, every day's Day plan: no stop its guide says is open at any hour
 //                 shows "Hours not confirmed" or is named in "Opening hours not confirmed for ...".
-// Then planted copies of the engine and of the built page must each fail the reading.
+//   4 THE PLANS   every stop planned on the saved test trips and 120 odd trips: no stop whose name says a public space,
+//                 by this check's own reading (a square in any language, a street, a harbor, a fountain, a port) with
+//                 no door in it, is planned with its hours unknown. Until Dec 24 64 stops on 52 test trips were (E132):
+//                 the sights the places file adds to a short guide were never read by the rule, a list saved before a
+//                 word was added kept its old tag, and the app's words had no square in another language.
+//   4b            and every stop at a place with its own hours checked (tools/places/hours-checked.json: its official
+//                 website, or a source it names when that can't be read) is planned inside them that date, read here
+//                 from the list's own hours with the date's public holiday:
+//                 the open-air rule only stops the app asking hours of a place that has none (Dec 24, E135: the Dubai
+//                 Fountain, its shows at 1 pm and from 6 to 11 pm by its operator, was planned at 10:12 am, when it
+//                 has none), and the test trips plan with each sight's checked hours for the day's own date, as the
+//                 app does (E136: they planned with the facts kept when each trip was saved, the odd trips with a
+//                 saved day's of another date, and 38 stops on 162 trips were planned outside their checked hours),
+//                 and, known that date, they are never said to be unknown (the test days had no country for most
+//                 places, so a checked sight with its own public-holiday hours read "not confirmed" there).
+// Then planted copies of the engine, of the built page and of the test harness must each fail the reading.
 // A reading that met nothing to read is NOT TESTED, never a pass.
 // Usage: node tools/beta2/any-hour-check.cjs
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), vm = require('vm'), http = require('http');
+const fs = require('fs'), os = require('os'), path = require('path'), vm = require('vm'), http = require('http'), placeCountry = require('./place-country.cjs');
 const ROOT = path.join(__dirname, '..', '..'), SITE = path.join(ROOT, 'beta2-site'), FILE = path.join(SITE, 'index.html');
 const log = s => console.log(s), NOW = Date.UTC(2026, 11, 17, 18);
 // The check's own reading of the guide's words (written apart from the app's): the whole hours text is "any time", "open
 // all the time" or "open at all hours", or that and a remark with no time, gate or closing in it.
 const LEAD = /^\s*(any\s?time|open all the time|open at all hours)\s*(?=[;,.(]|$)/i;
 const saysAnyHour = (h, cl) => !cl && LEAD.test(String(h || '')) && !/[0-9]|clos|shut|gate|lock|until|\btill\b|sunset|dusk|dark/i.test(String(h).replace(LEAD, ''));
-const PLANTS = [ // [name, file in src (engine) or 'page', [[from, to], ...], parts expected to fail]
+const PLANTS = [ // [name, file in src (engine), 'page' or 'harness' (tools/beta2/engine.cjs), [[from, to], ...], the engine's parts to read ('rule', 'plans'; the reader always)]
   ['a guide\'s "any time" read as a condition to check', 'engine/22-ohours.js', [['if (E.anyHour(h) && !E.isOsmHours(h) && !cl) return', 'if (false) return']]],
   ['the map\'s round-the-clock placeholder believed on a place with a door', 'engine/22-ohours.js', [['/^\\s*(any ?time|open all the time|open at all hours)', '/^\\s*(24\\/7|Mo-Su 00:00-24:00|any ?time|open all the time|open at all hours)'], ['if (E.anyHour(h) && !E.isOsmHours(h) && !cl) return', 'if (E.anyHour(h) && !cl) return']]],
   ['a closing after "any time" read away', 'engine/22-ohours.js', [['return !!m && !/\\d|clos|shut|gate|lock|until|\\btill\\b|sunset|dusk|dark/i.test(m[2] || "");', 'return !!m;']]],
   ['a closed-days note after "any time" read away', 'engine/22-ohours.js', [['if (E.anyHour(h) && !E.isOsmHours(h) && !cl) return', 'if (E.anyHour(h) && !E.isOsmHours(h)) return']]],
   ['a guide\'s "any time" read as a condition to check, on the built page', 'page', [['if (E.anyHour(h) && !E.isOsmHours(h) && !cl) return', 'if (false) return']]],
-  ['a lighthouse read as a house', 'page', [['!DOOR_RE.test(t.replace(/lighthouses?/gi, " "))', '!DOOR_RE.test(t)']]],
+  ['a lighthouse read as a house', 'page', [['DOOR_RE.test(t.replace(/lighthouses?/gi, " "))', 'DOOR_RE.test(t)']]],
+  // (Dec 24 2026, E132: the one open-air rule)
+  ['a square in its own language read as a place with a door', 'engine/22-ohours.js', [['const SQUARES = "square|plaza|piazza|platz|', 'const SQUARES = "square|plaza|piazza|xplatz|'], [String.raw`\\bpla[\u00e7c]a\\b|\\bpra[\u00e7c]a\\b|\\bpraza\\b|plein|n[\u00e1a]m[\u011be]st[\u00edi]|n[\u00e1a]mestie|\\brynek\\b|\\btrg\\b|meydan[\u0131i]`, 'xx']], ['rule']],
+  ['a village by its kind read as a place with a door', 'engine/22-ohours.js', [['(OPEN_RE.test(t) || /^\\s*(village|town|hamlet)\\s*$/i.test(String(s.category || "")))', 'OPEN_RE.test(t)']], ['rule']],
+  ['a name alone read with the words for places that can have gates', 'engine/22-ohours.js', [['return !doorIn(t) && PUBLIC_RE.test(t); };', 'return !doorIn(t) && OPEN_RE.test(t); };']], ['rule']],
+  ['a sight the places file adds never read by the rule', 'engine/05-places.js', [['tags: ["from-guide"].concat(E.isPublicSpace({ name: x.en || x.name }) ? ["open-air"] : [])', 'tags: ["from-guide"]']], ['plans']],
+  ['a list saved before a word was added keeps its old tag', 'engine/05-places.js', [['if (Array.isArray(city.sites)) city.sites = city.sites.map(airy);', 'if (false) city.sites = city.sites.map(airy);']], ['plans']],
+  ['an open place\'s own checked hours set aside for the open-air rule', 'engine/05-places.js', [['if (!s.hours && !E.checkedHoursFor(s, city.name)) continue;', 'if (E.has(s, "open-air") || (!s.hours && !E.checkedHoursFor(s, city.name))) continue;']], ['plans']],
+  // (Dec 24 2026, E136: the test trips plan with each sight's checked hours for the day's own date)
+  ['a sight\'s checked hours read for another date', 'engine/22-ohours.js', [['let r = E.readOsm(c.oh, iso, Object.assign({}, ctx,', 'let r = E.readOsm(c.oh, "2027-07-14", Object.assign({}, ctx,']], ['plans']],
+  ['a test day planned with the hours kept when its trip was saved', 'harness', [['upClock(b); upHours(b, fill); }', 'upClock(b); }']], ['plans']],
+  ['a test day read with no country for its public holidays', 'harness', [['place = E.countryOf([c.country].concat(placeCountry(SRC, d.city, c.name), [d.country, c.name, d.typed, d.city]))', 'place = E.countryOf([c.country, d.country, c.name, d.typed, d.city])']], ['plans']],
+  ['a test day\'s open place read again when it is planned, taking the engine\'s own hours away', 'harness', [['if (open && !fill) continue;', '']], ['plans']],
+  ['a street, a bridge, a fountain or a city gate in its own language read as a place with a door', 'engine/22-ohours.js', [['const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|street|', 'const PUBLIC_RE = new RegExp(SQUARES + "|street|']], ['rule', 'plans']],
+  ['a door named in another language read as open air', 'engine/22-ohours.js', [['|dormitor|" + DOORS_ABROAD, "i");', '|dormitor", "i");']], ['rule']],
+  ['the page keeping its own words for open air', 'page', [['const isOpenAir = s => KEngine.isOpenAir(s);', 'const isOpenAir = s => { if (!s) return false; const t = (s.category || "") + " " + (s.name || ""); return /square|plaza|piazza|park|garden|hill|neighbo|street|promenade|old town|quarter|district|beach|viewpoint|harbou?r|waterfront|bridge|canal|walk|market street|boulevard|avenue|fountain|monument|statue/i.test(t) && !/museum|gallery|palace|castle|castel|chateau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb/i.test(t.replace(/lighthouses?/gi, " ")); };']]],
 ];
-function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
-  try { const K = require('./engine.cjs'); return K.E || K; } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
+function engine(src, file) { const k = require.resolve(file || './engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
+  try { const K = require(file || './engine.cjs'); return K.E || K; } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
 function guides() { const code = ['cities1.js', 'cities2.js', 'cities3.js', 'cities4.js'].map(f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')).join('\n');
   const ctx = {}; vm.createContext(ctx); vm.runInContext(code + '\n;this.__C=[' + [...code.matchAll(/^const (CITY_[A-Z_]+) = \{/gm)].map(m => m[1]).join(',') + '];', ctx);
   const out = []; for (const c of ctx.__C) for (const s of [].concat(c.sites || [], c.farther || [])) if (s && s.hours) out.push(Object.assign({ city: c.city }, s)); return out; }
@@ -61,12 +95,69 @@ function readReader(E) {
     if (!ok(r)) fails.push(`1 table: ${why}: hours ${JSON.stringify(p.hours)}${p.closed ? ' closed ' + JSON.stringify(p.closed) : ''} read as ${JSON.stringify(r).slice(0, 120)}`); }
   return { fails, seen };
 }
-// 2 and 3 on the built page
+// 2 and 3 on the built page (and 2a in the engine)
 const WORDS = [ // [place, open air?]
   [{ name: 'Venetian harbor and lighthouse', category: 'Harbor' }, true], [{ name: 'Lighthouse park', category: 'Park' }, true],
   [{ name: 'Harbour House Museum', category: 'Museum' }, false], [{ name: 'Old lighthouse', category: 'Lighthouse' }, false],
   [{ name: 'Opera House', category: 'Theatre' }, false], [{ name: 'Cathedral Square', category: 'Square' }, false], [{ name: 'Old town lanes', category: 'Old town' }, true],
+  // (E132: a square in its own language, a port, a bayfront, a village by its kind; and what is still a door)
+  [{ name: 'Praça do Comércio', category: 'Sight' }, true], [{ name: 'Plaça Reial', category: 'Sight' }, true], [{ name: 'Alexanderplatz', category: 'Sight' }, true],
+  [{ name: 'Leidseplein', category: 'Sight' }, true], [{ name: 'Staroměstské náměstí', category: 'Sight' }, true], [{ name: 'Hlavné námestie', category: 'Sight' }, true],
+  [{ name: 'Rynek Główny', category: 'Sight' }, true], [{ name: 'Trg bana Jelačića', category: 'Sight' }, true], [{ name: 'Sultanahmet Meydanı', category: 'Sight' }, true],
+  [{ name: 'Port of Hamburg', category: 'Sight' }, true], [{ name: 'The Bayfront', category: 'sightseeing' }, true], [{ name: 'Oia village', category: 'Village' }, true],
+  [{ name: 'Old village', category: 'Archaeological site' }, false], [{ name: 'Heritage Village', category: 'Museum' }, false], [{ name: 'Meydan Racecourse', category: 'Sight' }, false],
+  [{ name: 'Museumplein', category: 'Sight' }, false], [{ name: 'Ancient Agora', category: 'Archaeological site' }, false], [{ name: 'Townhouse', category: 'Town' }, false],
 ];
+// A name alone (a sight the places file adds, its kind not known): [name, open air?]
+const NAMES = [['Central Plaza', true], ['Fountain of Neptune', true], ['Old Harbour', true], ['Market Street', true], ['Praça do Comércio', true], ['Port of Hamburg', true],
+  ['Palatine Hill', false], ['Zabeel Park', false], ['City Beach', false], ['Botanical Garden', false], ['Harbour House Museum', false], ['Town Hall Square', false],
+  // streets, bridges, fountains and city gates in their own language; doors in theirs (Dec 24 2026)
+  ['Via Giulia', true], ['La Rambla', true], ['Carrer Petritxol', true], ['Kärntner Straße', true], ['Getreidegasse', true], ['Ponte Sisto', true],
+  ['Pont del Bisbe', true], ['Fontana dei Quattro Fiumi', true], ['Porta Capuana', true], ['Gran Vía', true],
+  ['Museo della Fontana', false], ['Palazzo del Ponte', false], ['Iglesia de la Plaza', false], ['Igreja da Praça', false], ['Muzeum na Rynku', false], ['Kirche am Platz', false], ['Torre de la Calle', false],
+  ['Jüdischer Friedhof Seegasse', false], ['Meldemannstraße Dormitory', false], ['Fountain Square Cemetery', false]];
+function readRule(E) { const fails = [], seen = { words: 0, names: 0 };
+  for (const [s, want] of WORDS) { seen.words++; let v; try { v = E.isOpenAir(s); } catch (e) { v = 'threw'; } if (v !== want) fails.push(`2a the engine reads "${s.name}" (${s.category}) as ${v === true ? 'open air' : v === false ? 'a place with a door' : v}`); }
+  for (const [n, want] of NAMES) { seen.names++; let v; try { v = E.isPublicSpace({ name: n }); } catch (e) { v = 'threw'; } if (v !== want) fails.push(`2a the name alone "${n}" read as ${v === true ? 'open air' : v === false ? 'a place with a door' : v}`); }
+  return { fails, seen }; }
+// 4 THE PLANS: this check's own reading of a public space by its name (written apart from the app's rule).
+const PUBLIC_OWN = /\b(square|plaza|piazza|street|harbou?r|waterfront|bayfront|seafront|fountain|boulevard|avenue|promenade)\b|platz\b|plein\b|\bpra[çc]a\b|\bpla[çc]a\b|\brynek\b|\btrg\b|n[áa]m[ěe]st[íi]|meydan[ıi]|\bport of\b|\b(via|vía|calle|carrer|rua|strada|ulica|caddesi|rambla|ramblas|paseo|passeig|avenida|avinguda|lungomare|corso|pont|ponte|puente|most|fontana|fuente|fontaine|porta|puerta|porte)\b|stra(ß|ss)e\b|gasse\b|brücke\b|brunnen\b|köprüsü|\bsoka[kğ]/i;
+const DOOR_OWN = /museum|gallery|palace|castle|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|hall|theat|tomb|\bhouse\b|museo|musée|museu|muzeum|múzeum|müzesi|kirche|kirkja|kyrka|igreja|iglesia|église|chiesa|duomo|cattedrale|catedral|cathédrale|kostel|kościół|crkva|camii|palazzo|palacio|palais|palau|palácio|schloss|castello|castillo|castelo|torre|basílica|basilique|teatro|théâtre|biblioteca|bibliothèque|galleria|galería|galerie|sinagoga|synagoge|mezquita|mesquita|moschea|saray|cemetery|friedhof|cimitero|cementerio|cimetière|building|dormitor/i;
+const CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus');
+let TRIPS = null;
+function trips() { if (TRIPS) return TRIPS; const out = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f.replace(/\.json$/, ''), bucket: JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')) }));
+  const f = path.join(os.tmpdir(), `any-hour-odd-${process.pid}.json`);
+  require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'odd-trips.cjs'), '--n', '120', '--seed', '1', '--out', f], { env: Object.assign({}, process.env, { MAKE_ONLY: '1', ENGINE_SRC: '' }), encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (fs.existsSync(f)) { for (const t of JSON.parse(fs.readFileSync(f, 'utf8'))) out.push({ name: t.name, bucket: t.bucket, odd: true }); fs.rmSync(f, { force: true }); }
+  return (TRIPS = out); }
+const PLACES = (() => { try { return JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(ROOT, 'tools', 'truth', 'plan-ledger-places.json.gz'))).toString('utf8')); } catch (e) { return null; } })();
+const clk = m => `${Math.floor(m / 60)}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+function readPlans(E) { const fails = [], seen = { trips: 0, odd: 0, stops: 0, open: 0, checked: 0, checkedOpen: 0, checkedDoor: 0 };
+  for (const t of trips()) { let P, B; try { B = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), PLACES); P = E.planTrip(B); } catch (e) { fails.push(`4 ${t.name}: does not plan (${String(e && e.message).slice(0, 80)})`); continue; }
+    seen.trips++; if (t.odd) seen.odd++;
+    // Its kind, as its guide lists it: a tower named a plaza is a tower (a door), and asked for its hours.
+    const kind = new Map(), place = new Map(); for (const [ck, c] of Object.entries((B && B.cities) || {})) for (const s of [].concat(c.sites || [], c.farther || [])) if (s && s.id != null) { kind.set(String(s.id), String(s.category || '')); place.set(String(s.id), { s, c, city: c.name || ck }); }
+    (P || []).forEach((p, i) => { const d = ((B && B.days) || [])[i], date = d && d.date; for (const x of (p && p.items) || []) { if (x.t !== 'stop' || !x.name) continue; seen.stops++;
+      // 4b: the place's own checked hours as the list has them (its official website, or a source the list names when
+      // that can't be read), read for the date with its public holiday (the engine's reader of the map's syntax and its
+      // holiday list; hours checked more than a year before are not known, as the app says).
+      const pl = place.get(String(x.id)), chk = pl && date && E.checkedHoursFor(pl.s, pl.city);
+      if (chk && (Date.parse(date) - Date.parse(chk.checked)) / 864e5 <= 365) {
+        const where = E.countryOf([pl.c.country].concat(placeCountry(path.join(ROOT, 'src'), d.city, pl.city), [d.country, pl.city, d.typed, d.city])) || (d.cc ? { cc: d.cc } : null), hol = where ? E.holidayOn(where, date) : undefined;
+        const r = E.readOsm(chk.oh, date, { lat: chk.lat != null ? chk.lat : +pl.s.lat, lng: chk.lng != null ? chk.lng : +pl.s.lng, holiday: hol === undefined ? undefined : !!(hol && hol.name) });
+        if (r.known) { const open = E.has(pl.s, 'open-air'); seen.checked++; if (open) seen.checkedOpen++; else seen.checkedDoor++;
+          const spans = r.closed ? [] : r.spans || [], inside = spans.some(([a, b]) => x.at >= a && x.at + (x.min || 0) <= b);
+          if (!inside) fails.push(`4b ${t.name} day ${i + 1}: ${x.name}, ${open ? 'an open place' : 'a place'} with its own checked hours (${chk.by === 'official' ? 'official website' : 'second-hand'}) ${spans.length ? spans.map(([a, b]) => clk(a) + '-' + clk(b)).join(', ') : 'closed'} on ${date}${hol && hol.name ? ' (' + hol.name + ')' : ''}, is planned ${clk(x.at)}-${clk(x.at + (x.min || 0))}, outside them`);
+          // ...and, known that date, they are never said to be unknown ("hours not confirmed").
+          if (x.hoursUnknown) fails.push(`4b ${t.name} day ${i + 1}: ${x.name}, ${open ? 'an open place' : 'a place'} with its own checked hours (${chk.by === 'official' ? 'official website' : 'second-hand'}) ${spans.length ? spans.map(([a, b]) => clk(a) + '-' + clk(b)).join(', ') : 'closed'} on ${date}${hol && hol.name ? ' (' + hol.name + ')' : ''}, is said to have its opening hours not confirmed`); } }
+      if (!PUBLIC_OWN.test(x.name) || DOOR_OWN.test(x.name + ' ' + (kind.get(String(x.id)) || ''))) continue; seen.open++;
+      if (x.hoursUnknown) fails.push(`4 ${t.name} day ${i + 1}: ${x.name}, a public space by its name, is planned with its hours unknown ("hours not confirmed", planned ${JSON.stringify(x.hoursPlanned || (x.hours && x.hours.planned) || null)})`); } }); }
+  return { fails, seen }; }
+// The engine's parts, for the engine as it is and for each planted copy: the reader always, the rule and the plans when asked.
+function engineParts(E, parts) { const r1 = readReader(E), out = { fails: r1.fails.slice(), r1 };
+  if (!parts || parts.includes('rule')) { out.r2 = readRule(E); out.fails.push(...out.r2.fails); }
+  if (!parts || parts.includes('plans')) { out.r4 = readPlans(E); out.fails.push(...out.r4.fails); }
+  return out; }
 function serve(file) { return new Promise(res => { const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
   const f = u === '/' || u === '/index.html' ? file : path.join(SITE, u);
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
@@ -107,11 +198,19 @@ async function readPage(browser, url, onlyDays) {
 }
 (async () => {
   let bad = 0;
-  const r1 = readReader(engine(null));
+  const R = engineParts(engine(null)), r1 = R.r1, r2 = R.r2, r4 = R.r4;
   log(`1 THE READER   ${r1.seen.guide} sights with written hours (${r1.seen.any} written as any time) on ${DATES.length} dates, ${r1.seen.rows} table rows`);
   if (r1.fails.length) { bad += r1.fails.length; r1.fails.slice(0, 12).forEach(f => log('FAIL ' + f)); }
   else if (!r1.seen.any || !r1.seen.rows) { bad++; log('NOT TESTED 1: no sight written as any time'); }
   else log('ok   hours a guide writes as any time are open all day; the map\'s round-the-clock on a place with a door, a closing, a time or a closed day after the words are never read away');
+  log(`2a THE RULE    ${r2.seen.words} kinds and names, ${r2.seen.names} names alone, read by the engine's one open-air rule`);
+  if (r2.fails.length) { bad += r2.fails.length; r2.fails.slice(0, 12).forEach(f => log('FAIL ' + f)); }
+  else log('ok   a square in its own language, a port, a bayfront and a village by its kind are open air; a door is a door; a name alone is open air only as a public space');
+  log(`4 THE PLANS    ${r4.seen.trips} trips (${r4.seen.odd} odd), ${r4.seen.stops} stops, ${r4.seen.open} of them public spaces by their name; ${r4.seen.checked} with their own checked hours known that date (${r4.seen.checkedDoor} with a door, ${r4.seen.checkedOpen} open places)`);
+  if (r4.fails.length) { bad += r4.fails.length; r4.fails.slice(0, 12).forEach(f => log('FAIL ' + f)); }
+  else if (!r4.seen.open || r4.seen.trips < 100) { bad++; log('NOT TESTED 4: too few trips planned, or no public space planned on them'); }
+  else if (!r4.seen.checkedOpen || !r4.seen.checkedDoor) { bad++; log(`NOT TESTED 4b: no ${r4.seen.checkedOpen ? 'place with a door' : 'open place'} with its own checked hours was planned`); }
+  else log('ok   no stop whose name says a public space is planned with its hours unknown, and every stop at a place with its own checked hours is planned inside them that date, and never said to have its hours not confirmed when they are known');
   if (!fs.existsSync(FILE)) { log('NOT TESTED 2-3: no built app (run sh build-beta2.sh)'); process.exit(1); }
   const { chromium } = require('playwright'); const browser = await chromium.launch(), html = fs.readFileSync(FILE, 'utf8');
   const srv = await serve(FILE), r = await readPage(browser, srv.url); srv.close();
@@ -119,18 +218,25 @@ async function readPage(browser, url, onlyDays) {
   if (r.fails.length) { bad += r.fails.length; r.fails.slice(0, 12).forEach(f => log('FAIL ' + f)); }
   else if (!r.seen.words || !r.seen.anyStops) { bad++; log('NOT TESTED 3: no stop open at any hour was planned on the example trip'); }
   else log('ok   no stop its guide says is open at any hour is said to have unknown hours on the Day plan or its card, and a lighthouse is not a door');
-  for (const [name, where, swaps] of PLANTS) {
+  for (const [name, where, swaps, parts] of PLANTS) {
     let m;
     if (where === 'page') {
       if (swaps.some(([a]) => html.split(a).length !== 2)) { bad++; log(`NOT TESTED planted (${name}): the rule's text is not in the built page once (update this check)`); continue; }
       const f = path.join(os.tmpdir(), `any-hour-${process.pid}.html`); fs.writeFileSync(f, swaps.reduce((h, [a, b]) => h.replace(a, () => b), html));
       const s2 = await serve(f); m = (await readPage(browser, s2.url, r.seen.anyDays)).fails; s2.close(); fs.rmSync(f, { force: true });
+    } else if (where === 'harness') {
+      // The test harness that loads the engine (tools/beta2/engine.cjs), planted in a copy beside a copy of the engine.
+      const src = fs.readFileSync(path.join(__dirname, 'engine.cjs'), 'utf8');
+      if (swaps.some(([a]) => src.split(a).length !== 2)) { bad++; log(`NOT TESTED planted (${name}): the text is not in tools/beta2/engine.cjs once (update this check)`); continue; }
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'any-hour-')); fs.cpSync(path.join(ROOT, 'src'), dir, { recursive: true });
+      const f = path.join(dir, 'engine-planted.cjs'); fs.writeFileSync(f, swaps.reduce((h, [a, b]) => h.replace(a, () => b), src)); fs.copyFileSync(path.join(__dirname, 'place-country.cjs'), path.join(dir, 'place-country.cjs'));
+      m = engineParts(engine(dir, f), parts || []).fails; fs.rmSync(dir, { recursive: true, force: true });
     } else {
       const src = fs.readFileSync(path.join(ROOT, 'src', where), 'utf8');
       if (swaps.some(([a]) => src.split(a).length !== 2)) { bad++; log(`NOT TESTED planted (${name}): the rule's text is not in ${where} once (update this check)`); continue; }
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'any-hour-')); fs.cpSync(path.join(ROOT, 'src'), dir, { recursive: true });
       fs.writeFileSync(path.join(dir, where), swaps.reduce((h, [a, b]) => h.replace(a, () => b), src));
-      m = readReader(engine(dir)).fails; fs.rmSync(dir, { recursive: true, force: true });
+      m = engineParts(engine(dir), parts || []).fails; fs.rmSync(dir, { recursive: true, force: true });
     }
     if (m.length) log(`planted caught: ${name}: ${m.length} failure(s) (${m[0].slice(0, 140)}...)`);
     else { bad++; log(`planted MISSED: ${name}: the check found nothing`); }

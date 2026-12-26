@@ -25,6 +25,9 @@
 //             f a traveler's own pick is never "would still fit" (it would be planned), and "didn't fit" is never said
 //               with "would still fit";
 //             g a sentence said of another day says "that day", never "today";
+//             i "today's other stops" (or that day's) only of a day with a stop or a meal; on a day of rides and fixed
+//               steps alone the time left is said plainly, "only Y is left before T", "no time is left before T" (Dec 24:
+//               a night arrival, a taxi and a check-in, said its "other stops already fill the time"; 221 notes on 79 days);
 //             h no reason has a number the planner could not count (Infinity, NaN, undefined).
 //   2 TABLE   kept trips (tools/beta2/said-beside-cases/), each the day where one part of it went wrong, planned as kept.
 //   3 PLANTED copies of the planner with one part of the rule taken out: the check must fail on each (else it is blind).
@@ -44,15 +47,19 @@ const places = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'tools
 const log = s => console.log(s);
 const DAY = path.join('engine', '70-day.js'), PLAN = path.join('engine', '95-plan.js');
 // Planted copies: [name, file, [[text in the planner, what it becomes], ...]]. Each must make the check fail.
+const HARNESS = 'tools/beta2/engine.cjs'; // (a plant in the test harness, not the engine)
 const PLANTS = [
   ['no last pass: each reason as counted when its sight came off', DAY, [['for (let pass = 0; pass < 3; pass++) {', 'for (let pass = 0; pass < 0; pass++) {']]],
   ['no take back: a sight that fits the final day stays out', DAY, [['{ back = { x, next, c1 }; break; }', '{ tell(x, sayBeside(win, cur, c1, x.stop, ctx)); continue; }']]],
   ['a far sight not told again', DAY, [['if (say) { x.why = "didn\'t fit in the time"; x.needs = say; x.fitsNow = false; continue; }', 'if (say) continue;']]],
   ['every sight told the far way (no room for the day\'s waits and lunch)', DAY, [['xr - left > room + 15', 'xr > left']]],
-  ['the time left rounded up', DAY, [['"with today\'s other stops only " + hmBy(leftMin, close ? exact : down)', '"with today\'s other stops only " + hmBy(leftMin, close ? exact : up5)']]],
+  ['the time left rounded up', DAY, [['"only ") + hmBy(leftMin, close ? exact : down)', '"only ") + hmBy(leftMin, close ? exact : up5)']]],
   ['a stop that fills the day\'s waits said as what it needs', DAY, [['    if (t && c1.r.end - c0.r.end < (add.minutes || 0)) return { kind: "over", say: "would run today\'s plan " + hmBy(c1.r.end - win.endBy, up5) + " past " + E.clock(win.endBy) };\n', '']]],
   ['a far sight said with its rides only, less than its visit', DAY, [['cur.r.end + Math.max(xr, x.stop.minutes || 0)', 'cur.r.end + xr']]],
   ['a moved sight said with "today" of the day it names', PLAN, [['" (it " + thatDay(qw) + ")"', '" (it " + qw + ")"']]],
+  ['the day\'s other stops named of a day with none', DAY, [['const hasOthers = r => !!(r && r.items && r.items.some(x => x.t === "stop" || x.t === "meal"));', 'const hasOthers = r => true;']]],
+  // (Dec 24, E136: the test harness, tools/beta2/engine.cjs, plans a kept day with the facts it was kept with)
+  ['a kept day planned with its hours read again for its date, no longer the day it was kept for', HARNESS, [['if (b.keptFacts || ', 'if (']]],
 ];
 // An engine loaded from a copy of src/ (none: the planner as it is).
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
@@ -62,9 +69,15 @@ function copyWith(file, swaps) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(
   const f = path.join(tmp, 'src', file); let txt = fs.readFileSync(f, 'utf8'), missing = 0;
   for (const [from, to] of swaps) { if (txt.split(from).length !== 2) { missing++; continue; } txt = txt.replace(from, () => to); }
   fs.writeFileSync(f, txt); return { src: path.join(tmp, 'src'), missing }; }
+// The test harness planted in a copy beside it, loading the engine as it is.
+function harnessWith(swaps) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'said-beside-harness-')); copies.push(tmp); let txt = fs.readFileSync(path.join(__dirname, 'engine.cjs'), 'utf8'), missing = 0;
+  for (const [from, to] of swaps) { if (txt.split(from).length !== 2) { missing++; continue; } txt = txt.replace(from, () => to); }
+  const f = path.join(tmp, 'engine.cjs'); fs.writeFileSync(f, txt); fs.copyFileSync(path.join(__dirname, 'place-country.cjs'), path.join(tmp, 'place-country.cjs')); return { harness: f, missing }; }
+function harnessEngine(f) { delete require.cache[f]; const was = process.env.ENGINE_SRC; process.env.ENGINE_SRC = path.join(ROOT, 'src');
+  try { return require(f); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
 // The words, as the planner writes them (a moved sight's reason says "that day's").
 const DUR = '((?:\\d+ h)?\\s*(?:\\d+ min)?)', CLK = '(\\d{1,2}:\\d\\d [ap]m)', WHOSE = "(?:today's|that day's)";
-const RE = { only: new RegExp('with ' + WHOSE + ' other stops only ' + DUR + ' is left before ' + CLK), fill: new RegExp(WHOSE + ' other stops already fill the time until ' + CLK),
+const RE = { only: new RegExp('(?:with ' + WHOSE + ' other stops )?only ' + DUR + ' is left before ' + CLK), fill: new RegExp('(?:' + WHOSE + ' other stops already fill the time until|no time is left before) ' + CLK),
   fits: new RegExp('\\(it adds (?:about ' + DUR + '|no time) to the day, and ' + DUR + ' is left before ' + CLK + '\\)'), needs: new RegExp('needs about ' + DUR + ' \\(the visit and the rides to it and on\\)'),
   over: new RegExp('would run ' + WHOSE + ' plan ' + DUR + ' past ' + CLK) };
 const clockOf = s => { const m = /^(\d{1,2}):(\d\d) ([ap]m)$/.exec(s); return m ? (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : NaN; };
@@ -100,6 +113,7 @@ function readTrip(E, name, b, P, seen) { const fails = [], visit = visitsOf(E, b
     if (r.moved) { seen.moved++; if (/\btoday\b|today's/.test(w)) fails.push(at(r, 'said of another day as "today"'));
       if (/didn't fit/.test(r.whole) && /^would still fit/.test(w)) fails.push(at(r, '"didn\'t fit" with "would still fit"')); }
     if (r.pick && /^would still fit/.test(w)) fails.push(at(r, 'a traveler\'s own pick said to fit, and left out'));
+    if (/\b(?:today's|that day's) other stops\b/.test(w)) { seen.others++; if (!(q && q.items && q.items.some(x => x.t === 'stop' || x.t === 'meal'))) fails.push(at(r, 'the day\'s other stops named of a day with no stop and no meal')); } else if (RE.only.test(w) || RE.fill.test(w)) seen.plain++;
     if (!RE.only.test(w) && !RE.fill.test(w) && !RE.fits.test(w) && !RE.over.test(w) && !RE.needs.test(w)) continue;
     if (!endIt || !E.fin(endIt.at)) { fails.push(at(r, 'numbers of a day with no end')); continue; }
     const end = endIt.at; let left = null; seen.timed++;
@@ -117,7 +131,7 @@ function readTrip(E, name, b, P, seen) { const fails = [], visit = visitsOf(E, b
       else if (v != null) { seen.overVisit++; if (n > v - l + 5) fails.push(at(r, `runs ${n} min past, more than its ${v} min visit less the ${Math.round(l)} min left`)); } } }
   return fails; }
 const plan = (E, bucket) => { const b = E.applyPlaces(JSON.parse(JSON.stringify(bucket)), places); return { b, P: E.planTrip(b) }; };
-const blank = () => ({ trips: 0, days: 0, reasons: 0, timed: 0, only: 0, fill: 0, fits: 0, needs: 0, needsVisit: 0, over: 0, overVisit: 0, moved: 0 });
+const blank = () => ({ trips: 0, days: 0, reasons: 0, timed: 0, only: 0, fill: 0, fits: 0, needs: 0, needsVisit: 0, over: 0, overVisit: 0, moved: 0, others: 0, plain: 0 });
 function readAll(E, list) { const fails = [], seen = blank();
   for (const t of list) { let r; try { r = plan(E, t.b); } catch (e) { fails.push(`${t.name}: does not plan (${String(e && e.message || e).slice(0, 80)})`); continue; }
     seen.trips++; seen.days += r.P.length; fails.push(...readTrip(E, t.name, r.b, r.P, seen)); }
@@ -135,11 +149,11 @@ const TABLE = [
   { file: 'odd097-cruise.json.gz', day: 5, why: 'a port day in Hamburg: the museum fits with lunch inside its visit, and the try back\'s quick test says no', stop: 'Museum of Art and Crafts Hamburg' },
   { file: 'odd073-cruise.json.gz', day: 3, why: 'a port day in Barcelona: two sights that fill the day\'s waits were said to need about 10 min of their 45 min visits', over: ['bunkers', 'barceloneta'] },
   { file: 'odd142-multicity.json.gz', day: 6, why: 'a day in Reykjavik: a museum whose rides there and on are quicker than the ride they replace, told by its rides only, needed 85 min of its 90 min visit', needs: ['src-q3358410', 'src-q196471'] },
-  { file: 'odd046-multicity.json.gz', day: 1, why: 'an arrival night in Istanbul: six sights moved to Saturday said "today\'s other stops" of Saturday', moved: 3 },
+  { file: 'odd046-multicity.json.gz', day: 1, why: 'an arrival night in Istanbul: six sights moved to Saturday said "today\'s other stops" of Saturday; and with only a taxi and a check-in, "today\'s other stops already fill the time" of a night with no stop', moved: 3, plain: 2 },
 ];
 function table(E) { const fails = [], seen = blank(); let rows = 0;
   for (const row of TABLE) { const f = path.join(CASES, row.file); if (!fs.existsSync(f)) { fails.push(`TABLE ${row.file}: the kept trip is missing`); continue; }
-    let r; try { r = plan(E, JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8'))); } catch (e) { fails.push(`TABLE ${row.file}: does not plan`); continue; }
+    let r; try { r = plan(E, Object.assign(JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8')), { keptFacts: true })); } catch (e) { fails.push(`TABLE ${row.file}: does not plan`); continue; }
     const name = 'TABLE ' + row.file.replace(/\.json\.gz$/, ''), i = row.day - 1, p = r.P[i], s0 = Object.assign(blank(), { trips: 1, days: r.P.length }), all = readTrip(E, name, r.b, r.P, s0).filter(x => x.startsWith(`${name} day ${row.day}`)); rows++;
     if (!p || !p.items) { fails.push(`${name} day ${row.day}: no plan`); continue; }
     const rs = reasons(E, r.b, r.P).filter(x => x.i === i), stops = p.items.filter(x => x.t === 'stop'), sights = new Map();
@@ -151,6 +165,7 @@ function table(E) { const fails = [], seen = blank(); let rows = 0;
       if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!w || !RE.over.test(w)) fails.push(`${name} day ${row.day}: ${s.name} is not said by how far the day would run past its end (${row.why}): "${w || 'no reason'}"`); }
     for (const id of row.needs || []) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id];
       if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!w || !RE.needs.test(w)) fails.push(`${name} day ${row.day}: ${s.name} is not said by what it needs (${row.why}): "${w || 'no reason'}"`); }
+    if (row.plain && (stops.length || rs.filter(x => !x.moved && (RE.only.test(x.text) || RE.fill.test(x.text)) && !/other stops/.test(x.text)).length < row.plain)) fails.push(`${name} day ${row.day}: fewer than ${row.plain} reasons that say the time left plainly on a day with no stop (${row.why})`);
     if (row.moved && rs.filter(x => x.moved && (RE.only.test(x.text) || RE.fill.test(x.text) || RE.needs.test(x.text))).length < row.moved) fails.push(`${name} day ${row.day}: fewer than ${row.moved} sentences of a moved sight with that day's numbers (${row.why})`);
     Object.keys(seen).forEach(k => { seen[k] += s0[k] || 0; }); }
   return { fails, seen, rows }; }
@@ -164,14 +179,14 @@ function trips(n) {
   const keep = t => t.b && Array.isArray(t.b.days) && (!ONLY.length || ONLY.some(o => t.name.includes(o))), saved = out.filter(keep).length;
   if (odd) for (const t of odd.slice(0, n)) out.push({ name: t.name, b: t.bucket || t });
   const list = out.filter(keep); return { list, saved, odd: list.length - saved, made: odd ? Math.min(n, odd.length) : 0 }; }
-const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.timed} with numbers (${s.only} "only ... is left", ${s.fill} "already fill", ${s.fits} "would still fit", ${s.needs} "needs about" (${s.needsVisit} with the sight's visit known), ${s.over} "would run ... past" (${s.overVisit} with the visit known)), ${s.moved} said of another day`;
+const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.timed} with numbers (${s.only} "only ... is left", ${s.fill} "already fill", ${s.fits} "would still fit", ${s.needs} "needs about" (${s.needsVisit} with the sight's visit known), ${s.over} "would run ... past" (${s.overVisit} with the visit known)), ${s.moved} said of another day; ${s.others} name the day's other stops, ${s.plain} say the time left plainly`;
 (async () => { let bad = 0; const t0 = Date.now();
   const E = engine(null), { list, saved, odd, made } = trips(N);
   if (!ONLY.length && N > 0 && !made) { bad++; log('NOT TESTED: the odd trips could not be made (tools/beta2/odd-trips.cjs)'); }
   const one = readAll(E, list);
   log(`1 DAYS ${list.length} trips (${saved} saved, ${odd} odd): ${said(one.seen)} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   if (one.fails.length) { bad += one.fails.length; log(`FAIL ${one.fails.length}:`); one.fails.slice(0, 20).forEach(f => log('       ' + f)); }
-  else if (!ONLY.length && (!one.seen.only || !one.seen.fill || !one.seen.needs || !one.seen.over || !one.seen.moved)) { bad++; log('NOT TESTED: some kind of reason was never read'); }
+  else if (!ONLY.length && (!one.seen.only || !one.seen.fill || !one.seen.needs || !one.seen.over || !one.seen.moved || !one.seen.others || !one.seen.plain)) { bad++; log('NOT TESTED: some kind of reason was never read'); }
   else log('ok   every reason with numbers is counted beside the day it names');
   const two = table(E);
   if (two.fails.length) { bad += two.fails.length; log(`FAIL 2 TABLE ${two.fails.length}:`); two.fails.slice(0, 20).forEach(f => log('       ' + f)); }
@@ -179,8 +194,8 @@ const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.t
   // 3: each planted copy read on the kept days, the saved trips and the first odd trips.
   const few = list.filter((t, k) => k < saved + Math.min(PN, odd));
   for (const [k, [name, file, swaps]] of PLANTS.entries()) { if (JUST.length && !JUST.includes(k + 1)) continue;
-    const c = copyWith(file, swaps); if (c.missing) { bad++; log(`NOT TESTED planted ${k + 1} (${name}): its text is not in ${file} once (update this check)`); continue; }
-    const P2 = engine(c.src), m = table(P2).fails; let n = m.length, first = m[0];
+    const c = file === HARNESS ? harnessWith(swaps) : copyWith(file, swaps); if (c.missing) { bad++; log(`NOT TESTED planted ${k + 1} (${name}): its text is not in ${file} once (update this check)`); continue; }
+    const P2 = c.harness ? harnessEngine(c.harness) : engine(c.src), m = table(P2).fails; let n = m.length, first = m[0];
     if (!n) { const r = readAll(P2, few).fails; n = r.length; first = r[0]; }
     if (n) log(`planted caught ${k + 1}: ${name}: ${n} failure(s) (${String(first).slice(0, 170)})`); else { bad++; log(`planted MISSED ${k + 1}: ${name}: the check found nothing`); } }
   copies.forEach(d => fs.rmSync(d, { recursive: true, force: true }));

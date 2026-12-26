@@ -9,14 +9,19 @@
 // traveler's own, alone, with the other days' places to eat held: that day must be the one on screen too.
 // Reads finished plans only: every day of every saved test trip, planned as the app's own picks; then each planned day
 // in turn with its stops (and the parts seen inside them) as the traveler's list.
-//   1 CASE      five days that showed a cause each (a day out in Rome, a town walk in Portsmouth, a walk in Mykonos
+//   1 CASE      eight days that showed a cause each (a day out in Rome, a day trip to Portsmouth, a walk in Mykonos
 //               with a stop inside it given up, a second try in Prague, a walk in Barcelona with a stop inside it given
 //               up: kept Dec 23, when with the last pass of R-62 the planted copy of a second try that asks for every
-//               pick again no longer showed on the Mykonos or the Prague day; here it plans the walk 10 min short)
+//               pick again no longer showed on the Mykonos or the Prague day; here it plans the walk 10 min short;
+//               a Jerusalem afternoon that gave up its best sight for a lesser one beside it, and a Kyoto arrival
+//               morning whose 9 am sights gave way one by one for the hour of the day: kept Dec 24, both shown by the
+//               gate on the second hours fix, each changed by another day being taken over; and the short Jerusalem
+//               afternoon before that day: kept Dec 24, when with hours written in words read for the days they name
+//               (R-14) the planted copy of a late stop given up whatever it is worth no longer showed on the first)
 //   2 EVERY DAY every saved trip: 0 differences. 300 odd trips: none but the ones listed below with their cause
 //               (the list is exact: a new one fails, and so does one that no longer differs, until it is taken off)
 //   3 ALONE     the day planned alone as the quick checks plan it: the same stops, lengths, meals and end
-//   4 PLANTED   the same on five copies of the engine, one rule put back as it was in each. The check must fail on
+//   4 PLANTED   the same on seven copies of the engine, one rule put back as it was in each. The check must fail on
 //               each (else it is blind).
 // Usage: node tools/beta2/takeover-check.cjs [--n 300] [--only trip,trip (to look at a few; the planted part still runs)]
 'use strict';
@@ -28,14 +33,46 @@ const log = s => console.log(s);
 // Odd trips (seed 1) that still differ, each with its cause. Open under R-21; none is on a saved trip.
 //   visit: the fit shortens the app's own picks less far than the traveler's (a visit 5 to 10 min longer or shorter)
 //   order: the same stops and lengths walked the other way round, or lunch at another point among them
-//   hole:  a sight the app left out of day A for a wait at its door (R-52) is planned on day B; with day B the
-//          traveler's, day A is picked without it from the start and takes one more stop
+//   hole:  a sight the app left out of day A, for a wait at its door (R-52) or for time, is planned on day B; with
+//          day B the traveler's, day A is picked without it from the start and takes one more stop or another one
 const KNOWN = {
-  'odd032-stay day 3': 'hole', 'odd196-stay day 3': 'hole',
-  'odd132-stay day 3': 'hole+order',
+  'odd196-stay day 3': 'hole',
+  'odd132-stay day 3': 'hole+order', 'odd114-multicity day 6': 'hole', 'odd082-multicity day 7': 'hole',
+  'odd174-multicity day 9': 'hole',
 };
+// (Dec 24, E136, the test trips plan each checked sight with its hours for the day's own date, as the app reads them:
+// odd082 day 6 no longer differs. Day 5, a Madrid evening on Monday Mar 29 2027 from 4:15 pm, no longer holds the Royal
+// Palace: by its own website it closes at 6:00 pm that day, 1 h 45 min after the day starts, too little for its 90 min
+// visit and the way there and on (the hours the trip kept were another date's), so day 5 is picked the same whichever
+// day is the traveler's. odd174 day 9 now differs by a hole
+// for time: day 6, a Madrid arrival afternoon on Jan 3 2028, picks the Prado and leaves it out (its hours were checked
+// more than a year before that date, so they are not confirmed and it is planned only 9:00 am-5:00 pm: it would arrive
+// 2 h 50 min too late), and day 9 plans it; with day 9 the traveler's, day 6 is picked without it from the start and
+// takes Plaza de Olavide as one more stop.)
+// (Dec 24, the one open-air rule: odd082 day 6 differs by a hole for time, and by where it eats. Day 5, the stay's
+// arrival evening, gives up the Royal Palace, which it would reach 50 min after it closes, and day 6 plans it; with day 6
+// the traveler's, day 5 is picked without it from the start and takes CaixaForum and Plaza de Olavide, a square now
+// never asked for its opening hours, as two more stops (CaixaForum leaves day 7). That day 5 ends at 9:24 pm with no
+// dinner, so the place the app's day 5 dines at is free on day 6: day 6 dines there and lunches where the app's day 6
+// dines. Read on the rule as widened to streets in their own language (Gran Via ends day 5 both ways); the narrower
+// rule had the hole alone.)
+// (Dec 24, five sights' official hours: odd082 day 7, a Madrid evening, now differs by a hole for time. CaixaForum, open
+// 10:00-20:00 by its own website (it was "hours not confirmed", planned only 9:00 am-5:00 pm), is planned on day 5's
+// evening, and the stay's other days take what is left. Day 6 gives up the Reina Sofía, which runs it 45 min past its
+// end, and day 7 plans it; with day 7 the traveler's, day 6 is picked without it from the start, and its free hour
+// before the Prado opens takes Torres de Colón.)
 // (Dec 23, E127: odd044 day 2 no longer differs once the traveler's hotel takes its ground height, which changes how
 // that stay's days are planned; why it now matches was not read further.)
+// (Dec 24, the gate on the second hours fix: odd032 day 4, a Jerusalem stay, and odd178 day 7, a Kyoto stay, newly
+// differed, and odd032 day 3 no longer did. Day 4 taken over sent the stay's Saturday afternoon to a lesser sight: two
+// sights didn't fit it, and the fit gave up whichever was reached late, the best one when the other came first in the
+// walk. Day 7 taken over gave the arrival morning one more 9 am sight to give up for the hour's wait (four were given up,
+// at most four are). Now a late stop gives up the stop worth least whose loss makes the day fit, and a sight gives way
+// only for a wait that is its own (R-52): both days plan the same, and both are kept as cases. odd114 day 6 now differs
+// by a hole for time: day 4, a Reykjavik afternoon, gives up a sight worth less than the church reached late, and day 6
+// plans that sight; with day 6 the traveler's, day 4 is picked without it, and the church, last in its walk and 2 h
+// 10 min late, is the only stop whose loss makes the day fit. The "hole" was described as for a wait only: odd132 day
+// 3 was already a hole for time, an aquarium left out of its day 1 for running 25 min past the day's end.)
 // (Dec 22, R-60, a ride is the same whichever place asks first: odd125 day 2, odd126 day 9 and odd148 day 2 no longer
 // differ. All three were the ride memo: it kept a ride by its two spots only, while the ride also reads the height of both ends (and
 // their notes), so a hotel with no height on a square's spot and the square got each other's ride, whichever asked
@@ -68,10 +105,17 @@ const PLANTS = [
   ['a stay\'s areas spread out around the picks again', [['55-areas.js', 'seeds.set(d.i, { lat: best.lat, lng: best.lng });', 'seeds.set(d.i, d.wishes.length ? { lat: d.wishes[0].lat, lng: d.wishes[0].lng } : { lat: best.lat, lng: best.lng });']], 'saved'],
   ['the day out weighed without the days that have picks', [['95-plan.js', 'E.pickDayTrip(stay.map(x => ({ i: x.i, free: x.free, wishes: [] })),', 'E.pickDayTrip(stay.map(x => ({ i: x.i, free: x.free, wishes: x.picked ? [1] : [] })),']], 'case'],
   // (two rules hold this one: a town with some of its sights still stops is not tried again, and its walk is not the area sum)
+  // (Dec 25: shown on the saved trips, Lübeck from Hamburg with nine of its sights as stops: 30 min for the walk between
+  // them as the app's picks, 60 as the traveler's own. Its case day, the Portsmouth day trip, no longer plans the walk:
+  // with the ride timed on its measured road route, 51 min where the guide's train said 85, the walk gave way for lunch
+  // and three lesser sights of the town filled its time, so the planted copy no longer showed there.)
   ['a town\'s walk shortened by the time of its sights', [['95-plan.js', 's.townCut ? Math.min(full, s.townWalk || full) : Math.min(full, Math.max(30,', 'Math.min(full, Math.max(30,'],
-    ['95-plan.js', '(s.townCut ? !s.walkOf.some(n => f.kept.some(k => k.name === n)) : s.walkOf.some(n => !f.kept.some(k => k.name === n)))', '(s.walkOf.some(n => !f.kept.some(k => k.name === n)))']], 'case'],
+    ['95-plan.js', '(s.townCut ? !s.walkOf.some(n => f.kept.some(k => k.name === n)) : s.walkOf.some(n => !f.kept.some(k => k.name === n)))', '(s.walkOf.some(n => !f.kept.some(k => k.name === n)))']], 'saved'],
   ['the second try asks for every pick again', [['95-plan.js', 'const back = from.filter(s => keptIds.has(String(s.id))).map(', 'const back = from.map(']], 'case'],
   ['the quick check lets the day eat where another day does', [['95-plan.js', 'if (only >= 0) days.forEach((d, i) => { if (i !== only) (d.heldEats || [])', 'if (false) days.forEach((d, i) => { if (i !== only) (d.heldEats || [])']], 'saved'],
+  // (Dec 24: two rules of the fit that let one day plan another way by what another day had taken)
+  ['a late stop given up whatever it is worth', [['70-day.js', ': (why === "late" && keep.length <= 12 && lateFix(', ': (false && keep.length <= 12 && lateFix(']], 'case'],
+  ['a sight gives way for a wait that is not its own', [['70-day.js', 'if (v >= best.v) best = { n: run.length, keep: next, cur: c1, v };', 'best = { n: run.length, keep: next, cur: c1, v };']], 'case'],
 ];
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
   try { return require('./engine.cjs'); } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
@@ -107,10 +151,14 @@ function run(E, trips, only) { const out = []; let days = 0;
       let A = null; try { A = plan(E, alone(b1, i, P1))[i]; } catch (e) {}
       if (!A || flow(A) !== flow(P1[i]) || A.end !== P1[i].end) out.push({ key, kind: 'alone', say: `${key}: planned alone for the quick checks it is another day than in the trip's plan: ${flow(P1[i])} (ends ${P1[i].end})  ->  ${A ? flow(A) + ' (ends ' + A.end + ')' : 'no plan'}` }); } }
   return { out, days }; }
-const CASE = [['odd202-multicity', 1, 'a long arrival day in Rome taken over: the stay\'s day out stays where it was'], ['odd156-stay', 5, 'Portsmouth with eight of its sights as stops: the walk between them keeps its hour'],
+const CASE = [['odd202-multicity', 1, 'a long arrival day in Rome taken over: the stay\'s day out stays where it was'], ['odd156-stay', 5, 'a day trip to Portsmouth with its sights as stops plans the same day'],
   ['odd081-cruise', 5, 'a short morning in Mykonos: the lanes get their time back for the church given up inside them'], ['odd135-hop', 2, 'Prague: the second try never swaps a stop for the one the walk passes'],
-  ['odd065-cruise', 3, 'a port day in Barcelona: the Gothic Quarter walk gets its hour back for the stop given up inside it']];
-const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')) }));
+  ['odd065-cruise', 3, 'a port day in Barcelona: the Gothic Quarter walk gets its hour back for the stop given up inside it'],
+  ['odd032-stay', 4, 'a Jerusalem afternoon two days before the day taken over keeps its best sight, whichever lesser one is still free beside it'],
+  ['odd032-stay', 3, 'a short Jerusalem afternoon the day before the day taken over keeps its must-see sight, whichever lesser one is still free beside it'],
+  ['odd178-multicity', 7, 'a Kyoto arrival morning two days before the day taken over keeps its 9 am sights after a temple open from 6 am']];
+// (each kept day planned with the facts it was kept with: tools/beta2/engine.cjs, keptFacts)
+const cases = () => CASE.map(([n]) => n).filter((n, k, a) => a.indexOf(n) === k).map(n => ({ name: n, bucket: Object.assign(JSON.parse(fs.readFileSync(path.join(CASES, n + '.json'), 'utf8')), { keptFacts: true }) }));
 const caseFails = E => run(E, cases(), CASE.map(([n, d]) => [n, d])).out.filter(x => x.kind !== 'alone').map(x => x.say);
 (async () => {
   const E = engine(null), saved = fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f.replace(/\.json$/, ''), bucket: JSON.parse(fs.readFileSync(path.join(CORPUS, f), 'utf8')) })).filter(t => !ONLY || ONLY.split(',').includes(t.name));

@@ -3472,5 +3472,143 @@
   "source_kind": "secondary",
   "kind": "museum",
   "checked": "2026-12-04"
+ },
+ {
+  "place": "Madrid",
+  "name": "CaixaForum Madrid",
+  "aliases": [
+   "CaixaForum Madrid",
+   "CaixaForum"
+  ],
+  "lat": 40.41116,
+  "lng": -3.69357,
+  "opening_hours": "Mo-Su,PH 10:00-20:00; Dec 24,Dec 31,Jan 05 10:00-18:00; Dec 25,Jan 01,Jan 06 off",
+  "last_entry": "30 min before closing",
+  "notes": "Official page: \"De lunes a domingo y festivos, de 10 a 20 h\"; closed 25 Dec, 1 Jan and 6 Jan; 24 Dec, 31 Dec and 5 Jan 10:00-18:00; tickets sold until 30 min before closing.",
+  "source_url": "https://caixaforum.org/es/madrid/info-centro",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "gallery",
+  "holidays_known": true
+ },
+ {
+  "place": "Madrid",
+  "name": "National Museum of Anthropology",
+  "aliases": [
+   "National Museum of Anthropology",
+   "Museo Nacional de Antropología"
+  ],
+  "lat": 40.40778,
+  "lng": -3.68902,
+  "opening_hours": "Tu-Sa 09:30-20:00; Su,PH 10:00-15:00; Mo off; PH Mo unknown; Jan 01,Jan 06,May 01,Dec 24,Dec 25,Dec 31 off; May 15,Nov 09 unknown",
+  "last_entry": "15 min before closing",
+  "notes": "Official page (Ministry of Culture), read from a copy of Oct 17 2026: Tue-Sat 9:30-20:00, Sundays and public holidays 10:00-15:00; closed every Monday, 1 and 6 Jan, 1 May, 24, 25 and 31 Dec and one local holiday it does not name (so both Madrid local holidays, 15 May and 9 Nov, are not confirmed); a holiday on a Monday is not said, so not confirmed. Ticket office closes 15 min before closing.",
+  "source_url": "https://www.cultura.gob.es/mnantropologia/visita/horario-tarifas.html",
+  "source_kind": "official",
+  "checked": "2026-10-17",
+  "kind": "museum",
+  "holidays_known": true
+ },
+ {
+  "place": "Venice",
+  "name": "Church of San Giorgio Maggiore",
+  "aliases": [
+   "Church of San Giorgio Maggiore",
+   "Basilica di San Giorgio Maggiore",
+   "San Giorgio Maggiore"
+  ],
+  "lat": 45.4293,
+  "lng": 12.3433,
+  "opening_hours": "Mo-Su 09:00-18:00",
+  "notes": "Official page of the abbey: \"La Basilica è aperta tutti i giorni dalle 09:00 alle 18:00\". Bell tower temporarily closed for maintenance, no reopening date. Public holidays not stated.",
+  "source_url": "https://www.abbaziasangiorgio.it/",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "church"
+ },
+ {
+  "place": "Corpus Christi",
+  "name": "Art Center of Corpus Christi",
+  "aliases": [
+   "Art Center of Corpus Christi"
+  ],
+  "lat": 27.79201,
+  "lng": -97.39255,
+  "opening_hours": "Tu,Th,Fr 10:00-19:00; We 10:00-20:00; Sa 10:00-16:00; Su 11:00-14:00; Mo off",
+  "notes": "Official site footer: Monday closed; Tuesday 10am-7pm; Wednesday 10am-8pm; Thursday 10am-7pm; Friday 10am-7pm; Saturday 10am-4pm; Sunday 11am-2pm. Public holidays not stated.",
+  "source_url": "https://www.artcentercc.org/",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "gallery"
+ },
+ {
+  "place": "Corpus Christi",
+  "name": "USS Lexington Museum on the Bay",
+  "aliases": [
+   "USS Lexington Museum on the Bay",
+   "USS Lexington Museum",
+   "USS Lexington"
+  ],
+  "lat": 27.81487,
+  "lng": -97.38871,
+  "opening_hours": "Mo-Su 09:00-17:00; Mar unknown; Jun 01-Sep 01 09:00-18:00; May 25-May 31,Sep 02-Sep 07 unknown; Nov Th[4] off; Dec 25 off",
+  "notes": "Official page (updated Nov 17 2026): normal hours 9am-5pm from Labor Day through Memorial Day; summer 9am-6pm from Memorial Day through Labor Day; spring break (Mar 7-14 in 2026) on summer hours, its 2027 dates not given, so March is not confirmed; the weeks Memorial Day and Labor Day can fall in are not confirmed. Open year-round seven days a week; closed on Christmas Day and Thanksgiving Day. No last entry given.",
+  "source_url": "https://usslexington.com/visit/hours-admission/",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "museum",
+  "holidays_known": true
+ },
+ {
+  "place": "Lisbon",
+  "name": "Santa Justa Lift",
+  "aliases": [
+   "Santa Justa Lift",
+   "Elevador de Santa Justa",
+   "Santa Justa Elevator"
+  ],
+  "lat": 38.71194,
+  "lng": -9.13917,
+  "opening_hours": "off",
+  "last_entry": "n/a",
+  "notes": "The operator, Carris, lists it as \"Encerrado temporariamente\" (temporarily closed), with no hours and no reopening date; closed since September 2025 (RFM news, Sep 2 2026). Read as closed until a reopening is announced; the check goes out of date after a year.",
+  "source_url": "https://www.carris.pt/descubra/frota/elevador/",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "other",
+  "holidays_known": true
+ },
+ {
+  "place": "Dubai",
+  "name": "The Dubai Fountain",
+  "aliases": [
+   "Dubai Fountain"
+  ],
+  "lat": 25.195186,
+  "lng": 55.275061,
+  "opening_hours": "Sa-Th 13:00-13:30,18:00-23:00; Fr 14:00-14:30,18:00-23:00",
+  "notes": "Show times on the official pages of The Dubai Mall and of Emaar, which runs the fountain: afternoon shows Saturday to Thursday at 1:00 pm and 1:30 pm, Friday at 2:00 pm and 2:30 pm; evening shows every day every 30 minutes from 6:00 pm to 11:00 pm. Read as the times a visit sees a show: a 30-minute visit inside them sees at least one. Ramadan times and holidays not stated.",
+  "source_url": "https://thedubaimall.com/en/entertain-detail/dubai-fountain",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "other",
+  "wikidata": "Q2384491"
+ },
+ {
+  "place": "Prague",
+  "name": "National Library of the Czech Republic",
+  "aliases": [
+   "Clementinum",
+   "Klementinum"
+  ],
+  "lat": 50.08667,
+  "lng": 14.41583,
+  "opening_hours": "Jan 01-Mar 26 10:00-18:00; Mar 27-Sep 30 09:00-20:00; Oct 01-Dec 31 09:00-19:00",
+  "notes": "The public visit is the guided tour of the Baroque Library Hall, the Meridian Hall and the Astronomical Tower in the Clementinum, run by Prague City Tourism. Its official page: January to March 26 every day 10:00-18:00; March 27 to September every day 09:00-20:00; October to December every day 09:00-19:00 (prague.eu lists the same three). Tours about 50 minutes, limited in capacity. Last tour, public holidays and the year the dates are for not stated.",
+  "source_url": "https://www.praguecitytourism.cz/en/our-services/the-towers-of-prague/visit-our-towers/the-clementinum-astronomical-tower-and-baroque-library-19514",
+  "source_kind": "official",
+  "checked": "2026-12-24",
+  "kind": "library",
+  "wikidata": "Q1967876"
  }
 ]

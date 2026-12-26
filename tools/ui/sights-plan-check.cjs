@@ -33,7 +33,9 @@ const PLANTS = [
   ['a sight seen inside another visit left unticked', '.map(x => x.id).concat(ep.folded || []))];', '.map(x => x.id))];', 'days', ['example']],
   ['ticks not written again once the trip changed', 'memo.unsynced = true; return syncSeeded(memo);', 'memo.unsynced = true; return memo;', 'days', ['g20-dubai', 'g19-venice', 'g03-lisbon']],
   ['cards weighed against the app\'s own choice, not the list with the sight added', 'const asOwn = appSeeded(d) && !d.ownList;', 'const asOwn = false;', 'cards', null],
-  ['the quick way lets the day eat where another day does', 'const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;', 'const own = null;', 'cards', null],
+  // (read on three saved Athens stays, whose days share the town's places to eat: on the sample trip its one witness, a
+  // card on day 2, went when measured walks reordered the days, Dec 24)
+  ['the quick way lets the day eat where another day does', 'const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;', 'const own = null;', 'days', ['athens-overfilled', 'athens-booked', 'athens-short']],
   ['a sight weighed here while off its other day is planned as the trip\'s own', 'const fits = trying(() => { const base0 = ask ?', 'const fits = (f => f())(() => { const base0 = ask ?', 'cards', null],
   ['a sight the planner keeps with its area on another day shown as one the day has no time for', 'if (kw) fitMemo.kept.set(id, kw); }', 'if (kw) fitMemo.kept.delete(id); }', 'cards', null],
   ['the box of a sight kept with its area on another day does not say so', 'if (kw && kw.inside) { keptOpen(d, s, kw, from); return false; }', 'if (kw && kw.inside && 0) { keptOpen(d, s, kw, from); return false; }', 'cards', null],
