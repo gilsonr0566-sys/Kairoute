@@ -26,11 +26,14 @@ A place no test trip plans in can't show the last two, so it isn't counted.
 1. Places where a guide has checked which sights go together and which ride to take.
 2. Ride times on the test trips confirmed by real timetables and street routes, and of those, the rides back to a ship,
    train or flight.
-3. Sights on the test trips whose opening hours are checked on their official website.
+3. Sights on the test trips whose opening hours are checked on their official website, and on a line of its own the
+   sights whose hours come only from a second-hand source (a tourist board, a travel guide) while their official page
+   couldn't be read or gives none. Until Dec 26 2026 the score counted those second-hand hours as checked on the
+   official website too (see the fifth reading).
 4. Test trips right on the first try: read from `docs/qa/first-try.json`, written by the weekly outside test
    (`{"run": "<run name>", "trips": [{"name": "a02-vienna", "right": true, "why": "..."}]}`; a trip is right when it
    needed no change and showed no S1 or S2 problem on any planned day). Until that file exists the line says "not
-   measured yet". It can't be filled while testing is paused.
+   measured yet".
 
 ## First reading, Dec 3 2026 about 6:25 PM Central (with a week earlier, same test trips)
 
@@ -152,7 +155,17 @@ has official hours (`tools/places/hours-checked.json`, 199 places):
 
 | What a traveler gets | Before | Now |
 |---|---|---|
-| Sights with opening hours checked on the official website | 121 of 173 | **122 of 173** |
+| Sights with opening hours checked on the official website | 88 of 173 | **89 of 173** |
+| Sights with hours from a second-hand source only, not yet from their official page | 33 of 173 | 33 of 173 |
+| Places fully checked | 3 of 35 | 3 of 35 |
+
+Correction, read on Dec 26: until today the score counted every checked entry as checked on the official website,
+those from a second-hand source too (a tourist board or a travel guide, kept where the official page couldn't be read
+on Nov 22 or gives no hours: the Eiffel Tower, the Prado, the Colosseum, St Mark's Basilica, Hagia Sophia and 28 more
+on the test trips). It said 121 of 173 for what was 88 on official websites, and Istanbul was counted fully
+checked with 4 of its 6 sights on second-hand hours. The score now counts the two apart and a place as fully checked
+only on official hours, as its definition says (3 places: Edinburgh, Ketchikan and CocoCay). The earlier readings above
+counted the same way and are left as they were read.
 
 It was left not confirmed on Dec 24 because only the winter table was found then. The plan ledger shows 5 days on 5
 trips: two no longer say its hours are not confirmed, one (a night arrival from 1:05 am to 2:17 am) says it is open only
