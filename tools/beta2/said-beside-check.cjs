@@ -20,6 +20,9 @@
 //             c "it adds ..., and Y is left before T": Y is the day's free time, to the minute;
 //             d "needs about X (the visit and the rides to it and on)": X is more than the time left it names, and never
 //               less than the sight's visit (the least the planner gives it: a walk with stops of its own, a town walk);
+//               the waiting it holds is said in it, "..., and N more waiting in the day)" never more than X less the
+//               visit, and "..., and waiting until it opens at T)" (for daylight, until T; until the hour it is planned
+//               from when its hours are not confirmed) only at an hour its hours that day open at (E162, Dec 26 2026);
 //             e "would run today's plan N past T": N is more than 0 and less than a day, and for a sight the app chose no more than its
 //               visit less the day's free time (a stop that fills the day's waits adds less than its own visit);
 //             f a traveler's own pick is never "would still fit" (it would be planned), and "didn't fit" is never said
@@ -37,8 +40,19 @@
 //               the visit. "can't be seen today, even as the day's first stop: it is reached N ..." is said only of a
 //               sight with hours that day that is not a stop of the day, N no less than that start makes it (Dec 26
 //               2026: on a day from 5:00 pm, a cemetery that closes at 5:30 pm "needs about 1 h 5 min (the visit and the
-//               rides to it and on), and today's other stops already fill the time until 7:30 pm"). Its hours are the
-//               day's facts as the planner reads them (tools/beta2/sight-facts.cjs, as the hours-said check reads them).
+//               rides to it and on), and today's other stops already fill the time until 7:30 pm"). Nor one that opens
+//               too late for the day wherever it goes: from the first hour it opens after the day's start (or the end
+//               of its fixed steps), its shortest visit and the day's own steps after its last stop (its fixed steps
+//               there, bags to collect, a car to return, and the rides between them and to the day's end) end more than
+//               5 min past the day's end, whatever the ride to it. "can't be seen today, even as the day's first stop:
+//               it opens at T (reopens at T after a break; is seen in daylight from sunrise at T; is planned from T, its
+//               hours not confirmed), and with it today's plan runs at least N past E" is said only of a sight with hours
+//               that day that is not a stop of the day, T an hour they open at after the day's start (the first of the
+//               day for "opens", a later one for "reopens"), N no less than that hour makes it (E162, Dec 26 2026: on a
+//               leaving day from 7:00 am with the airport to reach by 10:00 am, a palace planned from 9:00 am "needs
+//               about 3 h 10 min (the visit and the rides to it and on)", 1 h 53 min of them the wait for its door; 115
+//               of 421 such reasons on 342 test trips held 5 min or more of waiting). Its hours are the day's facts as
+//               the planner reads them (tools/beta2/sight-facts.cjs, as the hours-said check reads them).
 //   2 TABLE   kept trips (tools/beta2/said-beside-cases/), each the day where one part of it went wrong, planned as kept.
 //   3 PLANTED copies of the planner with one part of the rule taken out: the check must fail on each (else it is blind).
 // What it cannot see: how late a stop would be reached with the sight, and how little margin it would leave, are the
@@ -72,6 +86,11 @@ const PLANTS = [
   // (Dec 26 2026: a sight its hours keep out of the day wherever it goes, told as a matter of the day's other stops)
   ['a sight its hours keep out of the day said as a matter of time', DAY, [['const shutOut = (s, win, ctx) => { const sd', 'const shutOut = (s, win, ctx) => { return null; const sd']]],
   ['a first stop counted from the day\'s start, before its fixed steps (a flight in, a check-in)', DAY, [['const t = it && E.fin(it.at) ? it.at - (it.wait || 0) : null;', 'const t = win.start + ctx.tr.min(win.head[win.head.length - 1], s);']]],
+  // (Dec 26 2026, E162: a sight that opens too late for the day; the waiting a sight's time holds)
+  ['a sight that opens too late for the day said as a matter of time', DAY, [['if (!E.fin(o) || !(o > from) || !(by > (win.hard || win.strict ? 0 : 5))) return null;', 'return null;']]],
+  ['the hour it opens after a break said as the hour it first opens', DAY, [['(again ? "reopens at " + E.clock(o) : E.opensSaid(sd, o))', 'E.opensSaid(sd, o)']]],
+  ['the waiting a sight\'s time holds not said', DAY, [['const more = waitIn(c1) - waitIn(c0); if (!(more >= 5)) return "";', 'return "";']]],
+  ['the hour a sight is waited for said as the time it is reached', DAY, [['", and waiting until it opens at " + E.clock(it.at)', '", and waiting until it opens at " + E.clock(it.at - (it.wait || 0))']]],
   // (Dec 24, E136: the test harness, tools/beta2/engine.cjs, plans a kept day with the facts it was kept with)
   ['a kept day planned with its hours read again for its date, no longer the day it was kept for', HARNESS, [['if (b.keptFacts || ', 'if (']]],
 ];
@@ -92,9 +111,10 @@ function harnessEngine(f) { delete require.cache[f]; const was = process.env.ENG
 // The words, as the planner writes them (a moved sight's reason says "that day's").
 const DUR = '((?:\\d+ h)?\\s*(?:\\d+ min)?)', CLK = '(\\d{1,2}:\\d\\d [ap]m)', WHOSE = "(?:today's|that day's)";
 const RE = { only: new RegExp('(?:with ' + WHOSE + ' other stops )?only ' + DUR + ' is left before ' + CLK), fill: new RegExp('(?:' + WHOSE + ' other stops already fill the time until|no time is left before) ' + CLK),
-  fits: new RegExp('\\(it adds (?:about ' + DUR + '|no time) to the day, and ' + DUR + ' is left before ' + CLK + '\\)'), needs: new RegExp('needs about ' + DUR + ' \\(the visit and the rides to it and on\\)'),
+  fits: new RegExp('\\(it adds (?:about ' + DUR + '|no time) to the day, and ' + DUR + ' is left before ' + CLK + '\\)'), needs: new RegExp('needs about ' + DUR + ' \\(the visit and the rides to it and on(?:, and (?:' + DUR + ' more waiting in the day|waiting until it opens at ' + CLK + '|waiting for daylight, until ' + CLK + '|waiting until ' + CLK + ', the hour it is planned from, its opening hours not confirmed))?\\)'),
   over: new RegExp('would run ' + WHOSE + ' plan ' + DUR + ' past ' + CLK), late: new RegExp('^fits in ' + WHOSE + ' free time only '),
-  shut: new RegExp("can't be seen (?:today|that day), even as the day's first stop: it is reached " + DUR + ' (?:too late|after its last entry)') };
+  shut: new RegExp("can't be seen (?:today|that day), even as the day's first stop: it is reached " + DUR + ' (?:too late|after its last entry)'),
+  shutOpen: new RegExp("can't be seen (?:today|that day), even as the day's first stop: it (opens at|reopens at|is seen in daylight from sunrise at|is planned from) " + CLK + "(?: \\(its opening hours are not confirmed\\))?, and with it " + WHOSE + ' plan runs at least ' + DUR + ' past ' + CLK) };
 const clockOf = s => { const m = /^(\d{1,2}):(\d\d) ([ap]m)$/.exec(s); return m ? (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : NaN; };
 const minsOf = s => { const m = /^(?:(\d+) h)?\s*(?:(\d+) min)?$/.exec(String(s).trim()); return m && (m[1] || m[2]) ? (+m[1] || 0) * 60 + (+m[2] || 0) : NaN; };
 const down5 = m => Math.floor(m / 5) * 5;
@@ -134,8 +154,17 @@ function keptOut(E, b, P, r, visit) {
   const dead = Math.max(...oh.spans.map(([, e]) => Math.min(oh.last != null && oh.last <= e ? oh.last : Infinity, e - need)));
   const fixed = (q.head || []).length - 1; let from = q.start;
   if (fixed > 0 && !q.lateStart) { let k = 0; for (const x of q.items) if (x.t === 'fixed' && ++k === fixed) { if (E.fin(x.at)) from = Math.max(from, x.at + (x.min || 0)); break; } }
-  return { dead, from, out: from > dead };
+  // (E162: the first hour it opens after that start with time for the visit, and how far past the day's end the visit
+  // from then and the day's own steps after its last stop run, rides to it and on not counted)
+  const open = oh.spans.map(([a, e]) => [Math.max(from, a), Math.min(oh.last != null && oh.last <= e ? oh.last : Infinity, e - need)]).filter(([a, e]) => a <= e).map(([a]) => a);
+  const o = open.length ? Math.min(...open) : null, by = o != null && E.fin(q.endBy) ? o + v + stepsAfter(q) - q.endBy : null, opensLate = o != null && o > from && by > 5;
+  return { dead, from, out: from > dead || opensLate, opensLate, o, by, spans: oh.spans };
 }
+// The day's own steps after its last stop: its fixed steps there (bags to collect, a car to return) and the rides
+// between them and to the day's end, as the day shows them (the ride from the last stop to the first of them not counted).
+function stepsAfter(q) { const its = q.items || [], end = its.findIndex(x => x.t === 'end'), f0 = its.findIndex((x, k) => x.t === 'fixed' && !x.head && (end < 0 || k < end) && !its.slice(k + 1, end < 0 ? its.length : end).some(y => y.t === 'stop' || y.t === 'meal'));
+  return f0 < 0 ? 0 : its.slice(f0, end < 0 ? its.length : end).reduce((a, x) => a + (x.t === 'fixed' || x.t === 'ride' ? x.min || 0 : 0), 0); }
+const atLeast = m => m < 5 ? Math.max(1, Math.floor(m)) : Math.floor(m / 5) * 5;
 // The rule on one trip's plans: [failures], and what was read.
 function readTrip(E, name, b, P, seen) { const fails = [], visit = visitsOf(E, b), at = (r, s) => `${name} day ${r.i + 1}${r.moved ? ' (of day ' + (r.ref + 1) + ')' : ''}: ${s}: "${r.text.slice(0, 190)}"`;
   for (const r of reasons(E, b, P)) { const q = P[r.ref], endIt = q && q.items && q.items.find(x => x.t === 'end'), w = r.text; let m; seen.reasons++;
@@ -144,8 +173,17 @@ function readTrip(E, name, b, P, seen) { const fails = [], visit = visitsOf(E, b
       if (/didn't fit/.test(r.whole) && /^would still fit/.test(w)) fails.push(at(r, '"didn\'t fit" with "would still fit"')); }
     if (r.pick && /^would still fit/.test(w)) fails.push(at(r, 'a traveler\'s own pick said to fit, and left out'));
     // j: never a matter of time of a sight its hours keep out of the day; its hours, as they are, of one they do
-    { const ko = keptOut(E, b, P, r, visit), timed = RE.only.test(w) || RE.fill.test(w) || RE.fits.test(w) || RE.needs.test(w) || RE.over.test(w) || RE.late.test(w);
-      if (ko && !ko.noHours && timed) { seen.timeHours++; if (ko.out) fails.push(at(r, `said as a matter of time, but its hours keep it out of the day wherever it goes: reached at ${E.clock(ko.from)}, it is past ${E.clock(ko.dead)}, the last moment they allow its visit`)); }
+    const ko = keptOut(E, b, P, r, visit);
+    { const timed = RE.only.test(w) || RE.fill.test(w) || RE.fits.test(w) || RE.needs.test(w) || RE.over.test(w) || RE.late.test(w);
+      if (ko && !ko.noHours && timed) { seen.timeHours++; if (ko.out) fails.push(at(r, ko.from > ko.dead ? `said as a matter of time, but its hours keep it out of the day wherever it goes: reached at ${E.clock(ko.from)}, it is past ${E.clock(ko.dead)}, the last moment they allow its visit`
+        : `said as a matter of time, but it opens too late for the day wherever it goes: from ${E.clock(ko.o)}, its shortest visit and the day's own steps after its last stop run ${Math.round(ko.by)} min past ${E.clock(q.endBy)}`)); }
+      if ((m = RE.shutOpen.exec(w))) { seen.shut++; seen.shutOpen++; const t = clockOf(m[2]), n = minsOf(m[3]), first = ko && ko.spans ? Math.min(...ko.spans.map(([a]) => a)) : null;
+        if (q && q.items && q.items.some(x => x.t === 'stop' && String(x.id) === String(r.id))) fails.push(at(r, 'said it can\'t be seen that day, and the day plans it'));
+        if (ko && ko.noHours) fails.push(at(r, 'said it can\'t be seen for its hours, of a sight with no hours that day'));
+        else if (ko) { if (!ko.spans.some(([a]) => a === t)) fails.push(at(r, `said it ${m[1]} ${m[2]}, not an hour its hours open at that day`));
+          else if (!(t > ko.from)) fails.push(at(r, `said it ${m[1]} ${m[2]}, not after the day's start at ${E.clock(ko.from)}`));
+          else if ((m[1] === 'reopens at') !== (t > first)) fails.push(at(r, `said it ${m[1]} ${m[2]}, and ${E.clock(first)} is the first hour it opens that day`));
+          if (!(n > 0 && n < 1440)) fails.push(at(r, `runs ${n} min past`)); else if (ko.by > 0 && ko.o === t && n < atLeast(ko.by)) fails.push(at(r, `runs at least ${n} min past, less than the ${Math.round(ko.by)} min its opening at ${m[2]} makes it`)); } }
       if ((m = RE.shut.exec(w))) { seen.shut++; const n = minsOf(m[1]);
         if (q && q.items && q.items.some(x => x.t === 'stop' && String(x.id) === String(r.id))) fails.push(at(r, 'said it can\'t be seen that day, and the day plans it'));
         if (ko && ko.noHours) fails.push(at(r, 'said it can\'t be seen for its hours, of a sight with no hours that day'));
@@ -161,15 +199,17 @@ function readTrip(E, name, b, P, seen) { const fails = [], visit = visitsOf(E, b
       if (!(down5(l) <= 0 || Math.round(l) <= 0)) fails.push(at(r, `the time is not filled: the day ends ${E.clock(end)}, ${Math.round(l)} min before ${m[1]}`)); }
     if ((m = RE.fits.exec(w))) { seen.fits++; const y = minsOf(m[2]), l = freeBefore(clockOf(m[3]), end);
       if (y !== Math.round(l)) fails.push(at(r, `the time left is not the day's: the day ends ${E.clock(end)}, ${Math.round(l)} min before ${m[3]}`)); }
-    if ((m = RE.needs.exec(w))) { seen.needs++; const x = minsOf(m[1]), v = r.id != null ? visit.least(r.id, b.days[r.ref]) : null;
+    if ((m = RE.needs.exec(w))) { seen.needs++; const x = minsOf(m[1]), v = r.id != null ? visit.least(r.id, b.days[r.ref]) : null, wait = m[2] ? minsOf(m[2]) : null, until = m[3] || m[4] || m[5] || null;
       if (left != null && !(x > left)) fails.push(at(r, `needs ${x} min, no more than the ${left} min it says is left`));
-      if (v != null) { seen.needsVisit++; if (x < v) fails.push(at(r, `needs ${x} min, less than its own ${v} min visit`)); } }
+      if (v != null) { seen.needsVisit++; if (x < v) fails.push(at(r, `needs ${x} min, less than its own ${v} min visit`)); }
+      if (wait != null) { seen.waitMore++; if (!(wait >= 5) || (v != null && x + 5 < v + wait)) fails.push(at(r, `needs ${x} min with ${wait} min more waiting, less than its ${v} min visit and that waiting`)); }
+      if (until) { seen.waitUntil++; if (ko && ko.noHours) fails.push(at(r, `said to wait until ${until}, of a sight with no hours that day`)); else if (ko && !ko.spans.some(([a]) => a === clockOf(until))) fails.push(at(r, `said to wait until ${until}, not an hour its hours open at that day`)); } }
     if ((m = RE.over.exec(w))) { seen.over++; const n = minsOf(m[1]), l = freeBefore(clockOf(m[2]), end), v = r.id != null ? visit.most(r.id, b.days[r.ref], r.pick) : null;
       if (!(n > 0 && n < 1440)) fails.push(at(r, `runs ${n} min past`));
       else if (v != null) { seen.overVisit++; if (n > v - l + 5) fails.push(at(r, `runs ${n} min past, more than its ${v} min visit less the ${Math.round(l)} min left`)); } } }
   return fails; }
 const plan = (E, bucket) => { const b = E.applyPlaces(JSON.parse(JSON.stringify(bucket)), places); return { b, P: E.planTrip(b) }; };
-const blank = () => ({ trips: 0, days: 0, reasons: 0, timed: 0, only: 0, fill: 0, fits: 0, needs: 0, needsVisit: 0, over: 0, overVisit: 0, moved: 0, others: 0, plain: 0, timeHours: 0, shut: 0 });
+const blank = () => ({ trips: 0, days: 0, reasons: 0, timed: 0, only: 0, fill: 0, fits: 0, needs: 0, needsVisit: 0, over: 0, overVisit: 0, moved: 0, others: 0, plain: 0, timeHours: 0, shut: 0, shutOpen: 0, waitMore: 0, waitUntil: 0 });
 function readAll(E, list) { const fails = [], seen = blank();
   for (const t of list) { let r; try { r = plan(E, t.b); } catch (e) { fails.push(`${t.name}: does not plan (${String(e && e.message || e).slice(0, 80)})`); continue; }
     seen.trips++; seen.days += r.P.length; fails.push(...readTrip(E, t.name, r.b, r.P, seen)); }
@@ -183,6 +223,10 @@ function readAll(E, list) { const fails = [], seen = blank();
 //   moved:   the day's sentences of sights moved to another day are read, and there are some
 //   shut:    the sights (by id) are said by the hours that keep them out of the day, "can't be seen today, even as the
 //            day's first stop" (j), never as a matter of time
+//   opens:   the sights (by id) are said by the hour they open, too late for the day: "can't be seen today, even as the
+//            day's first stop: it opens at T ..." (j, E162), T as given ("reopens at" for an hour after a break)
+//   waits:   the sights (by id) are said to need the time with the waiting it holds: "..., and waiting until it opens at T)"
+//            with T as given, or "..., and N more waiting in the day)" (d, E162)
 const TABLE = [
   { file: 'odd001-cruise.json.gz', day: 6, why: 'a port day in Naples: "already fill the time until 12:30 pm" of a day done at 12:12 pm (the numbers of a draft)', numbers: 2 },
   { file: 'odd186-multicity.json.gz', day: 9, why: 'a day in Madrid: the cathedral fits with the park first, at sunrise, and the try back\'s three orders miss it', stop: 'Almudena Cathedral' },
@@ -192,6 +236,11 @@ const TABLE = [
   { file: 'odd046-multicity.json.gz', day: 1, why: 'an arrival night in Istanbul: six sights moved to Saturday said "today\'s other stops" of Saturday; and with only a taxi and a check-in, "today\'s other stops already fill the time" of a night with no stop', moved: 3, plain: 2 },
   { file: 'odd130-multicity.json.gz', day: 2, why: 'a Saturday evening in Paris from 5:00 pm: a cemetery that closes at 5:30 pm, the Louvre, the Musée d\'Orsay and the Panthéon, all closing by 6:00 pm, were said to need more time than the day\'s other stops leave', shut: ['src-q311', 'src-q19675', 'src-q23402', 'src-q188856'] },
   { file: 'odd209-cruise.json.gz', day: 1, why: 'an arrival afternoon in Madrid: the Royal Palace, last entry 5:00 pm, reached after the taxi from the airport and the check-in (first counted from the landing at 4:15 pm, 5 min too late, not 1 h 15 min)', shut: ['palacio'] },
+  // (Dec 26 2026, E162: the waiting a sight's time holds)
+  { file: 'odd073-cruise.json.gz', day: 7, why: 'a leaving day in Madrid from 9:00 am with the airport by 12:30 pm: the Prado and the Royal Palace, both opening at 10:00 am, were said to need about 2 h 20 min and 1 h 50 min (the visit and the rides to it and on), the wait for their doors in them', opens: { prado: 'opens at 10:00 am', palacio: 'opens at 10:00 am' } },
+  { file: 'odd065-cruise.json.gz', day: 6, why: 'a leaving day in Paris from 8:00 am: the Panthéon, opening at 10:00 am, was said to need about 2 h (the visit and the rides to it and on), 1 h 12 min of it more waiting', waits: { 'src-q188856': '10:00 am' } },
+  { file: 'odd174-multicity.json.gz', day: 5, why: 'a leaving day in Hamburg: ordered with a 10-minute bridge in it, the day starts at a church planned from 9:00 am, its hours not confirmed, and waits 1 h 53 min there, and the bridge was said to need about 2 h 5 min (the visit and the rides to it and on)', waits: { 'src-q1868756': 'more' } },
+  { file: 'odd177-cruise.json.gz', day: 1, why: 'an arrival afternoon in Chania to 4:27 pm: a church open again only from 5:00 pm was said to need about 1 h 5 min (the visit and the rides to it and on)', opens: { nikolaos: 'reopens at 5:00 pm' } },
 ];
 function table(E) { const fails = [], seen = blank(); let rows = 0;
   for (const row of TABLE) { const f = path.join(CASES, row.file); if (!fs.existsSync(f)) { fails.push(`TABLE ${row.file}: the kept trip is missing`); continue; }
@@ -209,6 +258,10 @@ function table(E) { const fails = [], seen = blank(); let rows = 0;
       if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!w || !RE.needs.test(w)) fails.push(`${name} day ${row.day}: ${s.name} is not said by what it needs (${row.why}): "${w || 'no reason'}"`); }
     for (const id of row.shut || []) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id];
       if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!w || !RE.shut.test(w)) fails.push(`${name} day ${row.day}: ${s.name} is not said by the hours that keep it out of the day (${row.why}): "${w || 'no reason'}"`); }
+    for (const [id, said] of Object.entries(row.opens || {})) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id], m = w && RE.shutOpen.exec(w);
+      if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!m || m[1] + ' ' + m[2] !== said) fails.push(`${name} day ${row.day}: ${s.name} is not said by the hour it opens, "${said}", too late for the day (${row.why}): "${w || 'no reason'}"`); }
+    for (const [id, said] of Object.entries(row.waits || {})) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id], m = w && RE.needs.exec(w);
+      if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!m || (said === 'more' ? !m[2] : m[3] !== said)) fails.push(`${name} day ${row.day}: ${s.name} is not said by what it needs with the waiting it holds (${said === 'more' ? 'more waiting in the day' : 'until it opens at ' + said}; ${row.why}): "${w || 'no reason'}"`); }
     if (row.plain && (stops.length || rs.filter(x => !x.moved && (RE.only.test(x.text) || RE.fill.test(x.text)) && !/other stops/.test(x.text)).length < row.plain)) fails.push(`${name} day ${row.day}: fewer than ${row.plain} reasons that say the time left plainly on a day with no stop (${row.why})`);
     if (row.moved && rs.filter(x => x.moved && (RE.only.test(x.text) || RE.fill.test(x.text) || RE.needs.test(x.text))).length < row.moved) fails.push(`${name} day ${row.day}: fewer than ${row.moved} sentences of a moved sight with that day's numbers (${row.why})`);
     Object.keys(seen).forEach(k => { seen[k] += s0[k] || 0; }); }
@@ -223,14 +276,14 @@ function trips(n) {
   const keep = t => t.b && Array.isArray(t.b.days) && (!ONLY.length || ONLY.some(o => t.name.includes(o))), saved = out.filter(keep).length;
   if (odd) for (const t of odd.slice(0, n)) out.push({ name: t.name, b: t.bucket || t });
   const list = out.filter(keep); return { list, saved, odd: list.length - saved, made: odd ? Math.min(n, odd.length) : 0 }; }
-const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.timed} with numbers (${s.only} "only ... is left", ${s.fill} "already fill", ${s.fits} "would still fit", ${s.needs} "needs about" (${s.needsVisit} with the sight's visit known), ${s.over} "would run ... past" (${s.overVisit} with the visit known)), ${s.moved} said of another day; ${s.others} name the day's other stops, ${s.plain} say the time left plainly; ${s.timeHours} said for time of a sight with hours that day, ${s.shut} "can't be seen ..., even as the day's first stop"`;
+const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.timed} with numbers (${s.only} "only ... is left", ${s.fill} "already fill", ${s.fits} "would still fit", ${s.needs} "needs about" (${s.needsVisit} with the sight's visit known), ${s.over} "would run ... past" (${s.overVisit} with the visit known)), ${s.moved} said of another day; ${s.others} name the day's other stops, ${s.plain} say the time left plainly; ${s.timeHours} said for time of a sight with hours that day, ${s.shut} "can't be seen ..., even as the day's first stop" (${s.shutOpen} for the hour it opens); ${s.waitMore} "more waiting in the day", ${s.waitUntil} "waiting until" an hour`;
 (async () => { let bad = 0; const t0 = Date.now();
   const E = engine(null), { list, saved, odd, made } = trips(N);
   if (!ONLY.length && N > 0 && !made) { bad++; log('NOT TESTED: the odd trips could not be made (tools/beta2/odd-trips.cjs)'); }
   const one = readAll(E, list);
   log(`1 DAYS ${list.length} trips (${saved} saved, ${odd} odd): ${said(one.seen)} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   if (one.fails.length) { bad += one.fails.length; log(`FAIL ${one.fails.length}:`); one.fails.slice(0, 20).forEach(f => log('       ' + f)); }
-  else if (!ONLY.length && (!one.seen.only || !one.seen.fill || !one.seen.needs || !one.seen.over || !one.seen.moved || !one.seen.others || !one.seen.plain || !one.seen.timeHours || !one.seen.shut)) { bad++; log('NOT TESTED: some kind of reason was never read'); }
+  else if (!ONLY.length && (!one.seen.only || !one.seen.fill || !one.seen.needs || !one.seen.over || !one.seen.moved || !one.seen.others || !one.seen.plain || !one.seen.timeHours || !one.seen.shut || !one.seen.shutOpen || !one.seen.waitMore || !one.seen.waitUntil)) { bad++; log('NOT TESTED: some kind of reason was never read'); }
   else log('ok   every reason with numbers is counted beside the day it names');
   const two = table(E);
   if (two.fails.length) { bad += two.fails.length; log(`FAIL 2 TABLE ${two.fails.length}:`); two.fails.slice(0, 20).forEach(f => log('       ' + f)); }
