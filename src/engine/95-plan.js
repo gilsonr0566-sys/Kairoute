@@ -998,12 +998,16 @@
     // R-56: once every day is planned, a must-see of a stay that no day planned goes to a day of the stay the app planned
     // on its own (nothing picked there, not a short day, not its day out, no stop given up: what a day says of a stop it
     // gave up was worked out with the day as it was) that holds it as planned: every stop kept, no visit shorter, no lunch
-    // packed, quicker, later or none, nothing late or over, and the free time it kept, up to a quarter of the day (as the
-    // last full day reaches for them: autoPicks). The day with the most time to spare first.
+    // packed, quicker, later or none, nothing late or over, and the free time it kept, up to an eighth of the day (about an
+    // hour of a full day: half the quarter the last full day keeps when it reaches for them, autoPicks, since a must-see
+    // no day plans is worth more than the day's last free hour). The day with the most time to spare first.
     // A must-see the traveler picked for a day stays theirs. (Dec 25, odd trips: with only the last full day reaching for
     // them, 121 must-sees on 71 stays were planned on no day while a day of the stay ended hours early: a leaving day with
     // ten hours before its flight planned none of the four it suggested, and an arrival afternoon kept five hours free
-    // with a gallery planned on no day.)
+    // with a gallery planned on no day. Dec 25 evening: a three-day stay in a capital gave its one full day to a town an
+    // hour away, and its leaving day kept 2 h 45 min free while a cathedral and a palace a few minutes from its stops
+    // were planned on no day: the look kept a quarter of the day free, and gave a day a must-see only while it still ate
+    // where it did.)
     const lunchBudget = j => { const w = done[j].win, mp = E.mealInput(pinned[j]), lunch = lunchWanted(w) && !(mp && mp.Lunch && mp.Lunch.skip);
       return (w.endBy - (w.sightFrom || w.start) - (lunch ? E.MEALS[0].len : 0)) * 0.75; };
     const freeLeft = r => r.win.endBy - r.fit.r.end;
@@ -1019,9 +1023,9 @@
         // (only where the app may pick it on its own, as autoPicks: never a sight passed on the way, and on a day with a
         // time to be back never one across water, by boat or still waiting for the map's answer: E112)
         if (s.quick) continue;
-        // (and only on a day it could join by its free time alone: the visit leaves a quarter of the day free there, so a day
-        // whose time can't hold it is never planned again for nothing)
-        const tryDays = idx.filter(j => appDay(j) && done[j].canAdd(s.id) && done[j].spare >= (s.minutes || 30) + 30 && done[j].spare - (s.minutes || 30) >= lunchBudget(j) / 3
+        // (and only on a day it could join by its free time alone: the visit leaves an eighth of the day free there, so a
+        // day whose time can't hold it is never planned again for nothing)
+        const tryDays = idx.filter(j => appDay(j) && done[j].canAdd(s.id) && done[j].spare >= (s.minutes || 30) + 30 && done[j].spare - (s.minutes || 30) >= lunchBudget(j) / 6
           && ledger.sightFree(s.id, j) && !(done[j].win.hard && wetOrUnknown(s)))
           .sort((a, b) => done[b].spare - done[a].spare || a - b).slice(0, 3);
         for (const j of tryDays) { const was = done[j];
@@ -1035,8 +1039,16 @@
           const now = planDay(j, Object.assign({}, was, { add: [s.id], extra: null }));
           const sameEats = !!(now && now.eatIds) && now.eatIds.length === was.eatIds.length && now.eatIds.every(e => was.eatIds.includes(e));
           const ok = !!(now && now.kept && now.fit) && now.kept.some(k => String(k.id) === String(s.id)) && was.kept.every(k => now.kept.some(x => String(x.id) === String(k.id)))
-            && !tighter(now.fit, was.fit) && freeLeft(now) >= Math.min(freeLeft(was), lunchBudget(j) / 3);
-          const keep = ok && sameEats;
+            && !tighter(now.fit, was.fit) && freeLeft(now) >= Math.min(freeLeft(was), lunchBudget(j) / 6);
+          // (A day whose places to eat change keeps them only when no day after it eats there and no day after it could
+          // have taken a place it gave up: no later day in the same place, and none whose place lists one of the same name.
+          // Planned as in date order with the sight its own pick, every day after it then plans as it does. Only "no day
+          // after it eats there" is not enough: taken over, the day eats at the new place, and the place it gave up is free
+          // for a later day of the stay planned after it.)
+          const listsEat = (k, e) => (((guides[days[k].city] || {}).restaurants) || []).some(r => E.eatKey(r.name) === e);
+          const movedFree = !!(now && now.eatIds) && !now.eatIds.some(e => after.some(k => done[k].eatIds.includes(e)))
+            && done.every((r, k) => k <= j || !r || (days[k].city !== days[j].city && !was.eatIds.some(e => listsEat(k, e))));
+          const keep = ok && (sameEats || movedFree);
           if (!keep && now && now.sightIds) { now.sightIds.forEach(id => ledger.release(id, j)); now.eatIds.forEach(k => ledger.releaseEat(k, j)); }
           after.forEach(k => done[k].eatIds.forEach(e => ledger.claimEat(e, k)));
           if (keep) { done[j] = now; out[j] = now.plan; break; }

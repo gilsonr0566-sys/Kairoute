@@ -30,23 +30,29 @@
 //            Museum on no day.)
 //   5 LAST   (Dec 25, E145) the stay's last full day (the last of its days with at least 0.6 of the stay's longest own
 //            time, not a day out), when the app plans it on its own (no picks, not locked or cleared):
-//      5a STRAND  never ends with free time after its last stop of a quarter of its own time (less lunch) and more, beside a
-//            must-see it suggests, could see that day and has room for (its visit and an hour more for the ride there and
-//            back), while that sight is planned on no day of the stay nor picked for one (read on every stay: a sight a day
-//            the traveler made their own leaves out is the app's to plan on its own days, R-21: a pick moves only itself);
+//      5a STRAND  never ends with free time after its last stop of an eighth of its own time (less lunch) and more, beside a
+//            must-see it suggests, could see that day and has room for (its visit and the way there and back, walked from
+//            the day's nearest stop at an easy pace, or an hour for a ride when that is longer), while that sight is planned
+//            on no day of the stay nor picked for one (read on every stay: a sight a day the traveler made their own leaves
+//            out is the app's to plan on its own days, R-21: a pick moves only itself). A day holding a pick moved there
+//            off another day of the stay is read as before Dec 25 evening, a quarter of its time and an hour for the ride
+//            (part 7 reads its picks). (Dec 25 evening, E148: a Vienna leaving day reached the station at 2:15 pm with 2 h
+//            45 min free while the Hofburg, minutes from its stops, was planned on no day: read with a quarter of the day
+//            and a flat hour for the ride, it passed.)
 //      5b SQUEEZE planned against the same trip planned by the engine with the reach beyond a day's part of town off (a
 //            copy with the last full day's rule off): where the two differ, the day as planned is no tighter: its visits
 //            no shorter in all, no lunch missing, to bring, shorter, or later past 2 pm than there, no more stops given
-//            up, and at least the free time after its last stop that day keeps, or a quarter of its own time (less lunch)
-//            when that is less. (On 300 odd trips, 50 must-sees were planned on no day while a day of the stay said they
+//            up, and at least the free time after its last stop that day keeps, or an eighth of its own time (less lunch)
+//            when that is less (the stay's last look may take a day down to that for a must-see no day plans, Dec 25
+//            evening). (On 300 odd trips, 50 must-sees were planned on no day while a day of the stay said they
 //            fit: a palace at the edge of town started the last day, and the old centre 4 to 6 km off, its cathedral and
 //            great museums with it, was never planned. Reaching for them, a day in port packed its lunch into an ancient
 //            city to add a basilica, and a leaving day walked 51 min to a museum and was out until it had to leave.)
 //   6 LOOK   (Dec 25, E145, the stay's last look) every day of the stay with at least 0.6 of the stay's longest own
 //            time, not a day out, that the app plans on its own (no picks, not locked or cleared) and that gave up no stop:
-//      6a STRAND  read as 5a on each of them but the last full day (5a reads that one): never a quarter of its own time
+//      6a STRAND  read as 5a on each of them but the last full day (5a reads that one): never an eighth of its own time
 //            (less lunch) and more free after its last stop beside a must-see it suggests, could see that day and has
-//            room for, while that sight is planned on no day of the stay nor picked for one. On a day with a time to be
+//            room for (as 5a), while that sight is planned on no day of the stay nor picked for one. On a day with a time to be
 //            back, a sight across water, reached by boat or still waiting for the map's answer is not the app's to add
 //            (E112) and is not read.
 //      6b SQUEEZE planned against the same trip planned by the engine with the stay's last look off (a copy): where a
@@ -54,7 +60,8 @@
 //            day's sights are read by 2 and 3 whatever adds them), it keeps every stop it had there,
 //            the stops it adds are must-sees of the place planned on no day of the stay there and picked for none (on a
 //            day with a time to be back none across water, by boat or waiting for the map), it is no tighter (read as 5b,
-//            the free time kept as there or a quarter of its own time when that is less), every stop it gave up there is
+//            the free time kept as there or an eighth of its own time, less lunch, when that is less: about an hour of a full
+//            day, Dec 25 evening, as the look keeps for a must-see no day plans), every stop it gave up there is
 //            still given up in so many words (or planned), and it says its leave-by, its opening hours not confirmed, its
 //            late start and its free time after the last stop once each. (On 300 odd trips, with only the last full day
 //            reaching beyond its part of town, 121 must-sees on 71 stays were planned on no day while a day of the stay
@@ -87,8 +94,8 @@ for (const f of fs.readdirSync(PD).filter(f => f.endsWith('.json'))) { const p =
 const NO_REACH = 'const wide = !!ctx.last && !ctx.single && !ctx.short && !atDoor,';
 // (the stay's last look: 6b plans every trip once more with it off; the planted copies below change what it takes)
 const NO_LOOK = 'if (only < 0) for (const [key, idx] of [...byCity].sort((a, b) => String(a[0]).localeCompare(String(b[0])))) { if (idx.length < 2) continue;';
-const LOOK_OK = 'const ok = !!(now && now.kept && now.fit) && now.kept.some(k => String(k.id) === String(s.id)) && was.kept.every(k => now.kept.some(x => String(x.id) === String(k.id)))\n            && !tighter(now.fit, was.fit) && freeLeft(now) >= Math.min(freeLeft(was), lunchBudget(j) / 3);';
-const LOOK_ROOM = '&& done[j].spare - (s.minutes || 30) >= lunchBudget(j) / 3';
+const LOOK_OK = 'const ok = !!(now && now.kept && now.fit) && now.kept.some(k => String(k.id) === String(s.id)) && was.kept.every(k => now.kept.some(x => String(x.id) === String(k.id)))\n            && !tighter(now.fit, was.fit) && freeLeft(now) >= Math.min(freeLeft(was), lunchBudget(j) / 6);';
+const LOOK_ROOM = '&& done[j].spare - (s.minutes || 30) >= lunchBudget(j) / 6';
 // [name, file in src/engine, [[the rule's own text, what it becomes]], the rule it is inside ('reach' or 'look': its copy
 // with that rule off, made from the engine as it is, is the planted engine with it off too, so 5b or 6b reads it against
 // that copy; any other plant changes the plans of both, so 5b and 6b are not read on it: each plant is caught by the
@@ -114,6 +121,10 @@ const PLANTS = [
   ["the last look keeps what a day said of itself before (its leave-by and its hours said twice)", '95-plan.js', [['explain.push(...(again.notes || again.explain));', 'explain.push(...again.explain);']], 'look'],
   ['the last look adds a sight across water or still waiting for the map on a day with a time to be back', '95-plan.js', [['&& ledger.sightFree(s.id, j) && !(done[j].win.hard && wetOrUnknown(s)))', '&& ledger.sightFree(s.id, j))']], 'look'],
   ['the last look takes a day that gave a stop up (the stop no longer said not to fit)', '95-plan.js', [['&& !was.fit.dropped.length); };', '); };']], 'look'],
+  // (Dec 25 evening, E148: a must-see no day plans may take a day down to an eighth of its time, and move its lunch where no
+  // day after it eats or could have eaten)
+  ['the last look keeps a quarter of a day free (a leaving day ends hours early beside a must-see minutes away)', '95-plan.js', [['done[j].spare - (s.minutes || 30) >= lunchBudget(j) / 6', 'done[j].spare - (s.minutes || 30) >= lunchBudget(j) / 3'], ['freeLeft(now) >= Math.min(freeLeft(was), lunchBudget(j) / 6);', 'freeLeft(now) >= Math.min(freeLeft(was), lunchBudget(j) / 3);']]],
+  ['the last look gives a must-see only to a day that still eats where it ate', '95-plan.js', [['const keep = ok && (sameEats || movedFree);', 'const keep = ok && sameEats;']]],
   // (Dec 25, E138: a day given picks moved off the day they were picked for)
   ["a day given picks moved off another day plans them alone (the app's own sights dropped)", '95-plan.js', [['if (!d.own && (!picks || !picks.length) && wishes.length && wishes.every(s => s.moved) && !Array.isArray(d.only)) {', 'if (false) {']]],
   // (Dec 25, E147: a sight picked for more than one day)
@@ -178,10 +189,22 @@ function readTable(E) {
 // 5, 5:55 to 10:31 am) planned nothing beside the business district's towers, open then: it was given El Escorial, moved
 // off a Wednesday it is closed and too far for the morning (healed Dec 25, E147: the monastery stays with the leaving day
 // it was picked for too, which can see it, and the morning plans a museum of its own).
+// Read on Dec 25 evening, when 5a and 6a came to read stranding at an eighth of a day's time (E148): a Helsinki day
+// (odd104 day 2, 250 min free) suggests the Olympic Stadium, a sight the places file drops (the test data still holds
+// it). The stay's last look plans it there, but the day's lunch then moves to another place while a later day of the
+// stay still eats: taken over with the stadium, the day would eat there first and the later day might have eaten where
+// it gave up, so the look keeps the day as it was (R-21, the places to eat of the days after it).
 const KNOWN = new Set([
   '1 odd046-multicity day 6 Hyde Park',
   '1 odd093-cruise day 4 Old Lighthouse',
+  '6a odd104-stay day 2 Helsinki Olympic Stadium',
 ]);
+// (5a, 6a: a day holds a pick of the traveler's moved there off another day of the stay; the way to a must-see and back,
+// walked from the day's nearest stop at an easy pace, 4.5 km/h on streets 1.3 times the straight line, or an hour for a
+// ride when that is longer)
+const movedIn = (q, picked) => (q.items || []).some(y => y.t === 'stop' && picked.has(String(y.id)));
+const wayOf = (E, byId, q, s) => { const at = (q.items || []).filter(y => y.t === 'stop').map(y => byId.get(String(y.id))).filter(x => x && Number.isFinite(x.lat));
+  if (!at.length || !Number.isFinite(s.lat)) return 60; return Math.min(60, 2 * Math.min(...at.map(x => E.hav(x, s))) * 1.3 / 4.5 * 60); };
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
   try { const K = require('./engine.cjs'); return K.E || K; } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
 // Odd trips past the first ones read, kept for a reading none of those shows (the list is exact: each must still show it).
@@ -193,7 +216,7 @@ function engine(src) { const k = require.resolve('./engine.cjs'); delete require
 // odd156 (a Southampton stay: SeaCity Museum, picked for an evening that can't see it and for a later day that can) and
 // odd250 (a Madrid stay: the Reina Sofia and the Royal Palace, picked for a leaving morning that can't see them and for a
 // day that can): a pick shared with a day that can see it, moved to a day of the app's instead (7, Dec 25).
-const WITNESS = ['odd242-multicity', 'odd205-cruise', 'odd266-multicity', 'odd156-stay', 'odd250-multicity'];
+const WITNESS = ['odd242-multicity', 'odd205-cruise', 'odd266-multicity', 'odd156-stay', 'odd250-multicity', 'odd258-multicity', 'odd030-multicity', 'odd064-stay'];
 function oddTrips() { if (!(N > 0)) return []; const f = path.join(os.tmpdir(), `stay-odd-${process.pid}.json`);
   cp.spawnSync(process.execPath, [path.join(__dirname, 'odd-trips.cjs'), '--n', String(Math.max(N, 300)), '--seed', '1', '--out', f], { env: Object.assign({}, process.env, { MAKE_ONLY: '1', ENGINE_SRC: '' }), encoding: 'utf8', maxBuffer: 1 << 26 });
   if (!fs.existsSync(f)) return null; const t = JSON.parse(fs.readFileSync(f, 'utf8')); fs.rmSync(f, { force: true });
@@ -269,8 +292,11 @@ function read(E, trips, other, noLook) {
           const sug = new Set((p.suggest || []).map(x => String(x.id)));
           const left = (city.sites || []).filter(s => (s.mustSee || E.has(s, 'must-see')) && !s.far && fin(s.lat) && E.allowed(s, b.prefs || {}, null, null) && !seenIds.has(String(s.id)) && !picked.has(String(s.id)) && sug.has(String(s.id)) && !(hard(L) && wet(s)) && canSee(E, d, s, w));
           if (left.length) seen.lastLeft++;
-          for (const s of left) if (freeOf(p) - ((s.minutes || 30) + 60) >= quarter)
-            fails.push({ key: `5a ${t.name} day ${L + 1} ${s.name}`, text: `5a ${tag}: the stay's last full day ends with ${Math.round(freeOf(p))} min free after its last stop and suggests ${s.name}, a must-see it could see that day and has room for (its ${s.minutes || 30} min and an hour for the ride there and back, with a quarter of its time, ${Math.round(quarter)} min, still free), while the stay plans it on no day` });
+          // (Dec 25 evening, E148: an eighth of its time, the walk there and back from its nearest stop; a day holding a pick
+          // moved there off another day as before, an hour and a quarter: part 7 reads its picks)
+          const mv5 = movedIn(p, picked), lim5 = mv5 ? quarter : quarter / 2;
+          for (const s of left) { const way = mv5 ? 60 : wayOf(E, byId, p, s); if (freeOf(p) - ((s.minutes || 30) + way) >= lim5)
+            fails.push({ key: `5a ${t.name} day ${L + 1} ${s.name}`, text: `5a ${tag}: the stay's last full day ends with ${Math.round(freeOf(p))} min free after its last stop and suggests ${s.name}, a must-see it could see that day and has room for (its ${s.minutes || 30} min and ${Math.round(way)} min there and back, with ${mv5 ? 'a quarter' : 'an eighth'} of its time, ${Math.round(lim5)} min, still free), while the stay plans it on no day` }); }
           // 5b SQUEEZE
           const q = other && other.get(t.name) && other.get(t.name)[L];
           const ids = x => (x.items || []).filter(y => y.t === 'stop').map(y => String(y.id)).sort().join('|');
@@ -283,8 +309,10 @@ function read(E, trips, other, noLook) {
               if (!lp.packed && !lq.packed && (lp.min || 0) < (lq.min || 0)) why.push(`its lunch is ${lq.min - lp.min} min shorter`);
               if (late(lp) > late(lq)) why.push(`its lunch starts at ${E.clock(lp.at)}`); }
             if ((p.dropped || []).length > (q.dropped || []).length) why.push(`it gives up ${(p.dropped || []).length - (q.dropped || []).length} more stop(s)`);
-            const room = Math.min(freeOf(q), quarter);
-            if (freeOf(p) < room) why.push(`it ends with ${Math.round(freeOf(p))} min free after its last stop, where the day with nothing reached for keeps ${Math.round(freeOf(q))} (a quarter of its time is ${Math.round(quarter)})`);
+            // (the stay's last look may then take the day down to an eighth of its time for a must-see no day plans, Dec 25
+            // evening, E148)
+            const room = Math.min(freeOf(q), quarter / 2);
+            if (freeOf(p) < room) why.push(`it ends with ${Math.round(freeOf(p))} min free after its last stop, where the day with nothing reached for keeps ${Math.round(freeOf(q))} (an eighth of its time is ${Math.round(quarter / 2)})`);
             if (why.length) fails.push({ key: `5b ${t.name} day ${L + 1}`, text: `5b ${tag}: the stay's last full day plans ${(p.items || []).filter(y => y.t === 'stop' && !(q.items || []).some(z => z.t === 'stop' && String(z.id) === String(y.id))).map(y => y.name).join(', ') || 'other stops'} beyond its part of town, and with them ${why.join('; ')}, against the day with nothing reached for` }); } } }
       // 6 LOOK (the stay's last look): every full day of the stay the app plans on its own that gave up no stop, read as 5a
       // (the last full day is 5a's); and every day whose stops the look changed, read against the copy with it off.
@@ -302,8 +330,9 @@ function read(E, trips, other, noLook) {
           const sug = new Set((p.suggest || []).map(x => String(x.id)));
           const left = (city.sites || []).filter(s => mustSee(s) && !s.far && fin(s.lat) && E.allowed(s, b.prefs || {}, null, null) && !seenIds.has(String(s.id)) && !picked.has(String(s.id)) && sug.has(String(s.id)) && !(hard(i) && wet(s)) && canSee(E, d, s, w));
           if (left.length) seen.lookLeft++;
-          for (const s of left) if (freeOf(p) - ((s.minutes || 30) + 60) >= quarter)
-            fails.push({ key: `6a ${t.name} day ${i + 1} ${s.name}`, text: `6a ${tag}: a full day the app plans on its own ends with ${Math.round(freeOf(p))} min free after its last stop and suggests ${s.name}, a must-see it could see that day and has room for (its ${s.minutes || 30} min and an hour for the ride there and back, with a quarter of its own time, ${Math.round(quarter)} min, still free), while that sight is planned on no day of the stay` }); }
+          const mv6 = movedIn(p, picked), lim6 = mv6 ? quarter : quarter / 2;
+          for (const s of left) { const way = mv6 ? 60 : wayOf(E, byId, p, s); if (freeOf(p) - ((s.minutes || 30) + way) >= lim6)
+            fails.push({ key: `6a ${t.name} day ${i + 1} ${s.name}`, text: `6a ${tag}: a full day the app plans on its own ends with ${Math.round(freeOf(p))} min free after its last stop and suggests ${s.name}, a must-see it could see that day and has room for (its ${s.minutes || 30} min and ${Math.round(way)} min there and back, with ${mv6 ? 'a quarter' : 'an eighth'} of its own time, ${Math.round(lim6)} min, still free), while that sight is planned on no day of the stay` }); } }
         // 6b SQUEEZE
         const Q = noLook && noLook.get(t.name);
         if (Q) for (const i of idx) { const p = plans[i], q = Q[i]; if (!q || !q.items) continue;
@@ -331,8 +360,9 @@ function read(E, trips, other, noLook) {
             if (!lp.packed && !lq.packed && (lp.min || 0) < (lq.min || 0)) why.push(`its lunch is ${lq.min - lp.min} min shorter`);
             if (late(lp) > late(lq)) why.push(`its lunch starts at ${E.clock(lp.at)}`); }
           if ((p.dropped || []).length > (q.dropped || []).length) why.push(`it gives up ${(p.dropped || []).length - (q.dropped || []).length} more stop(s)`);
-          const quarter = quarterOf(i, q), room = Math.min(freeOf(q), quarter);
-          if (freeOf(p) < room) why.push(`it ends with ${Math.round(freeOf(p))} min free after its last stop, where the day without the look keeps ${Math.round(freeOf(q))} (a quarter of its own time is ${Math.round(quarter)})`);
+          // (the look keeps an eighth of a day's own time free, less lunch: about an hour of a full day, Dec 25 evening)
+          const eighth = quarterOf(i, q) / 2, room = Math.min(freeOf(q), eighth);
+          if (freeOf(p) < room) why.push(`it ends with ${Math.round(freeOf(p))} min free after its last stop, where the day without the look keeps ${Math.round(freeOf(q))} (an eighth of its own time is ${Math.round(eighth)})`);
           // (a stop given up there is still given up in so many words: in the stops that didn't fit, or planned)
           const gone = (q.dropped || []).map(String).filter(id => !here.has(id) && !(p.dropped || []).map(String).includes(id));
           if (gone.length) why.push(`${gone.length} stop(s) it gave up there no longer said not to fit`);
