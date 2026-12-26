@@ -201,6 +201,33 @@ read (the Istanbul mosques, St Mark's Basilica, the Israel Museum and others).
 | Sights with hours from a second-hand source only, not yet from their official page | 33 of 173 | **23 of 173** |
 | Places fully checked | 3 of 35 | 3 of 35 |
 
+## Seventh reading, Dec 26 2026 (evening)
+
+Five fixes to how the app reads and says opening hours, and the source of every checked entry read again:
+
+| What changed | What it does |
+|---|---|
+| A zoo, an aquarium or a water park has gates (E155) | It is a place with hours of its own whatever its kind or name says beside ("Zoo or park", "Tierpark", "Waterpark", "Gardens"), never planned at any hour: on the test trips a zoo had been planned at 6:20 pm on a November evening and a water park at 10:11 pm and at 6:36 am. Three more planned sights now need their hours: Tierpark Hagenbeck and CocoCay's Thrill Waterpark (not confirmed) and Nassau's Ardastra Gardens zoo (checked). |
+| The test plans read each built-in guide's own hours (E156) | The test trips plan the guides' sights with the words the app reads for their hours: 162 stops whose guide says any time (the Mykonos windmills and Pigeon Island castle are no longer said not confirmed) and 42 with hours of their own. |
+| A checked place is found by its Wikidata id (E157) | Dubrovnik's Franciscan museum (its official page: Monday to Saturday 9 am to 2 pm, to 6 pm from the last Sunday of March to the last Sunday of October; Sundays not confirmed) and St. Michaelis in Hamburg are planned and said with their hours. |
+| An old town by the words for one (E158) | An old city, a historic centre and an old town named in its own language are open air, planned at any hour; an old town or a viewpoint from the sources is shown as one. |
+| "Official website" only for the place's own page (E161) | 11 entries said as from the official website had been read on a tourist board's page. Read on its own site, Nassau's zoo opens 9:30 am to 4 pm, last entry 3 pm (the board said 9 am to 5 pm, last entry 4 pm); the Phallological Museum's own site gives the hours the board did. The 9 others, Jerusalem's Dormition Abbey (from the Franciscans' list; the abbey is the Benedictines') and the Alaska State Capitol (hours its notes call approximate) are now said as a checked source, not the official site. |
+
+| What a traveler gets | Sixth reading | Now |
+|---|---|---|
+| Sights with opening hours checked on the official website | 99 of 173 | **94 of 176** |
+| Sights with hours from a second-hand source only, not yet from their official page | 23 of 173 | **31 of 176** |
+| Places fully checked | 3 of 35 | **2 of 35** |
+| Ride times on the test trips confirmed by real timetables and street routes | 388 of 413 | **384 of 412** |
+
+The official count falls because seven planned sights' hours were second-hand all along (Fort Fincastle, St.
+Catherine's Church in Hamburg, the Alaska State Capitol, Chocolatería San Ginés, the Týn Church, the Dancing House and
+Santa Maria della Salute), while two rose to official (the Franciscan museum, and Ardastra's zoo, newly a sight with
+hours); St. Michaelis now counts as second-hand. CocoCay is no longer fully checked: its water park, read as open air
+until now, needs hours that are not checked. On the Messina day of a saved trip, Santissima Annunziata dei Catalani,
+which its guide says is open at service times, is read as the app reads it (hours not confirmed, on a Sunday planned
+from 1 pm), so the day is planned in another order and 3 of its 6 rides are new, not yet measured.
+
 ## Where it goes
 
 The hourly report leads with this score: the headline, then each number with its change since the last report. The

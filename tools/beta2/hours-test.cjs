@@ -117,6 +117,28 @@ ok((at('Dome of the Rock', null, null, 'Jerusalem (from Haifa , Israel)') || {})
   const pd = path.join(__dirname, '..', 'places', 'data'); for (const f of fs.readdirSync(pd).filter(f => f.endsWith('.json'))) { const j = JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8')); for (const s of [].concat(j.sites || [])) if (s && s.wikidata) look(s, j.name || j.key, f); }
   const cd = path.join(__dirname, 'corpus'); for (const f of fs.readdirSync(cd).filter(f => f.endsWith('.json'))) { const t = JSON.parse(fs.readFileSync(path.join(cd, f), 'utf8')), b = t.bucket || t; for (const c of Object.values(b.cities || {})) for (const s of [].concat(c.sites || [], c.farther || [])) if (s) look(s, c.name, f); }
   ok(seen.length >= 20, `the list's Wikidata ids are read on the places files and the saved trips (${seen.length} sights)`); }
+// Where checked hours come from (Dec 26 2026, E161). The app says "official website" beside the hours of an entry marked
+// official, so its page is the place's own or that of the body that runs it, never a tourist board's or a travel
+// guide's listing unless its notes say the board runs the place (Prague City Tourism runs the Old Town Hall Tower): 11
+// entries had been marked official from such a page, and Nassau's zoo, read again on its own site, opens 9:30 am to
+// 4 pm, not the 9 am to 5 pm the board's listing gave. Read on tools/places/hours-checked.json, which the app's list is
+// built from; a copy with a tourist board's page marked official is planted on every run and must fail.
+{ const J = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'places', 'hours-checked.json'), 'utf8'));
+  const BOARD = /(?:^|\.)(?:visit[a-z0-9-]*\.[a-z.]+|[a-z0-9-]*touris[mt][a-z0-9-]*\.[a-z.]+|[a-z0-9-]*turism[a-z0-9-]*\.[a-z.]+|bahamas\.com|nassauparadiseisland\.com|esmadrid\.com|prague\.eu|veneziaunica\.it|hamburg-travel\.com|lonelyplanet\.com|tripadvisor\.[a-z.]+|inyourpocket\.com|afar\.com|guidetoiceland\.is|timeout\.[a-z.]+)$/i;
+  const RUNS = /\b(?:run by|runs (?:it|the)|which runs|operated by|operates (?:it|the)|managed by)\b/i;
+  const host = u => { try { return new URL(String(u || '').trim().split(/[\s;]+/)[0]).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const said = list => list.filter(c => c.source_kind === 'official' && BOARD.test(host(c.source_url)) && !RUNS.test(c.notes || '')).map(c => `${c.place}: ${c.name} (${host(c.source_url)})`);
+  const bad = said(J); ok(!bad.length, `every entry said as from its official website was read on the place's own page or its runner's, not a tourist board's (${bad.length}: ${bad.join('; ') || 'none'})`);
+  ok(J.some(c => c.source_kind === 'official' && BOARD.test(host(c.source_url)) && RUNS.test(c.notes || '')), 'a tourist board that runs the place is its own (the Old Town Hall Tower)');
+  const plant = J.map(c => /^St\. Catherine's Church, Hamburg$/.test(c.name) ? Object.assign({}, c, { source_kind: 'official' }) : c);
+  ok(said(plant).length === bad.length + 1, 'PLANTED: a tourist board\'s page marked as the official website is caught (St. Catherine\'s Church, Hamburg)');
+  // ...and the app's list says each entry's source as checked (a list not built again would say the old one)
+  const B = new Map(L.map(c => [c.city + '|' + c.name, c])), off = J.filter(c => c.name && c.opening_hours && (B.get(c.place + '|' + c.name) || {}).by !== c.source_kind).map(c => c.name);
+  ok(!off.length, `the app's list says each entry's source as checked (${off.length} not: ${off.slice(0, 5).join('; ') || 'none'})`);
+  const z = E.readCheckedHours(at('Ardastra Gardens, Zoo and Conservation Centre', 25.0759, -77.3617, 'Nassau'), '2027-01-14', { holiday: false, offset: 0 });
+  ok(sp(z) === '9:30 am-4:00 pm' && z.last === 15 * 60 && /official website, checked Dec 2026/.test(z.src), `Nassau's zoo on its own site's hours: 9:30 am-4:00 pm, last entry 3:00 pm (got ${sp(z)}, ${z.src})`);
+  const fc = E.readCheckedHours(at('Fort Fincastle', null, null, 'Nassau'), '2027-01-14', { holiday: false, offset: 0 });
+  ok(/not the official site/.test(fc.src), `a tourist board's hours are said as a checked source, not the official site (got ${fc.src})`); }
 // Answers from the official sites, on the trips' own dates.
 const chk = (name, city, iso, want, ctx) => { const c = at(name, null, null, city); const r = c ? E.readCheckedHours(c, iso, Object.assign({ holiday: false }, ctx)) : null; const got = sp(r); ok(got === want, `${name} on ${iso}: ${want} (got ${got}${r && r.src ? ', ' + r.src : ''})`); return r; };
 { const r = chk('Acropolis', 'Athens', '2027-07-07', '8:00 am-8:00 pm'); ok(r && r.last === 19 * 60 + 40 && /official website, checked Nov 2026/.test(r.src), 'the Acropolis\'s last entry is 20 minutes before closing, from its official site'); }

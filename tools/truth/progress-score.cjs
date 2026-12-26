@@ -49,7 +49,8 @@ require('./real-world-gate.cjs').compare(path.join(ROOT, 'tools', 'beta2', 'engi
         const id = p.key + '|' + x.name; if (seenSight.has(id)) continue; seenSight.add(id);
         // the stop as the planner reads it: its id and Wikidata id too, which find its entry first (E157)
         const q = { id: x.id, wd: x.wd || x.wikidata, name: x.name, lat: x.lat, lng: x.lng };
-        p.sights++; const c = E.checkedHoursFor(q, d.city) || E.checkedHoursFor(q, p.name);
+        // an entry that could find no hours ("unknown ...") is not hours checked (E161)
+        p.sights++; const c0 = E.checkedHoursFor(q, d.city) || E.checkedHoursFor(q, p.name), c = c0 && !/^\s*unknown\b/i.test(c0.oh || '') ? c0 : null;
         if (c && c.by === 'official') p.sightsOk++; else if (c) { p.sightsSecond++; p.secondHand.push(x.name); } else p.noHours.push({ name: x.name, lat: x.lat, lng: x.lng, area: !!(E.isOpenArea(x) || E.isAreaKind(x)) }); } });
   },
 });
