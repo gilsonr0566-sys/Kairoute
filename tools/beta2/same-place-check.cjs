@@ -30,7 +30,7 @@ const PLANTS = [
   ['a place to eat the traveler picked is not held for its day', [['if (sel[i].some(id => { const s = findSite(city, id); return s && E.eatKey(s.name) === k', 'if (false && sel[i].some(id => { const s = findSite(city, id); return s && E.eatKey(s.name) === k']]],
   ['dinner suggested where the day already stopped', [['.concat(fit.kept.filter(s => eatAt.has(String(s.id))).map(s => eatAt.get(String(s.id)))))); // (never dinner', ')); // (never dinner']]],
   // (Dec 25: the stay's last look keeps a day it plans again whatever it then eats)
-  ["the stay's last look keeps a day that now eats where a later day does", [['const keep = ok && sameEats;', 'const keep = ok;']]],
+  ["the stay's last look keeps a day that now eats where a later day does", [['const keep = ok && (sameEats || movedFree);', 'const keep = ok;']]],
 ];
 function engine(src) { const k = require.resolve('./engine.cjs'); delete require.cache[k]; const was = process.env.ENGINE_SRC; if (src) process.env.ENGINE_SRC = src; else delete process.env.ENGINE_SRC;
   try { const K = require('./engine.cjs'); return K.E || K; } finally { if (was === undefined) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; } }
