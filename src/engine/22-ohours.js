@@ -443,9 +443,9 @@
   E.anyHour = h => { const m = /^\s*(any ?time|open all the time|open at all hours)\s*(?:[;,.(]\s*(.*))?$/i.exec(String(h || "")); return !!m && !/\d|clos|shut|gate|lock|until|\btill\b|sunset|dusk|dark/i.test(m[2] || ""); };
   E.isOsmHours = h => /^\s*(24\/7|((\d{4}|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|week|easter)\b[^;]*?\s)?\(?(\d\d:\d\d|sunrise|sunset|dawn|dusk|off|closed)\b)/.test(String(h || "")) && !/\b(am|pm|daily|closed (?:on )?(?:mon|tue|wed|thu|fri|sat|sun)|to|until|and)\b|[–—]/i.test(String(h || ""));
   // ---------- hours checked against the place's own website (part 1c's list) ----------
-  // The checked entry for a place: the same name (or one of its other names) in the same town, or the same spot on the
-  // map with nearly the same name. A sight next door with a name that only starts the same ("Old Fort Museum" beside
-  // the Old Fort) never takes the other's hours.
+  // The checked entry for a place: the same Wikidata id, the same name (or one of its other names) in the same town, or
+  // the same spot on the map with nearly the same name. A sight next door with a name that only starts the same ("Old
+  // Fort Museum" beside the Old Fort) never takes the other's hours.
   // (each name folded once and kept: the hours are read for every sight on every plan, and a tick plans the trip again;
   // tap speed, Nov 23)
   const foldMemo = new Map(), fold = x => { const k = String(x || ""); let v = foldMemo.get(k); if (v === undefined) { if (foldMemo.size > 50000) foldMemo.clear(); foldMemo.set(k, v = fold0(k)); } return v; };
@@ -453,17 +453,26 @@
   const STOP = new Set(["the", "of", "and", "de", "di", "del", "la", "le", "st", "saint", "san", "santa"]);
   const toks = x => new Set(fold(x).split(" ").filter(w => w && !STOP.has(w)));
   const jac = (a, b) => { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / (A.size + B.size - n); };
-  let BYNAME = null;
+  let BYNAME = null, BYWD = null;
+  // A place's Wikidata id: its own (a source's sight carries it), or the one its id was made from ("src-q123" from the
+  // sources, "wv~Q123" from a places file, "...~Q123" for a sight of a trip out).
+  const qidOf = p => { const w = String((p && (p.wd || p.wikidata)) || ""); if (/^q\d+$/i.test(w)) return w.toUpperCase();
+    const m = /(?:^src-|^wv~|~)(q\d+)$/i.exec(String((p && p.id) || "")); return m ? m[1].toUpperCase() : null; };
   // The same place (its name and spot) in the same town always finds the same entry, so each is looked up once per list.
   let chMemo = new Map(), chList = null;
   E.checkedHoursFor = (place, city) => {
     const L = E.CHECKED_HOURS; if (!place || !Array.isArray(L) || !L.length) return null;
     if (chList !== L) { chList = L; chMemo = new Map(); }
-    const mk = String(place.name) + "\u0000" + place.lat + "\u0000" + place.lng + "\u0000" + String(city); if (chMemo.has(mk)) return chMemo.get(mk);
+    const mk = String(place.name) + "\u0000" + place.lat + "\u0000" + place.lng + "\u0000" + String(city) + "\u0000" + (qidOf(place) || ""); if (chMemo.has(mk)) return chMemo.get(mk);
     if (chMemo.size > 20000) chMemo.clear(); const v = checkedFind(place, city, L); chMemo.set(mk, v); return v;
   };
   const checkedFind = (place, city, L) => {
-    if (!BYNAME) { BYNAME = new Map(); L.forEach(c => [c.name].concat(c.aka || []).forEach(n => { const k = fold(n); if (k) (BYNAME.get(k) || BYNAME.set(k, []).get(k)).push(c); })); }
+    if (!BYNAME) { BYNAME = new Map(); BYWD = new Map(); L.forEach(c => { [c.name].concat(c.aka || []).forEach(n => { const k = fold(n); if (k) (BYNAME.get(k) || BYNAME.set(k, []).get(k)).push(c); });
+      if (c.wd && /^q\d+$/i.test(c.wd)) BYWD.set(String(c.wd).toUpperCase(), c); }); }
+    // The same place by its Wikidata id, whatever a source names it: the sources name their sights as their Wikidata
+    // entry does, which is often not the list's name (a church and friary listed by its museum's name never found its
+    // hours, and was planned as "hours not confirmed") (R-14, Dec 26 2026, E157).
+    const q = qidOf(place); if (q && BYWD.has(q)) return BYWD.get(q);
     const here = E.fin(place.lat) && E.fin(place.lng) && (+place.lat || +place.lng) ? { lat: +place.lat, lng: +place.lng } : null, town = fold(city);
     const near = (c, km) => here && c.lat != null ? E.hav(here, c) <= km : null;
     // Same name: in the same town (or within 15 km when the town isn't named the same way).

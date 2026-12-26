@@ -86,6 +86,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "ruins",
+  "wikidata": "Q1123019",
   "holidays_known": true
  },
  {
@@ -249,6 +250,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q636972",
   "holidays_known": true
  },
  {
@@ -539,6 +541,7 @@
   "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q1526140",
   "holidays_known": false
  },
  {
@@ -678,6 +681,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q182955",
   "holidays_known": true
  },
  {
@@ -696,6 +700,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q12512",
   "holidays_known": true
  },
  {
@@ -732,6 +737,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q99309",
   "holidays_known": false
  },
  {
@@ -787,6 +793,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "other",
+  "wikidata": "Q212867",
   "holidays_known": true
  },
  {
@@ -879,6 +886,7 @@
   "source_kind": "official",
   "checked": "2026-12-26",
   "kind": "church",
+  "wikidata": "Q17155",
   "holidays_known": true
  },
  {
@@ -1038,16 +1046,17 @@
    "Franciscan Monastery",
    "Franciscan Monastery, Dubrovnik"
   ],
-  "lat": null,
-  "lng": null,
-  "opening_hours": "Apr-Oct: Mo-Su 09:00-18:00; Nov-Mar: Mo-Su 09:00-14:00",
+  "lat": 42.6418,
+  "lng": 18.1078,
+  "opening_hours": "Mo-Sa 09:00-14:00; Mar Su[-1]-Oct Su[-1] Mo-Sa 09:00-18:00; Su unknown; Jan 01,Dec 25 off",
   "last_entry": "unknown",
-  "notes": "Working Franciscan friary; church closed to sightseers during services. Winter closing conflicts between sources (Time Out 14:00 from late Oct to late Mar; croatiatraveller 17:00) - safest 14:00. No official page found.",
-  "source_url": "https://www.timeout.com/croatia/museums/franciscan-monastery-old-pharmacy-museum",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "notes": "Official site (malabraca.com, museum hours and tickets page, read Dec 26 2026): open from 9 am to 6 pm in summer time and from 9 am to 2 pm in winter time, and \"open every day of the year except Sundays, 1 January and 25 December\" (the same site's museum box says open every day, so Sundays are not confirmed). Summer time read as the clocks' summer time, from the last Sunday of March to the last Sunday of October: Time Out's listing gives the winter hours from 27 October to 29 March, that year's clock changes. No last entry is given. A working Franciscan friary: the church is closed to sightseers during services. Until Dec 26 2026 this list had 9 am-6 pm April to October and 9 am-2 pm November to March on every day, from Time Out (no official page found then).",
+  "source_url": "https://malabraca.com/radno-vrijeme-muzeja/ ; https://www.timeout.com/croatia/museums/franciscan-monastery-old-pharmacy-museum",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "museum",
-  "holidays_known": false
+  "wikidata": "Q3509032",
+  "holidays_known": true
  },
  {
   "place": "Dubrovnik",
@@ -1332,6 +1341,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "palace",
+  "wikidata": "Q46242",
   "holidays_known": false
  },
  {
@@ -1862,6 +1872,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q224961",
   "holidays_known": false
  },
  {
@@ -1899,6 +1910,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q1470912",
   "holidays_known": true
  },
  {
@@ -1955,6 +1967,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q1367886",
   "holidays_known": false
  },
  {
@@ -1973,6 +1986,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "other",
+  "wikidata": "Q1783706",
   "holidays_known": false
  },
  {
@@ -2052,6 +2066,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "synagogue",
+  "wikidata": "Q707850",
   "holidays_known": false
  },
  {
@@ -2146,11 +2161,12 @@
   "lng": null,
   "opening_hours": "Mo-Sa 09:00-18:00; Su 12:30-18:00",
   "last_entry": "Tower and crypt: 30 minutes before closing",
-  "notes": "unknown; church not visitable during services and events (concerts, e.g. Christmas period). Sunday morning service (10:00) – church closed to sightseeing until ~12:30 (official page on a Sunday showed church 11:30-11:45 and 12:30-18:00; tower & crypt 10:00-18:00 on Sunday). Closed to visitors during services/concerts. Hamburg Tourism lists 09:00-18:00 daily year-round; official site (Cloudflare-protected) could only be read for a Sunday. Seasonal variation (e.g. longer summer hours) unconfirmed.",
-  "source_url": "https://www.st-michaelis.de/en/michel-visit/visit-saint-michaels ; https://www.hamburg-tourism.de/sehen-erleben/sehenswuerdigkeiten/st-michaelis-kirche-michel",
-  "source_kind": "official",
-  "checked": "2026-11-22",
+  "notes": "Hamburg Tourism (read Dec 26 2026): Monday to Sunday 9 am-6 pm, last entry to the tower and the crypt half an hour before closing; the church cannot be visited during services and events. The church's own site (st-michaelis.de, Cloudflare-protected) shows only the next day's hours: read on Nov 22 2026 and again on Dec 26 2026 for Sunday 27 December, tower and crypt 10 am-6 pm, church 11:30-11:45 am and 12:30-6 pm (Sunday morning service at 10). So weekdays are Hamburg Tourism's, Sunday afternoons the church's; closures for services and concerts (e.g. the Christmas period) are not known ahead; seasonal changes are not confirmed.",
+  "source_url": "https://www.hamburg-tourism.de/sehen-erleben/sehenswuerdigkeiten/st-michaelis-kirche-michel ; https://www.st-michaelis.de/en/michel-visit/visit-saint-michaels",
+  "source_kind": "secondary",
+  "checked": "2026-12-26",
   "kind": "church",
+  "wikidata": "Q674472",
   "holidays_known": false
  },
  {
@@ -2380,6 +2396,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q1331689",
   "holidays_known": false
  },
  {
@@ -2398,6 +2415,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "other",
+  "wikidata": "Q1494672",
   "holidays_known": false
  },
  {
@@ -2510,6 +2528,7 @@
   "source_kind": "official",
   "checked": "2026-12-26",
   "kind": "other",
+  "wikidata": "Q12495",
   "holidays_known": false
  },
  {
@@ -3029,7 +3048,8 @@
   "source_url": "https://www.centrepompidou.fr/en/temporary-closure-for-works",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q178065"
  },
  {
   "place": "Paris",
@@ -3046,7 +3066,8 @@
   "source_url": "https://www.operadeparis.fr/en/useful-information/access-opening-times-and-contacts",
   "source_kind": "official",
   "kind": "theatre",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q187840"
  },
  {
   "place": "Vienna",
@@ -3062,7 +3083,8 @@
   "source_url": "https://www.karlskirche.at/en/visitor-information/",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q408847"
  },
  {
   "place": "Venice",
@@ -3077,7 +3099,8 @@
   "source_url": "https://www.veneziaunica.it/it/node/298",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q52531"
  },
  {
   "place": "Venice",
@@ -3093,7 +3116,8 @@
   "source_url": "https://capesaro.visitmuve.it/en/visitor-information/",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q756807"
  },
  {
   "place": "Venice",
@@ -3109,7 +3133,8 @@
   "source_url": "https://santigiovanniepaolo.it/en/general-informations/",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q155225"
  },
  {
   "place": "Prague",
@@ -3124,7 +3149,8 @@
   "source_url": "https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem/",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q1453427"
  },
  {
   "place": "Prague",
@@ -3140,7 +3166,8 @@
   "source_url": "https://prague.eu/en/objevujte/galerie-tancici-dum-dancing-house-gallery/",
   "source_kind": "official",
   "kind": "gallery",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q244816"
  },
  {
   "place": "Naples",
@@ -3156,7 +3183,8 @@
   "source_url": "https://cultura.gov.it/luogo/certosa-e-museo-di-san-martino",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q859732"
  },
  {
   "place": "Corpus Christi",
@@ -3169,7 +3197,8 @@
   "source_url": "https://www.texasstateaquarium.org/plan-your-visit/visitor-information/aquarium-hours/",
   "source_kind": "official",
   "kind": "aquarium",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q7708017"
  },
  {
   "place": "Corpus Christi",
@@ -3182,7 +3211,8 @@
   "source_kind": "official",
   "kind": "museum",
   "checked": "2026-12-04",
-  "notes": ""
+  "notes": "",
+  "wikidata": "Q104092305"
  },
  {
   "place": "Corpus Christi",
@@ -3210,6 +3240,7 @@
   "source_url": "https://www.nationalgalleries.org/visit/festive-opening-hours",
   "source_kind": "official",
   "kind": "gallery",
+  "wikidata": "Q2441562",
   "holidays_known": true,
   "checked": "2026-12-04"
  },
@@ -3262,6 +3293,7 @@
   "source_url": "https://www.esmadrid.com/en/tourist-information/ermita-de-san-antonio-de-la-florida",
   "source_kind": "official",
   "kind": "church",
+  "wikidata": "Q3109752",
   "holidays_known": true,
   "checked": "2026-12-04"
  },
@@ -3294,6 +3326,7 @@
   "source_url": "https://www.mkg-hamburg.de/en/visit",
   "source_kind": "official",
   "kind": "museum",
+  "wikidata": "Q896052",
   "holidays_known": true,
   "checked": "2026-12-04",
   "notes": ""
@@ -3311,7 +3344,8 @@
   "source_url": "https://www.imm-hamburg.de/international/en",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q937608"
  },
  {
   "place": "Hamburg",
@@ -3327,7 +3361,8 @@
   "source_url": "https://www.hamburg-tourism.de/sehen-erleben/historisches-hamburg/st-katharinen",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q616790"
  },
  {
   "place": "Istanbul",
@@ -3343,7 +3378,8 @@
   "source_url": "https://istanbul.com/kariye-mosque",
   "source_kind": "secondary",
   "kind": "mosque",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q849489"
  },
  {
   "place": "Jerusalem",
@@ -3359,7 +3395,8 @@
   "source_url": "https://templeinstitute.org/holy-temple-museum/",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q2909160"
  },
  {
   "place": "Chania",
@@ -3393,6 +3430,7 @@
   "source_url": "https://www.hh.gr/en/destinations/koules-fortress/",
   "source_kind": "official",
   "kind": "castle",
+  "wikidata": "Q603920",
   "holidays_known": true,
   "checked": "2026-12-04"
  },
@@ -3410,7 +3448,8 @@
   "source_url": "https://mykonos.gr/en/the-island/mousia",
   "source_kind": "secondary",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q108611526"
  },
  {
   "place": "Athens",
@@ -3426,7 +3465,8 @@
   "source_url": "https://www.gtp.gr/directory/acropolis-southslope",
   "source_kind": "secondary",
   "kind": "ruins",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q1227044"
  },
  {
   "place": "Reykjavik",
@@ -3439,7 +3479,8 @@
   "source_kind": "official",
   "kind": "museum",
   "checked": "2026-12-04",
-  "notes": ""
+  "notes": "",
+  "wikidata": "Q177174"
  },
  {
   "place": "Dubai",
@@ -3471,7 +3512,8 @@
   "source_url": "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/",
   "source_kind": "secondary",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q2125281"
  },
  {
   "place": "Madrid",
@@ -3507,6 +3549,7 @@
   "source_kind": "official",
   "checked": "2026-10-17",
   "kind": "museum",
+  "wikidata": "Q2917041",
   "holidays_known": true
  },
  {
@@ -3524,7 +3567,8 @@
   "source_url": "https://www.abbaziasangiorgio.it/",
   "source_kind": "official",
   "checked": "2026-12-24",
-  "kind": "church"
+  "kind": "church",
+  "wikidata": "Q713558"
  },
  {
   "place": "Corpus Christi",
@@ -3576,6 +3620,7 @@
   "source_kind": "official",
   "checked": "2026-12-24",
   "kind": "other",
+  "wikidata": "Q168001",
   "holidays_known": true
  },
  {

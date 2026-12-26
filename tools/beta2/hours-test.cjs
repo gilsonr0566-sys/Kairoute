@@ -97,6 +97,26 @@ ok(!at('National Museum in Prague', 50.0798, 14.4304, 'Prague'), 'a different mu
 ok((at('Sultan Ahmed Mosque', 41.0054, 28.9768, 'Istanbul, Turkey') || {}).name === 'Blue Mosque', 'another name for the same mosque matches');
 ok(!at('Blue Mosque', 40.0, -3.0, 'Somewhere else'), 'the same name in another town does not match');
 ok((at('Dome of the Rock', null, null, 'Jerusalem (from Haifa , Israel)') || {}).name === 'Temple Mount / Haram esh-Sharif', 'the Dome of the Rock is visited on the Temple Mount\'s hours');
+// The same place by its Wikidata id, whatever a source names it (Dec 26 2026, E157): a source's sight ("src-q..."), a
+// places file's ("wv~Q..."), a trip out's ("...~Q..."), or the id it carries; another id with the same name never does.
+{ const by = (s, city) => (E.checkedHoursFor(s, city) || {}).name;
+  ok(by({ id: 'src-q3509032', name: 'Franciscan Church and Monastery', lat: 42.6418, lng: 18.1078 }, 'Dubrovnik, Croatia') === 'Franciscan Monastery and Old Pharmacy Museum', 'a source\'s sight under its Wikidata name takes the checked hours of the same place (Dubrovnik\'s Franciscan friary)');
+  ok(by({ id: 'src-whatever', wd: 'q674472', name: 'St. Michaelis Church, Hamburg', lat: 53.54833, lng: 9.97889 }, 'Hamburg, Germany') === 'St. Michaelis – church, tower, crypt', 'the Wikidata id a sight carries finds its checked hours');
+  ok(by({ id: 'wv~Q584428', name: 'Cathedral of the Assumption of the Virgin Mary', lat: 42.6405, lng: 18.1104 }, 'Dubrovnik, Croatia') === 'Dubrovnik Cathedral', 'a places file\'s sight under another name takes its checked hours by its Wikidata id');
+  ok(by({ id: 'trip-out~Q636972', name: 'A museum on a trip out', lat: null, lng: null }, 'Heraklion') === 'Heraklion Archaeological Museum', 'a trip out\'s sight takes its checked hours by its Wikidata id');
+  ok(!E.checkedHoursFor({ id: 'trip-out~7', name: 'A museum on a trip out', lat: null, lng: null }, 'Heraklion'), 'the same sight with no Wikidata id finds nothing by that name');
+  ok(!E.checkedHoursFor({ id: 'src-q1', name: 'Franciscan Church and Monastery', lat: 42.6418, lng: 18.1078 }, 'Dubrovnik, Croatia'), 'another Wikidata id under a name the list doesn\'t have finds nothing');
+  // ...and each Wikidata id on the list is one place: never on two entries, and every sight of the places files and
+  // the saved test trips with that id is in the entry's town, at its spot when the entry has one.
+  const W = new Map(); for (const c of L) if (c.wd) { const k = String(c.wd).toUpperCase(); ok(!W.has(k), `the Wikidata id ${k} is on one entry (${(W.get(k) || {}).name} and ${c.name})`); W.set(k, c); }
+  const fold = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const qid = s => { const m = /(?:^src-|^wv~|~)(q\d+)$/i.exec(String(s.id || '')); return String(s.wikidata || s.wd || (m && m[1]) || '').toUpperCase(); };
+  const seen = []; const look = (s, town, from) => { const c = W.get(qid(s)); if (!c || !E.fin(+s.lat)) return; seen.push(c.name);
+    const inTown = (' ' + fold(town) + ' ').includes(' ' + fold(c.city) + ' '), km = c.lat != null ? E.hav({ lat: +s.lat, lng: +s.lng }, c) : 0;
+    ok(inTown && km <= 1, `${from}: ${s.name} (${qid(s)}) is the list's ${c.name} (${c.city}): in its town, ${km.toFixed(2)} km from its spot`); };
+  const pd = path.join(__dirname, '..', 'places', 'data'); for (const f of fs.readdirSync(pd).filter(f => f.endsWith('.json'))) { const j = JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8')); for (const s of [].concat(j.sites || [])) if (s && s.wikidata) look(s, j.name || j.key, f); }
+  const cd = path.join(__dirname, 'corpus'); for (const f of fs.readdirSync(cd).filter(f => f.endsWith('.json'))) { const t = JSON.parse(fs.readFileSync(path.join(cd, f), 'utf8')), b = t.bucket || t; for (const c of Object.values(b.cities || {})) for (const s of [].concat(c.sites || [], c.farther || [])) if (s) look(s, c.name, f); }
+  ok(seen.length >= 20, `the list's Wikidata ids are read on the places files and the saved trips (${seen.length} sights)`); }
 // Answers from the official sites, on the trips' own dates.
 const chk = (name, city, iso, want, ctx) => { const c = at(name, null, null, city); const r = c ? E.readCheckedHours(c, iso, Object.assign({ holiday: false }, ctx)) : null; const got = sp(r); ok(got === want, `${name} on ${iso}: ${want} (got ${got}${r && r.src ? ', ' + r.src : ''})`); return r; };
 { const r = chk('Acropolis', 'Athens', '2027-07-07', '8:00 am-8:00 pm'); ok(r && r.last === 19 * 60 + 40 && /official website, checked Nov 2026/.test(r.src), 'the Acropolis\'s last entry is 20 minutes before closing, from its official site'); }
@@ -105,6 +125,14 @@ chk('Acropolis', 'Athens', '2027-01-12', '8:00 am-5:00 pm');
 chk('Temple Mount', 'Jerusalem', '2027-07-10', 'closed'); // Saturday
 chk('Temple Mount', 'Jerusalem', '2027-07-11', '7:30 am-11:00 am,1:30 pm-2:30 pm');
 chk('Jewish Museum', 'Prague', '2027-07-10', 'closed'); // Saturday
+// The Franciscan friary's museum, by its official site: summer time 9-6, winter time 9-2, Sundays not confirmed (Dec 26 2026)
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-07-07', '9:00 am-6:00 pm');
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-10-30', '9:00 am-6:00 pm'); // the Saturday before the clocks change
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-11-02', '9:00 am-2:00 pm');
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-03-26', '9:00 am-2:00 pm');
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-03-29', '9:00 am-6:00 pm'); // the Monday after
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-07-11', 'unknown'); // a Sunday
+chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2026-12-25', 'closed');
 { const c = L.find(c => c.checked); const r = E.readCheckedHours(c, '2028-02-01', { holiday: false }); ok(!r.known && r.stale && /more than a year/.test(r.why), 'checked hours older than a year are not confirmed, and say why'); }
 { const newest = L.map(c => c.checked).sort().pop(), age = (Date.now() - Date.parse(newest)) / 864e5; ok(age < 330, `the checked hours are rechecked within 11 months (newest check ${newest}, ${Math.round(age)} days ago)`); }
 
