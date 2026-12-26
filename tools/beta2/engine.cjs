@@ -29,12 +29,28 @@ const upClock = b => { for (const d of b.days) if (d && d.date && !Number.isFini
 // them to the planner (live.js dayHours: the checked hours first, then the day's rules). The saved trips keep the facts
 // the page gave when each was saved (often the map's, from before a sight's hours were checked) and the odd trips copy
 // a saved day's onto days of other dates, so checked hours never reached the test plans while the app plans with them
-// (E136, Dec 24 2026: 38 stops on 162 test trips planned outside them). Where the checked hours don't decide (the page
-// then reads the map's or the guide's, which a saved trip doesn't keep), the saved facts stay. An open place gets, as on
+// (E136, Dec 24 2026: 38 stops on 162 test trips planned outside them). The same for the hours a built-in guide writes
+// for its sights (GUIDE_HOURS below), which the page reads when no checked hours decide. Where neither decides (the page
+// then reads the map's, as the engine does here too: part 05, applyPlaces), the saved facts stay. An open place gets, as on
 // the page, no window of its own (live.js siteWindow), only a closing its hours say and their notes, and only before
 // the engine fills in its checked hours (part 05, applyPlaces), which the checks must test: read again when the trip is
 // planned, it would take the engine's own hours away (the page plans with the facts the engine filled in).
 const hoursRead = new Map(), placeCountry = require('./place-country.cjs');
+// The guides written into the app (src/data.js, src/cities1-4.js): each sight's hours and closed days as written there,
+// by its guide's city and its id. The page reads a built-in guide's sight with them (live.js dayHours: s.hours and
+// s.closed, for the day's own date); a saved trip keeps the sight without them, so only the facts kept when each was
+// saved reached the test plans (the odd trips copy a saved day's onto days of other dates), and where those held no
+// hours (a sight its guide says is open at any time, saved before the facts said so) the engine read the map's hours
+// for it instead, or none: the test plans kept a row of windmills and a castle on a causeway, open at any time by their
+// guide, to 9 am-5 pm as "hours not confirmed", and a temple's ruins to the map's 8 am-7 pm (Dec 26 2026, E156).
+const GUIDE_HOURS = (() => { const out = new Map(), files = ['data.js', 'cities1.js', 'cities2.js', 'cities3.js', 'cities4.js'].map(f => path.join(SRC, f)).filter(f => fs.existsSync(f));
+  if (!files.length) return out;
+  const code = files.map(f => fs.readFileSync(f, 'utf8')).join('\n'), names = [...code.matchAll(/^const (CITY_[A-Z0-9_]+|SAMPLE_CITY) = \{/gm)].map(m => m[1]);
+  const g = {}; vm.createContext(g); vm.runInContext(code + '\n;this.__guides = [' + names.join(',') + '];', g);
+  for (const c of g.__guides) { const m = new Map(); for (const s of [].concat(c.sites || [], c.farther || [])) if (s && s.id != null && (s.hours || s.closed)) m.set(String(s.id), { hours: String(s.hours || ''), closed: String(s.closed || '') });
+    out.set(String(c.city || '').toLowerCase(), m); }
+  return out; })();
+const guideHours = (c, s) => { if (!s || s.srcOnly || s.id == null) return null; const m = GUIDE_HOURS.get(String((c && c.name) || '').toLowerCase()); return (m && m.get(String(s.id))) || null; };
 // A kept day of a check (a fixture in tools/beta2/*-cases: one situation, kept to be planned as it was kept) keeps the
 // facts it was kept with: read again for its date, it is no longer the day it was kept for (Dec 24, E136: two of the
 // reason-beside check's kept days and the take-over check's Barcelona day lost what they were kept to hold).
@@ -42,16 +58,17 @@ const upHours = (b, fill) => { if (b.keptFacts || typeof E.checkedHoursFor !== '
   for (const d of b.days) { const c = d && d.date && d.city && (b.cities || {})[d.city]; if (!c) continue;
     let place = null;
     for (const s of [].concat(c.sites || [], c.farther || [])) { if (!s || s.id == null) continue;
-      const chk = E.checkedHoursFor(s, c.name); if (!chk) continue; const open = E.isOpenAir(s); if (open && !fill) continue;
+      const chk = E.checkedHoursFor(s, c.name), gh = guideHours(c, s); if (!chk && !gh) continue; const open = E.isOpenAir(s); if (open && !fill) continue;
       // (the place's country as the page reads it: tools/beta2/place-country.cjs)
       if (place === null) { place = E.countryOf([c.country].concat(placeCountry(SRC, d.city, c.name), [d.country, c.name, d.typed, d.city])) || (d.cc ? { cc: d.cc, region: null } : false); }
       const hol = place ? E.holidayOn(place, d.date) : undefined, prev = place ? E.holidayOn(place, E.isoAdd(d.date, -1)) : undefined;
       const ctx = { holiday: hol === undefined ? undefined : !!(hol && hol.name), prevHoliday: prev === undefined ? undefined : !!(prev && prev.name), offset: d.offset, openAir: open, lat: +s.lat, lng: +s.lng, city: c.name };
-      const k = [c.name, s.id, s.name, s.lat, s.lng, s.category, d.date, ctx.holiday, ctx.prevHoliday, ctx.offset, hol && hol.name, open].join('\u0000');
+      const k = [c.name, s.id, s.name, s.lat, s.lng, s.category, d.date, ctx.holiday, ctx.prevHoliday, ctx.offset, hol && hol.name, open, gh ? gh.hours + '\u0001' + gh.closed : ''].join('\u0000');
       let f = hoursRead.get(k);
       if (f === undefined) { f = null;
-        const own = E.readCheckedHours(chk, d.date, ctx);
-        if (own.known || !own.syntax) { const r = E.applyDayRules(s, E.readPlaceHours(s, d.date, ctx), d.date, Object.assign({}, ctx, { holiday: hol || null, country: place ? place.cc : null }));
+        // (the checked hours first, then the guide's own words, as the page reads them: live.js dayHours)
+        const own = chk ? E.readCheckedHours(chk, d.date, ctx) : null, sg = gh ? Object.assign({}, s, { hours: gh.hours, closed: gh.closed }) : s;
+        if (gh || own.known || !own.syntax) { const r = E.applyDayRules(sg, E.readPlaceHours(sg, d.date, ctx), d.date, Object.assign({}, ctx, { holiday: hol || null, country: place ? place.cc : null }));
           const h = { src: r.src || '', why: r.why || '' }; ['notes', 'holidayUnsure', 'restUnsure', 'sundayAfternoon', 'seasonChange'].forEach(x => { if (r[x]) h[x] = r[x]; });
           f = { closed: !!(r.known && r.closed), oh: !open && r.known && !r.closed && !r.allDay && (r.spans || []).length ? { spans: r.spans, last: r.last != null ? r.last : null } : null, allDay: !open && !!(r.known && r.allDay), open, hours: h }; }
         if (hoursRead.size > 50000) hoursRead.clear(); hoursRead.set(k, f); }

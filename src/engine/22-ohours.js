@@ -62,7 +62,11 @@
   // street of its name (Dec 24 2026: with the squares and streets above read in every language, a church named for its square
   // must never read as the square, nor a cemetery named for its street as the street).
   const DOORS_ABROAD = "museo|mus\u00e9e|museu|muzeum|m\u00fazeum|m\u00fczesi|kirche|kirkja|kyrka|kirke|\\bkerk\\b|igreja|iglesia|\u00e9glise|chiesa|duomo|cattedrale|catedral|cath\u00e9drale|kostel|ko\u015bci\u00f3\u0142|crkva|\\bcamii?\\b|palazzo|palacio|palais|palau|pal\u00e1cio|\\bpa\u00e7o|schloss|castillo|kasteel|torre|\\bturm\\b|bas\u00edlica|basilique|convento|kloster|kl\u00e1\u0161ter|teatro|th\u00e9\u00e2tre|biblioteca|biblioth\u00e8que|galleria|galer\u00eda|galerie|sinagoga|synagoge|mezquita|mesquita|moschea|saray|friedhof|cimeti\u00e8re|cimitero|cementerio|cemit\u00e9rio|h\u0159bitov|cmentarz|groblje|mezarl";
-  const DOOR_RE = new RegExp("museum|gallery|palace|castle|castel|chateau|ch\u00e2teau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb|cemetery|graveyard|building|dormitor|" + DOORS_ABROAD, "i");
+  // ...and so is a place with gates and hours of its own, whatever its kind or name says beside: a zoo, an aquarium, a
+  // water park or a park with rides (Dec 26 2026, E155: two zoos and an aquarium of the kind "Zoo or park", a zoo and two
+  // water parks with "park" or "Gardens" in their names were read as open air: planned at any hour, their hours never read).
+  const GATES = "\\bzoo|zoolog|tierpark|aquarium|acquario|acuario|aqu\u00e1rio|oceanari|dolphinarium|delfinario|water ?park|aqua ?park|theme park|amusement park|safari park|wildlife park";
+  const DOOR_RE = new RegExp("museum|gallery|palace|castle|castel|chateau|ch\u00e2teau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb|cemetery|graveyard|building|dormitor|" + GATES + "|" + DOORS_ABROAD, "i");
   const doorIn = t => DOOR_RE.test(t.replace(/lighthouses?/gi, " "));
   E.isOpenAir = s => { if (!s) return false; const t = (s.category || "") + " " + (s.name || ""); return !doorIn(t) && (OPEN_RE.test(t) || /^\s*(village|town|hamlet)\s*$/i.test(String(s.category || ""))); };
   // A sight known by its name alone (one the places file adds to a short guide: its kind isn't known) is open air only

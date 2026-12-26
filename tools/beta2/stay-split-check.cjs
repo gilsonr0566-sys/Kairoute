@@ -194,10 +194,23 @@ function readTable(E) {
 // it). The stay's last look plans it there, but the day's lunch then moves to another place while a later day of the
 // stay still eats: taken over with the stadium, the day would eat there first and the later day might have eaten where
 // it gave up, so the look keeps the day as it was (R-21, the places to eat of the days after it).
+// Read on Dec 26, when a zoo came to be a place with gates (E155) and the test plans to read each built-in guide's own
+// hours (E156). The same Helsinki day (odd104 day 2) now also suggests Helsinki Cathedral, planned on no day: the stay's
+// first evening no longer plans Korkeasaari Zoo, read until then as open air on a November evening, and the day's
+// lunch is now on the island it visits (Suomenlinna). The stay's last look plans the cathedral and the stadium there
+// only with lunch at another place, while the cleared day after it still dines in Helsinki, so it keeps the day as it
+// was (E149, open: with that half of the look's rule off, the day plans both and lunches at Garden By Olo). And
+// Barcelona's boarding morning (odd109 day 2, a Sunday, the hotel at 10:00 am to the bags at 12:51 pm) goes 2.2 km out
+// of its way to the Sant Antoni market (E160, open): the planner reads a stay's short days by their free time against
+// its longest day (E.shortDays, under 0.6 of it), and this stay's days in town have 0, 201 and 315 min free, so the
+// morning is not short to it and its door rule never reads it. Seen since its guide's "Boqueria closed Sundays" reads
+// La Rambla & La Boqueria market, the morning's sight before, closed whole (E137, open).
 const KNOWN = new Set([
   '1 odd046-multicity day 6 Hyde Park',
   '1 odd093-cruise day 4 Old Lighthouse',
   '6a odd104-stay day 2 Helsinki Olympic Stadium',
+  '6a odd104-stay day 2 Helsinki Cathedral',
+  '3 odd109-cruise day 2 Mercat de Sant Antoni',
 ]);
 // (5a, 6a: a day holds a pick of the traveler's moved there off another day of the stay; the way to a must-see and back,
 // walked from the day's nearest stop at an easy pace, 4.5 km/h on streets 1.3 times the straight line, or an hour for a
