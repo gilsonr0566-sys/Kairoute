@@ -605,6 +605,19 @@
   // daylight, too late to see it before dark (R-58: a park has no last entry; Dec 22, odd trips: a botanic garden "only
   // after its last entry"). by: how late, in minutes.
   const lateWords = (L, ctx, by) => E.lateSaid(E.lateLimit(L && ctx && ctx.siteDay ? ctx.siteDay(L.id) : null, L.at, L.min), null, by + " min");
+  // A sight that fits in the day's free time only with a stop reached too late is said with every stop the day would then
+  // reach too late, in the order they are reached, the sight itself first when it is one of them (said "whatever the
+  // order": R-62, E163). c: the day timed with the sight in it; null when no stop in it is late. (E171, Dec 27 2026: the
+  // reason named the first stop late only. On the saved and 300 odd test trips, 71 of 268 such reasons had 2 to 4 stops
+  // late: "fits in today's free time only if <a church> is reached too late ... (83 min late)" of a day that would
+  // reach a mosque 313 min late too, and a museum said to fit only if the parliament house is reached 21 min late, with
+  // the museum itself then 115 min late, not said at all.)
+  const lateSay = (c, add, ctx) => { const Ls = c && c.r && c.r.late ? c.r.items.filter(y => y.t === "stop" && y.late > 0) : []; if (!Ls.length) return null;
+    const by = L => Math.max(1, Math.round(L.late)), me = Ls.find(L => String(L.id) === String(add.id)) || null;
+    // (a list with a limit that holds a comma of its own, hours not confirmed, is kept apart by semicolons)
+    const them = Ls.filter(L => L !== me).map(L => String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by(L))), sep = them.some(x => x.includes(",")) ? ["; ", "; and "] : [", ", " and "];
+    const list = them.length > 1 ? them.slice(0, -1).join(sep[0]) + sep[1] + them[them.length - 1] : them[0] || "";
+    return "fits in today's free time only " + (me ? lateWords(me, ctx, by(me)) + ", whatever the order" + (list ? ", and only if " + list : "") : "if " + list); };
   // A stop its hours keep out of the day wherever it goes (R-62, the mirror of a sight that opens too late for the day's
   // end, fitDayOnce): reached first, as the day's only stop after its fixed steps (a flight in, a check-in), with the
   // shortest visit the day could give it (a sight the app chose, cut a third at a time to SHORT_MIN; a town out for the
@@ -681,8 +694,7 @@
     if (t && c1.r.end - c0.r.end < (add.minutes || 0)) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.end - win.endBy, up5) + " past " + E.clock(win.endBy) };
     if (t) return { kind: "time", say: t };
     if (c1.r.over > 0) return { kind: "over", say: "would run today's plan " + hmBy(c1.r.over, up5) + " past " + E.clock(win.endBy) };
-    const L = c1.r.late ? c1.r.items.find(y => y.t === "stop" && y.late > 0) : null, by = L ? Math.max(1, Math.round(L.late)) : 0;
-    if (L) return { kind: "late", say: String(L.id) === String(add.id) ? "fits in today's free time only " + lateWords(L, ctx, by) + ", whatever the order" : "fits in today's free time only if " + String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by) };
+    const late = lateSay(c1, add, ctx); if (late) return { kind: "late", say: late };
     if (c1.noLunch === "time" && c0.noLunch !== "time") return { kind: "lunch", say: "would leave today no room for lunch (even a quick lunch takes " + E.MEALS[0].quick + " min)" };
     const l1 = c1.noLunch ? 0 : E.lunchLateBy(c1), l0 = c0.noLunch ? 0 : E.lunchLateBy(c0);
     if (l1 > 0 && l1 > l0) return { kind: "lunch", say: "would make lunch start at " + E.clock(E.LUNCH_LATEST + l1) + ", after " + E.clock(E.LUNCH_LATEST) };
@@ -878,8 +890,7 @@
       // Not back only because a stop would then be reached after its last entry, with the day not over: that is the reason
       // said, never "the other stops fill the time" (odd-trips roomleft, Nov 24: a museum given up "for time" on a day with
       // 2 h 12 min free at its end; with it in any order a cathedral was reached 2 min after its last entry).
-      else if (c.r.late && !c.r.over && x.why === "didn't fit in the time") { const L = c.r.items.find(y => y.t === "stop" && y.late > 0);
-        if (L) { const by = Math.max(1, Math.round(L.late)); x.why = String(L.id) === String(x.stop.id) ? "fits in today's free time only " + lateWords(L, ctx, by) + ", whatever the order" : "fits in today's free time only if " + String(L.name).split(",")[0] + " is reached " + lateWords(L, ctx, by); x.needs = null; x.timeTold = true; } }
+      else if (c.r.late && !c.r.over && x.why === "didn't fit in the time") { const say = lateSay(c, x.stop, ctx); if (say) { x.why = say; x.needs = null; x.timeTold = true; } }
     }
     if (cur.noLunch === "time" && lunchWanted(win)) { const t = trimForLunch(keep, win, ctx, cur.r.end); if (t) { keep = t.keep; cur = t.cur; } }
     // R-52, no dead time: a stop the traveler didn't pick never holds the day up at its door. When the best order still

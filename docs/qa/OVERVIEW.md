@@ -55,7 +55,7 @@ one is cut off. **BUILT**
    it changes), locked days. **3b. Opening hours:** public holidays, daylight, reasons with their numbers, lunch, names.
 4. **Leaks and stress.** Wasted time, zig-zags, rides slower than walking, overfilled days; the text kept for a ride
    answer; the day's main sight at the right hour; one place is one stop. **4b:** a stay's days share its sights by the
-   hours of each day; a sight left out is said beside the day shown, with that day's numbers; the hours reader.
+   hours of each day; a sight left out is said beside the day shown, with that day's numbers and every stop it would make late; the hours reader.
 5. **Phone flow.** The real app at phone size: taps, ticks, timing. **5b:** days swapped, removed and locked. **5c:** the day itself: every ship, train and flight day with the phone's clock set inside it, at four moments, on phone and tablet (the app's own guard, the countdown, the ship's clock question, nothing laid over the plan).
 6. **What the traveler sees.** Screen rules on every day, phones set to other time zones, no signal, trips saved by
    the last two published versions, trips saved oddly (by another version, a damaged copy, another device or a group's
