@@ -24,7 +24,8 @@ const seed = { trip: JSON.stringify({ id: 'live-' + TRIP, name: c.name || TRIP, 
   // page drops online, and why (E172, Dec 27 2026: a concert hall, a listed warehouse district and three churches left a
   // Hamburg trip online, while a stadium stayed a must-see).
   // ASK=sources:<place>;<place>;... asks the helper for those places too, as the page names them ("Hamburg, Germany").
-  const SOURCES = /^sources(:|$)/.test(process.env.ASK || ''), srcSeen = [], srcAlso = SOURCES ? (process.env.ASK.split(':')[1] || '').split(';').map(x => x.trim()).filter(Boolean) : [];
+  // ASK=sourcesraw:...: the same, and each answer whole as well (SRCMETA and one SRCJSON line a place), to keep as a fixture.
+  const SOURCES = /^sources(raw)?(:|$)/.test(process.env.ASK || ''), SRC_RAW = /^sourcesraw/.test(process.env.ASK || ''), srcSeen = [], srcAlso = SOURCES ? (process.env.ASK.split(':')[1] || '').split(';').map(x => x.trim()).filter(Boolean) : [];
   if (SOURCES) p.on('response', async r => { if (!/\/sources\?city=/.test(r.url())) return; try { srcSeen.push({ url: r.url(), status: r.status(), j: r.status() === 200 ? await r.json() : null }); } catch (e) { srcSeen.push({ url: r.url(), status: r.status(), j: null }); } }); p.on('console', m => { if (/error|warn/.test(m.type())) console.log('CONSOLE ' + m.type() + ' ' + m.text().slice(0, 300)); });
   await p.addInitScript(s => { try { const ls = localStorage; if (ls.getItem('b2:__copied')) return; ls.setItem('b2:__copied', '1'); ls.setItem('b2:__merged2', '1');
     ls.setItem('b2:wayside.trip2', s.trip); ls.setItem('b2:wayside.cities', s.cities); ls.setItem('b2:kairoute.lobbySeen', '1');
@@ -50,7 +51,9 @@ const seed = { trip: JSON.stringify({ id: 'live-' + TRIP, name: c.name || TRIP, 
     srcSeen.push(got); }
   if (SOURCES) for (const a of srcSeen) { if (!a.j) { console.log('SOURCES ' + a.url.replace(/^.*\/sources/, '/sources') + ' status ' + a.status); continue; }
     const rows = await p.evaluate(j => [].concat((j.stops || []).map(x => ['stop', x]), (j.far || []).map(x => ['far', x])).map(([k, x]) => [k, x.name, x.wd || '', (x.kinds || []).join(','), x.gone ? 'gone' : '', x.home ? 'home' : '', x.area ? 'area' : '', x.unesco ? 'unesco' : '', x.heritage ? 'heritage' : '', (x.src || []).join('+'), x.sl || 0, window.__kairouteNotPlace ? (window.__kairouteNotPlace(x) ? 'NOT A PLACE' : 'place') : '?'].join(' | ')), a.j).catch(e => ['ERR ' + e.message]);
-    console.log('SOURCES ' + a.url.replace(/^.*\/sources/, '/sources') + ' (' + rows.length + ')'); rows.forEach(r => console.log('  ' + r)); }
+    console.log('SOURCES ' + a.url.replace(/^.*\/sources/, '/sources') + ' (' + rows.length + ')'); rows.forEach(r => console.log('  ' + r));
+    if (SRC_RAW) { const label = decodeURIComponent(a.url.replace(/^.*\/sources\?city=/, '').replace(/&.*$/, '')), meta = Object.assign({}, a.j); delete meta.stops; delete meta.far; delete meta.eats;
+      console.log('SRCMETA\t' + label + '\t' + JSON.stringify(meta)); for (const k of ['stops', 'far']) (a.j[k] || []).forEach(x => console.log('SRCJSON\t' + label + '\t' + k + '\t' + JSON.stringify(x))); } }
   if (process.env.ASK && !SOURCES) for (let n = 0; n < 3; n++) { const r = await p.evaluate(async ([ask, date]) => { const j = await (await fetch('ai.json', { cache: 'no-store' })).json(), dow = new Date(date + 'T12:00:00Z').getUTCDay();
       const pairs = ask.split(';').map(x => x.split('>').map(y => y.split(',').map(Number))).map(([a, b]) => ({ a, b, dow, date }));
       const res = await (await fetch(j.url.replace(/\/$/, '') + '/transit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pairs }) })).json();
