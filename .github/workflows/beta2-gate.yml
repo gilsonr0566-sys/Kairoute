@@ -611,6 +611,9 @@ jobs:
       - name: Planted broken buttons (dead, error, jump on two screens, covered, too wide, broken text, untrue, never pressed) must all be caught
         if: matrix.part == 1
         run: node tools/client/press-proof.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The walk ends within its time and keeps what it pressed, and the report names a share lost or stopped (E173, 4 planted copies of the walk and the report caught)
+        if: matrix.part == 2
+        run: node tools/client/press-budget-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Press every control (rule R-42)
         if: always()
         # The walk exits 1 when any press failed; whether that is a known failure (WARN) or a new one is the

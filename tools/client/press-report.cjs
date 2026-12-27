@@ -38,6 +38,13 @@ const warnOf = g => W.find(w => !badWarns.includes(w) && w.rule === g.rule && (!
 const classes = all.filter(g => !warnOf(g)), known = all.filter(g => warnOf(g));
 const COVER = process.env.COVERAGE !== 'off';
 const need = (process.env.NEED || '').split(',').filter(Boolean), haveTrips = new Set(runs.map(r => r.trip)), missingTrips = need.filter(t => !haveTrips.has(t));
+// Every share of a trip and size must come back (in the full run: a gate job reports its own share only), and come to
+// its end (a walk writes done: true last). A share stopped from outside, at its job's time limit, used to leave no file
+// and no word in this report (E173).
+const shares = new Map(); for (const r of runs) { const [k, n] = r.part || [1, 1], key = r.trip + '|' + r.size, g = shares.get(key) || { trip: r.trip, size: r.size, n: 1, got: new Set(), open: [] };
+  g.n = Math.max(g.n, n); g.got.add(k); if (r.done === false) g.open.push(k); shares.set(key, g); }
+const lostShares = []; for (const g of shares.values()) { if (COVER) for (let k = 1; k <= g.n; k++) if (!g.got.has(k)) lostShares.push(`${g.trip} ${g.size}, share ${k} of ${g.n}: its results did not come back`);
+  for (const k of g.open) lostShares.push(`${g.trip} ${g.size}, share ${k} of ${g.n}: stopped before its end (from outside, as at its job's time limit); what it pressed before that is counted`); }
 const notPressed = inv && COVER ? [...inv].filter(a => !acts.has(a) && !X.CANNOT[a]).sort() : null, cannot = inv ? [...inv].filter(a => !acts.has(a) && X.CANNOT[a]).sort() : [];
 const stale = Object.keys(X.CANNOT).filter(a => acts.has(a));
 const cut = recs.filter(r => r.notpressed), skipped = recs.filter(r => r.skip && r.skip !== 'gone'), harness = recs.filter(r => r.harness);
@@ -67,6 +74,7 @@ say('## Not pressed, not tested'); say('');
 for (const w of badWarns) say('- docs/qa/warns.json: the press ' + w.rule + ' warning is not allowed (a rule that can never be a warning, or no owner, or an end date not between ' + today + ' and ' + week + ').');
 if (!COVER) say('- Not judged in this run: whether every action name in the app was pressed. This run is a share of the trips; the full run (every trip, phone and tablet, on the live app, each night and after each publish) judges it.');
 if (missingTrips.length) say('- NOT TESTED: these trips were not in this run: ' + missingTrips.join(', ') + '.');
+for (const x of lostShares) say('- NOT TESTED: ' + x + '.');
 if (notPressed && notPressed.length) say('- NOT PRESSED (' + notPressed.length + ' action names no press reached): ' + notPressed.map(a => a + (offActs.has(a) ? ' (seen greyed out only)' : '')).join(', ') + '.');
 for (const a of cannot) say('- Cannot be pressed in a test: ' + a + ': ' + X.CANNOT[a]);
 for (const a of stale) say('- Listed as cannot be pressed, but it was pressed (take it off the list): ' + a);
@@ -88,7 +96,8 @@ for (const g of known) console.log(`WARN ${g.rule} "${g.label}"${g.ex.act ? ' ('
 for (const g of classes) console.log(`FAIL ${g.rule} "${g.label}"${g.ex.act ? ' (' + g.ex.act + ')' : ''}: ${g.why} [${g.n}x; ${[...g.trips].join(', ')}; ${[...g.sizes].join('+')}; ${[...g.where][0]}]`);
 if (notPressed) for (const a of notPressed) console.log('NOT PRESSED action "' + a + '"' + (offActs.has(a) ? ' (seen greyed out only)' : ''));
 for (const t of missingTrips) console.log('NOT TESTED trip ' + t + ' was not in this run');
+for (const x of lostShares) console.log('NOT TESTED ' + x);
 for (const r of cut) console.log(`NOT PRESSED [${r.trip} ${r.size} / ${r.screen}] ${r.notpressed}`);
 if (harness.length) console.log('NOT TESTED ' + harness.length + ' presses the check could not finish');
 console.log(`\nEvery button pressed: ${pressed.length} presses, ${sum.screens} screens, ${sum.failed} failures in ${all.length} classes` + (known.length ? ` (${known.length} known)` : '') + (inv && COVER ? `, ${sum.actsPressed} of ${inv.size} action names pressed, ${notPressed.length} NOT PRESSED, ${cannot.length} cannot be pressed` : ''));
-process.exitCode = classes.length || badWarns.length || (notPressed && notPressed.length) || missingTrips.length || cut.length || harness.length ? 1 : 0;
+process.exitCode = classes.length || badWarns.length || (notPressed && notPressed.length) || missingTrips.length || lostShares.length || cut.length || harness.length ? 1 : 0;

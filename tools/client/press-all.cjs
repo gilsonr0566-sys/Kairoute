@@ -45,6 +45,11 @@ const ONLYROOT = (process.env.ROOTS || '').split(',').filter(Boolean), PART = (p
 const MAXDEPTH = +(process.env.MAXDEPTH || 4), POOL = +(process.env.POOL || 3), PLANT = process.env.PLANT || '', MAXROOT = +(process.env.MAXROOT || 700);
 const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null; // press only controls whose action or label matches (the proof runs)
 const BUDGET = +(process.env.BUDGET_MIN || 0) * 60000, START = Date.now(); // stop pressing after this long: what is left is reported NOT PRESSED
+// A screen begun inside the time allowed may go on pressing for GRACE more (BUDGET_GRACE_S, default 10 min); after that no
+// press starts. The time is read when a press gets its page, not when it is queued: a screen's presses are queued all at
+// once, so a big screen queued in time used to run on for hours, past the job's own limit, and lose every press (E173).
+const GRACE = process.env.BUDGET_GRACE_S !== undefined ? +process.env.BUDGET_GRACE_S * 1000 : 600000, outOfTime = () => !!BUDGET && Date.now() - START > BUDGET + GRACE;
+const KEEP = +(process.env.KEEP_S || 60) * 1000; // what was pressed is written to its file at least this often
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus');
 // The helper's free paths (no AI, no paid lookups). Everything else on the helper is refused (zero spend).
@@ -483,10 +488,12 @@ async function walk(browser, base, size, tripName, helper) {
   const replay = async (l, pathSteps) => { for (const st of pathSteps) { const r = await doPress(l, st.c, st.value, QUIET, st.enter, st.fill); if (r.gone || r.covered || r.failed) return false; await l.p.evaluate(() => window.__press && window.__press.unmark()).catch(() => {}); } return true; };
   const chromeSeen = new Set(); // shared bars (tabs, the day strip, the top bar): pressed on the first screen of each kind
   const file = path.join(OUT, `${tripName}-${size}${PART[1] > 1 ? '-' + PART[0] : ''}.json`);
-  const keep = () => fs.writeFileSync(file, JSON.stringify({ trip: tripName, label: def.label, size, live: LIVE, url: base, part: PART, group: def.groupOk, secs: Math.round((Date.now() - T0) / 1000), recs }, null, 0));
+  // Written every KEEP and after each round of presses, so a walk stopped from outside keeps what it did; done: the walk
+  // came to its end.
+  let kept = Date.now(); const keep = done => { kept = Date.now(); fs.writeFileSync(file, JSON.stringify({ trip: tripName, label: def.label, size, live: LIVE, url: base, part: PART, group: def.groupOk, secs: Math.round((Date.now() - T0) / 1000), done: !!done, recs }, null, 0)); };
   for (const root of roots) {
     if (BUDGET && Date.now() - START > BUDGET) { recs.push({ trip: tripName, size, root: root.name, screen: root.label, path: [], label: '(whole screen)', did: [], fails: [], notpressed: 'this screen was not walked: the time allowed for the run (' + process.env.BUDGET_MIN + ' min) was used up' }); console.log(`NOT PRESSED [${tag} / ${root.label}] the time allowed for the run was used up`); continue; }
-    const seen = new Set(); let n = 0, capped = 0; const rootT = Date.now();
+    const seen = new Set(); let n = 0, capped = 0, late = 0; const rootT = Date.now();
     // Breadth first: a queue of states (the presses that lead there) whose new controls are to be pressed.
     const queue = [{ steps: [], base: null }];
     const doState = async state => {
@@ -507,7 +514,7 @@ async function walk(browser, base, size, tripName, helper) {
         if (c.fillN) jobs.push({ c, value: undefined, fill: { dest: root.dest || '' } });
       }
       // The presses of this state, a few pages at a time.
-      await Promise.all(jobs.map(async job => { if (n >= MAXROOT || (BUDGET && Date.now() - START > BUDGET + 600000)) { capped++; return; } n++;
+      await Promise.all(jobs.map(async job => { if (n >= MAXROOT) { capped++; return; } if (outOfTime()) { late++; return; } n++;
         const c = job.c; const mk = () => ({ filled: job.fill ? true : undefined, trip: tripName, size, root: root.name, screen: root.label, path: state.steps.map(s => s.c.label + (s.value ? ' = ' + String(s.value).slice(0, 20) : '')), label: c.label, act: c.act, data: c.data, kind: c.kind, tag: c.tag, value: job.value, w: c.w, h: c.h, href: c.href || undefined });
         // One try: the screen opened, the steps to this state repeated, the control pressed and judged.
         const once = async (l, pause) => { const rec = mk(); let r = null, soft = false;
@@ -521,7 +528,7 @@ async function walk(browser, base, size, tripName, helper) {
             soft = !!r.after && !r.navigated && h1 === h0 && !rec.fails.length && !(r.popups || []).length;
           } catch (e) { rec.did = rec.did || []; rec.fails = (rec.fails || []).concat([['ERROR', 'the check itself could not finish this press: ' + String(e.message).split('\n')[0].slice(0, 140)]]); rec.harness = true; }
           return { rec, r, soft }; };
-        let l = await take(); let { rec, r, soft } = await once(l);
+        let l = await take(); if (outOfTime()) { l.busy = false; n--; late++; return; } let { rec, r, soft } = await once(l);
         // A failure counts when it happens again on a freshly opened app; seen once only, it is reported as unsteady.
         if (rec.fails && rec.fails.length) { give(l, false); l = await take(); if (!l.fresh) { await l.reset(); l.soft = 0; } const deadOnly = rec.fails.every(f => f[0] === 'DEAD'); const again = await once(l, deadOnly ? 3500 : 0);
           if (deadOnly && !again.rec.skip && !(again.rec.fails || []).length) { again.rec.notes = (again.rec.notes || []).concat(['pressed the instant it appeared it changed nothing; pressed 3.5 s later it did this']); rec = again.rec; r = again.r; }
@@ -541,18 +548,19 @@ async function walk(browser, base, size, tripName, helper) {
               if (newOnes.length) queue.push({ steps: [...state.steps, { c, value: job.value, enter: job.enter, fill: job.fill }], base: baseSet, list: now }); } }
         } catch (e) {}
         await l.p.evaluate(() => window.__press && window.__press.unmark()).catch(() => {});
-        give(l, soft); recs.push(rec);
+        give(l, soft); recs.push(rec); if (Date.now() - kept > KEEP) keep();
         if (process.env.VERBOSE) console.log(`   ${soft ? '·' : '↻'} ${rec.label.slice(0, 30)} ${rec.value !== undefined || rec.filled ? '(' + rec.how + ') ' : ''}→ ${(rec.did || []).join('; ').slice(0, 110)}`);
         for (const f of rec.fails || []) console.log(`${f[0] === 'UNSTEADY' ? 'NOTE' : 'FAIL'} ${f[0]} [${tag} / ${root.label}${rec.path.length ? ' / ' + rec.path.join(' > ') : ''}] "${rec.label}"${rec.value !== undefined || rec.filled ? ' (' + rec.how + ')' : ''}: ${f[1]}`);
       }));
     };
-    while (queue.length) { const batch = queue.splice(0); await Promise.all(batch.map(doState)); }
+    while (queue.length) { const batch = queue.splice(0); await Promise.all(batch.map(doState)); keep(); }
+    if (capped) recs.push({ trip: tripName, size, root: root.name, screen: root.label, path: [], label: '(' + capped + ' more presses)', did: [], fails: [], notpressed: capped + ' presses on this screen were not made: the limit of ' + MAXROOT + ' presses a screen was reached' });
+    if (late) { recs.push({ trip: tripName, size, root: root.name, screen: root.label, path: [], label: '(' + late + ' more presses)', did: [], fails: [], notpressed: late + ' presses on this screen were not made: the time allowed for the run (' + process.env.BUDGET_MIN + ' min) was used up' }); console.log(`NOT PRESSED [${tag} / ${root.label}] ${late} presses: the time allowed for the run was used up`); }
     keep();
-    if (capped) recs.push({ trip: tripName, size, root: root.name, screen: root.label, path: [], label: '(' + capped + ' more controls)', did: [], fails: [], notpressed: capped + ' controls on this screen were not pressed: the limit of ' + MAXROOT + ' presses a screen was reached' });
     console.log(`   ${tag} ${root.label}: ${n} presses, ${recs.filter(r => r.root === root.name && (r.fails || []).length).length} with a failure, ${Math.round((Date.now() - rootT) / 1000)} s`);
   }
   for (const l of lanes) { await l.ready.catch(() => {}); await l.ctx.close().catch(() => {}); }
-  keep();
+  keep(true);
   return recs;
 }
 
