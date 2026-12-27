@@ -30,7 +30,7 @@ jobs:
   code:
     name: "1 Code: secrets, syntax, the engine's own rules, the helper's AI switch"
     runs-on: ubuntu-latest
-    timeout-minutes: 40  # Dec 23: its checks took 19 to 29 min on the same code (runs 51407858787, 51387628988), and run 51438592480 passed every step and was cut off at 30 min; 14 min of checks on Nov 28 (rules registry, engine checks grew): 15 cut it off
+    timeout-minutes: 45  # Dec 27 (E164): its slowest of the last 19 gate runs took 33 min (run 51812131683), and a runner 1.35 times slower needs 45; Dec 23: its checks took 19 to 29 min on the same code (runs 51407858787, 51387628988), and run 51438592480 passed every step and was cut off at 30 min; 14 min of checks on Nov 28 (rules registry, engine checks grew): 15 cut it off
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, filter: 'blob:none' }
@@ -59,7 +59,7 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
+    timeout-minutes: 65  # Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -185,13 +185,12 @@ jobs:
   leaks:
     name: "4 Leaks and stress"
     runs-on: ubuntu-latest
-    timeout-minutes: 75  # Dec 24: run 51467358340 passed every step in 55.5 min and was cut off at 55 (right-hour 17.5, stress 10.1, hours library 8.6, answer-text 5.7, stay 4.5, said-beside 4.0, same-place 3.6 min), the same part took 28 and 40 min on other runners that day (51456587219, 51515825378), and a runner 1.35 times slower than the slowest needs 75; + the written-hours check (R-14: under a minute); Dec 23: + the hours library check (R-14: about 8 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988)
+    timeout-minutes: 75  # Dec 24: run 51467358340 passed every step in 55.5 min and was cut off at 55 (right-hour 17.5, stress 10.1, hours library 8.6, answer-text 5.7, stay 4.5, said-beside 4.0, same-place 3.6 min), the same part took 28 and 40 min on other runners that day (51456587219, 51515825378), and a runner 1.35 times slower than the slowest needs 75; + the written-hours check (R-14: under a minute); Dec 23: + the hours library check (R-14: about 8 min); 8 min until Dec 15; + the answer-text check (R-25: about 5 min) and the right-hour check (R-51: 342 trips, 800 turned days and 8 planted engine copies, about 15 min); + the stay check (R-56: about 5 min; 31 min on Dec 17) and the same-place check (R-16: about 4 min); + the said-beside check (R-62: about 3 min on this machine; the part took 25 min on Dec 23, run 51387628988); Dec 27 (E164): run 52042256917 ran every step in 75.9 min and was cut off at 75 (stay 22.2, right-hour 16.2, hours library 9.4, stress 9.2, said-beside 7.6, answer-text 5.4, same-place 4.1 min): the stay, said-beside and two hours checks run in part 4b now, and the steps left here took about 35 min of that run
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # (the hours library check reads map hours with the opening_hours library: installed with playwright, as one install keeps both)
-      - run: npm i --no-save playwright@1.65.1 opening_hours@3.16.0 && npx playwright install --with-deps chromium
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
         run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
@@ -204,16 +203,41 @@ jobs:
       - name: The right hour (R-51), a day's main sight is not left behind other stops for nothing, and a day turned for it pays nothing (8 planted engine copies caught)
         if: always()
         run: node tools/beta2/right-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A stay's days share its sights by the hours of each day, and a short day gets the part of town at its door (R-56, E114, 2 planted engine copies caught)
-        if: always()
-        run: node tools/beta2/stay-split-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: One place is one place, a stop at a place to eat is never a meal or the suggested dinner on another day (R-16, E115, 3 planted engine copies caught)
+      - name: One place is one place, a stop at a place to eat is never a meal or the suggested dinner on another day (R-16, E115, 4 planted engine copies caught)
         if: always()
         run: node tools/beta2/same-place-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-leaks
+          path: part
+          if-no-files-found: ignore
+
+  beside:
+    name: "4b A stay's days, a sight left out said beside the day shown, and the hours reader"
+    runs-on: ubuntu-latest
+    timeout-minutes: 75  # Dec 27 (E164): moved out of part 4, cut off at its 75 min on run 52042256917 after every step passed; these steps took 39.5 min there (stay 22.2, hours library 9.4, said-beside 7.6, hours words 0.4) and setting up about 1.5, and a runner 1.35 times slower needs 56
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # (the hours library check reads map hours with the opening_hours library: installed with playwright, as one install keeps both)
+      - run: npm i --no-save playwright@1.65.1 opening_hours@3.16.0 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Saved test trips (snapshots; the saved ones, then the sample trip and no-AI trips made fresh in the built app)
+        run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
+      - name: A stay's days share its sights by the hours of each day, and a short day gets the part of town at its door (R-56, E114, 20 planted engine copies caught)
+        run: node tools/beta2/stay-split-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A sight left out of a day is said beside the day shown, with that day's numbers and only what it has (R-62, E128, E134, E136, E151, E162, E163, 20 planted engine copies and a planted copy of the test harness caught)
         if: always()
         run: node tools/beta2/said-beside-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 11 planted engine copies caught)
+      - name: The hours reader never reads a place open at an hour its map hours close, read against the opening_hours library on every map hours string in the data, every day of a year, read the way the app reads them (R-14; 14 planted engine copies caught)
         if: always()
         run: node tools/beta2/hours-library-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Hours written in words are read for the days they name and no others, and another language's day names are never read as known (R-14; a table with hand-written answers and every string the app reads as words, every day of a week; 13 planted engine copies caught)
@@ -228,7 +252,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: part-leaks
+          name: part-beside
           path: part
           if-no-files-found: ignore
 
@@ -327,7 +351,7 @@ jobs:
   odd-screen:
     name: "7 Odd days on the phone screen, ship days while the water check waits, group trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # 13 min until Dec 15; the two engine checks of the shipped timetables (R-54, R-55: 9 and about 15 min) moved here from part 2, which they pushed past its 50 minutes on a slow runner (run 49604880544)
+    timeout-minutes: 70  # Dec 27 (E164): its slowest of the last 19 gate runs took 50 min (run 51873279591), and a runner 1.35 times slower needs 68; 13 min until Dec 15; the two engine checks of the shipped timetables (R-54, R-55: 9 and about 15 min) moved here from part 2, which they pushed past its 50 minutes on a slow runner (run 49604880544)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -420,7 +444,7 @@ jobs:
   feel:
     name: "9 What the traveler feels: real finger taps and swipes on phone and tablets (jumps, self-scroll, layout shift, slow and dead taps, Back button)"
     runs-on: ubuntu-latest
-    timeout-minutes: 55  # 37 min on Dec 12 and 14; Dec 14 run 49339307533 passed its walk (Result: PASS) and was cut off at 44 min uploading the 350 MB video artifact
+    timeout-minutes: 65  # Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 51622889148), and a runner 1.35 times slower needs 61; 37 min on Dec 12 and 14; Dec 14 run 49339307533 passed its walk (Result: PASS) and was cut off at 44 min uploading the 350 MB video artifact
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -574,9 +598,9 @@ jobs:
           if-no-files-found: ignore
 
   oneday:
-    name: "14 One day on both pages: no dead time, and Choose sights is the Day plan (24 planted bugs caught)"
+    name: "14 One day: no dead time, and a day taken over plans the same trip (19 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 75  # Dec 27 (E164): the part took 44 to 67 min on the last 19 gate runs (67 on run 51650591051), the Choose sights check alone 38 to 45 (runs 52042256917, 51661079594): that check runs in part 14b now, and the two steps left here took 22 min on run 52042256917
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -585,12 +609,9 @@ jobs:
       - run: sh build-beta2.sh
       - name: No dead time in the middle of a day the app orders, and no wait the day could start later for, on every saved trip and 300 odd trips; 10 planted bugs caught (R-52, E129, E133)
         run: node tools/beta2/idle-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A day taken over with the same sights plans the same trip, and the quick checks weigh the day on screen; 5 planted bugs caught (R-21)
+      - name: A day taken over with the same sights plans the same trip, and the quick checks weigh the day on screen; 9 planted bugs caught (R-21)
         if: always()
         run: node tools/beta2/takeover-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: In the built app the ticks are the plan, a card that says it fits says what the tap does, a card and its box say what the planner says, a "Needs" tap is only a look, a one-tap way in the box does what it says, and no box plans the trip over and over; 13 planted bugs caught (R-21, R-25, R-28)
-        if: always()
-        run: node tools/ui/sights-plan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
@@ -604,9 +625,34 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  choose:
+    name: "14b Choose sights is the Day plan, in the built app (13 planted bugs caught)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 75  # Dec 27 (E164): moved out of part 14; it took 37.7 min on run 52042256917 and 45.1 on run 51661079594, and a runner 1.35 times slower needs 62
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: In the built app the ticks are the plan, a card that says it fits says what the tap does, a card and its box say what the planner says, a "Needs" tap is only a look, a one-tap way in the box does what it says, and no box plans the trip over and over; 13 planted bugs caught (R-21, R-25, R-28)
+        run: node tools/ui/sights-plan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | grep -v "^caught" | grep -v "^             " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-choose
+          path: part
+          if-no-files-found: ignore
+
   report:
     name: "Release report"
-    needs: [code, safety, engine, hours, leaks, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday]
+    needs: [code, safety, engine, hours, leaks, beside, phone, moves, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -634,7 +680,7 @@ jobs:
           export NIGHTLY NIGHTLY_JOBS
           # Gate health (spec v2, T6): the last 10 finished gate runs, and this run's part times.
           GATE_RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/beta2-gate.yml/runs?status=completed&per_page=10" --jq '[.workflow_runs[] | {conclusion, s: .run_started_at, e: .updated_at}]' 2>/dev/null || echo '[]')
-          THIS_JOBS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[] | {name, s: .started_at, e: .completed_at}]' 2>/dev/null || echo '[]')
+          THIS_JOBS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '[.jobs[] | {name, conclusion, s: .started_at, e: .completed_at}]' 2>/dev/null || echo '[]')
           export GATE_RUNS THIS_JOBS
           rc=0; node tools/truth/release-report.cjs parts > release-report.md || rc=$?
           cat release-report.md >> "$GITHUB_STEP_SUMMARY"; cat release-report.md

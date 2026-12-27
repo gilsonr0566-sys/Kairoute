@@ -41,22 +41,36 @@ Three things were wrong with how the app was checked.
 
 ### After every change (the release check)
 
-Every change to the Beta 2 code runs 8 checks side by side, in about 15 minutes instead of an hour. **BUILT**
+Every change to the Beta 2 code runs 18 parts side by side (parts 10 and 12 in shares of their own), each part from
+about 20 minutes to about an hour, so the whole check takes one to two hours. Each part has a time limit that a runner a
+third slower than its slowest run still fits in, and the report warns of a part past three quarters of its limit before
+one is cut off. **BUILT**
 
 1. **Code.** No passwords or keys in the code, no syntax errors, the planner's own rules, and the helper's AI switch
    stays off.
 2. **Safety.** The independent checker on the saved test trips and on 300 unusual trips (dawn and midnight flights,
    short and overnight port calls, tender ports, bag-storage days, multi-city trips), then the planted bugs.
-3. **Planner rules.** Opening hours, public holidays, reasons with their numbers, lunch.
-4. **Leaks and stress.** Wasted time, zig-zags, rides slower than walking, overfilled days.
-5. **Phone flow.** The real app at phone size: taps, ticks, timing.
+3. **Planner rules.** The engine's rules, rides, the plan ledger (every planned day of every test trip, read when
+   it changes), locked days. **3b. Opening hours:** public holidays, daylight, reasons with their numbers, lunch, names.
+4. **Leaks and stress.** Wasted time, zig-zags, rides slower than walking, overfilled days; the text kept for a ride
+   answer; the day's main sight at the right hour; one place is one stop. **4b:** a stay's days share its sights by the
+   hours of each day; a sight left out is said beside the day shown, with that day's numbers; the hours reader.
+5. **Phone flow.** The real app at phone size: taps, ticks, timing. **5b:** days swapped, removed and locked.
 6. **What the traveler sees.** Screen rules on every day, phones set to other time zones, no signal, trips saved by
    the last two published versions, 5 screen sizes, all recorded voices, and the app's own safety guard.
 7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
    outside text never run as code, the app claims nothing the AI can't do.
+9. **What the traveler feels.** Real finger taps and swipes on a phone and tablets: jumps, self-scroll, layout shift,
+   slow and dead taps, the Back button.
+10. **Steady screens** on every test trip: redraws move nothing, screens settle, every wait ends.
+11. **The traveler's language** on every screen of every saved trip, names planted in every source.
+12. **Every button pressed:** a real touch on every control of every screen, two presses deep.
+13. **Planted bugs** for the screen and group rules.
+14. **One day:** no dead time in the middle of a day, and a day taken over plans the same trip. **14b:** Choose sights
+   is the Day plan in the built app (ticks, cards that say they fit, their boxes and one-tap ways).
 
-A ninth step writes the **release report** (see Reporting). A version is published only from a report that says
+A last job writes the **release report** (see Reporting). A version is published only from a report that says
 **RELEASE OK**. After publishing, the live site's version number is checked and the changed behavior is checked there
 before anyone says "it's live". **RUNNING** (the live check)
 

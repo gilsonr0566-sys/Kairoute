@@ -29,6 +29,28 @@ if (cancelled.status !== 1 || (verdict.length && judge(cancelled) === 0)) fail('
 const yes = report(PARTS.map(() => 'success'));
 if (yes.status !== 0 || !/^## Release recommendation: \*\*RELEASE OK\*\*$/m.test(yes.stdout)) fail(`a report with every part passed did not say RELEASE OK (exit ${yes.status}):\n${yes.stdout.split('\n').filter(l => /NOT MET/.test(l)).join('\n')}`); else ok('a report with every part passed says RELEASE OK');
 if (verdict.length) { const j = judge(yes); if (j !== 0) fail('the gate workflow fails a RELEASE OK report'); else ok('the gate workflow passes a RELEASE OK report'); }
+// Dec 27 (E164): the report warns of a part past three quarters of its time limit, read from the gate file, and notes
+// its verdict on the run. Proved on the gate file as it is: every part has a number its name starts with and a time
+// limit; a part at four fifths of its limit is warned of (and noted on the run), one at half is not, one cut off is said
+// so; and the verdict and the part that failed are noted on the run.
+const gl = wf, gate = []; let cur = null;
+for (const l of gl.slice(gl.indexOf('jobs:') + 1)) { let m = /^  ([\w-]+):\s*$/.exec(l); if (m) { cur = { key: m[1] }; gate.push(cur); continue; } if (!cur) continue;
+  m = /^    name: "?([^"]*?)"?\s*$/.exec(l); if (m && cur.name == null) cur.name = m[1]; m = /^    timeout-minutes: (\d+)/.exec(l); if (m) cur.limit = +m[1]; }
+const gParts = gate.filter(j => j.key !== 'report');
+const blind = gParts.filter(j => !/^\d+b? /.test(j.name || '') || !j.limit);
+if (gParts.length < 3 || blind.length) fail(`the time-limit warning can't read every part of the gate file: ${blind.map(j => j.key).join(', ') || 'fewer than 3 parts'}`); else ok(`every part of the gate file has a number and a time limit (${gParts.length} parts)`);
+if (gParts.length >= 3) {
+  const t0 = Date.parse('2026-12-27T00:00:00Z'), at = m => new Date(t0 + m * 60000).toISOString(), short = j => j.name.split(':')[0];
+  const [a, b, c] = gParts, jobs = [{ name: a.name, conclusion: 'success', s: at(0), e: at(0.8 * a.limit) }, { name: b.name, conclusion: 'success', s: at(0), e: at(0.5 * b.limit) }, { name: c.name, conclusion: 'cancelled', s: at(0), e: at(c.limit + 1) }];
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'release-report.cjs'), tmp], { cwd: ROOT, env: Object.assign(env(PARTS.map(() => 'success')), { THIS_JOBS: JSON.stringify(jobs) }), encoding: 'utf8' });
+  const line = r.stdout.split('\n').find(l => /Past three quarters of its time limit/.test(l)) || '';
+  if (!line.includes(`${short(a)} ${Math.round(0.8 * a.limit)} of ${a.limit} min`)) fail(`a part at four fifths of its time limit is not warned of: ${line || '(no warning line)'}`); else ok('a part at four fifths of its time limit is warned of');
+  if (line.includes(short(b) + ' ')) fail('a part at half its time limit is warned of'); else ok('a part at half its time limit is not');
+  if (!line.includes(`${short(c)} ${c.limit + 1} of ${c.limit} min, cut off at its limit`)) fail('a part cut off at its time limit is not said to be'); else ok('a part cut off at its time limit is said to be');
+  if (!(r.stderr || '').includes(`::warning title=Gate health::${short(a)} `)) fail('the warning is not noted on the run'); else ok('the warning is noted on the run');
+}
+if (!(no.stderr || '').includes('::error title=Release report::DO NOT RELEASE (part safety FAIL')) fail(`a DO NOT RELEASE verdict is not noted on the run with the part that failed: ${(no.stderr || '').trim().slice(0, 200)}`); else ok('a DO NOT RELEASE verdict is noted on the run with the part that failed');
+if (!(yes.stderr || '').includes('::notice title=Release report::RELEASE OK')) fail('a RELEASE OK verdict is not noted on the run'); else ok('a RELEASE OK verdict is noted on the run');
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(bad ? `${bad} failed` : 'The gate verdict follows the report: 0 failed');
 process.exitCode = bad ? 1 : 0;
