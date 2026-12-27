@@ -157,7 +157,7 @@ jobs:
   hours:
     name: "3b Engine: opening hours, daylight, reasons, lunch, names"
     runs-on: ubuntu-latest
-    timeout-minutes: 45  # Dec 25: moved out of part 3, where these steps took 29 min (run 51687463444: any-hour 9.4, daylight 9.1, empty day 2.4, lunch during a visit 2.1, names 2.0, hours said 1.6, reason numbers 1.4, late lunch 0.9 min), and setting up takes about 2 min; a runner 1.35 times slower needs 42
+    timeout-minutes: 50  # Dec 27: 35 min on run 52141480468, past three quarters of its 45 (the release report warned), and a runner 1.35 times slower needs 48; Dec 25: moved out of part 3, where these steps took 29 min (run 51687463444: any-hour 9.4, daylight 9.1, empty day 2.4, lunch during a visit 2.1, names 2.0, hours said 1.6, reason numbers 1.4, late lunch 0.9 min), and setting up takes about 2 min; a runner 1.35 times slower needs 42
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
