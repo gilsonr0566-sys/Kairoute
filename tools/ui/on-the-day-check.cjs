@@ -111,18 +111,24 @@ const COVERED = bare => {
   return out; };
 const SCROLL = f => { const se = document.scrollingElement; window.scrollTo(0, Math.round((se.scrollHeight - innerHeight) * f)); window.dispatchEvent(new Event('scroll')); return se.scrollHeight > innerHeight + 40; };
 // In the page: the tab bar is a bar (along the bottom edge, the full width and no taller than a bar; or a rail on the left
-// edge reaching the foot of the screen, no wider than a rail), and nothing pinned (fixed or sticky, shown, not in a closed
-// section) lies under the countdown bar. Returns what is wrong, and whether the countdown bar shows.
+// edge reaching the foot of the screen, no wider than a rail), and nothing pinned (fixed, or sticky and stuck; shown, not in
+// a closed section) lies under the countdown bar. Returns what is wrong, and whether the countdown bar shows.
 const BARS = () => { const H = innerHeight, W = innerWidth, out = [], f = Math.round, box = e => e.getBoundingClientRect();
   const shown = e => { if (!e || e.hidden) return false; const c = getComputedStyle(e), r = box(e); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 0 && r.height > 0 && !e.closest('details:not([open]) > :not(summary)'); };
   const what = e => e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+  // Stuck: held at its own top edge, away from where the page itself would put it. A sticky thing that only passes that
+  // edge as the page scrolls is not stuck: it goes under the bar as everything else does (Dec 27: a short Guide page
+  // scrolled 39 px put the header's top at 1 px, its own place).
+  const stuck = (e, r, c) => { if (!(Math.abs(r.top - parseFloat(c.top)) < 2)) return false;
+    const p0 = e.style.getPropertyValue('position'), pr = e.style.getPropertyPriority('position'); e.style.setProperty('position', 'static', 'important');
+    const t0 = box(e).top; if (p0) e.style.setProperty('position', p0, pr); else e.style.removeProperty('position'); return Math.abs(t0 - r.top) >= 1; };
   const tabs = document.querySelector('header.top .tabs'), cd = document.getElementById('alarmBar'), on = shown(cd);
   if (shown(tabs) && getComputedStyle(tabs).position === 'fixed') { const r = box(tabs);
     const bottomBar = r.bottom >= H - 1 && r.left <= 1 && r.right >= W - 1 && r.height <= Math.max(100, H * 0.15), rail = r.left <= 1 && r.bottom >= H - 1 && r.width <= Math.max(100, W * 0.15);
     if (!bottomBar && !rail) out.push(`the tab bar is no bar: it reaches ${f(r.left)}-${f(r.right)} across and ${f(r.top)}-${f(r.bottom)} down a ${W} x ${H} screen`); }
   if (on) { const b = box(cd);
     for (const e of document.querySelectorAll('body *')) { if (e === cd || cd.contains(e) || !shown(e)) continue; const c = getComputedStyle(e); if (c.position !== 'fixed' && c.position !== 'sticky') continue;
-      const r = box(e); if (c.position === 'sticky' && !(Math.abs(r.top - parseFloat(c.top)) < 2)) continue; /* a sticky thing not stuck scrolls with the page */ if (r.top < b.bottom - 1 && r.bottom > b.top + 1 && r.left < b.right - 1 && r.right > b.left + 1) out.push(`${what(e)} (${f(r.top)}-${f(r.bottom)} down) lies under the countdown bar (${f(b.top)}-${f(b.bottom)})`); } }
+      const r = box(e); if (c.position === 'sticky' && !stuck(e, r, c)) continue; /* a sticky thing not stuck scrolls with the page */ if (r.top < b.bottom - 1 && r.bottom > b.top + 1 && r.left < b.right - 1 && r.right > b.left + 1) out.push(`${what(e)} (${f(r.top)}-${f(r.bottom)} down) lies under the countdown bar (${f(b.top)}-${f(b.bottom)})`); } }
   return { out, on }; };
 // The day's other screens (6), opened at minute m of day d.
 const OTHER = ['trip', 'sites', 'guide', 'journal', 'settings', 'tour'];
@@ -285,6 +291,7 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
       ['the ship\'s clock question following the traveler to another day, and its answer saved there', 'if (shipChk && shipChk.of !== d) shipChk = null;', '', /^ship's clock/, d => /port|departure/.test(d.type)],
       ['the countdown bar\'s rule moving every tab bar under it: on a phone the bottom tab bar stretched over every screen but the Day plan (E174)', 'html.alarmon { --topbar: 40px; }', 'html.alarmon { --topbar: 40px; } html.alarmon.railnav header.top .tabs { top: 40px; }', /^screens: \w+: (the tab bar is no bar|covered)/, null, { screens: true }],
       ['the pinned day strip under the countdown bar (E174)', '.dayrow.pinned { position: fixed; z-index: 41; top: var(--topbar, 0px);', '.dayrow.pinned { position: fixed; z-index: 41; top: 0;', /^screens: \w+: #dayRow .*under the countdown bar/, null, { screens: true }],
+      ['Choose sights\' bar sticking at the top edge, under the countdown bar', '.pickbar { position: sticky; top: var(--pinh, var(--toph, 0px));', '.pickbar { position: sticky; top: 0;', /^screens: sites: .*\bdiv\.pickbar\b.* under the countdown bar/, null, { screens: true }],
       ['the side rail of a tablet held sideways under the countdown bar (E174)', 'left: 0; top: var(--topbar, 0px); bottom: 0; width: calc(84px', 'left: 0; top: 0; bottom: 0; width: calc(84px', /^screens: \w+: .*under the countdown bar/, null, { screens: true, size: 'tablet' }],
       ['the free time row\'s leave time taken from wherever the countdown counts from on the day', 'const st = alarmState(d, plan, { before: true }); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', 'const st = alarmState(d, plan); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', /^guard:.*free time/]];
     for (const [what, from, to, want, days, o = {}] of PLANTS) {
