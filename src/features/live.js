@@ -271,7 +271,7 @@ function liveAct(act, t) {
   if (act === "wxswap") { d.rain = t.dataset.why === "heat" ? "heat" : true; d.wxKeep = false; save(); render(); return true; }
   if (act === "wxkeep") { d.wxKeep = true; save(); render(); return true; }
   if (act === "livereplan") { replanNow(d); liveShow(); return true; }
-  if (act === "liveundo") { d.live = liveUndo; liveUndo = null; liveMsg = null; liveHold = Date.now() + 30 * 60e3; save(); render(); return true; }
+  if (act === "liveundo") { d.live = d.live && d.live.undo || null; liveFail = null; liveHold = Date.now() + 30 * 60e3; save(); render(); return true; }
   if (act === "livegps") { geoPerm = "unknown"; liveGeoStart(); render(); return true; }
   if (act === "livealerts") { try { Notification.requestPermission().then(() => render()); } catch (e) {} return true; }
   if (act === "alarmopen") { view = "plan"; render(); toTop(); return true; }
@@ -356,7 +356,13 @@ function liveWindow(d, w) {
   w.startLabel = L.finish > 0 ? "Now" : L.gps && !L.atStop ? "Now: where you are" : "Now: leaving " + L.name; w.notes = [];
 }
 const geoFresh = () => !!(geoPos && geoPos.at && Date.now() - geoPos.at < 3 * 60e3 && (geoPos.acc || 0) < 150);
-let liveMsg = null, liveUndo = null, liveLastAuto = {}, liveHold = 0; // last automatic re-plan, per day
+let liveFail = null, liveLastAuto = {}, liveHold = 0; // liveLastAuto: last automatic re-plan, per day
+// A re-plan's note and its Undo are kept with the re-plan, on its own day and saved with the trip: d.live.msg says what it
+// left out, d.live.undo is the day as it was before it (the last few re-plans of the day, each with its own note).
+// Dec 27 (E177): both were kept once for the whole app. A re-plan on another day put its note on this one, reopening the
+// app or pressing Undo turned "left out" into "everything left still fits", and after a re-plan that could not be made
+// Undo put back the very plan it was pressed on.
+const liveUndoOf = (L, n) => L && n > 0 ? Object.assign({}, L, { undo: liveUndoOf(L.undo, n - 1) }) : null;
 // Lunch back on board is on the ship, after the ride back: never a place ashore to leave from, count from or be late at
 // (Nov 22 odd-trips screen check: "LEAVE BY 12:06 pm but Lunch: Back on board is planned to leave at 1:32 pm").
 const onShip = i => i.type === "meal" && !!(i.place && i.place.onBoard), ashoreMeal = i => i.type === "meal" && !onShip(i);
@@ -374,32 +380,44 @@ function replanNow(d, o) {
   const doneItems = items.slice(0, atStop ? k + 1 : Math.max(0, k)), cur = atStop ? items[k] : null;
   if (!from) from = cur ? cur.place : plan.w.head[plan.w.head.length - 1];
   const before = plan.stops.filter(i => !i.place.along && !i.place.bonus && !doneItems.some(x => x.place === i.place)).map(i => i.place);
-  liveUndo = d.live ? JSON.parse(JSON.stringify(d.live)) : null;
-  const prevDone = liveOn(d) ? d.live.done || [] : [], prevAte = liveOn(d) ? d.live.ate || [] : [];
+  const was = d.live, wasOn = liveOn(d), prevDone = wasOn ? d.live.done || [] : [], prevAte = wasOn ? d.live.ate || [] : [];
   d.live = { at: Math.round(now), lat: from.lat, lng: from.lng, name: from.name, gps: !atStop || geoFresh(), atStop: !!cur, finish: Math.max(0, Math.round(o.finish || 0)),
     done: [...new Set(prevDone.concat(doneItems.filter(i => i.type === "stop").map(i => i.place.id)))], ate: [...new Set(prevAte.concat(doneItems.filter(i => i.type === "meal").map(i => i.meal.label)))],
-    stamp: todayISO(d), preview: !isToday(d) };
-  // A re-plan that can't be made leaves the plan as it was, and says so where the re-plan's note shows (Dec 27, E175: it
-  // used to leave nothing to see, as if the button had not been pressed).
-  const after = buildPlan(d); if (!after || after.error) { d.live = liveUndo; liveMsg = { failed: true, day: d.id, at: Math.round(now), from: from.name || "where you are", why: after && after.error || "" }; save(); render(); return false; }
+    stamp: todayISO(d), preview: !isToday(d), undo: wasOn ? liveUndoOf(was, 5) : null };
+  // A re-plan that can't be made leaves the day as it was, the re-plan before it with its note and Undo included, and says
+  // so above that note (Dec 27, E175: it used to leave nothing to see, as if the button had not been pressed). Only a plan
+  // that starts here and now is a re-plan (E178: the planner ignored it, and the note said "Everything left still fits").
+  const after = buildPlan(d), made = !!after && !after.error && Math.round(after.start) === Math.round(now);
+  if (!made) { d.live = was; liveFail = { day: d.id, live: was, at: Math.round(now), auto: !!o.auto, behind: o.behind || 0, from: from.name || "where you are", why: after && after.error || "" }; save(); render();
+    // Behind, and no re-plan: said as it is, never "everything still fits".
+    if (o.auto && isToday(d)) liveAlert("You're running late", `You're about ${dur(Math.round(o.behind || 0))} behind, and I couldn't re-plan the rest of your day. Follow the countdown for when to leave.`, true);
+    return false; }
   const kept = new Set(after.stops.map(i => i.place.id)), lost = before.filter(s => !kept.has(s.id));
   const back = d.type === "port" ? "the ship" : d.type === "departure" ? "your " + MODES[d.mode].label.toLowerCase() : d.type === "embark" ? "boarding" : "the end of your day";
-  liveMsg = { at: Math.round(now), auto: !!o.auto, behind: o.behind || 0, lost: lost.map(s => s.name), mustLost: lost.filter(s => s.mustSee).map(s => s.name), over: after.over, back, by: after.endBy };
-  save(); render();
-  const say = lost.length ? `I've re-planned the rest of your day. To keep you on time for ${back}, I've left out ${lost.map(s => s.name).join(" and ")}.` : "I've re-planned the rest of your day. Everything still fits.";
+  const over = after.over ? Math.max(1, Math.round(after.end - after.endBy)) : 0; // minutes past the time to be back, even so
+  d.live.msg = { auto: !!o.auto, behind: o.behind || 0, lost: lost.map(s => s.name), mustLost: lost.filter(s => s.mustSee).map(s => s.name), back, over };
+  liveFail = null; save(); render();
+  const say = over ? `I've re-planned the rest of your day, but it still runs ${dur(over)} past the time to be back: follow the countdown.` : lost.length ? `I've re-planned the rest of your day. To keep you on time for ${back}, I've left out ${listWords(lost.map(s => s.name), "and")}.` : "I've re-planned the rest of your day. Everything still fits.";
   if (!d.live.preview) liveAlert(o.auto ? "You're running late" : "Day re-planned", say, true);
   return true;
 }
 function liveBanner(d, plan) {
-  if (liveMsg && liveMsg.failed && liveMsg.day === d.id) return `<div class="banner warn" id="liveNote" role="status"><span><b>Couldn't re-plan from ${esc(liveMsg.from)} at ${fmt(liveMsg.at)}.</b>
-    ${liveMsg.why ? esc(liveMsg.why) + " " : ""}The plan below is as it was, and the countdown still counts to the time to leave.</span></div>`;
-  if (!liveOn(d)) return "";
-  const m = liveMsg, L = d.live, names = id => { const s = allSites(plan.city).find(x => x.id === id); return s ? s.name : null; };
-  const done = (L.done || []).map(names).filter(Boolean);
-  return `<div class="banner ${m && m.lost.length ? "warn" : "ok"}" id="liveNote" role="status"><span><b>${m && m.auto ? `You're running about ${dur(Math.round(m.behind))} behind, so I re-planned` : "Re-planned"} at ${fmt(L.at)}</b> from ${esc(L.name)}${L.preview ? " (preview)" : ""}.
-    ${m && m.lost.length ? ` Left out to get you to ${esc(m.back)} on time: <b>${m.lost.map(esc).join(", ")}</b>.${m.mustLost.length ? " That includes a must-see: there was no way to fit it." : ""}` : " Everything left still fits."}
+  // A re-plan that could not be made is said while the day is still as it left it, above the earlier re-plan's note.
+  const f = liveFail && liveFail.day === d.id && liveFail.live === d.live && liveNow(d) != null ? liveFail : null;
+  const fail = f ? `<div class="banner warn" role="status"><span><b>${f.auto ? `You're running about ${dur(Math.round(f.behind))} behind, but I couldn't re-plan` : "Couldn't re-plan"} from ${esc(f.from)} at ${fmt(f.at)}.</b>
+    ${f.why ? esc(f.why) + " " : ""}Your plan and the countdown were left as they were.</span></div>` : "";
+  let note = "";
+  if (liveOn(d)) {
+    // A re-plan saved before its note was kept with it says only when and where it was made, nothing about what fits.
+    const L = d.live, m = L.msg, names = id => { const s = allSites(plan.city).find(x => x.id === id); return s ? s.name : null; };
+    const done = (L.done || []).map(names).filter(Boolean);
+    note = `<div class="banner ${m && m.lost.length ? "warn" : "ok"}" role="status"><span><b>${m && m.auto ? `You're running about ${dur(Math.round(m.behind))} behind, so I re-planned` : "Re-planned"} at ${fmt(L.at)}</b> from ${esc(L.name)}${L.preview ? " (preview)" : ""}.
+    ${m ? (m.lost.length ? `${m.over ? " Left out:" : ` Left out to get you to ${esc(m.back)} on time:`} <b>${m.lost.map(esc).join(", ")}</b>.${m.mustLost.length ? " That includes a must-see: there was no way to fit it." : ""}` : "")
+      + (m.over ? ` Even so, this plan runs ${dur(m.over)} past the time to be back: follow the countdown.` : m.lost.length ? "" : " Everything left still fits.") : ""}
     ${done.length ? `<span class="donebox"> Done: ${done.map(esc).join(", ")}.</span>` : ""}</span>
     <button class="btn ghost small" data-act="liveundo">Undo</button></div>`;
+  }
+  return fail || note ? `<div id="liveNote">${fail}${note}</div>` : "";
 }
 // A re-plan the traveler asked for is shown where they look: the countdown's panel closes and the Day plan's note (what
 // was left out, or that it could not be done) comes to the middle of the screen, clear of the day strip and countdown
