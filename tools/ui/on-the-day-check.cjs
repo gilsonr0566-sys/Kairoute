@@ -215,6 +215,33 @@ async function shipAnswer(p, days) {
   const [a1, b1] = await back();
   return { tag: `${A.dest} day ${A.i + 1}, then day ${B + 1}`, ok: a1 === a0 - 60 && b1 === b0, said: `${onB ? 'the question showed on the next day and was answered there; ' : ''}the port day's back-by ${a0} -> ${a1} (should be ${a0 - 60}), the next day's ${b0} -> ${b1} (should stay)` }; }
 
+// The countdown's panel on every screen it shows on (R-42): pressed from the panel, "Check the ship's clock" and "Running
+// late? Re-plan from now" show their answer where the traveler looks: on the Day plan, the question or the re-plan's note
+// in view and not under anything pinned, the panel closed. Each screen is read part way down, as a traveler reads it.
+// Dec 27 (E175): from Guide, Choose sights or the Tour both showed nothing, and on a Day plan read further down the
+// answer opened out of sight at its top; a re-plan that could not be made said nothing at all.
+const PANEL_VIEWS = ['plan', 'guide', 'sites', 'tour'];
+async function panel(p, d, m) { const bad = []; let pressed = 0;
+  if (!await at(p, d, m)) return { bad: ['panel: NOT TESTED: the day cannot be set as today'], pressed };
+  for (const v of PANEL_VIEWS) for (const [act, sel, said] of [['shipcheck', '.shipsheet', "Check the ship's clock"], ['livereplan', '#liveNote', 'Running late? Re-plan from now']]) {
+    if (act === 'shipcheck' && !/^(port|embark)$/.test(d.type)) continue;
+    await p.evaluate(([i, v]) => { window.__kairouteGo('day', i); window.__kairouteGo(v); }, [d.i, v]); await settle(p); await p.evaluate(SCROLL, .5); await p.waitForTimeout(150);
+    const sum = p.locator('#cdCard > summary').first(); if (!(await sum.count()) || !(await sum.isVisible())) { bad.push(`panel: ${v}: no countdown to open`); continue; }
+    const tapped = await sum.tap({ timeout: 8000 }).then(() => '', e => String(e.message).split('\n')[0].slice(0, 90)); if (tapped) { bad.push(`panel: ${v}: the countdown cannot be opened: ${tapped}`); continue; } await p.waitForTimeout(250);
+    const btn = p.locator(`#cdCard [data-act="${act}"]`).first(); if (!(await btn.count()) || !(await btn.isVisible())) { bad.push(`panel: ${v}: ${said}: not in the countdown's panel`); continue; }
+    // A finger reaches it, scrolling the panel if it must (E176: a menu taller than the room left snapped back to its top).
+    const fail = await btn.tap({ timeout: 8000 }).then(() => '', e => String(e.message).split('\n')[0].slice(0, 90)); if (fail) { bad.push(`panel: ${v}: ${said}: cannot be pressed: ${fail}`); await p.keyboard.press('Escape').catch(() => {}); continue; }
+    await settle(p); pressed++;
+    const r = await p.evaluate(sel => { const e = document.querySelector(sel), cd = document.getElementById('cdCard'); if (!e) return 'nothing to see: it is not on the page';
+      const b = e.getBoundingClientRect(); if (b.bottom <= 0 || b.top >= innerHeight) return `out of sight (${Math.round(b.top)}-${Math.round(b.bottom)} down a ${innerHeight} screen)`;
+      const hit = document.elementFromPoint(b.left + Math.min(b.width / 2, 60), Math.max(0, b.top) + Math.min(b.height / 2, 20));
+      if (!hit || !e.contains(hit)) return `under ${hit ? hit.tagName.toLowerCase() + (hit.id ? '#' + hit.id : typeof hit.className === 'string' && hit.className ? '.' + hit.className.split(' ')[0] : '') : 'nothing'} at its top`;
+      return cd && cd.open ? 'the countdown\'s panel is still open over it' : ''; }, sel);
+    if (r) bad.push(`panel: ${v}: ${said}: ${r}`);
+    // Put back as before the press: the re-plan undone, the question put away.
+    await p.evaluate(() => { const u = document.querySelector('#liveNote [data-act="liveundo"]'); if (u) u.click(); const l = document.querySelector('.shipsheet [data-act="shiplater"]'); if (l) l.click(); }); await settle(p); }
+  return { bad, pressed }; }
+
 async function runTrip(browser, url, size, tripName, opt = {}) {
   const vp = SIZES[size]; const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const { p, errs } = await openTrip(ctx, url, tripName); const days = (await fixedDays(p)).filter(d => !opt.days || opt.days(d)); const found = [];
@@ -238,6 +265,9 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
   if (opt.ship !== false && !opt.screensOnly && (tripName === 'sample' || opt.proof)) { const r = await shipAnswer(p, days);
     if (r && (r.why || !r.ok)) found.push({ tag: `${size} ${tripName} ${r.tag || ''}`, b: `ship's clock answer: ${r.why || r.said}` });
     if (!opt.proof && r) check(`${size} ${tripName} ${r.tag || ''}: the ship's clock answer is saved on its own port day only`, !r.why && r.ok, r.why ? 'NOT TESTED: ' + r.why : r.said); }
+  if (days.length && (opt.panel || (!opt.proof && !opt.screensOnly && tripName === 'sample'))) { const d = days[0], first = d.stops[0] + 10, late = d.leaveBy - 20, mid = Math.round((first + late) / 2), m = mid > first && mid < d.leaveBy ? mid : first;
+    const tag = `${size} ${tripName} day ${d.i + 1} ${d.dest} (${d.type}) at ${clockOf(m)}, the countdown's panel`, r = await panel(p, d, m); found.push(...r.bad.map(b => ({ tag, b })));
+    if (!opt.proof) check(`${tag}: Check the ship's clock and Running late? Re-plan from now show their answer in view, from every screen the countdown shows on (${r.pressed} presses)`, !r.bad.length && r.pressed > 0, r.pressed ? r.bad.join(' || ') : 'NOT TESTED: nothing was pressed'); }
   if (!opt.proof) check(`${size} ${tripName}: no errors in the app`, !errs.length, errs.slice(0, 2).join(' | '));
   await ctx.close(); return { days: opt.screensOnly ? 0 : days.length, found };
 }
@@ -293,12 +323,16 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
       ['the pinned day strip under the countdown bar (E174)', '.dayrow.pinned { position: fixed; z-index: 41; top: var(--topbar, 0px);', '.dayrow.pinned { position: fixed; z-index: 41; top: 0;', /^screens: \w+: #dayRow .*under the countdown bar/, null, { screens: true }],
       ['Choose sights\' bar sticking at the top edge, under the countdown bar', '.pickbar { position: sticky; top: var(--pinh, var(--toph, 0px));', '.pickbar { position: sticky; top: 0;', /^screens: sites: .*\bdiv\.pickbar\b.* under the countdown bar/, null, { screens: true }],
       ['the side rail of a tablet held sideways under the countdown bar (E174)', 'left: 0; top: var(--topbar, 0px); bottom: 0; width: calc(84px', 'left: 0; top: 0; bottom: 0; width: calc(84px', /^screens: \w+: .*under the countdown bar/, null, { screens: true, size: 'tablet' }],
+      ['"Check the ship\'s clock" in the countdown\'s panel showing its question only on a Day plan, where it was (E175)', 'if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipShow(); return true; }', 'if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipMount(); return true; }', /^panel: \w+: Check the ship's clock: (nothing to see|out of sight)/, null, { panel: true }],
+      ['"Running late? Re-plan from now" leaving its note wherever the Day plan has it (E175)', 'if (act === "livereplan") { replanNow(d); liveShow(); return true; }', 'if (act === "livereplan") { replanNow(d); return true; }', /^panel: \w+: Running late\? Re-plan from now: (nothing to see|out of sight)/, null, { panel: true }],
+      ['a re-plan that cannot be made saying nothing (E175)', 'const after = buildPlan(d); if (!after || after.error) { d.live = liveUndo; liveMsg = {', 'const after = { error: "planted" }; if (!after || after.error) { d.live = liveUndo; return false; liveMsg = {', /^panel: \w+: Running late\? Re-plan from now: nothing to see/, null, { panel: true }],
+      ['an open menu put back at its top whenever it is scrolled, so the countdown\'s last button stays below a tablet\'s edge (E176)', 'document.addEventListener("scroll", e => { const t = e.target; if (t && t.closest && t.closest(".menupanel")) return; replaceMenus(); }, true);', 'document.addEventListener("scroll", replaceMenus, true);', /^panel: \w+: Check the ship's clock: cannot be pressed/, null, { panel: true, size: 'tablet' }],
       ['the free time row\'s leave time taken from wherever the countdown counts from on the day', 'const st = alarmState(d, plan, { before: true }); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', 'const st = alarmState(d, plan); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', /^guard:.*free time/]];
     for (const [what, from, to, want, days, o = {}] of PLANTS) {
       const n = html.split(from).length - 1;
       if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html');
-      const r = await runTrip(browser, s2.base + 'index.html', o.size || 'phone', 'sample', { proof: true, moments: ['middle'], days: days || (d => /port/.test(d.type)), ship: want.source.includes("ship's clock"), screens: !!o.screens, screensOnly: !!o.screens }); s2.close();
+      const r = await runTrip(browser, s2.base + 'index.html', o.size || 'phone', 'sample', { proof: true, moments: o.panel ? [] : ['middle'], days: days || (d => /port/.test(d.type)), ship: !o.panel && want.source.includes("ship's clock"), screens: o.panel ? false : !!o.screens, screensOnly: !!o.screens, panel: !!o.panel }); s2.close();
       const hit = r.found.filter(x => want.test(x.b));
       check(`proof: the planted bug "${what}" is caught`, hit.length > 0, r.days ? `the check did not see it (${r.found.length ? r.found[0].b.slice(0, 120) : 'nothing found'}): it is blind` : 'NOT TESTED: no port day read');
       if (hit.length && process.env.VERBOSE) console.log(`   caught on ${hit[0].tag}: ${hit[0].b.slice(0, 160)}`); }

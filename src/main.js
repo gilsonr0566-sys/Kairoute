@@ -5171,7 +5171,7 @@ function placeMenu(m) {
       if (t.left <= 0 && t.height > vh * .6) minL = Math.max(minL, t.right + pad);          // side rail
       else if (t.bottom >= vh - 1 && t.width > vw * .6) maxB = Math.min(maxB, t.top - pad); // bottom bar
     } }
-  const w = Math.min(320, vw - minL - pad);
+  const w = Math.min(320, vw - minL - pad), was = p.scrollTop; // how far the menu was scrolled inside: kept (E176)
   p.style.position = "fixed"; p.style.width = w + "px"; p.style.minWidth = "0"; p.style.right = "auto";
   p.style.maxHeight = ""; p.style.overflowY = "auto";
   const b = sm.getBoundingClientRect();
@@ -5189,6 +5189,7 @@ function placeMenu(m) {
   }
   if (h <= below || below >= above) { p.style.top = (b.bottom + 4) + "px"; p.style.bottom = "auto"; p.style.maxHeight = Math.max(120, below) + "px"; }
   else { p.style.top = Math.max(pad, b.top - 4 - Math.min(h, above)) + "px"; p.style.bottom = "auto"; p.style.maxHeight = above + "px"; }
+  if (was) p.scrollTop = was;
 }
 document.addEventListener("toggle", e => { const m = e.target; if (m.matches && m.matches("details.planmore") && m.open) placeMenu(m); }, true);
 // The back-to-the-ship countdown never leaves the screen: once the page scrolls it out of view, it pins to the top.
@@ -5244,7 +5245,10 @@ function pinDay() {
   p.classList.toggle("on", !row && h.getBoundingClientRect().bottom < 8); // the pinned strip already says which day
 }
 const replaceMenus = () => { pinChip(); document.querySelectorAll("details.planmore[open]").forEach(placeMenu); };
-window.addEventListener("resize", replaceMenus); document.addEventListener("scroll", replaceMenus, true);
+// A menu scrolled inside itself stays where the finger took it: only the page or a panel of the page moving places the
+// open menus again (Dec 27, E176: every scroll inside a menu taller than the room left placed it again, back at its top,
+// so on a tablet's Guide the countdown's last button, Check the ship's clock, stayed below the screen's edge).
+window.addEventListener("resize", replaceMenus); document.addEventListener("scroll", e => { const t = e.target; if (t && t.closest && t.closest(".menupanel")) return; replaceMenus(); }, true);
 // ---- First-run walkthrough: four short, skippable screens; replay from Settings > How Kairoute works ----
 // Each screen promises only what works right now (aiCan): with the AI off there is no photo import and no Ask your guide.
 const coachSlides = () => [

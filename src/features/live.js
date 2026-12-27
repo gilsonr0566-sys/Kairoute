@@ -270,7 +270,7 @@ function liveAct(act, t) {
   const d = day();
   if (act === "wxswap") { d.rain = t.dataset.why === "heat" ? "heat" : true; d.wxKeep = false; save(); render(); return true; }
   if (act === "wxkeep") { d.wxKeep = true; save(); render(); return true; }
-  if (act === "livereplan") { replanNow(d); return true; }
+  if (act === "livereplan") { replanNow(d); liveShow(); return true; }
   if (act === "liveundo") { d.live = liveUndo; liveUndo = null; liveMsg = null; liveHold = Date.now() + 30 * 60e3; save(); render(); return true; }
   if (act === "livegps") { geoPerm = "unknown"; liveGeoStart(); render(); return true; }
   if (act === "livealerts") { try { Notification.requestPermission().then(() => render()); } catch (e) {} return true; }
@@ -379,7 +379,9 @@ function replanNow(d, o) {
   d.live = { at: Math.round(now), lat: from.lat, lng: from.lng, name: from.name, gps: !atStop || geoFresh(), atStop: !!cur, finish: Math.max(0, Math.round(o.finish || 0)),
     done: [...new Set(prevDone.concat(doneItems.filter(i => i.type === "stop").map(i => i.place.id)))], ate: [...new Set(prevAte.concat(doneItems.filter(i => i.type === "meal").map(i => i.meal.label)))],
     stamp: todayISO(d), preview: !isToday(d) };
-  const after = buildPlan(d); if (!after || after.error) { d.live = liveUndo; return false; }
+  // A re-plan that can't be made leaves the plan as it was, and says so where the re-plan's note shows (Dec 27, E175: it
+  // used to leave nothing to see, as if the button had not been pressed).
+  const after = buildPlan(d); if (!after || after.error) { d.live = liveUndo; liveMsg = { failed: true, day: d.id, at: Math.round(now), from: from.name || "where you are", why: after && after.error || "" }; save(); render(); return false; }
   const kept = new Set(after.stops.map(i => i.place.id)), lost = before.filter(s => !kept.has(s.id));
   const back = d.type === "port" ? "the ship" : d.type === "departure" ? "your " + MODES[d.mode].label.toLowerCase() : d.type === "embark" ? "boarding" : "the end of your day";
   liveMsg = { at: Math.round(now), auto: !!o.auto, behind: o.behind || 0, lost: lost.map(s => s.name), mustLost: lost.filter(s => s.mustSee).map(s => s.name), over: after.over, back, by: after.endBy };
@@ -389,13 +391,25 @@ function replanNow(d, o) {
   return true;
 }
 function liveBanner(d, plan) {
+  if (liveMsg && liveMsg.failed && liveMsg.day === d.id) return `<div class="banner warn" id="liveNote" role="status"><span><b>Couldn't re-plan from ${esc(liveMsg.from)} at ${fmt(liveMsg.at)}.</b>
+    ${liveMsg.why ? esc(liveMsg.why) + " " : ""}The plan below is as it was, and the countdown still counts to the time to leave.</span></div>`;
   if (!liveOn(d)) return "";
   const m = liveMsg, L = d.live, names = id => { const s = allSites(plan.city).find(x => x.id === id); return s ? s.name : null; };
   const done = (L.done || []).map(names).filter(Boolean);
-  return `<div class="banner ${m && m.lost.length ? "warn" : "ok"}" role="status"><span><b>${m && m.auto ? `You're running about ${dur(Math.round(m.behind))} behind, so I re-planned` : "Re-planned"} at ${fmt(L.at)}</b> from ${esc(L.name)}${L.preview ? " (preview)" : ""}.
+  return `<div class="banner ${m && m.lost.length ? "warn" : "ok"}" id="liveNote" role="status"><span><b>${m && m.auto ? `You're running about ${dur(Math.round(m.behind))} behind, so I re-planned` : "Re-planned"} at ${fmt(L.at)}</b> from ${esc(L.name)}${L.preview ? " (preview)" : ""}.
     ${m && m.lost.length ? ` Left out to get you to ${esc(m.back)} on time: <b>${m.lost.map(esc).join(", ")}</b>.${m.mustLost.length ? " That includes a must-see: there was no way to fit it." : ""}` : " Everything left still fits."}
     ${done.length ? `<span class="donebox"> Done: ${done.map(esc).join(", ")}.</span>` : ""}</span>
     <button class="btn ghost small" data-act="liveundo">Undo</button></div>`;
+}
+// A re-plan the traveler asked for is shown where they look: the countdown's panel closes and the Day plan's note (what
+// was left out, or that it could not be done) comes to the middle of the screen, clear of the day strip and countdown
+// that pin at its top once the page has moved, from any screen the countdown shows on (Dec 27, E175: from Guide, Choose
+// sights or the Tour it showed nothing, and on a Day plan read further down its note opened out of sight at the top).
+function liveShow() {
+  const cd = document.getElementById("cdCard"); if (cd) cd.open = false;
+  if (view !== "plan") { view = "plan"; render(); }
+  const n = document.getElementById("liveNote"); if (!n) return;
+  holdOff = renderNo; n.scrollIntoView({ block: "center" });
 }
 
 // ---------- 5. Back to the ship, train or plane: a live countdown from where you are ----------
