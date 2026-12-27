@@ -8,23 +8,9 @@
  "findings": [
   {
    "k": "NOID",
-   "t": "Harbour Beach: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
-   "x": {
-    "id": "src-harbour-beach"
-   }
-  },
-  {
-   "k": "NOID",
    "t": "Park or garden: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
    "x": {
     "id": "src-thrill-waterpark"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Harbor Lagoon: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
-   "x": {
-    "id": "src-harbor-lagoon"
    }
   },
   {
