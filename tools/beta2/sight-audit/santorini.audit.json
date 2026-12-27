@@ -14,17 +14,10 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Oia village: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "NOT",
+   "t": "Oia village: Wikidata says it is a settlement (village in Thira, Greece)",
    "x": {
     "id": "oia"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Akrotiri prehistoric town: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "akrotiri"
    }
   },
   {
@@ -44,7 +37,7 @@
   },
   {
    "k": "INFO",
-   "t": "5 sights, 0 day trips/towns; must-see: Fira caldera path, Oia village; top by fame: Fira caldera path 0, Oia village 0, Akrotiri prehistoric town 0, Pyrgos village 0, Museum of Prehistoric Thera 0",
+   "t": "6 sights, 0 day trips/towns; must-see: Fira caldera path, Oia village; top by fame: Oia village 33, Akrotiri prehistoric town 32, Nea Kameni 25, Museum of Prehistoric Thera 14, Fira caldera path 0, Pyrgos village 0",
    "x": {}
   }
  ],
@@ -86,11 +79,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 33,
    "unesco": false,
    "heritage": false,
-   "wd": "",
-   "src": [],
+   "wd": "Q1655349",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -119,11 +114,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 32,
    "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [],
+   "heritage": true,
+   "wd": "Q421232",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -177,7 +174,7 @@
   {
    "id": "prehistmus",
    "name": "Museum of Prehistoric Thera",
-   "local": "",
+   "local": "Μουσείο Προϊστορικής Θήρας",
    "lat": 36.4155,
    "lng": 25.432,
    "minutes": 45,
@@ -185,11 +182,14 @@
    "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 14,
    "unesco": false,
    "heritage": false,
    "wd": "Q16895556",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -204,8 +204,37 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The frescoes and finds from Akrotiri, right in Fira.",
-   "wdByName": true
+   "summary": "The frescoes and finds from Akrotiri, right in Fira."
+  },
+  {
+   "id": "src-q1547142",
+   "name": "Nea Kameni",
+   "local": "Νέα Καμένη Θήρας",
+   "lat": 36.4,
+   "lng": 25.4,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 25,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q1547142",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A listed historic sight in Santorini, named by 3 independent sources."
   }
  ]
 }
