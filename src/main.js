@@ -3398,12 +3398,19 @@ function fameMark(city, src) {
 // writer that slipped) is repaired for every city: a top famous sight hidden as a quick stop becomes a main sight,
 // the best known few are must-sees, and any the guide left out entirely are written in (their place comes from
 // the sources, never the AI).
+// A sports ground's fame is its club's and its matches': never a must-see by fame alone, whatever a travel guide lists it
+// for, unless it is an ancient one (Dec 27 2026, E172: a football stadium 38 min out by taxi opened a Hamburg day as a
+// must-see; the stadiums of Rome, Madrid and Barcelona, written about in 73 to 89 languages, rank among the twelve best
+// known places of their cities' sources).
+const srcSportOnly = x => srcHas2(x, /^(stadium|arena|sports-venue)$/) && !srcHas2(x, /^(archaeological|ancient-city|amphitheatre)$/);
 function famousTop(city, src) {
-  const vis = x => x.lat != null && ((x.src || []).some(t => /Wikivoyage|heritage|UNESCO/.test(t)) || srcFamed(x)) && !srcNotSpot(x);
+  const vis = x => x.lat != null && ((x.src || []).some(t => /Wikivoyage|heritage|UNESCO/.test(t)) || srcFamed(x)) && !srcNotSpot(x) && !srcSportOnly(x);
   const pts = (city.sites || []).filter(x => KEngine.fin(x.lat)), la = pts.map(x => x.lat).sort((a, b) => a - b), ln = pts.map(x => x.lng).sort((a, b) => a - b);
   const mid = pts.length ? { lat: la[pts.length >> 1], lng: ln[pts.length >> 1] } : null;
   return (src.stops || []).filter(x => vis(x) && (!mid || hav(x, mid) <= 8)).sort((a, b) => (b.sl || 0) - (a.sl || 0)).slice(0, 12);
 }
+// (the best known few a guide's must-sees are drawn from, read by tools/beta2/sight-rules-check.cjs and sources-verdict-check.cjs)
+if (typeof window !== "undefined") window.__kairouteFamousTop = (city, src) => famousTop(city, src).map(x => x.name);
 // A local name in another script (Greek, Arabic, Japanese...) has no letters left after keyOf(), and an empty name
 // "matches" anything, so local names only count when they still have letters to compare.
 const hasKey = n => !!n && keyOf(n).length >= 3;

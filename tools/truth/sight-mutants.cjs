@@ -10,7 +10,7 @@ const argv = process.argv.slice(2), oi = argv.indexOf('--only'), ONLY = oi >= 0 
 const file = path.resolve(argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--only') || 'beta2-site/index.html');
 const CHECK = path.join(__dirname, '..', 'beta2', 'sight-rules-check.cjs');
 const MUTANTS = [
-  { id: 'gone-offered', from: '  if (x.gone) return true;', to: '  if (false) return true;',
+  { id: 'gone-offered', from: '  if (srcGone(x)) return true;', to: '  if (false) return true;',
     was: 'The demolished Bastille offered as a must-see (outside test, Nov 22; escapes E5)' },
   { id: 'stadium-as-sight', from: 'if (srcHas2(x, /^(stadium|arena|sports-venue)$/) &&', to: 'if (false && srcHas2(x, /^(stadium|arena|sports-venue)$/) &&',
     was: 'A football stadium listed as a sight (first-timer walk, Nov 22; escapes E6)' },
@@ -76,6 +76,21 @@ const MUTANTS = [
     was: 'Marmaray, a rail line under the Bosphorus, a stop in Istanbul (Dec 4)' },
   { id: 'guide-listed-business-dropped', from: '!(srcGuideListed(x) && !srcHas2(x, /^(office-building|hotel)$/))', to: 'true',
     was: "The Maiden's Tower, the Burgtheater and the Spanish Riding School dropped as businesses though travel guides list them (Dec 4)" },
+  // Dec 27 2026 (E172): real places dropped for a fact read too broadly, and a stadium's fame made a must-see.
+  { id: 'concert-hall-dropped', from: 'srcHas2(x, /^(skyscraper|concert-hall|opera-house|theatre)$/) && srcGuideListed(x)', to: 'srcHas2(x, /^skyscraper$/) && srcGuideListed(x)',
+    was: 'The Elbphilharmonie, a concert hall with a hotel in its building, dropped from every Hamburg list as a hotel (live, Dec 27)' },
+  { id: 'listed-quarter-dropped', from: 'const srcListedQuarter = x => !!(x.heritage', to: 'const srcListedQuarter = x => false && !!(x.heritage',
+    was: 'The Speicherstadt, a listed warehouse quarter, and the Hundertwasserhaus dropped as "a district" (live, Dec 27)' },
+  { id: 'quarter-asked-hours', from: 'return [null, "Historic district", 60];', to: 'return [null, "Sight", 40];',
+    was: 'A listed quarter shown as a plain sight, asked for opening hours and kept to 9 am-5 pm (E158 class, Dec 27)' },
+  { id: 'standing-church-gone', from: 'const srcGone = x => !!x.gone && (', to: 'const srcGone = x => !!x.gone || false && (',
+    was: "St. James' Church and two more Hamburg churches, and Prague's Klausen Synagogue, dropped as gone though travel guides list them (live, Dec 27)" },
+  { id: 'stadium-famous', from: '&& !srcNotSpot(x) && !srcSportOnly(x);', to: '&& !srcNotSpot(x);',
+    was: 'A football stadium 38 min out by taxi opening a Hamburg day as a must-see (live, Dec 27)' },
+  { id: 'saved-stop-no-number', from: 'const wd = s.srcOnly ? srcWdOf(s) : "";', to: 'const wd = s.srcOnly ? s.wd : "";',
+    was: 'A stadium saved as a "Park or garden" by its name kept that kind though the sources say what it is (live Hamburg, Dec 27)' },
+  { id: 'facts-not-kept', from: 'if (srcKnown(x)) s.srcFacts = srcFactsOf(x);', to: '',
+    was: 'An older saved stop never keeps the facts it is judged on, so a later answer that leaves it out knows nothing of it (Dec 27)' },
 ];
 const html = fs.readFileSync(file, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sight-mutants-'));
 const real = spawnSync('node', [CHECK, file], { encoding: 'utf8' });

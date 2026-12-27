@@ -59,9 +59,20 @@ const srcKnown = x => Array.isArray(x && x.kinds) && x.kinds.length > 0;
 const srcHas2 = (x, re) => (x.kinds || []).some(k => re.test(k));
 const srcGuideListed = x => Array.isArray(x.src) && x.src.some(t => /Wikivoyage/.test(t));
 const srcListed = x => !!(x.unesco || x.heritage || srcGuideListed(x));
+// A quarter of the city that a heritage register and a travel guide both list is walked like an old town (the Speicherstadt,
+// Dec 27 2026, E172: a listed warehouse quarter dropped as "a district"); so is a listed street or a listed block of flats one
+// goes to look at (La Rambla, the Hundertwasserhaus), the facts calling it a building or a structure as well. A village beside
+// the city (only "settlement" in its facts) is still a day out, never a stop of the city's own list (Dobrota by Kotor, Nov 22).
+const srcListedQuarter = x => !!(x.heritage && srcGuideListed(x) && srcHas2(x, /^(settlement|admin-area|region)$/) && (srcHas2(x, /^region$/) || srcHas2(x, /^(building|structure)$/)));
+// Gone by the facts: the encyclopedia calls it a destroyed building, or it has an end date or a "destroyed" state of use
+// and nothing says it can still be seen. An end date or a destroyed state alone can belong to an earlier building on the
+// spot or to a loss since rebuilt (Dec 27 2026, E172: three Hamburg churches and a Prague synagogue, each a church or a
+// synagogue a travel guide lists today, had left every list): a travel guide's listing of a kind of place one visits
+// (a church, a synagogue, a monument) outweighs it. Never for a day out (farNotPlace keeps every gone place out).
+const srcGone = x => !!x.gone && (srcHas2(x, /^destroyed$/) || !srcGuideListed(x) || !srcHas2(x, SRC_SIGHT_KINDS));
 function srcNotPlace(x) {
   // Gone: demolished or destroyed (the Bastille fortress, whose square is what is left to see).
-  if (x.gone) return true;
+  if (srcGone(x)) return true;
   // A home now: the encyclopedia's own words say it was made into private flats or a private house and say nothing of
   // visits (Netley Castle, a Tudor fort, nine flats today; Dec 4). A travel guide's listing or World Heritage outweighs it.
   if (x.home && !x.unesco && !srcGuideListed(x)) return true;
@@ -76,11 +87,13 @@ function srcNotPlace(x) {
   if (!srcHas2(x, SRC_PLACE_KINDS) && !srcHas2(x, /^(settlement|admin-area)$/)) return true;
   if (srcHas2(x, /^continent$/)) return true;
   // A region, country or peninsula is no stop; an old town is (the Old City of Jerusalem is both a region and an old town).
-  if (srcHas2(x, /^region$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^(building|structure)$/) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
+  if (srcHas2(x, /^region$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^(building|structure)$/) && !x.unesco && !srcListedQuarter(x) && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
   if (srcHas2(x, /^(stadium|arena|sports-venue)$/) && !srcHas2(x, /^(archaeological|ancient-city|amphitheatre)$/) && !srcListed(x)) return true;
-  if (srcHas2(x, /^(settlement|admin-area)$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !x.unesco && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
+  if (srcHas2(x, /^(settlement|admin-area)$/) && !srcHas2(x, SRC_SIGHT_KINDS) && !x.unesco && !srcListedQuarter(x) && !SRC_OLD_TOWN.test(x.name + " " + (x.local || ""))) return true;
   // A tower block of offices is a stop when it has a viewing deck, or as a skyscraper a travel guide lists (The Shard).
-  const srcVisit = x => srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological|observation-deck)$/) || (srcHas2(x, /^skyscraper$/) && srcGuideListed(x));
+  // A concert hall, an opera house or a theatre a travel guide lists is visited, whatever else the building holds (Dec 27
+  // 2026, E172: the Elbphilharmonie, a concert hall with a hotel in it, had been dropped as a hotel).
+  const srcVisit = x => srcHas2(x, /^(museum|art-museum|church|cathedral|mosque|synagogue|temple|chapel|monastery|castle|palace|archaeological|observation-deck)$/) || (srcHas2(x, /^(skyscraper|concert-hall|opera-house|theatre)$/) && srcGuideListed(x));
   // A place a travel guide lists for visitors stays, unless it is an office block or a hotel: the Spanish Riding School,
   // the Burgtheater and the Maiden's Tower are businesses or organisations on paper and had been dropped (Dec 4).
   if (srcHas2(x, /^(university|school|hospital|station|airport|hotel|office-building|business)$/) && !srcVisit(x) && !x.unesco && !x.heritage && !(srcGuideListed(x) && !srcHas2(x, /^(office-building|hotel)$/))) return true;
@@ -121,6 +134,8 @@ const srcNotSpot = x => srcNotPlace(x) || srcNameNotSpot(x) || (!!x.localName &&
 // A source sight keeps the facts it was chosen on (rule R-15, E82, Dec 4): a saved guide that opens offline, or while the
 // helper refuses, still knows an organisation from a place, and today's rules read them (R-30).
 const srcSavedFacts = s => s && s.srcFacts ? Object.assign({}, s, s.srcFacts) : s;
+// What is kept: what the place is, and the listings that decide whether it is one (a travel guide's, a heritage register's).
+const srcFactsOf = x => ({ kinds: srcKnown(x) ? x.kinds.slice() : [], area: !!x.area, gone: !!x.gone, home: !!x.home, unesco: !!x.unesco, heritage: !!x.heritage, src: (x.src || []).slice() });
 const srcWdOf = s => s.wd || ((/^src-(q\d+)$/i.exec(String(s.id)) || [])[1] || "").toUpperCase();
 // What kind of stop a name describes: a typical visit length, a category and whether it is a walk-past stop.
 const SRC_KINDS = [
@@ -161,7 +176,10 @@ const SRC_KIND_FACTS = [
 // When the facts are known but name no kind of ours, a name word is trusted only where it can't contradict them: "Basilica
 // Cistern" is no church, a "Park" stadium no garden (Nov 23 card review). Otherwise it is a plain "Sight", which is always true.
 const SRC_NAME_SAFE = /^(Landmark|Square|Market|Catacombs)$/;
-const srcKindOf = x => { const k = srcKnown(x) && SRC_KIND_FACTS.find(([re]) => x.kinds.some(t => re.test(t)));
+// A listed quarter (srcListedQuarter) with no building or street in its facts is a district one walks, open air by the
+// one open-air rule (E158): never asked for opening hours, never kept to 9 am-5 pm.
+const srcKindOf = x => { if (srcKnown(x) && srcListedQuarter(x) && !srcHas2(x, SRC_SIGHT_KINDS) && !srcHas2(x, /^(building|structure|road|street)$/)) return [null, "Historic district", 60];
+  const k = srcKnown(x) && SRC_KIND_FACTS.find(([re]) => x.kinds.some(t => re.test(t)));
   if (!k) { const n = srcKind(x.name, x.local); return !srcKnown(x) || SRC_NAME_SAFE.test(n[1]) ? n : [null, "Sight", 40]; } const n = srcKind(x.name, x.local); return k[1] === "Temple" && n[1] === "Shrine" ? [null, "Shrine", k[2]] : [null, k[1], k[2]]; };
 // How long a visit takes grows with how much there is to see and how many people come to see it: a place written about
 // in 80+ languages (the Colosseum, Topkapı, the Louvre) has more rooms, more grounds and longer queues than the
@@ -222,12 +240,15 @@ const srcPartOf = (x, s, src) => {
   // A sight famous in its own right (Big Ben beside the abbey) is never just a part of its neighbour: the planner folds it
   // into one visit when both are picked.
   if (srcFamed(x)) return false;
+  // What it is, by its name or by its facts: a museum is a museum whether or not its name says so (Dec 27 2026, E172: a model
+  // railway museum, no word for "museum" in its name, became part of the listed quarter it stands in and left the list).
+  const kinds = [srcKind(x.name, x.local)[1]].concat(srcKnown(x) ? [srcKindOf(x)[1]] : []);
   // Nor is a museum travelers list on its own and many languages write about (the museum below a citadel, not in it).
-  if ((x.sl || 0) >= 30 && (x.src || []).some(t => /Wikivoyage/.test(t)) && srcKind(x.name, x.local)[1] === "Museum") return false;
+  if ((x.sl || 0) >= 30 && (x.src || []).some(t => /Wikivoyage/.test(t)) && kinds.includes("Museum")) return false;
   const r = srcReach(s); if (!r || x.lat == null || !KEngine.fin(s.lat) || hav(x, s) > r || (x.sl || 0) >= srcFame(s, src)) return false;
   // A museum, church or palace across from a park or on a square is its own visit; inside a castle's or an
   // ancient site's grounds it is part of that visit.
-  return !/^(Museum|Church|Mosque|Synagogue|Temple|Shrine|Palace|Castle or fort|Catacombs)$/.test(srcKind(x.name, x.local)[1]) || SRC_GROUNDS.test((s.category || "") + " " + s.name);
+  return !kinds.some(k => /^(Museum|Church|Mosque|Synagogue|Temple|Shrine|Palace|Castle or fort|Catacombs)$/.test(k)) || SRC_GROUNDS.test((s.category || "") + " " + s.name);
 };
 // The whole a sight is part of, by the encyclopedia's own "part of" / "located in" (sent by the helper), when that whole
 // is a place on the list within a kilometre and one visited as a whole: a museum, a castle or fortress, an ancient site
@@ -395,7 +416,11 @@ function sourceSights(city, src) {
   for (const s of allSites(city)) if (s.srcOnly && !s.enN) { const en = enSight({ name: s.name, local: s.local, sl: s.fame }, s.category); if (en) Object.assign(s, en); s.enN = 1; }
   // A sight a saved guide got from the sources takes the sources' checked point now (the helper cross-checks the travel
   // guide, the encyclopedia and the map: Nov 22, a synagogue had been 2 km out of the old town it stands in).
-  for (const s of allSites(city)) if (s.srcOnly && s.wd) { const x = src.stops.find(y => y.wd === s.wd); if (!x || x.lat == null || !KEngine.fin(x.lat)) continue;
+  // A stop saved before its encyclopedia number was kept beside it is found by the number its id carries ("src-q150933"),
+  // and from now on keeps that number and the facts the sources give today (Dec 27 2026, E172: a stadium saved as a "Park
+  // or garden" by its name never took its kind, and a saved guide whose answer later leaves a stop out still knows it).
+  for (const s of allSites(city)) { const wd = s.srcOnly ? srcWdOf(s) : ""; const x = wd ? src.stops.find(y => y.wd === wd) : null; if (!x || x.lat == null || !KEngine.fin(x.lat)) continue;
+    if (!s.wd) s.wd = wd; if (srcKnown(x)) s.srcFacts = srcFactsOf(x);
     if (!KEngine.fin(s.lat) || hav(s, x) > 0.05) { s.lat = x.lat; s.lng = x.lng; } if (x.posDoubt) s.posDoubt = true; else delete s.posDoubt;
     // Its kind and visit length from the facts, where the saved one is still the old name-word guess (never a length
     // the traveler or a big stop's parts changed).
@@ -466,7 +491,7 @@ function sourceSights(city, src) {
   const make = (x, extra) => {
     const [, cat, min0] = srcKindOf(x), q = !extra.far && cat === "Landmark" && (x.sl || 0) < SRC_WIDE, min = srcMinutes(cat, min0, x.sl);
     const st = normSite({ id: "src-" + (x.wd || keyOf(x.name).replace(/ /g, "-")), name: showN(x.name), lat: x.lat, lng: x.lng, minutes: q ? 10 : min, category: cat, summary: srcSummary(x, cat, area), web: x.web, kind: "touristy", quick: q }, 0);
-    Object.assign(st, { srcOnly: true, fame: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, src: x.src || [], local: x.local, wd: x.wd, srcFacts: { kinds: srcKnown(x) ? x.kinds.slice() : [], area: !!x.area, gone: !!x.gone, home: !!x.home } }, extra);
+    Object.assign(st, { srcOnly: true, fame: x.sl || 0, unesco: !!x.unesco, heritage: !!x.heritage, src: x.src || [], local: x.local, wd: x.wd, srcFacts: srcFactsOf(x) }, extra);
     // The helper's sources disagree on where it is and nothing settles it: said so on its card and on rides to it.
     if (x.posDoubt) st.posDoubt = true;
     const en = enSight(x, cat); if (en) Object.assign(st, en); st.enN = 1;
