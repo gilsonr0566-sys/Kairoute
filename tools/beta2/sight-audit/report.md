@@ -229,7 +229,8 @@
 - FAME #1 best known nearby, "Lisbon Metro" (44 Wikipedia languages, Q746032), is not offered
 - FAME #4 best known nearby, "Siege of Lisbon" (31 Wikipedia languages, Q815177), is not offered
 - FAME must-see "Castle of Saint George|São Jorge Castle" is offered (Castle of Saint George) but not marked must-see
-- INFO 28 sights, 0 day trips/towns; must-see: Jerónimos Monastery, Belém Tower; top by fame: Belém Tower 57, Jerónimos Monastery 53, 25 de Abril Bridge 34, Lisbon Cathedral 32, Praça do Comércio 32, Padrão dos Descobrimentos 32, Castle of Saint George 31, Santa Justa Lift 26
+- INFO 28 sights, 1 day trips/towns; must-see: Jerónimos Monastery, Belém Tower, 25 de Abril Bridge; top by fame: Belém Tower 57, Jerónimos Monastery 53, 25 de Abril Bridge 35, Lisbon Cathedral 33, Praça do Comércio 32, Padrão dos Descobrimentos 32, Castle of Saint George 31, Santa Justa Lift 26
+- INFO day trips: Sintra
 
 ## Madrid (Madrid, built-in guide)
 - POS Nuevos Ministerios {Q2705508 by name}: app 40.44396,-3.69346 is 0.26 km from the map's Nuevos Ministerios (node/4998670036, 40.44584,-3.69170); Wikidata 0.05 km from the map

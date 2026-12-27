@@ -75,7 +75,12 @@
   },
   {
    "k": "INFO",
-   "t": "28 sights, 0 day trips/towns; must-see: Jerónimos Monastery, Belém Tower; top by fame: Belém Tower 57, Jerónimos Monastery 53, 25 de Abril Bridge 34, Lisbon Cathedral 32, Praça do Comércio 32, Padrão dos Descobrimentos 32, Castle of Saint George 31, Santa Justa Lift 26",
+   "t": "28 sights, 1 day trips/towns; must-see: Jerónimos Monastery, Belém Tower, 25 de Abril Bridge; top by fame: Belém Tower 57, Jerónimos Monastery 53, 25 de Abril Bridge 35, Lisbon Cathedral 33, Praça do Comércio 32, Padrão dos Descobrimentos 32, Castle of Saint George 31, Santa Justa Lift 26",
+   "x": {}
+  },
+  {
+   "k": "INFO",
+   "t": "day trips: Sintra",
    "x": {}
   }
  ],
@@ -150,8 +155,8 @@
    "category": "Landmark",
    "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 34,
+   "mustSee": true,
+   "fame": 35,
    "unesco": false,
    "heritage": true,
    "wd": "Q721152",
@@ -182,7 +187,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 32,
+   "fame": 33,
    "unesco": false,
    "heritage": true,
    "wd": "Q432290",
@@ -354,7 +359,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Climbing the monument gives you a spectacular view of Belém."
+   "summary": "Taking the elevator to the top of the monument gives you a spectacular view of Belém. There is also a small exhibition space, included in admission, in the base"
   },
   {
    "id": "src-q1601019",
@@ -883,7 +888,7 @@
    "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 4,
+   "fame": 5,
    "unesco": false,
    "heritage": true,
    "wd": "Q1954392",
@@ -930,6 +935,34 @@
    "merged": [],
    "posDoubt": false,
    "summary": "Formal park with expansive views down toward the city and water from Miradouro Parque Eduardo VII. Home to the wonderful Estufa Fria greenhouse gardens."
+  },
+  {
+   "id": "trip-q190187",
+   "name": "Sintra",
+   "local": "",
+   "lat": 38.79736,
+   "lng": -9.39042,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 74,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q190187",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train from Lisboa Rossio: the map shows the line, but its times are not confirmed. About 90 min one way is an estimate; check the times before you go.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A beautiful UNESCO World Heritage site town 40 minutes by car/train from Lisbon."
   }
  ]
 }
