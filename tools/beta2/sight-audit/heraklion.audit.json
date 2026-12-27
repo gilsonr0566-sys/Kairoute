@@ -45,7 +45,7 @@
   },
   {
    "k": "LEN",
-   "t": "Fortifications of Heraklion {Q20127741 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
+   "t": "Fortifications of Heraklion: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
     "id": "wv~Q20127741",
     "min": 30,
@@ -61,18 +61,14 @@
   },
   {
    "k": "POS",
-   "t": "Kali Limenes (Fair Havens) [day trip] {Q11818846 by name}: app 34.93300,24.81500 is 1.20 km from the map's Kali Limenes (node/3784701989, 34.93176,24.80192); Wikidata 0.27 km from the map",
+   "t": "Kali Limenes (Fair Havens) [day trip] {Q11818846 by name}: app is 1.39 km from Wikidata's point (not on the map by id)",
    "x": {
-    "d": 1.2002988957781713,
+    "d": 1.3890854748412158,
     "id": "fairhavens-far",
     "wd": "Q11818846",
     "app": [
      34.933,
      24.815
-    ],
-    "map": [
-     34.9317623,
-     24.80192
     ],
     "wdpt": [
      34.92969444444444,
@@ -81,8 +77,15 @@
    }
   },
   {
+   "k": "NOT",
+   "t": "Kali Limenes (Fair Havens) [day trip] {Q11818846 by name}: Wikidata says it is a settlement (Greek village and port in Herakleion, Crete)",
+   "x": {
+    "id": "fairhavens-far"
+   }
+  },
+  {
    "k": "INFO",
-   "t": "11 sights, 2 day trips/towns; must-see: Palace of Knossos, Heraklion Archaeological Museum, Church of Saint Titus; top by fame: Palace of Knossos 0, Heraklion Archaeological Museum 0, Venetian harbor and Koules fortress 0, Lions Square and 25th August Street 0, Church of Saint Titus 0, Agios Minas Cathedral 0, 1866 Street market 0, Historical Museum of Crete 0",
+   "t": "11 sights, 2 day trips/towns; must-see: Palace of Knossos, Heraklion Archaeological Museum, Church of Saint Titus; top by fame: Palace of Knossos 72, Heraklion Archaeological Museum 21, Agios Minas Cathedral 21, Venetian harbor and Koules fortress 20, Church of Saint Titus 13, Historical Museum of Crete 12, Natural History Museum of Crete 12, Fortifications of Heraklion 10",
    "x": {}
   },
   {
@@ -103,11 +106,16 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 72,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q9054457",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -132,7 +140,7 @@
   {
    "id": "heramuseum",
    "name": "Heraklion Archaeological Museum",
-   "local": "",
+   "local": "Αρχαιολογικό Μουσείο Ηρακλείου",
    "lat": 35.339,
    "lng": 25.137,
    "minutes": 75,
@@ -140,11 +148,15 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 21,
    "unesco": false,
    "heritage": false,
    "wd": "Q636972",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -153,8 +165,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The world's finest Minoan collection, including the real frescoes of Knossos.",
-   "wdByName": true
+   "summary": "The world's finest Minoan collection, including the real frescoes of Knossos."
   },
   {
    "id": "koules",
@@ -164,14 +175,19 @@
    "lng": 25.1376,
    "minutes": 40,
    "category": "Fortress",
-   "kind": "touristy",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 20,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -195,14 +211,16 @@
    "lng": 25.1336,
    "minutes": 40,
    "category": "Old town",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 3,
    "unesco": false,
    "heritage": false,
    "wd": "Q6555912",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -226,14 +244,19 @@
    "lng": 25.135,
    "minutes": 20,
    "category": "Bible site",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 13,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -254,7 +277,7 @@
   {
    "id": "minas",
    "name": "Agios Minas Cathedral",
-   "local": "",
+   "local": "Μητροπολιτικός Ναός Αγίου Μηνά Ηρακλείου",
    "lat": 35.3375,
    "lng": 25.131,
    "minutes": 20,
@@ -262,11 +285,16 @@
    "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 21,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q2942217",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -275,8 +303,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "One of the largest churches in Greece, dedicated to the city's patron saint.",
-   "wdByName": true
+   "summary": "One of the largest churches in Greece, dedicated to the city's patron saint."
   },
   {
    "id": "market",
@@ -307,19 +334,23 @@
   {
    "id": "wv~Q4204518",
    "name": "Historical Museum of Crete",
-   "local": "",
+   "local": "Ιστορικό Μουσείο Κρήτης",
    "lat": 35.341806,
    "lng": 25.131167,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 12,
    "unesco": false,
    "heritage": false,
    "wd": "Q4204518",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -328,25 +359,29 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Covers the story of Crete from the Byzantine era to the present day. It includes material on World War II and the German occupation, which was displayed in the ",
-   "wdByName": true
+   "summary": "Covers the story of Crete from the Byzantine era to the present day. It includes material on World War II and the German occupation, which was displayed in the "
   },
   {
    "id": "wv~Q20127741",
    "name": "Fortifications of Heraklion",
-   "local": "",
+   "local": "Ενετικά τείχη Ηρακλείου",
    "lat": 35.332707,
    "lng": 25.130661,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 10,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q20127741",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -355,8 +390,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The Fortifications of Heraklion are among the most impressive Venetian defensive works in the Mediterranean, encircling the old city of Heraklion. Built between",
-   "wdByName": true
+   "summary": "The Fortifications of Heraklion are among the most impressive Venetian defensive works in the Mediterranean, encircling the old city of Heraklion. Built between"
   },
   {
    "id": "wv~Q6980521",
@@ -366,14 +400,18 @@
    "lng": 25.12668,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 12,
    "unesco": false,
    "heritage": false,
    "wd": "Q6980521",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -388,19 +426,23 @@
   {
    "id": "wv~Q38285052",
    "name": "Saint Peter of the Dominicans, Heraklion",
-   "local": "",
+   "local": "Ναός του Αγίου Πέτρου των Δομινικανών (Ηράκλειο)",
    "lat": 35.34244,
    "lng": 25.131791,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 4,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q38285052",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -409,8 +451,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "(Greek: Agios Petros Dominikanon).",
-   "wdByName": true
+   "summary": "(Greek: Agios Petros Dominikanon)."
   },
   {
    "id": "phaistos-far",
@@ -420,14 +461,16 @@
    "lng": 24.8137,
    "minutes": 75,
    "category": "Half-day",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 38,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
