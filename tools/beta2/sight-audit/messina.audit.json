@@ -34,13 +34,6 @@
   },
   {
    "k": "NOID",
-   "t": "Local sight: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~Q3944604"
-   }
-  },
-  {
-   "k": "NOID",
    "t": "Villa de Pasquale: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "wv~villa-de-pasquale"
@@ -79,7 +72,7 @@
   },
   {
    "k": "NOID",
-   "t": "Local sight [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "t": "Local sight (Palazzo Corvaja) [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "taormina-far~Q7126984"
    }
@@ -128,7 +121,7 @@
   },
   {
    "k": "INFO",
-   "t": "day trips: Taormina, Reggio Calabria (ancient Rhegium), Piazza IX Aprile, Torre dell'Orologio/ Porta di Mezzo,, Local sight, Badia Vecchia Palace, Palazzo dei Duchi di Santo Stefano, Naumachie, Cuseni House, Isola Bella, National Museum of Magna Græcia, Reggio Calabria Cathedral, Aragonese Castle, Chiesa degli Ottimati, Shrine of Sant'Antonio, Villa Genoese Zerbi, Basilica dell'Eremo",
+   "t": "day trips: Taormina, Reggio Calabria (ancient Rhegium), Piazza IX Aprile, Torre dell'Orologio/ Porta di Mezzo,, Local sight (Palazzo Corvaja), Badia Vecchia Palace, Palazzo dei Duchi di Santo Stefano, Naumachie, Cuseni House, Isola Bella, National Museum of Magna Græcia, Reggio Calabria Cathedral, Aragonese Castle, Chiesa degli Ottimati, Shrine of Sant'Antonio, Villa Genoese Zerbi, Basilica dell'Eremo",
    "x": {}
   }
  ],
@@ -512,20 +505,24 @@
   },
   {
    "id": "wv~Q3944604",
-   "name": "Local sight",
+   "name": "Local sight (Sacrario di Cristo Re)",
    "local": "",
    "lat": 38.19627,
    "lng": 15.55169,
    "minutes": 30,
    "category": "Sight",
-   "kind": "touristy",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 1,
    "unesco": false,
    "heritage": false,
-   "wd": "",
-   "src": [],
+   "wd": "Q3944604",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikivoyage (Italian)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -630,10 +627,10 @@
    "local": "Fontana di Orione",
    "lat": 38.19227,
    "lng": 15.55428,
-   "minutes": 30,
+   "minutes": 10,
    "category": "Landmark",
    "kind": "local",
-   "quick": false,
+   "quick": true,
    "mustSee": false,
    "fame": 5,
    "unesco": false,
@@ -847,7 +844,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 80,
+   "fame": 81,
    "unesco": false,
    "heritage": false,
    "wd": "Q199952",
@@ -946,7 +943,7 @@
   },
   {
    "id": "taormina-far~Q7126984",
-   "name": "Local sight",
+   "name": "Local sight (Palazzo Corvaja)",
    "local": "",
    "lat": 37.85394,
    "lng": 15.28848,
