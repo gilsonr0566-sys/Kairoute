@@ -3,7 +3,7 @@
  "label": "Vienna, Austria",
  "centre": {
   "lat": 48.20722,
-  "lng": 16.36993
+  "lng": 16.3692
  },
  "findings": [
   {
@@ -24,112 +24,30 @@
    }
   },
   {
-   "k": "FAME",
-   "t": "#1 best known nearby, \"Battle of Vienna\" (65 Wikipedia languages, Q200855), is not offered",
+   "k": "POS",
+   "t": "Baden [day trip]: app is 0.53 km from Wikidata's point (not on the map by id)",
    "x": {
-    "wd": "Q200855",
-    "sl": 65
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#2 best known nearby, \"Vienna Convention on Diplomatic Relations\" (53 Wikipedia languages, Q659717), is not offered",
-   "x": {
-    "wd": "Q659717",
-    "sl": 53
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#3 best known nearby, \"Vienna Convention on the Law of Treaties\" (50 Wikipedia languages, Q239768), is not offered",
-   "x": {
-    "wd": "Q239768",
-    "sl": 50
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#4 best known nearby, \"First Turkish Siege of Vienna\" (48 Wikipedia languages, Q207576), is not offered",
-   "x": {
-    "wd": "Q207576",
-    "sl": 48
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#5 best known nearby, \"Vienna metro\" (48 Wikipedia languages, Q209400), is not offered",
-   "x": {
-    "wd": "Q209400",
-    "sl": 48
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#6 best known nearby, \"Austrian State Treaty\" (42 Wikipedia languages, Q306535), is not offered",
-   "x": {
-    "wd": "Q306535",
-    "sl": 42
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#7 best known nearby, \"Vienna New Year's Concert\" (42 Wikipedia languages, Q339152), is not offered",
-   "x": {
-    "wd": "Q339152",
-    "sl": 42
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#8 best known nearby, \"Strategic Arms Limitation Talks\" (37 Wikipedia languages, Q623994), is not offered",
-   "x": {
-    "wd": "Q623994",
-    "sl": 37
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#9 best known nearby, \"Vienna City Hall\" (37 Wikipedia languages, Q686468), is not offered",
-   "x": {
-    "wd": "Q686468",
-    "sl": 37
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#10 best known nearby, \"2020 Vienna attacks\" (37 Wikipedia languages, Q101095813), is not offered",
-   "x": {
-    "wd": "Q101095813",
-    "sl": 37
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#11 best known nearby, \"Vienna Basin\" (32 Wikipedia languages, Q688715), is not offered",
-   "x": {
-    "wd": "Q688715",
-    "sl": 32
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#12 best known nearby, \"Vienna Convention on Consular Relations\" (31 Wikipedia languages, Q700855), is not offered",
-   "x": {
-    "wd": "Q700855",
-    "sl": 31
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "#14 best known nearby, \"meridian circle\" (29 Wikipedia languages, Q364882), is not offered",
-   "x": {
-    "wd": "Q364882",
-    "sl": 29
+    "d": 0.5258710564437032,
+    "id": "trip-q486450",
+    "wd": "Q486450",
+    "app": [
+     48.00333,
+     16.23111
+    ],
+    "wdpt": [
+     48.0075,
+     16.234444444444
+    ]
    }
   },
   {
    "k": "INFO",
-   "t": "46 sights, 0 day trips/towns; must-see: Schönbrunn Palace, Belvedere, St. Stephen's Cathedral, Kunsthistorisches Museum, Vienna State Opera house, Albertina, Hofburg Palace, Ernst-Happel-Stadion; top by fame: Schönbrunn Palace 66, Belvedere 62, St. Stephen's Cathedral 60, Vienna State Opera house 55, Hofburg Palace 55, Kunsthistorisches Museum 52, Ernst-Happel-Stadion 52, Albertina 47",
+   "t": "46 sights, 1 day trips/towns; must-see: Schönbrunn Palace, Belvedere, St. Stephen's Cathedral, Kunsthistorisches Museum, Vienna State Opera house, Albertina, Hofburg Palace, Ernst-Happel-Stadion; top by fame: Schönbrunn Palace 66, Belvedere 62, St. Stephen's Cathedral 60, Vienna State Opera house 56, Hofburg Palace 55, Kunsthistorisches Museum 52, Ernst-Happel-Stadion 52, Albertina 47",
+   "x": {}
+  },
+  {
+   "k": "INFO",
+   "t": "day trips: Baden",
    "x": {}
   }
  ],
@@ -273,7 +191,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 55,
+   "fame": 56,
    "unesco": false,
    "heritage": true,
    "wd": "Q209937",
@@ -492,7 +410,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 43,
+   "fame": 44,
    "unesco": false,
    "heritage": false,
    "wd": "Q304037",
@@ -665,6 +583,36 @@
    "merged": [],
    "posDoubt": false,
    "summary": "A small museum devoted to the history of popular entertainment."
+  },
+  {
+   "id": "src-q308720",
+   "name": "Burgtheater",
+   "local": "",
+   "lat": 48.21032,
+   "lng": 16.36148,
+   "minutes": 30,
+   "category": "Theatre",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 43,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q308720",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (German)",
+    "Wikipedia in German"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A theatre in Vienna, Austria, named by 3 independent sources."
   },
   {
    "id": "src-q686544",
@@ -1130,36 +1078,6 @@
    "summary": "An imposing Soviet-style monument near Karlsplatz commemorates the Soviet victory in Vienna over the Nazi army."
   },
   {
-   "id": "src-q129612",
-   "name": "Tram transport in Vienna",
-   "local": "Transkription",
-   "lat": 48.2082,
-   "lng": 16.3725,
-   "minutes": 40,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 28,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q129612",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "A sight in Vienna, Austria, named by 3 independent sources."
-  },
-  {
    "id": "src-q689008",
    "name": "St. Rupert's Church",
    "local": "Ruprechtskirche",
@@ -1561,6 +1479,35 @@
    "merged": [],
    "posDoubt": false,
    "summary": "It was built to thank for the access to the fresh water pipeline going to the central imperial palace for Margareten in 1835/36. It features Saint Margarete kil"
+  },
+  {
+   "id": "trip-q486450",
+   "name": "Baden",
+   "local": "",
+   "lat": 48.00333,
+   "lng": 16.23111,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 0,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q486450",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train from Wien Praterstern: the map shows the line, but its times are not confirmed. About 95 min one way is an estimate; check the times before you go.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "bei Wien, is a smaller historic town 25 km south of Vienna. Famous for its bathes and thermal waters. It features many beautiful buildings and parks from the Bi"
   }
  ]
 }
