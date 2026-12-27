@@ -26,10 +26,11 @@ const printBook = s => { const t = String((s && s.tickets) || "").trim(); return
 // Checks read one day's printed page (tools/ways/next-departure-check.cjs).
 if (typeof window !== "undefined") window.__kairoutePrintDay = i => printDay(trip.days[i], i);
 function printDay(d, i) {
-  const n = trip.days.indexOf(d) + 1, head = `<div class="pdhead"><div class="pdnum">Day ${n}</div><div><h2>${esc(placeLabel(d) || "Day " + n)}</h2><div class="pddate">${esc(printDate(d.date))} · ${esc(typeInfo(d.type).short)}</div></div></div>`;
+  const n = trip.days.indexOf(d) + 1, head = `<div class="pdhead"><div class="pdnum">Day ${n}</div><div><h2>${esc(placeLabel(d) || "Day " + n)}</h2><div class="pddate">${esc(printDate(d.date))} · ${esc(kindOf(d).short)}</div></div></div>`;
   if (d.type === "sea") return `<section class="pday sea">${head}<p>A day at sea. Nothing to plan ashore.</p></section>`;
   const city = cityFor(d);
   if (noShore(d)) return `<section class="pday">${head}<p>${esc(dayMeta(d))}.</p></section>`;
+  if (!city && lostWhy(d)) return `<section class="pday">${head}<p>${esc(lostWhy(d))}</p></section>`; // a day saved with what this version doesn't know (E170)
   if (!city) return `<section class="pday">${head}<p>The guide for ${esc(d.destination || "this place")} isn't built yet, so there are no stops to print.</p></section>`;
   refillIfNeeded(d, city); if (!d.selected) seedPicks(d, city);
   const plan = buildPlan(d);
@@ -38,7 +39,7 @@ function printDay(d, i) {
   const keys = [];
   if (d.type === "port") { if (d.portArrive) keys.push(["Ship docks", esc(d.portArrive)]); if (d.allAboard) keys.push(["All aboard", esc(d.allAboard) + (d.shipOff ? " ship time" : "")]); if (d.tender) keys.push(["Tender port", "small boats take you ashore"]); }
   if (d.type === "embark" && d.allAboard) keys.push(["All aboard", esc(d.allAboard)]);
-  if (d.type === "arrival" || d.type === "departure") keys.push([`${esc(MODES[d.mode].label)} ${d.type === "arrival" ? "arrives" : "leaves"}`, esc(d.time || "?")]);
+  if (d.type === "arrival" || d.type === "departure") keys.push([`${esc((MODES[d.mode] || MODES.flight).label)} ${d.type === "arrival" ? "arrives" : "leaves"}`, esc(d.time || "?")]);
   if (fixedTitle(d) && plan.w.tail.length) { try { const st = alarmState(d, plan, { before: true }); if (st && st.leaveBy != null) keys.push(["Leave by", `<b>${fmt(st.leaveBy)}</b>${st.from && st.from.name ? ` from ${esc(st.from.name)}` : ""}`]); keys.push([d.type === "port" ? "Back at the ship by" : "Be there by", fmt(plan.endBy)]); } catch (e) {} }
   else keys.push(["Sightseeing", `${fmt(plan.start)} to ${fmt(plan.endBy)}`]);
   let k = 0;

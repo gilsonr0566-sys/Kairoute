@@ -351,8 +351,10 @@ jobs:
           if-no-files-found: ignore
 
   screen:
-    name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, sizes, voices, the guard"
+    name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, sizes, voices, the guard"
     runs-on: ubuntu-latest
+    # Dec 27 (E170): the check of trips saved oddly took 3 min on the cloud machine; this part took 18.6 min before it
+    # (run 52131288932).
     timeout-minutes: 35  # Dec 18 (E118): 19 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 26
     steps:
       - uses: actions/checkout@v4
@@ -368,6 +370,11 @@ jobs:
           git clone -q --depth 12 https://github.com/gilsonr0566-sys/Kairoute-Beta2 /tmp/b2pub
           OLD=""; for c in $(git -C /tmp/b2pub log --format='%h %s' -n 12 -- index.html | awk '{ id=$5; if (!(id in seen)) { seen[id]=1; print $1 } }' | sed -n '1p;2p'); do git -C /tmp/b2pub show $c:index.html > /tmp/old-$c.html; OLD="$OLD /tmp/old-$c.html"; done
           node tools/beta2/screen-gate.cjs beta2-site/index.html $OLD 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A trip saved oddly opens on every screen, six trips taken in four ways (this device, the trips list, another device, a group's owner), phone and tablet; 9 planted bugs caught (R-09)
+        if: always()
+        # Dec 27 (E170): the press-every-button run found a trip whose days had no way of travel stopping the Trip page
+        # with an error; its odd group runs only at night and after a publish, never here.
+        run: node tools/ui/odd-saved-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |

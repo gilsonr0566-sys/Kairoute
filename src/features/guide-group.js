@@ -100,6 +100,7 @@ function grpInstall(j, code, open) {
   const mine = new Map(((cur && cur.days) || []).filter(d => d.grpOwn).map(d => [d.id, d]));
   try { localStorage.setItem(GRP_LEAD, JSON.stringify({ code, days: lead.days })); } catch (e) {}
   const t = JSON.parse(JSON.stringify(lead)); t.id = id; t.name = "Group: " + (j.name || tripName(lead)); t.group = code; t.journal = (cur && cur.journal) || {};
+  repairDays(t); // E170: the owner's trip as sent, put in the shape every screen reads before the member's own days join it
   t.days = t.days.map(ld => { const m = mine.get(ld.id); return m ? Object.assign(grpWithPlan(ld, m), { grpOwn: true }) : ld; });
   t.active = cur ? Math.max(0, Math.min(cur.active || 0, t.days.length - 1)) : Math.max(0, Math.min(lead.active || 0, t.days.length - 1));
   if (trip && trip.id === id) { trip = t; if (!trip.prefs) trip.prefs = defaultPrefs(); save(); return; }
@@ -273,7 +274,7 @@ function grpMenuHTML(d) {
 function grpMakeOwn(d) { d.grpOwn = true; if (Array.isArray(d.selected)) d.ownList = true; if (Array.isArray(d.grpOrder)) d.grpOrderSel = grpSelSig(d); save(); grpHello(); }
 function grpFollow(d) {
   const ld = grpLeadDay(d.id); const i = trip.days.indexOf(d); if (i < 0) return;
-  if (ld) trip.days[i] = JSON.parse(JSON.stringify(ld)); else { delete d.grpOwn; }
+  if (ld) trip.days[i] = repairDay(JSON.parse(JSON.stringify(ld))) || d; else { delete d.grpOwn; }
   save(); grpHello();
   const offered = (((grp.offers || {})[d.id]) || []).some(o => o.who === grpWho);
   if (offered) grpCall({ op: "offer", code: grp.code, who: grpWho, dayId: d.id, day: {}, withdraw: true }).catch(() => {});
@@ -368,7 +369,7 @@ if (typeof window !== "undefined") {
   window.__kairouteGrpRide = (k, v) => { if (v) { transitMem[k] = v; nearGen++; } else if (v === null && k in transitMem) { delete transitMem[k]; nearGen++; } return transitMem[k] || null; }; // group-check: a ride answer on this phone (plans again with it; null forgets it)
   window.__kairouteGrpPairKey = (a, b) => pairKey(a, b);
   window.__kairouteGroup = { lead: grpLead, join: grpJoin, push: () => { grpLastLive = ""; if (grp) grp.tripAt = 0; return grpPush(); }, poll: grpPoll, regroup: grpRegroup, offlineNote: ms => grpSignalText(ms),
-    state: () => grp, meet: i => grpMeet(buildPlan(trip.days[i])), hello: () => grpHello() };
+    state: () => grp, meet: i => grpMeet(buildPlan(trip.days[i])), hello: () => grpHello(), install: (j, code) => grpInstall(j, code, true) }; // install: tools/ui/odd-saved-check.cjs (E170)
   // For tools/beta2/group-check.cjs: the app's state lives in one closure.
   window.__kairouteGrpT = { get trip() { return trip; }, set trip(v) { trip = v; }, get library() { return library; }, get view() { return view; }, set view(v) { view = v; }, set setSec(v) { setSec = v; },
     buildPlan, render, save, storeInLibrary, allSites, cityFor, noShore, day: () => day() };

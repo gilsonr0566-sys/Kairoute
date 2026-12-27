@@ -57,7 +57,8 @@ one is cut off. **BUILT**
    hours of each day; a sight left out is said beside the day shown, with that day's numbers; the hours reader.
 5. **Phone flow.** The real app at phone size: taps, ticks, timing. **5b:** days swapped, removed and locked. **5c:** the day itself: every ship, train and flight day with the phone's clock set inside it, at four moments, on phone and tablet (the app's own guard, the countdown, the ship's clock question, nothing laid over the plan).
 6. **What the traveler sees.** Screen rules on every day, phones set to other time zones, no signal, trips saved by
-   the last two published versions, 5 screen sizes, all recorded voices, and the app's own safety guard.
+   the last two published versions, trips saved oddly (by another version, a damaged copy, another device or a group's
+   owner) opening on every screen, 5 screen sizes, all recorded voices, and the app's own safety guard.
 7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
    outside text never run as code, the app claims nothing the AI can't do.
@@ -141,12 +142,12 @@ until fixed (escapes.md E16). The leaving-days fix asks the traveler which night
 | 5 | Randomized and property-based tests | Unusual trips plus independent rules on every day; a new seed nightly | BUILT |
 | 6 | Every failure a permanent regression test | Escaped-bug log, planted bugs, nightly seeds kept | RUNNING. Nightly failures added to the saved trips automatically: PLANNED |
 | 7 | Independently verify safety calculations | Independent safety checker | BUILT |
-| 8 | Every route a plan is made, changed, saved or shown | Phone flow, screen check, older saved trips, trip copy, group trips | BUILT. Print and share view: PLANNED |
+| 8 | Every route a plan is made, changed, saved or shown | Phone flow, screen check, older saved trips, trip copy, group trips, a trip taken in from another device or a group's owner | BUILT. Print and share view: PLANNED |
 | 9 | Every final plan through the safety guard after its last change | The app's guard runs on every screen draw (since Nov 22); screen check tests it | RUNNING |
 | 10 | Never safe when a return is unverified | Release target 1 and its planted bug | BUILT |
 | 11 | Never invent schedules, hours, facts, times | AI off; "not confirmed" wording checked; one hours reader with official hours | RUNNING. Freshness date on each fact: PLANNED |
 | 12 | AI against false premises, disputes, missing evidence, bad outside text | AI is off at runtime by your rule; outside text never runs as code | NOT TESTED for AI answers (an AI test set comes before AI is ever switched on) |
-| 13 | Offline, interrupted, failed services, expired sessions, corrupted data | No-signal check, every service refused, older saved trips | BUILT. Interrupted save and corrupted storage: PLANNED |
+| 13 | Offline, interrupted, failed services, expired sessions, corrupted data | No-signal check, every service refused, older saved trips, trips saved oddly or damaged (six, taken in four ways) | BUILT. Interrupted save and corrupted storage: PLANNED |
 | 14 | The real customer screens | Phone flow, screen check, first-time traveler walk on the live site | RUNNING |
 | 15 | Supported phones and browsers | Chrome at 5 sizes (your tablet and phone use Chrome on Android) | BUILT. Safari and Firefox engines: PLANNED (free) |
 | 16 | Independent review of safety changes | Weekly Fable outside test; this testing thread reviews safety changes | RUNNING weekly. Review before each publish: PLANNED |

@@ -73,19 +73,7 @@ const corpus = n => appTrip(n, JSON.parse(fs.readFileSync(path.join(CORPUS, n + 
 // Odd and empty input, as a trip already saved: a day with no place, a day with no date, a sea day alone, a name as
 // long as a paragraph, markup and other scripts in names, hours of zero and of a whole day, a port day whose ship
 // leaves before it arrives.
-function oddTrip() {
-  const long = 'A very long name that goes on and on '.repeat(8).trim();
-  const days = [
-    { id: 'o1', date: '2027-03-01', type: 'land', destination: '', hours: 9, startTime: '09:00' },
-    { id: 'o2', date: '', type: 'land', destination: 'Lisbon', hours: 0, startTime: '09:00' },
-    { id: 'o3', date: '2027-03-03', type: 'sea', destination: 'At sea' },
-    { id: 'o4', date: '2027-03-04', type: 'port', destination: long, portArrive: '17:00', allAboard: '08:00' },
-    { id: 'o5', date: '2027-03-05', type: 'land', destination: '<img src=x onerror=alert(1)> & "Zürich" 東京 مرحبا', hours: 24, startTime: '00:00' },
-    { id: 'o6', date: '2027-03-05', type: 'leave', mode: 'train', time: '03:10', destination: 'Nowhereville-That-Does-Not-Exist' },
-    { id: 'o7', date: '1999-12-31', type: 'arrival', mode: 'flight', time: '23:59', destination: 'Vienna' }
-  ];
-  return { trip: { id: 'press-odd', name: long, style: 'mix', active: 0, days, lodging: {}, journal: {}, prefs: {}, legModes: {} }, cities: {} };
-}
+const { oddTrip } = require('./odd-trips.cjs'); // the odd and empty input, shared with the odd-saved check (R-09)
 // name: [what it is, seed (null = the app's own first open), clock (a time inside the trip, so day-of controls show)]
 const TRIPDEF = {
   first: { label: 'First open, no trip yet (intro, new trip steps, example offer)', seed: null, first: true },

@@ -378,6 +378,8 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   if (typeof leadLate === "function") leadLate = function () {};
   const oldDay = buildPlanForDay;
   buildPlanForDay = function (d) {
+    // A day saved with a kind of day, or a way of travel, this version doesn't know: nothing planned on a guess (E170).
+    const lost = lostWhy(d); if (lost) return { error: lost };
     const city = cityFor(d); if (!city) return null;
     const i = trip.days.indexOf(d); if (i < 0) return oldDay(d); // a day outside the trip (a preview): the old planner
     // A day the new planner can't plan says so plainly and shows nothing else (Nov 20 review: it quietly showed the old
