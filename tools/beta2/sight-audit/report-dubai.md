@@ -5,8 +5,9 @@
 - FAME #4 best known nearby, "Queen Elizabeth 2" (31 Wikipedia languages, Q1244204), is not offered
 - FAME #5 best known nearby, "Address Downtown" (27 Wikipedia languages, Q677823), is not offered
 - FAME #6 best known nearby, "HHHR Tower" (27 Wikipedia languages, Q1470076), is not offered
-- FAME #7 best known nearby, "Al Yaqoub Tower" (26 Wikipedia languages, Q1808295), is not offered
-- FAME #8 best known nearby, "The Dubai Fountain" (26 Wikipedia languages, Q2384491), is not offered
+- FAME #7 best known nearby, "The Dubai Fountain" (27 Wikipedia languages, Q2384491), is not offered
+- FAME #8 best known nearby, "Al Yaqoub Tower" (26 Wikipedia languages, Q1808295), is not offered
 - FAME must-see "Dubai Creek" is not offered
-- INFO 9 sights, 0 day trips/towns; must-see: Burj Khalifa; top by fame: Burj Khalifa 140, Dubai Museum 26, Dubai Frame 22, Museum of the Future 22, Emirates Towers 21, Jumeirah Mosque 16, Grand Mosque 16, Al Bastakiya 12
+- INFO 9 sights, 1 day trips/towns; must-see: Burj Khalifa; top by fame: Burj Khalifa 142, Dubai Museum 26, Dubai Frame 22, Museum of the Future 22, Emirates Towers 21, Jumeirah Mosque 16, Grand Mosque 16, Al Bastakiya 12
+- INFO day trips: Jebel Ali
 

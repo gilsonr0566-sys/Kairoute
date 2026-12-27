@@ -56,17 +56,17 @@
   },
   {
    "k": "FAME",
-   "t": "#7 best known nearby, \"Al Yaqoub Tower\" (26 Wikipedia languages, Q1808295), is not offered",
+   "t": "#7 best known nearby, \"The Dubai Fountain\" (27 Wikipedia languages, Q2384491), is not offered",
    "x": {
-    "wd": "Q1808295",
-    "sl": 26
+    "wd": "Q2384491",
+    "sl": 27
    }
   },
   {
    "k": "FAME",
-   "t": "#8 best known nearby, \"The Dubai Fountain\" (26 Wikipedia languages, Q2384491), is not offered",
+   "t": "#8 best known nearby, \"Al Yaqoub Tower\" (26 Wikipedia languages, Q1808295), is not offered",
    "x": {
-    "wd": "Q2384491",
+    "wd": "Q1808295",
     "sl": 26
    }
   },
@@ -79,7 +79,12 @@
   },
   {
    "k": "INFO",
-   "t": "9 sights, 0 day trips/towns; must-see: Burj Khalifa; top by fame: Burj Khalifa 140, Dubai Museum 26, Dubai Frame 22, Museum of the Future 22, Emirates Towers 21, Jumeirah Mosque 16, Grand Mosque 16, Al Bastakiya 12",
+   "t": "9 sights, 1 day trips/towns; must-see: Burj Khalifa; top by fame: Burj Khalifa 142, Dubai Museum 26, Dubai Frame 22, Museum of the Future 22, Emirates Towers 21, Jumeirah Mosque 16, Grand Mosque 16, Al Bastakiya 12",
+   "x": {}
+  },
+  {
+   "k": "INFO",
+   "t": "day trips: Jebel Ali",
    "x": {}
   }
  ],
@@ -95,7 +100,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 140,
+   "fame": 142,
    "unesco": false,
    "heritage": false,
    "wd": "Q12495",
@@ -352,6 +357,34 @@
    "merged": [],
    "posDoubt": false,
    "summary": "A very colourful and attractive tiled mosque; quite a contrast to the other much more plainly decorated mosques. Can be viewed from a carparking area off the no"
+  },
+  {
+   "id": "trip-q665502",
+   "name": "Jebel Ali",
+   "local": "",
+   "lat": 24.96047,
+   "lng": 55.10088,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 35,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q665502",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Metro from Union: the map shows the line, but its times are not confirmed. About 110 min one way is an estimate; check the times before you go.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A town a day out from Dubai, UAE that the travel guide has a page of its own for."
   }
  ]
 }
