@@ -21,11 +21,14 @@
 //             (as before Dec 23); one closing every day; the hours added after it dropped; "closed" read as open; typing
 //             slips read as words (as before Dec 23); public holidays on a weekday not read; a rule read only on the
 //             dates it names; a day with no month of its own not read; weeks in brackets split at their comma; hours
-//             read as words losing their closings; day names guessed when read as words.
+//             read as words losing their closings; day names guessed when read as words; a date range from or to a
+//             moving date not read; the last weekday of a month read three weeks early; a day added to a moving date not read.
 //
 // Dec 23, later: read the way the app reads a place's hours (E.readPlaceHours: the map's syntax, then the hours as
 // written words when the syntax can't be read), 15 more places were read open at hours their map closes, by typing
 // slips ("Sa-Su12:00", "Mo - Th", "Sun", "PH Su 09:00", "Tu[1,3]", "Dec 24,25,31") sent to the words reader.
+// Dec 26: a date range from or to a moving date ("Mar Su[-1]-Aug 31", the last Sunday of March; "Mar 16-Oct Su[-1]") is
+// read as the library reads it (the Colosseum's hours change on the last Sunday of March and of October).
 // Pure Node, no browser, no internet, no AI. Needs the library: npm i --no-save opening_hours@3.16.0
 // Usage: node tools/beta2/hours-library-check.cjs [--days 365]
 process.env.TZ = 'UTC'; // the library reads dates on the machine's clock; the app's reader on the date's own (offset 0 here)
@@ -47,6 +50,14 @@ const CC = { athens: 'gr', barcelona: 'es', chania: 'gr', 'corpus-christi': 'us'
   'ketchikan-alaska': 'us', 'kotor-montenegro': 'me', kusadasi: 'tr', 'kyoto-japan': 'jp', 'lisbon-portugal': 'pt', madrid: 'es', messina: 'it', mykonos: 'gr', naples: 'it', 'nassau-bahamas': 'bs',
   'paris-from-le-havre-france': 'fr', paris: 'fr', 'perfect-day-at-cococay-bahamas': 'bs', 'ponta-delgada-azores': 'pt', prague: 'cz', 'reykjavik-iceland': 'is', 'rome-from-civitavecchia': 'it',
   santorini: 'gr', 'southampton-england': 'gb', 'venice-italy': 'it', 'vienna-austria': 'at' };
+
+// The country of each city the checked hours name, for the hours that name public holidays (Dec 26 2026: with no
+// country, the 22 checked hours that name them were never compared; 18 are now: the library can't read 2, has no
+// public holidays for Israel, where 1 is, and 1 is written in words).
+const CITY_CC = { Athens: 'gr', Heraklion: 'gr', Chania: 'gr', Santorini: 'gr', Mykonos: 'gr', Messina: 'it', Naples: 'it', Rome: 'it',
+  Barcelona: 'es', Madrid: 'es', Kotor: 'me', Dubrovnik: 'hr', Vienna: 'at', Lisbon: 'pt', Edinburgh: 'gb', Paris: 'fr', Southampton: 'gb',
+  Winchester: 'gb', Salisbury: 'gb', Venice: 'it', Reykjavik: 'is', 'Ponta Delgada': 'pt', Prague: 'cz', Hamburg: 'de', Dubai: 'ae',
+  'Abu Dhabi': 'ae', Kyoto: 'jp', Juneau: 'us', Ketchikan: 'us', Nassau: 'bs', 'Grand Turk': 'tc', 'Corpus Christi': 'us' }; // (no Turkey or Israel: the library has no public holidays for them)
 
 // ---- the readings ----
 const DOW = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
@@ -120,6 +131,20 @@ const TABLE = [
   ['a typing slip with a rule only the map\'s syntax has (the first Monday of the month)', 'Mo - Fr 10:00 - 17:00; Mo[1] off', '2027-01-11'],
   ['a map\'s closing kept when another rule can\'t be read ("PH -1 day"; the first Tuesday of the month)', 'Mo-Fr 10:00-17:00; PH -1 day 10:00-12:00; Tu[1] off', '2027-03-02', 'de'],
   ['a day name the map\'s syntax doesn\'t have, alone ("Cs": Thursday in Hungarian)', 'Mo-Fr 10:00-17:00; Cs 10:00-12:00', '2027-01-07', null, 'unknown'],
+  // A date range from or to a moving date (Dec 26 2026: the Colosseum's summer hours run from the last Sunday of March,
+  // its winter hours from the last Sunday of October; such hours were read as not confirmed on every day, and
+  // "Mar 16-Oct Su[-1]" as open on the last Sunday alone).
+  ['a date range from a moving date, the day before it (the last Saturday of March)', 'Mar 16-Mar 31 08:30-17:30; Mar Su[-1]-Aug 31 08:30-19:15', '2027-03-27'],
+  ['... on it (the last Sunday of March)', 'Mar 16-Mar 31 08:30-17:30; Mar Su[-1]-Aug 31 08:30-19:15', '2027-03-28'],
+  ['... on it in another year', 'Mar 16-Mar 31 08:30-17:30; Mar Su[-1]-Aug 31 08:30-19:15', '2026-03-29'],
+  ['a date range to a moving date, a day inside it', 'Mar 16-Oct Su[-1] 10:00-12:00', '2027-04-05'],
+  ['... the day after it', 'Mar 16-Oct Su[-1] 10:00-12:00', '2027-11-01'],
+  ['a moving date with a day taken off, the day taken off', 'Mar Su[-1]-Oct Su[-1] -1 day 10:00-12:00', '2027-10-31'],
+  ['a moving date with a day added, the day before the range', 'Mar Su[-1] +1 day-Oct 31 10:00-12:00', '2027-03-28'],
+  ['a date range between moving dates across the new year, its last day', 'Oct Su[-1]-Mar Su[-1] 10:00-12:00', '2027-03-28'],
+  ['... the day after it', 'Oct Su[-1]-Mar Su[-1] 10:00-12:00', '2027-03-29'],
+  ['months and then a weekday: that weekday of each month, no moving date', 'Apr-Oct Su[-1] 10:00-12:00', '2027-04-26'],
+  ['... on that weekday', 'Apr-Oct Su[-1] 10:00-12:00', '2027-04-25'],
 ];
 function readTable(E1) {
   const fails = [];
@@ -144,7 +169,7 @@ function collect() {
     for (const [k, v] of Object.entries(o)) { if (typeof v === 'string' && /^(hours|oh|opening_hours)$/.test(k)) add(v, cc, la, ln, from); else walk(v, cc, from, la, ln); } };
   const D = path.join(ROOT, 'tools', 'places', 'data'); let files = 0;
   for (const f of fs.readdirSync(D).filter(f => f.endsWith('.json')).sort()) { const key = f.replace(/\.json$/, ''); files++; walk(JSON.parse(fs.readFileSync(path.join(D, f), 'utf8')), CC[key] || null, key); }
-  for (const c of E.CHECKED_HOURS || []) add(c.oh, null, c.lat, c.lng, 'checked ' + c.city);
+  for (const c of E.CHECKED_HOURS || []) add(c.oh, CITY_CC[c.city] || null, c.lat, c.lng, 'checked ' + c.city);
   const CD = path.join(ROOT, 'tools', 'beta2', 'corpus'); let trips = 0;
   for (const f of fs.readdirSync(CD).filter(f => f.endsWith('.json')).sort()) { let j; try { j = JSON.parse(fs.readFileSync(path.join(CD, f), 'utf8')); } catch (e) { continue; } trips++; walk(j, null, 'trip ' + f.replace(/\.json$/, '')); }
   return { items, files, trips };
@@ -182,6 +207,9 @@ const PLANTS = [
   ['weeks of the month in brackets split at their comma', [['return sel.split(/,(?![^\\[]*\\])/).some(part => {', 'return sel.split(",").some(part => {']]],
   ['hours read as words lose their closings', [['const shut = offs.length ? E.readOsm(', 'const shut = false ? E.readOsm(']]],
   ['day names guessed when read as words', [['if (!r.known && r.syntax && /\\b(?!', 'if (false && /\\b(?!']]],
+  ['a date range from or to a moving date not read (as before Dec 26)', [['const MDP = "(?:" + MOVE + "\\\\s*-\\\\s*(?:" + MOVE + "|" + ON + DN + ")|" + ON + DN + "\\\\s*-\\\\s*" + MOVE + "|', 'const MDP = "(?:']]],
+  ['the last weekday of a month read three weeks early', [['- 7 * (-n - 1);', '- 7 * (-n - 1) - 21;']]],
+  ['a day added to a moving date not read', [['(e[5] === "-" ? -1 : 1) * e[6] * 864e5', '0']]],
 ];
 const ADDED_CLOSING = /,\s*[^;,|]*\b(off|closed)\b/;
 

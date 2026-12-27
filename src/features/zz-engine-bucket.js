@@ -87,7 +87,7 @@ function engineBucket(withOld) {
     const thru = throughFrom(d), A = thru && city ? dayPoint(thru, city) : null;
     const sh = hh => { try { return hh ? shipToPort(d, hh) : null; } catch (e) { console.warn("engineBucket: ship time", e); return null; } };
     const facts = { i, id: d.id, date: d.date || "", type: d.type, mode: d.mode, city: ck, typed: String(d.destination || ""), // as the traveler typed it ("Port (City), Country")
-      noShore: noShore(d), through: !!throughTo(d),
+      noShore: noShore(d) || !!lostWhy(d), through: !!throughTo(d), // a day the app can't read plans nothing (E170)
       startTime: d.startTime || "", hours: n(d.hours), time: d.time || "", tender: !!d.tender, noBags: !!d.noBags, returnToStart: d.returnToStart !== false,
       meet: !!(trip && (trip.group || trip.groupShared)), // a group trip: every plan ends by the group's meeting time
       portArrive: sh(d.portArrive), allAboard: sh(d.allAboard), boardAt: typeof boardAt === "function" ? boardAt(d) : null,
@@ -146,7 +146,7 @@ function engineBucket(withOld) {
     }
     // What's still missing from the bucket for this day. Planning a day waits until its bucket is complete (or says
     // plainly what it planned without), so a plan is never made from half the pieces and then changed as the rest arrive.
-    facts.missing = [!city && !noShore(d) ? "guide" : "", city && !noShore(d) && !L && d.type !== "port" ? "hotel" : "", city && !noShore(d) && !P && d.type !== "land" ? "arrival or departure point" : "",
+    facts.missing = facts.noShore && !noShore(d) ? [] : [!city && !noShore(d) ? "guide" : "", city && !noShore(d) && !L && d.type !== "port" ? "hotel" : "", city && !noShore(d) && !P && d.type !== "land" ? "arrival or departure point" : "",
       d.type === "port" && !(KEngine.fin(facts.portArrive) && KEngine.fin(facts.allAboard)) ? "ship times" : "", d.type === "embark" && !KEngine.fin(facts.allAboard) ? "all-aboard time" : ""].filter(Boolean);
     dayOut.push(facts);
     if (city && !noShore(d)) { const h = waterHomes[ck] || (waterHomes[ck] = { city, pts: [] }); [P, L, A].forEach(x => { if (x && KEngine.fin(x.lat) && !h.pts.some(y => hav(x, y) < 0.2)) h.pts.push(x); }); }

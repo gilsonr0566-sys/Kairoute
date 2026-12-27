@@ -31,8 +31,13 @@
     const b = copy(bucket), notes = b.placeNotes = [];
     const guides = b.cities || {};
     for (const [key, city] of Object.entries(guides)) {
-      // Open air by the one rule today (E.isOpenAir), also for a list saved before a word was added to it (R-14, E132).
-      const airy = s => s && !E.has(s, "open-air") && E.isOpenAir(s) ? Object.assign({}, s, { tags: (s.tags || []).filter(t => t !== "indoor" && t !== "inside-or-out").concat("open-air") }) : s;
+      // Open air by the one rule today (E.isOpenAir), also for a list saved before a word was added to it (R-14, E132),
+      // and a place with a door by the same rule: a list saved before a word for a door was added keeps no open air of
+      // its own (R-14, Dec 26 2026, E155: a zoo and two water parks saved as parks were planned at any hour, their hours
+      // never read), as the page tags each sight afresh (zz-engine-bucket.js sightTags: open air, indoor, inside or out).
+      const airy = s => { if (!s) return s; const now = E.isOpenAir(s); if (E.has(s, "open-air") === now) return s;
+        const rest = (s.tags || []).filter(t => t !== "open-air" && t !== "indoor" && t !== "inside-or-out");
+        return Object.assign({}, s, { tags: rest.concat(now ? "open-air" : s.indoor ? "indoor" : "inside-or-out") }); };
       if (Array.isArray(city.sites)) city.sites = city.sites.map(airy); if (Array.isArray(city.farther)) city.farther = city.farther.map(airy);
       const P = places && places[key]; if (!P) continue;
       // Public transport lines mapped around the place: every leg they serve offers them (part 1b).

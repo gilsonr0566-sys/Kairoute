@@ -12,14 +12,15 @@
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const dir = process.argv[2] || 'parts', needs = JSON.parse(process.env.R || '{}'), ROOT = path.join(__dirname, '..', '..');
 const read = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return ''; } };
-const NAMES = { code: 'Code: secrets, syntax, engine rules, helper AI switch', safety: 'Safety: independent check, odd trips, planted defects', engine: 'Engine rules, rides, the plan ledger, locks', hours: 'Opening hours, daylight, reasons, lunch, names',
-  leaks: 'Leaks and stress', phone: 'Phone flow (the real app, phone size)', moves: 'Days moved and locked on the phone and tablet (swap, remove, heart)', screen: 'What the traveler sees (screen rules, time zones, no signal, older saved trips, sizes, voices, guard)',
+const NAMES = { code: 'Code: secrets, syntax, engine rules, helper AI switch', safety: 'Safety: independent check, odd trips, shortcuts', mutants: 'Planted defects: each a known way the planner has gone wrong, caught by the checks', engine: 'Engine rules, rides, the plan ledger, locks', hours: 'Opening hours, daylight, reasons, lunch, names',
+  leaks: 'Leaks and stress (and the text kept for a ride answer, the right hour, one place is one place)', beside: "A stay's days, a sight left out said beside the day shown, and the hours reader", phone: 'Phone flow (the real app, phone size)', moves: 'Days moved and locked on the phone and tablet (swap, remove, heart)', day: "The day itself (every ship, train and flight day with the phone's clock inside it: the guard, the countdown, the ship's clock question, nothing over the plan)", screen: 'What the traveler sees (screen rules, time zones, no signal, older saved trips, trips saved oddly, sizes, voices, guard)',
   'odd-screen': 'Odd days on screen, ship days while the water check waits, group trips', words: 'The app says only what is true (first run, day plan, outside text, no paid AI, trip copy, AI honesty)',
   feel: 'What the traveler feels: real finger taps and swipes on phone and tablets (jumps, self-scroll, layout shift, slow and dead taps, Back button)', steady: 'Steady screens on every test trip: redraws move nothing, screens settle, every wait ends, reopening after Exit tour',
   language: "Every screen in the traveler's language: every saved trip, every screen, names in 7 scripts planted in every source",
   press: 'Every button pressed: a real touch on every control of every screen (first open and the example trip, phone, two presses deep), planted broken buttons all caught',
   proofs: 'Planted bugs for the screen and group rules: each check run on a broken copy of the app must catch it',
-  oneday: 'One day on both pages: no dead time in the middle of a day, and Choose sights is the Day plan (ticks, taking a day over, cards that say they fit), planted bugs all caught' };
+  oneday: 'One day: no dead time in the middle of a day, and a day taken over plans the same trip, planted bugs all caught',
+  choose: 'Choose sights is the Day plan in the built app (ticks, cards that say they fit, their boxes and one-tap ways), planted bugs all caught' };
 const word = s => s === 'success' ? 'PASS' : s === 'failure' ? 'FAIL' : 'NOT TESTED (' + (s || 'not run') + ')';
 const parts = Object.keys(needs).length ? Object.keys(needs) : Object.keys(NAMES);
 // A part split side by side (a matrix job: part-steady-phone, part-steady-tablet) is read as one part.
@@ -95,8 +96,18 @@ out.push(`## Release targets (each must be 0)`, ``, `| Target | Count | |`, `|--
 const J = v => { try { return JSON.parse(process.env[v] || '[]'); } catch (e) { return []; } }, mins = (a, b) => (Date.parse(b) - Date.parse(a)) / 60000;
 const gRuns = J('GATE_RUNS'), tJobs = J('THIS_JOBS').filter(j => j.s && j.e && j.name !== 'Release report');
 const green = gRuns.filter(r => r.conclusion === 'success').length, slow = tJobs.filter(j => mins(j.s, j.e) > 20);
+// Dec 27 (E164): a part past three quarters of its time limit is said here, and noted on the run, before a runner a third
+// slower cuts it off with every check passed (E118 and E150 asked for this warning; part 4 was then cut off at 75.9 of its
+// 75 minutes, and the release waited a run). Each part's limit is read from the gate file, by the number its name starts
+// with ("4b ...").
+const LIMIT = (() => { const m = {}; let n = null; for (const l of read(path.join(ROOT, '.github', 'workflows', 'beta2-gate.yml')).split('\n')) { let x = /^    name: "(\d+[a-z]?) /.exec(l); if (x) n = x[1]; x = /^    timeout-minutes: (\d+)/.exec(l); if (x && n) { m[n] = +x[1]; n = null; } } return m; })();
+const limitOf = j => LIMIT[(/^(\d+[a-z]?) /.exec(j.name || '') || [])[1]];
+const near = tJobs.filter(j => limitOf(j) && mins(j.s, j.e) > 0.75 * limitOf(j));
+const nearSaid = j => `${j.name.split(':')[0]} ${Math.round(mins(j.s, j.e))} of ${limitOf(j)} min${j.conclusion === 'cancelled' && mins(j.s, j.e) >= limitOf(j) ? ', cut off at its limit' : ''}`;
+near.forEach(j => console.error(`::warning title=Gate health::${nearSaid(j)} (past three quarters of its time limit)`));
 out.push(`## Gate health`, ``, gRuns.length ? `- Last ${gRuns.length} finished gate runs: ${green} green, ${gRuns.filter(r => r.conclusion === 'failure').length} failed, ${gRuns.filter(r => r.conclusion === 'cancelled').length} cancelled.${green * 2 < gRuns.length ? ' **Below half green: a gate defect, record it in docs/qa/escapes.md.**' : ''}` : '- Run history not available.',
-  tJobs.length ? `- This run's parts: ${tJobs.map(j => `${j.name.split(':')[0]} ${Math.round(mins(j.s, j.e))} min`).join(', ')}; whole run ${Math.round(mins(tJobs.reduce((a, j) => j.s < a ? j.s : a, tJobs[0].s), tJobs.reduce((a, j) => j.e > a ? j.e : a, tJobs[0].e)))} min.${slow.length ? ' **Over 20 min: ' + slow.map(j => j.name.split(':')[0]).join(', ') + ' (a gate defect).**' : ''}` : '- Part times not available.', ``);
+  tJobs.length ? `- This run's parts: ${tJobs.map(j => `${j.name.split(':')[0]} ${Math.round(mins(j.s, j.e))} min`).join(', ')}; whole run ${Math.round(mins(tJobs.reduce((a, j) => j.s < a ? j.s : a, tJobs[0].s), tJobs.reduce((a, j) => j.e > a ? j.e : a, tJobs[0].e)))} min.${slow.length ? ' **Over 20 min: ' + slow.map(j => j.name.split(':')[0]).join(', ') + ' (a gate defect).**' : ''}` : '- Part times not available.',
+  ...(tJobs.length ? [near.length ? `- **Past three quarters of its time limit** (a runner a third slower cuts it off with every check passed: split it or make it faster first, and record it in docs/qa/escapes.md): ${near.map(nearSaid).join('; ')}.` : '- No part past three quarters of its time limit.'] : []), ``);
 out.push(`## 1. What was tested`, ``, `| Part | Result |`, `|---|---|`, ...parts.map(k => `| ${NAMES[k] || k} | ${word(needs[k] && needs[k].result)} |`), ``);
 out.push(`## 2. What was not tested`, ``, ...(parts.filter(k => !ran(k)).map(k => `- ${NAMES[k] || k}: ${word(needs[k] && needs[k].result)}`)), `- Known gaps, never tested by the gate (docs/qa/test-map.md):`, ...gaps.map(g => '  ' + g), `- AI answers at runtime: AI is off by Richard's rule, so they are not tested here. The recorded stories are checked at build time (factcheck.json), not in this gate.`, ``);
 out.push(`## 3-5. Counts`, ``, `- Gate parts: ${parts.filter(k => needs[k] && needs[k].result === 'success').length} passed, ${parts.filter(k => needs[k] && needs[k].result === 'failure').length} failed, ${parts.filter(k => !ran(k)).length} not tested (blocked, skipped or cancelled).`,
@@ -111,4 +122,8 @@ out.push(`## 12. Regression tests added or changed since the published build`, `
 out.push(`## 13. Remaining risks`, ``, `- Every gap listed in section 2, and the open rows in section 7.`, `- The gate plans offline with the saved trips: live helper answers (timetables, maps) are checked by the nightly and weekly runs, not here.`, ``);
 out.push(`## 14. Release recommendation`, ``, `**${ok ? 'RELEASE OK' : 'DO NOT RELEASE'}.** Publish only from a commit whose report says RELEASE OK, then check the live site's version and the changed behavior there before reporting it live.`);
 console.log(out.join('\n'));
+// The verdict, noted on the run as well (Dec 27, E164), so that it and its reasons can be read without opening the report.
+const unmet = [[unverified, 'unverified return connections'], [crit, 'unhandled critical failures'], [notRun, 'mandatory tests not executed'], [s1Count, 'safety findings'], [unreviewed.length, 'safety changes with no review'], [nightlyHold, 'a nightly safety hold'], [badWarns.length, 'warnings without an owner'], [openSevere.length, 'open S1 or P1 escapes']].filter(([n]) => n !== 0).map(([n, w]) => `${w}: ${n == null ? 'not tested' : n}`);
+const notPassed = parts.filter(k => !(needs[k] && needs[k].result === 'success')).map(k => `part ${k} ${word(needs[k] && needs[k].result)}`);
+console.error(ok ? '::notice title=Release report::RELEASE OK' : `::error title=Release report::DO NOT RELEASE (${[...notPassed, ...unmet].join('; ') || 'see the report'})`);
 process.exitCode = ok ? 0 : 1;

@@ -49,14 +49,9 @@ const CLK = '(\\d{1,2}:\\d\\d [ap]m)', min = s => { const m = /^(\d{1,2}):(\d\d)
 const near = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1;
 
 // The day's facts of a sight as the planner reads them (95-plan.js rawDay and siteDay, on facts with the sun: R-58).
-// E: the rule as it should be (the reading never uses a planted copy's own facts).
-function factsOf(E, dd, s) {
-  const gated = x => !!(x && (x.closed || (x.oh && x.oh.spans && x.oh.spans.length))), own = (dd.sites || {})[s.id] || null;
-  const f = !gated(own) && s.town && gated((dd.sites || {})[s.town]) ? Object.assign({}, own, dd.sites[s.town]) : own;
-  const known = !!(f && (f.closed || f.allDay || (f.oh && f.oh.spans && f.oh.spans.length)));
-  if (E.needsHours(s) && !known) return { assumed: true, from: f && f.hours && f.hours.sundayAfternoon ? 13 * 60 : E.ASSUME_OPEN, to: E.ASSUME_CLOSE };
-  return f || {};
-}
+// E: the rule as it should be (the reading never uses a planted copy's own facts). (tools/beta2/sight-facts.cjs, shared
+// with the said-beside check)
+const { factsOf } = require('./sight-facts.cjs'), { lateParts } = require('./late-said.cjs');
 // Every sentence of one day's plan that says a sight's hours, read against the facts. city: the day's guide.
 function readDay(E, d0, city, p, where, seen, fails) {
   const dd = Number.isFinite(d0.offset) ? E.withDaylight(d0, city) : d0, listed = (city.sites || []).concat(city.farther || []);
@@ -79,7 +74,11 @@ function readDay(E, d0, city, p, where, seen, fails) {
         const a = min(m[1] || m[3]), b = m[2] ? min(m[2]) : null; if (!near(a, f.from) || (b != null && !near(b, f.to))) bad(L, `says ${nm} is planned ${m[0]}, but the hours assumed for it are ${E.clock(f.from)} to ${E.clock(f.to)}`); } }
     for (m of L.matchAll(new RegExp('sunrise at ' + CLK, 'g'))) { seen.sun++; if (!f.daylight || !near(f.daylight.rise, min(m[1]))) bad(L, `says sunrise at ${m[1]} for ${nm}, but the day's facts have it ${f.daylight ? 'in daylight from ' + E.clock(f.daylight.rise) : said}`); }
   };
-  const read = (L, s) => { if (!s) return; const m = /only if (.+?) is reached /.exec(L), t = m ? names.find(([n]) => n === m[1]) : null; seen.said++; claims(L, t ? t[1] : s); };
+  // (a sight said to fit only with stops reached too late: each limit read against the stop it is said of, its own
+  // against the sight; E171, Dec 27 2026: the reason names every stop late, tools/beta2/late-said.cjs)
+  const read = (L, s) => { if (!s) return; seen.said++; const lp = lateParts(L, names);
+    if (lp) { if (lp.unknown) bad(L, `names a stop reached too late that is not a sight of the day`); if (lp.own) claims(lp.own, s); for (const x of lp.stops) claims(x.text, x.site); return; }
+    const m = /only if (.+?) is reached /.exec(L), t = m ? names.find(([n]) => n === m[1]) : null; claims(L, t ? t[1] : s); };
   for (const [id, why] of Object.entries(p.dropWhy || {})) read(String(why), byId.get(String(id)) || null);
   for (const L0 of p.explain || []) { let L = String(L0).replace(/\s+/g, ' ');
     // (a reason carried from another day, "(it would arrive ...)" after "didn't fit on Monday", is read on that day)
@@ -107,9 +106,12 @@ const SITES = [
 ];
 const ROWS = [
   // [what the row is for, the day, the facts of its sights that date, the traveler's picks, the sentence it must give]
-  ['a sight with a last entry, reached after it', { time: '15:00', hours: 4 }, { castle: { oh: { spans: [[540, 1080]], last: 900 } } }, ['castle'], /\bwould arrive \d.* after its last entry at 3:00 pm\b/],
-  ['a sight with hours and no last entry, reached too late for its visit', { time: '16:30', hours: 3.5 }, { gallery: { oh: { spans: [[540, 1050]], last: null } } }, ['gallery'], /\bwould arrive \d.* too late to see it before it closes at 5:30 pm\b/],
-  ['a sight with no hours known, reached too late for the hours assumed', { time: '16:00', hours: 4 }, {}, ['museum'], /\bwould arrive \d.* too late to see it by 5:00 pm, as its opening hours are not confirmed and it is planned only between 9:00 am and 5:00 pm\b/],
+  // (a day's only pick reached too late is one its hours keep out of the day wherever it goes: "can't be seen today,
+  // even as the day's first stop: it is reached ...", R-62, Dec 26 2026; the same limit in the same words as "would
+  // arrive ...", which the trips read in 1 of a sight given up from a day of several)
+  ['a sight with a last entry, reached after it', { time: '15:00', hours: 4 }, { castle: { oh: { spans: [[540, 1080]], last: 900 } } }, ['castle'], /\b(?:would arrive|it is reached) \d.* after its last entry at 3:00 pm\b/],
+  ['a sight with hours and no last entry, reached too late for its visit', { time: '16:30', hours: 3.5 }, { gallery: { oh: { spans: [[540, 1050]], last: null } } }, ['gallery'], /\b(?:would arrive|it is reached) \d.* too late to see it before it closes at 5:30 pm\b/],
+  ['a sight with no hours known, reached too late for the hours assumed', { time: '16:00', hours: 4 }, {}, ['museum'], /\b(?:would arrive|it is reached) \d.* too late to see it by 5:00 pm, as its opening hours are not confirmed and it is planned only between 9:00 am and 5:00 pm\b/],
   ['a sight with no hours known, on a morning that ends before the hours assumed allow it', { time: '07:00', hours: 2.5 }, {}, ['museum'], /\bis planned from 9:00 am \(its opening hours are not confirmed\), too late to see before 9:30 am\b/],
   ['a day that starts later for a sight with no hours known', { time: '07:00', hours: 6 }, {}, ['museum'], /^Town Museum is planned from 9:00 am \(its opening hours are not confirmed\), so the day starts at /],
   ['a day that starts later for a sight with hours', { time: '07:00', hours: 6 }, { gallery: { oh: { spans: [[600, 1080]], last: null } } }, ['gallery'], /^City Gallery opens at 10:00 am, so the day starts at /],

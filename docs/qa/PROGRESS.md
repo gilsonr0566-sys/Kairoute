@@ -26,11 +26,14 @@ A place no test trip plans in can't show the last two, so it isn't counted.
 1. Places where a guide has checked which sights go together and which ride to take.
 2. Ride times on the test trips confirmed by real timetables and street routes, and of those, the rides back to a ship,
    train or flight.
-3. Sights on the test trips whose opening hours are checked on their official website.
+3. Sights on the test trips whose opening hours are checked on their official website, and on a line of its own the
+   sights whose hours come only from a second-hand source (a tourist board, a travel guide) while their official page
+   couldn't be read or gives none. Until Dec 26 2026 the score counted those second-hand hours as checked on the
+   official website too (see the fifth reading).
 4. Test trips right on the first try: read from `docs/qa/first-try.json`, written by the weekly outside test
    (`{"run": "<run name>", "trips": [{"name": "a02-vienna", "right": true, "why": "..."}]}`; a trip is right when it
    needed no change and showed no S1 or S2 problem on any planned day). Until that file exists the line says "not
-   measured yet". It can't be filled while testing is paused.
+   measured yet".
 
 ## First reading, Dec 3 2026 about 6:25 PM Central (with a week earlier, same test trips)
 
@@ -140,6 +143,90 @@ restoration, no hours published).
 Found while checking: the test trips plan with the opening hours saved with each trip, and the odd trips copy a saved
 day's hours onto other dates, so checked official hours often never reach the test plans, while the app reads them
 first (20 stops on 162 test trips planned outside them in the tests). Next fix.
+
+## Fifth reading, Dec 26 2026
+
+The test trips plan with each sight's checked hours for the day's own date, as the app does (E136). One more sight now
+has official hours (`tools/places/hours-checked.json`, 199 places):
+
+| Sight | Official hours |
+|---|---|
+| Père Lachaise Cemetery, Paris | the City of Paris, which runs it: from November 6 to March 15, Monday to Friday 8:00 am-5:30 pm, Saturday 8:30 am-5:30 pm, Sunday 9:00 am-5:30 pm, open every day of the year, public holidays included (its page for this winter); from March 16 to November 5 the same openings to 6:00 pm, Sunday and public holidays from 9:00 am (the city's own printed plan of the cemetery, 2024); no one is let in during the last 15 minutes |
+
+| What a traveler gets | Before | Now |
+|---|---|---|
+| Sights with opening hours checked on the official website | 88 of 173 | **89 of 173** |
+| Sights with hours from a second-hand source only, not yet from their official page | 33 of 173 | 33 of 173 |
+| Places fully checked | 3 of 35 | 3 of 35 |
+
+Correction, read on Dec 26: until today the score counted every checked entry as checked on the official website,
+those from a second-hand source too (a tourist board or a travel guide, kept where the official page couldn't be read
+on Nov 22 or gives no hours: the Eiffel Tower, the Prado, the Colosseum, St Mark's Basilica, Hagia Sophia and 28 more
+on the test trips). It said 121 of 173 for what was 88 on official websites, and Istanbul was counted fully
+checked with 4 of its 6 sights on second-hand hours. The score now counts the two apart and a place as fully checked
+only on official hours, as its definition says (3 places: Edinburgh, Ketchikan and CocoCay). The earlier readings above
+counted the same way and are left as they were read.
+
+It was left not confirmed on Dec 24 because only the winter table was found then. The plan ledger shows 5 days on 5
+trips: two no longer say its hours are not confirmed, one (a night arrival from 1:05 am to 2:17 am) says it is open only
+8:00 am to 6:00 pm on that Friday and is planned on the Monday, and two give it up for its hours. One of those had said
+it "needs about 1 h 5 min" and that the day's other stops fill the time, on a Saturday from 5:00 pm when it closes at
+5:30 pm; the Louvre and the Musée d'Orsay were said so on the same evening. A sight its hours keep out of the day
+wherever it goes is now said by those hours ("can't be seen today, even as the day's first stop: it is reached 35 min
+too late to see it before it closes at 5:30 pm"): 111 reasons on 41 days of the test trips change so (R-62, E151).
+
+## Sixth reading, Dec 26 2026 (later)
+
+Ten sights moved from second-hand hours to their official websites' (`tools/places/hours-checked.json`, read on
+Dec 26; each entry names its page):
+
+| Sight | Official hours, and what changed |
+|---|---|
+| Prado Museum, Madrid | the museum's own page: the same hours; entry up to 30 minutes before closing (the last entry was not known) |
+| Colosseum, Rome | the archaeological park's page: its summer hours run from the last Sunday of March and its winter hours from the last Sunday of October; the old dates were 2026's, a day (March) and six days (October) off in 2027 (E153: the app could not read such dates until now) |
+| Arc de Triomphe, Paris | the monument's page: open on Christmas Day and New Year's Day with an early closing, not closed; closed on 8 May and 14 July; 11 November not confirmed (closed that morning) |
+| Sansevero Chapel, Naples | the museum's page: the same hours; this season's Christmas and New Year days |
+| Barcelona Cathedral | the cathedral's page: the same visiting hours; last entry 45 minutes before closing (on Sundays the page lets visitors in until 30 minutes before); public holidays and the eves of the main feasts not confirmed (the page doesn't say which holidays count) |
+| Jerónimos Monastery and Belém Tower, Lisbon | the monuments' own page: the same hours and closed days |
+| Kinkaku-ji and Ginkaku-ji, Kyoto | the head temple's page: the same hours |
+| Burj Khalifa, At the Top, Dubai | the official ticket site: 10 am to 9 pm, last entry 8:15 pm (was not confirmed); 31 December not confirmed |
+
+The Eiffel Tower's own site gives only the coming days, so it stays second-hand; its 31 December is now not confirmed
+(both official pages say it closes early that day). The other second-hand sights have no official page that could be
+read (the Istanbul mosques, St Mark's Basilica, the Israel Museum and others).
+
+| What a traveler gets | Before | Now |
+|---|---|---|
+| Sights with opening hours checked on the official website | 89 of 173 | **99 of 173** |
+| Sights with hours from a second-hand source only, not yet from their official page | 33 of 173 | **23 of 173** |
+| Places fully checked | 3 of 35 | 3 of 35 |
+
+## Seventh reading, Dec 26 2026 (evening)
+
+Five fixes to how the app reads and says opening hours, and the source of every checked entry read again:
+
+| What changed | What it does |
+|---|---|
+| A zoo, an aquarium or a water park has gates (E155) | It is a place with hours of its own whatever its kind or name says beside ("Zoo or park", "Tierpark", "Waterpark", "Gardens"), never planned at any hour: on the test trips a zoo had been planned at 6:20 pm on a November evening and a water park at 10:11 pm and at 6:36 am. Three more planned sights now need their hours: Tierpark Hagenbeck and CocoCay's Thrill Waterpark (not confirmed) and Nassau's Ardastra Gardens zoo (checked). |
+| The test plans read each built-in guide's own hours (E156) | The test trips plan the guides' sights with the words the app reads for their hours: 162 stops whose guide says any time (the Mykonos windmills and Pigeon Island castle are no longer said not confirmed) and 42 with hours of their own. |
+| A checked place is found by its Wikidata id (E157) | Dubrovnik's Franciscan museum (its official page: Monday to Saturday 9 am to 2 pm, to 6 pm from the last Sunday of March to the last Sunday of October; Sundays not confirmed) and St. Michaelis in Hamburg are planned and said with their hours. |
+| An old town by the words for one (E158) | An old city, a historic centre and an old town named in its own language are open air, planned at any hour; an old town or a viewpoint from the sources is shown as one. |
+| "Official website" only for the place's own page (E161) | 11 entries said as from the official website had been read on a tourist board's page. Read on its own site, Nassau's zoo opens 9:30 am to 4 pm, last entry 3 pm (the board said 9 am to 5 pm, last entry 4 pm); the Phallological Museum's own site gives the hours the board did. The 9 others, Jerusalem's Dormition Abbey (from the Franciscans' list; the abbey is the Benedictines') and the Alaska State Capitol (hours its notes call approximate) are now said as a checked source, not the official site. |
+
+| What a traveler gets | Sixth reading | Now |
+|---|---|---|
+| Sights with opening hours checked on the official website | 99 of 173 | **94 of 176** |
+| Sights with hours from a second-hand source only, not yet from their official page | 23 of 173 | **31 of 176** |
+| Places fully checked | 3 of 35 | **2 of 35** |
+| Ride times on the test trips confirmed by real timetables and street routes | 388 of 413 | **384 of 412** |
+
+The official count falls because seven planned sights' hours were second-hand all along (Fort Fincastle, St.
+Catherine's Church in Hamburg, the Alaska State Capitol, Chocolatería San Ginés, the Týn Church, the Dancing House and
+Santa Maria della Salute), while two rose to official (the Franciscan museum, and Ardastra's zoo, newly a sight with
+hours); St. Michaelis now counts as second-hand. CocoCay is no longer fully checked: its water park, read as open air
+until now, needs hours that are not checked. On the Messina day of a saved trip, Santissima Annunziata dei Catalani,
+which its guide says is open at service times, is read as the app reads it (hours not confirmed, on a Sunday planned
+from 1 pm), so the day is planned in another order and 3 of its 6 rides are new, not yet measured.
 
 ## Where it goes
 

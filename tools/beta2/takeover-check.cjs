@@ -130,8 +130,11 @@ const PLANTS = [
   // and none could have taken a place it gave up. Read on the odd trips, which this check plans with every day the app's:
   // a three-day Barcelona stay whose second day the look gives the Gothic Quarter & Cathedral by lunching at El Xampanyet
   // instead of Bar del Pla, with the third day in Barcelona too. With only the first half, taken over with it, the third
-  // day finds Bar del Pla free and plans another day (Gràcia squares added, Santa Maria del Mar moved last); now the look
-  // leaves that day as it was. Kept as an odd trip, not a case: planned with the hours its case file would keep, the
+  // day plans another day (Gràcia squares added, Santa Maria del Mar moved last): it had tried the Gothic Quarter &
+  // Cathedral and given it up (said to arrive 1 h 45 min after it closes), and held by the second day from the start,
+  // the cathedral is not tried. Bar del Pla is not the cause: held for the second day all along, the third day changes
+  // the same way (read Dec 26, E149). With the second half the look leaves the second day as it was, a later day of the
+  // stay being in Barcelona. Kept as an odd trip, not a case: planned with the hours its case file would keep, the
   // third day takes the cathedral itself and nothing shows.)
   ['the stay\'s last look keeps a day that eats elsewhere when only no later day eats where it now does', [['95-plan.js', '&& done.every((r, k) => k <= j || !r || (days[k].city !== days[j].city && !was.eatIds.some(e => listsEat(k, e))));', ';']], ['odd114-multicity']],
 ];

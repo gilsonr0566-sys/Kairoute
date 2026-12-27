@@ -123,6 +123,34 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
       home: N({ name: 'Testley Castle', kinds: ['castle', 'fortification', 'structure'], home: true, heritage: true, sl: 8, src: W }),
       homeListed: N({ name: 'Testa Milà', kinds: ['building', 'structure'], home: true, sl: 52, src: V }),
       offices: N({ name: 'Testirates Towers', kinds: ['building', 'feature', 'office-building', 'skyscraper', 'structure'], sl: 30, src: W }) }; });
+  // Dec 27 2026 (E172, live Hamburg and Paris, then the live sources of 37 test places): a place is never dropped for a
+  // fact read too broadly. A concert hall a travel guide lists stays though its building holds a hotel (the Elbphilharmonie);
+  // a quarter, a street or a block of flats a heritage register and a travel guide both list is walked or looked at (the
+  // Speicherstadt, La Rambla, the Hundertwasserhaus), a quarter as a historic district, open air; a church or synagogue a
+  // travel guide lists stays though the encyclopedia gives it an end date (three Hamburg churches, a Prague synagogue).
+  // A destroyed building, a gone place no guide lists, a hotel, a village and a sports ground's fame stay out as before.
+  const np3 = await pg.evaluate(() => { const W = ['Wikidata (Wikipedia in many languages)'], V = ['Wikivoyage (English)'].concat(W), N = window.__kairouteNotSpot, K = window.__kairouteSrcKind;
+    const hall = { name: 'Testharmonie', kinds: ['building', 'business', 'concert-hall', 'feature', 'hotel', 'organization', 'structure'], sl: 41, src: V },
+      quarter = { name: 'Testerstadt', kinds: ['feature', 'region', 'settlement'], heritage: true, sl: 41, src: V },
+      flats = { name: 'Testerwasserhaus', kinds: ['building', 'feature', 'settlement', 'structure'], heritage: true, sl: 36, src: V },
+      village = { name: 'Testrovo', kinds: ['settlement'], heritage: true, sl: 26, src: V },
+      church = { name: 'Saint Testobi Church', kinds: ['building', 'church', 'feature', 'structure', 'temple'], gone: true, heritage: true, sl: 15, src: V },
+      fortress = { name: 'Testille Fortress', kinds: ['castle', 'destroyed', 'fortification', 'structure'], gone: true, sl: 86, src: V },
+      unlisted = { name: 'Unlisted Test Chapel', kinds: ['building', 'chapel', 'church', 'structure'], gone: true, heritage: true, sl: 25, src: W },
+      gate = { name: 'Gone Test Gate', kinds: ['building', 'structure'], gone: true, heritage: true, sl: 30, src: V };
+    const qk = K(quarter);
+    return { hall: N(hall), quarter: N(quarter), quarterKind: qk, quarterOpen: KEngine.isOpenAir({ name: quarter.name, category: qk }), flats: N(flats), village: N(village),
+      church: N(church), fortress: N(fortress), unlisted: N(unlisted), gate: N(gate) }; });
+  ok('a concert hall a travel guide lists is a sight though its building holds a hotel (the Elbphilharmonie, Dec 27)', np3.hall === false, np3);
+  ok('a quarter a heritage register and a travel guide list is a sight, a historic district walked in the open air (the Speicherstadt, Dec 27)', np3.quarter === false && np3.quarterKind === 'Historic district' && np3.quarterOpen === true, np3);
+  ok('a listed block of flats a travel guide lists is a sight (the Hundertwasserhaus, Dec 27); a listed village beside the city still is not', np3.flats === false && np3.village === true, np3);
+  ok('a church a travel guide lists is a sight though the encyclopedia gives it an end date (Hamburg churches, Dec 27)', np3.church === false, np3);
+  ok('a destroyed fortress, a gone chapel no guide lists and a gone gate of no kind one visits stay out', np3.fortress === true && np3.unlisted === true && np3.gate === true, np3);
+  { const V = ['Wikivoyage (English)', 'Wikidata (Wikipedia in many languages)'], st = (name, kinds, sl, dx, dy) => Object.assign({ name, kinds, sl, src: V, wd: 'Q' + (q++) }, at(dx, dy));
+    const top = await pg.evaluate(a => window.__kairouteFamousTop ? window.__kairouteFamousTop({ city: 'Testopolis', sites: [] }, a) : [], { stops: [st('Test Cathedral', ['building', 'cathedral', 'church', 'structure'], 90, 0, 0.5),
+      st('Testpark Stadium', ['building', 'sports-venue', 'stadium', 'structure'], 300, 1, 1), st('Test Arena', ['arena', 'feature', 'sports-venue', 'structure'], 200, -1, 1),
+      Object.assign(st('Testathenaic Stadium', ['archaeological', 'sports-venue', 'stadium', 'structure'], 290, 0.5, -1), { heritage: true }), st('Testoseum', ['amphitheatre', 'archaeological', 'sports-venue', 'stadium', 'structure'], 250, -0.5, -1)] });
+    ok('a football stadium or an arena a travel guide lists is never a must-see by its fame (Hamburg, Dec 27); an ancient stadium or amphitheatre still can be', !top.includes('Testpark Stadium') && !top.includes('Test Arena') && top.includes('Testathenaic Stadium') && top.includes('Testoseum') && top.includes('Test Cathedral'), top); }
   ok('a university or school still teaching is no stop for its listed building alone (the Sorbonne, Dec 4)', np2.sorb === true, np2);
   ok('a school a travel guide lists stays (Fettes College, the Spanish Riding School)', np2.college === false && np2.riding === false, np2);
   ok("a place a travel guide lists stays though the encyclopedia files it as a business (the Maiden's Tower, Dec 4); a hotel it lists is still no stop", np2.tower === false && np2.hotel === true, np2);
@@ -245,7 +273,20 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
     ok('saved stops that are places stay (a bridge with its facts, a lighthouse with none)', got.includes('Old Test Bridge') && got.includes('Test Harbour Lighthouse'), got);
     const made = await pg.evaluate(a => { const c = { city: 'Testopolis', country: 'Testland', sites: [], farther: [], starts: {}, restaurants: [] }; window.__kairouteSourceSights(c, a.src);
       const s = c.sites.find(x => x.name === 'Grand Museum'); return s && s.srcFacts; }, { src: { area: 'Testopolis', center: C, stops } });
-    ok('a source sight keeps the facts it was chosen on, so a saved guide can be checked offline', !!made && Array.isArray(made.kinds) && made.kinds.includes('museum'), made); }
+    ok('a source sight keeps the facts it was chosen on, so a saved guide can be checked offline', !!made && Array.isArray(made.kinds) && made.kinds.includes('museum'), made);
+    // Dec 27 2026 (E172): a stop saved before its encyclopedia number was kept beside it ("src-q150933" only) takes its kind
+    // and its facts once the sources answer: a stadium saved as a "Park or garden" by its name had stayed one.
+    const old = await pg.evaluate(a => { const c = { city: 'Testopolis', country: 'Testland', sites: JSON.parse(JSON.stringify(a.saved)), farther: [], starts: {}, restaurants: [] };
+      window.__kairouteSourceSights(c, a.src); return c.sites.map(s => ({ name: s.name, cat: s.category, min: s.minutes, wd: s.wd, facts: s.srcFacts || null })); },
+      { saved: [sv('src-q960', 'Testparkstadion', { category: 'Park or garden' }), sv('src-q961', 'Testerstadt', { category: 'Sight' }), sv('src-q962', 'Testharmonie', { category: 'Sight' })],
+        src: { area: 'Testopolis', center: C, stops: [Object.assign({ name: 'Testparkstadion', wd: 'Q960', sl: 54, src: ['Wikivoyage (German)', 'Wikidata (Wikipedia in many languages)'], kinds: ['building', 'sports-venue', 'stadium', 'structure'] }, at(0.9, -0.9)),
+          Object.assign({ name: 'Testerstadt', wd: 'Q961', sl: 41, heritage: true, src: SRC, kinds: ['feature', 'region', 'settlement'] }, at(0.9, -0.9)),
+          Object.assign({ name: 'Testharmonie', wd: 'Q962', sl: 41, src: ['Wikivoyage (English)', 'Wikidata (Wikipedia in many languages)'], kinds: ['building', 'business', 'concert-hall', 'feature', 'hotel', 'organization', 'structure'] }, at(0.9, -0.9))] } });
+    const o = n => old.find(x => x.name === n) || {};
+    ok('a stop saved without its encyclopedia number takes its kind from the facts its id names (a stadium saved as a "Park or garden", Hamburg, Dec 27)', o('Testparkstadion').cat === 'Stadium' && o('Testparkstadion').wd === 'Q960', old);
+    ok('it keeps that number and the facts from then on (what it is, and who lists it)', !!o('Testparkstadion').facts && (o('Testparkstadion').facts.kinds || []).includes('stadium') && (o('Testparkstadion').facts.src || []).length === 2, o('Testparkstadion'));
+    ok('a saved listed quarter and a saved concert hall with a hotel stay on the list when the sources answer (Hamburg, Dec 27)', o('Testerstadt').cat === 'Historic district' && !!o('Testharmonie').name, old);
+  }
   ok('no source sight is called "Church" unless it is one', !sites.some(s => s.cat === 'Church' && /mosque|synagogue|shrine|-ji|-taisha/i.test(s.name)));
   await b.close();
   console.log(fails.length ? 'FAILED:\n- ' + fails.join('\n- ') : '');

@@ -2,7 +2,8 @@
 // every error found"). A rule that never fires protects nothing, and a rule nobody has seen fail can be broken by a later
 // edit without anyone noticing. For EVERY rule in src/features/screen-rules.js this plants the bug the rule is about into a
 // real day plan as the phone shows it (tools/truth/screen-fixtures.json: Naples port day, Barcelona arrival, Barcelona
-// leaving by train, saved from the sample trip; and its Athens boarding day with one sight beside the hotel, Dec 24) and checks:
+// leaving by train, saved from the sample trip; and its Athens boarding day with one sight beside the hotel, Dec 24; and
+// the Juneau port day of the saved test trips, whose lunch is next door to the ship, Dec 27) and checks:
 //   - the clean page does not trip the rule (no false alarm on a good day);
 //   - the planted page does trip it.
 // A rule with no planted proof here fails the check, so a new screen rule can't be added without one.
@@ -93,6 +94,9 @@ const MORE = [
   // (R-47, Dec 24 gate: the sight 33 m from the hotel, so the countdown counts from the bags, LEAVE BY 11:06 am, and the
   // free time row says only when to leave the sight)
   ['free time names the leave-by', 'board', rep('Leave here by 10:49 am, collect your bags at 10:51 am, and leave for the cruise terminal by 11:06 am to be back by 12:00 pm.', 'Leave here by 10:49 am to be back by 12:00 pm.')],
+  // (R-03, E169: the way back is the ride that ends at the ship) a way back from the lunch next door to the ship that,
+  // left at the LEAVE BY, lands after the back-by is still caught on that page.
+  ['every way back says its leave-by', 'juneau', rep('Next door\n', 'Walk · 20 min · 0.9 mi\nWalk · 20 min\nTaxi or car · about 22 min\nWalking route in Google Maps\n')],
 ];
 for (const [rule, f, plant] of MORE) {
   const fx = FX[f]; let txt; try { txt = plant(fx.text); } catch (e) { bad++; console.log(`BROKEN      ${rule}: ${e.message}`); continue; }
@@ -108,6 +112,10 @@ const KEEP = [
   ['free time names the leave-by', 'board', t => t],
   ['one leave-by', 'board', t => t],
   ['free time names the leave-by', 'naples', t => rep('Walk · 16 min · 0.7 mi', 'UNTIL\n12:20\n+\nFree time: 22 min\nYours to spend as you like. Leave by 12:20 for lunch at Sorbillo at 12:56. Leave for the ship by 17:18 at the latest.\nWalk · 16 min · 0.7 mi')(t).replace('\nestimate\n5:18 pm\n', '\nestimate\n17:18\n')],
+  // A port day whose last stop is a lunch next door to the ship (Juneau, R-03, E169): there is no ride back, and the walk
+  // to lunch before it is no way back. The guard had read it as one ("lands at 19:24, after the back-by 19:15").
+  ['every way back says its leave-by', 'juneau', t => t],
+  ['only ways back in time offered', 'juneau', t => t],
 ];
 for (const [rule, f, plant] of KEEP) {
   const fx = FX[f]; let txt; try { txt = plant(fx.text); } catch (e) { bad++; console.log(`BROKEN      ${rule}: ${e.message}`); continue; }

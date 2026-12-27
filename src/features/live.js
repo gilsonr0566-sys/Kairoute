@@ -319,8 +319,12 @@ if (typeof document !== "undefined") document.head.insertAdjacentHTML("beforeend
 #alarmBar .ab-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 #alarmBar.soon { background: var(--meal); } #alarmBar.go { background: var(--warn); }
 #alarmBar button { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 6px; padding: 3px 10px; font: inherit; font-size: .85rem; cursor: pointer; }
-html.alarmon body { padding-top: 40px; }
-html.alarmon.railnav header.top .tabs { top: 40px; }
+/* The countdown bar's height, for what is pinned to the top edge: the page starts below it, and so does the side rail of
+   tablets and phones held sideways (shell.html). A tab bar along the bottom edge stays there (Dec 27 2026, E174: the
+   rail's rule written for every tab bar stretched the phone's bottom bar from the countdown to the foot of the screen,
+   over the Trip, Guide, Journal and Choose sights screens, and lifted an upright tablet's bar over the top of the page). */
+html.alarmon { --topbar: 40px; }
+html.alarmon body { padding-top: var(--topbar); }
 .countdown .cdsrc { font-size: .8rem; color: var(--muted); }
 .livecard .rate { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 2px; }
 .livecard .rate .star { font-size: 1.3rem; background: none; border: 0; color: var(--line); cursor: pointer; padding: 0 2px; }
