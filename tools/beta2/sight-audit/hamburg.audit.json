@@ -2,8 +2,8 @@
  "name": "hamburg",
  "label": "Hamburg, Germany",
  "centre": {
-  "lat": 53.5505,
-  "lng": 9.99075
+  "lat": 53.55107,
+  "lng": 9.99437
  },
  "findings": [
   {
@@ -41,24 +41,10 @@
    }
   },
   {
-   "k": "POS",
-   "t": "Kaiser-Wilhelm-Denkmal: app 53.55539,9.97806 is 2.95 km from the map's Kaiser Wilhelm I (node/1366384884, 53.54747,9.93540); Wikidata 2.95 km from the map",
+   "k": "NOID",
+   "t": "Friedenskirche: no Wikidata id and nothing of the name on the map nearby (from Wikivoyage (English), Wikivoyage (German), national heritage register, Wikipedia in German)",
    "x": {
-    "d": 2.9525314888496323,
-    "id": "src-q1721556",
-    "wd": "Q1721556",
-    "app": [
-     53.55539,
-     9.97806
-    ],
-    "map": [
-     53.5474701,
-     9.9354004
-    ],
-    "wdpt": [
-     53.55538889,
-     9.97805556
-    ]
+    "id": "src-q1456776"
    }
   },
   {
@@ -116,12 +102,17 @@
   },
   {
    "k": "INFO",
-   "t": "48 sights, 0 day trips/towns; must-see: Hamburger Kunsthalle, Chilehaus, Volksparkstadion, Port of Hamburg; top by fame: International Maritime Museum Hamburg 60, St.-Pauli-Kirche 37, Chilehaus 35, Port of Hamburg 35, Hafenmuseum 35, Hamburger Kunsthalle 34, Reeperbahn 31, Miniatur Wunderland 30",
+   "t": "48 sights, 3 day trips/towns; must-see: Hamburger Kunsthalle, Chilehaus, Volksparkstadion, Port of Hamburg; top by fame: International Maritime Museum Hamburg 60, St.-Pauli-Kirche 37, Chilehaus 35, Port of Hamburg 35, Hamburger Kunsthalle 34, Reeperbahn 31, Miniatur Wunderland 30, St. Michaelis Church 27",
    "x": {}
   },
   {
    "k": "TRIP",
    "t": "Lübeck is not offered as a day trip from Hamburg",
+   "x": {}
+  },
+  {
+   "k": "INFO",
+   "t": "day trips: Buxtehude, Stade, Lüneburg",
    "x": {}
   }
  ],
@@ -159,38 +150,6 @@
    "summary": "Glockengießerwall north of Hauptbahnhof."
   },
   {
-   "id": "src-q502326",
-   "name": "Tierpark Hagenbeck",
-   "local": "Hagenbecks Tierpark",
-   "lat": 53.59497,
-   "lng": 9.94161,
-   "minutes": 150,
-   "category": "Zoo or park",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 27,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q502326",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "national heritage register",
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "Hamburg's Zoo. The collection began in 1863 with animals that belonged to Carl Hagenbeck Sr. (1810–1887), a fishmonger who became an amateur animal collector. T"
-  },
-  {
    "id": "src-q674472",
    "name": "St. Michaelis Church",
    "local": "Michaeliskirche (Michel)",
@@ -221,6 +180,38 @@
    "merged": [],
    "posDoubt": false,
    "summary": "The youngest and most famous of the five is also the only baroque church. This building is not the original St. Michaelis - that one (built 1647-1669) was destr"
+  },
+  {
+   "id": "src-q502326",
+   "name": "Tierpark Hagenbeck",
+   "local": "Hagenbecks Tierpark",
+   "lat": 53.59497,
+   "lng": 9.94161,
+   "minutes": 150,
+   "category": "Zoo or park",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 27,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q502326",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikivoyage (German)",
+    "Wikipedia in German"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "Hamburg's Zoo. The collection began in 1863 with animals that belonged to Carl Hagenbeck Sr. (1810–1887), a fishmonger who became an amateur animal collector. T"
   },
   {
    "id": "src-q542783",
@@ -411,38 +402,6 @@
    "summary": "The world's largest model railway layout. The panoramas include parts of Hamburg, the Alps, the American west, South America, and a Scandinavian exhibit which f"
   },
   {
-   "id": "src-q573491",
-   "name": "Domkirche St. Marien",
-   "local": "Dom St. Marien",
-   "lat": 53.55766,
-   "lng": 10.01367,
-   "minutes": 30,
-   "category": "Church",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 16,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q573491",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "national heritage register",
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "Since 1995, this neo-romanesque church is the cathedral of the youngest Roman Catholic archbishop of Germany."
-  },
-  {
    "id": "src-q896052",
    "name": "Museum of Art and Crafts Hamburg",
    "local": "Museum für Kunst und Gewerbe",
@@ -473,6 +432,38 @@
    "merged": [],
    "posDoubt": false,
    "summary": "The museum is a leading centre for art, applied art, and design. Its collections of work from Europe and the Middle and the Far East are of the finest-quality a"
+  },
+  {
+   "id": "src-q573491",
+   "name": "Domkirche St. Marien",
+   "local": "Dom St. Marien",
+   "lat": 53.55766,
+   "lng": 10.01367,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 16,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q573491",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikivoyage (German)",
+    "Wikipedia in German"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "Since 1995, this neo-romanesque church is the cathedral of the youngest Roman Catholic archbishop of Germany."
   },
   {
    "id": "src-q668264",
@@ -1149,23 +1140,22 @@
   },
   {
    "id": "src-q1408998",
-   "name": "Hafenmuseum",
-   "local": "",
+   "name": "German Port Museum",
+   "local": "Hafenmuseum",
    "lat": 53.52551,
    "lng": 10.00033,
    "minutes": 90,
    "category": "Museum",
-   "kind": "touristy",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 35,
+   "fame": 4,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q1408998",
    "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "Wikivoyage (English)",
     "Wikivoyage (German)",
+    "national heritage register",
     "Wikipedia in German"
    ],
    "srcOnly": true,
@@ -1175,9 +1165,8 @@
    "travel": "",
    "parts": [],
    "merged": [],
-   "posDoubt": false,
-   "summary": "A listed historic museum in Hamburg, Germany, named by 3 independent sources.",
-   "wdByName": true
+   "posDoubt": true,
+   "summary": "A listed historic museum in Hamburg, Germany, named by 3 independent sources."
   },
   {
    "id": "src-q16886704",
@@ -1236,8 +1225,38 @@
    "travel": "",
    "parts": [],
    "merged": [],
-   "posDoubt": false,
+   "posDoubt": true,
    "summary": "A listed historic landmark in Hamburg, Germany, named by 3 independent sources."
+  },
+  {
+   "id": "src-q19298641",
+   "name": "Platz der Republik",
+   "local": "",
+   "lat": 53.54846,
+   "lng": 9.93539,
+   "minutes": 40,
+   "category": "Park or garden",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 4,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q19298641",
+   "src": [
+    "Wikivoyage (German)",
+    "national heritage register",
+    "Wikipedia in German"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A listed historic park or garden in Hamburg, Germany, named by 3 independent sources."
   },
   {
    "id": "src-q2316651",
@@ -1481,6 +1500,37 @@
    "summary": "A listed historic church in Hamburg, Germany, named by 3 independent sources."
   },
   {
+   "id": "src-q1456776",
+   "name": "Friedenskirche",
+   "local": "",
+   "lat": 53.56524,
+   "lng": 10.04483,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 17,
+   "unesco": false,
+   "heritage": true,
+   "wd": "",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikivoyage (German)",
+    "national heritage register",
+    "Wikipedia in German"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A listed historic church in Hamburg, Germany, named by 3 independent sources."
+  },
+  {
    "id": "src-q2035246",
    "name": "Osterkirche",
    "local": "",
@@ -1511,66 +1561,6 @@
    "summary": "A listed historic church in Hamburg, Germany, named by 3 independent sources."
   },
   {
-   "id": "src-q882600",
-   "name": "Hamburg Dungeon",
-   "local": "",
-   "lat": 53.54387,
-   "lng": 9.9894,
-   "minutes": 90,
-   "category": "Museum",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 6,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q882600",
-   "src": [
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "A live-action presentation of the \"darker times\" of Hamburg. It is probably mostly suited for a younger, easily impressed audience. But it might not be suitable"
-  },
-  {
-   "id": "src-q1794664",
-   "name": "Museumshafen Oevelgönne",
-   "local": "Museumshafen Övelgönne",
-   "lat": 53.54361,
-   "lng": 9.91417,
-   "minutes": 90,
-   "category": "Museum",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 5,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q1794664",
-   "src": [
-    "Wikivoyage (English)",
-    "Wikivoyage (German)",
-    "Wikipedia in German"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "A museum in Hamburg, Germany, named by 3 independent sources."
-  },
-  {
    "id": "src-q265107",
    "name": "Barclays Arena",
    "local": "",
@@ -1598,6 +1588,95 @@
    "merged": [],
    "posDoubt": true,
    "summary": "A stadium in Hamburg, Germany, named by 2 independent sources."
+  },
+  {
+   "id": "trip-q14868",
+   "name": "Buxtehude",
+   "local": "",
+   "lat": 53.47694,
+   "lng": 9.70111,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 0,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q14868",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train from Hamburg Hauptbahnhof: the map shows the line, but its times are not confirmed. About 85 min one way is an estimate; check the times before you go.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A place a day out from Hamburg, Germany that the travel guide has a page of its own for."
+  },
+  {
+   "id": "trip-q6949",
+   "name": "Stade",
+   "local": "",
+   "lat": 53.60083,
+   "lng": 9.47639,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 24,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q6949",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in German"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train from Hamburg Hauptbahnhof: the map shows the line, but its times are not confirmed. About 105 min one way is an estimate; check the times before you go.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "Altes Land — The region is the biggest connected fruit growing area of Central Europe and one of the furthest north in the world. The main product grown in this",
+   "wdByName": true
+  },
+  {
+   "id": "trip-q3920",
+   "name": "Lüneburg",
+   "local": "",
+   "lat": 53.2525,
+   "lng": 10.41444,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 0,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q3920",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train from Hamburg Hbf, with 1 change on the way (the ride starts at St.Pauli), about 75 min one way by its timetable. Check the times for your day.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A city in Lower Saxony, about 50&nbsp;km southeast of Hamburg. Like Lübeck, Lüneburg's old town has kept a medieval look with old buildings and narrow streets. "
   }
  ]
 }
