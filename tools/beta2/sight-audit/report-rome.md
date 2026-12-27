@@ -1,14 +1,14 @@
 ## Rome (Rome (from Civitavecchia), built-in guide)
-- LEN Pantheon {Q99309 by name}: 30 min, but a art museum or gallery usually takes 45-240 min
-- LEN Palatine Hill {Q200642 by name}: 30 min, but a art museum or gallery usually takes 45-240 min
-- LEN Circus Maximus {Q207808 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- NAME Basilica di Santa Maria Maggiore: shown under its local name; English name "Santa Maria Maggiore"
+- LEN St Peter's Basilica: 120 min, but a cathedral or basilica usually takes 20-90 min
+- LEN Pantheon: 30 min, but a art museum or gallery usually takes 45-240 min
+- LEN Circus Maximus: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - LEN Baths of Caracalla {Q502098 by name}: 30 min, but a art museum or gallery usually takes 45-240 min
-- LEN Altare della Patria {Q506234 by name}: 30 min, but a art museum or gallery usually takes 45-240 min
-- LEN Arch of Titus {Q723887 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
-- LEN Mausoleum of Augustus {Q770847 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
-- LEN Column of Marcus Aurelius {Q265384 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- LEN Altare della Patria: 30 min, but a art museum or gallery usually takes 45-240 min
+- LEN Mausoleum of Augustus: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- LEN Column of Marcus Aurelius: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - FAME #1 best known nearby, "European Convention on Human Rights" (76 Wikipedia languages, Q183191), is not offered
-- FAME #3 best known nearby, "Year of the Four Emperors" (62 Wikipedia languages, Q470596), is not offered
+- FAME #3 best known nearby, "Year of the Four Emperors" (63 Wikipedia languages, Q470596), is not offered
 - FAME #4 best known nearby, "The Creation of Adam" (61 Wikipedia languages, Q500242), is not offered
 - FAME #5 best known nearby, "Rome Statute of the International Criminal Court" (60 Wikipedia languages, Q838958), is not offered
 - FAME #6 best known nearby, "Great Fire of Rome" (58 Wikipedia languages, Q215231), is not offered
@@ -20,6 +20,7 @@
 - FAME #12 best known nearby, "Battle of the Milvian Bridge" (46 Wikipedia languages, Q339321), is not offered
 - FAME #13 best known nearby, "Campus Martius" (44 Wikipedia languages, Q242839), is not offered
 - FAME #14 best known nearby, "Capitoline Wolf" (43 Wikipedia languages, Q408623), is not offered
-- INFO 30 sights, 1 day trips/towns; must-see: St Peter's Basilica, Colosseum and Roman Forum, Pantheon; top by fame: St Peter's Basilica 0, Colosseum and Roman Forum 0, Pantheon 0, Trevi Fountain 0, Piazza Navona 0, Archbasilica of St. John Lateran 0, Palazzo della Cancelleria 0, Stadio Olimpico 0
+- FAME #15 best known nearby, "Arch of Titus" (43 Wikipedia languages, Q723887), is not offered
+- INFO 38 sights, 1 day trips/towns; must-see: St Peter's Basilica, Colosseum and Roman Forum, Pantheon, Trevi Fountain; top by fame: Colosseum and Roman Forum 149, St Peter's Basilica 133, Pantheon 81, Stadio Olimpico 73, Capitoline Hill 69, Trevi Fountain 68, Vatican Museums 65, Archbasilica of St. John Lateran 63
 - INFO day trips: Basilica of Saint Paul Outside the Walls
 
