@@ -1,4 +1,21 @@
 ## Haifa (Jerusalem), Israel (Jerusalem (from Haifa, Israel), guide from sources)
 - FOLD Yad Vashem is part of Mount Herzl (Wikidata) but is a separate stop
-- INFO 19 sights, 0 day trips/towns; must-see: Dome of the Rock, Al-Aqsa Mosque, Western Wall, Israel Museum, Church of the Holy Sepulchre, Old City of Jerusalem, The Temple Institute, Calvary; top by fame: Al-Aqsa Mosque 103, Israel Museum 90, Dome of the Rock 87, Western Wall 84, Old City of Jerusalem 84, Calvary 81, Church of the Holy Sepulchre 76, The Temple Institute 76
+- LEN Dome of the Rock: 120 min, but a church, mosque, synagogue, temple, chapel or monastery usually takes 10-90 min
+- FAME #1 best known nearby, "Pentecost" (119 Wikipedia languages, Q39864), is not offered
+- FAME #2 best known nearby, "Solomon's Temple" (70 Wikipedia languages, Q223644), is not offered
+- FAME #3 best known nearby, "crucifixion of Jesus" (69 Wikipedia languages, Q51636), is not offered
+- FAME #4 best known nearby, "Biblical Hebrew" (52 Wikipedia languages, Q1982248), is not offered
+- FAME #5 best known nearby, "President of Israel" (50 Wikipedia languages, Q327948), is not offered
+- FAME #6 best known nearby, "Siege of Jerusalem" (49 Wikipedia languages, Q456993), is not offered
+- FAME #7 best known nearby, "via Dolorosa" (48 Wikipedia languages, Q214077), is not offered
+- FAME #8 best known nearby, "Conquest of Jerusalem" (44 Wikipedia languages, Q815161), is not offered
+- FAME #9 best known nearby, "Siege of Jerusalem" (41 Wikipedia languages, Q844886), is not offered
+- FAME #10 best known nearby, "Deir Yassin massacre" (41 Wikipedia languages, Q1126268), is not offered
+- FAME #11 best known nearby, "Jerusalem Light Rail" (39 Wikipedia languages, Q403269), is not offered
+- FAME #12 best known nearby, "Victims of Acts of Terror Memorial" (37 Wikipedia languages, Q2916616), is not offered
+- FAME #13 best known nearby, "Siege of Jerusalem" (32 Wikipedia languages, Q815154), is not offered
+- FAME #14 best known nearby, "Kiss of Judas" (32 Wikipedia languages, Q10289604), is not offered
+- FAME #15 best known nearby, "King David Hotel bombing" (31 Wikipedia languages, Q1814446), is not offered
+- INFO 18 sights, 1 day trips/towns; must-see: Dome of the Rock, Western Wall, Church of the Holy Sepulchre, Israel Museum, Old City of Jerusalem, The Temple Institute, Calvary; top by fame: Israel Museum 90, Dome of the Rock 87, Old City of Jerusalem 85, Western Wall 84, Calvary 81, Church of the Holy Sepulchre 77, The Temple Institute 76, Bible Lands Museum 64
+- INFO day trips: Tel Aviv
 

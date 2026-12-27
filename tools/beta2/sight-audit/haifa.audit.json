@@ -2,10 +2,19 @@
  "name": "haifa",
  "label": "Haifa (Jerusalem), Israel",
  "centre": {
-  "lat": 31.77611,
+  "lat": 31.77667,
   "lng": 35.22975
  },
  "findings": [
+  {
+   "k": "LEN",
+   "t": "Dome of the Rock: 120 min, but a church, mosque, synagogue, temple, chapel or monastery usually takes 10-90 min",
+   "x": {
+    "id": "src-q172077",
+    "min": 120,
+    "kind": "church, mosque, synagogue, temple, chapel or monastery"
+   }
+  },
   {
    "k": "FOLD",
    "t": "Yad Vashem is part of Mount Herzl (Wikidata) but is a separate stop",
@@ -15,8 +24,133 @@
    }
   },
   {
+   "k": "FAME",
+   "t": "#1 best known nearby, \"Pentecost\" (119 Wikipedia languages, Q39864), is not offered",
+   "x": {
+    "wd": "Q39864",
+    "sl": 119
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#2 best known nearby, \"Solomon's Temple\" (70 Wikipedia languages, Q223644), is not offered",
+   "x": {
+    "wd": "Q223644",
+    "sl": 70
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#3 best known nearby, \"crucifixion of Jesus\" (69 Wikipedia languages, Q51636), is not offered",
+   "x": {
+    "wd": "Q51636",
+    "sl": 69
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#4 best known nearby, \"Biblical Hebrew\" (52 Wikipedia languages, Q1982248), is not offered",
+   "x": {
+    "wd": "Q1982248",
+    "sl": 52
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#5 best known nearby, \"President of Israel\" (50 Wikipedia languages, Q327948), is not offered",
+   "x": {
+    "wd": "Q327948",
+    "sl": 50
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#6 best known nearby, \"Siege of Jerusalem\" (49 Wikipedia languages, Q456993), is not offered",
+   "x": {
+    "wd": "Q456993",
+    "sl": 49
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#7 best known nearby, \"via Dolorosa\" (48 Wikipedia languages, Q214077), is not offered",
+   "x": {
+    "wd": "Q214077",
+    "sl": 48
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#8 best known nearby, \"Conquest of Jerusalem\" (44 Wikipedia languages, Q815161), is not offered",
+   "x": {
+    "wd": "Q815161",
+    "sl": 44
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#9 best known nearby, \"Siege of Jerusalem\" (41 Wikipedia languages, Q844886), is not offered",
+   "x": {
+    "wd": "Q844886",
+    "sl": 41
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#10 best known nearby, \"Deir Yassin massacre\" (41 Wikipedia languages, Q1126268), is not offered",
+   "x": {
+    "wd": "Q1126268",
+    "sl": 41
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#11 best known nearby, \"Jerusalem Light Rail\" (39 Wikipedia languages, Q403269), is not offered",
+   "x": {
+    "wd": "Q403269",
+    "sl": 39
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#12 best known nearby, \"Victims of Acts of Terror Memorial\" (37 Wikipedia languages, Q2916616), is not offered",
+   "x": {
+    "wd": "Q2916616",
+    "sl": 37
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#13 best known nearby, \"Siege of Jerusalem\" (32 Wikipedia languages, Q815154), is not offered",
+   "x": {
+    "wd": "Q815154",
+    "sl": 32
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#14 best known nearby, \"Kiss of Judas\" (32 Wikipedia languages, Q10289604), is not offered",
+   "x": {
+    "wd": "Q10289604",
+    "sl": 32
+   }
+  },
+  {
+   "k": "FAME",
+   "t": "#15 best known nearby, \"King David Hotel bombing\" (31 Wikipedia languages, Q1814446), is not offered",
+   "x": {
+    "wd": "Q1814446",
+    "sl": 31
+   }
+  },
+  {
    "k": "INFO",
-   "t": "19 sights, 0 day trips/towns; must-see: Dome of the Rock, Al-Aqsa Mosque, Western Wall, Israel Museum, Church of the Holy Sepulchre, Old City of Jerusalem, The Temple Institute, Calvary; top by fame: Al-Aqsa Mosque 103, Israel Museum 90, Dome of the Rock 87, Western Wall 84, Old City of Jerusalem 84, Calvary 81, Church of the Holy Sepulchre 76, The Temple Institute 76",
+   "t": "18 sights, 1 day trips/towns; must-see: Dome of the Rock, Western Wall, Church of the Holy Sepulchre, Israel Museum, Old City of Jerusalem, The Temple Institute, Calvary; top by fame: Israel Museum 90, Dome of the Rock 87, Old City of Jerusalem 85, Western Wall 84, Calvary 81, Church of the Holy Sepulchre 77, The Temple Institute 76, Bible Lands Museum 64",
+   "x": {}
+  },
+  {
+   "k": "INFO",
+   "t": "day trips: Tel Aviv",
    "x": {}
   }
  ],
@@ -27,7 +161,7 @@
    "local": "",
    "lat": 31.77806,
    "lng": 35.23528,
-   "minutes": 60,
+   "minutes": 120,
    "category": "Mosque",
    "kind": "touristy",
    "quick": false,
@@ -47,38 +181,11 @@
    "far": false,
    "travel": "",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Al-Aqsa Mosque"
+   ],
    "posDoubt": false,
    "summary": "(Arabic: Qubbat Al-Sakhra, Hebrew: Kippat HaSela), located in the middle of the sanctuary opposite of the Al-Aqsa Mosque, is probably the most dazzling and well"
-  },
-  {
-   "id": "src-q12192963",
-   "name": "Al-Aqsa Mosque",
-   "local": "",
-   "lat": 31.77611,
-   "lng": 35.23583,
-   "minutes": 60,
-   "category": "Mosque",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": true,
-   "fame": 103,
-   "unesco": true,
-   "heritage": true,
-   "wd": "Q12192963",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "UNESCO World Heritage"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "A World Heritage mosque in Jerusalem, named by 2 independent sources."
   },
   {
    "id": "src-q134821",
@@ -111,6 +218,36 @@
    "summary": "Part of the western retaining wall of the Temple Mount, it was built by Herod the Great during his expansion of the Temple in 20 BCE. The wall became the Jews' "
   },
   {
+   "id": "src-q187702",
+   "name": "Church of the Holy Sepulchre",
+   "local": "",
+   "lat": 31.77844,
+   "lng": 35.22975,
+   "minutes": 45,
+   "category": "Church",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": true,
+   "fame": 77,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q187702",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "The Holy Sepulchre is a large building spanning several areas in which Christ is believed by Christians to have been crucified and died, was buried, and then ro"
+  },
+  {
    "id": "src-q46815",
    "name": "Israel Museum",
    "local": "",
@@ -140,36 +277,6 @@
    "summary": "Israel's national museum sprawls over a compound near the Knesset and covers a broad body and extremely unique body of work in its five wings."
   },
   {
-   "id": "src-q187702",
-   "name": "Church of the Holy Sepulchre",
-   "local": "",
-   "lat": 31.77844,
-   "lng": 35.22975,
-   "minutes": 45,
-   "category": "Church",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": true,
-   "fame": 76,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q187702",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "national heritage register",
-    "Wikivoyage (English)"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "The Holy Sepulchre is a large building spanning several areas in which Christ is believed by Christians to have been crucified and died, was buried, and then ro"
-  },
-  {
    "id": "src-q213274",
    "name": "Old City of Jerusalem",
    "local": "",
@@ -180,7 +287,7 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 84,
+   "fame": 85,
    "unesco": false,
    "heritage": true,
    "wd": "Q213274",
@@ -430,6 +537,35 @@
    "summary": "This Russian Orthodox Church, with its gilded onion domes, was built by Tsar Alexander III in 1885 in memory of his mother, Maria Alexandrovna, whose patron sai"
   },
   {
+   "id": "src-q1430185",
+   "name": "Rockefeller Museum",
+   "local": "",
+   "lat": 31.78444,
+   "lng": 35.23583,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 24,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q1430185",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "The Rockefeller Museum was made possible by a substantial contribution by American oil tycoon John D. Rockefeller. The museum houses an impressive collection of"
+  },
+  {
    "id": "src-q1238436",
    "name": "Dominus Flevit Church",
    "local": "",
@@ -458,35 +594,6 @@
    "posDoubt": false,
    "summary": "Its name meaning \"The Lord Wept\", this chapel was identified by medieval pilgrims as the place where Jesus wept over the fate of Jerusalem. The chapel's west wi",
    "wdByName": true
-  },
-  {
-   "id": "src-q1430185",
-   "name": "Rockefeller Museum",
-   "local": "",
-   "lat": 31.78444,
-   "lng": 35.23583,
-   "minutes": 90,
-   "category": "Museum",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 23,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q1430185",
-   "src": [
-    "Wikivoyage (English)",
-    "national heritage register"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "The Rockefeller Museum was made possible by a substantial contribution by American oil tycoon John D. Rockefeller. The museum houses an impressive collection of"
   },
   {
    "id": "src-q1861408",
@@ -574,6 +681,34 @@
    "merged": [],
    "posDoubt": false,
    "summary": "Anglican cathedral built in 1899."
+  },
+  {
+   "id": "trip-q33935",
+   "name": "Tel Aviv",
+   "local": "",
+   "lat": 32.08,
+   "lng": 34.78,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 192,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q33935",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train with 2 changes, starting from Jerusalem (from Haifa, Israel), about 80 min one way by its timetable. Check the times for your day.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "&ndash; A big and the most cosmopolitan city in Israel, well known for its club culture."
   }
  ]
 }
