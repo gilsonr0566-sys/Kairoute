@@ -103,9 +103,6 @@
 - INFO day trips: Linlithgow, Falkirk, Glasgow, North Berwick, Linlithgow Palace, Callendar House, Glasgow Cathedral, Glasgow Necropolis, George Square, City Chambers, Gallery of Modern Art, Glasgow Cross, Glasgow Police Museum, Sharmanka Kinetic Theatre, St Enoch Subway Station, St Andrews in the Square, Glasgow Green, People's Palace, Willow Tea Rooms, Tenement House, The Museum of Piping, Mitchell Library, Park Circus, [https://www.glasgow.gov.uk/index.aspx Kelvingrove Park], Kelvingrove Art Gallery and Museum, Kelvin Hall, Glasgow University, Hunterian Art Gallery, Hunterian Zoology Museum, Botanic Gardens, St Andrew's Suspension Bridge, Scotland Street School, Glasgow Science Centre, Riverside Museum, Govan Stones, Queen's Cross Church
 
 ## Grand Turk, Turks and Caicos (Grand Turk, Turks and Caicos, guide from sources)
-- NOID Her Majesty's Prison: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)
-- NOID Turks and Caicos National Museum: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)
-- NOID Palm Grove Sunset Cabana beach: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)
 - FAME must-see "Grand Turk Lighthouse" is offered (Grand Turk) but not marked must-see
 - FAME must-see "Cockburn Town" is not offered
 - INFO 4 sights, 0 day trips/towns; must-see: none; top by fame: Grand Turk 26, Her Majesty's Prison 0, Turks and Caicos National Museum 0, Palm Grove Sunset Cabana beach 0

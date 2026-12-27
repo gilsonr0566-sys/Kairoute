@@ -7,27 +7,6 @@
  },
  "findings": [
   {
-   "k": "NOID",
-   "t": "Her Majesty's Prison: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
-   "x": {
-    "id": "src-her-majesty-s-prison"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Turks and Caicos National Museum: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
-   "x": {
-    "id": "src-turks-and-caicos-national-museum"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Palm Grove Sunset Cabana beach: no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
-   "x": {
-    "id": "src-palm-grove-sunset-cabana-beach"
-   }
-  },
-  {
    "k": "FAME",
    "t": "must-see \"Grand Turk Lighthouse\" is offered (Grand Turk) but not marked must-see",
    "x": {
