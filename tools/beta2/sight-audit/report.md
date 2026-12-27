@@ -120,6 +120,12 @@
 - FOLD Yad Vashem is part of Mount Herzl (Wikidata) but is a separate stop
 - INFO 19 sights, 0 day trips/towns; must-see: Dome of the Rock, Al-Aqsa Mosque, Western Wall, Israel Museum, Church of the Holy Sepulchre, Old City of Jerusalem, The Temple Institute, Calvary; top by fame: Al-Aqsa Mosque 103, Israel Museum 90, Dome of the Rock 87, Western Wall 84, Old City of Jerusalem 84, Calvary 81, Church of the Holy Sepulchre 76, The Temple Institute 76
 
+## Half Moon Cay, Bahamas (Half Moon Cay, Bahamas, guide from sources)
+- NOID Local sight (I Wish I Could Stay Here Forever): no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)
+- NOID Local sight (Swimming with rays): no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)
+- NOID Local sight (Water scooters): no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)
+- INFO 3 sights, 0 day trips/towns; must-see: none; top by fame: Local sight (I Wish I Could Stay Here Forever) 0, Local sight (Swimming with rays) 0, Local sight (Water scooters) 0
+
 ## Hamburg, Germany (Hamburg, Germany, guide from sources)
 - POS Port of Hamburg: app is 1.38 km from Wikidata's point (not on the map by id)
 - POS Außenalster: app is 1.05 km from Wikidata's point (not on the map by id)

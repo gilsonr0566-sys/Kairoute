@@ -1,0 +1,122 @@
+{
+ "name": "halfmooncay",
+ "label": "Half Moon Cay, Bahamas",
+ "centre": {
+  "lat": 24.57778,
+  "lng": -75.95071
+ },
+ "findings": [
+  {
+   "k": "NOID",
+   "t": "Local sight (I Wish I Could Stay Here Forever): no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
+   "x": {
+    "id": "src-i-wish-i-could-stay-here-forever"
+   }
+  },
+  {
+   "k": "NOID",
+   "t": "Local sight (Swimming with rays): no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
+   "x": {
+    "id": "src-swimming-with-rays"
+   }
+  },
+  {
+   "k": "NOID",
+   "t": "Local sight (Water scooters): no Wikidata id and nothing of the name on the map nearby (from OpenStreetMap)",
+   "x": {
+    "id": "src-water-scooters"
+   }
+  },
+  {
+   "k": "INFO",
+   "t": "3 sights, 0 day trips/towns; must-see: none; top by fame: Local sight (I Wish I Could Stay Here Forever) 0, Local sight (Swimming with rays) 0, Local sight (Water scooters) 0",
+   "x": {}
+  }
+ ],
+ "sights": [
+  {
+   "id": "src-i-wish-i-could-stay-here-forever",
+   "name": "Local sight (I Wish I Could Stay Here Forever)",
+   "local": "I Wish I Could Stay Here Forever",
+   "lat": 24.5757,
+   "lng": -75.95211,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 0,
+   "unesco": false,
+   "heritage": false,
+   "wd": "",
+   "src": [
+    "OpenStreetMap"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A sight in Half Moon Cay, Bahamas, named by 1 independent sources."
+  },
+  {
+   "id": "src-swimming-with-rays",
+   "name": "Local sight (Swimming with rays)",
+   "local": "Swimming with rays",
+   "lat": 24.57778,
+   "lng": -75.94848,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 0,
+   "unesco": false,
+   "heritage": false,
+   "wd": "",
+   "src": [
+    "OpenStreetMap"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A sight in Half Moon Cay, Bahamas, named by 1 independent sources."
+  },
+  {
+   "id": "src-water-scooters",
+   "name": "Local sight (Water scooters)",
+   "local": "Water scooters",
+   "lat": 24.57919,
+   "lng": -75.95071,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 0,
+   "unesco": false,
+   "heritage": false,
+   "wd": "",
+   "src": [
+    "OpenStreetMap"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A sight in Half Moon Cay, Bahamas, named by 1 independent sources."
+  }
+ ]
+}
