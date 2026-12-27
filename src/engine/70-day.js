@@ -330,13 +330,13 @@
       order.splice(bk, 0, s); }
     return withLunch(order, win, ctx);
   }
-  function arrange(stops, win, ctx, quick, start) {
+  function arrange(stops, win, ctx, quick, start, asIs) {
     if (ctx.ownOrder) return ownOrder(stops, win, ctx);
     const pt = ctx.tr.plainTr && ctx.tr.plainTr();
-    if (!pt) return arrangeBy(stops, win, ctx, quick, start);
+    if (!pt) return arrangeBy(stops, win, ctx, quick, start, asIs);
     // Its own lunch memo: a day timed by the plain rides is never reused as the day timed by the traveler's choices (Nov 19:
     // the train picked for a day trip was planned as a taxi, with no word why, when the plain day was worked out first).
-    const pctx = Object.assign({}, ctx, { tr: pt, lunchMemo: ctx.plainLunchMemo || (ctx.plainLunchMemo = new WeakMap()) }), got = arrangeBy(stops, win, pctx, quick, start);
+    const pctx = Object.assign({}, ctx, { tr: pt, lunchMemo: ctx.plainLunchMemo || (ctx.plainLunchMemo = new WeakMap()) }), got = arrangeBy(stops, win, pctx, quick, start, asIs);
     const byId = new Map(stops.map(s => [String(s.id), s])), order = got.seq.filter(x => !x.mealOf).map(x => byId.get(String(x.id)) || x);
     // The lunch place too is the plain day's, while it still fits with the rides picked: a ride the traveler picks changes the
     // clock, never where lunch is, so the ride (and the choice on it) stays where it was (Nov 20 sweep: picking the light rail
@@ -368,7 +368,7 @@
     }
     return false;
   }
-  function arrangeBy(stops, win, ctx, quick, start) {
+  function arrangeBy(stops, win, ctx, quick, start, asIs) {
     const from = win.head[win.head.length - 1], to = win.tail.length ? win.tail[0] : null;
     const om = ctx.tr.orderMin || ctx.tr.min; let order = E.bestOrder(stops, from, to, om);
     // A trip out of town is one block, first or last in the day, never wedged between sights in town.
@@ -380,7 +380,7 @@
       order = cost(ca) <= cost(cb) ? a : b;
     }
     // start: an order to start from in place of these (E163: the day's own order with one more stop in its best place);
-    // everything below is done to it the same way.
+    // everything below is done to it the same way, but for asIs: then it is not mended move by move (below).
     if (start) order = start;
     // The move-by-move repair (skipped when quick): run when the order is late, over, short of lunch or lunch time, or
     // (R-52, no dead time; only when asked for, ctx.fillWaits: the day-fit asks once, for the day as it ends up, so the
@@ -389,7 +389,10 @@
     // own trip: two silent hours at a museum's door on an arrival day with a market and a palace still to come; 1 h 23 min
     // of "free time" before an 11:45 lunch with the old town planned after it. The cheapest route was never questioned:
     // a wait made no repair run). The wait at the day's first stop is a later start and never counts (E.idleList).
-    const needs = c => !quick && (c.r.late || c.r.over || c.noLunch === "time" || (c.r.lunchShort > 0 && win.endBy - c.r.end >= c.r.lunchShort) || (!!ctx.fillWaits && E.idleBlocks(c) > 0));
+    // asIs: the order given is not mended move by move (R-25, Dec 27 2026: the day's own order, mended when that day was
+    // made, with one more stop in its best place; the day ordered again from the cheapest route, mended in full, is
+    // weighed beside it, inOwn below).
+    const needs = c => !quick && !asIs && (c.r.late || c.r.over || c.noLunch === "time" || (c.r.lunchShort > 0 && win.endBy - c.r.end >= c.r.lunchShort) || (!!ctx.fillWaits && E.idleBlocks(c) > 0));
     // idle (R-52): the repair was called only for a wait. Then only the moves that touch the wait are tried: a later stop
     // (or the run of neighbours it stands in) brought forward to just before it, or the stop waited for pushed back
     // behind a later one (a day of ten stops has ninety single moves, each a day planned again with its lunch; the few
@@ -692,11 +695,14 @@
   // waited there 1 h 53 min and ran 1 h 36 min over, and the bridge "needs about 2 h 5 min (the visit and the rides to
   // it and on, and 1 h 55 min more waiting in the day)"; in the day's own order it ends the day 16 min later, and what
   // keeps it out is that church, then reached 15 min too late to see it by 5:00 pm, the end of the hours it is planned
-  // in). inOwn: the day ordered again (arrange, with all it does to an order: the repair, neighbours side by side, the
-  // main sight's right hour, lunch by the plain rides when a ride is picked) from c's own order with the stop add in
-  // the place in it that costs the day least (a trip out of town kept a block at the day's start or end, neighbours
-  // side by side kept together); null when the traveler orders the day themselves (arrange keeps their order then) or
-  // c's stops are not the others. orBetter: that day when it costs less than the one ordered again from the cheapest
+  // in). inOwn: c's own order with the stop add in the place in it that costs the day least (a trip out of town kept a
+  // block at the day's start or end, neighbours side by side kept together), made a day as arrange makes any (neighbours
+  // side by side, the main sight's right hour, lunch by the plain rides when a ride is picked) but not mended move by
+  // move again: c's order was mended when c was made, and the day ordered again from the cheapest route, mended in
+  // full, is weighed beside it (R-25, Dec 27 2026: mended a second time, the five slowest of the 300 odd test trips
+  // timed 27% to 92% more day walks, and a 12-day trip of many picks planned in 5.8 s on the release check's machine,
+  // over its 5 s; a phone is about 4 times slower, and the app plans the whole trip while the screen waits);
+  // null when the traveler orders the day themselves (arrange keeps their order then) or c's stops are not the others. orBetter: that day when it costs less than the one ordered again from the cheapest
   // route, and says no worse of the stop: no lunch lost where the other has one, nor a day that would take the stop
   // back with no time for the lunch the day as it was, c0, has time for (a traveler's own pick comes back even if lunch
   // then has no time: never by this way of timing it), the stop itself no later in it than in the other when the other
@@ -713,7 +719,7 @@
       const bare = walk(o, win, ctx, best ? { cap: best.c.r.over, lateCap: best.c.r.late } : undefined);
       if (best && (bare.over > best.c.r.over || bare.late > best.c.r.late)) continue;
       const cc = withLunch(o, win, ctx, false, bare), p = cost(cc); if (!best || p < best.p - 1e-6) best = { o, c: cc, p }; }
-    return best ? arrange(stops, win, ctx, false, best.o) : null; };
+    return best ? arrange(stops, win, ctx, false, best.o, true) : null; };
   const lateBy = (c, s) => { const y = c.r.items.find(y => y.t === "stop" && String(y.id) === String(s.id)); return y && y.late > 0 ? y.late : 0; };
   const lateMin = c => c.r.items.reduce((a, y) => a + (y.t === "stop" && y.late > 0 ? y.late : 0), 0);
   const orBetter = (c, o, add, c0, win) => o && cost(o) < cost(c) - 1e-6 && !(o.noLunch && !c.noLunch) && !(o.noLunch === "time" && c0 && c0.noLunch !== "time" && !o.r.over && !o.r.late && !(win.hard && win.endBy - o.r.end < E.FILL_MARGIN)) && !(lateBy(o, add) > lateBy(c, add) && !c.r.over) && !(o.r.over === c.r.over && o.r.late === c.r.late && lateMin(o) > lateMin(c)) ? o : c;
