@@ -131,6 +131,17 @@ function shipMount() {
   const head = document.querySelector("#view > .dayhead, #view .plantop .dayhead");
   if (shipChk && d && view === "plan") { if (head) head.insertAdjacentHTML("afterend", shipSheetHTML(d)); else document.body.insertAdjacentHTML("beforeend", shipSheetHTML(d)); }
 }
+// Asked for from the countdown, on any screen it shows on: the question opens on the Day plan, the countdown's panel
+// closed, and comes to the middle of the screen, clear of the day strip and countdown that pin at its top once the page
+// has moved (Dec 27, E175: from Guide, Choose sights or the Tour the button showed nothing, and on a Day plan read
+// further down the question opened out of sight at its top).
+function shipShow() {
+  const cd = document.getElementById("cdCard"); if (cd) cd.open = false;
+  if (view !== "plan") { view = "plan"; render(); } else shipMount();
+  const s = document.querySelector(".shipsheet"); if (!s) return;
+  holdOff = renderNo; s.scrollIntoView({ block: "center" });
+  const b = s.querySelector("button"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
+}
 const shipLater = {};
 // Reads the time from a photo of a clock or a ship's TV, on the device (Tesseract, bundled; works offline).
 async function readClockPhoto(file) {
@@ -150,7 +161,7 @@ function shipClick(t) {
   const act = t.dataset.act, now = day(), d = shipChk && shipChk.of || now; if (!act || !/^ship/.test(act)) return false;
   if (act === "shipok") { shipApply(d, null); return true; }
   if (act === "shiplater") { shipLater[d.id] = 1; shipChk = null; shipMount(); return true; }
-  if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipMount(); return true; }
+  if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipShow(); return true; }
   if (act === "shiptype") { shipChk = { step: "type", guess: shipChk && shipChk.read != null ? shipChk.read : null, of: d }; shipMount(); return true; }
   if (act === "shipset") { const v = (document.getElementById("shipTime") || {}).value; if (/^\d{1,2}:\d{2}$/.test(v || "")) shipApply(d, toMin(v)); return true; }
   if (act === "shipuseread") { if (shipChk && shipChk.read != null) shipApply(d, shipChk.read); return true; }
