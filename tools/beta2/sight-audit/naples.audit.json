@@ -2,15 +2,15 @@
  "name": "naples",
  "label": "Naples",
  "centre": {
-  "lat": 40.8494,
-  "lng": 14.2532
+  "lat": 40.849,
+  "lng": 14.25283
  },
  "findings": [
   {
    "k": "POS",
-   "t": "Spaccanapoli and the historic center {Q718973 by name}: app is 1.79 km from Wikidata's point (not on the map by id)",
+   "t": "Spaccanapoli and the historic center: app is 0.32 km from Wikidata's point (not on the map by id)",
    "x": {
-    "d": 1.7921118189519274,
+    "d": 0.3174892395571245,
     "id": "spaccanapoli",
     "wd": "Q718973",
     "app": [
@@ -18,16 +18,18 @@
      14.255
     ],
     "wdpt": [
-     40.83333333,
-     14.25
+     40.84956362497393,
+     14.258700351315788
     ]
    }
   },
   {
-   "k": "NOID",
-   "t": "Sansevero Chapel (Veiled Christ): built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "LEN",
+   "t": "Sansevero Chapel (Veiled Christ): 40 min, but a fountain, statue or monument usually takes 5-30 min",
    "x": {
-    "id": "sansevero"
+    "id": "sansevero",
+    "min": 40,
+    "kind": "fountain, statue or monument"
    }
   },
   {
@@ -41,7 +43,7 @@
   },
   {
    "k": "LEN",
-   "t": "Castel dell'Ovo {Q645041 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
+   "t": "Castel dell'Ovo: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
     "id": "wv~Q645041",
     "min": 30,
@@ -50,7 +52,7 @@
   },
   {
    "k": "LEN",
-   "t": "Castel Capuano {Q858940 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
+   "t": "Castel Capuano: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
     "id": "wv~Q858940",
     "min": 30,
@@ -59,7 +61,7 @@
   },
   {
    "k": "LEN",
-   "t": "Porta Capuana {Q834089 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
+   "t": "Capuana Gate: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
     "id": "wv~Q834089",
     "min": 30,
@@ -68,7 +70,7 @@
   },
   {
    "k": "LEN",
-   "t": "Catacombs of Saint Gaudiosus {Q3663202 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "t": "Catacombs of Saint Gaudiosus: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
     "id": "wv~Q3663202",
     "min": 30,
@@ -77,7 +79,7 @@
   },
   {
    "k": "LEN",
-   "t": "Castel Nuovo {Q781219 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
+   "t": "Castel Nuovo: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
     "id": "wv~castel-nuovo",
     "min": 30,
@@ -86,18 +88,11 @@
   },
   {
    "k": "LEN",
-   "t": "Castel Sant'Elmo {Q1048627 by name}: 30 min, but a castle or fortress usually takes 45-180 min",
+   "t": "Castel Sant'Elmo: 30 min, but a castle or fortress usually takes 45-180 min",
    "x": {
     "id": "wv~castel-sant-elmo",
     "min": 30,
     "kind": "castle or fortress"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Museum of Contemporary Art Donnaregina: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~museum-of-contemporary-art-donnaregina"
    }
   },
   {
@@ -115,19 +110,22 @@
    }
   },
   {
-   "k": "POS",
-   "t": "Pompeii [day trip] {Q43332 by name}: app 40.74890,14.48480 is 0.58 km from the map's Pompeii (node/4753980853, 40.75174,14.49056); Wikidata 0.15 km from the map",
+   "k": "NOID",
+   "t": "Palace of the Arts: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
-    "d": 0.5790236261504854,
+    "id": "wv~palazzo-delle-arti"
+   }
+  },
+  {
+   "k": "POS",
+   "t": "Pompeii [day trip]: app is 0.45 km from Wikidata's point (not on the map by id)",
+   "x": {
+    "d": 0.4536657225936896,
     "id": "pompeii-far",
     "wd": "Q43332",
     "app": [
      40.7489,
      14.4848
-    ],
-    "map": [
-     40.7517375,
-     14.4905636
     ],
     "wdpt": [
      40.75055555555556,
@@ -137,7 +135,7 @@
   },
   {
    "k": "POS",
-   "t": "Capri [day trip] {Q173292 by name}: app is 1.01 km from Wikidata's point (not on the map by id)",
+   "t": "Capri [day trip]: app is 1.01 km from Wikidata's point (not on the map by id)",
    "x": {
     "d": 1.005686639513351,
     "id": "capri-far",
@@ -150,15 +148,6 @@
      40.55,
      14.233333333333
     ]
-   }
-  },
-  {
-   "k": "LEN",
-   "t": "Amphitheatre of Pompeii [day trip] {Q2015116 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
-   "x": {
-    "id": "pompeii-far~Q2015116",
-    "min": 30,
-    "kind": "archaeological site or ancient city"
    }
   },
   {
@@ -243,20 +232,17 @@
    }
   },
   {
-   "k": "POS",
-   "t": "Chiesa di San Francesco [day trip] {Q121887603 by name}: app is 1.68 km from Wikidata's point (not on the map by id)",
+   "k": "NOID",
+   "t": "Church of San Francesco [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
-    "d": 1.6767900455264,
-    "id": "sorrento-far~Q111550322",
-    "wd": "Q121887603",
-    "app": [
-     40.62777,
-     14.3733
-    ],
-    "wdpt": [
-     40.6325,
-     14.392167
-    ]
+    "id": "sorrento-far~Q111550322"
+   }
+  },
+  {
+   "k": "NOID",
+   "t": "Basilica of Sant'Antonino [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "x": {
+    "id": "sorrento-far~Q17622423"
    }
   },
   {
@@ -306,6 +292,15 @@
    }
   },
   {
+   "k": "LEN",
+   "t": "Amphitheatre of Pompeii [day trip] [places file]: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "x": {
+    "id": "pompeii-far~Q2015116",
+    "min": 30,
+    "kind": "archaeological site or ancient city"
+   }
+  },
+  {
    "k": "FOLD",
    "t": "Bourbon Tunnel is part of Napoli Sotteranea (Wikidata) but is a separate stop",
    "x": {
@@ -322,29 +317,13 @@
    }
   },
   {
-   "k": "FAME",
-   "t": "must-see \"National Archaeological Museum\" is offered (National Archaeological Museum) but not marked must-see",
-   "x": {
-    "want": "National Archaeological Museum",
-    "id": "museonaz"
-   }
-  },
-  {
-   "k": "FAME",
-   "t": "must-see \"Castel Nuovo\" is offered (Castel Nuovo) but not marked must-see",
-   "x": {
-    "want": "Castel Nuovo",
-    "id": "wv~castel-nuovo"
-   }
-  },
-  {
    "k": "INFO",
-   "t": "30 sights, 31 day trips/towns; must-see: Spaccanapoli and the historic center, Sansevero Chapel (Veiled Christ); top by fame: Spaccanapoli and the historic center 0, Sansevero Chapel (Veiled Christ) 0, Naples Cathedral and the Chapel of San Gennaro 0, Piazza del Plebiscito and the Royal Palace 0, National Archaeological Museum 0, Castel dell'Ovo 0, Certosa di San Martino 0, Palace of Capodimonte 0",
+   "t": "38 sights, 31 day trips/towns; must-see: Spaccanapoli and the historic center, Sansevero Chapel (Veiled Christ), Naples Cathedral and the Chapel of San Gennaro, National Archaeological Museum, Castel dell'Ovo, Castel Nuovo, Teatro di San Carlo, Museo di Capodimonte; top by fame: Teatro di San Carlo 44, National Archaeological Museum 39, Castel Nuovo 35, Museo di Capodimonte 35, Naples Cathedral and the Chapel of San Gennaro 33, Piazza del Plebiscito and the Royal Palace 30, Castel dell'Ovo 28, Certosa di San Martino 24",
    "x": {}
   },
   {
    "k": "INFO",
-   "t": "day trips: Pompeii, Capri, Sorrento, Pozzuoli (ancient Puteoli), Amphitheatre of Pompeii, Samnite Palaestra, House of the Vettii, House of the Faun, Temple of Apollo, Lupanar, House of the Ancient Hunt, House of the Tragic Poet, Villa of the Mysteries, Shrine of the Virgin of the Rosary of Pompei, Small Port, Villa Pollio, Hotel Tramontano, Territorial Archaeological Museum of Penisola Sorrentina \"Georges Vallet\", Museum of the Inlaid Wood, Sorrento Cathedral, Chiesa di San Francesco, Basilica di Sant'Antonino, Piazza Tasso, Via San Cesareo, Sedil Dominova, Villa Comunale, Piazza Vittoria, Flavian Amphitheater, Macellum of Pozzuoli, Rione Terra, Pozzuoli Cathedral",
+   "t": "day trips: Pompeii, Capri, Sorrento, Pozzuoli (ancient Puteoli), Samnite Palaestra, House of the Vettii, House of the Faun, Temple of Apollo, Lupanar, House of the Ancient Hunt, House of the Tragic Poet, Villa of the Mysteries, Shrine of the Virgin of the Rosary of Pompei, Small Port, Villa Pollio, Hotel Tramontano, Territorial Archaeological Museum of Penisola Sorrentina \"Georges Vallet\", Museum of the Inlaid Wood, Sorrento Cathedral, Church of San Francesco, Basilica of Sant'Antonino, Piazza Tasso, Via San Cesareo, Sedil Dominova, Villa Comunale, Piazza Vittoria, Flavian Amphitheater, Rione Terra, Pozzuoli Cathedral",
    "x": {}
   }
  ],
@@ -357,14 +336,17 @@
    "lng": 14.255,
    "minutes": 75,
    "category": "Old town",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 13,
    "unesco": false,
    "heritage": false,
    "wd": "Q718973",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -379,13 +361,12 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The straight street that 'splits Naples', through the oldest living city in Europe.",
-   "wdByName": true
+   "summary": "The straight street that 'splits Naples', through the oldest living city in Europe."
   },
   {
    "id": "sansevero",
    "name": "Sansevero Chapel (Veiled Christ)",
-   "local": "",
+   "local": "Cristo velato",
    "lat": 40.8494,
    "lng": 14.2547,
    "minutes": 40,
@@ -393,11 +374,14 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 20,
    "unesco": false,
    "heritage": false,
-   "wd": "",
-   "src": [],
+   "wd": "Q3697674",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -418,19 +402,24 @@
   {
    "id": "duomo-na",
    "name": "Naples Cathedral and the Chapel of San Gennaro",
-   "local": "",
+   "local": "Duomo di Napoli",
    "lat": 40.8525,
    "lng": 14.2597,
    "minutes": 35,
    "category": "Cathedral",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 33,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q256486",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -446,8 +435,7 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "Home of the blood of Saint Januarius, the city's beloved patron.",
-   "wdByName": true
+   "summary": "Home of the blood of Saint Januarius, the city's beloved patron."
   },
   {
    "id": "plebiscito",
@@ -460,11 +448,16 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 30,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q1047594",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -484,29 +477,40 @@
   {
    "id": "museonaz",
    "name": "National Archaeological Museum",
-   "local": "",
+   "local": "Museo archeologico nazionale di Napoli",
    "lat": 40.8536,
    "lng": 14.2505,
    "minutes": 90,
    "category": "Museum",
    "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 39,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q637248",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
    "far": false,
    "travel": "",
-   "parts": [],
+   "parts": [
+    "Arrival",
+    "The Farnese sculptures",
+    "The Alexander Mosaic",
+    "Pompeii and Herculaneum",
+    "The Secret Cabinet",
+    "Closing"
+   ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The treasures of Pompeii and Herculaneum.",
-   "wdByName": true
+   "summary": "The treasures of Pompeii and Herculaneum."
   },
   {
    "id": "wv~Q645041",
@@ -516,14 +520,19 @@
    "lng": 14.247798,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 28,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q645041",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -532,8 +541,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The oldest castle of the city, located on the former island of ''Megaride'', now a peninsula, on the Gulf of Naples. The castle's name comes from a legend that ",
-   "wdByName": true
+   "summary": "The oldest castle of the city, located on the former island of ''Megaride'', now a peninsula, on the Gulf of Naples. The castle's name comes from a legend that "
   },
   {
    "id": "wv~Q859732",
@@ -543,14 +551,19 @@
    "lng": 14.24124,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 24,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q859732",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -559,25 +572,28 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A former monastery complex, now a museum. It is the most visible landmark of the city, perched atop the Vomero hill that commands the gulf. A Carthusian monaste",
-   "wdByName": true
+   "summary": "A former monastery complex, now a museum. It is the most visible landmark of the city, perched atop the Vomero hill that commands the gulf. A Carthusian monaste"
   },
   {
    "id": "wv~Q4115652",
    "name": "Palace of Capodimonte",
-   "local": "",
+   "local": "Reggia di Capodimonte",
    "lat": 40.867006,
    "lng": 14.250533,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 18,
    "unesco": false,
    "heritage": false,
    "wd": "Q4115652",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -586,8 +602,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Hosts paintings from the 13th to 18th centuries, including major works by Simone Martini, Raphael, Titian, Caravaggio, Masaccio, Sandro Botticelli, Lorenzo Lott",
-   "wdByName": true
+   "summary": "Hosts paintings from the 13th to 18th centuries, including major works by Simone Martini, Raphael, Titian, Caravaggio, Masaccio, Sandro Botticelli, Lorenzo Lott"
   },
   {
    "id": "wv~Q858940",
@@ -597,14 +612,19 @@
    "lng": 14.264158,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 18,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q858940",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -613,25 +633,29 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The second most ancient castle of Naples after Castel dell'Ovo, built in 12th century by the Normans over a necropolis for use as a royal palace. It was then us",
-   "wdByName": true
+   "summary": "The second most ancient castle of Naples after Castel dell'Ovo, built in 12th century by the Normans over a necropolis for use as a royal palace. It was then us"
   },
   {
    "id": "wv~Q717930",
    "name": "Santa Maria del Carmine",
-   "local": "",
+   "local": "Basilica santuario di Santa Maria del Carmine Maggiore",
    "lat": 40.8468,
    "lng": 14.2676,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 14,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q717930",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -640,25 +664,27 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "One of Naples' main churches, related to important historical events of the city and its kingdom, such as Masaniello revolt and the executions happened during t",
-   "wdByName": true
+   "summary": "One of Naples' main churches, related to important historical events of the city and its kingdom, such as Masaniello revolt and the executions happened during t"
   },
   {
    "id": "wv~Q221640",
    "name": "Ospedale L'Albergo Reale dei Poveri",
-   "local": "",
+   "local": "Real Albergo dei Poveri",
    "lat": 40.863465,
    "lng": 14.26546,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 13,
    "unesco": false,
    "heritage": false,
    "wd": "Q221640",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -667,25 +693,29 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A former public hospital/almshouse. It was designed by the architect Ferdinando Fuga, and construction was started in 1751. It is five storeys tall and about 30",
-   "wdByName": true
+   "summary": "A former public hospital/almshouse. It was designed by the architect Ferdinando Fuga, and construction was started in 1751. It is five storeys tall and about 30"
   },
   {
    "id": "wv~Q834089",
-   "name": "Porta Capuana",
-   "local": "",
+   "name": "Capuana Gate",
+   "local": "Porta Capuana",
    "lat": 40.85433,
    "lng": 14.26544,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 13,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q834089",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -694,25 +724,27 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Ancient city gate built in 1484, during the Aragonese rule, it represents one of the few visible remains of the medieval walls of Naples. It consists of an arch",
-   "wdByName": true
+   "summary": "Ancient city gate built in 1484, during the Aragonese rule, it represents one of the few visible remains of the medieval walls of Naples. It consists of an arch"
   },
   {
    "id": "wv~Q1255785",
    "name": "San Gregorio Armeno",
-   "local": "",
+   "local": "Chiesa di San Gregorio Armeno",
    "lat": 40.850175,
    "lng": 14.257636,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 11,
    "unesco": false,
    "heritage": false,
    "wd": "Q1255785",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -721,25 +753,27 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The church was completed in 1640, in honor of Saint Gregory of Armenia and it represents, along with the adjacent monastery, one of the most relevant Baroque co",
-   "wdByName": true
+   "summary": "The church was completed in 1640, in honor of Saint Gregory of Armenia and it represents, along with the adjacent monastery, one of the most relevant Baroque co"
   },
   {
    "id": "wv~Q3663206",
    "name": "Catacombs of San Gennaro",
-   "local": "",
+   "local": "Catacombe di San Gennaro",
    "lat": 40.86418,
    "lng": 14.247624,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 11,
    "unesco": false,
    "heritage": false,
    "wd": "Q3663206",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -748,8 +782,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "An extensive, two floor catacombs area restored and maintained by a few dozen local-patriots. Misc. tombs, frescoes, mosaics, etc., are shown.",
-   "wdByName": true
+   "summary": "An extensive, two floor catacombs area restored and maintained by a few dozen local-patriots. Misc. tombs, frescoes, mosaics, etc., are shown."
   },
   {
    "id": "wv~Q1002734",
@@ -759,14 +792,17 @@
    "lng": 14.250081,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 10,
    "unesco": false,
    "heritage": false,
    "wd": "Q1002734",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -775,25 +811,27 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "One of the most beautiful fountains of the city, made in the beginning of 17th century by Pietro Bernini, father of the more famous Gian Lorenzo. It was used to",
-   "wdByName": true
+   "summary": "One of the most beautiful fountains of the city, made in the beginning of 17th century by Pietro Bernini, father of the more famous Gian Lorenzo. It was used to"
   },
   {
    "id": "wv~Q3663202",
    "name": "Catacombs of Saint Gaudiosus",
-   "local": "",
+   "local": "Catacombe di San Gaudioso",
    "lat": 40.8599,
    "lng": 14.249,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 7,
    "unesco": false,
    "heritage": false,
    "wd": "Q3663202",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -802,25 +840,27 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A catacombe area where macabre ritual of \"draining\" was performed. A few remains of skulls in the walls, parts of skeletons and wall paintings are shown. Also t",
-   "wdByName": true
+   "summary": "A catacombe area where macabre ritual of \"draining\" was performed. A few remains of skulls in the walls, parts of skeletons and wall paintings are shown. Also t"
   },
   {
    "id": "wv~Q4000489",
    "name": "Bourbon Tunnel",
-   "local": "",
+   "local": "Galleria Borbonica",
    "lat": 40.8354,
    "lng": 14.2463,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 7,
    "unesco": false,
    "heritage": false,
    "wd": "Q4000489",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -829,25 +869,28 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A tour of an old tunnel that connects the palace to military barracks, used as a bomb shelter in World War II.",
-   "wdByName": true
+   "summary": "A tour of an old tunnel that connects the palace to military barracks, used as a bomb shelter in World War II."
   },
   {
    "id": "wv~Q3868424",
    "name": "Museo Nazionale della Ceramica Duca di Martina",
-   "local": "",
+   "local": "Museo nazionale della ceramica Duca di Martina",
    "lat": 40.8394,
    "lng": 14.23005,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 6,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q3868424",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -856,25 +899,28 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A large, quiet park with beautiful panoramic views, surrounds a neoclassical villa which hosts a large ceramic collection from different parts of the world.",
-   "wdByName": true
+   "summary": "A large, quiet park with beautiful panoramic views, surrounds a neoclassical villa which hosts a large ceramic collection from different parts of the world."
   },
   {
    "id": "wv~Q832707",
    "name": "Pietrarsa railway museum",
-   "local": "",
+   "local": "Museo nazionale ferroviario di Pietrarsa",
    "lat": 40.8217,
    "lng": 14.3205,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 6,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q832707",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -883,25 +929,28 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A museum housed in the ancient 19th century's Bourbon Factories, along the route of the first railway in Italy: the Napoli-Portici line. Here is possible to adm",
-   "wdByName": true
+   "summary": "A museum housed in the ancient 19th century's Bourbon Factories, along the route of the first railway in Italy: the Napoli-Portici line. Here is possible to adm"
   },
   {
    "id": "wv~Q3867775",
    "name": "Filangieri Civic Museum",
-   "local": "",
+   "local": "Museo civico Gaetano Filangieri",
    "lat": 40.84901,
    "lng": 14.2607,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 4,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q3867775",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -910,25 +959,29 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "Large collection of artworks, coins, and books donated to the city by Prince Gaetano Filangieri.",
-   "wdByName": true
+   "summary": "Large collection of artworks, coins, and books donated to the city by Prince Gaetano Filangieri."
   },
   {
    "id": "wv~castel-nuovo",
    "name": "Castel Nuovo",
-   "local": "",
+   "local": "Maschio Angioino",
    "lat": 40.8383,
    "lng": 14.2532,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 35,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q781219",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -937,8 +990,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "wv~castel-sant-elmo",
@@ -948,14 +1000,19 @@
    "lng": 14.239,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 24,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q1048627",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -964,8 +1021,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "wv~fontanelle-cemetery",
@@ -975,14 +1031,16 @@
    "lng": 14.23874,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
    "wd": "Q782398",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -996,20 +1054,24 @@
   },
   {
    "id": "wv~galleria-umberto-i",
-   "name": "Galleria Umberto I",
-   "local": "",
+   "name": "Umberto I Gallery",
+   "local": "Galleria Umberto I",
    "lat": 40.838441,
    "lng": 14.249482,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 20,
    "unesco": false,
    "heritage": false,
    "wd": "Q1007726",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1018,25 +1080,28 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "wv~gesu-nuovo",
    "name": "Gesù Nuovo",
-   "local": "",
+   "local": "Chiesa del Gesù Nuovo",
    "lat": 40.847622,
    "lng": 14.251803,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 15,
    "unesco": false,
    "heritage": false,
    "wd": "Q718774",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1045,25 +1110,26 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "wv~museo-universitario-delle-scienze-e-delle-arti",
-   "name": "Museo Universitario delle Scienze e delle Arti",
-   "local": "",
+   "name": "Universitario Museum",
+   "local": "Museo Universitario delle Scienze e delle Arti",
    "lat": 40.853523,
    "lng": 14.255549,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
    "wd": "Q108852815",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1072,25 +1138,28 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "wv~museum-of-contemporary-art-donnaregina",
    "name": "Museum of Contemporary Art Donnaregina",
-   "local": "",
+   "local": "Museo d'arte contemporanea Donnaregina",
    "lat": 40.855338,
    "lng": 14.258655,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 8,
    "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [],
+   "heritage": true,
+   "wd": "Q1954314",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1109,14 +1178,16 @@
    "lng": 14.25671,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
    "wd": "Q721189",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1136,14 +1207,16 @@
    "lng": 14.25767,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1156,20 +1229,24 @@
   },
   {
    "id": "wv~palazzo-delle-arti",
-   "name": "Palazzo delle Arti",
-   "local": "",
+   "name": "Palace of the Arts",
+   "local": "Palazzo delle Arti",
    "lat": 40.8368,
    "lng": 14.2369,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 8,
    "unesco": false,
-   "heritage": false,
-   "wd": "Q1228306",
-   "src": [],
+   "heritage": true,
+   "wd": "",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1178,8 +1255,250 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
+  },
+  {
+   "id": "src-q628491",
+   "name": "Teatro di San Carlo",
+   "local": "",
+   "lat": 40.83739,
+   "lng": 14.24969,
+   "minutes": 30,
+   "category": "Theatre",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": true,
+   "fame": 44,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q628491",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A listed historic theatre in Naples, named by 3 independent sources."
+  },
+  {
+   "id": "src-q832957",
+   "name": "Historic Centre of Naples",
+   "local": "Centro storico di Napoli",
+   "lat": 40.85139,
+   "lng": 14.26278,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 19,
+   "unesco": true,
+   "heritage": true,
+   "wd": "Q832957",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "UNESCO World Heritage",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A World Heritage sight in Naples, named by 3 independent sources."
+  },
+  {
+   "id": "src-q810104",
+   "name": "Santa Chiara Church",
+   "local": "Basilica di Santa Chiara (Napoli)",
+   "lat": 40.84661,
+   "lng": 14.25283,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 21,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q810104",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A religious complex which includes the Church of Santa Chiara, a monastery, tombs, and an archaeological museum. The double monastic complex was built in 1313-1"
+  },
+  {
+   "id": "src-q241410",
+   "name": "San Francesco di Paola Church",
+   "local": "Basilica reale pontificia di San Francesco di Paola",
+   "lat": 40.8353,
+   "lng": 14.2475,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 21,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q241410",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "One of the main churches in Naples, it's at the west side of Piazza del Plebiscito, the city's main square. The place was planned by King Joachim Murat of Naple"
+  },
+  {
+   "id": "src-q897603",
+   "name": "San Domenico Maggiore Church",
+   "local": "Basilica di San Domenico Maggiore",
+   "lat": 40.84873,
+   "lng": 14.25441,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 17,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q897603",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "One of the most prominent churches of Naples. This Gothic church (est. 1283) incorporates a smaller, original church built on this site in the 10th century, San"
+  },
+  {
+   "id": "src-q290549",
+   "name": "Museo di Capodimonte",
+   "local": "Museo nazionale di Capodimonte",
+   "lat": 40.86699,
+   "lng": 14.25035,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": true,
+   "fame": 35,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q290549",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A listed historic museum in Naples, named by 3 independent sources."
+  },
+  {
+   "id": "src-q608398",
+   "name": "Palace of Sangro of Casacalenda, Naples",
+   "local": "Palazzo di Sangro di Casacalenda",
+   "lat": 40.84823,
+   "lng": 14.25502,
+   "minutes": 50,
+   "category": "Palace",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 9,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q608398",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "3-stores palace built during the second half of 18th century by the architect Mario Gioffredo. The internal courtyard was designed by Luigi Vanvitelli and featu"
+  },
+  {
+   "id": "src-q3895452",
+   "name": "Virgiliano Park",
+   "local": "Parco Vergiliano a Piedigrotta",
+   "lat": 40.83008,
+   "lng": 14.21772,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 4,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q3895452",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "One of the greatest Latin poets, author of the Aeneid."
   },
   {
    "id": "pompeii-far",
@@ -1192,21 +1511,24 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 122,
    "unesco": false,
    "heritage": false,
    "wd": "Q43332",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
    "far": true,
    "travel": "About 40 minutes each way by Circumvesuviana train from Napoli Centrale, or by car.",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Amphitheatre of Pompeii"
+   ],
    "posDoubt": false,
-   "summary": "The Roman city buried by Vesuvius in AD 79.",
-   "wdByName": true
+   "summary": "The Roman city buried by Vesuvius in AD 79."
   },
   {
    "id": "capri-far",
@@ -1219,11 +1541,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 91,
    "unesco": false,
    "heritage": false,
    "wd": "Q173292",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1232,8 +1556,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A glamorous island of cliffs, sea caves and lemon groves.",
-   "wdByName": true
+   "summary": "A glamorous island of cliffs, sea caves and lemon groves."
   },
   {
    "id": "sorrento-far",
@@ -1246,11 +1569,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 84,
    "unesco": false,
    "heritage": false,
    "wd": "Q72672",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1259,8 +1584,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A cliff-top town of lemons, limoncello and views of Vesuvius.",
-   "wdByName": true
+   "summary": "A cliff-top town of lemons, limoncello and views of Vesuvius."
   },
   {
    "id": "pozzuoli-far",
@@ -1270,51 +1594,27 @@
    "lng": 14.121,
    "minutes": 90,
    "category": "Bible site",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 87,
    "unesco": false,
    "heritage": false,
    "wd": "Q72425",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
    "far": true,
    "travel": "About 30 minutes each way by metro line 2 or taxi.",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Macellum of Pozzuoli"
+   ],
    "posDoubt": false,
-   "summary": "The harbor where Paul landed in Italy and stayed a week with believers.",
-   "wdByName": true
-  },
-  {
-   "id": "pompeii-far~Q2015116",
-   "name": "Amphitheatre of Pompeii",
-   "local": "",
-   "lat": 40.7515,
-   "lng": 14.4947,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q2015116",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "About 40 minutes each way by Circumvesuviana train from Napoli Centrale, or by car.",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": "The harbor where Paul landed in Italy and stayed a week with believers."
   },
   {
    "id": "pompeii-far~Q3891745",
@@ -1324,7 +1624,7 @@
    "lng": 14.493875,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1351,7 +1651,7 @@
    "lng": 14.4847,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1378,7 +1678,7 @@
    "lng": 14.4845,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1405,7 +1705,7 @@
    "lng": 14.4844,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1432,7 +1732,7 @@
    "lng": 14.4868,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1459,7 +1759,7 @@
    "lng": 14.485364,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1486,7 +1786,7 @@
    "lng": 14.4838,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1513,7 +1813,7 @@
    "lng": 14.4774,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1540,14 +1840,16 @@
    "lng": 14.500556,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 122,
    "unesco": false,
    "heritage": false,
    "wd": "Q980745",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1567,7 +1869,7 @@
    "lng": 14.37518,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1593,7 +1895,7 @@
    "lng": 14.35159,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1619,7 +1921,7 @@
    "lng": 14.37208,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1645,14 +1947,16 @@
    "lng": 14.40209,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 84,
    "unesco": false,
    "heritage": false,
    "wd": "Q16336782",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1672,7 +1976,7 @@
    "lng": 14.37039,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1698,14 +2002,16 @@
    "lng": 14.37297,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 84,
    "unesco": false,
    "heritage": false,
    "wd": "Q2068666",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -1719,19 +2025,19 @@
   },
   {
    "id": "sorrento-far~Q111550322",
-   "name": "Chiesa di San Francesco",
-   "local": "",
+   "name": "Church of San Francesco",
+   "local": "Chiesa di San Francesco",
    "lat": 40.62777,
    "lng": 14.3733,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "Q121887603",
+   "wd": "",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1741,24 +2047,23 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "sorrento-far~Q17622423",
-   "name": "Basilica di Sant'Antonino",
-   "local": "",
+   "name": "Basilica of Sant'Antonino",
+   "local": "Basilica di Sant'Antonino",
    "lat": 40.62715,
    "lng": 14.37522,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
-   "wd": "Q17622423",
+   "wd": "",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1768,8 +2073,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "",
-   "wdByName": true
+   "summary": ""
   },
   {
    "id": "sorrento-far~Q2332531",
@@ -1779,7 +2083,7 @@
    "lng": 14.37586,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1806,7 +2110,7 @@
    "lng": 14.37364,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1832,7 +2136,7 @@
    "lng": 14.37335,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1859,7 +2163,7 @@
    "lng": 14.37274,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1885,7 +2189,7 @@
    "lng": 14.37101,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1911,40 +2215,13 @@
    "lng": 14.125078,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
    "wd": "Q662766",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "About 30 minutes each way by metro line 2 or taxi.",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "pozzuoli-far~Q954158",
-   "name": "Macellum of Pozzuoli",
-   "local": "",
-   "lat": 40.826111,
-   "lng": 14.120556,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q954158",
    "src": [],
    "srcOnly": false,
    "builtin": true,
@@ -1965,7 +2242,7 @@
    "lng": 14.11985,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -1992,14 +2269,16 @@
    "lng": 14.12056,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 87,
    "unesco": false,
    "heritage": false,
    "wd": "Q1239998",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -2010,6 +2289,36 @@
    "posDoubt": false,
    "summary": "",
    "wdByName": true
+  },
+  {
+   "id": "pompeii-far~Q2015116",
+   "name": "Amphitheatre of Pompeii",
+   "lat": 40.7515,
+   "lng": 14.4947,
+   "minutes": 30,
+   "category": "Sight",
+   "far": true,
+   "fromPlaces": true,
+   "wd": "Q2015116",
+   "fame": 18,
+   "mustSee": false,
+   "posDoubt": false,
+   "town": "Pompeii"
+  },
+  {
+   "id": "pozzuoli-far~Q954158",
+   "name": "Macellum of Pozzuoli",
+   "lat": 40.826111,
+   "lng": 14.120556,
+   "minutes": 30,
+   "category": "Sight",
+   "far": true,
+   "fromPlaces": true,
+   "wd": "Q954158",
+   "fame": 9,
+   "mustSee": false,
+   "posDoubt": false,
+   "town": "Pozzuoli (ancient Puteoli)"
   }
  ]
 }

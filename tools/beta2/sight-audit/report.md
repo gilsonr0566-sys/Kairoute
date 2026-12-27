@@ -284,43 +284,42 @@
 - INFO day trips: Delos island
 
 ## Naples (Naples, built-in guide)
-- POS Spaccanapoli and the historic center {Q718973 by name}: app is 1.79 km from Wikidata's point (not on the map by id)
-- POS Pompeii [day trip] {Q43332 by name}: app 40.74890,14.48480 is 0.58 km from the map's Pompeii (node/4753980853, 40.75174,14.49056); Wikidata 0.15 km from the map
-- POS Capri [day trip] {Q173292 by name}: app is 1.01 km from Wikidata's point (not on the map by id)
+- POS Spaccanapoli and the historic center: app is 0.32 km from Wikidata's point (not on the map by id)
+- POS Pompeii [day trip]: app is 0.45 km from Wikidata's point (not on the map by id)
+- POS Capri [day trip]: app is 1.01 km from Wikidata's point (not on the map by id)
 - POS Samnite Palaestra [day trip] {Q3891745 by name}: app is 0.53 km from Wikidata's point (not on the map by id)
-- POS Chiesa di San Francesco [day trip] {Q121887603 by name}: app is 1.68 km from Wikidata's point (not on the map by id)
-- NOID Sansevero Chapel (Veiled Christ): built-in sight with no Wikidata id and nothing of the name on the map nearby
-- NOID Museum of Contemporary Art Donnaregina: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Neapolis Sotterrata: built-in sight with no Wikidata id and nothing of the name on the map nearby
+- NOID Palace of the Arts: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Small Port [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Villa Pollio [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Hotel Tramontano [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Museum of the Inlaid Wood [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
+- NOID Church of San Francesco [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
+- NOID Basilica of Sant'Antonino [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Via San Cesareo [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Villa Comunale [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Piazza Vittoria [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NAME Napoli Sotteranea {Q721189 by name}: shown under its local name; English name "Naples underground geothermal zone"
 - NAME Sedil Dominova [day trip] {Q96177604 by name}: shown under its local name; English name "Sedile Dominova (Sorrento)"
 - FOLD Bourbon Tunnel is part of Napoli Sotteranea (Wikidata) but is a separate stop
+- LEN Sansevero Chapel (Veiled Christ): 40 min, but a fountain, statue or monument usually takes 5-30 min
 - LEN Piazza del Plebiscito and the Royal Palace {Q1047594 by name}: 40 min, but a square usually takes 5-30 min
-- LEN Castel dell'Ovo {Q645041 by name}: 30 min, but a castle or fortress usually takes 45-180 min
-- LEN Castel Capuano {Q858940 by name}: 30 min, but a castle or fortress usually takes 45-180 min
-- LEN Porta Capuana {Q834089 by name}: 30 min, but a castle or fortress usually takes 45-180 min
-- LEN Catacombs of Saint Gaudiosus {Q3663202 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
-- LEN Castel Nuovo {Q781219 by name}: 30 min, but a castle or fortress usually takes 45-180 min
-- LEN Castel Sant'Elmo {Q1048627 by name}: 30 min, but a castle or fortress usually takes 45-180 min
-- LEN Amphitheatre of Pompeii [day trip] {Q2015116 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- LEN Castel dell'Ovo: 30 min, but a castle or fortress usually takes 45-180 min
+- LEN Castel Capuano: 30 min, but a castle or fortress usually takes 45-180 min
+- LEN Capuana Gate: 30 min, but a castle or fortress usually takes 45-180 min
+- LEN Catacombs of Saint Gaudiosus: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- LEN Castel Nuovo: 30 min, but a castle or fortress usually takes 45-180 min
+- LEN Castel Sant'Elmo: 30 min, but a castle or fortress usually takes 45-180 min
 - LEN House of the Vettii [day trip] {Q1590855 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - LEN House of the Faun [day trip] {Q1547308 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - LEN House of the Tragic Poet [day trip] {Q4177608 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - LEN Villa of the Mysteries [day trip] {Q1241298 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - LEN Flavian Amphitheater [day trip] {Q662766 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - LEN Rione Terra [day trip] {Q3936300 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- LEN Amphitheatre of Pompeii [day trip] [places file]: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - FAME #1 best known nearby, "Naples Metro" (36 Wikipedia languages, Q747184), is not offered
-- FAME must-see "National Archaeological Museum" is offered (National Archaeological Museum) but not marked must-see
-- FAME must-see "Castel Nuovo" is offered (Castel Nuovo) but not marked must-see
-- INFO 30 sights, 31 day trips/towns; must-see: Spaccanapoli and the historic center, Sansevero Chapel (Veiled Christ); top by fame: Spaccanapoli and the historic center 0, Sansevero Chapel (Veiled Christ) 0, Naples Cathedral and the Chapel of San Gennaro 0, Piazza del Plebiscito and the Royal Palace 0, National Archaeological Museum 0, Castel dell'Ovo 0, Certosa di San Martino 0, Palace of Capodimonte 0
-- INFO day trips: Pompeii, Capri, Sorrento, Pozzuoli (ancient Puteoli), Amphitheatre of Pompeii, Samnite Palaestra, House of the Vettii, House of the Faun, Temple of Apollo, Lupanar, House of the Ancient Hunt, House of the Tragic Poet, Villa of the Mysteries, Shrine of the Virgin of the Rosary of Pompei, Small Port, Villa Pollio, Hotel Tramontano, Territorial Archaeological Museum of Penisola Sorrentina "Georges Vallet", Museum of the Inlaid Wood, Sorrento Cathedral, Chiesa di San Francesco, Basilica di Sant'Antonino, Piazza Tasso, Via San Cesareo, Sedil Dominova, Villa Comunale, Piazza Vittoria, Flavian Amphitheater, Macellum of Pozzuoli, Rione Terra, Pozzuoli Cathedral
+- INFO 38 sights, 31 day trips/towns; must-see: Spaccanapoli and the historic center, Sansevero Chapel (Veiled Christ), Naples Cathedral and the Chapel of San Gennaro, National Archaeological Museum, Castel dell'Ovo, Castel Nuovo, Teatro di San Carlo, Museo di Capodimonte; top by fame: Teatro di San Carlo 44, National Archaeological Museum 39, Castel Nuovo 35, Museo di Capodimonte 35, Naples Cathedral and the Chapel of San Gennaro 33, Piazza del Plebiscito and the Royal Palace 30, Castel dell'Ovo 28, Certosa di San Martino 24
+- INFO day trips: Pompeii, Capri, Sorrento, Pozzuoli (ancient Puteoli), Samnite Palaestra, House of the Vettii, House of the Faun, Temple of Apollo, Lupanar, House of the Ancient Hunt, House of the Tragic Poet, Villa of the Mysteries, Shrine of the Virgin of the Rosary of Pompei, Small Port, Villa Pollio, Hotel Tramontano, Territorial Archaeological Museum of Penisola Sorrentina "Georges Vallet", Museum of the Inlaid Wood, Sorrento Cathedral, Church of San Francesco, Basilica of Sant'Antonino, Piazza Tasso, Via San Cesareo, Sedil Dominova, Villa Comunale, Piazza Vittoria, Flavian Amphitheater, Rione Terra, Pozzuoli Cathedral
 
 ## Nassau, Bahamas (Nassau, Bahamas, guide from sources)
 - FAME must-see "Queen's Staircase" is not offered
