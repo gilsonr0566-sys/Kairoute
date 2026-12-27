@@ -69,9 +69,15 @@ const READ = () => { const g = window.__kairouteGuard || {}, lbl = document.getE
     ship: ((document.querySelector('.shipsheet h2') || {}).textContent || '').trim() }; };
 // In the page: every button, link and field of the Day plan whose middle is in the open part of the screen (below
 // everything pinned at the top, above the bar at the bottom) and that a finger there would not meet. What has slid under
-// the pinned band at the top or the bar at the bottom is not counted; anything else laid over the plan is.
-const COVERED = () => {
+// the pinned band at the top or the bar at the bottom is not counted, nor what has scrolled out of its own pane (the
+// tablet's two panes scroll on their own, and the frame around them reaches 16 px below them: Dec 27, gate run
+// 52131288932, a tablet's button whose middle had slid below its pane's edge was read as under that frame, though
+// nothing lay over it); anything else laid over the plan is.
+const COVERED = bare => {
   const H = innerHeight, W = innerWidth, out = [];
+  const OUT_OF_PANE = (el, x, y) => { for (let a = el.parentElement; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+    const c = getComputedStyle(a); if (!/auto|scroll|hidden|clip/.test(c.overflowX + ' ' + c.overflowY)) continue;
+    const r = a.getBoundingClientRect(); if (x < r.left || x >= r.right || y < r.top || y >= r.bottom) return true; } return false; };
   const pinned = [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); if (c.position !== 'fixed' && c.position !== 'sticky') return false; if (c.visibility === 'hidden' || c.display === 'none' || c.pointerEvents === 'none') return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.width > 0 && r.bottom > 0 && r.top < H; });
   const top = Math.max(0, ...pinned.map(e => e.getBoundingClientRect()).filter(r => r.bottom <= H * 0.4).map(r => r.bottom));
   const bottom = Math.min(H, ...pinned.map(e => e.getBoundingClientRect()).filter(r => r.top >= H * 0.7).map(r => r.top));
@@ -82,6 +88,7 @@ const COVERED = () => {
     const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue; const s = getComputedStyle(el); if (s.visibility === 'hidden' || s.display === 'none') continue;
     const x = r.left + Math.min(r.width / 2, 20), y = r.top + r.height / 2; if (y <= top + 2 || y >= bottom - 2 || x < 2 || x > W - 2) continue;
     if (el.closest('details:not([open]) > :not(summary)')) continue;
+    if (!bare && OUT_OF_PANE(el, x, y)) continue; // scrolled out of its own pane: under nothing (bare: the kept proof's own case)
     const hit = document.elementFromPoint(x, y); if (!hit || hit === el || el.contains(hit)) continue;
     if (hit === document.documentElement || hit === document.body) continue; // clipped at the edge of the pinned area, under nothing
     const a = hit.closest('button, a[href], [data-act], summary, label'); if (a && (a.contains(el) || a === el)) continue;
@@ -185,6 +192,35 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
   const browser = await chromium.launch(); const dir = path.dirname(FILE), srv = await serve(dir, path.basename(FILE)); let daysRead = 0;
   for (const size of PICK) { if (!SIZES[size]) continue;
     for (const t of TRIPS) { const r = await runTrip(browser, srv.base + path.basename(FILE), size, t); daysRead += r.days; } }
+  // Its own reading, kept honest the other way (Dec 27, gate run 52131288932): on the tablet, a Day plan button scrolled
+  // to sit just below its own pane's edge, inside the frame around the panes, is under nothing and is never read as
+  // covered (a layer laid over the plan still is: the planted ship's clock question below). Both ways, every run: the
+  // cover test without its pane test reads that button as covered (else the case is not made: NOT TESTED), with it not.
+  if (!process.env.NO_PROOF) {
+    const ctx = await browser.newContext({ viewport: { width: SIZES.tablet.width, height: SIZES.tablet.height }, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' });
+    const { p } = await openTrip(ctx, srv.base + path.basename(FILE), 'sample');
+    const i = (await p.evaluate(() => window.__kairouteDays())).findIndex(d => d.type === 'departure'); await p.evaluate(k => window.__kairouteGo('plan', k), i); await p.waitForTimeout(1500);
+    const put = await p.evaluate(() => {
+      const paneOf = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if (/auto|scroll/.test(c.overflowY) && a.scrollHeight > a.clientHeight + 40) return a; } return null; };
+      // A button the cover test reads (shown, not folded away in a closed section) lying below its pane's edge (only such a
+      // one can be scrolled up to sit just below it), scrolled there, where a finger meets the frame around the panes and
+      // not the button: the case itself. The first one that can be put there.
+      let tried = 0;
+      for (const el of document.querySelectorAll('#view button, #view [data-act]')) {
+        const r0 = el.getBoundingClientRect(), st = getComputedStyle(el);
+        if (r0.height <= 8 || r0.width < 4 || st.visibility === 'hidden' || st.display === 'none' || el.closest('details:not([open]) > :not(summary)')) continue;
+        const pane = paneOf(el); if (!pane) continue; const pr = pane.getBoundingClientRect(); if (r0.top + r0.height / 2 < pr.bottom + 6) continue;
+        const was = pane.scrollTop; pane.scrollTop += (r0.top + r0.height / 2) - (pr.bottom + 6); tried++;
+        const r = el.getBoundingClientRect(), x = r.left + Math.min(r.width / 2, 20), y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
+        if (y > pr.bottom && y < innerHeight - 2 && hit && hit !== el && !el.contains(hit))
+          return { name: (el.getAttribute('aria-label') || el.innerText || el.value || el.getAttribute('data-act') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40), y, edge: pr.bottom };
+        pane.scrollTop = was; }
+      return { tried }; });
+    // The case is made only if the cover test without its pane test reads that button as covered, as it did in the gate.
+    const is = c => c.startsWith(`"${put.name}"`), made = !!put.name && (await p.evaluate(COVERED, true)).some(is), cov = made ? await p.evaluate(COVERED) : [];
+    check('proof kept: a button scrolled out of its own pane (tablet) is not read as covered', made && !cov.some(is),
+      made ? `it was: ${cov.find(is)}` : `NOT TESTED: ${put.name ? `"${put.name}", put just below its pane's edge, is not read as covered even without the pane test` : `no button could be put just below its pane's edge (${put.tried} tried)`}`);
+    await ctx.close(); }
   srv.close();
   check(`Ship, train and flight days read on the day itself (${daysRead} days, ${moments} moments)`, daysRead > 0 && moments > 0, 'NOT TESTED: no ship, train or flight day with stops was read');
   // Its own proofs: a copy of the built app with one planted bug at a time, on the example trip's days, phone size.
