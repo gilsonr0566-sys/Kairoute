@@ -37,7 +37,7 @@ const gl = wf, gate = []; let cur = null;
 for (const l of gl.slice(gl.indexOf('jobs:') + 1)) { let m = /^  ([\w-]+):\s*$/.exec(l); if (m) { cur = { key: m[1] }; gate.push(cur); continue; } if (!cur) continue;
   m = /^    name: "?([^"]*?)"?\s*$/.exec(l); if (m && cur.name == null) cur.name = m[1]; m = /^    timeout-minutes: (\d+)/.exec(l); if (m) cur.limit = +m[1]; }
 const gParts = gate.filter(j => j.key !== 'report');
-const blind = gParts.filter(j => !/^\d+b? /.test(j.name || '') || !j.limit);
+const blind = gParts.filter(j => !/^\d+[a-z]? /.test(j.name || '') || !j.limit);
 if (gParts.length < 3 || blind.length) fail(`the time-limit warning can't read every part of the gate file: ${blind.map(j => j.key).join(', ') || 'fewer than 3 parts'}`); else ok(`every part of the gate file has a number and a time limit (${gParts.length} parts)`);
 if (gParts.length >= 3) {
   const t0 = Date.parse('2026-12-27T00:00:00Z'), at = m => new Date(t0 + m * 60000).toISOString(), short = j => j.name.split(':')[0];

@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path'), { execSync } = require('child_
 const dir = process.argv[2] || 'parts', needs = JSON.parse(process.env.R || '{}'), ROOT = path.join(__dirname, '..', '..');
 const read = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return ''; } };
 const NAMES = { code: 'Code: secrets, syntax, engine rules, helper AI switch', safety: 'Safety: independent check, odd trips, planted defects', engine: 'Engine rules, rides, the plan ledger, locks', hours: 'Opening hours, daylight, reasons, lunch, names',
-  leaks: 'Leaks and stress (and the text kept for a ride answer, the right hour, one place is one place)', beside: "A stay's days, a sight left out said beside the day shown, and the hours reader", phone: 'Phone flow (the real app, phone size)', moves: 'Days moved and locked on the phone and tablet (swap, remove, heart)', screen: 'What the traveler sees (screen rules, time zones, no signal, older saved trips, sizes, voices, guard)',
+  leaks: 'Leaks and stress (and the text kept for a ride answer, the right hour, one place is one place)', beside: "A stay's days, a sight left out said beside the day shown, and the hours reader", phone: 'Phone flow (the real app, phone size)', moves: 'Days moved and locked on the phone and tablet (swap, remove, heart)', day: "The day itself (every ship, train and flight day with the phone's clock inside it: the guard, the countdown, the ship's clock question, nothing over the plan)", screen: 'What the traveler sees (screen rules, time zones, no signal, older saved trips, sizes, voices, guard)',
   'odd-screen': 'Odd days on screen, ship days while the water check waits, group trips', words: 'The app says only what is true (first run, day plan, outside text, no paid AI, trip copy, AI honesty)',
   feel: 'What the traveler feels: real finger taps and swipes on phone and tablets (jumps, self-scroll, layout shift, slow and dead taps, Back button)', steady: 'Steady screens on every test trip: redraws move nothing, screens settle, every wait ends, reopening after Exit tour',
   language: "Every screen in the traveler's language: every saved trip, every screen, names in 7 scripts planted in every source",
@@ -100,8 +100,8 @@ const green = gRuns.filter(r => r.conclusion === 'success').length, slow = tJobs
 // slower cuts it off with every check passed (E118 and E150 asked for this warning; part 4 was then cut off at 75.9 of its
 // 75 minutes, and the release waited a run). Each part's limit is read from the gate file, by the number its name starts
 // with ("4b ...").
-const LIMIT = (() => { const m = {}; let n = null; for (const l of read(path.join(ROOT, '.github', 'workflows', 'beta2-gate.yml')).split('\n')) { let x = /^    name: "(\d+b?) /.exec(l); if (x) n = x[1]; x = /^    timeout-minutes: (\d+)/.exec(l); if (x && n) { m[n] = +x[1]; n = null; } } return m; })();
-const limitOf = j => LIMIT[(/^(\d+b?) /.exec(j.name || '') || [])[1]];
+const LIMIT = (() => { const m = {}; let n = null; for (const l of read(path.join(ROOT, '.github', 'workflows', 'beta2-gate.yml')).split('\n')) { let x = /^    name: "(\d+[a-z]?) /.exec(l); if (x) n = x[1]; x = /^    timeout-minutes: (\d+)/.exec(l); if (x && n) { m[n] = +x[1]; n = null; } } return m; })();
+const limitOf = j => LIMIT[(/^(\d+[a-z]?) /.exec(j.name || '') || [])[1]];
 const near = tJobs.filter(j => limitOf(j) && mins(j.s, j.e) > 0.75 * limitOf(j));
 const nearSaid = j => `${j.name.split(':')[0]} ${Math.round(mins(j.s, j.e))} of ${limitOf(j)} min${j.conclusion === 'cancelled' && mins(j.s, j.e) >= limitOf(j) ? ', cut off at its limit' : ''}`;
 near.forEach(j => console.error(`::warning title=Gate health::${nearSaid(j)} (past three quarters of its time limit)`));

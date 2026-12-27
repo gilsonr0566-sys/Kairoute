@@ -91,7 +91,7 @@ function zoneNote(d) {
 }
 
 // ---------- Ship's clock check: on a ship day, confirm the ship's clock matches the port's ----------
-let shipChk = null; // { step: "ask"|"type"|"read"|"confirm"|"fail", guess, read, msg }
+let shipChk = null; // { step: "ask"|"type"|"read"|"confirm"|"fail", guess, read, msg, of: the day it was asked on }
 function shipCheckDue(d) { return !!(d && (d.type === "port" || d.type === "embark") && isToday(d) && !d.shipChecked && view === "plan"); }
 function roundTo5(m) { return Math.round(m / 5) * 5; }
 function shipSheetHTML(d) {
@@ -123,7 +123,10 @@ function shipApply(d, shipMin) { d.shipOff = shipMin == null ? 0 : shipOffsetFro
 function shipMount() {
   const old = document.querySelector(".shipsheet"); if (old) old.remove();
   const d = typeof day === "function" ? day() : null;
-  if (!shipChk && shipCheckDue(d) && !shipLater[d.id]) shipChk = { step: "ask" };
+  // The question belongs to the day it was asked on (today's port or boarding day). It never follows the traveler to
+  // another day's plan, where it named that day's port and an answer was saved on that other day (Dec 27, E167).
+  if (shipChk && shipChk.of !== d) shipChk = null;
+  if (!shipChk && shipCheckDue(d) && !shipLater[d.id]) shipChk = { step: "ask", of: d };
   // A card in the Day plan's head, under the countdown: in plain view, but it never covers the plan or its buttons.
   const head = document.querySelector("#view > .dayhead, #view .plantop .dayhead");
   if (shipChk && d && view === "plan") { if (head) head.insertAdjacentHTML("afterend", shipSheetHTML(d)); else document.body.insertAdjacentHTML("beforeend", shipSheetHTML(d)); }
@@ -144,22 +147,22 @@ function clockFromText(t) {
   return h * 60 + mm;
 }
 function shipClick(t) {
-  const act = t.dataset.act, d = day(); if (!act || !/^ship/.test(act)) return false;
+  const act = t.dataset.act, now = day(), d = shipChk && shipChk.of || now; if (!act || !/^ship/.test(act)) return false;
   if (act === "shipok") { shipApply(d, null); return true; }
   if (act === "shiplater") { shipLater[d.id] = 1; shipChk = null; shipMount(); return true; }
-  if (act === "shipcheck") { shipChk = { step: "ask" }; shipMount(); return true; }
-  if (act === "shiptype") { shipChk = { step: "type", guess: shipChk && shipChk.read != null ? shipChk.read : null }; shipMount(); return true; }
+  if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipMount(); return true; }
+  if (act === "shiptype") { shipChk = { step: "type", guess: shipChk && shipChk.read != null ? shipChk.read : null, of: d }; shipMount(); return true; }
   if (act === "shipset") { const v = (document.getElementById("shipTime") || {}).value; if (/^\d{1,2}:\d{2}$/.test(v || "")) shipApply(d, toMin(v)); return true; }
   if (act === "shipuseread") { if (shipChk && shipChk.read != null) shipApply(d, shipChk.read); return true; }
   if (act === "shipsnap") {
     let f = document.getElementById("shipFile");
     if (!f) { document.body.insertAdjacentHTML("beforeend", `<input type="file" id="shipFile" accept="image/*" capture="environment" hidden>`); f = document.getElementById("shipFile");
       f.addEventListener("change", async () => { const file = f.files && f.files[0]; f.value = ""; if (!file) return;
-        const guess = zoneNow(dayZone(day()).tz).min; shipChk = { step: "read", guess }; shipMount();
+        const of = shipChk && shipChk.of || day(), guess = zoneNow(dayZone(of).tz).min; shipChk = { step: "read", guess, of }; shipMount();
         let read = null, why = "";
         try { read = await readClockPhoto(file); if (read == null) why = "Couldn't read the time in that photo. Try again closer to the clock, or type it below."; }
         catch (e) { why = navigator.onLine === false ? "The photo reader isn't saved on this phone yet and there's no internet, so type the ship's time instead." : "Couldn't read the time in that photo. Try again, or type it below."; }
-        shipChk = read != null ? { step: "confirm", read, guess } : { step: "fail", msg: why, guess }; shipMount(); }); }
+        shipChk = read != null ? { step: "confirm", read, guess, of } : { step: "fail", msg: why, guess, of }; shipMount(); }); }
     f.click(); return true;
   }
   return false;

@@ -1538,7 +1538,10 @@ body.psheet-on { overflow: hidden; }
 .tzline.warn { color: var(--ink); background: var(--meal-soft, rgba(232,120,60,.12)); border-left: 3px solid var(--meal); padding: 6px 10px; border-radius: 4px; }
 .shipsheet { display: block; }
 .shipcard { background: var(--card); color: var(--ink); border: 2px solid var(--route); border-radius: 12px; padding: 14px 16px 10px; display: grid; gap: 10px; }
-.shipsheet:not(.plantop *) { position: fixed; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 30; } /* fallback when there's no Day plan head */
+/* Dec 27 (E165): the card sits in the Day plan's head, in the page (timezone.js shipMount); it is laid over the screen only
+   when it has no Day plan head to sit under. It had been fixed over the plan wherever the head was not inside .plantop
+   (the phone's Day plan), covering half the plan and its buttons on every port day until answered. */
+body > .shipsheet { position: fixed; left: 12px; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 30; } /* fallback when there's no Day plan head */
 .shipcard .shipbtns { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .shipcard h2 { margin: 0; font-size: 1.35rem; }
 .shipcard .shipbtns { display: grid; gap: 8px; }

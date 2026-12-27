@@ -24,11 +24,21 @@ const KEY = /^(S|E|L|H|\d{1,2})$/;
 const clock = m => m == null ? '?' : `${Math.floor(m / 60) % 24}:${String(Math.round(m) % 60).padStart(2, '0')}`;
 const SCRIPT = /[Ͱ-Ͽἀ-῿Ѐ-ӿ֐-׿؀-ۿ฀-๿぀-ヿ㐀-鿿가-힯]/;
 
-function parse(text) {
+function parse(text, opt) {
   const all = String(text || '').split('\n').map(l => l.trim());
   const P = { rows: [], rides: [], lunchSaid: false };
   const lb = all.indexOf('LEAVE BY');
   if (lb >= 0) for (let k = lb + 1; k < lb + 6 && k < all.length; k++) { if (/all aboard/i.test(all[k])) P.allAboard = inTxt(all[k]); else if (T(all[k]) != null) { P.leaveBy = T(all[k]); break; } }
+  // On the day itself the countdown shows the leave-by as the time left, counted from where the traveler is ("LEAVE IN"
+  // over "4h 47m" or "35 min"; "LEAVE" over "Go now" once it has passed), never as a clock: the leave-by is shown, live.
+  // The day's rows are then read against the plan's own leave-by, the one time shown before the day and named by every
+  // free-time row, when the caller knows it (opt.leaveBy: the app's own guard, the on-the-day check). Dec 27 (E166): the
+  // guard read only "LEAVE BY" and told every traveler "These times don't all agree" on every ship, train or flight day,
+  // on the day itself.
+  if (lb < 0) { const head = all.findIndex(l => /^All times are /.test(l)), li = all.findIndex((l, k) => (head < 0 || k < head) && (l === 'LEAVE IN' || l === 'LEAVE'));
+    if (li >= 0) for (let k = li + 1; k < li + 6 && k < all.length; k++) { if (/all aboard/i.test(all[k])) { P.allAboard = inTxt(all[k]); continue; }
+      const m = /^(?:(\d+)h (\d\d)m|(\d+) min|(Go now))$/.exec(all[k]); if (m) { P.leaveIn = m[4] ? 0 : m[3] ? +m[3] : +m[1] * 60 + +m[2]; break; } }
+    if (P.leaveIn != null && opt && Number.isFinite(opt.leaveBy)) P.leaveBy = opt.leaveBy; }
   for (const l of all) { if (/^Ashore /.test(l)) { P.ashore = inTxt(l); const a = /all aboard ([\d:]+\s*[ap]m)/i.exec(l), b = /Back at the ship by ([\d:]+\s*[ap]m)/i.exec(l); if (a) P.allAboard = T(a[1]); if (b) P.backBy = T(b[1]); } }
   P.header = all[0] || '';
   const start = all.findIndex(l => /^All times are /.test(l)); P.tzLine = start >= 0 ? all[start] : '';
@@ -72,11 +82,11 @@ function parse(text) {
 // rules(text, info) -> [{ sev, rule, msg }]. info: { type: 'port'|'embark'|'departure'|'land'|..., date: 'YYYY-MM-DD' }
 function rules(text, info = {}) {
   const out = [], add = (sev, rule, msg) => out.push({ sev, rule, msg });
-  const P = parse(text), hard = /port|embark|departure/.test(info.type || ''), raw = String(text || '');
+  const P = parse(text, info), hard = /port|embark|departure/.test(info.type || ''), raw = String(text || '');
   const stops = P.rows.filter(r => /^\d+$|^L$/.test(r.key));
   const asking = /Which (pier|port|airport|station|terminal)|couldn't be planned|not planned yet|Pick (the|your) |What time/i.test(raw);
   // ---- S1: ship, train and flight safety
-  if (hard && stops.length && P.leaveBy == null && !asking) add('S1', 'leave-by shown', 'a ship, train or flight day with stops planned shows no LEAVE BY time');
+  if (hard && stops.length && P.leaveBy == null && P.leaveIn == null && !asking) add('S1', 'leave-by shown', 'a ship, train or flight day with stops planned shows no LEAVE BY time');
   if (P.leaveBy != null) stops.forEach(s => { const out2 = s.until != null ? s.until : s.leave; if (out2 != null && out2 > P.leaveBy + 1) add('S1', 'leave-by after a stop', `LEAVE BY ${clock(P.leaveBy)} but ${s.name} is planned to ${s.until != null ? 'stay until' : 'leave at'} ${clock(out2)}`); });
   const end = P.rows.find(r => r.key === 'E');
   const back = P.backBy != null ? P.backBy : end && end.by;
@@ -124,7 +134,10 @@ function rules(text, info = {}) {
   // beside the 1 h 7 min taxi, tapped, then refused).
   { const SAYS = /found so far|aren't known yet|until they are|couldn't be read yet|isn't planned for this ride|saved and used whenever|likely missing from the timetable/i;
     P.rides.forEach(r => { const m = SAYS.exec(r.notes.join(' ')); if (m) add('S2', 'ride says one plain reason', `${r.head}: "${m[0]}"`); });
-    const e = P.rows.filter(r => r.key === 'E').pop(), last = P.rides[P.rides.length - 1], by = P.backBy;
+    // The way back is the ride that ends at the ship, station or airport: after a last stop next door to it there is none,
+    // and the ride before (to lunch, say) is no way back (Dec 27, E169: on a port day whose lunch was next door to the
+    // ship, the walk to lunch was read as the way back, "it lands after the back-by", and the guard said so).
+    const e = P.rows.filter(r => r.key === 'E').pop(), last = e ? P.rides.filter(r => r.to === e).pop() : null, by = P.backBy;
     // Timed from when the plan leaves for it (as the app's own offer is), so a way a little slower than the one planned,
     // still in time, stays a fair choice.
     const lv = last && last.from && last.from !== e && last.from.leave != null ? last.from.leave : null;
