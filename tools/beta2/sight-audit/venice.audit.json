@@ -2,8 +2,8 @@
  "name": "venice",
  "label": "Venice, Italy",
  "centre": {
-  "lat": 45.43453,
-  "lng": 12.3361
+  "lat": 45.4346,
+  "lng": 12.3359
  },
  "findings": [
   {
@@ -11,6 +11,30 @@
    "t": "Santi Giovanni e Paolo Church: no Wikidata id and nothing of the name on the map nearby (from Wikidata (Wikipedia in many languages), national heritage register, Wikivoyage (English), Wikipedia in Italian)",
    "x": {
     "id": "src-q155225"
+   }
+  },
+  {
+   "k": "POS",
+   "t": "Padua [day trip]: app is 0.38 km from Wikidata's point (not on the map by id)",
+   "x": {
+    "d": 0.3801175898604966,
+    "id": "trip-q617",
+    "wd": "Q16226",
+    "app": [
+     45.40778,
+     11.87333
+    ],
+    "wdpt": [
+     45.406388888889,
+     11.877777777778
+    ]
+   }
+  },
+  {
+   "k": "NAME",
+   "t": "Padua [day trip]: shown under its local name; English name \"Province of Padua\"",
+   "x": {
+    "id": "trip-q617"
    }
   },
   {
@@ -54,8 +78,21 @@
    }
   },
   {
+   "k": "FAME",
+   "t": "#8 best known nearby, \"MOSE\" (25 Wikipedia languages, Q770350), is not offered",
+   "x": {
+    "wd": "Q770350",
+    "sl": 25
+   }
+  },
+  {
    "k": "INFO",
-   "t": "31 sights, 0 day trips/towns; must-see: St Mark's Basilica, Doge's Palace, Santa Maria della Salute, Piazza San Marco, Bridge of Sighs, Rialto Bridge, Grand Canal, Murano; top by fame: St Mark's Basilica 65, Doge's Palace 60, Piazza San Marco 54, Grand Canal 54, Rialto Bridge 52, Murano 52, Bridge of Sighs 51, Santa Maria della Salute 46",
+   "t": "29 sights, 1 day trips/towns; must-see: St Mark's Basilica, Doge's Palace, Santa Maria della Salute, Piazza San Marco, Bridge of Sighs, Rialto Bridge, Grand Canal, Murano; top by fame: St Mark's Basilica 65, Doge's Palace 60, Piazza San Marco 54, Grand Canal 54, Rialto Bridge 52, Murano 52, Bridge of Sighs 51, Santa Maria della Salute 46",
+   "x": {}
+  },
+  {
+   "k": "INFO",
+   "t": "day trips: Padua",
    "x": {}
   }
  ],
@@ -183,37 +220,6 @@
    "merged": [],
    "posDoubt": false,
    "summary": "Venice's most significant art museum which is also one of Italy's best. Among the most important paintings in the Accademia are: Gentile Bellini: Procession on "
-  },
-  {
-   "id": "src-q578460",
-   "name": "Biblioteca Nazionale Marciana",
-   "local": "Biblioteca nazionale Marciana",
-   "lat": 45.43342,
-   "lng": 12.3392,
-   "minutes": 40,
-   "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 42,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q578460",
-   "src": [
-    "Wikidata (Wikipedia in many languages)",
-    "national heritage register",
-    "Wikivoyage (English)",
-    "Wikipedia in Italian"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "Buildings by Sansovino, most important collection of books in Venice."
   },
   {
    "id": "src-q217527",
@@ -393,7 +399,9 @@
    "far": false,
    "travel": "",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Statue of Bartolomeo Colleoni"
+   ],
    "posDoubt": false,
    "summary": "A fine, huge Dominican church with the tombs of many Doges. It shares its piazza with the fine Renaissance façade of the Scuola San Marco and an equestrian stat"
   },
@@ -427,6 +435,39 @@
    "merged": [],
    "posDoubt": false,
    "summary": "Beautiful palace housing the gallery of modern art focusing on Italian art in the 19th century as well as the Marco Polo Museum, a rich collection mainly of Asi"
+  },
+  {
+   "id": "src-q1470912",
+   "name": "Correr Museum",
+   "local": "Museo Correr",
+   "lat": 45.43361,
+   "lng": 12.33716,
+   "minutes": 150,
+   "category": "Museum",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 23,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q1470912",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [
+    "National Archaeological Museum, Venice"
+   ],
+   "posDoubt": false,
+   "summary": "Interesting collection of globes, starting from the 16th century. There is also an only library hall, an archeological museum of Roman antiques and an important"
   },
   {
    "id": "src-q309243",
@@ -517,6 +558,36 @@
    "summary": "A church in Venice, Italy, named by 3 independent sources."
   },
   {
+   "id": "src-q1262248",
+   "name": "Venetian Arsenal",
+   "local": "Arsenale di Venezia",
+   "lat": 45.43528,
+   "lng": 12.35306,
+   "minutes": 40,
+   "category": "Sight",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 34,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q1262248",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in Italian"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A listed historic sight in Venice, Italy, named by 3 independent sources."
+  },
+  {
    "id": "src-q649030",
    "name": "Venetian Ghetto",
    "local": "Ghetto di Venezia",
@@ -575,36 +646,6 @@
    "merged": [],
    "posDoubt": false,
    "summary": "A church in Venice, Italy, named by 3 independent sources."
-  },
-  {
-   "id": "src-q1470912",
-   "name": "Correr Museum",
-   "local": "Museo Correr",
-   "lat": 45.43361,
-   "lng": 12.33716,
-   "minutes": 90,
-   "category": "Museum",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 22,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q1470912",
-   "src": [
-    "Wikivoyage (English)",
-    "national heritage register",
-    "Wikipedia in Italian"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "Interesting collection of globes, starting from the 16th century. There is also an only library hall, an archeological museum of Roman antiques and an important"
   },
   {
    "id": "src-q223942",
@@ -786,36 +827,6 @@
    "summary": "A listed historic museum in Venice, Italy, named by 3 independent sources."
   },
   {
-   "id": "src-q15961396",
-   "name": "National Archaeological Museum",
-   "local": "Museo archeologico nazionale di Venezia",
-   "lat": 45.4338,
-   "lng": 12.3391,
-   "minutes": 90,
-   "category": "Museum",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 8,
-   "unesco": false,
-   "heritage": true,
-   "wd": "Q15961396",
-   "src": [
-    "Wikivoyage (English)",
-    "national heritage register",
-    "Wikipedia in Italian"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "Collection of ancient Greek and Roman sculptures, Egyptian, Assyrian and Babylonian artefacts."
-  },
-  {
    "id": "src-q2324776",
    "name": "State Archives of Venice",
    "local": "Archivio di Stato di Venezia",
@@ -933,35 +944,6 @@
    "summary": "This church is possibly the oldest church in Venice built around 421. It is most recognized for its 15th-century clock above the entrance of the church."
   },
   {
-   "id": "src-q473237",
-   "name": "Statue of Bartolomeo Colleoni",
-   "local": "Monumento equestre a Bartolomeo Colleoni",
-   "lat": 45.4392,
-   "lng": 12.3414,
-   "minutes": 10,
-   "category": "Landmark",
-   "kind": "local",
-   "quick": true,
-   "mustSee": false,
-   "fame": 19,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q473237",
-   "src": [
-    "Wikivoyage (English)",
-    "Wikipedia in Italian"
-   ],
-   "srcOnly": true,
-   "builtin": false,
-   "famousFix": false,
-   "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "The famous condottiere (1395–1475) had a long and remunerative career as captain of a mercenary army fighting for (or against, depending on the pay) the Republi"
-  },
-  {
    "id": "src-q2931413",
    "name": "Punta della Dogana",
    "local": "",
@@ -989,6 +971,34 @@
    "merged": [],
    "posDoubt": false,
    "summary": "Former customs house, centre for contemporary art, permanent exhibition of works from the François Pinault Collection. Renovation by world renowned architect Ta"
+  },
+  {
+   "id": "trip-q617",
+   "name": "Padua",
+   "local": "",
+   "lat": 45.40778,
+   "lng": 11.87333,
+   "minutes": 180,
+   "category": "Day trip",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 86,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q16226",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
+   "srcOnly": false,
+   "builtin": false,
+   "famousFix": true,
+   "far": true,
+   "travel": "Train from VENEZIA MESTRE, with 2 changes on the way (the ride starts at VENEZIA), about 65 min one way by its timetable. Check the times for your day.",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "(It. Padova) — 40&nbsp;km west of Venice, home to the Basilica of St. Anthony, the Scrovegni Chapel, and the oldest Botanical Gardens in the world, among others"
   }
  ]
 }
