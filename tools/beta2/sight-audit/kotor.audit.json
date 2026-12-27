@@ -24,13 +24,6 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Castle of San Giovanni: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "wv~castle-of-san-giovanni"
-   }
-  },
-  {
    "k": "INFO",
    "t": "5 sights, 0 day trips/towns; must-see: Kotor Cathedral, Fortifications of Kotor; top by fame: Kotor Cathedral 23, Fortifications of Kotor 21, Lovćen National Park 17, Aquarium Boka 0, Castle of San Giovanni 0",
    "x": {}
@@ -72,7 +65,7 @@
    "local": "",
    "lat": 42.42489,
    "lng": 18.77104,
-   "minutes": 50,
+   "minutes": 80,
    "category": "Castle or fort",
    "kind": "touristy",
    "quick": false,
@@ -91,7 +84,9 @@
    "far": false,
    "travel": "",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Castle of San Giovanni"
+   ],
    "posDoubt": false,
    "summary": "A listed historic castle or fort in Kotor, Montenegro, named by 2 independent sources."
   },
@@ -120,7 +115,7 @@
    "travel": "",
    "parts": [],
    "merged": [],
-   "posDoubt": false,
+   "posDoubt": true,
    "summary": "A park or garden in Kotor, Montenegro, named by 1 independent sources."
   },
   {
@@ -155,30 +150,17 @@
   {
    "id": "wv~castle-of-san-giovanni",
    "name": "Castle of San Giovanni",
-   "local": "",
    "lat": 42.422117,
    "lng": 18.774816,
    "minutes": 30,
    "category": "Sight",
-   "kind": "touristy",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [
-    "Wikivoyage (English)"
-   ],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
    "far": false,
-   "travel": "",
-   "parts": [],
-   "merged": [],
+   "fromPlaces": true,
+   "wd": "",
+   "fame": 0,
+   "mustSee": false,
    "posDoubt": false,
-   "summary": "Ruins of a castle at the top of the trail running along the fortifications of the town. Offers panoramic views of the walled town with the Bay of Kotor in the b"
+   "town": ""
   }
  ]
 }
