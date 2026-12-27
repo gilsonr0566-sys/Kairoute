@@ -18,19 +18,31 @@
 //      the pinned band at the top or the bar at the bottom.
 // Then, on the middle of each day, a stop's leave time is made later than the plan's own leave-by on screen only (as a
 // wrong plan would look): the guard must warn and name the LEAVE BY time, on the day too.
+// And on the middle of each trip's first such day, every other screen the traveler can open (Trip, Choose sights, Guide,
+// Journal, Settings, Tour) is read top to bottom, with the back-to-the-ship countdown bar pinned at the top as it is on
+// the day (R-32; Dec 27 2026, E174: the bar's own rule moved every tab bar under it, so on a phone the bottom tab bar
+// stretched from the bar to the foot of the screen over the Trip, Guide, Journal and Choose sights screens, blank and
+// every tap a tab; an upright tablet's bar went to the top of the page; and the pinned day strip and countdown chip
+// slid under the bar. Every screen check before read the trip before it starts, where the bar never shows):
+//   6. nothing covers a button (the cover test of 5); the tab bar is a bar, along the bottom edge or a rail on the left
+//      edge, never wider or taller than one; and nothing pinned lies under the countdown bar.
+// The other screens are also read at the sizes the day itself is not read at (upright tablet, phone held sideways),
+// on the example trip.
 // It proves itself every run on a copy of the built app with one planted bug at a time: the guard blind to the
 // countdown, the ship's clock question laid over the plan, the countdown never filled in, the guard not reading the
 // day's rows against the plan's own leave-by, the ship's clock question following the traveler to a day with no ship
 // (E167: once asked on a port day it showed on every day opened after it, and an answer there was saved on that day),
-// the free time row's leave time taken from wherever the countdown counts from on the day (E168). Each must be caught.
+// the free time row's leave time taken from wherever the countdown counts from on the day (E168), and on the other
+// screens (E174): the countdown bar's rule moving every tab bar under it (a phone's bottom bar stretched over the screen),
+// the pinned day strip under the countdown bar, and a tablet's side rail under it. Each must be caught by its own rule.
 // Usage: node tools/ui/on-the-day-check.cjs [beta2-site/index.html]   SIZES=phone,tablet   TRIPS=sample,fixed (default:
 //   the example trip and every saved test trip with a ship, train or flight day) | comma list. NO_PROOF=1 skips the proofs.
 // Exit 1 on any failure, or when no day was read. No internet, no AI.
 const { chromium } = require('playwright'); const path = require('path'); const http = require('http'); const fs = require('fs'); const os = require('os');
 const R = require('../beta2/screen-rules.cjs');
 const FILE = path.resolve(process.argv[2] || 'beta2-site/index.html');
-const SIZES = { phone: { width: 412, height: 915, isMobile: true, hasTouch: true }, tablet: { width: 1280, height: 800, hasTouch: true }, upright: { width: 800, height: 1280, hasTouch: true } };
-const PICK = (process.env.SIZES || 'phone,tablet').split(',');
+const SIZES = { phone: { width: 412, height: 915, isMobile: true, hasTouch: true }, tablet: { width: 1280, height: 800, hasTouch: true }, upright: { width: 800, height: 1280, hasTouch: true }, sideways: { width: 915, height: 412, isMobile: true, hasTouch: true } };
+const PICK = (process.env.SIZES || 'phone,tablet').split(','), SCREEN_SIZES = (process.env.SCREEN_SIZES || 'upright,sideways').split(',').filter(Boolean);
 const CORPUS = path.join(__dirname, '..', 'beta2', 'corpus');
 const FIXED = /^(port|embark|departure)$/;
 const corpusAll = () => fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''));
@@ -59,7 +71,7 @@ function serve(dir, name) {
     if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
     s.listen(0, () => r0({ base: 'http://localhost:' + s.address().port + '/', close: () => s.close() })); }); }
-const res = []; let moments = 0;
+const res = []; let moments = 0, screensRead = 0;
 const check = (name, ok, why) => { res.push({ name, ok }); if (!ok || process.env.VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ': ' + why}`); return ok; };
 
 // In the page: what the screen shows at this moment (the guard's last reading, the countdown, the text).
@@ -79,7 +91,10 @@ const COVERED = bare => {
     const c = getComputedStyle(a); if (!/auto|scroll|hidden|clip/.test(c.overflowX + ' ' + c.overflowY)) continue;
     const r = a.getBoundingClientRect(); if (x < r.left || x >= r.right || y < r.top || y >= r.bottom) return true; } return false; };
   const pinned = [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); if (c.position !== 'fixed' && c.position !== 'sticky') return false; if (c.visibility === 'hidden' || c.display === 'none' || c.pointerEvents === 'none') return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.width > 0 && r.bottom > 0 && r.top < H; });
-  const top = Math.max(0, ...pinned.map(e => e.getBoundingClientRect()).filter(r => r.bottom <= H * 0.4).map(r => r.bottom));
+  let top = Math.max(0, ...pinned.map(e => e.getBoundingClientRect()).filter(r => r.bottom <= H * 0.4).map(r => r.bottom));
+  // A bar that sticks right below the pinned band is part of it (R-32: bars that stick sit below the band): on a phone held
+  // sideways, on the day, the countdown bar, the day strip, the countdown and Choose sights' bar reach past 40% of the screen.
+  for (const r of pinned.map(e => e.getBoundingClientRect()).filter(r => r.width >= W * 0.5 && r.height <= H * 0.25).sort((a, b) => a.top - b.top)) if (r.top >= top - 8 && r.top <= top + 8 && r.bottom > top) top = r.bottom;
   const bottom = Math.min(H, ...pinned.map(e => e.getBoundingClientRect()).filter(r => r.top >= H * 0.7).map(r => r.top));
   const name = e => (e.getAttribute('aria-label') || e.innerText || e.value || e.getAttribute('data-act') || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
   const who = e => { let p = e; for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.position === 'fixed' || c.position === 'sticky') { p = x; break; } }
@@ -95,6 +110,34 @@ const COVERED = bare => {
     out.push(`"${name(el)}" at y ${Math.round(y)} is under ${who(hit)} ("${name(hit)}")`); }
   return out; };
 const SCROLL = f => { const se = document.scrollingElement; window.scrollTo(0, Math.round((se.scrollHeight - innerHeight) * f)); window.dispatchEvent(new Event('scroll')); return se.scrollHeight > innerHeight + 40; };
+// In the page: the tab bar is a bar (along the bottom edge, the full width and no taller than a bar; or a rail on the left
+// edge reaching the foot of the screen, no wider than a rail), and nothing pinned (fixed or sticky, shown, not in a closed
+// section) lies under the countdown bar. Returns what is wrong, and whether the countdown bar shows.
+const BARS = () => { const H = innerHeight, W = innerWidth, out = [], f = Math.round, box = e => e.getBoundingClientRect();
+  const shown = e => { if (!e || e.hidden) return false; const c = getComputedStyle(e), r = box(e); return c.display !== 'none' && c.visibility !== 'hidden' && r.width > 0 && r.height > 0 && !e.closest('details:not([open]) > :not(summary)'); };
+  const what = e => e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+  const tabs = document.querySelector('header.top .tabs'), cd = document.getElementById('alarmBar'), on = shown(cd);
+  if (shown(tabs) && getComputedStyle(tabs).position === 'fixed') { const r = box(tabs);
+    const bottomBar = r.bottom >= H - 1 && r.left <= 1 && r.right >= W - 1 && r.height <= Math.max(100, H * 0.15), rail = r.left <= 1 && r.bottom >= H - 1 && r.width <= Math.max(100, W * 0.15);
+    if (!bottomBar && !rail) out.push(`the tab bar is no bar: it reaches ${f(r.left)}-${f(r.right)} across and ${f(r.top)}-${f(r.bottom)} down a ${W} x ${H} screen`); }
+  if (on) { const b = box(cd);
+    for (const e of document.querySelectorAll('body *')) { if (e === cd || cd.contains(e) || !shown(e)) continue; const c = getComputedStyle(e); if (c.position !== 'fixed' && c.position !== 'sticky') continue;
+      const r = box(e); if (c.position === 'sticky' && !(Math.abs(r.top - parseFloat(c.top)) < 2)) continue; /* a sticky thing not stuck scrolls with the page */ if (r.top < b.bottom - 1 && r.bottom > b.top + 1 && r.left < b.right - 1 && r.right > b.left + 1) out.push(`${what(e)} (${f(r.top)}-${f(r.bottom)} down) lies under the countdown bar (${f(b.top)}-${f(b.bottom)})`); } }
+  return { out, on }; };
+// The day's other screens (6), opened at minute m of day d.
+const OTHER = ['trip', 'sites', 'guide', 'journal', 'settings', 'tour'];
+async function screens(p, d) { const bad = []; let on = 0;
+  for (const v of OTHER) {
+    await p.evaluate(([i, v]) => { window.__kairouteGo('day', i); window.__kairouteGo(v); window.scrollTo(0, 0); }, [d.i, v]); await settle(p);
+    const cov = new Set(), bars = new Set(); let seen = false;
+    for (const f of [0, .25, .5, .75, 1]) { const can = await p.evaluate(SCROLL, f); await p.waitForTimeout(120);
+      (await p.evaluate(COVERED)).forEach(x => cov.add(x)); const b = await p.evaluate(BARS); b.out.forEach(x => bars.add(x)); seen = seen || b.on; if (!can) break; }
+    await p.evaluate(() => window.scrollTo(0, 0)); if (seen) on++;
+    if (bars.size) bad.push(`screens: ${v}: ${[...bars].slice(0, 2).join('; ')}${bars.size > 2 ? ` (+${bars.size - 2} more)` : ''}`);
+    if (cov.size) bad.push(`screens: ${v}: covered: ${[...cov].slice(0, 2).join('; ')}${cov.size > 2 ? ` (+${cov.size - 2} more)` : ''}`); }
+  await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); window.scrollTo(0, 0); }, d.i); await settle(p);
+  if (!on) bad.push('screens: NOT TESTED: the countdown bar showed on none of the other screens');
+  return { bad, on }; }
 
 async function openTrip(ctx, url, tripName) {
   await ctx.addInitScript(SEED, tripName === 'sample' ? null : corpusTrip(tripName));
@@ -172,7 +215,7 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
   for (const d of days) {
     const first = d.stops[0] + 10, late = d.leaveBy - 20, list = (opt.moments || ['first', 'middle', 'late', 'past']).map(k => [k, k === 'first' ? first : k === 'middle' ? Math.round((first + late) / 2) : k === 'late' ? late : d.leaveBy + 10])
       .filter(([k, m], j, a) => m < 1435 && m >= 0 && (k === 'first' || k === 'past' || (m > first && m < d.leaveBy)));
-    for (const [k, m] of list) {
+    for (const [k, m] of list) { if (opt.screensOnly) break;
       if (!await at(p, d, m)) { if (!opt.proof) check(`${size} ${tripName} day ${d.i + 1} ${d.dest}: the phone's clock can be set inside the day`, false, 'the app does not take the day as today at noon UTC'); continue; }
       moments++; const bad = await look(p, d, m), tag = `${size} ${tripName} day ${d.i + 1} ${d.dest} (${d.type}) at ${clockOf(m)} (${k})`;
       found.push(...bad.map(b => ({ tag, b })));
@@ -180,18 +223,25 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
       if (k === 'middle' && !opt.skipLate) { const r = await lateStop(p), ok = r.warned && /LEAVE BY/.test(r.txt);
         found.push(...(ok ? [] : [{ tag, b: 'late stop: ' + (r.why || 'the guard did not warn: ' + (r.txt || r.rules.join(', ') || 'nothing')) }]));
         if (!opt.proof) check(`${tag}: a stop shown leaving after the plan's own leave-by makes the guard warn on the day`, ok, r.why || `it said "${r.txt || 'nothing'}" (${r.rules.join(', ')})`);
-        await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); }, d.i); await settle(p); } } }
-  if (opt.ship !== false && (tripName === 'sample' || opt.proof)) { const r = await shipAnswer(p, days);
+        await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); }, d.i); await settle(p); } }
+    if (d === days[0] && opt.screens !== false) { const mid = Math.round((first + late) / 2), m = mid > first && mid < d.leaveBy ? mid : first;
+      const tag = `${size} ${tripName} day ${d.i + 1} ${d.dest} (${d.type}) at ${clockOf(m)}, every other screen`;
+      if (!await at(p, d, m)) { found.push({ tag, b: 'screens: NOT TESTED: the day cannot be set as today' }); if (!opt.proof) check(`${tag}: nothing covers a button, the tab bar stays a bar, nothing lies under the countdown bar`, false, 'NOT TESTED: the app does not take the day as today'); }
+      else { const r = await screens(p, d); screensRead++; found.push(...r.bad.map(b => ({ tag, b })));
+        if (!opt.proof) check(`${tag}: nothing covers a button, the tab bar stays a bar, nothing lies under the countdown bar (${r.on} screens with the bar)`, !r.bad.length, r.bad.join(' || ')); } } }
+  if (opt.ship !== false && !opt.screensOnly && (tripName === 'sample' || opt.proof)) { const r = await shipAnswer(p, days);
     if (r && (r.why || !r.ok)) found.push({ tag: `${size} ${tripName} ${r.tag || ''}`, b: `ship's clock answer: ${r.why || r.said}` });
     if (!opt.proof && r) check(`${size} ${tripName} ${r.tag || ''}: the ship's clock answer is saved on its own port day only`, !r.why && r.ok, r.why ? 'NOT TESTED: ' + r.why : r.said); }
   if (!opt.proof) check(`${size} ${tripName}: no errors in the app`, !errs.length, errs.slice(0, 2).join(' | '));
-  await ctx.close(); return { days: days.length, found };
+  await ctx.close(); return { days: opt.screensOnly ? 0 : days.length, found };
 }
 
 (async () => {
   const browser = await chromium.launch(); const dir = path.dirname(FILE), srv = await serve(dir, path.basename(FILE)); let daysRead = 0;
   for (const size of PICK) { if (!SIZES[size]) continue;
     for (const t of TRIPS) { const r = await runTrip(browser, srv.base + path.basename(FILE), size, t); daysRead += r.days; } }
+  // The other screens at the sizes the day itself is not read at (6): the example trip's first ship day.
+  for (const size of SCREEN_SIZES) if (SIZES[size] && !PICK.includes(size) && TRIPS.includes('sample')) await runTrip(browser, srv.base + path.basename(FILE), size, 'sample', { screensOnly: true, days: d => /port/.test(d.type) });
   // Its own reading, kept honest the other way (Dec 27, gate run 52131288932): on the tablet, a Day plan button scrolled
   // to sit just below its own pane's edge, inside the frame around the panes, is under nothing and is never read as
   // covered (a layer laid over the plan still is: the planted ship's clock question below). Both ways, every run: the
@@ -223,6 +273,7 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
     await ctx.close(); }
   srv.close();
   check(`Ship, train and flight days read on the day itself (${daysRead} days, ${moments} moments)`, daysRead > 0 && moments > 0, 'NOT TESTED: no ship, train or flight day with stops was read');
+  check(`Every other screen read on the day itself (${screensRead} trip and screen size pairs)`, screensRead > 0, 'NOT TESTED: no trip\'s other screens were read on the day');
   // Its own proofs: a copy of the built app with one planted bug at a time, on the example trip's days, phone size.
   if (!process.env.NO_PROOF) {
     const html = fs.readFileSync(FILE, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'on-the-day-'));
@@ -232,12 +283,15 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
       ['the countdown never filled in on the day', 'if (el) el.textContent = big;', '', /^countdown:/],
       ['the guard not reading the day\'s rows against the plan\'s own leave-by', 'if (P.leaveIn != null && opt && Number.isFinite(opt.leaveBy)) P.leaveBy = opt.leaveBy;', '', /^late stop:/],
       ['the ship\'s clock question following the traveler to another day, and its answer saved there', 'if (shipChk && shipChk.of !== d) shipChk = null;', '', /^ship's clock/, d => /port|departure/.test(d.type)],
+      ['the countdown bar\'s rule moving every tab bar under it: on a phone the bottom tab bar stretched over every screen but the Day plan (E174)', 'html.alarmon { --topbar: 40px; }', 'html.alarmon { --topbar: 40px; } html.alarmon.railnav header.top .tabs { top: 40px; }', /^screens: \w+: (the tab bar is no bar|covered)/, null, { screens: true }],
+      ['the pinned day strip under the countdown bar (E174)', '.dayrow.pinned { position: fixed; z-index: 41; top: var(--topbar, 0px);', '.dayrow.pinned { position: fixed; z-index: 41; top: 0;', /^screens: \w+: #dayRow .*under the countdown bar/, null, { screens: true }],
+      ['the side rail of a tablet held sideways under the countdown bar (E174)', 'left: 0; top: var(--topbar, 0px); bottom: 0; width: calc(84px', 'left: 0; top: 0; bottom: 0; width: calc(84px', /^screens: \w+: .*under the countdown bar/, null, { screens: true, size: 'tablet' }],
       ['the free time row\'s leave time taken from wherever the countdown counts from on the day', 'const st = alarmState(d, plan, { before: true }); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', 'const st = alarmState(d, plan); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', /^guard:.*free time/]];
-    for (const [what, from, to, want, days] of PLANTS) {
+    for (const [what, from, to, want, days, o = {}] of PLANTS) {
       const n = html.split(from).length - 1;
       if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html');
-      const r = await runTrip(browser, s2.base + 'index.html', 'phone', 'sample', { proof: true, moments: ['middle'], days: days || (d => /port/.test(d.type)), ship: want.source.includes("ship's clock") }); s2.close();
+      const r = await runTrip(browser, s2.base + 'index.html', o.size || 'phone', 'sample', { proof: true, moments: ['middle'], days: days || (d => /port/.test(d.type)), ship: want.source.includes("ship's clock"), screens: !!o.screens, screensOnly: !!o.screens }); s2.close();
       const hit = r.found.filter(x => want.test(x.b));
       check(`proof: the planted bug "${what}" is caught`, hit.length > 0, r.days ? `the check did not see it (${r.found.length ? r.found[0].b.slice(0, 120) : 'nothing found'}): it is blind` : 'NOT TESTED: no port day read');
       if (hit.length && process.env.VERBOSE) console.log(`   caught on ${hit[0].tag}: ${hit[0].b.slice(0, 160)}`); }

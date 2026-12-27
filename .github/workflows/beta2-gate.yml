@@ -362,7 +362,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: The day itself, on every ship, train and flight day of the example trip and of every saved test trip with one, at four moments, phone and tablet; the app's own guard, the countdown, the ship's clock question, nothing laid over the plan; 6 planted bugs caught (R-03, R-25, R-47, R-01)
+      - name: The day itself, on every ship, train and flight day of the example trip and of every saved test trip with one, at four moments, phone and tablet; the app's own guard, the countdown, the ship's clock question, nothing laid over the plan; every other screen on the day (also upright tablet, phone held sideways); 9 planted bugs caught (R-03, R-25, R-47, R-01)
         run: SIZES=phone,tablet node tools/ui/on-the-day-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()

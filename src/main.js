@@ -5195,13 +5195,17 @@ document.addEventListener("toggle", e => { const m = e.target; if (m.matches && 
 function pinChip() {
   pinDay(); const c = document.getElementById("cdCard"); if (!c) return pinBand();
   const was = c.classList.contains("pinned"), row = document.getElementById("dayRow");
-  const at = 8 + (row && row.classList.contains("pinned") ? row.offsetHeight - 2 : 0); // pins just below the pinned day strip
+  const at = topEdge() + 8 + (row && row.classList.contains("pinned") ? row.offsetHeight - 2 : 0); // pins just below the pinned day strip
   // Pinning leaves the card's whole box behind, width as well as height (R-28; Nov 24 feel check: the empty card shrank to
   // no width, the buttons beside it on the phone's wrapped header moved up a line and the whole page jumped 50 px).
   if (!was) { const r = c.getBoundingClientRect(); if (r.height && r.top < at) { if (window.__kairoutePlant !== "pinbox") c.style.width = r.width + "px"; c.style.height = r.height + "px"; c.classList.add("pinned"); } } // "pinbox": planted bug for steady-all PIN-STEADY
   else if (c.getBoundingClientRect().top >= at) { c.classList.remove("pinned"); c.style.height = ""; c.style.width = ""; }
   pinBand();
 }
+// What is fixed at the very top above every pinned piece: the back-to-the-ship countdown bar on the day itself (live.js
+// sets --topbar while it shows). The day strip and the countdown chip pin below it, never under it (Dec 27 2026, E174:
+// on the Guide, Choose sights and Tour screens of a trip in progress they had pinned at the top edge, under the bar).
+const topEdge = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar")) || 0;
 // A pinned strip or banner never covers content (Richard, Nov 24: the LEAVE BY banner sat over a sight's name). Everything
 // pinned at the top forms ONE solid band: --pinh is its real height, measured; the page paints it opaque (no card shows
 // around or between the pinned pieces), sticky bars sit below it, and the app's own scrolling lands content under it.
@@ -5222,8 +5226,8 @@ function pinRow() {
   let sp = document.getElementById("dayRowSpace");
   if (!sp) { sp = document.createElement("div"); sp.id = "dayRowSpace"; sp.setAttribute("aria-hidden", "true"); row.insertAdjacentElement("afterend", sp); }
   const was = row.classList.contains("pinned"), can = !row.hidden && row.offsetParent !== null || was;
-  let on = false;
-  if (!row.hidden && can) on = was ? sp.getBoundingClientRect().top < 0 : row.getBoundingClientRect().top < 0;
+  let on = false; const T = topEdge();
+  if (!row.hidden && can) on = was ? sp.getBoundingClientRect().top < T : row.getBoundingClientRect().top < T;
   if (on !== was) {
     // The spacer also takes the gap the row leaves in its header (Nov 23 feel check: the header shrank 6 px, a jolt as
     // scrolling starts). Measured before pinning, so the page is laid out once.
