@@ -2,8 +2,8 @@
  "name": "mykonos",
  "label": "Mykonos, Greece",
  "centre": {
-  "lat": 37.4463,
-  "lng": 25.327
+  "lat": 37.4455,
+  "lng": 25.3284
  },
  "findings": [
   {
@@ -35,15 +35,25 @@
    }
   },
   {
-   "k": "NOID",
-   "t": "Delos island [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "POS",
+   "t": "Delos island [day trip]: app is 0.61 km from Wikidata's point (not on the map by id)",
    "x": {
-    "id": "delos-far"
+    "d": 0.6091478663441852,
+    "id": "delos-far",
+    "wd": "Q173148",
+    "app": [
+     37.396,
+     25.268
+    ],
+    "wdpt": [
+     37.39111111111111,
+     25.27111111111111
+    ]
    }
   },
   {
    "k": "INFO",
-   "t": "6 sights, 1 day trips/towns; must-see: Mykonos Town (Chora) lanes, Kato Mili windmills, Little Venice; top by fame: Mykonos Town (Chora) lanes 0, Kato Mili windmills 0, Little Venice 0, Panagia Paraportiani church 0, Archaeological Museum of Mykonos 0, Agricultural Museum 0",
+   "t": "9 sights, 1 day trips/towns; must-see: Mykonos Town (Chora) lanes, Kato Mili windmills, Little Venice, Panagia Paraportiani church, Archaeological Museum of Mykonos; top by fame: Panagia Paraportiani church 8, Ftelia 8, Archaeological Museum of Mykonos 7, Aegean Maritime Museum 6, House of Lena 1, Mykonos Town (Chora) lanes 0, Kato Mili windmills 0, Little Venice 0",
    "x": {}
   },
   {
@@ -129,7 +139,9 @@
    "unesco": false,
    "heritage": false,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -154,12 +166,17 @@
    "category": "Church",
    "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 8,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -177,19 +194,22 @@
   {
    "id": "wv~Q4785417",
    "name": "Archaeological Museum of Mykonos",
-   "local": "",
+   "local": "Αρχαιολογικό Μουσείο Μυκόνου",
    "lat": 37.45,
    "lng": 25.329722,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
+   "mustSee": true,
+   "fame": 7,
    "unesco": false,
    "heritage": false,
    "wd": "Q4785417",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -198,8 +218,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "The exhibition of the museum includes a large number of vases, ranging from the prehistoric to the late Hellenistic period (25th-1st century BC), grave statues,",
-   "wdByName": true
+   "summary": "The exhibition of the museum includes a large number of vases, ranging from the prehistoric to the late Hellenistic period (25th-1st century BC), grave statues,"
   },
   {
    "id": "wv~Q108611526",
@@ -209,14 +228,16 @@
    "lng": 25.33079,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
    "unesco": false,
    "heritage": false,
    "wd": "Q108611526",
-   "src": [],
+   "src": [
+    "Wikivoyage (English)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -225,8 +246,93 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A collection of traditional agricultural tools.",
-   "wdByName": true
+   "summary": "A collection of traditional agricultural tools."
+  },
+  {
+   "id": "src-q1472325",
+   "name": "Ftelia",
+   "local": "Φτελιά (Μύκονος)",
+   "lat": 37.461,
+   "lng": 25.37542,
+   "minutes": 90,
+   "category": "Beach",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 8,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q1472325",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "This beach faces the north and thus it is affected by the strong summer northern winds, which make it ideal for wind surfing, but not for swimming or sunbathing"
+  },
+  {
+   "id": "src-q15178241",
+   "name": "Aegean Maritime Museum",
+   "local": "",
+   "lat": 37.4453,
+   "lng": 25.3284,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 6,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q15178241",
+   "src": [
+    "Wikivoyage (English)"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "Housed in a traditional Cycladic 19th century building, it has been in continuous operation since 1985."
+  },
+  {
+   "id": "src-q108650605",
+   "name": "House of Lena",
+   "local": "",
+   "lat": 37.4453,
+   "lng": 25.32851,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 1,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q108650605",
+   "src": [
+    "Wikivoyage (English)"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "Lena's House Museum, a branch of the Folklore Museum, is an authentic 19th-century middle class Mykonian house, completely restored with furnishings."
   },
   {
    "id": "delos-far",
@@ -239,11 +345,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [],
+   "fame": 80,
+   "unesco": true,
+   "heritage": true,
+   "wd": "Q173148",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
