@@ -1,22 +1,28 @@
 ## Athens (Athens, built-in guide)
+- POS Lycabettus Hill {Q1357713 by name}: app is 0.36 km from Wikidata's point (not on the map by id)
+- POS National Gallery of Athens: app is 2.81 km from Wikidata's point (not on the map by id)
+- POS Temple of Poseidon at Sounion [day trip]: app is 0.51 km from Wikidata's point (not on the map by id)
 - POS Corinth Canal [day trip] {Q182873 by name}: app is 1.10 km from Wikidata's point (not on the map by id)
 - DUP Delphi ~ Delphi Theater (50 m apart, same words)
 - DUP Delphi ~ Temple of Apollo in Delphi (20 m apart, same words)
+- NOT Platonic Academy: Wikidata has an end date (closed, dissolved or demolished)
+- NOT Lyceum: Wikidata has an end date (closed, dissolved or demolished)
 - NOT Ancient Corinth [day trip] {Q1363688 by name}: Wikidata has an end date (closed, dissolved or demolished)
-- NOID Athens Cathedral and the Little Metropolis: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou): built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Agia Ekaterini (St Catherine's Church): built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Byzantine and Christian Museum: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - NOID Philopappos Hill: built-in sight with no Wikidata id and nothing of the name on the map nearby
-- NOID Local sight [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
+- NOID Local sight (Sanctuary of Athena with the Tholos) [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - FOLD Ancient Agora is part of Monastiraki and the flea market (Wikidata) but is a separate stop
+- LEN Acropolis and Parthenon: 150 min, but a church, mosque, synagogue, temple, chapel or monastery usually takes 10-90 min
 - LEN Monastiraki and the flea market {Q1235440 by name}: 45 min, but a square usually takes 5-30 min
+- LEN Roman Agora and Tower of the Winds: 40 min, but a fountain, statue or monument usually takes 5-30 min
 - LEN Delphi Theater [day trip] {Q10378966 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
-- LEN Stadium of Delphi [day trip] {Q21705214 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min
+- LEN Stadium of Delphi [day trip] [places file]: 30 min, but a archaeological site or ancient city usually takes 40-240 min
 - FAME #1 best known nearby, "Athens Metro" (53 Wikipedia languages, Q336488), is not offered
 - FAME #3 best known nearby, "Athena Parthenos" (31 Wikipedia languages, Q2070605), is not offered
 - FAME #4 best known nearby, "Athena Promachos" (27 Wikipedia languages, Q755221), is not offered
 - FAME #5 best known nearby, "Choragic Monument of Lysicrates" (26 Wikipedia languages, Q1160691), is not offered
-- INFO 18 sights, 10 day trips/towns; must-see: Acropolis and Parthenon, Areopagus (Mars Hill), Acropolis Museum, Plaka and Anafiotika; top by fame: Acropolis and Parthenon 0, Areopagus (Mars Hill) 0, Acropolis Museum 0, Ancient Agora 0, Plaka and Anafiotika 0, Syntagma Square and the changing of the guard 0, Athens Cathedral and the Little Metropolis 0, Monastiraki and the flea market 0
-- INFO day trips: Ancient Corinth, Temple of Poseidon at Sounion, Delphi, Corinth Canal, Acrocorinth, Delphi Archaeological Museum, Delphi Theater, Temple of Apollo in Delphi, Stadium of Delphi, Local sight
+- INFO 25 sights, 9 day trips/towns; must-see: Acropolis and Parthenon, Areopagus (Mars Hill), Acropolis Museum, Plaka and Anafiotika, Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou), Platonic Academy, Classical Athens; top by fame: Acropolis and Parthenon 140, Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 97, Platonic Academy 69, Areopagus (Mars Hill) 56, Classical Athens 56, Panathenaic Stadium 47, Lyceum 43, National Archaeological Museum 41
+- INFO day trips: Ancient Corinth, Temple of Poseidon at Sounion, Delphi, Corinth Canal, Delphi Archaeological Museum, Delphi Theater, Local sight (Sanctuary of Athena with the Tholos)
 

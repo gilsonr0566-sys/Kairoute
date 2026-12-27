@@ -2,15 +2,17 @@
  "name": "athens",
  "label": "Athens",
  "centre": {
-  "lat": 37.9744,
-  "lng": 23.7298
+  "lat": 37.97407,
+  "lng": 23.73
  },
  "findings": [
   {
-   "k": "NOID",
-   "t": "Athens Cathedral and the Little Metropolis: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "k": "LEN",
+   "t": "Acropolis and Parthenon: 150 min, but a church, mosque, synagogue, temple, chapel or monastery usually takes 10-90 min",
    "x": {
-    "id": "metropolis"
+    "id": "acropolis",
+    "min": 150,
+    "kind": "church, mosque, synagogue, temple, chapel or monastery"
    }
   },
   {
@@ -20,6 +22,23 @@
     "id": "monastiraki",
     "min": 45,
     "kind": "square"
+   }
+  },
+  {
+   "k": "POS",
+   "t": "Lycabettus Hill {Q1357713 by name}: app is 0.36 km from Wikidata's point (not on the map by id)",
+   "x": {
+    "d": 0.36113749727178174,
+    "id": "lycabettus",
+    "wd": "Q1357713",
+    "app": [
+     37.9817,
+     23.7432
+    ],
+    "wdpt": [
+     37.98305555555555,
+     23.746944444444445
+    ]
    }
   },
   {
@@ -34,6 +53,15 @@
    "t": "Agia Ekaterini (St Catherine's Church): built-in sight with no Wikidata id and nothing of the name on the map nearby",
    "x": {
     "id": "agia-ekaterini"
+   }
+  },
+  {
+   "k": "LEN",
+   "t": "Roman Agora and Tower of the Winds: 40 min, but a fountain, statue or monument usually takes 5-30 min",
+   "x": {
+    "id": "roman-agora",
+    "min": 40,
+    "kind": "fountain, statue or monument"
    }
   },
   {
@@ -52,9 +80,57 @@
   },
   {
    "k": "NOT",
+   "t": "Platonic Academy: Wikidata has an end date (closed, dissolved or demolished)",
+   "x": {
+    "id": "src-q193093"
+   }
+  },
+  {
+   "k": "NOT",
+   "t": "Lyceum: Wikidata has an end date (closed, dissolved or demolished)",
+   "x": {
+    "id": "src-q1160664"
+   }
+  },
+  {
+   "k": "POS",
+   "t": "National Gallery of Athens: app is 2.81 km from Wikidata's point (not on the map by id)",
+   "x": {
+    "d": 2.8149224959293146,
+    "id": "src-q1167467",
+    "wd": "Q1167467",
+    "app": [
+     37.97563,
+     23.74938
+    ],
+    "wdpt": [
+     37.986722222222,
+     23.77825
+    ]
+   }
+  },
+  {
+   "k": "NOT",
    "t": "Ancient Corinth [day trip] {Q1363688 by name}: Wikidata has an end date (closed, dissolved or demolished)",
    "x": {
     "id": "corinth-far"
+   }
+  },
+  {
+   "k": "POS",
+   "t": "Temple of Poseidon at Sounion [day trip]: app is 0.51 km from Wikidata's point (not on the map by id)",
+   "x": {
+    "d": 0.5062993955099158,
+    "id": "sounion-far",
+    "wd": "Q1136637",
+    "app": [
+     37.6503,
+     24.0246
+    ],
+    "wdpt": [
+     37.64897,
+     24.0301
+    ]
    }
   },
   {
@@ -84,19 +160,19 @@
    }
   },
   {
+   "k": "NOID",
+   "t": "Local sight (Sanctuary of Athena with the Tholos) [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
+   "x": {
+    "id": "delphi-far~Q19753400"
+   }
+  },
+  {
    "k": "LEN",
-   "t": "Stadium of Delphi [day trip] {Q21705214 by name}: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
+   "t": "Stadium of Delphi [day trip] [places file]: 30 min, but a archaeological site or ancient city usually takes 40-240 min",
    "x": {
     "id": "delphi-far~Q21705214",
     "min": 30,
     "kind": "archaeological site or ancient city"
-   }
-  },
-  {
-   "k": "NOID",
-   "t": "Local sight [day trip]: built-in sight with no Wikidata id and nothing of the name on the map nearby",
-   "x": {
-    "id": "delphi-far~Q19753400"
    }
   },
   {
@@ -157,12 +233,12 @@
   },
   {
    "k": "INFO",
-   "t": "18 sights, 10 day trips/towns; must-see: Acropolis and Parthenon, Areopagus (Mars Hill), Acropolis Museum, Plaka and Anafiotika; top by fame: Acropolis and Parthenon 0, Areopagus (Mars Hill) 0, Acropolis Museum 0, Ancient Agora 0, Plaka and Anafiotika 0, Syntagma Square and the changing of the guard 0, Athens Cathedral and the Little Metropolis 0, Monastiraki and the flea market 0",
+   "t": "25 sights, 9 day trips/towns; must-see: Acropolis and Parthenon, Areopagus (Mars Hill), Acropolis Museum, Plaka and Anafiotika, Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou), Platonic Academy, Classical Athens; top by fame: Acropolis and Parthenon 140, Acropolis promenade (Dionysiou Areopagitou and Apostolou Pavlou) 97, Platonic Academy 69, Areopagus (Mars Hill) 56, Classical Athens 56, Panathenaic Stadium 47, Lyceum 43, National Archaeological Museum 41",
    "x": {}
   },
   {
    "k": "INFO",
-   "t": "day trips: Ancient Corinth, Temple of Poseidon at Sounion, Delphi, Corinth Canal, Acrocorinth, Delphi Archaeological Museum, Delphi Theater, Temple of Apollo in Delphi, Stadium of Delphi, Local sight",
+   "t": "day trips: Ancient Corinth, Temple of Poseidon at Sounion, Delphi, Corinth Canal, Delphi Archaeological Museum, Delphi Theater, Local sight (Sanctuary of Athena with the Tholos)",
    "x": {}
   }
  ],
@@ -170,7 +246,7 @@
   {
    "id": "acropolis",
    "name": "Acropolis and Parthenon",
-   "local": "",
+   "local": "Παρθενώνας",
    "lat": 37.9715,
    "lng": 23.7257,
    "minutes": 150,
@@ -178,11 +254,16 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 140,
    "unesco": false,
-   "heritage": false,
-   "wd": "Q131013",
-   "src": [],
+   "heritage": true,
+   "wd": "Q10288",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -193,25 +274,27 @@
     "Theatre of Dionysus"
    ],
    "posDoubt": false,
-   "summary": "The rock of Athens, crowned by the Parthenon, the most famous temple in the world.",
-   "wdByName": true
+   "summary": "The rock of Athens, crowned by the Parthenon, the most famous temple in the world."
   },
   {
    "id": "areopagus",
    "name": "Areopagus (Mars Hill)",
-   "local": "",
+   "local": "Άρειος Πάγος (λόφος)",
    "lat": 37.9722,
    "lng": 23.7232,
    "minutes": 25,
    "category": "Bible site",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 56,
    "unesco": false,
    "heritage": false,
    "wd": "Q202487",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -224,13 +307,12 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The rocky hill where the Apostle Paul preached to the Athenians.",
-   "wdByName": true
+   "summary": "The rocky hill where the Apostle Paul preached to the Athenians."
   },
   {
    "id": "acromuseum",
    "name": "Acropolis Museum",
-   "local": "",
+   "local": "Μουσείο Ακρόπολης",
    "lat": 37.9685,
    "lng": 23.7285,
    "minutes": 90,
@@ -238,11 +320,15 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 37,
    "unesco": false,
    "heritage": false,
    "wd": "Q421084",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -255,13 +341,12 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "A glass museum over ancient ruins, holding the treasures of the Acropolis.",
-   "wdByName": true
+   "summary": "A glass museum over ancient ruins, holding the treasures of the Acropolis."
   },
   {
    "id": "agora",
    "name": "Ancient Agora",
-   "local": "",
+   "local": "Αρχαία Αγορά της Αθήνας",
    "lat": 37.9747,
    "lng": 23.7223,
    "minutes": 75,
@@ -269,11 +354,16 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 35,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q395367",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -286,25 +376,27 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The marketplace and civic heart of ancient Athens, with its best-preserved temple.",
-   "wdByName": true
+   "summary": "The marketplace and civic heart of ancient Athens, with its best-preserved temple."
   },
   {
    "id": "plaka",
    "name": "Plaka and Anafiotika",
-   "local": "",
+   "local": "Πλάκα",
    "lat": 37.9728,
    "lng": 23.73,
    "minutes": 60,
    "category": "Old town",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": true,
-   "fame": 0,
+   "fame": 23,
    "unesco": false,
    "heritage": false,
    "wd": "Q1231816",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -316,13 +408,12 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The old neighborhood under the Acropolis, with a Cycladic village hidden on its slope.",
-   "wdByName": true
+   "summary": "The old neighborhood under the Acropolis, with a Cycladic village hidden on its slope."
   },
   {
    "id": "syntagma",
    "name": "Syntagma Square and the changing of the guard",
-   "local": "",
+   "local": "Πλατεία Συντάγματος",
    "lat": 37.9755,
    "lng": 23.7367,
    "minutes": 30,
@@ -330,11 +421,15 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 34,
    "unesco": false,
    "heritage": false,
    "wd": "Q1137997",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -346,25 +441,28 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The Parliament and the Evzones guards in pleated kilts and pom-pom shoes.",
-   "wdByName": true
+   "summary": "The Parliament and the Evzones guards in pleated kilts and pom-pom shoes."
   },
   {
    "id": "metropolis",
    "name": "Athens Cathedral and the Little Metropolis",
-   "local": "",
+   "local": "Μητροπολιτικός Ναός Αθηνών",
    "lat": 37.9752,
    "lng": 23.7298,
    "minutes": 25,
    "category": "Church",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 27,
    "unesco": false,
-   "heritage": false,
-   "wd": "",
-   "src": [],
+   "heritage": true,
+   "wd": "Q981372",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -389,11 +487,14 @@
    "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 24,
    "unesco": false,
    "heritage": false,
    "wd": "Q1235440",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -412,7 +513,7 @@
   {
    "id": "olympieion",
    "name": "Temple of Olympian Zeus and Hadrian's Arch",
-   "local": "",
+   "local": "Ναός του Ολυμπίου Διός",
    "lat": 37.9693,
    "lng": 23.7331,
    "minutes": 35,
@@ -420,11 +521,16 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 40,
    "unesco": false,
-   "heritage": false,
+   "heritage": true,
    "wd": "Q1123019",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -437,8 +543,7 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "Giant columns of the largest temple in ancient Greece.",
-   "wdByName": true
+   "summary": "Giant columns of the largest temple in ancient Greece."
   },
   {
    "id": "lycabettus",
@@ -478,14 +583,19 @@
    "lng": 23.7235,
    "minutes": 30,
    "category": "Walk",
-   "kind": "local",
+   "kind": "touristy",
    "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
+   "mustSee": true,
+   "fame": 97,
+   "unesco": true,
+   "heritage": true,
    "wd": "",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "UNESCO World Heritage",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -560,7 +670,7 @@
   {
    "id": "roman-agora",
    "name": "Roman Agora and Tower of the Winds",
-   "local": "",
+   "local": "Αέρηδες (μνημείο)",
    "lat": 37.9744,
    "lng": 23.7263,
    "minutes": 40,
@@ -568,11 +678,15 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 36,
    "unesco": false,
-   "heritage": false,
-   "wd": "Q1435551",
-   "src": [],
+   "heritage": true,
+   "wd": "Q372717",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -586,13 +700,12 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "The Roman-era marketplace, with an ancient weather station and water clock.",
-   "wdByName": true
+   "summary": "The Roman-era marketplace, with an ancient weather station and water clock."
   },
   {
    "id": "nam",
    "name": "National Archaeological Museum",
-   "local": "",
+   "local": "Εθνικό Αρχαιολογικό Μουσείο (Αθήνα)",
    "lat": 37.989,
    "lng": 23.7327,
    "minutes": 120,
@@ -600,11 +713,15 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 41,
    "unesco": false,
    "heritage": false,
    "wd": "Q637187",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -619,8 +736,7 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "Greece's greatest museum of ancient art, from gold masks to the world's oldest computer.",
-   "wdByName": true
+   "summary": "Greece's greatest museum of ancient art, from gold masks to the world's oldest computer."
   },
   {
    "id": "byzantine-museum",
@@ -654,7 +770,7 @@
   {
    "id": "national-garden",
    "name": "National Garden",
-   "local": "",
+   "local": "Εθνικός Κήπος",
    "lat": 37.9729,
    "lng": 23.7371,
    "minutes": 30,
@@ -662,11 +778,14 @@
    "kind": "local",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 23,
    "unesco": false,
    "heritage": false,
    "wd": "Q646284",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Greek"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -681,8 +800,7 @@
    ],
    "merged": [],
    "posDoubt": false,
-   "summary": "A shady royal garden behind Parliament, with ponds, ruins and quiet paths.",
-   "wdByName": true
+   "summary": "A shady royal garden behind Parliament, with ponds, ruins and quiet paths."
   },
   {
    "id": "philopappos",
@@ -716,6 +834,213 @@
    "summary": "The pine-covered hill facing the Acropolis, with the city's best sunset view."
   },
   {
+   "id": "src-q193093",
+   "name": "Platonic Academy",
+   "local": "Ακαδημία Πλάτωνος",
+   "lat": 37.99236,
+   "lng": 23.70806,
+   "minutes": 90,
+   "category": "Ancient site",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": true,
+   "fame": 69,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q193093",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": true,
+   "summary": "This house of study was founded by the famous philosopher Plato. His equally famous follower Aristotle studied here for 20 years before leaving to found a schoo"
+  },
+  {
+   "id": "src-q208811",
+   "name": "Panathenaic Stadium",
+   "local": "Παναθηναϊκό Στάδιο",
+   "lat": 37.96835,
+   "lng": 23.74111,
+   "minutes": 60,
+   "category": "Ancient site",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 47,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q208811",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "national heritage register",
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": true,
+   "summary": "The stadium that housed the first modern day Olympic Games of 1896. Earlier versions of the stadium date as far back as 330 BCE. It's an enormous, white, marble"
+  },
+  {
+   "id": "src-q844930",
+   "name": "Classical Athens",
+   "local": "Αρχαία Αθήνα",
+   "lat": 37.97222,
+   "lng": 23.72222,
+   "minutes": 60,
+   "category": "Ancient site",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": true,
+   "fame": 56,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q844930",
+   "src": [
+    "Wikidata (Wikipedia in many languages)",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": true,
+   "summary": "A ancient site in Athens, named by 2 independent sources."
+  },
+  {
+   "id": "src-q1160664",
+   "name": "Lyceum",
+   "local": "Λύκειο (φιλοσοφική σχολή)",
+   "lat": 37.97407,
+   "lng": 23.7435,
+   "minutes": 60,
+   "category": "Ancient site",
+   "kind": "touristy",
+   "quick": false,
+   "mustSee": false,
+   "fame": 43,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q1160664",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": true,
+   "summary": "An ancient temple here hosted lectures by Socrates, Plato, and Aristotle, and early meetings of the Athenian Assembly. Aristotle made the temple the home of his"
+  },
+  {
+   "id": "src-q1168003",
+   "name": "Kaisariani monastery",
+   "local": "Μονή Καισαριανής",
+   "lat": 37.96083,
+   "lng": 23.79833,
+   "minutes": 30,
+   "category": "Church",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 11,
+   "unesco": false,
+   "heritage": true,
+   "wd": "Q1168003",
+   "src": [
+    "Wikivoyage (English)",
+    "national heritage register",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "A nice escape from the city in the foothills of Mount Hymettus. Walking trails. There's a functional monastery one can walk in, and several ruined chapels or ba"
+  },
+  {
+   "id": "src-q658339",
+   "name": "Numismatic Museum of Athens",
+   "local": "Νομισματικό Μουσείο Αθηνών",
+   "lat": 37.9778,
+   "lng": 23.7354,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 20,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q658339",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": false,
+   "summary": "The building of the museum is one of the most beautiful in Athens, and was built by Ernst Ziller and was used as the residence in Athens of Schliemann."
+  },
+  {
+   "id": "src-q1167467",
+   "name": "National Gallery of Athens",
+   "local": "Εθνική Πινακοθήκη-Μουσείο Αλεξάνδρου Σούτζου",
+   "lat": 37.97563,
+   "lng": 23.74938,
+   "minutes": 90,
+   "category": "Museum",
+   "kind": "local",
+   "quick": false,
+   "mustSee": false,
+   "fame": 19,
+   "unesco": false,
+   "heritage": false,
+   "wd": "Q1167467",
+   "src": [
+    "Wikivoyage (English)",
+    "Wikipedia in Greek"
+   ],
+   "srcOnly": true,
+   "builtin": false,
+   "famousFix": false,
+   "far": false,
+   "travel": "",
+   "parts": [],
+   "merged": [],
+   "posDoubt": true,
+   "summary": "It's one of Greece's main art institutions and features paintings and works of art from some of Greece's and Europe's best from the 19th and 20th centuries. a."
+  },
+  {
    "id": "corinth-far",
    "name": "Ancient Corinth",
    "local": "",
@@ -726,11 +1051,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 97,
    "unesco": false,
    "heritage": false,
    "wd": "Q1363688",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -753,11 +1080,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 33,
    "unesco": false,
-   "heritage": false,
-   "wd": "Q21705206",
-   "src": [],
+   "heritage": true,
+   "wd": "Q1136637",
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -766,8 +1095,7 @@
    "parts": [],
    "merged": [],
    "posDoubt": false,
-   "summary": "A marble temple on a cliff at the tip of Attica, famous at sunset.",
-   "wdByName": true
+   "summary": "A marble temple on a cliff at the tip of Attica, famous at sunset."
   },
   {
    "id": "delphi-far",
@@ -791,7 +1119,10 @@
    "far": true,
    "travel": "About 2 hours 30 minutes each way by car or tour: a full day.",
    "parts": [],
-   "merged": [],
+   "merged": [
+    "Temple of Apollo in Delphi",
+    "Stadium of Delphi"
+   ],
    "posDoubt": false,
    "summary": "The sanctuary of the oracle, on a mountainside above an olive valley.",
    "wdByName": true
@@ -807,11 +1138,13 @@
    "kind": "touristy",
    "quick": false,
    "mustSee": false,
-   "fame": 0,
+   "fame": 97,
    "unesco": false,
    "heritage": false,
    "wd": "Q182873",
-   "src": [],
+   "src": [
+    "Wikidata (Wikipedia in many languages)"
+   ],
    "srcOnly": false,
    "builtin": true,
    "famousFix": false,
@@ -824,33 +1157,6 @@
    "wdByName": true
   },
   {
-   "id": "acrocorinth-far",
-   "name": "Acrocorinth",
-   "local": "",
-   "lat": 37.8899,
-   "lng": 22.8696,
-   "minutes": 75,
-   "category": "Fortress",
-   "kind": "local",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q420810",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "A 10-minute drive up from Ancient Corinth (about 1 hour 20 minutes from Athens); taxis wait at Ancient Corinth.",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "The mighty fortress on the mountain above Ancient Corinth.",
-   "wdByName": true
-  },
-  {
    "id": "delphi-far~Q636928",
    "name": "Delphi Archaeological Museum",
    "local": "",
@@ -858,7 +1164,7 @@
    "lng": 22.49969,
    "minutes": 60,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -885,7 +1191,7 @@
    "lng": 22.50046,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -905,68 +1211,14 @@
    "wdByName": true
   },
   {
-   "id": "delphi-far~Q10751359",
-   "name": "Temple of Apollo in Delphi",
-   "local": "",
-   "lat": 38.48229,
-   "lng": 22.50118,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q10751359",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "About 2 hours 30 minutes each way by car or tour: a full day.",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
-   "id": "delphi-far~Q21705214",
-   "name": "Stadium of Delphi",
-   "local": "",
-   "lat": 38.48246,
-   "lng": 22.49766,
-   "minutes": 30,
-   "category": "Sight",
-   "kind": "",
-   "quick": false,
-   "mustSee": false,
-   "fame": 0,
-   "unesco": false,
-   "heritage": false,
-   "wd": "Q21705214",
-   "src": [],
-   "srcOnly": false,
-   "builtin": true,
-   "famousFix": false,
-   "far": true,
-   "travel": "About 2 hours 30 minutes each way by car or tour: a full day.",
-   "parts": [],
-   "merged": [],
-   "posDoubt": false,
-   "summary": "",
-   "wdByName": true
-  },
-  {
    "id": "delphi-far~Q19753400",
-   "name": "Local sight",
+   "name": "Local sight (Sanctuary of Athena with the Tholos)",
    "local": "",
    "lat": 38.48015,
    "lng": 22.50791,
    "minutes": 30,
    "category": "Sight",
-   "kind": "",
+   "kind": "touristy",
    "quick": false,
    "mustSee": false,
    "fame": 0,
@@ -983,6 +1235,36 @@
    "merged": [],
    "posDoubt": false,
    "summary": ""
+  },
+  {
+   "id": "delphi-far~Q10751359",
+   "name": "Temple of Apollo in Delphi",
+   "lat": 38.48229,
+   "lng": 22.50118,
+   "minutes": 30,
+   "category": "Sight",
+   "far": true,
+   "fromPlaces": true,
+   "wd": "Q10751359",
+   "fame": 25,
+   "mustSee": false,
+   "posDoubt": false,
+   "town": "Delphi"
+  },
+  {
+   "id": "delphi-far~Q21705214",
+   "name": "Stadium of Delphi",
+   "lat": 38.48246,
+   "lng": 22.49766,
+   "minutes": 30,
+   "category": "Sight",
+   "far": true,
+   "fromPlaces": true,
+   "wd": "Q21705214",
+   "fame": 8,
+   "mustSee": false,
+   "posDoubt": false,
+   "town": "Delphi"
   }
  ]
 }
