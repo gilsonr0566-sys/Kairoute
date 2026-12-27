@@ -41,7 +41,7 @@ Three things were wrong with how the app was checked.
 
 ### After every change (the release check)
 
-Every change to the Beta 2 code runs 19 parts side by side (parts 10 and 12 in shares of their own), each part from
+Every change to the Beta 2 code runs 20 parts side by side (parts 10 and 12 in shares of their own), each part from
 about 20 minutes to about an hour, so the whole check takes one to two hours. Each part has a time limit that a runner a
 third slower than its slowest run still fits in, and the report warns of a part past three quarters of its limit before
 one is cut off. **BUILT**
@@ -49,7 +49,8 @@ one is cut off. **BUILT**
 1. **Code.** No passwords or keys in the code, no syntax errors, the planner's own rules, and the helper's AI switch
    stays off.
 2. **Safety.** The independent checker on the saved test trips and on 300 unusual trips (dawn and midnight flights,
-   short and overnight port calls, tender ports, bag-storage days, multi-city trips), then the planted bugs.
+   short and overnight port calls, tender ports, bag-storage days, multi-city trips). **2b:** the planted bugs, each a
+   known way the planner has gone wrong, which the checks must catch.
 3. **Planner rules.** The engine's rules, rides, the plan ledger (every planned day of every test trip, read when
    it changes), locked days. **3b. Opening hours:** public holidays, daylight, reasons with their numbers, lunch, names.
 4. **Leaks and stress.** Wasted time, zig-zags, rides slower than walking, overfilled days; the text kept for a ride

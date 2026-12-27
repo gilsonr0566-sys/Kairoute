@@ -59,7 +59,9 @@ jobs:
   safety:
     name: "2 Safety: the independent check (traveler's own times, never the planner's numbers) on saved and odd trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 65  # Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
+    # Dec 27: the planted defects are part 2b; the rest took 12 min (run 52131288932), and 30 min is two and a half times
+    # that. How its limit grew while it held them:
+    timeout-minutes: 30  # Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -76,9 +78,6 @@ jobs:
       - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways; 5 planted bugs)
         if: always()
         run: node tools/beta2/shortcut-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: Planted defects (each a known way the planner has gone wrong; the checks must catch every one)
-        if: always()
-        run: node tools/truth/mutants.cjs --n 100 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
@@ -89,6 +88,34 @@ jobs:
         if: always()
         with:
           name: part-safety
+          path: part
+          if-no-files-found: ignore
+
+  mutants:
+    # Dec 27: part 2 took 59 of its 65 min (run 52131288932), 47 of them in this step (48 in run 52114256280), and the
+    # release report warned it was past three quarters of its limit: the planted defects are their own part, so a slower
+    # runner can't cut part 2 off. 65 min is 1.35 times its slowest (48 min), as part 2's limit was.
+    name: "2b Planted defects: each a known way the planner has gone wrong, caught by the checks"
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # The independent check (run on every planted copy) reads map hours with the opening_hours library.
+      - run: npm i --no-save opening_hours@3.16.0
+      - name: Planted defects (each a known way the planner has gone wrong; the checks must catch every one)
+        run: node tools/truth/mutants.cjs --n 100 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-mutants
           path: part
           if-no-files-found: ignore
 
@@ -692,7 +719,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, engine, hours, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, engine, hours, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:
