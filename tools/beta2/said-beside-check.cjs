@@ -9,7 +9,13 @@
 // (89 reasons), and 48 of 51 sentences of a sight moved to another day said "today's other stops" of that other day.
 // The planner (src/engine/70-day.js, the last pass of fitDayOnce) tells every stop given up for time again beside the
 // day's final stops: one that fits comes back, a far one is told by what its visit and rides add at its best place in the
-// day's own order, a near one is timed in full; 95-plan.js says a moved sight's reason of the day it names.
+// day's own order, a near one is timed in full; 95-plan.js says a moved sight's reason of the day it names. A day with
+// one more stop is timed both ordered again from the cheapest route and ordered again from the day's own order with the
+// stop in its best place, whichever costs the day less and says no worse of the stop (E163, Dec 26 2026: ordered again,
+// a leaving day in Hamburg started at a church planned from 9:00 am and waited there 1 h 53 min, and a 10-minute bridge
+// "needs about 2 h 5 min (the visit and the rides to it and on, and 1 h 55 min more waiting in the day)", where in the
+// day's own order only that church is then reached too late; Casa Amatller, beside Casa Batlló, was left out of a port
+// day it fits).
 // The rule, read on finished plans:
 //   1 DAYS    every saved trip and the odd trips (tools/beta2/odd-trips.cjs, seed 1), every day, every reason it shows:
 //             its left-out sights' reasons, its "Not planned today" notes, and the sentence of a sight moved to another
@@ -91,6 +97,12 @@ const PLANTS = [
   ['the hour it opens after a break said as the hour it first opens', DAY, [['(again ? "reopens at " + E.clock(o) : E.opensSaid(sd, o))', 'E.opensSaid(sd, o)']]],
   ['the waiting a sight\'s time holds not said', DAY, [['const more = waitIn(c1) - waitIn(c0); if (!(more >= 5)) return "";', 'return "";']]],
   ['the hour a sight is waited for said as the time it is reached', DAY, [['", and waiting until it opens at " + E.clock(it.at)', '", and waiting until it opens at " + E.clock(it.at - (it.wait || 0))']]],
+  // (Dec 26 2026, E163: a day ordered again around one more stop, worse than the day's own order with that stop in it)
+  ['a day with one more stop only ordered again from the cheapest route', DAY, [['c = orBetter(c, inOwn(next, win, ctx, cur, x.stop), x.stop, cur, win);', ''], ['orBetter(arrange(next, win, ctx), inOwn(next, win, ctx, c0, add), add, c0, win)', 'arrange(next, win, ctx)']]],
+  ['the day\'s own order handed to the ordering but not started from', DAY, [['    if (start) order = start;', '    if (false) order = start;']]],
+  ['a sight taken back in the day\'s own order with no time for the lunch the day had', DAY, [[' && !(o.noLunch === "time" && c0 && c0.noLunch !== "time" && !o.r.over && !o.r.late && !(win.hard && win.endBy - o.r.end < E.FILL_MARGIN))', '']]],
+  ['a sight said late "whatever the order" where the order made again has it in time', DAY, [[' && !(lateBy(o, add) > lateBy(c, add) && !c.r.over)', '']]],
+  ['a day taken later at its doors, by minutes, than one as late by stops and as far over', DAY, [[' && !(o.r.over === c.r.over && o.r.late === c.r.late && lateMin(o) > lateMin(c))', '']]],
   // (Dec 24, E136: the test harness, tools/beta2/engine.cjs, plans a kept day with the facts it was kept with)
   ['a kept day planned with its hours read again for its date, no longer the day it was kept for', HARNESS, [['if (b.keptFacts || ', 'if (']]],
 ];
@@ -113,6 +125,7 @@ const DUR = '((?:\\d+ h)?\\s*(?:\\d+ min)?)', CLK = '(\\d{1,2}:\\d\\d [ap]m)', W
 const RE = { only: new RegExp('(?:with ' + WHOSE + ' other stops )?only ' + DUR + ' is left before ' + CLK), fill: new RegExp('(?:' + WHOSE + ' other stops already fill the time until|no time is left before) ' + CLK),
   fits: new RegExp('\\(it adds (?:about ' + DUR + '|no time) to the day, and ' + DUR + ' is left before ' + CLK + '\\)'), needs: new RegExp('needs about ' + DUR + ' \\(the visit and the rides to it and on(?:, and (?:' + DUR + ' more waiting in the day|waiting until it opens at ' + CLK + '|waiting for daylight, until ' + CLK + '|waiting until ' + CLK + ', the hour it is planned from, its opening hours not confirmed))?\\)'),
   over: new RegExp('would run ' + WHOSE + ' plan ' + DUR + ' past ' + CLK), late: new RegExp('^fits in ' + WHOSE + ' free time only '),
+  ifLate: new RegExp('^fits in ' + WHOSE + ' free time only if (.+?) is reached too late '),
   shut: new RegExp("can't be seen (?:today|that day), even as the day's first stop: it is reached " + DUR + ' (?:too late|after its last entry)'),
   shutOpen: new RegExp("can't be seen (?:today|that day), even as the day's first stop: it (opens at|reopens at|is seen in daylight from sunrise at|is planned from) " + CLK + "(?: \\(its opening hours are not confirmed\\))?, and with it " + WHOSE + ' plan runs at least ' + DUR + ' past ' + CLK) };
 const clockOf = s => { const m = /^(\d{1,2}):(\d\d) ([ap]m)$/.exec(s); return m ? (+m[1] % 12 + (m[3] === 'pm' ? 12 : 0)) * 60 + +m[2] : NaN; };
@@ -227,6 +240,13 @@ function readAll(E, list) { const fails = [], seen = blank();
 //            day's first stop: it opens at T ..." (j, E162), T as given ("reopens at" for an hour after a break)
 //   waits:   the sights (by id) are said to need the time with the waiting it holds: "..., and waiting until it opens at T)"
 //            with T as given, or "..., and N more waiting in the day)" (d, E162)
+//   ifLate:  the sights (by id) are said to fit in the day's free time only if the stop named is reached too late (E163:
+//            told by the day's own order with the sight in it, not by an order made again that waits or runs over)
+//   lateAtMost: the sights (by id) are said with a stop reached no more than N min late, "(N min late)", where an order
+//            with no more stops late and no further over has it so (E163: a day's cost counts the stops late, not by how
+//            much)
+//   lunch:   the day keeps its lunch (E163: a sight taken back in the day's own order never at the cost of the lunch the
+//            day has time for)
 const TABLE = [
   { file: 'odd001-cruise.json.gz', day: 6, why: 'a port day in Naples: "already fill the time until 12:30 pm" of a day done at 12:12 pm (the numbers of a draft)', numbers: 2 },
   { file: 'odd186-multicity.json.gz', day: 9, why: 'a day in Madrid: the cathedral fits with the park first, at sunrise, and the try back\'s three orders miss it', stop: 'Almudena Cathedral' },
@@ -239,11 +259,21 @@ const TABLE = [
   // (Dec 26 2026, E162: the waiting a sight's time holds)
   { file: 'odd073-cruise.json.gz', day: 7, why: 'a leaving day in Madrid from 9:00 am with the airport by 12:30 pm: the Prado and the Royal Palace, both opening at 10:00 am, were said to need about 2 h 20 min and 1 h 50 min (the visit and the rides to it and on), the wait for their doors in them', opens: { prado: 'opens at 10:00 am', palacio: 'opens at 10:00 am' } },
   { file: 'odd065-cruise.json.gz', day: 6, why: 'a leaving day in Paris from 8:00 am: the Panthéon, opening at 10:00 am, was said to need about 2 h (the visit and the rides to it and on), 1 h 12 min of it more waiting', waits: { 'src-q188856': '10:00 am' } },
-  { file: 'odd174-multicity.json.gz', day: 5, why: 'a leaving day in Hamburg: ordered with a 10-minute bridge in it, the day starts at a church planned from 9:00 am, its hours not confirmed, and waits 1 h 53 min there, and the bridge was said to need about 2 h 5 min (the visit and the rides to it and on)', waits: { 'src-q1868756': 'more' } },
+  { file: 'odd174-multicity.json.gz', day: 5, why: 'a leaving day in Hamburg: ordered again with a 10-minute bridge in it, the day started at a church planned from 9:00 am, its hours not confirmed, and waited 1 h 53 min there, and the bridge was said to need about 2 h 5 min (the visit and the rides to it and on, and 1 h 55 min more waiting in the day; E162); in the day\'s own order it fits but for that church, then reached too late (E163)', ifLate: { 'src-q1868756': 'St. Michaelis Church' } },
   { file: 'odd177-cruise.json.gz', day: 1, why: 'an arrival afternoon in Chania to 4:27 pm: a church open again only from 5:00 pm was said to need about 1 h 5 min (the visit and the rides to it and on)', opens: { nikolaos: 'reopens at 5:00 pm' } },
+  { file: 'odd073-cruise-b.json.gz', day: 3, why: 'a port day in Barcelona back by 2:45 pm: a park and a museum need their time with 10 min more waiting in the day, in both orders tried (E162\'s words, kept by E163)', waits: { ciutadella: 'more', born: 'more' } },
+  // (Dec 26 2026, E163: a day ordered again around one more stop, worse than the day's own order with that stop in it)
+  { file: 'odd217-cruise.json.gz', day: 3, why: 'a port day in Barcelona back by 3:15 pm: Casa Amatller, a 10-minute visit next to Casa Batlló, was said to leave only 1 min before 3:15 pm, timed in the day ordered again; in the day\'s own order it fits beside Casa Batlló, with the 15 min kept free', stop: 'Casa Amatller' },
+  { file: 'odd178-multicity.json.gz', day: 8, why: 'a leaving day in Kyoto: Kyoto Tower was said to fit only if Nijō Castle is reached too late, timed in the day ordered again; in the day\'s own order it fits, after Ginkaku-ji Temple. And a shrine on time in the order made again, with Nijō Castle late, is never said to fit only too late "whatever the order"', stop: 'Kyoto Tower', ifLate: { 'src-q738971': 'Nijō Castle' } },
+  { file: 'odd210-multicity.json.gz', day: 3, why: 'a leaving day in Kyoto from 7:00 am: in the day\'s own order a shrine fits before Ginkaku-ji Temple opens at 8:30 am, but with no time for lunch, and was taken back so; the day keeps its lunch', lunch: true },
+  { file: 'odd222-multicity.json.gz', day: 4, why: 'a day in Istanbul: taken back with the day ordered again, a column came back and the day lost its sit-down lunch; in the day\'s own order a square fits before the first mosque with lunch kept, and the day is never given another sight at the cost of that lunch', lunch: true },
+  { file: 'odd126-multicity.json.gz', day: 4, why: 'a day in Helsinki from 11:00 am: with as many stops late and the day as far over both ways, the day\'s own order was taken with a stop 96 min late at its door, where the order made again has it 50 min late, and a chapel was said with the 96 min', lateAtMost: { 'src-q322921': 50 } },
 ];
-function table(E) { const fails = [], seen = blank(); let rows = 0;
-  for (const row of TABLE) { const f = path.join(CASES, row.file); if (!fs.existsSync(f)) { fails.push(`TABLE ${row.file}: the kept trip is missing`); continue; }
+// first: stop at the first kept day that fails, for a planted copy (one failure is all it takes to catch it; Dec 26 2026,
+// E163: each planted copy planned every kept trip, and with 18 kept days the 21 copies took about 16 of the check's
+// 19 minutes, run beside three other checks).
+function table(E, first) { const fails = [], seen = blank(); let rows = 0;
+  for (const row of TABLE) { if (first && fails.length) break; const f = path.join(CASES, row.file); if (!fs.existsSync(f)) { fails.push(`TABLE ${row.file}: the kept trip is missing`); continue; }
     let r; try { r = plan(E, Object.assign(JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8')), { keptFacts: true })); } catch (e) { fails.push(`TABLE ${row.file}: does not plan`); continue; }
     const name = 'TABLE ' + row.file.replace(/\.json\.gz$/, ''), i = row.day - 1, p = r.P[i], s0 = Object.assign(blank(), { trips: 1, days: r.P.length }), all = readTrip(E, name, r.b, r.P, s0).filter(x => x.startsWith(`${name} day ${row.day}`)); rows++;
     if (!p || !p.items) { fails.push(`${name} day ${row.day}: no plan`); continue; }
@@ -262,6 +292,11 @@ function table(E) { const fails = [], seen = blank(); let rows = 0;
       if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!m || m[1] + ' ' + m[2] !== said) fails.push(`${name} day ${row.day}: ${s.name} is not said by the hour it opens, "${said}", too late for the day (${row.why}): "${w || 'no reason'}"`); }
     for (const [id, said] of Object.entries(row.waits || {})) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id], m = w && RE.needs.exec(w);
       if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!m || (said === 'more' ? !m[2] : m[3] !== said)) fails.push(`${name} day ${row.day}: ${s.name} is not said by what it needs with the waiting it holds (${said === 'more' ? 'more waiting in the day' : 'until it opens at ' + said}; ${row.why}): "${w || 'no reason'}"`); }
+    for (const [id, said] of Object.entries(row.ifLate || {})) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id], m = w && RE.ifLate.exec(w);
+      if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!m || m[1] !== said) fails.push(`${name} day ${row.day}: ${s.name} is not said to fit only if ${said} is reached too late (${row.why}): "${w || 'no reason'}"`); }
+    for (const [id, most] of Object.entries(row.lateAtMost || {})) { const s = [...sights.values()].find(x => String(x.id) === id), w = (p.dropWhy || {})[id], m = w && /\((\d+) min late\)/.exec(w);
+      if (!s) fails.push(`${name}: ${id} is not in the kept trip`); else if (!m || +m[1] > most) fails.push(`${name} day ${row.day}: ${s.name} is not said with a stop reached no more than ${most} min late (${row.why}): "${w || 'no reason'}"`); }
+    if (row.lunch && !p.items.some(x => x.t === 'meal' && x.meal === 'Lunch')) fails.push(`${name} day ${row.day}: the day has no lunch (${row.why}); the day: ${stops.map(x => x.name).join(', ')}`);
     if (row.plain && (stops.length || rs.filter(x => !x.moved && (RE.only.test(x.text) || RE.fill.test(x.text)) && !/other stops/.test(x.text)).length < row.plain)) fails.push(`${name} day ${row.day}: fewer than ${row.plain} reasons that say the time left plainly on a day with no stop (${row.why})`);
     if (row.moved && rs.filter(x => x.moved && (RE.only.test(x.text) || RE.fill.test(x.text) || RE.needs.test(x.text))).length < row.moved) fails.push(`${name} day ${row.day}: fewer than ${row.moved} sentences of a moved sight with that day's numbers (${row.why})`);
     Object.keys(seen).forEach(k => { seen[k] += s0[k] || 0; }); }
@@ -292,7 +327,7 @@ const said = s => `${s.trips} trips, ${s.days} days: ${s.reasons} reasons, ${s.t
   const few = list.filter((t, k) => k < saved + Math.min(PN, odd));
   for (const [k, [name, file, swaps]] of PLANTS.entries()) { if (JUST.length && !JUST.includes(k + 1)) continue;
     const c = file === HARNESS ? harnessWith(swaps) : copyWith(file, swaps); if (c.missing) { bad++; log(`NOT TESTED planted ${k + 1} (${name}): its text is not in ${file} once (update this check)`); continue; }
-    const P2 = c.harness ? harnessEngine(c.harness) : engine(c.src), m = table(P2).fails; let n = m.length, first = m[0];
+    const P2 = c.harness ? harnessEngine(c.harness) : engine(c.src), m = table(P2, true).fails; let n = m.length, first = m[0];
     if (!n) { const r = readAll(P2, few).fails; n = r.length; first = r[0]; }
     if (n) log(`planted caught ${k + 1}: ${name}: ${n} failure(s) (${String(first).slice(0, 170)})`); else { bad++; log(`planted MISSED ${k + 1}: ${name}: the check found nothing`); } }
   copies.forEach(d => fs.rmSync(d, { recursive: true, force: true }));
