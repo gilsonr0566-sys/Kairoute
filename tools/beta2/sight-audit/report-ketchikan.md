@@ -1,5 +1,5 @@
 ## Ketchikan, Alaska (Ketchikan, Alaska, guide from sources)
-- NOID Tongass Historical Museum: no Wikidata id and nothing of the name on the map nearby (from Wikivoyage (English))
+- NOT Saxman Totem Park: Wikidata says it is a historic district ()
 - NOID Tribal Fish Hatchery: no Wikidata id and nothing of the name on the map nearby (from Wikivoyage (English))
 - NOID Alaska Rainforest Sanctuary: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - FAME must-see "Creek Street" is not offered

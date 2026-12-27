@@ -7,10 +7,10 @@
  },
  "findings": [
   {
-   "k": "NOID",
-   "t": "Tongass Historical Museum: no Wikidata id and nothing of the name on the map nearby (from Wikivoyage (English))",
+   "k": "NOT",
+   "t": "Saxman Totem Park: Wikidata says it is a historic district ()",
    "x": {
-    "id": "src-tongass-historical-museum"
+    "id": "src-q18331580"
    }
   },
   {

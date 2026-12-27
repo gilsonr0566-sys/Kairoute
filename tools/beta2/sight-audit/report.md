@@ -168,7 +168,7 @@
 - INFO 8 sights, 0 day trips/towns; must-see: St. Nicholas Russian Orthodox Church, Alaska State Centennial Museum, Goldbelt Tram; top by fame: St. Nicholas Russian Orthodox Church 5, Alaska State Centennial Museum 3, Goldbelt Tram 3, Wickersham House 2, Juneau Arts & Humanities Council 0, Alaskan Brewing Company Brewery Tour 0, Sealaska Heritage Institute 0, Upside-Down Forest 0
 
 ## Ketchikan, Alaska (Ketchikan, Alaska, guide from sources)
-- NOID Tongass Historical Museum: no Wikidata id and nothing of the name on the map nearby (from Wikivoyage (English))
+- NOT Saxman Totem Park: Wikidata says it is a historic district ()
 - NOID Tribal Fish Hatchery: no Wikidata id and nothing of the name on the map nearby (from Wikivoyage (English))
 - NOID Alaska Rainforest Sanctuary: built-in sight with no Wikidata id and nothing of the name on the map nearby
 - FAME must-see "Creek Street" is not offered
