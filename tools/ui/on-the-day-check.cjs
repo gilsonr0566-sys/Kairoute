@@ -161,7 +161,7 @@ const settle = async p => { for (let w = 0; w < 80 && await p.evaluate(() => win
 async function fixedDays(p) {
   const days = await p.evaluate(() => window.__kairouteDays()); const out = [];
   for (const d of days) { if (!/^(port|embark|departure)$/.test(d.type || '')) continue;
-    const r = await p.evaluate(i => { const L = window.__kairouteLiveTest, a = L.alarm(i), pl = L.plan(i); return a && pl ? { leaveBy: a.leaveBy, nothing: a.leaveBy === a.backBy, stops: (pl.stops || []).map(s => s.t) } : null; }, d.i);
+    const r = await p.evaluate(i => { const L = window.__kairouteLiveTest, a = L.alarm(i), pl = L.plan(i); return a && pl ? { leaveBy: a.leaveBy, backBy: a.backBy, nothing: a.leaveBy === a.backBy, stops: (pl.stops || []).map(s => s.t) } : null; }, d.i);
     if (!r || !Number.isFinite(r.leaveBy) || !r.stops.length || r.nothing) continue;
     out.push(Object.assign({}, d, r)); }
   return out; }
@@ -242,6 +242,114 @@ async function panel(p, d, m) { const bad = []; let pressed = 0;
     await p.evaluate(() => { const u = document.querySelector('#liveNote [data-act="liveundo"]'); if (u) u.click(); const l = document.querySelector('.shipsheet [data-act="shiplater"]'); if (l) l.click(); }); await settle(p); }
   return { bad, pressed }; }
 
+// A re-plan's note and its Undo stay with that re-plan, on its own day (R-42; Dec 27, E177: both were kept once for the
+// whole app, so a re-plan on another day put its note on this one, reopening the app or pressing Undo turned "left out"
+// into "everything left still fits", and after a re-plan that could not be made Undo put back the plan it was pressed on).
+// On the example trip's first ship day, late in the day and still at its first stop, a re-plan from there leaves stops
+// out and says which; after a second re-plan, Undo brings back the first one with its own note; the same note after the
+// app is opened again, and after a re-plan previewed on another day. On a copy of the built app whose next plan can be
+// made to fail (the switch below, nothing else changed; the app has no way to make a plan fail on purpose): a re-plan
+// that cannot be made says so in view, above the earlier re-plan's note, which keeps its Undo, and that Undo puts the
+// day back as it was before the earlier re-plan.
+const FAIL_FROM = 'const after = buildPlan(d), made =', FAIL_TO = 'const after = window.__kairoutePlanFail ? { error: "No plan could be made." } : buildPlan(d), made =';
+async function replanKept(p, days, failing) { const bad = [], d = days[0]; let steps = 0;
+  const err = e => String(e.message).split('\n')[0].slice(0, 90);
+  const notes = () => p.evaluate(() => { const n = document.getElementById('liveNote'); return n ? [...n.querySelectorAll('.banner')].map(b => b.innerText.replace(/\s+/g, ' ').trim()) : []; });
+  const go = i => p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); window.scrollTo(0, 0); }, i).then(() => settle(p));
+  const undo = async () => { const u = p.locator('#liveNote [data-act="liveundo"]').first(); if (!(await u.count())) return 'there is no Undo'; const e = await u.tap({ timeout: 8000 }).then(() => '', err); await settle(p); return e; };
+  const press = async () => { // "Running late? Re-plan from now", from the countdown's panel on the Day plan
+    const sum = p.locator('#cdCard > summary').first(); if (!(await sum.count())) return 'there is no countdown to open';
+    let e = await sum.tap({ timeout: 8000 }).then(() => '', err); if (e) return 'the countdown cannot be opened: ' + e; await p.waitForTimeout(250);
+    e = await p.locator('#cdCard [data-act="livereplan"]').first().tap({ timeout: 8000 }).then(() => '', err); await settle(p); return e ? 'Running late? Re-plan from now cannot be pressed: ' + e : ''; };
+  const cut = (s, n = 110) => (s || 'no note').slice(0, n);
+  if (failing) {
+    const first = d.stops[0] + 10, late = d.leaveBy - 20, mid = Math.round((first + late) / 2);
+    if (!await at(p, d, mid > first && mid < d.leaveBy ? mid : first)) return { bad: ['re-plan kept: NOT TESTED: the day cannot be set as today'], steps };
+    let e = await press(); if (e) return { bad: ['re-plan kept: ' + e], steps };
+    const n1 = await notes(); if (n1.length !== 1 || !/^(Re-planned|You're running)/.test(n1[0])) return { bad: [`re-plan kept: NOT TESTED: the first re-plan left no note of its own (${cut(n1.join(' / '))})`], steps };
+    await p.evaluate(() => { window.__kairoutePlanFail = true; }); e = await press(); await p.evaluate(() => { window.__kairoutePlanFail = false; }); steps++;
+    if (e) return { bad: ['re-plan kept: ' + e], steps };
+    const r = await p.evaluate(() => { const n = document.getElementById('liveNote'); if (!n) return { texts: [] };
+      const b = n.getBoundingClientRect(), u = n.querySelector('[data-act="liveundo"]'), ub = u && u.getBoundingClientRect(), hit = document.elementFromPoint(b.left + Math.min(b.width / 2, 60), Math.max(0, b.top) + Math.min(b.height / 2, 20));
+      return { texts: [...n.querySelectorAll('.banner')].map(x => x.innerText.replace(/\s+/g, ' ').trim()), seen: b.bottom > 0 && b.top < innerHeight && !!hit && n.contains(hit), undo: !!(ub && ub.width && ub.height) }; });
+    if (!/^(Couldn't re-plan|You're running about .* but I couldn't re-plan)/.test(r.texts[0] || '')) bad.push(`re-plan kept: a re-plan that could not be made said nothing (${cut(r.texts.join(' / '))})`);
+    else if (!r.seen) bad.push('re-plan kept: the note of a re-plan that could not be made is out of sight or under something');
+    if (!r.texts.includes(n1[0])) bad.push(`re-plan kept: after a re-plan that could not be made, the earlier re-plan's note is gone (${cut(r.texts.join(' / '))})`);
+    else if (!r.undo) bad.push("re-plan kept: after a re-plan that could not be made, the earlier re-plan's Undo is gone");
+    else { e = await undo(); steps++; const n2 = await notes();
+      if (e) bad.push('re-plan kept: Undo cannot be pressed: ' + e);
+      else if (n2.length) bad.push(`re-plan kept: Undo after a re-plan that could not be made did not put the day back as before the earlier re-plan (still: ${cut(n2.join(' / '))})`); }
+    return { bad, steps }; }
+  // Late in the day and still at its first stop: a re-plan from there leaves stops out, and says which.
+  if (!await at(p, d, d.leaveBy - 20)) return { bad: ['re-plan kept: NOT TESTED: the day cannot be set as today'], steps };
+  const name = await p.evaluate(i => { const s = (window.__kairouteLiveTest.plan(i) || { stops: [] }).stops[0]; return s ? s.name : null; }, d.i);
+  await p.evaluate(([i, name]) => window.__kairouteLiveTest.replan(i, { at: { type: 'stop', place: { name } } }), [d.i, name]); await go(d.i);
+  const n1 = await notes(); if (n1.length !== 1 || !/Left out/.test(n1[0])) return { bad: [`re-plan kept: NOT TESTED: a re-plan late in the day from its first stop left nothing out (${cut(n1.join(' / '))})`], steps };
+  // A second re-plan, then Undo: the first one back with its own note, as it was.
+  let e = await press(); if (e) return { bad: ['re-plan kept: ' + e], steps };
+  const n2 = await notes(); if (n2[0] === n1[0]) return { bad: [`re-plan kept: NOT TESTED: the second re-plan's note reads as the first one's (${cut(n2[0])})`], steps };
+  e = await undo(); steps++; const n3 = await notes();
+  if (e) bad.push('re-plan kept: Undo cannot be pressed: ' + e);
+  else if (n3[0] !== n1[0]) bad.push(`re-plan kept: Undo did not bring back the re-plan before with its own note (it said "${cut(n1[0], 90)}", now "${cut(n3[0], 90)}")`);
+  // The app opened again, at the same moment: the same note.
+  await p.reload(); await p.waitForTimeout(2500); steps++;
+  if (!await at(p, d, d.leaveBy - 20)) bad.push('re-plan kept: NOT TESTED: the day cannot be set as today after the app is opened again');
+  else { const n4 = await notes(); if (n4[0] !== n1[0]) bad.push(`re-plan kept: after the app is opened again the re-plan's note changed (it said "${cut(n1[0], 90)}", now "${cut(n4[0], 90)}")`); }
+  // A re-plan previewed on another day ("Preview the day live", then the re-plan): this day's note as it was.
+  const oi = await p.evaluate(skip => { for (const x of window.__kairouteDays()) { if (x.i === skip) continue; const pl = window.__kairouteLiveTest.plan(x.i); if (pl && pl.stops && pl.stops.length) return x.i; } return -1; }, d.i);
+  if (oi < 0) bad.push('re-plan kept: NOT TESTED: no other day with stops to preview');
+  else { await go(oi); const pv = await p.evaluate(() => { const b = document.querySelector('[data-act="cdpreview"]'); if (!b) return false; b.click(); return true; }); await settle(p);
+    const made = pv && await p.evaluate(i => window.__kairouteLiveTest.replan(i, {}), oi); await settle(p); steps++;
+    if (!made) bad.push(`re-plan kept: NOT TESTED: no re-plan could be previewed on day ${oi + 1}`);
+    else { await go(d.i); const n5 = await notes(); if (n5[0] !== n1[0]) bad.push(`re-plan kept: after a re-plan on another day this day's note changed (it said "${cut(n1[0], 90)}", now "${cut(n5[0], 90)}")`); } }
+  return { bad, steps }; }
+// A re-plan on the day is made by the planner (R-03, R-42; Dec 27, E178): "Running late? Re-plan from now", and the
+// re-plan the app makes by itself when the traveler falls behind, set where and when the day starts again, but the
+// planner never read it: the day stayed at its morning times under "You're running about 45 min behind, so I re-planned
+// at 2:18 pm ... Everything left still fits", and a phone alert said so. On every ship, train and flight day of the
+// example trip, the traveler still at its first stop at the middle of the day, 20 minutes before the plan's own leave-by
+// and 5 minutes before its time to be back, a re-plan from there: it is made; the plan starts there and then (no stop before, the stop done
+// not planned again) and keeps the day's own time to be back; its note names every stop it left out, says "everything
+// left still fits" only when none was and the plan does not run over, and says when it runs past the time to be back;
+// and the re-planned day passes every reading of the moment (the app's own guard, the countdown, the day's rules, the
+// cover test). Then Undo puts the day back.
+async function replanReal(p, d, m) { const bad = [], go = () => p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); window.scrollTo(0, 0); }, d.i).then(() => settle(p));
+  if (!await at(p, d, m)) return { bad: ['re-plan: NOT TESTED: the day cannot be set as today'], made: 0 };
+  const before = await p.evaluate(i => window.__kairouteLiveTest.plan(i), d.i); if (!before || !before.stops.length) return { bad: ['re-plan: NOT TESTED: the day has no plan with stops'], made: 0 };
+  const first = before.stops[0], ok = await p.evaluate(([i, name]) => window.__kairouteLiveTest.replan(i, { at: { type: 'stop', place: { name } } }), [d.i, first.name]); await go();
+  const after = await p.evaluate(i => window.__kairouteLiveTest.plan(i), d.i);
+  const note = await p.evaluate(() => { const n = document.getElementById('liveNote'); return n ? [...n.querySelectorAll('.banner')].map(b => b.innerText.replace(/\s+/g, ' ').trim()) : []; });
+  if (!ok) return { bad: [`re-plan: from ${first.name} it could not be made (${(note[0] || 'no note').slice(0, 120)})`], made: 0 };
+  if (!after || !after.live) bad.push('re-plan: the day on screen is not the re-plan');
+  else {
+    const early = after.stops.filter(s => s.t < m - 0.5); if (early.length) bad.push(`re-plan: planned before ${clockOf(m)}, the time of the re-plan: ${early.slice(0, 3).map(s => s.name + ' at ' + clockOf(s.t)).join(', ')}`);
+    if (after.stops.some(s => String(s.id) === String(first.id))) bad.push(`re-plan: ${first.name}, done, is planned again`);
+    if (Math.round(after.endBy) !== Math.round(before.endBy)) bad.push(`re-plan: the time to be back moved from ${clockOf(before.endBy)} to ${clockOf(after.endBy)}`);
+    const kept = new Set(after.stops.map(s => String(s.id))), lost = before.stops.slice(1).filter(s => !s.bonus && !kept.has(String(s.id))).map(s => s.name), n = note.find(t => /^(Re-planned|You're running about .* so I re-planned)/.test(t)) || '';
+    if (!n) bad.push(`re-plan: no note says it was made (${note.join(' / ').slice(0, 120)})`);
+    else { const unsaid = lost.filter(x => !n.includes(x)); if (unsaid.length) bad.push(`re-plan: left out but not said: ${unsaid.slice(0, 3).join(', ')}`);
+      if (/Everything left still fits/.test(n) && (lost.length || after.over)) bad.push(`re-plan: says "Everything left still fits" though ${after.over ? 'the plan runs past the time to be back' : lost.length + ' stops were left out'}`);
+      if (after.over && !/past the time to be back/.test(n)) bad.push('re-plan: the plan runs past the time to be back and the note does not say so');
+      if (!lost.length && !after.over && !/Everything left still fits/.test(n)) bad.push(`re-plan: nothing was left out, and the note does not say everything still fits (${n.slice(0, 100)})`); }
+    // (a day re-planned too late to be back in time is warned of by the app's own guard, as it must be: read when it is not)
+    if (!after.over) (await look(p, d, m)).forEach(b => bad.push('re-plan: on the re-planned day: ' + b)); }
+  await p.evaluate(() => { const u = document.querySelector('#liveNote [data-act="liveundo"]'); if (u) u.click(); }); await settle(p);
+  const back = await p.evaluate(i => window.__kairouteLiveTest.plan(i), d.i); if (back && back.live) bad.push('re-plan: Undo left the day re-planned');
+  return { bad, made: 1 }; }
+async function runReplan(browser, url, size, o = {}) {
+  const vp = SIZES[size]; const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch, deviceScaleFactor: 1, serviceWorkers: 'block' });
+  const { p, errs } = await openTrip(ctx, url, 'sample'); const days = (await fixedDays(p)).filter(o.days || (() => true)), out = [];
+  for (const d of days) { const first = d.stops[0] + 10, late = d.leaveBy - 20, mid = Math.round((first + late) / 2); let made = 0; const bad = [];
+    for (const [k, m] of (o.moments || ['middle', 'late', 'past']).map(k => [k, k === 'middle' ? mid : k === 'late' ? late : Math.round(Number.isFinite(d.backBy) ? d.backBy - 5 : d.leaveBy + 10)]).filter(([k, m], j, a) => m < 1435 && m > d.stops[0] && a.findIndex(x => x[1] === m) === j)) {
+      const r = await replanReal(p, d, m); made += r.made; bad.push(...r.bad.map(b => `${clockOf(m)} (${k}): ${b}`)); }
+    out.push({ d, made, bad }); }
+  await ctx.close(); return { out, errs }; }
+async function runKept(browser, url, size, failing) {
+  const vp = SIZES[size]; const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch, deviceScaleFactor: 1, serviceWorkers: 'block' });
+  const { p, errs } = await openTrip(ctx, url, 'sample'); const days = await fixedDays(p);
+  const r = days.length ? await replanKept(p, days, failing) : { bad: ['re-plan kept: NOT TESTED: no ship, train or flight day with stops'], steps: 0 };
+  await ctx.close(); return { bad: r.bad.concat(errs.map(e => 'error in the app: ' + e)), steps: r.steps, day: days[0] }; }
+
 async function runTrip(browser, url, size, tripName, opt = {}) {
   const vp = SIZES[size]; const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const { p, errs } = await openTrip(ctx, url, tripName); const days = (await fixedDays(p)).filter(d => !opt.days || opt.days(d)); const found = [];
@@ -278,6 +386,20 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
     for (const t of TRIPS) { const r = await runTrip(browser, srv.base + path.basename(FILE), size, t); daysRead += r.days; } }
   // The other screens at the sizes the day itself is not read at (6): the example trip's first ship day.
   for (const size of SCREEN_SIZES) if (SIZES[size] && !PICK.includes(size) && TRIPS.includes('sample')) await runTrip(browser, srv.base + path.basename(FILE), size, 'sample', { screensOnly: true, days: d => /port/.test(d.type) });
+  // A re-plan's note and its Undo kept with it (E177): on the built app, then on a copy whose next plan can be made to fail.
+  if (TRIPS.includes('sample')) { const size = PICK.includes('phone') ? 'phone' : PICK[0], tag = k => `${size} sample${k.day ? ` day ${k.day.i + 1} ${k.day.dest} (${k.day.type})` : ''}`;
+    const a = await runKept(browser, srv.base + path.basename(FILE), size, false);
+    check(`${tag(a)}: a re-plan's note and its Undo stay with it: Undo brings back the re-plan before with its own note, the same note after the app is opened again and after a re-plan previewed on another day (${a.steps} steps)`, !a.bad.length && a.steps > 0, a.bad.join(' || ') || 'NOT TESTED: nothing was done');
+    const html0 = fs.readFileSync(FILE, 'utf8'), n = html0.split(FAIL_FROM).length - 1, what = 'a re-plan that cannot be made says so in view, above the earlier re-plan\'s note, which keeps an Undo that puts the day back as before it (a copy whose next plan can be made to fail)';
+    if (n !== 1) check(`${size} sample: ${what}`, false, `NOT TESTED: the switch's needle is found ${n} times in the built app, not once`);
+    else { const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'on-the-day-fail-')); fs.writeFileSync(path.join(dir2, 'index.html'), html0.replace(FAIL_FROM, () => FAIL_TO)); const s3 = await serve(dir2, 'index.html');
+      const b = await runKept(browser, s3.base + 'index.html', size, true); s3.close(); fs.rmSync(dir2, { recursive: true, force: true });
+      check(`${tag(b)}: ${what} (${b.steps} steps)`, !b.bad.length && b.steps > 0, b.bad.join(' || ') || 'NOT TESTED: nothing was done'); } }
+  // A re-plan on the day made by the planner (E178), on every ship, train and flight day of the example trip.
+  if (TRIPS.includes('sample')) { const size = PICK.includes('phone') ? 'phone' : PICK[0], rr = await runReplan(browser, srv.base + path.basename(FILE), size);
+    for (const x of rr.out) check(`${size} sample day ${x.d.i + 1} ${x.d.dest} (${x.d.type}): a re-plan from its first stop, mid-day, 20 min before its leave-by and 5 min before its time to be back, is made by the planner: it starts there and then, keeps the time to be back, its note says what it left out and whether it runs over, the day passes its readings, Undo puts it back (${x.made} re-plans)`, !x.bad.length && x.made > 0, x.made ? x.bad.join(' || ') : 'NOT TESTED: ' + (x.bad[0] || 'no re-plan was made'));
+    if (!rr.out.length) check(`${size} sample: a re-plan on the day is made by the planner`, false, 'NOT TESTED: no ship, train or flight day with stops');
+    check(`${size} sample (re-plans): no errors in the app`, !rr.errs.length, rr.errs.slice(0, 2).join(' | ')); }
   // Its own reading, kept honest the other way (Dec 27, gate run 52131288932): on the tablet, a Day plan button scrolled
   // to sit just below its own pane's edge, inside the frame around the panes, is under nothing and is never read as
   // covered (a layer laid over the plan still is: the planted ship's clock question below). Both ways, every run: the
@@ -325,14 +447,29 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
       ['the side rail of a tablet held sideways under the countdown bar (E174)', 'left: 0; top: var(--topbar, 0px); bottom: 0; width: calc(84px', 'left: 0; top: 0; bottom: 0; width: calc(84px', /^screens: \w+: .*under the countdown bar/, null, { screens: true, size: 'tablet' }],
       ['"Check the ship\'s clock" in the countdown\'s panel showing its question only on a Day plan, where it was (E175)', 'if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipShow(); return true; }', 'if (act === "shipcheck") { shipChk = { step: "ask", of: now }; shipMount(); return true; }', /^panel: \w+: Check the ship's clock: (nothing to see|out of sight)/, null, { panel: true }],
       ['"Running late? Re-plan from now" leaving its note wherever the Day plan has it (E175)', 'if (act === "livereplan") { replanNow(d); liveShow(); return true; }', 'if (act === "livereplan") { replanNow(d); return true; }', /^panel: \w+: Running late\? Re-plan from now: (nothing to see|out of sight)/, null, { panel: true }],
-      ['a re-plan that cannot be made saying nothing (E175)', 'const after = buildPlan(d); if (!after || after.error) { d.live = liveUndo; liveMsg = {', 'const after = { error: "planted" }; if (!after || after.error) { d.live = liveUndo; return false; liveMsg = {', /^panel: \w+: Running late\? Re-plan from now: nothing to see/, null, { panel: true }],
+      ['a re-plan that cannot be made saying nothing (E175)', 'if (!made) { d.live = was; liveFail = {', 'if (true) { d.live = was; return false; liveFail = {', /^panel: \w+: Running late\? Re-plan from now: nothing to see/, null, { panel: true }],
+      ['a re-plan that cannot be made hiding the earlier re-plan\'s note and its Undo (E177)', 'return fail || note ? `<div id="liveNote">${fail}${note}</div>` : "";', 'return fail || note ? `<div id="liveNote">${fail || note}</div>` : "";', /^re-plan kept: after a re-plan that could not be made, the earlier re-plan's (note|Undo) is gone/, null, { kept: 'fail' }],
+      ['Undo after a re-plan that could not be made putting back the plan it was pressed on (E177)', ' d.live = was; liveFail = { day: d.id, live: was,', ' d.live = was; if (was) was.undo = liveUndoOf(was, 5); liveFail = { day: d.id, live: was,', /^re-plan kept: Undo after a re-plan that could not be made did not put the day back/, null, { kept: 'fail' }],
+      ['a re-plan\'s note kept once for the whole app, not with its own re-plan (E177)', [['let liveFail = null, liveLastAuto = {}, liveHold = 0;', 'let liveFail = null, liveLastAuto = {}, liveHold = 0, liveAnyMsg = null;'], ['d.live.msg = {', 'liveAnyMsg = d.live.msg = {'], ['const L = d.live, m = L.msg,', 'const L = d.live, m = liveAnyMsg,']], null, /^re-plan kept: (Undo did not bring back|after the app is opened again|after a re-plan on another day)/, null, { kept: 'real' }],
+      ['the new planner not reading a re-plan on the day, so it is never made (E178)', 'if (liveOn(d)) ep = livePlan(d, i, ep);', 'if (false) ep = livePlan(d, i, ep);', /^re-plan: from .* it could not be made/, null, { replan: ['late'] }],
+      ['a re-plan the planner never made said as made, the day left at its morning times (E178, as it was live)', [['if (liveOn(d)) ep = livePlan(d, i, ep);', 'if (false) ep = livePlan(d, i, ep);'], ['made = !!after && !after.error && Math.round(after.start) === Math.round(now);', 'made = !!after && !after.error;']], null, /^re-plan: (planned before|.*done, is planned again|the day on screen is not)/, null, { replan: ['late'] }],
+      ['the stop the traveler is at, done, planned again after the re-plan (E178)', '!x.bonus && !done.has(String(x.id))).map(x => String(x.id))', '!x.bonus).map(x => String(x.id))', /^re-plan: .*done, is planned again/, null, { replan: ['middle'] }],
+      ['a re-plan running past the time to be back saying nothing of it (E178)', '+ (m.over ? ` Even so, this plan runs ${dur(m.over)} past the time to be back: follow the countdown.` : m.lost.length ? "" : " Everything left still fits.")', '+ (m.lost.length ? "" : " Everything left still fits.")', /^re-plan: (the plan runs past the time to be back and the note does not say so|says "Everything left still fits" though)/, d => /embark|departure/.test(d.type), { replan: ['past'] }],
+      ['a leaving day re-planned too late started earlier than the re-plan, to fit (E178)', 'if ((d.type === "embark" || d.type === "departure") && !w.live) {', 'if (d.type === "embark" || d.type === "departure") {', /^re-plan: (from .* it could not be made|planned before)/, d => /embark|departure/.test(d.type), { replan: ['past'] }],
+      ['Undo going straight back to the day\'s own plan, past the re-plan before (E177)', 'undo: wasOn ? liveUndoOf(was, 5) : null };', 'undo: null };', /^re-plan kept: Undo did not bring back the re-plan before/, null, { kept: 'real' }],
       ['an open menu put back at its top whenever it is scrolled, so the countdown\'s last button stays below a tablet\'s edge (E176)', 'document.addEventListener("scroll", e => { const t = e.target; if (t && t.closest && t.closest(".menupanel")) return; replaceMenus(); }, true);', 'document.addEventListener("scroll", replaceMenus, true);', /^panel: \w+: Check the ship's clock: cannot be pressed/, null, { panel: true, size: 'tablet' }],
       ['the free time row\'s leave time taken from wherever the countdown counts from on the day', 'const st = alarmState(d, plan, { before: true }); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', 'const st = alarmState(d, plan); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', /^guard:.*free time/]];
-    for (const [what, from, to, want, days, o = {}] of PLANTS) {
-      const n = html.split(from).length - 1;
-      if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle is found ${n} times in the built app, not once`); continue; }
-      fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html');
-      const r = await runTrip(browser, s2.base + 'index.html', o.size || 'phone', 'sample', { proof: true, moments: o.panel ? [] : ['middle'], days: days || (d => /port/.test(d.type)), ship: !o.panel && want.source.includes("ship's clock"), screens: o.panel ? false : !!o.screens, screensOnly: !!o.screens, panel: !!o.panel }); s2.close();
+    // PLANTS=<words> runs only the planted bugs whose description has them (to work on one); the run then says it is partial.
+    const only = process.env.PLANTS ? new RegExp(process.env.PLANTS, 'i') : null; if (only) check(`proofs: only the planted bugs matching "${process.env.PLANTS}" were run (${PLANTS.filter(x => only.test(x[0])).length} of ${PLANTS.length})`, false, 'NOT TESTED: a partial run');
+    for (const [what, from, to, want, days, o = {}] of PLANTS) { if (only && !only.test(what)) continue;
+      // One change, or several made together; a bug that needs a re-plan that cannot be made is planted on the copy whose next plan can be made to fail.
+      const pairs = (Array.isArray(from) ? from : [[from, to]]).concat(o.kept === 'fail' ? [[FAIL_FROM, FAIL_TO]] : []); let h = html, miss = '';
+      for (const [f, t] of pairs) { const n = h.split(f).length - 1; if (n !== 1) { miss = `its needle "${f.slice(0, 50)}" is found ${n} times in the built app, not once`; break; } h = h.replace(f, () => t); }
+      if (miss) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: ${miss}`); continue; }
+      fs.writeFileSync(path.join(tmp, 'index.html'), h); const s2 = await serve(tmp, 'index.html');
+      const r = o.replan ? await runReplan(browser, s2.base + 'index.html', 'phone', { moments: o.replan, days: days || (d => /port/.test(d.type)) }).then(k => ({ days: k.out.length, found: [].concat(...k.out.map(x => x.bad.map(b => ({ tag: `phone sample day ${x.d.i + 1}`, b: b.replace(/^\d{1,2}:\d\d [ap]m \(\w+\): /, '') })))) }))
+        : o.kept ? await runKept(browser, s2.base + 'index.html', 'phone', o.kept === 'fail').then(k => ({ days: k.day ? 1 : 0, found: k.bad.map(b => ({ tag: 'phone sample', b })) }))
+        : await runTrip(browser, s2.base + 'index.html', o.size || 'phone', 'sample', { proof: true, moments: o.panel ? [] : ['middle'], days: days || (d => /port/.test(d.type)), ship: !o.panel && want.source.includes("ship's clock"), screens: o.panel ? false : !!o.screens, screensOnly: !!o.screens, panel: !!o.panel }); s2.close();
       const hit = r.found.filter(x => want.test(x.b));
       check(`proof: the planted bug "${what}" is caught`, hit.length > 0, r.days ? `the check did not see it (${r.found.length ? r.found[0].b.slice(0, 120) : 'nothing found'}): it is blind` : 'NOT TESTED: no port day read');
       if (hit.length && process.env.VERBOSE) console.log(`   caught on ${hit[0].tag}: ${hit[0].b.slice(0, 160)}`); }

@@ -213,11 +213,19 @@
           w.head = [w.head[0]]; w.tail = [w.tail[w.tail.length - 1]]; delete w.lift; w.notes.push("liftNoTime"); }
       }
     } else return E.fail("Unknown day type: " + d.type);
+    // Running late on the day (the app's re-plan, d.live): the rest of the day from where the traveler is, at the time of
+    // the re-plan, after the visit they are finishing. The day's end, its fixed steps and its time to leave by stay as they
+    // were. A day too late for them by now is never started earlier to fit (below): it runs over, and says so.
+    if (d.live && E.fin(d.live.at) && E.fin(d.live.lat) && E.fin(d.live.lng)) {
+      const here = { id: "live-here", name: d.live.name || "Where you are", lat: d.live.lat, lng: d.live.lng, minutes: 0 };
+      w.start = d.live.at; w.head = d.live.finish > 0 ? [here, fixed(here, "Finish your visit to " + (d.live.name || "this stop"), d.live.finish)] : [here];
+      w.sightFrom = w.start + chain(w.head, tr); w.live = true; delete w.nightArrive;
+    }
     if (!E.fin(w.start) || !E.fin(w.endBy)) return E.fail("Add the times for this day.");
     w.sightTo = w.endBy - chain(w.tail, tr); // when sightseeing must stop, before the fixed steps at the end
     // A ship, train or plane the day's own steps can't reach from the planned start (bags, the ride): the day starts
     // that much earlier, and says so. Never a plan that leaves after its own leave-by time.
-    if (d.type === "embark" || d.type === "departure") {
+    if ((d.type === "embark" || d.type === "departure") && !w.live) {
       const bare = E.walkDay([], w, tr.estimate, null).end;
       // Off a ship, plane or train the same day, the day can't start before it arrives: when the next one leaves too soon
       // to reach it, the day says so and plans nothing (weekly ladder, Nov 22: a 10:00 am flight after a 7:00 am ship

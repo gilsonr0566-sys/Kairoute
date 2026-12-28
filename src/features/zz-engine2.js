@@ -115,6 +115,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   // still decide which picks move where, but are not planned): planning every other day of the place again for each card made the list keep
   // a phone busy for half a minute after a tick (Nov 20 sweep, Madrid). Only for the list's marks; a tick plans in full.
   let alone = null, shownMemo = null; // shownMemo: the plans last made for the trip as it is (never for a trial)
+  let aloneOver = null; // what a day planned alone is planned with instead of its own facts (a re-plan on the day: livePlan)
   window.__kairouteAlone = (d, fn) => { const was = alone; alone = d; try { return fn(); } finally { alone = was; } };
   // What the planner knows of a sight's opening on a day of the trip as shown: the mapped and checked hours it plans
   // with, which the guide's own words may not have. The sights list asks, so a card never says "Needs 47 min" of a
@@ -136,13 +137,13 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const eatsOf = j => (((shownMemo.plans[j] || {}).items) || []).filter(x => (x.t === "meal" || x.t === "evening" || (x.t === "stop" && x.eatPlace)) && x.name && !x.packed && !x.onBoard).map(x => x.name);
     const own = shownMemo && shownMemo.plans ? new Set(eatsOf(ai)) : null;
     const held = own ? trip.days.map((o, j) => j >= ai ? [] : eatsOf(j).filter(n => !own.has(n))) : null;
-    const k = keyNow() + "|alone:" + ai + (held ? "|" + strHash(JSON.stringify(held)) : ""), m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }
+    const k = keyNow() + "|alone:" + ai + (held ? "|" + strHash(JSON.stringify(held)) : "") + (aloneOver ? "|over:" + strHash(JSON.stringify(aloneOver)) : ""), m = recentAlone.get(k); if (m) { recentAlone.delete(k); recentAlone.set(k, m); return m; }
     let bucket = engineBucket(false); packTrip(bucket);
     // Only the guides of the day's own place (and places sharing a sight with it) are needed: the trip's other places
     // aren't planned, so they aren't copied either.
     bucket.cities = E.citiesFor(bucket, ai);
     if (window.PLACES2) { bucket = E.applyPlaces(bucket, placesWithIsles(bucket)); guideFromPlaces(bucket); }
-    bucket.days = bucket.days.map((x, i) => i === ai ? Object.assign({}, x, { alone: true }) : held && held[i] && held[i].length ? Object.assign({}, x, { heldEats: held[i] }) : x);
+    bucket.days = bucket.days.map((x, i) => i === ai ? Object.assign({}, x, { alone: true }, aloneOver || {}) : held && held[i] && held[i].length ? Object.assign({}, x, { heldEats: held[i] }) : x);
     bucket.answers = (a, b) => answerOf(a, b); bucket.answers.text = answerText;
     bucket.routes = (a, b) => typeof routeTimeOf === "function" ? routeTimeOf(a, b) : null;
     if (typeof routeKnown === "function") bucket.routes.known = routeKnown;
@@ -272,6 +273,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   }
   function toApp(d, city, ep) {
     const w = dayWindow(d, city); if (w.error) return w;
+    if (ep && ep.live) liveWindow(d, w); // a re-plan on the day: its start, from where the traveler is (livePlan)
     if (!ep) return { error: "The new engine has no plan for this day." };
     if (ep.error) return Object.assign({ error: ep.error }, ep.askNight ? { askNight: true } : {}, ep.askArrive ? { askArrive: true } : {}, ep.askLeaveTime ? { askLeaveTime: true } : {});
     const sites = (city.sites || []).concat(city.farther || []), byId = new Map(sites.map(s => [String(s.id), s]));
@@ -374,6 +376,23 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
       lockBroken: (typeof lockWhyNow === "function" && lockWhyNow(d, city)) || false, routeX: null, start: ep.start, endBy: ep.endBy, end: ep.end, walkKm, over: !!ep.over,
       engine2: { leaveAt: ep.leaveAt || null, explain: ep.explain || [], explainKind: (ep.explain || []).map(E.explainKind), movedOut: ep.movedOut || [], waysToFit: ep.waysToFit || null, leftOut: ep.leftOut || [], safe: !!ep.safe } };
   }
+  // Running late on the day (live.js: "Running late? Re-plan from now", or by itself when the traveler falls behind): the
+  // rest of the day planned again from where the traveler is, at the time of the re-plan, with the stops the day's plan
+  // has that are not done yet, the meals already eaten left out, and the day's end, its ride back and its time to leave
+  // by as they were. Planned alone, so no other day of the trip changes. A day that can't
+  // be planned that way says so: never the plan as it was in its place (Dec 27, E178: this planner never read the re-plan,
+  // so the day stayed as it was, at its morning times, under "Re-planned at 2:18 pm ... Everything left still fits").
+  function livePlan(d, i, ep) {
+    if (!ep || ep.error || !Array.isArray(ep.items)) return ep;
+    const L = d.live, done = new Set((L.done || []).map(String)), ate = new Set(L.ate || []);
+    const rest = [...new Set(ep.items.filter(x => x.t === "stop" && x.id != null && !x.bonus && !done.has(String(x.id))).map(x => String(x.id)))];
+    const prefs = Object.assign({}, mealPrefsFor(d) || {}); for (const m of ate) prefs[m] = Object.assign({}, prefs[m] || {}, { skip: true });
+    const over = { live: { at: Math.round(L.at), lat: L.lat, lng: L.lng, name: L.name || "", finish: Math.max(0, Math.round(L.finish || 0)) }, only: rest, locked: null, mealPrefs: prefs };
+    const was = aloneOver, wasAlone = alone; aloneOver = over; alone = d; let lp;
+    try { lp = (tripPlans().plans || [])[i]; } finally { aloneOver = was; alone = wasAlone; }
+    if (!lp || lp.error) return { error: (lp && lp.error) || "The rest of the day couldn't be planned from here." };
+    return Object.assign({}, lp, { live: true });
+  }
   // The engine chooses each untouched day's stops, so the old planner's late hand-out of a day trip stays off.
   if (typeof leadLate === "function") leadLate = function () {};
   const oldDay = buildPlanForDay;
@@ -384,6 +403,6 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const i = trip.days.indexOf(d); if (i < 0) return oldDay(d); // a day outside the trip (a preview): the old planner
     // A day the new planner can't plan says so plainly and shows nothing else (Nov 20 review: it quietly showed the old
     // planner's day, with its looser safety rules, and nobody could tell which planner made it).
-    try { if (window.__kairouteFailDay === i) throw new Error("phone check: a forced error"); const ep = tripPlans().plans[i]; askRides(ep); return toApp(d, city, ep); } catch (e) { console.warn("Beta 2 day", e); window.__kairouteDayErrors = (window.__kairouteDayErrors || 0) + 1; return { error: "This day couldn't be planned. Nothing is shown rather than a plan we can't stand behind: change a pick or reload, and tell us if it stays." }; }
+    try { if (window.__kairouteFailDay === i) throw new Error("phone check: a forced error"); let ep = tripPlans().plans[i]; if (liveOn(d)) ep = livePlan(d, i, ep); askRides(ep); return toApp(d, city, ep); } catch (e) { console.warn("Beta 2 day", e); window.__kairouteDayErrors = (window.__kairouteDayErrors || 0) + 1; return { error: "This day couldn't be planned. Nothing is shown rather than a plan we can't stand behind: change a pick or reload, and tell us if it stays." }; }
   };
 })();
