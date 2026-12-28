@@ -355,7 +355,7 @@ jobs:
     # here (Dec 27, run 52131288932) took 12 min with the setup.
     name: "5c The day itself: every ship, train and flight day with the phone's clock set inside it, phone and tablet (23 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45  # Dec 28 (E177, E178): the re-plan checks and their 9 planted bugs; the whole check took 30.6 min in a 4-core container against 24.9 min there before them, which took 23.2 min on run 52181111956 (the part 24.3), so about 30 min here, and a runner 1.35 times slower needs 41
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

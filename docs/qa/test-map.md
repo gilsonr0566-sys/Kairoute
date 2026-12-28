@@ -33,7 +33,7 @@ a person checks it. **NOT TESTED** = nothing checks it yet.
 | PLAN-013 duplicates | odd trips `twice`, screen rule "sight once" | Gate |
 | PLAN-015 same input, same plan | screen gate B/C (time zone, offline give the same plan) | Gate |
 | PLAN-016/017/018 time zone, overnight, clock change | screen gate B; odd trips (after-midnight calls, clock-change dates) | Gate, partly |
-| PLAN-020 replan after a delay | live countdown re-plans from where the traveler is | **NOT TESTED** in the gate |
+| PLAN-020 replan after a delay | live countdown re-plans from where the traveler is; on-the-day check (gate part 5c, Dec 28, E178): the example trip's 11 ship, train and flight days re-planned from the first stop mid-day, 20 min before the leave-by and 5 min before the time to be back: the planner makes it, it keeps the time to be back, names what it left out, passes the day's readings (the guard included), Undo puts it back; 5 planted bugs | Gate, partly; odd trips, a delay at every stop and the independent check on the result: **NOT TESTED** (T12) |
 | SAFE-001..003 deadline and buffer | independent check; planted defects | Gate |
 | SAFE-004/005/006 missing or unverified return | screen rules (checked ride back, "not confirmed") | Gate |
 | SAFE-011/012 guard bypass, plan changed after the guard | screen guard on every render; flow-check after taps | Gate |
