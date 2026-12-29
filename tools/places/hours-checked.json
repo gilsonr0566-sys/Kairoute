@@ -86,6 +86,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "ruins",
+  "wikidata": "Q1123019",
   "holidays_known": true
  },
  {
@@ -249,6 +250,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q636972",
   "holidays_known": true
  },
  {
@@ -539,6 +541,7 @@
   "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q1526140",
   "holidays_known": false
  },
  {
@@ -550,12 +553,12 @@
   ],
   "lat": 40.8494,
   "lng": 14.2547,
-  "opening_hours": "We-Mo 09:00-19:00; Tu off",
-  "last_entry": "18:30 (30 min before closing)",
-  "notes": "unknown (typically closed or reduced on 25 Dec and 1 Jan - unconfirmed) Closed TUESDAYS (in summer some Tuesdays are opened extraordinarily, e.g. every Tuesday in Aug 2026). Timed online booking strongly recommended - sells out. Official site not fetchable; hours from napolike.it.",
-  "source_url": "https://www.napolike.it/cappella-sansevero-cristo-velato-guida",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "opening_hours": "We-Mo 09:00-19:00; Tu off; Dec 24-27,Dec 31,Jan 01,Jan 02 unknown; 2026 Dec 24,2026 Dec 31 09:00-14:00; 2026 Dec 25 off",
+  "last_entry": "30 min before closing",
+  "notes": "Official site (museosansevero.it, Opening hours and fees, read Dec 26 2026): daily 9 am-7 pm, closed on Tuesdays; last entry 30 minutes before closing. This season's special days: 24 and 31 December 9 am-2 pm, 25 December closed, and longer or shorter hours on other days around the holidays (26-27 December, 1-2 January 2027); those days in other years are not confirmed. The museum announces extraordinary closures and openings on its site.",
+  "source_url": "https://www.museosansevero.it/en/plan-your-visit/opening-hours-fees",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "museum",
   "holidays_known": false
  },
@@ -678,6 +681,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q182955",
   "holidays_known": true
  },
  {
@@ -696,6 +700,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q12512",
   "holidays_known": true
  },
  {
@@ -707,12 +712,12 @@
   ],
   "lat": 41.8902,
   "lng": 12.4922,
-  "opening_hours": "Mar 29-Aug 31: Mo-Su 08:30-19:15; Sep 01-Sep 30: Mo-Su 08:30-19:00; Oct 01-Oct 24: Mo-Su 08:30-18:30; Oct 25-Feb 15: Mo-Su 08:30-16:30; Feb 16-Mar 15: Mo-Su 08:30-17:00; Mar 16-Mar 28: Mo-Su 08:30-17:30; Jan 01,Dec 25 off",
-  "last_entry": "1 hour before closing (18:15 in July)",
-  "notes": "Closed 1 Jan and 25 Dec only. Changes over to summer on the LAST SUNDAY OF MARCH and to winter on the LAST SUNDAY OF OCTOBER (dates above approximate those). Timed, nominative tickets; Colosseum entry only in booked slot. Free first Sunday of month. Conflict: rome.info lists a 2026 schedule where the Colosseum itself closes earlier (Oct 1-24 17:30, from 25 Oct 15:30) than the Forum - treat Colosseum winter last entry as 14:30 to be safe. Official colosseo.it not fetchable.",
-  "source_url": "https://www.archeoroma.org/sites/colosseum/opening-hours",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "opening_hours": "Jan 02-Feb 15 08:30-16:30; Feb 16-Mar 15 08:30-17:00; Mar 16-Mar 31 08:30-17:30; Mar Su[-1]-Aug 31 08:30-19:15; Sep 08:30-19:00; Oct 08:30-18:30; Oct Su[-1]-Dec 31 08:30-16:30; Jan 01,Dec 25 off",
+  "last_entry": "1 hour before closing",
+  "notes": "Official site (colosseo.it, Opening times, read Dec 26 2026), one timetable for the archaeological park: 2 Jan-15 Feb 8:30 am-4:30 pm (last entry 3:30 pm); 16 Feb-15 Mar to 5 pm (4 pm); 16 Mar to the last Saturday of March to 5:30 pm (4:30 pm); the last Sunday of March to 31 Aug to 7:15 pm (6:15 pm); 1-30 Sep to 7 pm (6 pm); 1 Oct to the last Saturday of October to 6:30 pm (5:30 pm); the last Sunday of October to 31 Dec to 4:30 pm (3:30 pm). Closed 1 Jan and 25 Dec. The ticket office closes one hour earlier. The page gives one timetable for the whole park and no other hours for the Colosseum itself.",
+  "source_url": "https://colosseo.it/en/opening-times/",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "ruins",
   "holidays_known": true
  },
@@ -732,6 +737,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q99309",
   "holidays_known": false
  },
  {
@@ -787,6 +793,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "other",
+  "wikidata": "Q212867",
   "holidays_known": true
  },
  {
@@ -872,13 +879,14 @@
   ],
   "lat": null,
   "lng": null,
-  "opening_hours": "Mo-Fr 09:30-18:30; Sa 09:30-17:15; Su 14:00-17:00; PH 14:00-17:00; Dec 25 off",
-  "last_entry": "unknown (approx 30 min before closing)",
-  "notes": "Sundays and religious holidays only 14:00-17:00 for visits; 25 Dec no visits; Saturdays and eves of holy days close 17:15. Mornings on Sundays/holy days reserved for worship (Masses) - no tourist visits before 14:00. Free worship-only entry at other times; dress code. Paid 'cultural visit' (EUR 14) includes rooftop/choir. Hours from the City of Barcelona agenda (secondary; cathedral site catedralbcn.org not fetched).",
-  "source_url": "https://agenda500.barcelona.cat/en/detall/santa-esglesia-catedral-basilica-de-barcelona_92086000934.html",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "opening_hours": "Mo-Fr 09:30-18:30; Sa 09:30-17:15; Su 14:00-17:00; PH unknown; Jan 05,Aug 14,Oct 31,Dec 07,Dec 24 unknown; Dec 25 off",
+  "last_entry": "45 min before closing (17:45 on weekdays, 16:30 on Saturdays; on Sundays and religious holidays access closes at 16:30, 30 min before closing)",
+  "notes": "Official site (catedralbcn.org, Visiting hours, read Dec 26 2026), tourist (cultural) visits: weekdays 9:30 am-6:30 pm (access closes 5:45 pm); Saturdays and the eves of religious holidays 9:30 am-5:15 pm (access closes 4:30 pm); Sundays and religious holidays 2 pm-5 pm (access closes 4:30 pm). The page does not say which holidays count, so public holidays and the eves of the main feasts are not confirmed here. On Sundays the app keeps the last entry 45 minutes before closing, 15 minutes earlier than the page. 25 December: no tourist visits per the city's agenda (agenda500.barcelona.cat); the cathedral's page does not mention it.",
+  "source_url": "https://catedralbcn.org/en/tourist-visit/visiting-hours/ ; https://agenda500.barcelona.cat/en/detall/santa-esglesia-catedral-basilica-de-barcelona_92086000934.html",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "church",
+  "wikidata": "Q17155",
   "holidays_known": true
  },
  {
@@ -909,11 +917,11 @@
   "lat": 40.4138,
   "lng": -3.6921,
   "opening_hours": "Mo-Sa 10:00-20:00; Su,PH 10:00-19:00; Jan 06,Dec 24,Dec 31 10:00-14:00; Jan 01,May 01,Dec 25 off",
-  "last_entry": "unknown (galleries cleared ~10 min before close); ticket office from 09:45",
-  "notes": "Closed 1 Jan, 1 May, 25 Dec. Reduced 10:00-14:00 on 6 Jan, 24 Dec, 31 Dec. Free entry Mon-Sat 18:00-20:00 and Sun/holidays 17:00-19:00 (very long queues). Source is esmadrid.com (Madrid city tourism; prado site not fetchable).",
-  "source_url": "https://www.esmadrid.com/node/69327",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "last_entry": "30 min before closing",
+  "notes": "Official site (museodelprado.es, Opening times and prices, read Dec 26 2026): Monday to Saturday 10 am-8 pm; Sundays and public holidays 10 am-7 pm; closed 1 Jan, 1 May and 25 Dec; 10 am-2 pm on 6 Jan, 24 Dec and 31 Dec. Entry up to 30 minutes before closing; visitors are asked to leave the galleries 10 minutes before closing. Free entry in the last two hours before closing (tickets at the ticket office, subject to capacity).",
+  "source_url": "https://www.museodelprado.es/en/visit/opening-times-and-prices",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "museum",
   "holidays_known": true
  },
@@ -1038,16 +1046,17 @@
    "Franciscan Monastery",
    "Franciscan Monastery, Dubrovnik"
   ],
-  "lat": null,
-  "lng": null,
-  "opening_hours": "Apr-Oct: Mo-Su 09:00-18:00; Nov-Mar: Mo-Su 09:00-14:00",
+  "lat": 42.6418,
+  "lng": 18.1078,
+  "opening_hours": "Mo-Sa 09:00-14:00; Mar Su[-1]-Oct Su[-1] Mo-Sa 09:00-18:00; Su unknown; Jan 01,Dec 25 off",
   "last_entry": "unknown",
-  "notes": "Working Franciscan friary; church closed to sightseers during services. Winter closing conflicts between sources (Time Out 14:00 from late Oct to late Mar; croatiatraveller 17:00) - safest 14:00. No official page found.",
-  "source_url": "https://www.timeout.com/croatia/museums/franciscan-monastery-old-pharmacy-museum",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "notes": "Official site (malabraca.com, museum hours and tickets page, read Dec 26 2026): open from 9 am to 6 pm in summer time and from 9 am to 2 pm in winter time, and \"open every day of the year except Sundays, 1 January and 25 December\" (the same site's museum box says open every day, so Sundays are not confirmed). Summer time read as the clocks' summer time, from the last Sunday of March to the last Sunday of October: Time Out's listing gives the winter hours from 27 October to 29 March, that year's clock changes. No last entry is given. A working Franciscan friary: the church is closed to sightseers during services. Until Dec 26 2026 this list had 9 am-6 pm April to October and 9 am-2 pm November to March on every day, from Time Out (no official page found then).",
+  "source_url": "https://malabraca.com/radno-vrijeme-muzeja/ ; https://www.timeout.com/croatia/museums/franciscan-monastery-old-pharmacy-museum",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "museum",
-  "holidays_known": false
+  "wikidata": "Q3509032",
+  "holidays_known": true
  },
  {
   "place": "Dubrovnik",
@@ -1332,6 +1341,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "palace",
+  "wikidata": "Q46242",
   "holidays_known": false
  },
  {
@@ -1345,10 +1355,10 @@
   "lng": -9.20665,
   "opening_hours": "Tu-Su 09:30-17:30; Mo off; Jan 01,easter,May 01,Jun 13,Dec 25 off",
   "last_entry": "17:00",
-  "notes": "Closed Mondays and 1 Jan, Easter Sunday (2027: Mar 28), 1 May, 13 Jun (Lisbon municipal holiday, St Anthony), 25 Dec. Church of Santa Maria de Belém (free, separate entrance) is an active parish church: tourist visits not allowed during Mass (notably Sunday mornings); church hours unknown. Operated by Museus e Monumentos de Portugal (MMP); its site museusemonumentos.pt could not be read (no per-site hours exposed). Summer (May–Sep) extension to 18:00 has existed in past years – unconfirmed. Strikes in national museums occur occasionally (e.g. Oct 2025).",
-  "source_url": "https://www.visitlisboa.com/pt-pt/locais/mosteiro-dos-jeronimos",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "notes": "Official site (mosteirojeronimos.torrebelem.gov.pt, Visitar, read Dec 26 2026): the cloister Tuesday to Sunday 9:30 am-5:30 pm (last entry 5 pm); the church Tuesday to Saturday 10:30 am-5 pm, Sundays and religious holidays 2-5 pm. Closed on Mondays, 1 January, Easter Sunday, 1 May, 13 June and 25 December. The ticket offices close at 4:30 pm.",
+  "source_url": "https://mosteirojeronimos.torrebelem.gov.pt/visitar",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "church",
   "wikidata": "Q272781",
   "holidays_known": true
@@ -1363,11 +1373,11 @@
   "lat": 38.69139,
   "lng": -9.21583,
   "opening_hours": "Tu-Su 09:30-17:30; Mo off; Jan 01,easter,May 01,Jun 13,Dec 25 off",
-  "last_entry": "17:00; timed entry every 30 min, max 60 per slot / 900 per day",
-  "notes": "Closed Mondays and 1 Jan, Easter Sunday (2027: Mar 28), 1 May, 13 Jun, 25 Dec. Was CLOSED for restoration from April 2025 to 26/27 May 2026; reopened with timed half-hourly slots (09:30-17:30, last entry 17:00 per Sábado May 2026). MMP official page unreadable.",
-  "source_url": "https://www.visitlisboa.com/pt-pt/locais/torre-de-belem ; https://www.sabado.pt/gps/detalhe/torre-de-belem-reabre-a-brilhar-e-com-novo-sistema-de-entradas-para-reduzir-filas",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "last_entry": "17:00",
+  "notes": "Official site (mosteirojeronimos.torrebelem.gov.pt, Visitar, read Dec 26 2026): Tuesday to Sunday 9:30 am-5:30 pm (last entry 5 pm). Closed on Mondays, 1 January, Easter Sunday, 1 May, 13 June and 25 December. The ticket offices close at 4:30 pm. It reopened in May 2026 after restoration, with timed entry every half hour (a news report, Sábado, May 2026).",
+  "source_url": "https://mosteirojeronimos.torrebelem.gov.pt/visitar",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "other",
   "wikidata": "Q215003",
   "holidays_known": true
@@ -1590,12 +1600,12 @@
   ],
   "lat": 48.8583,
   "lng": 2.29448,
-  "opening_hours": "Jan 01-Jun 14 09:30-23:45; Jun 15-Sep 06 09:00-00:45; Sep 07-Dec 31 09:30-23:45",
+  "opening_hours": "Jan 01-Jun 14 09:30-23:45; Jun 15-Sep 06 09:00-00:45; Sep 07-Dec 31 09:30-23:45; Dec 31 unknown",
   "last_entry": "Summit last lift ~1 h before closing (about 22:30 normally, 23:00 in summer); 2nd floor last lift ~23:00 (midnight in summer)",
-  "notes": "Open every day of the year; 14 July closed/partially closed (fireworks) per Paris Region tourist board. Official toureiffel.paris could not be fetched; summer exact dates and summit times vary by year. Summit can close for wind/weather or crowding; strikes (SETE staff) have closed the tower at short notice in the past.",
-  "source_url": "https://www.toureiffel.paris/en/news/events/enjoying-eiffel-tower-august ; https://www.visitparisregion.com/fr/tour-eiffel ; https://www.paristickets.com/fr/eiffel-tower/timings-opening-hours/",
+  "notes": "Official site, read Dec 26 2026: its rates and opening times page shows only the coming days (26-30 December 2026 9:30 am-midnight, 31 December 9:30 am-7 pm; last ascents 10:45 pm); its December guide (October 2026) says 9:30 am-11:45 pm, to 12:45 am in the last two weeks of December, and closing earlier, around 6:30 pm, on 31 December. The official site gives no yearly timetable, so these hours stay second-hand (Paris Region tourist board, Nov 2026: summer 15 June-6 September 9 am-12:45 am), and 31 December is not confirmed. 14 July closed or partly closed (fireworks) per the tourist board. The summit can close for wind, weather or crowding; strikes have closed the tower at short notice in the past.",
+  "source_url": "https://www.toureiffel.paris/en/rates-opening-times ; https://www.toureiffel.paris/en/news/visit/eiffel-tower-december-what-see-what-do-practical-guide ; https://www.visitparisregion.com/fr/tour-eiffel",
   "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "checked": "2026-12-26",
   "kind": "other",
   "wikidata": "Q243",
   "holidays_known": true
@@ -1628,15 +1638,15 @@
   ],
   "lat": 48.87378,
   "lng": 2.29504,
-  "opening_hours": "Apr-Sep Mo,We-Su 10:00-23:00, Tu 11:00-23:00; Oct-Mar Mo,We-Su 10:00-22:30, Tu 11:00-22:30; Jan 01,May 01,May 08,Jul 14,Nov 11,Dec 25 off",
+  "opening_hours": "Apr-Sep We-Mo 10:00-23:00; Apr-Sep Tu 11:00-23:00; Oct-Mar We-Mo 10:00-22:30; Oct-Mar Tu 11:00-22:30; May 01,May 08,Jul 14 off; Nov 11 unknown; Dec 24,Dec 25,Dec 31,Jan 01 unknown; 2026 Dec 24,2026 Dec 31 10:00-16:00; 2026 Dec 25,2027 Jan 01 10:00-17:30",
   "last_entry": "45 minutes before closing",
-  "notes": "Closed 1 Jan, 1 May, 8 May (VE Day), 14 July, 11 Nov (Armistice), 25 Dec. Also closes/opens late for official ceremonies at the Tomb of the Unknown Soldier. CMN; official site could not be fetched – Paris Region tourist board data. Opens 11:00 on Tuesdays.",
-  "source_url": "https://www.visitparisregion.com/fr/arc-de-triomphe",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "notes": "Official site (paris-arc-de-triomphe.fr, Practical information, read Dec 26 2026): 1 April-30 September 10 am-11 pm, Tuesdays 11 am-11 pm; 1 October-31 March 10 am-10:30 pm, Tuesdays 11 am-10:30 pm; last admission 45 minutes before closing. Annual closures on 1 May, 8 May, 14 July and 11 November (morning; the hours that afternoon are not given). Early closures at 4 pm on 24 and 31 December 2026 and at 5:30 pm on 25 December 2026 and 1 January 2027; those days in other years are not confirmed. It may close in part or in full for official ceremonies or bad weather. The lift is being modernised, so the way up is by the stairs (284 steps).",
+  "source_url": "https://www.paris-arc-de-triomphe.fr/en/visit/practical-information",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "other",
   "wikidata": "Q64436",
-  "holidays_known": false
+  "holidays_known": true
  },
  {
   "place": "Paris",
@@ -1817,7 +1827,7 @@
   "lng": 12.34042,
   "opening_hours": "Apr-Oct 09:00-19:00; Nov-Mar 09:00-18:00; Dec 25,Jan 01 10:00-21:00; Dec 26,Jan 02 09:00-21:00",
   "last_entry": "1 hour before closing (18:00 summer, 17:00 winter)",
-  "notes": "No closed dates listed (open 25 Dec and 1 Jan from 10:00 in 2026/27). MUVE (Fondazione Musei Civici). Check 'Announcements' for extraordinary changes.",
+  "notes": "No closed dates listed (open 25 Dec and 1 Jan from 10:00 in 2026/27). MUVE (Fondazione Musei Civici). Check 'Announcements' for extraordinary changes. visitmuve.it is the site of the Fondazione Musei Civici di Venezia (MUVE), which runs the palace.",
   "source_url": "https://palazzoducale.visitmuve.it/en/pianifica-la-tua-visita/opening-times",
   "source_kind": "official",
   "checked": "2026-11-22",
@@ -1862,6 +1872,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q224961",
   "holidays_known": false
  },
  {
@@ -1894,11 +1905,12 @@
   "lng": null,
   "opening_hours": "Apr-Oct 10:00-18:00; Nov-Mar 10:00-17:00; Dec 25,Dec 26,Jan 01,Jan 02 10:00-21:00",
   "last_entry": "1 hour before closing",
-  "notes": "No closed days listed. MUVE. Room III closed for maintenance since Oct 2025. Ticket shared with Doge's Palace (St Mark's Square museums).",
+  "notes": "No closed days listed. MUVE. Room III closed for maintenance since Oct 2025. Ticket shared with Doge's Palace (St Mark's Square museums). visitmuve.it is the site of the Fondazione Musei Civici di Venezia (MUVE), which runs the museum.",
   "source_url": "https://correr.visitmuve.it/en/pianifica-la-tua-visita/opening-times",
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q1470912",
   "holidays_known": true
  },
  {
@@ -1955,6 +1967,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "museum",
+  "wikidata": "Q1367886",
   "holidays_known": false
  },
  {
@@ -1973,6 +1986,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "other",
+  "wikidata": "Q1783706",
   "holidays_known": false
  },
  {
@@ -2052,6 +2066,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "synagogue",
+  "wikidata": "Q707850",
   "holidays_known": false
  },
  {
@@ -2146,11 +2161,12 @@
   "lng": null,
   "opening_hours": "Mo-Sa 09:00-18:00; Su 12:30-18:00",
   "last_entry": "Tower and crypt: 30 minutes before closing",
-  "notes": "unknown; church not visitable during services and events (concerts, e.g. Christmas period). Sunday morning service (10:00) – church closed to sightseeing until ~12:30 (official page on a Sunday showed church 11:30-11:45 and 12:30-18:00; tower & crypt 10:00-18:00 on Sunday). Closed to visitors during services/concerts. Hamburg Tourism lists 09:00-18:00 daily year-round; official site (Cloudflare-protected) could only be read for a Sunday. Seasonal variation (e.g. longer summer hours) unconfirmed.",
-  "source_url": "https://www.st-michaelis.de/en/michel-visit/visit-saint-michaels ; https://www.hamburg-tourism.de/sehen-erleben/sehenswuerdigkeiten/st-michaelis-kirche-michel",
-  "source_kind": "official",
-  "checked": "2026-11-22",
+  "notes": "Hamburg Tourism (read Dec 26 2026): Monday to Sunday 9 am-6 pm, last entry to the tower and the crypt half an hour before closing; the church cannot be visited during services and events. The church's own site (st-michaelis.de, Cloudflare-protected) shows only the next day's hours: read on Nov 22 2026 and again on Dec 26 2026 for Sunday 27 December, tower and crypt 10 am-6 pm, church 11:30-11:45 am and 12:30-6 pm (Sunday morning service at 10). So weekdays are Hamburg Tourism's, Sunday afternoons the church's; closures for services and concerts (e.g. the Christmas period) are not known ahead; seasonal changes are not confirmed.",
+  "source_url": "https://www.hamburg-tourism.de/sehen-erleben/sehenswuerdigkeiten/st-michaelis-kirche-michel ; https://www.st-michaelis.de/en/michel-visit/visit-saint-michaels",
+  "source_kind": "secondary",
+  "checked": "2026-12-26",
   "kind": "church",
+  "wikidata": "Q674472",
   "holidays_known": false
  },
  {
@@ -2354,9 +2370,9 @@
   "lng": 35.2289,
   "opening_hours": "Mo-Sa 08:00-17:00; Su 12:30-17:00",
   "last_entry": "unknown",
-  "notes": "Visits paused during services. Modest dress.",
+  "notes": "Visits paused during services. Modest dress. Second-hand (Dec 26 2026): the Christian Information Centre's list (of the Franciscan Custody), while the abbey is the Benedictines'; its own page not yet read.",
   "source_url": "https://cicts.org/sites/default/files/2026-08/opening_hours_jerusalem_26.08.2026.doc",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "church",
   "wikidata": "Q1245538",
@@ -2380,6 +2396,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "church",
+  "wikidata": "Q1331689",
   "holidays_known": false
  },
  {
@@ -2398,6 +2415,7 @@
   "source_kind": "official",
   "checked": "2026-11-22",
   "kind": "other",
+  "wikidata": "Q1494672",
   "holidays_known": false
  },
  {
@@ -2503,13 +2521,14 @@
   ],
   "lat": null,
   "lng": null,
-  "opening_hours": "unknown \"timed tickets; Dubai Mall lists Mo-Fr 09:00-23:00, Sa,Su 05:00-24:00 (sunrise slots)\"",
+  "opening_hours": "Mo-Su 10:00-21:00; Dec 31 unknown",
   "last_entry": "45 minutes before closing",
-  "notes": "Open daily; extended late hours in Ramadan; may close for New Year's Eve fireworks prep (Dec 31 afternoon). Hours vary by season/sunrise; Dubai Mall directory shows weekdays 09:00-23:00 and weekends from 05:00. Official atthetop.ae not checked. Planner should treat roughly 09:00-22:00 as safe.",
-  "source_url": "https://thedubaimall.com/en/shop/at-the-top-burj-khalifa-1",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "notes": "Official ticket site (ticket.atthetop.ae, At the Top, levels 124 and 125, read Dec 26 2026): operational hours 10 am-9 pm, last entry 8:15 pm, open all days; 31 December 10 am-4 pm with an earlier last entry (2 pm), so that day is not confirmed here. Emaar's own page for At the Top says open daily 7 am-11 pm (last entry to the SKY lounge 10 pm): the two official pages differ, and the app keeps the ticket site's shorter hours for the standard visit. Hours in Ramadan are not given.",
+  "source_url": "https://ticket.atthetop.ae/experiences/at-the-top-burj-khalifa/ ; https://www.emaar.com/en/at-the-top-burj-khalifa",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "other",
+  "wikidata": "Q12495",
   "holidays_known": false
  },
  {
@@ -2522,11 +2541,11 @@
   "lat": 35.0395,
   "lng": 135.7285,
   "opening_hours": "Mo-Su 09:00-17:00",
-  "last_entry": "17:00 is the ticket cut-off per common sources (grounds empty shortly after)",
-  "notes": "No closing days. Pavilion interior not open; view from pond path. Open-every-day temple. Official site shosoku-ji network (shokoku-ji.jp) not fetched; consistent across secondary sources.",
+  "last_entry": "not given on the official page",
+  "notes": "Official site (shokoku-ji.jp, the head temple that runs Kinkaku-ji, read Dec 26 2026): 9 am-5 pm. The page gives no last admission and no closing days. The pavilion's interior is not open; it is seen from the pond path.",
   "source_url": "https://www.shokoku-ji.jp/en/kinkakuji/",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "other",
   "wikidata": "Q270983",
   "holidays_known": true
@@ -2579,11 +2598,11 @@
   "lat": 35.02667,
   "lng": 135.79833,
   "opening_hours": "Mar-Nov 08:30-17:00; Dec-Feb 09:00-16:30",
-  "last_entry": "unknown",
-  "notes": "No closing days.",
-  "source_url": "https://www.japan-guide.com/e/e3907.html",
-  "source_kind": "secondary",
-  "checked": "2026-11-22",
+  "last_entry": "not given on the official page",
+  "notes": "Official site (shokoku-ji.jp, the head temple that runs Ginkaku-ji, read Dec 26 2026): summer (1 March-30 November) 8:30 am-5 pm; winter (1 December-end of February) 9 am-4:30 pm. The page gives no last admission and no closing days.",
+  "source_url": "https://www.shokoku-ji.jp/en/ginkakuji/",
+  "source_kind": "official",
+  "checked": "2026-12-26",
   "kind": "other",
   "wikidata": "Q257473",
   "holidays_known": true
@@ -2770,9 +2789,9 @@
   "lng": -134.41047,
   "opening_hours": "Mo-Fr 08:00-17:00; Sa,Su,PH off \"building hours approximate; free guided tours Jun 1-Sep 25 Mo-Fr 13:30 and 15:00\"",
   "last_entry": "",
-  "notes": "No tours on holidays (2026: Jun 19, Jul 3, Sep 7). Closed weekends. Free Capitol tours run by Juneau-Douglas City Museum, weekdays 13:30-14:30 and 15:00-16:00, sign up in lobby; building general hours are weekday business hours (unknown exact, secondary). Jun 15 2027 = Tuesday: tours available.",
+  "notes": "No tours on holidays (2026: Jun 19, Jul 3, Sep 7). Closed weekends. Free Capitol tours run by Juneau-Douglas City Museum, weekdays 13:30-14:30 and 15:00-16:00, sign up in lobby; building general hours are weekday business hours (unknown exact, secondary). Jun 15 2027 = Tuesday: tours available. Second-hand (Dec 26 2026): the building's hours are approximate (the city museum's tour schedule gives only the tours).",
   "source_url": "https://juneau.org/wp-content/uploads/2026/06/JDCM-2026-All-Tour-Schedules-UPDATED.pdf",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "other",
   "wikidata": "Q2095370",
@@ -2862,9 +2881,9 @@
   "lng": -131.595,
   "opening_hours": "unknown \"open year-round outdoor park; Beaver Clan House/carving center and dance performances mainly on cruise-ship days in summer\"",
   "last_entry": "",
-  "notes": "Visit Ketchikan says open year-round, reachable by car/bus/walk (2.5 mi south); hours/admission not published. Cultural program typically via tours.",
+  "notes": "Visit Ketchikan says open year-round, reachable by car/bus/walk (2.5 mi south); hours/admission not published. Cultural program typically via tours. Second-hand (Dec 26 2026): Visit Ketchikan's listing (the town's visitor bureau), not the park's own.",
   "source_url": "https://www.visitktn.com/plan/places-to-discover/saxman-totem-park/",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "other",
   "wikidata": "Q18331580",
@@ -2881,9 +2900,9 @@
   "lng": -77.33861,
   "opening_hours": "Mo-Su 08:00-16:00",
   "last_entry": "guided tours run 08:00-16:00",
-  "notes": "unknown (likely closed Christmas Day). Admission by donation; Bahamas Ministry of Tourism listing.",
+  "notes": "unknown (likely closed Christmas Day). Admission by donation; Bahamas Ministry of Tourism listing. Second-hand (Dec 26 2026): the Bahamas tourism board's listing; no page of the fort's own with hours was found on Dec 26 2026.",
   "source_url": "https://bahamas.com/vendor/fort-fincastle",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "ruins",
   "wikidata": "Q5471144",
@@ -2915,12 +2934,12 @@
   ],
   "lat": 25.0759,
   "lng": -77.3617,
-  "opening_hours": "Mo-Su 09:00-17:00; Dec 25,Dec 26,Jan 01 off",
-  "last_entry": "16:00",
-  "notes": "Closed Christmas Day, Boxing Day, New Year's Day. Daily flamingo shows.",
-  "source_url": "https://www.bahamas.com/vendor/ardastra-gardens-zoo-and-conservation-centre",
+  "opening_hours": "Mo-Su 09:30-16:00; Dec 25,Dec 26,Jan 01 off",
+  "last_entry": "15:00",
+  "notes": "The zoo's own site (ardastra.com, its visitor page, read Dec 26 2026): open 7 days a week, the park opens at 9:30 am, last entry 3:00 pm, closes at 4:00 pm; closed on Christmas Day (Dec 25), Boxing Day (Dec 26) and New Year's Day (Jan 1). Until Dec 26 the list had 9 am-5 pm, last entry 4 pm, from the Bahamas tourism board's listing. Daily flamingo shows.",
+  "source_url": "https://ardastra.com/visitor-registration/",
   "source_kind": "official",
-  "checked": "2026-11-22",
+  "checked": "2026-12-26",
   "kind": "other",
   "wikidata": "Q4025978",
   "holidays_known": true
@@ -2955,9 +2974,9 @@
   "lng": -77.34458,
   "opening_hours": "Mo-Sa 08:30-17:30; Su 09:00-14:00",
   "last_entry": "30 min before closing",
-  "notes": "",
+  "notes": "Second-hand (Dec 26 2026): the Bahamas tourism board's listing; no page of the museum's own with hours was found on Dec 26 2026.",
   "source_url": "https://www.bahamas.com/vendor/pirates-nassau",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "museum",
   "wikidata": "Q67142794",
@@ -2974,9 +2993,9 @@
   "lng": null,
   "opening_hours": "Mo-Su 10:00-18:00",
   "last_entry": "unknown",
-  "notes": "Free tours; rum academy bookable separately.",
+  "notes": "Free tours; rum academy bookable separately. Second-hand (Dec 26 2026): the Bahamas tourism board's listing; no page of the distillery's own with hours was found on Dec 26 2026.",
   "source_url": "https://www.bahamas.com/vendor/john-watlings-distillery-ltd",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "checked": "2026-11-22",
   "kind": "other",
   "holidays_known": false
@@ -3029,7 +3048,8 @@
   "source_url": "https://www.centrepompidou.fr/en/temporary-closure-for-works",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q178065"
  },
  {
   "place": "Paris",
@@ -3046,7 +3066,8 @@
   "source_url": "https://www.operadeparis.fr/en/useful-information/access-opening-times-and-contacts",
   "source_kind": "official",
   "kind": "theatre",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q187840"
  },
  {
   "place": "Vienna",
@@ -3062,7 +3083,8 @@
   "source_url": "https://www.karlskirche.at/en/visitor-information/",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q408847"
  },
  {
   "place": "Venice",
@@ -3073,11 +3095,12 @@
   "lat": 45.43057,
   "lng": 12.33473,
   "opening_hours": "Mo-Su 09:00-12:00,15:00-17:30",
-  "notes": "Sunday hours reduced for Mass (times not given); subject to change.",
+  "notes": "Sunday hours reduced for Mass (times not given); subject to change. Second-hand (Dec 26 2026): Venezia Unica's listing (the city's tourism portal), not the basilica's own; its own page not yet read.",
   "source_url": "https://www.veneziaunica.it/it/node/298",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q52531"
  },
  {
   "place": "Venice",
@@ -3089,11 +3112,12 @@
   "lng": 12.33146,
   "opening_hours": "Apr 01-Oct 31: Tu-Su 10:00-18:00; Nov 01-Mar 31: Tu-Su 10:00-17:00",
   "last_entry": "1 hour before closing",
-  "notes": "Closed Mondays (some holiday Mondays open, announced each year).",
+  "notes": "Closed Mondays (some holiday Mondays open, announced each year). visitmuve.it is the site of the Fondazione Musei Civici di Venezia (MUVE), which runs the museum.",
   "source_url": "https://capesaro.visitmuve.it/en/visitor-information/",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q756807"
  },
  {
   "place": "Venice",
@@ -3109,7 +3133,8 @@
   "source_url": "https://santigiovanniepaolo.it/en/general-informations/",
   "source_kind": "official",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q155225"
  },
  {
   "place": "Prague",
@@ -3120,11 +3145,12 @@
   "lat": 50.08771,
   "lng": 14.4227,
   "opening_hours": "Mar-Nov: Tu-Sa 10:00-13:00,15:00-17:00; Dec-Feb: Tu-Th 10:00-13:00,15:00-17:00; Dec-Feb: Fr 10:00-13:00,15:30-17:00; Dec-Feb: Sa 10:00-13:00,15:00-17:00; Dec-Feb: Su 10:30-12:00",
-  "notes": "No sightseeing during Mass. Closed Mondays all year and Sundays Mar-Nov.",
+  "notes": "No sightseeing during Mass. Closed Mondays all year and Sundays Mar-Nov. Second-hand (Dec 26 2026): Prague City Tourism's listing, not the church's own; its own page not yet read.",
   "source_url": "https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem/",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q1453427"
  },
  {
   "place": "Prague",
@@ -3136,11 +3162,12 @@
   "lat": 50.07556,
   "lng": 14.41417,
   "opening_hours": "Mo-Su 09:00-20:00",
-  "notes": "Hours are for the gallery and rooftop terrace visit; the building is offices.",
+  "notes": "Hours are for the gallery and rooftop terrace visit; the building is offices. Second-hand (Dec 26 2026): Prague City Tourism's listing, not the gallery's own; its own page not yet read.",
   "source_url": "https://prague.eu/en/objevujte/galerie-tancici-dum-dancing-house-gallery/",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "kind": "gallery",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q244816"
  },
  {
   "place": "Naples",
@@ -3156,7 +3183,8 @@
   "source_url": "https://cultura.gov.it/luogo/certosa-e-museo-di-san-martino",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q859732"
  },
  {
   "place": "Corpus Christi",
@@ -3169,7 +3197,8 @@
   "source_url": "https://www.texasstateaquarium.org/plan-your-visit/visitor-information/aquarium-hours/",
   "source_kind": "official",
   "kind": "aquarium",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q7708017"
  },
  {
   "place": "Corpus Christi",
@@ -3182,7 +3211,8 @@
   "source_kind": "official",
   "kind": "museum",
   "checked": "2026-12-04",
-  "notes": ""
+  "notes": "",
+  "wikidata": "Q104092305"
  },
  {
   "place": "Corpus Christi",
@@ -3210,6 +3240,7 @@
   "source_url": "https://www.nationalgalleries.org/visit/festive-opening-hours",
   "source_kind": "official",
   "kind": "gallery",
+  "wikidata": "Q2441562",
   "holidays_known": true,
   "checked": "2026-12-04"
  },
@@ -3258,10 +3289,11 @@
   "lng": -3.72555,
   "opening_hours": "Tu-Su 09:30-20:00; Jun 15-Sep 15: Tu-Fr 09:30-14:00,15:00-19:00; Jun 15-Sep 15: Sa,Su 09:30-19:00; Jan 01,Jan 06,May 01,Dec 24,Dec 25,Dec 31 off",
   "last_entry": "20 min before closing",
-  "notes": "Closed Mondays including holidays. Free entry.",
+  "notes": "Closed Mondays including holidays. Free entry. esmadrid.com is the City Council of Madrid's own tourism site, and the chapel's museum is one of the city's museums, run by the City Council (madrid.es/ermita).",
   "source_url": "https://www.esmadrid.com/en/tourist-information/ermita-de-san-antonio-de-la-florida",
   "source_kind": "official",
   "kind": "church",
+  "wikidata": "Q3109752",
   "holidays_known": true,
   "checked": "2026-12-04"
  },
@@ -3274,9 +3306,9 @@
   "lat": 40.417,
   "lng": -3.7068,
   "opening_hours": "Mo-We 08:00-24:00; Th-Su 00:00-24:00",
-  "notes": "Open 24 h Thursday to Sunday and on the eve of public holidays.",
+  "notes": "Open 24 h Thursday to Sunday and on the eve of public holidays. Second-hand (Dec 26 2026): esmadrid.com, the city's tourism site, not the café's own; its own page not yet read.",
   "source_url": "https://www.esmadrid.com/en/nightlife/chocolateria-de-san-gines",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "kind": "cafe",
   "checked": "2026-12-04"
  },
@@ -3294,6 +3326,7 @@
   "source_url": "https://www.mkg-hamburg.de/en/visit",
   "source_kind": "official",
   "kind": "museum",
+  "wikidata": "Q896052",
   "holidays_known": true,
   "checked": "2026-12-04",
   "notes": ""
@@ -3311,7 +3344,8 @@
   "source_url": "https://www.imm-hamburg.de/international/en",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q937608"
  },
  {
   "place": "Hamburg",
@@ -3323,11 +3357,12 @@
   "lat": 53.546,
   "lng": 9.99437,
   "opening_hours": "Mo-Sa 10:00-17:00; Su 11:00-17:00",
-  "notes": "Sunday service at 11:00.",
+  "notes": "Sunday service at 11:00. Second-hand (Dec 26 2026): Hamburg Tourism's listing; the church district's page for the church (kirche-hamburg.de, read Dec 26 2026) gives no visiting hours.",
   "source_url": "https://www.hamburg-tourism.de/sehen-erleben/historisches-hamburg/st-katharinen",
-  "source_kind": "official",
+  "source_kind": "secondary",
   "kind": "church",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q616790"
  },
  {
   "place": "Istanbul",
@@ -3343,7 +3378,8 @@
   "source_url": "https://istanbul.com/kariye-mosque",
   "source_kind": "secondary",
   "kind": "mosque",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q849489"
  },
  {
   "place": "Jerusalem",
@@ -3359,7 +3395,8 @@
   "source_url": "https://templeinstitute.org/holy-temple-museum/",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q2909160"
  },
  {
   "place": "Chania",
@@ -3393,6 +3430,7 @@
   "source_url": "https://www.hh.gr/en/destinations/koules-fortress/",
   "source_kind": "official",
   "kind": "castle",
+  "wikidata": "Q603920",
   "holidays_known": true,
   "checked": "2026-12-04"
  },
@@ -3410,7 +3448,8 @@
   "source_url": "https://mykonos.gr/en/the-island/mousia",
   "source_kind": "secondary",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q108611526"
  },
  {
   "place": "Athens",
@@ -3426,7 +3465,8 @@
   "source_url": "https://www.gtp.gr/directory/acropolis-southslope",
   "source_kind": "secondary",
   "kind": "ruins",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q1227044"
  },
  {
   "place": "Reykjavik",
@@ -3435,11 +3475,12 @@
   "lat": 64.1485,
   "lng": -21.93578,
   "opening_hours": "Mo-Su 10:00-19:00",
-  "source_url": "https://visitreykjavik.is/service/icelandic-phallological-museum",
+  "source_url": "https://phallus.is/accessibility",
   "source_kind": "official",
   "kind": "museum",
-  "checked": "2026-12-04",
-  "notes": ""
+  "checked": "2026-12-26",
+  "notes": "The museum's own site (phallus.is, read Dec 26 2026): \"Open every day, 10am to 7pm\", the same as Visit Reykjavik's listing it was first read from; public holidays not stated.",
+  "wikidata": "Q177174"
  },
  {
   "place": "Dubai",
@@ -3471,7 +3512,8 @@
   "source_url": "https://www.thenationalnews.com/arts-culture/2026/11/26/inside-al-fahidi-fort-museum-dubais-oldest-building-reopens-with-a-new-story-to-tell/",
   "source_kind": "secondary",
   "kind": "museum",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "wikidata": "Q2125281"
  },
  {
   "place": "Madrid",
@@ -3507,6 +3549,7 @@
   "source_kind": "official",
   "checked": "2026-10-17",
   "kind": "museum",
+  "wikidata": "Q2917041",
   "holidays_known": true
  },
  {
@@ -3524,7 +3567,8 @@
   "source_url": "https://www.abbaziasangiorgio.it/",
   "source_kind": "official",
   "checked": "2026-12-24",
-  "kind": "church"
+  "kind": "church",
+  "wikidata": "Q713558"
  },
  {
   "place": "Corpus Christi",
@@ -3576,6 +3620,7 @@
   "source_kind": "official",
   "checked": "2026-12-24",
   "kind": "other",
+  "wikidata": "Q168001",
   "holidays_known": true
  },
  {
@@ -3610,5 +3655,26 @@
   "checked": "2026-12-24",
   "kind": "library",
   "wikidata": "Q1967876"
+ },
+ {
+  "place": "Paris",
+  "name": "Père Lachaise Cemetery",
+  "aliases": [
+   "Cimetière du Père-Lachaise",
+   "Père-Lachaise Cemetery",
+   "Pere Lachaise Cemetery",
+   "Père Lachaise"
+  ],
+  "lat": 48.86111,
+  "lng": 2.39417,
+  "opening_hours": "Mar 16-Nov 05: Mo-Fr 08:00-18:00; Mar 16-Nov 05: Sa 08:30-18:00; Mar 16-Nov 05: Su,PH 09:00-18:00; Nov 06-Mar 15: Mo-Fr 08:00-17:30; Nov 06-Mar 15: Sa 08:30-17:30; Nov 06-Mar 15: Su,PH 09:00-17:30",
+  "last_entry": "15 min before closing",
+  "notes": "The City of Paris, which runs the cemetery: from November 6 to March 15, Monday to Friday 8:00 am-5:30 pm, Saturday 8:30 am-5:30 pm, Sunday 9:00 am-5:30 pm, open every day of the year, public holidays included (its page for November 6 2026 to March 15 2027); from March 16 to November 5 the same openings to 6:00 pm, Sunday and public holidays from 9:00 am (the city's printed plan of the cemetery, 2024, whose winter table matches the page). A public holiday is read as a Sunday all year. The public is no longer let in a quarter of an hour before closing. Some columbarium galleries and the tomb of Héloïse and Abélard are closed for works (to February and August 2027).",
+  "source_url": "https://www.paris.fr/lieux/cimetiere-du-pere-lachaise-4080",
+  "source_kind": "official",
+  "kind": "other",
+  "holidays_known": true,
+  "checked": "2026-12-26",
+  "wikidata": "Q311"
  }
 ]

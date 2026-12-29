@@ -201,10 +201,51 @@ const MEALS = [
 const cities = { barcelona: SAMPLE_CITY };
 const keyOf = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 let idSeq = 1;
-function newDay(o) {
-  return Object.assign({ id: "d" + (idSeq++), date: "", destination: "", type: "land", mode: "flight", time: "", pointIdx: 0,
-    portArrive: "08:00", allAboard: "17:00", tender: false, startTime: "09:00", hours: 8, alongWay: true, returnToStart: true,
-    event: "", selected: null, cityKey: null }, o || {});
+const NEW_DAY = { date: "", destination: "", type: "land", mode: "flight", time: "", pointIdx: 0, portArrive: "08:00", allAboard: "17:00", tender: false,
+  startTime: "09:00", hours: 8, alongWay: true, returnToStart: true, event: "", selected: null, cityKey: null };
+function newDay(o) { return Object.assign({ id: "d" + (idSeq++) }, NEW_DAY, o || {}); }
+// A trip as this device kept it, as kept in the trips list, as another device sends it or as a group's owner sends it is
+// put in the shape every screen reads before anything is shown (R-09; Dec 27 2026, E170: a trip whose days had no way of
+// travel stopped the Trip page, Edit this day, Edit itinerary and Download for offline with an error, a day of a kind
+// this version doesn't know read "Land day · undefined–NaN:NaN", and an empty slot in the days stopped the trips list).
+// Only what is missing or not as the app writes it is set, to what a new day starts with; anything the traveler gave is
+// kept as given. A kind of day the app doesn't know, or on an arriving or leaving day a way of travel it doesn't know (or
+// none), is never planned on a guess (it may be a day with a ship, a train or a flight): the day keeps what was saved
+// (kindLost, modeLost), plans nothing and asks for it (lostWhy) until the traveler chooses it on the Trip page. A port
+// day's ship times are never filled in: a day without them plans nothing and asks for them already.
+function repairDay(d) {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+  if (!DAY_TYPES.some(x => x.key === d.type)) { d.kindLost = typeof d.type === "string" ? d.type.slice(0, 40) : ""; d.type = NEW_DAY.type; }
+  if (!MODES[d.mode]) { if ((d.type === "arrival" || d.type === "departure") && d.kindLost == null) d.modeLost = typeof d.mode === "string" ? d.mode.slice(0, 40) : ""; d.mode = NEW_DAY.mode; }
+  if (typeof d.startTime !== "string" || !/^\d{1,2}:\d\d(:\d\d)?$/.test(d.startTime)) d.startTime = NEW_DAY.startTime;
+  if (d.selected != null && !Array.isArray(d.selected)) d.selected = null; // a sights list it can't read: chosen afresh, as on a new day
+  if (d.hours === "" || d.hours == null || typeof d.hours === "boolean" || !Number.isFinite(+d.hours)) d.hours = NEW_DAY.hours; else d.hours = +d.hours;
+  for (const k of ["date", "destination", "time"]) if (typeof d[k] !== "string") d[k] = d[k] == null ? "" : String(d[k]);
+  // A date not written as the app writes it (2027-06-20), or no real day of the calendar: no date, as a new day has (the
+  // day after the one before it, as dates run, sequenceDates), and the words saved are shown beside the date field until
+  // the traveler changes the date (never "Invalid Date" or "NaN days").
+  const real = /^\d{4}-\d\d-\d\d$/.test(d.date) && Number.isFinite(Date.parse(d.date + "T12:00:00Z")) && new Date(Date.parse(d.date + "T12:00:00Z")).toISOString().slice(0, 10) === d.date;
+  if (d.date && !real) { d.dateLost = d.date.slice(0, 40); d.date = ""; }
+  if (typeof d.id !== "string" || !d.id) d.id = "d" + (idSeq++);
+  return d;
+}
+function repairDays(t) {
+  if (!t || typeof t !== "object") return t;
+  t.days = (Array.isArray(t.days) ? t.days : []).map(repairDay).filter(Boolean);
+  for (const k of ["lodging", "journal", "legModes"]) if (!t[k] || typeof t[k] !== "object" || Array.isArray(t[k])) t[k] = {};
+  if (!t.prefs || typeof t.prefs !== "object" || Array.isArray(t.prefs)) t.prefs = defaultPrefs();
+  if (t.name != null && typeof t.name !== "string") t.name = String(t.name);
+  if (typeof t.id !== "string" || !t.id) t.id = "t" + Date.now().toString(36);
+  if (!Number.isInteger(t.active) || t.active < 0 || t.active >= t.days.length) t.active = 0;
+  return t;
+}
+// What a day was saved with that this version doesn't know, said plainly; "" when nothing (repairDay).
+function lostWhy(d) {
+  if (!d) return "";
+  const q = s => s ? ` ("${s}")` : "";
+  if (d.kindLost != null) return `This day was saved as ${d.kindLost ? "a kind of day this version of the app doesn't know" + q(d.kindLost) : "no kind of day"}, so nothing is planned on it on a guess: it may be a day with a ship, a train or a flight. Choose the kind of day in Edit this day.`;
+  if (d.modeLost != null && (d.type === "arrival" || d.type === "departure")) return `This day was saved with ${d.modeLost ? "a way of travel this version of the app doesn't know" + q(d.modeLost) : "no way of travel"}, so nothing is planned on it on a guess. Choose the way of travel in Edit this day.`;
+  return "";
 }
 function defaultPrefs() { return { pace: "moderate", walk: "medium", interests: [], travelers: "", access: "none", party: 2, lang: "English", voice: "buttery" }; }
 const P = () => Object.assign(defaultPrefs(), trip.prefs || {});
@@ -294,8 +335,12 @@ try {
     for (const k in savedCities) if (!recheckSaved(savedCities[k])) delete savedCities[k]; // R-30: saved content passes today's rules every time it is opened
     Object.assign(cities, savedCities, { barcelona: SAMPLE_CITY });
   }
-  if (saved && saved.days && saved.days.length) { trip = saved; idSeq = 1000; }
+  if (saved && saved.days && saved.days.length) { idSeq = 1000; trip = repairDays(saved); if (!trip.days.length) trip = sampleTrip(); }
   library = JSON.parse(localStorage.getItem("wayside.library") || "[]") || [];
+  if (!Array.isArray(library)) library = []; library = library.filter(x => x && typeof x === "object" && x.trip && typeof x.trip === "object");
+  // A kept trip saved without its id takes its list entry's, and an entry without one its trip's: the trips list opens a
+  // kept trip by it (E170: else its Open button did nothing).
+  library.forEach(x => { const t = x.trip; if ((typeof t.id !== "string" || !t.id) && typeof x.id === "string" && x.id) t.id = x.id; repairDays(t); if (typeof x.id !== "string" || !x.id) x.id = t.id; });
 } catch (e) {}
 // A device with no trip saved yet (a first-time traveler): the example trip goes in front, as an example.
 const firstRun = (() => { try { return !localStorage.getItem("wayside.trip2") && !library.length; } catch (e) { return false; } })();
@@ -419,6 +464,7 @@ function syncMerge(data, preferRemote) {
   let changed = false;
   for (const r0 of data.library) {
     if (!r0 || !r0.id || !r0.trip || !Array.isArray(r0.trip.days)) continue;
+    r0.trip = repairDays(r0.trip);
     const r = r0.stamps ? r0 : Object.assign({}, r0, { stamps: {} }); // copies saved before part stamps: every part counts as old
     const i = library.findIndex(x => x.id === r.id);
     if (i < 0) { library.push(r); changed = true; continue; }
@@ -585,6 +631,9 @@ function tidyDests(t) {
 }
 try { [trip, ...library.map(x => x.trip)].forEach(tidyDests); } catch (e) {}
 const typeInfo = t => DAY_TYPES.find(x => x.key === t) || DAY_TYPES[0];
+// A day's kind as shown: a day saved as a kind of day this version doesn't know says so, never "Land day" (E170).
+const KIND_LOST = { key: "land", label: "Kind of day not known", short: "Kind of day not known", icon: "?" };
+const kindOf = d => d && d.kindLost != null ? KIND_LOST : typeInfo(d && d.type);
 
 // ---------- Helpers ----------
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1448,7 +1497,7 @@ function pointChoices(d, city) {
   return ask.map(n => ({ name: n, idx: list.findIndex(x => x.name === n) })).filter(x => x.idx >= 0);
 }
 function planErrCard(d, plan) {
-  const err = plan ? plan.error : "Set up your day first.", ch = plan ? pointChoices(d, cityFor(d)) : [];
+  const err = plan ? plan.error : "Set up your day first.", ch = plan && !lostWhy(d) ? pointChoices(d, cityFor(d)) : []; // a day the app can't read: Edit this day, no station or airport to pick (E170)
   // A flight or train in the small hours: this morning or tonight, one tap each (kept on the day as d.nightDep).
   if (plan && plan.askNight) return `<div class="card empty nightask"><p>${esc(err)}</p><div class="actions"><button class="btn ghost" data-act="nightdep" data-v="morning">Early this morning</button><button class="btn ghost" data-act="nightdep" data-v="night">Late tonight, after midnight</button></div></div>`;
   // A flight, train or ferry time not given yet (R-41): typed right here, one field and one tap, never guessed.
@@ -3085,7 +3134,7 @@ async function generateCityAI(d, quiet) {
   const prompt = `You are an expert local tour guide writing data for a self-guided tour app that replaces paid guided tours.
 Destination: ${label}
 Date of visit: ${d.date || "not given"}
-Kind of day: ${typeInfo(d.type).label}${isPort ? ". The traveler arrives on a cruise ship and must be back aboard the same day; if the port is a gateway to a bigger city (for example Civitavecchia for Rome), put that city's highlights in \"farther\" with honest travel times" : ""}.
+Kind of day: ${kindOf(d).label}${isPort ? ". The traveler arrives on a cruise ship and must be back aboard the same day; if the port is a gateway to a bigger city (for example Civitavecchia for Rome), put that city's highlights in \"farther\" with honest travel times" : ""}.
 ${d.event ? "Special event: " + d.event + ". Include its venue as a mustSee site." : ""}
 This guide is shared by every Kairoute traveler, so it covers the whole place, balanced: the famous sights first, then museums, history, neighborhoods, views, markets and the most important places of worship (with what makes them sacred). Each traveler's own interests are applied later, when their days are planned, so never let one interest crowd out the famous sights.
 Where a place has a real, documented Bible or early Christian connection (for example Paul's journeys through Athens, Corinth, Ephesus, Crete, Malta and Rome, John in Ephesus and Patmos, early churches and catacombs), include the place and tell that connection in its guide with chapter and verse. Never tie any other place to the Bible or the Gospels by theme or likeness.
@@ -3349,12 +3398,19 @@ function fameMark(city, src) {
 // writer that slipped) is repaired for every city: a top famous sight hidden as a quick stop becomes a main sight,
 // the best known few are must-sees, and any the guide left out entirely are written in (their place comes from
 // the sources, never the AI).
+// A sports ground's fame is its club's and its matches': never a must-see by fame alone, whatever a travel guide lists it
+// for, unless it is an ancient one (Dec 27 2026, E172: a football stadium 38 min out by taxi opened a Hamburg day as a
+// must-see; the stadiums of Rome, Madrid and Barcelona, written about in 73 to 89 languages, rank among the twelve best
+// known places of their cities' sources).
+const srcSportOnly = x => srcHas2(x, /^(stadium|arena|sports-venue)$/) && !srcHas2(x, /^(archaeological|ancient-city|amphitheatre)$/);
 function famousTop(city, src) {
-  const vis = x => x.lat != null && ((x.src || []).some(t => /Wikivoyage|heritage|UNESCO/.test(t)) || srcFamed(x)) && !srcNotSpot(x);
+  const vis = x => x.lat != null && ((x.src || []).some(t => /Wikivoyage|heritage|UNESCO/.test(t)) || srcFamed(x)) && !srcNotSpot(x) && !srcSportOnly(x);
   const pts = (city.sites || []).filter(x => KEngine.fin(x.lat)), la = pts.map(x => x.lat).sort((a, b) => a - b), ln = pts.map(x => x.lng).sort((a, b) => a - b);
   const mid = pts.length ? { lat: la[pts.length >> 1], lng: ln[pts.length >> 1] } : null;
   return (src.stops || []).filter(x => vis(x) && (!mid || hav(x, mid) <= 8)).sort((a, b) => (b.sl || 0) - (a.sl || 0)).slice(0, 12);
 }
+// (the best known few a guide's must-sees are drawn from, read by tools/beta2/sight-rules-check.cjs and sources-verdict-check.cjs)
+if (typeof window !== "undefined") window.__kairouteFamousTop = (city, src) => famousTop(city, src).map(x => x.name);
 // A local name in another script (Greek, Arabic, Japanese...) has no letters left after keyOf(), and an empty name
 // "matches" anything, so local names only count when they still have letters to compare.
 const hasKey = n => !!n && keyOf(n).length >= 3;
@@ -4503,6 +4559,8 @@ if (typeof window !== "undefined") window.__kairouteQuality = () => { bonusMemo 
 }); };
 // Test hook: two devices each change the same trip; part by part the newer edit must win. Here this device
 // unticks every stop on one day after the other device last saved, and the other device renames another day.
+// For tools/ui/odd-saved-check.cjs: a trip another device sends, taken in as the sync takes it (E170).
+if (typeof window !== "undefined") window.__kairouteSyncIn = data => { const ok = syncMerge(data, false); render(); return ok; };
 if (typeof window !== "undefined") window.__kairouteSyncCheck = () => {
   storeInLibrary(); markChanges();
   const me = library.find(x => x.id === trip.id), other = JSON.parse(JSON.stringify(me));
@@ -4521,7 +4579,7 @@ if (typeof window !== "undefined") {
   window.__kairouteEdit = (i, patch) => { if (i === "all") trip.days.forEach(d => Object.assign(d, typeof patch === "function" ? patch(d) : patch)); else Object.assign(trip.days[i], patch); save(); render(); return true; };
   window.__kairouteSettled = () => !seedTimer && !fillPending && !seedNext(); // background seeding of other days is done
   window.__kairoutePicksAll = () => trip.days.map(d => Array.isArray(d.selected) ? d.selected.join("|") : "-"); // R-28 check: trying a sight changes no day's picks
-  window.__kairouteDays = () => trip.days.map((d, i) => ({ i, date: d.date, type: d.type, dest: d.destination, city: cityFor(d) ? keyOf(cityFor(d).city) : "", mode: d.mode, time: d.time || "", nightDep: d.nightDep || "" }));
+  window.__kairouteDays = () => trip.days.map((d, i) => ({ i, id: d.id, date: d.date, type: d.type, dest: d.destination, city: cityFor(d) ? keyOf(cityFor(d).city) : "", mode: d.mode, time: d.time || "", nightDep: d.nightDep || "" }));
   window.__kairouteTruth = i => { bonusMemo = new Map(); mealMemo = new Map(); keptMemo = new Map(); eveMemo = new Map(); avoidMeals = new Set(); const d = trip.days[i], city = cityFor(d); if (!city) return { none: true }; refillIfNeeded(d, city); if (!d.selected) seedPicks(d, city); const pl = buildPlan(d); if (!pl || pl.error) return { error: pl ? pl.error : "none" };
     const sites = new Map([...(city.sites || []), ...(city.farther || [])].map(x => [x.id, x])), eats = new Set((city.restaurants || []).map(r => keyOf(r.name)));
     const stops = pl.items.filter(x => x.type === "stop"), meals = pl.items.filter(x => x.type === "meal" || x.type === "evening");
@@ -5113,7 +5171,7 @@ function placeMenu(m) {
       if (t.left <= 0 && t.height > vh * .6) minL = Math.max(minL, t.right + pad);          // side rail
       else if (t.bottom >= vh - 1 && t.width > vw * .6) maxB = Math.min(maxB, t.top - pad); // bottom bar
     } }
-  const w = Math.min(320, vw - minL - pad);
+  const w = Math.min(320, vw - minL - pad), was = p.scrollTop; // how far the menu was scrolled inside: kept (E176)
   p.style.position = "fixed"; p.style.width = w + "px"; p.style.minWidth = "0"; p.style.right = "auto";
   p.style.maxHeight = ""; p.style.overflowY = "auto";
   const b = sm.getBoundingClientRect();
@@ -5131,19 +5189,24 @@ function placeMenu(m) {
   }
   if (h <= below || below >= above) { p.style.top = (b.bottom + 4) + "px"; p.style.bottom = "auto"; p.style.maxHeight = Math.max(120, below) + "px"; }
   else { p.style.top = Math.max(pad, b.top - 4 - Math.min(h, above)) + "px"; p.style.bottom = "auto"; p.style.maxHeight = above + "px"; }
+  if (was) p.scrollTop = was;
 }
 document.addEventListener("toggle", e => { const m = e.target; if (m.matches && m.matches("details.planmore") && m.open) placeMenu(m); }, true);
 // The back-to-the-ship countdown never leaves the screen: once the page scrolls it out of view, it pins to the top.
 function pinChip() {
   pinDay(); const c = document.getElementById("cdCard"); if (!c) return pinBand();
   const was = c.classList.contains("pinned"), row = document.getElementById("dayRow");
-  const at = 8 + (row && row.classList.contains("pinned") ? row.offsetHeight - 2 : 0); // pins just below the pinned day strip
+  const at = topEdge() + 8 + (row && row.classList.contains("pinned") ? row.offsetHeight - 2 : 0); // pins just below the pinned day strip
   // Pinning leaves the card's whole box behind, width as well as height (R-28; Nov 24 feel check: the empty card shrank to
   // no width, the buttons beside it on the phone's wrapped header moved up a line and the whole page jumped 50 px).
   if (!was) { const r = c.getBoundingClientRect(); if (r.height && r.top < at) { if (window.__kairoutePlant !== "pinbox") c.style.width = r.width + "px"; c.style.height = r.height + "px"; c.classList.add("pinned"); } } // "pinbox": planted bug for steady-all PIN-STEADY
   else if (c.getBoundingClientRect().top >= at) { c.classList.remove("pinned"); c.style.height = ""; c.style.width = ""; }
   pinBand();
 }
+// What is fixed at the very top above every pinned piece: the back-to-the-ship countdown bar on the day itself (live.js
+// sets --topbar while it shows). The day strip and the countdown chip pin below it, never under it (Dec 27 2026, E174:
+// on the Guide, Choose sights and Tour screens of a trip in progress they had pinned at the top edge, under the bar).
+const topEdge = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar")) || 0;
 // A pinned strip or banner never covers content (Richard, Nov 24: the LEAVE BY banner sat over a sight's name). Everything
 // pinned at the top forms ONE solid band: --pinh is its real height, measured; the page paints it opaque (no card shows
 // around or between the pinned pieces), sticky bars sit below it, and the app's own scrolling lands content under it.
@@ -5164,8 +5227,8 @@ function pinRow() {
   let sp = document.getElementById("dayRowSpace");
   if (!sp) { sp = document.createElement("div"); sp.id = "dayRowSpace"; sp.setAttribute("aria-hidden", "true"); row.insertAdjacentElement("afterend", sp); }
   const was = row.classList.contains("pinned"), can = !row.hidden && row.offsetParent !== null || was;
-  let on = false;
-  if (!row.hidden && can) on = was ? sp.getBoundingClientRect().top < 0 : row.getBoundingClientRect().top < 0;
+  let on = false; const T = topEdge();
+  if (!row.hidden && can) on = was ? sp.getBoundingClientRect().top < T : row.getBoundingClientRect().top < T;
   if (on !== was) {
     // The spacer also takes the gap the row leaves in its header (Nov 23 feel check: the header shrank 6 px, a jolt as
     // scrolling starts). Measured before pinning, so the page is laid out once.
@@ -5182,7 +5245,10 @@ function pinDay() {
   p.classList.toggle("on", !row && h.getBoundingClientRect().bottom < 8); // the pinned strip already says which day
 }
 const replaceMenus = () => { pinChip(); document.querySelectorAll("details.planmore[open]").forEach(placeMenu); };
-window.addEventListener("resize", replaceMenus); document.addEventListener("scroll", replaceMenus, true);
+// A menu scrolled inside itself stays where the finger took it: only the page or a panel of the page moving places the
+// open menus again (Dec 27, E176: every scroll inside a menu taller than the room left placed it again, back at its top,
+// so on a tablet's Guide the countdown's last button, Check the ship's clock, stayed below the screen's edge).
+window.addEventListener("resize", replaceMenus); document.addEventListener("scroll", e => { const t = e.target; if (t && t.closest && t.closest(".menupanel")) return; replaceMenus(); }, true);
 // ---- First-run walkthrough: four short, skippable screens; replay from Settings > How Kairoute works ----
 // Each screen promises only what works right now (aiCan): with the AI off there is no photo import and no Ask your guide.
 const coachSlides = () => [
@@ -5554,7 +5620,7 @@ function dayAuto(d) {
 const dayName = d => (d.title && d.title.trim()) || dayAuto(d);
 let dayRenaming = null;
 function dayHeading(d, title) {
-  const sub = [fmtDow(d.date) + " " + fmtDate(d.date), d.type === "sea" ? "" : mainPlace(d), typeInfo(d.type).short].filter(Boolean).map(esc).join(" · ");
+  const sub = [fmtDow(d.date) + " " + fmtDate(d.date), d.type === "sea" ? "" : mainPlace(d), kindOf(d).short].filter(Boolean).map(esc).join(" · ");
   if (dayRenaming === d.id) return `<div><div class="eyebrow">${sub}</div><div class="renamebox dayrename"><input id="dayTitleInput" type="text" maxlength="60" value="${esc(dayName(d))}" aria-label="Name this day" enterkeyhint="done">
     <button class="btn small" data-act="daytitlesave">Save</button>${d.title ? `<button class="btn ghost small" data-act="daytitleauto">Use "${esc(dayAuto(d))}"</button>` : ""}<button class="btn ghost small" data-act="daytitlecancel">Cancel</button></div></div>`;
   // A page of its own inside the day (Choose sights) says what it is; the day's name is in the grey line above it.
@@ -6261,7 +6327,7 @@ async function memShare() {
 function itineraryText() {
   const out = [(trip.name || tripName(trip)), ""];
   trip.days.forEach(d => {
-    out.push(`${fmtDow(d.date)} ${fmtDate(d.date)} · ${placeLabel(d)} · ${typeInfo(d.type).short} · ${dayMeta(d)}`);
+    out.push(`${fmtDow(d.date)} ${fmtDate(d.date)} · ${placeLabel(d)} · ${kindOf(d).short} · ${dayMeta(d)}`);
     const city = cityFor(d);
     if (!noShore(d) && city) {
       refillIfNeeded(d, city); if (!d.selected) seedPicks(d, city);
@@ -6294,7 +6360,7 @@ async function exportPDF() {
   line(trip.name || tripName(trip), 20, true, 6);
   line("Made with Kairoute. Times are estimates; check opening hours and your cruise documents.", 9, false, 10);
   trip.days.forEach(d => {
-    line(`${fmtDow(d.date)} ${fmtDate(d.date)}  ${placeLabel(d)}  (${typeInfo(d.type).short}: ${dayMeta(d)})`, 12, true, 2);
+    line(`${fmtDow(d.date)} ${fmtDate(d.date)}  ${placeLabel(d)}  (${kindOf(d).short}: ${dayMeta(d)})`, 12, true, 2);
     const city = cityFor(d);
     if (!noShore(d) && city) {
       refillIfNeeded(d, city); if (!d.selected) seedPicks(d, city);
@@ -6321,12 +6387,15 @@ function gettingAround(city, plan) {
 }
 // renderSea (days at sea and port days spent on board): src/features/voyage.js
 function dayMeta(x) {
+  if (x.kindLost != null) return "Kind of day not known: choose it in Edit this day";
+  if (x.modeLost != null && (x.type === "arrival" || x.type === "departure")) return "Way of travel not known: choose it in Edit this day";
   if (x.type === "port" && x.aboard) return "Staying on board";
-  if (x.type === "port") return `Ashore ${x.portArrive}, all aboard ${x.allAboard}${x.tender ? " · tender" : ""}`;
+  // A ship time not given (a trip saved without it, E170) is said so, never "undefined" (R-41's words).
+  if (x.type === "port") return `Ashore ${x.portArrive || "(time not given yet)"}, all aboard ${x.allAboard || "(time not given yet)"}${x.tender ? " · tender" : ""}`;
   // A time the traveler hasn't given is never shown as theirs (R-41): said as not given yet, never the typical time.
   if (x.type === "arrival") return x.estimated || !x.time ? `${MODES[x.mode].label} arrives: time not given yet` : `${MODES[x.mode].label} arrives ${x.time}`;
   if (x.type === "departure") return x.estimated || !x.time ? `${MODES[x.mode].label} leaves: time not given yet` : `${MODES[x.mode].label} leaves ${x.time}`;
-  if (x.type === "embark") return `All aboard ${x.allAboard}`;
+  if (x.type === "embark") return `All aboard ${x.allAboard || "(time not given yet)"}`;
   if (x.type === "sea") return "No stops";
   return `${x.startTime}–${fmt(lunchIn(toMin(x.startTime), +x.hours))}`; // the same hours the Day plan shows (its window, lunch included)
 }
@@ -6340,8 +6409,8 @@ function itinerary() {
     const built = x.type === "sea" || !!cityFor(x);
     out += `<button class="itrow ${i === trip.active ? "active" : ""}" data-day="${i}">
       <span class="dt">${esc(fmtDate(x.date))}</span>
-      <span class="ic ${x.type}" aria-hidden="true">${typeInfo(x.type).icon}</span>
-      <span class="tx"><b>${esc(placeLabel(x) || "New day")}</b><span>${esc(typeInfo(x.type).short)} · ${esc(dayMeta(x))}${x.estimated && x.type !== "arrival" && x.type !== "departure" ? " · estimated, not from your booking" : ""}</span>${built ? "" : `<span class="ok" style="display:block;color:var(--meal);font-weight:700">Guide not built yet</span>`}</span>${heartDot(x)}
+      <span class="ic ${x.type}" aria-hidden="true">${kindOf(x).icon}</span>
+      <span class="tx"><b>${esc(placeLabel(x) || "New day")}</b><span>${esc(kindOf(x).short)} · ${esc(dayMeta(x))}${x.estimated && x.type !== "arrival" && x.type !== "departure" ? " · estimated, not from your booking" : ""}</span>${built ? "" : `<span class="ok" style="display:block;color:var(--meal);font-weight:700">Guide not built yet</span>`}</span>${heartDot(x)}
     </button>`;
   });
   return out;
@@ -6388,14 +6457,16 @@ function renderTrip(d) {
         ${typeof dayMovesHTML === "function" ? dayMovesHTML(d) : ""}
         <div class="row2">
           <div class="field"><label for="f-dest">${t === "port" ? "Port" : "City"}</label><input type="text" id="f-dest" value="${esc(d.destination)}" placeholder="e.g. Rome, Nashville, Juneau"></div>
-          <div class="field"><label for="f-date">Date</label><input type="date" id="f-date" value="${esc(d.date)}"></div>
+          <div class="field"><label for="f-date">Date</label>${d.dateLost ? `<p class="lede warn">This day's date was saved as "${esc(d.dateLost)}", which this version of the app can't read${d.date ? ", so it is shown as the day after the one before it. Change it here if that is not the day:" : ". Choose the date:"}</p>` : ""}<input type="date" id="f-date" value="${esc(d.date)}"></div>
         </div>
         <div class="field"><label for="f-type">What kind of day?</label>
-          <select id="f-type">${DAY_TYPES.map(x => `<option value="${x.key}" ${x.key === t ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select>
+          ${d.kindLost != null ? `<p class="lede warn">${esc(lostWhy(d).replace(/ Choose the kind of day in Edit this day\.$/, ""))} Choose the kind of day:</p>` : ""}
+          <select id="f-type">${d.kindLost != null ? `<option value="" selected disabled>Choose the kind of day</option>` : ""}${DAY_TYPES.map(x => `<option value="${x.key}" ${x.key === t && d.kindLost == null ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select>
         </div>
         ${t === "sea" ? `<p class="lede">Nothing to plan on a sea day.</p>` : `
         ${t === "arrival" || t === "departure" ? `<div class="field"><span class="lbl">${t === "arrival" ? "Arriving by" : "Leaving by"}</span>
-          <div class="seg" role="group" aria-label="Travel mode">${Object.keys(MODES).filter(k => t === "arrival" || k !== "ship").map(k => `<button type="button" data-mode="${k}" aria-pressed="${d.mode === k}">${MODES[k].label}</button>`).join("")}</div></div>` : ""}
+          ${d.modeLost != null ? `<p class="lede warn">${esc(lostWhy(d).replace(/ Choose the way of travel in Edit this day\.$/, ""))} Choose the way of travel:</p>` : ""}
+          <div class="seg" role="group" aria-label="Travel mode">${Object.keys(MODES).filter(k => t === "arrival" || k !== "ship").map(k => `<button type="button" data-mode="${k}" aria-pressed="${d.mode === k && d.modeLost == null}">${MODES[k].label}</button>`).join("")}</div></div>` : ""}
         ${t !== "land" ? `<div class="field"><label for="f-point">${pointWord}</label>
           ${city ? (points.length ? `<select id="f-point"${pointAsk(d, points, listKey) ? ` data-ask="1"><option value="-1" selected>Which ${esc(MODES[d.mode] && t !== "port" && t !== "embark" ? MODES[d.mode].word : "place")}? Choose yours</option>${opts(points, -1)}` : `>${opts(points, d.pointIdx)}`}</select>${d.pier && listKey === "cruise" ? `<span class="hint">Your pier: ${esc(d.pier.name)}, found on the map from the name you gave. Choose one from the list to change it.</span>` : points[d.pointIdx] && points[d.pointIdx].note ? `<span class="hint">${esc(points[d.pointIdx].note)}</span>` : ""}` : (d.gate && d.gate.kind === listKey ? `<span class="hint">Your ${esc(listKey)}: ${esc(d.gate.name)}, found on the map from the name you gave.</span>` : `<span class="hint">No ${esc(listKey)} listed for this city yet. Open the day plan and type its name from your booking.</span>`)) : `<span class="hint">Appears once the guide for ${esc(d.destination || "this city")} is built.</span>`}
         </div>` : ""}
@@ -7487,7 +7558,8 @@ function tcell(it) {
 }
 function renderPlan(d) {
   const city = cityFor(d); rideSaid = new Set();
-  if (!city) return `${dayHeading(d)}${busyBlock()}${errBlock(d)}${needsCity(d)}`;
+  // A day saved with what this version doesn't know asks for it first, guide or no guide (E170); with a guide the plan says it.
+  if (!city) return `${dayHeading(d)}${busyBlock()}${errBlock(d)}${lostWhy(d) ? `<div class="card empty"><p>${esc(lostWhy(d))}</p><button class="btn" data-goto="trip">Edit this day</button></div>` : needsCity(d)}`;
   refillIfNeeded(d, city); if (!d.selected) seedPicks(d, city); crowdFor(city); fameFor(d, city); farEatsFor(city, d); upgradeThin(d, city);
   const plan = buildPlan(d); if (plan && !plan.error) { gCheck(plan, city); queueExtras(plan); writeSrcSights(plan, city); }
   // When the missing piece is a place the traveler can name here and there is nothing listed to tap, the question is the
@@ -8027,7 +8099,8 @@ function readForm() {
     d.cityKey = cities[key] ? key : (!newEvent && cities[keyOf(newDest)] ? keyOf(newDest) : null);
     d.selected = null; d.pointIdx = 0; delete d.pointPicked;
   }
-  d.date = v("f-date") || d.date;
+  const nd = v("f-date"); if (nd && nd !== d.date) delete d.dateLost; // a date chosen: the unreadable one saved is gone (E170)
+  d.date = nd || d.date;
   // Times the traveler types in are their real ones (from the booking): the day is no longer an estimate.
   const was = [d.time, d.portArrive, d.allAboard].join("|");
   if (g("f-time")) { if (d.time !== v("f-time")) delete d.nightDep; d.time = v("f-time"); } // a new time: asked again if it's in the small hours
@@ -8076,7 +8149,7 @@ document.addEventListener("click", e => {
   if (t.dataset.act === "savekey") { const k = ((document.getElementById("aikey") || {}).value || "").trim(); if (k) { try { localStorage.setItem(KEY_STORE, k); } catch (e) {} sample = webSample; } render(); return; }
   if (t.dataset.act === "clearkey") { try { localStorage.removeItem(KEY_STORE); } catch (e) {} if (!(cl && cl.use)) sample = freeAI ? freeSample : null; render(); return; }
   if (t.dataset.hrs) { readForm(); const d = day(); d.hours = +t.dataset.hrs; if (!d.ownList && !(d.mine || []).length) d.selected = null; edited(); save(); render(); return; } // the traveler's own picks stay (a shorter day asks first)
-  if (t.dataset.mode) { readForm(); day().mode = t.dataset.mode; day().pointIdx = 0; delete day().pointPicked; edited(); save(); render(); return; }
+  if (t.dataset.mode) { readForm(); day().mode = t.dataset.mode; delete day().modeLost; day().pointIdx = 0; delete day().pointPicked; edited(); save(); render(); return; }
   if (t.dataset.style) { readForm(); trip.style = t.dataset.style; save(); render(); return; }
   if (t.dataset.chg) { const el = document.getElementById("chgText"); if (el) { el.value = t.dataset.chg; changeText = t.dataset.chg; el.focus(); } return; }
   if (t.dataset.filter) { siteFilter = t.dataset.filter; render(); return; }
@@ -8347,7 +8420,7 @@ document.addEventListener("change", e => {
       .catch(() => { aiError = "That photo couldn't be read. Try a JPEG or PNG."; render(); });
     return;
   }
-  if (t.id === "f-type") { readForm(); const d = day(); d.type = t.value; d.pointIdx = 0; delete d.pointPicked; if (d.type === "departure" && d.mode === "ship") d.mode = "flight"; d.selected = null; edited(); save(); render(); return; }
+  if (t.id === "f-type") { if (!t.value) return; readForm(); const d = day(); d.type = t.value; delete d.kindLost; delete d.modeLost; d.pointIdx = 0; delete d.pointPicked; if (d.type === "departure" && d.mode === "ship") d.mode = "flight"; d.selected = null; edited(); save(); render(); return; }
   if (t.id === "f-stayaboard") { setAboard(day(), t.checked); render(); return; }
   if (["f-point", "f-return", "f-along", "f-fill", "f-lodging", "f-tender", "f-date", "f-hours"].includes(t.id)) { if (t.id === "f-point") delete day().pier; readForm(); edited(); save(); render(); return; }
   if (t.closest && t.closest("#dayForm")) { readForm(); edited(); save(); }

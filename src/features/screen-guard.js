@@ -12,13 +12,21 @@ function guardAfterRender() {
   const old = v.querySelector(".guardnote"); if (old) old.remove();
   if (typeof view === "undefined" || view !== "plan" || typeof KScreenRules === "undefined") return;
   const d = typeof day === "function" ? day() : null; if (!d) return;
-  const found = KScreenRules.rules(v.innerText, { type: d.type, date: d.date });
-  window.__kairouteGuard = { day: trip.active, found };
+  const text = v.innerText, info = { type: d.type, date: d.date, leaveBy: ownLeaveBy(d, text) };
+  const found = KScreenRules.rules(text, info);
+  window.__kairouteGuard = { day: trip.active, found, info };
   const s1 = found.filter(f => f.sev === "S1"); if (!s1.length) return;
-  const P = KScreenRules.parse(v.innerText), times = [P.leaveBy].concat(P.rows.map(r => r.until)).filter(t => t != null), first = times.length ? Math.min(...times) : null;
+  const P = KScreenRules.parse(text, info), times = [P.leaveBy].concat(P.rows.map(r => r.until)).filter(t => t != null), first = times.length ? Math.min(...times) : null;
   const when = first == null ? "" : ` To be safe, leave by ${fmtClock(first)}, the earliest leave time on this page.`;
   v.insertAdjacentHTML("afterbegin", `<p class="banner warn guardnote" role="alert"><b>These times don't all agree.</b> ${esc(s1[0].msg)}.${when} Always check the time with your ship, train or airline.</p>`);
 }
+// On the day itself the countdown shows the time left from where the traveler is ("Leave in 4h 47m"), not the plan's
+// leave-by: the day's rows are read against the plan's own one (the time shown before the day and named by every
+// free-time row), so a day re-planned on the day is guarded too (Dec 27, E166). Null when there is no countdown on screen.
+function ownLeaveBy(d, text) {
+  if (!/^\s*(?:LEAVE IN|Go now)\s*$/m.test(text) || typeof alarmState !== "function" || typeof buildPlan !== "function") return null;
+  try { const pl = buildPlan(d); if (!pl || pl.error || !pl.items || !pl.w || !pl.w.tail || !pl.w.tail.length) return null;
+    const st = alarmState(d, pl, { before: true }); return st && Number.isFinite(st.leaveBy) && !st.nothingAway ? st.leaveBy : null; } catch (e) { return null; } }
 function fmtClock(m) { m = Math.round(m); const h = Math.floor(m / 60) % 24, mi = String(m % 60).padStart(2, "0");
   try { if (typeof clockLabel === "function") return clockLabel(m); } catch (e) {}
   return (h % 12 || 12) + ":" + mi + (h < 12 ? " am" : " pm"); }

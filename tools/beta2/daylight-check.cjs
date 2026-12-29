@@ -16,7 +16,7 @@
 // A reading that met nothing to read is NOT TESTED, never a pass.
 // Usage: node tools/beta2/daylight-check.cjs [--n 120 (odd trips)]
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), http = require('http');
+const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), http = require('http'), { lateParts } = require('./late-said.cjs');
 const ROOT = path.join(__dirname, '..', '..'), CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus'), SITE = path.join(ROOT, 'beta2-site'), FILE = path.join(SITE, 'index.html');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const N = +arg('n', 120), log = s => console.log(s), NOW = Date.UTC(2026, 11, 17, 18);
@@ -104,8 +104,13 @@ function readPlans(E, bucket, plans, name, seen, fails) {
     // sentence's hours are about is the one it says is reached late ("only if X is reached ..."), else its subject. (No
     // room in the day is said as it is, with no hours at all.)
     const sites = [...byId.values()].sort((a, b) => String(b.name).length - String(a.name).length);
+    // (A sight said to fit only with stops reached too late names each, with its own limit: each part is read as about
+    // its own place, the sight's own limit as about the sight; E171, Dec 27 2026, tools/beta2/late-said.cjs.)
+    const said = sites.map(y => [String(y.name).split(',')[0], y]);
     const about = (L, lead) => { const m = /only if (.+?) is reached /.exec(L); return m ? sites.find(y => String(y.name).split(',')[0] === m[1]) || null : lead; };
-    const read = (L, lead) => { const s = about(L, lead); if (!timed(s)) return; seen.said++; const sun = /daylight|before dark|the sun rises/i.test(L); if (sun) seen.sun++;
+    const parts = (L, lead) => { const lp = lateParts(L, said); return lp ? (lp.own ? [[lp.own, lead]] : []).concat(lp.stops.map(x => [x.text, x.site])) : [[L, about(L, lead)]]; };
+    const read = (L0, lead) => { for (const [L, s] of parts(L0, lead)) readOne(L, s); };
+    const readOne = (L, s) => { if (!timed(s)) return; seen.said++; const sun = /daylight|before dark|the sun rises/i.test(L); if (sun) seen.sun++;
       if (/\bis open\b|\bopens at\b|last entry|\bcloses\b|closing time/i.test(L)) fails.push(`${name} day ${i + 1}: "${L.slice(0, 140)}" says opening hours of ${s.name}, a place seen in daylight`);
       else if (/too late to see|would arrive|not long enough inside (today's|that day's) time|is reached /i.test(L) && !sun) fails.push(`${name} day ${i + 1}: "${L.slice(0, 140)}" gives a reason of the hour without the sun`); };
     for (const line of ep.explain || []) { const L = String(line); read(L, sites.find(y => L.startsWith(y.name + ' ')) || null); }

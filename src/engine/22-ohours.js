@@ -53,8 +53,12 @@
   // ...and so are its streets, bridges, fountains and city gates (Dec 24 2026: a street, a bridge, a fountain and a city
   // gate, each named in its own language, were asked for their opening hours).
   const ABROAD = "\\bv[i\u00ed]a\\b|\\bcalle\\b|\\bcarrer\\b|\\brua\\b|\\bstrada\\b|stra(\u00df|ss)e\\b|gasse\\b|\\bulica\\b|\\bcaddesi\\b|\\bsoka[k\u011f]|\\bramblas?\\b|\\bpaseo\\b|\\bpasseig\\b|\\bavenida\\b|\\bavinguda\\b|\\blungomare\\b|\\bcorso\\b|\\bpont\\b|\\bponte\\b|\\bpuente\\b|\\bmost\\b|k\u00f6pr\u00fcs\u00fc|br\u00fccke\\b|\\bfontana\\b|\\bfuente\\b|\\bfontaine\\b|brunnen\\b|\\b(?:porta|puerta|porte)\\b";
+  // ...and so is an old town by the words for one, in English and in its own language (Dec 26 2026, E158: an old city, a
+  // historic centre and an old town named in its own language were read as places with a door, asked for their opening
+  // hours and kept to 9 am-5 pm, so never planned in an evening). Its walls and gates are not the town: they keep theirs.
+  const OLD_TOWNS = "old city(?! ?walls?| ?gates?)|old quarter|historic (?:centre|center|quarter|district)|altstadt\\b|centro storico|centro hist[o\u00f3]rico|casco (?:antiguo|viejo|hist[o\u00f3]rico)|vieille ville|ciutat vella|stare miasto|star[e\u00e9] m[e\u011b]sto|gamla stan";
   // Public spaces: open at any hour, by their name alone.
-  const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|street|promenade|old town|quarter|district|neighbo|harbou?r|waterfront|(?:bay|sea|river|lake)front|\\bport of\\b|bridge|canal|market street|boulevard|avenue|fountain", "i");
+  const PUBLIC_RE = new RegExp(SQUARES + "|" + ABROAD + "|" + OLD_TOWNS + "|street|promenade|old town|quarter|district|neighbo|harbou?r|waterfront|(?:bay|sea|river|lake)front|\\bport of\\b|bridge|canal|market street|boulevard|avenue|fountain", "i");
   // Open places that can have gates and hours of their own (a park, a garden, a hill, a beach, a walk, a viewpoint, a
   // monument): open air when a guide lists them with their kind, never by a name alone.
   const OPEN_RE = new RegExp(PUBLIC_RE.source + "|park|garden|hill|beach|viewpoint|walk|monument|statue", "i");
@@ -62,7 +66,11 @@
   // street of its name (Dec 24 2026: with the squares and streets above read in every language, a church named for its square
   // must never read as the square, nor a cemetery named for its street as the street).
   const DOORS_ABROAD = "museo|mus\u00e9e|museu|muzeum|m\u00fazeum|m\u00fczesi|kirche|kirkja|kyrka|kirke|\\bkerk\\b|igreja|iglesia|\u00e9glise|chiesa|duomo|cattedrale|catedral|cath\u00e9drale|kostel|ko\u015bci\u00f3\u0142|crkva|\\bcamii?\\b|palazzo|palacio|palais|palau|pal\u00e1cio|\\bpa\u00e7o|schloss|castillo|kasteel|torre|\\bturm\\b|bas\u00edlica|basilique|convento|kloster|kl\u00e1\u0161ter|teatro|th\u00e9\u00e2tre|biblioteca|biblioth\u00e8que|galleria|galer\u00eda|galerie|sinagoga|synagoge|mezquita|mesquita|moschea|saray|friedhof|cimeti\u00e8re|cimitero|cementerio|cemit\u00e9rio|h\u0159bitov|cmentarz|groblje|mezarl";
-  const DOOR_RE = new RegExp("museum|gallery|palace|castle|castel|chateau|ch\u00e2teau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb|cemetery|graveyard|building|dormitor|" + DOORS_ABROAD, "i");
+  // ...and so is a place with gates and hours of its own, whatever its kind or name says beside: a zoo, an aquarium, a
+  // water park or a park with rides (Dec 26 2026, E155: two zoos and an aquarium of the kind "Zoo or park", a zoo and two
+  // water parks with "park" or "Gardens" in their names were read as open air: planned at any hour, their hours never read).
+  const GATES = "\\bzoo|zoolog|tierpark|aquarium|acquario|acuario|aqu\u00e1rio|oceanari|dolphinarium|delfinario|water ?park|aqua ?park|theme park|amusement park|safari park|wildlife park";
+  const DOOR_RE = new RegExp("museum|gallery|palace|castle|castel|chateau|ch\u00e2teau|fort|church|cathedral|basilica|chapel|mosque|synagogue|temple|monaster|abbey|library|tower|house|hall|theat|tomb|cemetery|graveyard|building|dormitor|" + GATES + "|" + DOORS_ABROAD, "i");
   const doorIn = t => DOOR_RE.test(t.replace(/lighthouses?/gi, " "));
   E.isOpenAir = s => { if (!s) return false; const t = (s.category || "") + " " + (s.name || ""); return !doorIn(t) && (OPEN_RE.test(t) || /^\s*(village|town|hamlet)\s*$/i.test(String(s.category || ""))); };
   // A sight known by its name alone (one the places file adds to a short guide: its kind isn't known) is open air only
@@ -94,7 +102,30 @@
     const s = ctx && E.sunAt(ctx.lat, ctx.lng, iso, ctx.offset, /dawn|dusk/.test(m[1]) ? 6 : 0.833); if (!s || s.rise == null) return null;
     const base = /sunrise|dawn/.test(m[1]) ? s.rise : s.set; return base + (m[2] ? (m[2] === "-" ? -1 : 1) * (+m[3] * 60 + +m[4]) : 0);
   }
-  // Does a month-day selector ("Apr-Oct", "Apr 01-Oct 31", "Dec 25", "Jun 21-Sep 02", "easter", "2027 May 01") cover the date?
+  // One end of a date range, for a year, as yyyymmdd: "Aug 31", or a moving date: "Mar Su[-1]" (the last Sunday of
+  // March), "Oct Tu[2]" (the second Tuesday of October), "Mar Su[-1] +1 day" (the Monday after it; up to 6 days, as the library reads it).
+  const END = new RegExp("^(" + MO + ")\\s+(?:(\\d{1,2})|(" + WD + ")\\[(-?[1-5])\\])(?:\\s*([+-])\\s*([1-6])\\s*days?)?$");
+  function endOn(e, y) {
+    const mo = MON.indexOf(e[1]) + 1, last = new Date(Date.UTC(y, mo, 0)).getUTCDate(); let d = e[2] ? +e[2] : null;
+    if (d == null) { const w = DAYS.indexOf(e[3]), n = +e[4];
+      d = n > 0 ? 1 + (w - new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 7) % 7 + 7 * (n - 1) : last - (new Date(Date.UTC(y, mo - 1, last)).getUTCDay() - w + 7) % 7 - 7 * (-n - 1);
+      if (d < 1 || d > last) throw new Error("date " + e[0]); }
+    // (a day added or taken that crosses into another year is not read: the library reads it otherwise)
+    const x = new Date(Date.UTC(y, mo - 1, d) + (e[5] ? (e[5] === "-" ? -1 : 1) * e[6] * 864e5 : 0)); if (x.getUTCFullYear() !== y) throw new Error("date " + e[0]);
+    return x.getUTCFullYear() * 10000 + (x.getUTCMonth() + 1) * 100 + x.getUTCDate();
+  }
+  // A date range from or to a moving date ("Mar Su[-1]-Aug 31": from the last Sunday of March; "Mar 16-Oct Su[-1]"),
+  // read as the opening_hours library reads it; a range that ends before it starts runs into the next year
+  // ("Oct Su[-1]-Mar Su[-1]"). Months and then a weekday ("Apr-Oct Su[-1]") is no such range: the weekday of each month.
+  // A year on either end is not read (the library reads one only in some places): such hours stay not confirmed.
+  function movingHit(part, p) {
+    const m = new RegExp("^(.+?)\\s*-\\s*(" + MO + "\\b.*)$").exec(part), a = m && END.exec(m[1].trim()), b = m && END.exec(m[2].trim());
+    if (!a || !b) throw new Error("range " + part);
+    const t = p.y * 10000 + p.m * 100 + p.d;
+    return [p.y - 1, p.y].some(y => { const lo = endOn(a, y); let hi = endOn(b, y); if (hi < lo) hi = endOn(b, y + 1); return t >= lo && t <= hi; });
+  }
+  // Does a month-day selector ("Apr-Oct", "Apr 01-Oct 31", "Dec 25", "Jun 21-Sep 02", "easter", "2027 May 01",
+  // "Mar Su[-1]-Aug 31") cover the date?
   function mdHit(sel, iso) {
     const p = ymd(iso), md = (mo, d) => mo * 100 + d, today = md(p.m, p.d);
     // A day named with no month ("Dec 24,25,31", "Dec 24-26,31", "2027 Dec 24,25") is in the month (and year) named
@@ -102,6 +133,7 @@
     let mon = null, yr = null;
     return sel.split(",").some(part => {
       part = part.trim(); if (!part) return false;
+      if (new RegExp(WD + "\\[").test(part)) { const ms = part.match(new RegExp(MO, "g")); mon = ms[ms.length - 1]; yr = null; return movingHit(part, p); }
       if (/^\d{1,2}(?:\s*-\s*\d{1,2})?$/.test(part)) { if (!mon) throw new Error("day " + part); part = (yr ? yr + " " : "") + mon + " " + part.replace(/\s*-\s*/, "-"); }
       else { const ms = part.match(new RegExp(MO, "g")), ys = part.match(/\b\d{4}\b/g); if (ms) mon = ms[ms.length - 1]; yr = ys ? ys[ys.length - 1] : null; }
       // "2027 Jan 11-2027 Feb 17": a range with years is read as whole dates.
@@ -141,7 +173,11 @@
     const out = { years: null, md: null, weeks: null, wd: null, times: null, state: "open", comment };
     let m = new RegExp("^(\\d{4}(?:-\\d{4})?(?:\\s*,\\s*\\d{4}(?:-\\d{4})?)*)(?:\\s*:\\s*|\\s+(?=" + WD + "|PH|SH|\\d\\d:|off|closed|open))").exec(r); if (m) { out.years = m[1]; r = r.slice(m[0].length); }
     // Month-day part: everything up to the weekday or time part, ending at an optional ":".
-    const DN = "\\d{1,2}(?!\\d|:\\d)", MDP = "(?:\\d{4}\\s+)?(?:" + MO + "(?:\\s+" + DN + ")?(?:\\s*-\\s*(?:(?:\\d{4}\\s+)?" + MO + "(?:\\s+" + DN + ")?|" + DN + "))?|easter(?:\\s*[+-]\\d+\\s*days?)?)";
+    // A date range from or to a moving date ("Mar Su[-1]-Aug 31", "Mar 16-Oct Su[-1]", "Mar Su[-1] +1 day-Oct 31") is one
+    // month-day selector, as the opening_hours library reads it (R-14, Dec 26 2026: such hours were read as not
+    // confirmed, or as the last Sunday alone, open on no other day of the range).
+    const DN = "\\d{1,2}(?!\\d|:\\d)", ON = MO + "\\s+", MOVE = ON + WD + "\\[-?[1-5]\\](?:\\s*[+-]\\s*[1-6]\\s*days?\\b)?";
+    const MDP = "(?:" + MOVE + "\\s*-\\s*(?:" + MOVE + "|" + ON + DN + ")|" + ON + DN + "\\s*-\\s*" + MOVE + "|(?:\\d{4}\\s+)?(?:" + MO + "(?:\\s+" + DN + ")?(?:\\s*-\\s*(?:(?:\\d{4}\\s+)?" + MO + "(?:\\s+" + DN + ")?|" + DN + "))?|easter(?:\\s*[+-]\\d+\\s*days?)?))";
     m = new RegExp("^(" + MDP + "(?:\\s*,\\s*(?:" + MDP + "|" + DN + "(?:\\s*-\\s*" + DN + ")?))*)(?:\\s*:\\s*|\\s+|$)").exec(r);
     if (m) { out.md = m[1].trim(); r = r.slice(m[0].length); }
     m = /^week\s+([\d\-,\/\s]+?)(?::\s*|\s+(?=[A-Z]|\d{1,2}:))/.exec(r); if (m) { out.weeks = m[1].trim(); r = r.slice(m[0].length); }
@@ -411,9 +447,9 @@
   E.anyHour = h => { const m = /^\s*(any ?time|open all the time|open at all hours)\s*(?:[;,.(]\s*(.*))?$/i.exec(String(h || "")); return !!m && !/\d|clos|shut|gate|lock|until|\btill\b|sunset|dusk|dark/i.test(m[2] || ""); };
   E.isOsmHours = h => /^\s*(24\/7|((\d{4}|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|week|easter)\b[^;]*?\s)?\(?(\d\d:\d\d|sunrise|sunset|dawn|dusk|off|closed)\b)/.test(String(h || "")) && !/\b(am|pm|daily|closed (?:on )?(?:mon|tue|wed|thu|fri|sat|sun)|to|until|and)\b|[–—]/i.test(String(h || ""));
   // ---------- hours checked against the place's own website (part 1c's list) ----------
-  // The checked entry for a place: the same name (or one of its other names) in the same town, or the same spot on the
-  // map with nearly the same name. A sight next door with a name that only starts the same ("Old Fort Museum" beside
-  // the Old Fort) never takes the other's hours.
+  // The checked entry for a place: the same Wikidata id, the same name (or one of its other names) in the same town, or
+  // the same spot on the map with nearly the same name. A sight next door with a name that only starts the same ("Old
+  // Fort Museum" beside the Old Fort) never takes the other's hours.
   // (each name folded once and kept: the hours are read for every sight on every plan, and a tick plans the trip again;
   // tap speed, Nov 23)
   const foldMemo = new Map(), fold = x => { const k = String(x || ""); let v = foldMemo.get(k); if (v === undefined) { if (foldMemo.size > 50000) foldMemo.clear(); foldMemo.set(k, v = fold0(k)); } return v; };
@@ -421,17 +457,26 @@
   const STOP = new Set(["the", "of", "and", "de", "di", "del", "la", "le", "st", "saint", "san", "santa"]);
   const toks = x => new Set(fold(x).split(" ").filter(w => w && !STOP.has(w)));
   const jac = (a, b) => { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / (A.size + B.size - n); };
-  let BYNAME = null;
+  let BYNAME = null, BYWD = null;
+  // A place's Wikidata id: its own (a source's sight carries it), or the one its id was made from ("src-q123" from the
+  // sources, "wv~Q123" from a places file, "...~Q123" for a sight of a trip out).
+  const qidOf = p => { const w = String((p && (p.wd || p.wikidata)) || ""); if (/^q\d+$/i.test(w)) return w.toUpperCase();
+    const m = /(?:^src-|^wv~|~)(q\d+)$/i.exec(String((p && p.id) || "")); return m ? m[1].toUpperCase() : null; };
   // The same place (its name and spot) in the same town always finds the same entry, so each is looked up once per list.
   let chMemo = new Map(), chList = null;
   E.checkedHoursFor = (place, city) => {
     const L = E.CHECKED_HOURS; if (!place || !Array.isArray(L) || !L.length) return null;
     if (chList !== L) { chList = L; chMemo = new Map(); }
-    const mk = String(place.name) + "\u0000" + place.lat + "\u0000" + place.lng + "\u0000" + String(city); if (chMemo.has(mk)) return chMemo.get(mk);
+    const mk = String(place.name) + "\u0000" + place.lat + "\u0000" + place.lng + "\u0000" + String(city) + "\u0000" + (qidOf(place) || ""); if (chMemo.has(mk)) return chMemo.get(mk);
     if (chMemo.size > 20000) chMemo.clear(); const v = checkedFind(place, city, L); chMemo.set(mk, v); return v;
   };
   const checkedFind = (place, city, L) => {
-    if (!BYNAME) { BYNAME = new Map(); L.forEach(c => [c.name].concat(c.aka || []).forEach(n => { const k = fold(n); if (k) (BYNAME.get(k) || BYNAME.set(k, []).get(k)).push(c); })); }
+    if (!BYNAME) { BYNAME = new Map(); BYWD = new Map(); L.forEach(c => { [c.name].concat(c.aka || []).forEach(n => { const k = fold(n); if (k) (BYNAME.get(k) || BYNAME.set(k, []).get(k)).push(c); });
+      if (c.wd && /^q\d+$/i.test(c.wd)) BYWD.set(String(c.wd).toUpperCase(), c); }); }
+    // The same place by its Wikidata id, whatever a source names it: the sources name their sights as their Wikidata
+    // entry does, which is often not the list's name (a church and friary listed by its museum's name never found its
+    // hours, and was planned as "hours not confirmed") (R-14, Dec 26 2026, E157).
+    const q = qidOf(place); if (q && BYWD.has(q)) return BYWD.get(q);
     const here = E.fin(place.lat) && E.fin(place.lng) && (+place.lat || +place.lng) ? { lat: +place.lat, lng: +place.lng } : null, town = fold(city);
     const near = (c, km) => here && c.lat != null ? E.hav(here, c) <= km : null;
     // Same name: in the same town (or within 15 km when the town isn't named the same way).

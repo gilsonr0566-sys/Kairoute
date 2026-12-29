@@ -16,8 +16,9 @@
 // Reads the planner's finished plans for every saved test trip and 300 odd trips. Independent of how the planner chose:
 // for every wait it plans that day again, as the traveler's own order, in each order that moves one stop (or a run of
 // neighbours) to where the wait is, and with lunch put after each later stop, and compares finished days.
-//   1 CASE      the Mykonos port day as saved, the same day with the late museum as the traveler's own pick, a
-//               Venice day with a wait before lunch, and a Kyoto arrival at 5:55 am with nothing picked (a temple open
+//   1 CASE      the Mykonos port day as saved, the same day with the late museum as the traveler's own pick (and so
+//               again as kept with the facts the test plans read before Dec 26, idle-cases), a Venice day with a wait
+//               before lunch, and a Kyoto arrival at 5:55 am with nothing picked (a temple open
 //               from 6 am first: the four sights that open at 9 stay after it, and the wait before them is said),
 //               a Lisbon morning (a square open at any hour, then the cathedral, which opens at 9:30) and a Barcelona
 //               day in port (squares first, then a basilica that opens at 9): each starts later, and says so
@@ -172,6 +173,16 @@ function run(E, trips, opt = {}) {
 function cases() { const out = [], rd = f => JSON.parse(fs.readFileSync(path.join(CORPUS, f + '.json'), 'utf8'));
   { const c = rd('sample-cruise'), i = c.days.findIndex(d => d.city === 'mykonos'); if (i >= 0) { out.push({ name: 'the Mykonos port day as saved', bucket: c, only: i, want: 'gives' });
       const m = rd('sample-cruise'), d = m.days[i], all = ((m.cities.mykonos || {}).sites || []).map(s => String(s.id)); out.push({ name: 'the Mykonos port day, every stop the traveler\'s own pick', bucket: m, only: i, want: 'keeps', own: d, all }); } }
+  // Dec 26 (E159): the same day picked so, as kept for this check (idle-cases/sample-cruise-mykonos.json: the facts the
+  // test plans read for it before E156, the windmills and the church planned 9 am-5 pm with their hours not confirmed).
+  // Their guide says the windmills are open at any time, which the test plans read since, and the day picked so no longer
+  // waits twice: two planted bugs, a minute waited weighed like a minute on the move and lunch never moved to leave the
+  // waiting in one stretch, went uncaught (on the test trips the first changes 12 days and the second 7, none that this
+  // check fails).
+  // Kept, the day still takes the long way round with the first and waits twice with the second.
+  { const f = path.join(__dirname, 'idle-cases', 'sample-cruise-mykonos.json');
+    if (fs.existsSync(f)) { const k = JSON.parse(fs.readFileSync(f, 'utf8')), m = Object.assign(rd(k.trip), { keptFacts: true }), i = m.days.findIndex(d => d.date === k.date && d.city === k.city);
+      if (i >= 0) { const d = m.days[i]; d.sites = k.sites; out.push({ name: 'the Mykonos port day as kept on Dec 26, every stop the traveler\'s own pick', bucket: m, only: i, want: 'keeps', own: d, all: ((m.cities[d.city] || {}).sites || []).map(s => String(s.id)) }); } } }
   { const c = rd('g19-venice'), i = c.days.findIndex(d => d.date === '2027-05-16'); if (i >= 0) out.push({ name: 'a Venice day with a wait before lunch', bucket: c, only: i, want: 'fills' }); }
   // Dec 24: a Kyoto arrival at 5:55 am with nothing picked, an odd trip kept for the take-over check: a temple open from
   // 6 am first, and four sights that open at 9 after it. They stay, and the wait before them is said.
@@ -186,7 +197,7 @@ function cases() { const out = [], rd = f => JSON.parse(fs.readFileSync(path.joi
     if (i >= 0) out.push({ name: what, bucket: c, only: i, want: 'later', door }); }
   // (each kept day planned with the facts it was kept with: tools/beta2/engine.cjs, keptFacts)
   return out; }
-function caseFails(E) { const fails = [], cs = cases(); if (cs.length < 6) fails.push('the saved case days are not in the test trips any more (update this check)');
+function caseFails(E) { const fails = [], cs = cases(); if (cs.length < 7) fails.push('the saved case days are not in the test trips any more (update this check)');
   for (const t of cs) { let p0; try { p0 = plan(E, t.bucket)[t.only]; } catch (e) { fails.push(`${t.name}: does not plan`); continue; }
     if (t.want === 'keeps') { // the traveler picks what the app planned plus the sight it left out for its wait
       const b = E.applyPlaces(JSON.parse(JSON.stringify(t.bucket)), places), sites = ((b.cities[t.own.city] || {}).sites || []).concat((b.cities[t.own.city] || {}).farther || []);
@@ -219,7 +230,7 @@ function caseFails(E) { const fails = [], cs = cases(); if (cs.length < 6) fails
   const odd = oddTrips(); let bad = 0;
   if (!odd) { log('NOT TESTED: the odd trips could not be made'); bad++; }
   const c = caseFails(E); if (c.length) bad += c.length;
-  log(`1 CASE      ${c.length ? 'FAIL ' + c.join('; ') : 'ok   Mykonos: no wait in the middle of the day, the 4 pm museum gives way and is named; picked by the traveler it stays, its wait is one stretch, is said, and the day is no longer way round; Venice: the wait before lunch is filled; Lisbon and Barcelona: the day starts later for a door after its first stops, and says so; Kyoto: the 9 am sights stay after the temple open from 6 am, and the wait is said'}`);
+  log(`1 CASE      ${c.length ? 'FAIL ' + c.join('; ') : 'ok   Mykonos: no wait in the middle of the day, the 4 pm museum gives way and is named; picked by the traveler it stays, its wait is one stretch, is said, and the day is no longer way round, also as kept with the facts read before Dec 26; Venice: the wait before lunch is filled; Lisbon and Barcelona: the day starts later for a door after its first stops, and says so; Kyoto: the 9 am sights stay after the temple open from 6 am, and the wait is said'}`);
   const all = run(E, saved.concat(odd || [])); log(`2 EVERY DAY ${all.days} days the app orders, of ${saved.length} saved and ${odd ? odd.length : 0} odd trips; ${all.waited} still have a wait of ${E.IDLE_MIN} min or more in the middle of the day, ${all.tried} other orders planned for them; ${all.prefixed} wait at a door after only stops and plain ways from the start`);
   if (all.fails.length) { bad += all.fails.length; log(`FAIL ${all.fails.length}:`); all.fails.slice(0, 12).forEach(f => log('       ' + f)); }
   else log('ok   no wait that another order fills with nothing worse, no unpicked sight keeps the traveler an hour at its door when leaving it out takes that hour away, no sight left out for a wait that was the hour\'s, no wait the day could simply start later for, every wait left is said');

@@ -50,7 +50,8 @@ if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") 
 //                  on a fixed day, the end the traveler set on a hotel day). len = endBy - start.
 //   finish         when the plan's last stop and the ride back are done.
 //   left           time left to fill: what Choose sights' bar, the free time row and the notes all say.
-//   leaveBy        when to leave the last stop (or the free time) to be back by endBy: the countdown's own time.
+//   leaveBy        when to leave the last stop (or the free time) to be back by endBy: the countdown's own time before
+//                  the day (on the day itself the countdown counts from wherever the traveler is; this stays the plan's).
 //   allAboard      the ship's all-aboard time on the port's clock (port and boarding days).
 // Where the traveler is when the way back begins: the plan's last stop or meal ashore (lunch back on board comes after the
 // ride back); with none, the top of the cable car (or funicular) ridden up at the start; else the start itself. One answer
@@ -96,7 +97,10 @@ function dayFacts(d, plan) {
   let back = 0; for (let k = j + 1; j >= 0 && k < its.length; k++) { const it = its[k]; if (it.type === "travel") back += (it.leg && it.leg.min) || 0;
     else if (it.type === "fixed") back += (it.place && it.place.minutes) || 0; else if (it.type === "end") break; }
   let leaveBy = plan.endBy - back;
-  if (fixed && typeof alarmState === "function") { try { const st = alarmState(d, plan); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy); } catch (e) {} }
+  // The plan's own leave-by (the countdown's time before the day). On the day itself the countdown counts from wherever
+  // the traveler is, and the free time row is about the last stop: it keeps that stop's own time (Dec 27, E168: on the day,
+  // from the morning's first stop, Chania's free time row said "Leave here by 4:16 pm", 12 minutes before its own 4:28 pm).
+  if (fixed && typeof alarmState === "function") { try { const st = alarmState(d, plan, { before: true }); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy); } catch (e) {} }
   const aa = (d.type === "port" || d.type === "embark") && d.allAboard ? shipToPort(d, d.allAboard) : null;
   // The time left is never more than the time from the end of the last stop to the leave-by: a boat back on its own
   // sailings keeps the plan's time, so minutes the plan is back early are spare at the ship, never free time where the

@@ -99,7 +99,7 @@ function voyPortPanel(o) {
   const facts = [["Money", b.currency], ["Tipping", b.tipping], ["Staying safe", b.safety], ["Water", b.water], ["Plugs", b.plugs], ["Emergency", b.emergency]].filter(x => x[1]);
   const pr = city && city.primer && city.primer.text;
   const fold = (k, title, body, open) => body ? `<details class="card foldlist voyfold" data-voy-fold="${k}" ${open || voyOpen.has(k) ? "open" : ""}><summary>${title}</summary><div class="voyin">${body}</div></details>` : "";
-  return `<div class="card voyday"><div class="voytop"><div><span class="eyebrow">${esc(voyWhen(o))} · ${esc(typeInfo(o.type).short)}</span><h3>${esc(dayName(o))}</h3><p class="lede small">${esc(voyTimes(o, plan))}</p></div>
+  return `<div class="card voyday"><div class="voytop"><div><span class="eyebrow">${esc(voyWhen(o))} · ${esc(kindOf(o).short)}</span><h3>${esc(dayName(o))}</h3><p class="lede small">${esc(voyTimes(o, plan))}</p></div>
       <div class="voyacts"><button class="btn small" data-voyopen="${i}:plan">Open the day plan</button><button class="btn ghost small" data-voyopen="${i}:sites">Choose sights</button></div></div>
     ${checks.length ? `<div class="banner warn">${checks.map(esc).join(" ")}</div>` : ""}
     ${rows ? `<ol class="voyplan">${rows}</ol>` : voyEmpty(o, i)}</div>

@@ -25,6 +25,7 @@ const SCROLLS = [
   [c => /(^|,)jump=/.test(c.data), 'in the Guide, Next and the stop list open that stop\'s chapter from its top', 'opens'],
   [(c, x) => !c.act && c.tag === 'button' && /^(Build the guide|Save)$/.test(c.label) && x.view === 'trip', "a day's Build the guide shows its progress and its answer at the top of the page and the page goes there", 'opens'],
   [c => c.act === 'suggesttour', 'Suggest my tour answers in a note and the page goes to the note (the pinned leave-by strip gives way to the full card there)', 'opens'],
+  [c => c.act === 'shipcheck' || c.act === 'livereplan', "on the day, the countdown's Check the ship's clock and Running late? Re-plan from now go to the Day plan and bring the question, or the re-plan's note, into view (E175)", 'opens'],
   [(c, x, r) => c.kind === 'fold' && (r.scrolls || []).some(s => /placeMenu/.test(s)), 'a menu too tall to fit above or below its button: the page moves just enough for the whole menu to show under it'],
 ];
 exports.SCROLLS = SCROLLS;
