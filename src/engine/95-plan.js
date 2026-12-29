@@ -145,6 +145,10 @@
         // "no meal while the place is shut", Nov 23).
         if (fx && fx.oh && fx.oh.spans && fx.oh.spans.length && !fx.closed) it.openSpans = fx.oh.spans.map(s => s.slice(0, 2)); }
       Object.assign(it, point(whereIs(x)));
+      // What a ride from this place is worked out with (its height, the water it is across, a boat-only note): a re-plan on
+      // the day starts where the traveler is, and its first ride must be the one a ride from this place would be (Dec 29,
+      // T12: re-planned at a church on an island, the day walked the traveler across the water to the next stop).
+      const wi = whereIs(x); if (wi) { const rf = {}; for (const k of E.RIDE_READS.from) if (wi[k] != null && wi[k] !== "") rf[k] = wi[k]; if (Object.keys(rf).length) it.rideFrom = rf; }
       items.push(it);
     }
     // A lunch brought along in the middle of a long visit (lunchFor times the visit in two parts around it): one visit on the

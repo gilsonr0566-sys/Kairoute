@@ -216,8 +216,10 @@
     // Running late on the day (the app's re-plan, d.live): the rest of the day from where the traveler is, at the time of
     // the re-plan, after the visit they are finishing. The day's end, its fixed steps and its time to leave by stay as they
     // were. A day too late for them by now is never started earlier to fit (below): it runs over, and says so.
+    // (the day as the planner gets it then: E.liveOver below)
     if (d.live && E.fin(d.live.at) && E.fin(d.live.lat) && E.fin(d.live.lng)) {
-      const here = { id: "live-here", name: d.live.name || "Where you are", lat: d.live.lat, lng: d.live.lng, minutes: 0 };
+      // (with what is known of the place for a ride from it: E.liveOver; across the water, the way on is a boat)
+      const here = Object.assign({}, d.live.facts || {}, { id: "live-here", name: d.live.name || "Where you are", lat: d.live.lat, lng: d.live.lng, minutes: 0 });
       w.start = d.live.at; w.head = d.live.finish > 0 ? [here, fixed(here, "Finish your visit to " + (d.live.name || "this stop"), d.live.finish)] : [here];
       w.sightFrom = w.start + chain(w.head, tr); w.live = true; delete w.nightArrive;
     }
@@ -235,5 +237,26 @@
       if (bare > w.endBy) { const early = bare - w.endBy; w.plannedStart = w.start; w.start -= early; if (E.fin(w.sightFrom)) w.sightFrom -= early; w.leaveEarly = early; w.notes.push("leaveEarly"); }
     }
     return w;
+  };
+  // Running late on the day: what the day is planned with instead of its own picks, from the app's re-plan (L: where the
+  // traveler is, at what time, the visit they are finishing, the stops done and the meals eaten) and the day's plan as it
+  // was (ep). Only the stops that plan has and that are not done yet: never a stop done, never one it did not have, never
+  // an extra it added only to fill time. The meals eaten are left out and nothing is locked. The day's own end, its ride
+  // back and its time to be back are not given here: they stay the day's own. One copy, so the app (its day planned
+  // alone) and the check of every re-plan (tools/truth/replan-check.cjs) plan the same day.
+  // Where the traveler is starts with what the plan knows of that place for a ride from it (the plan's rideFrom): at a
+  // stop or a meal of the plan, all of it (its height too); anywhere else (the phone's position), the side of the water
+  // of the plan's nearest place, as a place to eat takes the island it is nearest (part 7). Without it a re-plan at a
+  // church on an island walked the traveler across the water to the next stop (Dec 29, T12).
+  const WATER = ["acrossWater", "travelNote", "access"];
+  E.liveOver = (L, ep, prefs) => {
+    const done = new Set(((L && L.done) || []).map(String)), ate = new Set((L && L.ate) || []), items = (ep && ep.items) || [];
+    const only = [...new Set(items.filter(x => x.t === "stop" && x.id != null && !x.bonus && !done.has(String(x.id))).map(x => String(x.id)))];
+    const mealPrefs = Object.assign({}, prefs || {}); for (const m of ate) mealPrefs[m] = Object.assign({}, mealPrefs[m] || {}, { skip: true });
+    let near = null, nd = Infinity;
+    if (E.fin(L.lat) && E.fin(L.lng)) for (const x of items) if (x.t !== "ride" && E.fin(x.lat) && E.fin(x.lng)) { const k = E.hav(x, L); if (k < nd) { nd = k; near = x; } }
+    const at = near && nd <= 0.05 && near.name === L.name, rf = (near && near.rideFrom) || {}, facts = {};
+    for (const k of Object.keys(rf)) if (at || (WATER.includes(k) && (k !== "travelNote" || E.byBoat(rf[k])) && (k !== "access" || E.waterOnly(rf)))) facts[k] = rf[k];
+    return { live: Object.assign({ at: Math.round(L.at), lat: L.lat, lng: L.lng, name: L.name || "", finish: Math.max(0, Math.round(L.finish || 0)) }, Object.keys(facts).length ? { facts } : {}), only, locked: null, mealPrefs };
   };
 })(KEngine);

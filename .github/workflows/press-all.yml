@@ -26,6 +26,7 @@ jobs:
       target: ${{ steps.q.outputs.target }}
       run: ${{ steps.q.outputs.run }}
       sizes: ${{ steps.q.outputs.sizes }}
+      shares: ${{ steps.q.outputs.shares }}
       depth: ${{ steps.q.outputs.depth }}
     steps:
       - uses: actions/checkout@v4
@@ -43,17 +44,19 @@ jobs:
           let trips=(byHand?process.env.IN_TRIPS:(q.trips||[]).join(','))||'all'; trips=trips==='all'?all:trips.split(',').filter(t=>all.includes(t));
           const sizes=(q.sizes&&!byHand?q.sizes:['phone','tablet']).filter(s=>['phone','tablet','upright'].includes(s));
           const run=String((byHand?'':q.run)||'run').replace(/[^A-Za-z0-9._-]/g,'-')+'-'+process.env.GITHUB_RUN_NUMBER;
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,'trips='+JSON.stringify(trips)+'\ntarget='+(target==='build'?'build':'live')+'\nrun='+run+'\nsizes='+JSON.stringify(sizes)+'\ndepth='+(+q.depth>0&&!byHand?+q.depth:4)+'\n');"
+          // Each trip and size is pressed in shares side by side, each within its job's time. The example and group trips take
+          // 10 to 11 hours of pressing for each size (Dec 27, E173), more than four shares of 170 min can hold: they get eight.
+          const of=t=>t==='example'||t==='group'?8:4, shares=[];
+          for(const t of trips)for(const s of sizes)for(let k=1;k<=of(t);k++)shares.push({trip:t,size:s,part:k,of:of(t)});
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'trips='+JSON.stringify(trips)+'\ntarget='+(target==='build'?'build':'live')+'\nrun='+run+'\nsizes='+JSON.stringify(sizes)+'\nshares='+JSON.stringify(shares)+'\ndepth='+(+q.depth>0&&!byHand?+q.depth:4)+'\n');"
   press:
     needs: plan
     strategy:
       fail-fast: false
       max-parallel: 8 # leaves runners for the release gate
       matrix:
-        trip: ${{ fromJson(needs.plan.outputs.trips) }}
-        size: ${{ fromJson(needs.plan.outputs.sizes) }}
-        part: [1, 2, 3, 4] # each trip's screens in four shares, side by side
-    name: "${{ matrix.trip }} ${{ matrix.size }} ${{ matrix.part }}/4"
+        share: ${{ fromJson(needs.plan.outputs.shares) }} # each trip's screens in shares, side by side (plan: 4, or 8 for the longest)
+    name: "${{ matrix.share.trip }} ${{ matrix.share.size }} ${{ matrix.share.part }}/${{ matrix.share.of }}"
     runs-on: ubuntu-latest
     timeout-minutes: 170
     steps:
@@ -66,19 +69,19 @@ jobs:
         run: sh build-beta2.sh
       - name: Press every control
         env:
-          TRIPS: ${{ matrix.trip }}
-          SIZES: ${{ matrix.size }}
+          TRIPS: ${{ matrix.share.trip }}
+          SIZES: ${{ matrix.share.size }}
           OUT: press-out
-          PART: ${{ matrix.part }}/4
+          PART: ${{ matrix.share.part }}/${{ matrix.share.of }}
           BUDGET_MIN: 140
           MAXDEPTH: ${{ needs.plan.outputs.depth }}
         run: node tools/client/press-all.cjs ${{ needs.plan.outputs.target == 'build' && 'beta2-site/index.html' || 'https://gilsonr0566-sys.github.io/Kairoute-Beta2/' }} 2>&1 | tee press-out.log | grep -vE "^   [·↻.]" || true
       - if: always()
-        run: mkdir -p press-out && cp press-out.log press-out/${{ matrix.trip }}-${{ matrix.size }}-${{ matrix.part }}.log || true
+        run: mkdir -p press-out && cp press-out.log press-out/${{ matrix.share.trip }}-${{ matrix.share.size }}-${{ matrix.share.part }}.log || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: press-${{ matrix.trip }}-${{ matrix.size }}-${{ matrix.part }}
+          name: press-${{ matrix.share.trip }}-${{ matrix.share.size }}-${{ matrix.share.part }}
           path: press-out
           retention-days: 14
   report:
@@ -113,10 +116,14 @@ jobs:
           mkdir -p /tmp/keep && cp got/summary.md got/summary.json got/report.log /tmp/keep/ 2>/dev/null || true
           for f in got/*.json; do case "$f" in *summary.json) ;; *) gzip -9 -c "$f" > "/tmp/keep/$(basename "$f").gz";; esac; done
           cp got/*.log /tmp/keep/ 2>/dev/null || true
-          git fetch -q origin press-all-results 2>/dev/null && git checkout -q -B press-all-results FETCH_HEAD || git checkout -q --orphan press-all-results
-          git rm -rq --cached . 2>/dev/null || true; git clean -fdxq -e got || true
+          # The build (sh build-beta2.sh) changes two tracked files (index.html, version.txt): the switch must not keep them, or it
+          # fails and every push after it is refused (Dec 27, E173: nothing reached this branch after Nov 27). Earlier runs stay.
+          if git fetch -q origin press-all-results 2>/dev/null; then git checkout -q -f -B press-all-results FETCH_HEAD
+          else git checkout -q -f --orphan press-all-results; git rm -rq --cached . 2>/dev/null || true; fi
+          git clean -fdxq -e got || true
           mkdir -p "$D" && cp /tmp/keep/* "$D/" && git add "$D" && git commit -qm "Every button pressed: ${{ needs.plan.outputs.target }} ${{ needs.plan.outputs.run }}"
-          for i in 1 2 3 4; do git push -q origin HEAD:press-all-results && break; git pull -q --rebase origin press-all-results || true; sleep 5; done
+          ok=0; for i in 1 2 3 4; do if git push -q origin HEAD:press-all-results; then ok=1; break; fi; git pull -q --rebase origin press-all-results || true; sleep 5; done
+          [ "$ok" = 1 ] || { echo "::error::The summary could not be kept on the results branch: every push was refused"; exit 1; }
       - name: Fail when a rule was broken or a control was not pressed
         if: steps.rep.outputs.code != '0'
         run: exit 1

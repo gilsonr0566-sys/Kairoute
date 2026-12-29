@@ -6,9 +6,15 @@
 // dump=<words> also prints, for each day printed, the planner's notes and the guide facts of the sights matching them;
 // bucket=1 prints the whole trip as the planner gets it on the live site (gzip, base64, in numbered lines BUCKET64 k/n),
 // to keep as a test trip with the live guides (the container that runs the checks can't reach the outside data).
+// replan=<hh:mm> (24-hour, the day's own clock): on each day printed, the phone's clock is set inside the day at that time
+// and "Running late? Re-plan from now" is pressed from the day's first stop (through the app's own test hook, as the day
+// check does); the stops before and after, the note on the screen and the phone alert are printed (E178: a re-plan that
+// changed nothing said that everything still fits).
 const { chromium } = require('playwright');
 const URL0 = process.env.URL || 'https://gilsonr0566-sys.github.io/Kairoute-Beta2/', DAY = process.env.DAY || '', DATE = process.env.DATE || '';
 const Q = new URLSearchParams(URL0.split('?')[1] || ''), ASOF = Q.get('asof') || '', DUMPRE = Q.get('dump') ? new RegExp(Q.get('dump'), 'i') : null, BUCKET = Q.get('bucket') === '1';
+const REPLAN = /^\d{1,2}:\d\d$/.test(Q.get('replan') || '') ? Q.get('replan').split(':').reduce((h, m) => +h * 60 + +m) : null;
+const clockOf = m => { m = Math.round(m); const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
 const URL = URL0.split('?')[0];
 (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' }); const p = await ctx.newPage();
   p.on('pageerror', e => console.log('PAGE ERROR ' + e.message));
@@ -24,6 +30,24 @@ const URL = URL0.split('?')[0];
   console.log('DAYS ' + days.map(d => `${d.i}:${d.date} ${d.dest}`).join(' / '));
   const hit = days.filter(d => (!DAY || d.dest.toLowerCase().includes(DAY.toLowerCase())) && (!DATE || String(d.date).includes(DATE)));
   for (const d of hit.slice(0, 2)) { await p.locator(`[data-day="${d.i}"]`).first().click().catch(() => {}); await p.waitForTimeout(20000);
+    if (REPLAN != null) { // the phone's clock inside the day (its own clock), then a re-plan from its first stop
+      const noon = Date.parse(d.date + 'T12:00:00Z'); await p.clock.setFixedTime(new Date(noon));
+      const now0 = await p.evaluate(i => { window.__kairouteGo('day', i); const a = window.__kairouteLiveTest.alarm(i); return a ? a.now : null; }, d.i);
+      if (!Number.isFinite(now0)) console.log(`REPLAN day ${d.i}: the day cannot be set as today`);
+      else { await p.clock.setFixedTime(new Date(noon + (REPLAN - now0) * 60e3)); await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); }, d.i); await p.waitForTimeout(8000);
+        const plan = () => p.evaluate(i => window.__kairouteLiveTest.plan(i), d.i), list = x => x ? x.stops.map(s => `${s.name} ${clockOf(s.t)}`).join(' | ') : 'no plan';
+        const before = await plan(), a0 = await p.evaluate(() => window.__kairouteLiveTest.alerts().length);
+        if (!before || !before.stops.length) console.log(`REPLAN day ${d.i}: no plan with stops`);
+        else { const first = before.stops[0].name;
+          const ok = await p.evaluate(([i, name]) => window.__kairouteLiveTest.replan(i, { at: { type: 'stop', place: { name } } }), [d.i, first]);
+          await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('plan'); }, d.i); await p.waitForTimeout(8000);
+          const after = await plan(), note = await p.evaluate(() => { const n = document.getElementById('liveNote'); return n ? n.innerText.replace(/\s+/g, ' ').trim() : (document.querySelector('.banner') || {}).innerText || ''; });
+          const alerts = await p.evaluate(n => window.__kairouteLiveTest.alerts().slice(n), a0);
+          console.log(`\n----- REPLAN day ${d.i} at ${clockOf(REPLAN)} from ${first}: made ${ok}, the day re-planned ${!!(after && after.live)} -----`);
+          console.log(`BEFORE ${list(before)} (back by ${clockOf(before.endBy)})`);
+          console.log(`AFTER  ${list(after)} (back by ${after ? clockOf(after.endBy) : '?'}, ends ${after ? clockOf(after.end) : '?'}${after && after.over ? ', RUNS OVER' : ''})`);
+          console.log(`STOPS PLANNED BEFORE ${clockOf(REPLAN)}: ${after ? after.stops.filter(s => s.t < REPLAN - 0.5).map(s => s.name).join(', ') || 'none' : '?'}`);
+          console.log(`NOTE ${note.slice(0, 600)}`); console.log(`ALERT ${JSON.stringify(alerts).slice(0, 600)}`); } } }
     console.log(`\n===== DAY ${d.i} ${d.date} ${d.dest} (${d.type}) =====\n` + (await p.evaluate(() => (document.querySelector('main') || document.body).innerText)));
     if (DUMPRE) console.log(`\n----- PLANNER ${d.i} -----\n` + await p.evaluate(([i, re]) => { const R = new RegExp(re, 'i'), out = [];
       try { const pl = (window.__kairouteEngine2 ? window.__kairouteEngine2() : [])[i] || {}; out.push('ITEMS ' + (pl.items || []).map(x => `${x.t}:${x.name || x.id || ''}${x.min ? ' ' + x.min + 'm' : ''}${x.includes ? ' [incl ' + x.includes.join(', ') + ']' : ''}`).join(' | '));
