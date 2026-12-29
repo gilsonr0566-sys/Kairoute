@@ -41,7 +41,7 @@ Three things were wrong with how the app was checked.
 
 ### After every change (the release check)
 
-Every change to the Beta 2 code runs 22 parts side by side (parts 10 and 12 in shares of their own), each part from
+Every change to the Beta 2 code runs 23 parts side by side (parts 10 and 12 in shares of their own), each part from
 about 20 minutes to about an hour, so the whole check takes one to two hours. Each part has a time limit that a runner a
 third slower than its slowest run still fits in, and the report warns of a part past three quarters of its limit before
 one is cut off. **BUILT**
@@ -58,10 +58,11 @@ one is cut off. **BUILT**
 4. **Leaks and stress.** Wasted time, zig-zags, rides slower than walking, overfilled days; the text kept for a ride
    answer; the day's main sight at the right hour; one place is one stop. **4b:** a stay's days share its sights by the
    hours of each day; a sight left out is said beside the day shown, with that day's numbers and every stop it would make late; the hours reader.
-5. **Phone flow.** The real app at phone size: taps, ticks, timing. **5b:** days swapped, removed and locked. **5c:** the day itself: every ship, train and flight day with the phone's clock set inside it, at four moments, on phone and tablet (the app's own guard, the countdown, the ship's clock question, nothing laid over the plan).
+5. **Phone flow.** The real app at phone size: taps, ticks, timing. **5b:** days swapped, removed and locked. **5c:** the day itself: every ship, train and flight day with the phone's clock set inside it, at four moments, on phone and tablet (the app's own guard, the countdown, the ship's clock question, nothing laid over the plan). **5d:** the re-plan the app makes by itself from the phone's position, on the first shore day of every saved trip with two stops apart: none for a traveler on time at a stop and walking on, opening the app on the way or partway through a visit, or walking past a stop stayed at; one, said as it is, for a traveler who stays late.
 6. **What the traveler sees.** Screen rules on every day, phones set to other time zones, no signal, trips saved by
    the last two published versions, trips saved oddly (by another version, a damaged copy, another device or a group's
-   owner) opening on every screen, 5 screen sizes, all recorded voices, and the app's own safety guard.
+   owner) opening on every screen, the saved test trips opened as the app itself keeps them, 5 screen sizes, all
+   recorded voices, and the app's own safety guard.
 7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
    outside text never run as code, the app claims nothing the AI can't do.

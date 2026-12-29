@@ -434,8 +434,35 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  gps:
+    # Dec 29 (E184): the re-plan the app makes by itself from the phone's position. No check had ever given the app a
+    # position on a day of the trip; this part does, on every saved trip's first shore day with two stops apart.
+    name: "5d The re-plan by the phone's position: on time at a stop and walking on, opened on the way or partway through a visit, walking past a stop stayed at, staying late (5 planted bugs caught)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30  # Dec 29 (E184): a new part; the whole check took 16.4 min in a 4-core container (986 s: 37 days, 592 moments, then the 5 planted bugs) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 23
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: The re-plan by the phone's position on the first shore day of the example trip and of every saved test trip with two stops 300 m or more apart, phone size, with its 5 planted bugs (R-42, E184)
+        run: node tools/ui/gps-replan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-gps
+          path: part
+          if-no-files-found: ignore
+
   screen:
-    name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, sizes, voices, the guard"
+    name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, the saved test trips as the app keeps them, sizes, voices, the guard"
     runs-on: ubuntu-latest
     # Dec 27 (E170): the check of trips saved oddly took 3 min on the cloud machine; this part took 18.6 min before it
     # (run 52131288932).
@@ -459,6 +486,12 @@ jobs:
         # Dec 27 (E170): the press-every-button run found a trip whose days had no way of travel stopping the Trip page
         # with an error; its odd group runs only at night and after a publish, never here.
         run: node tools/ui/odd-saved-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The saved test trips open as the app itself keeps them, with the shared loader the screen checks move onto, all 42 read against the saved trips, 4 with every guide given as written; 6 planted bugs caught (R-26)
+        if: always()
+        # Dec 29 (E181): every screen check gave the app the saved trips' guides in the planner's form, so the app filed them
+        # under one empty name (on the 5 multi-city trips every port day was planned on the Athens guide) and far places lost
+        # their travel notes (the Capri day by road). The check took 1.6 min in a 4-core container with nothing beside it.
+        run: node tools/client/saved-trip-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
@@ -779,7 +812,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:
