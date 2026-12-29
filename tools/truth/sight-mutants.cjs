@@ -91,6 +91,8 @@ const MUTANTS = [
     was: 'A stadium saved as a "Park or garden" by its name kept that kind though the sources say what it is (live Hamburg, Dec 27)' },
   { id: 'facts-not-kept', from: 'if (srcKnown(x)) s.srcFacts = srcFactsOf(x);', to: '',
     was: 'An older saved stop never keeps the facts it is judged on, so a later answer that leaves it out knows nothing of it (Dec 27)' },
+  { id: 'saved-stadium-must-see', from: 'if (s && s.mustSee && (s.srcOnly || s.famousFix) && sportOnly(s)) s.mustSee = false;', to: '',
+    was: 'A football stadium kept as a must-see by a guide saved before the rule, so the saved Split day opened there offline (Dec 29; escapes E185)' },
 ];
 const html = fs.readFileSync(file, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sight-mutants-'));
 const real = spawnSync('node', [CHECK, file], { encoding: 'utf8' });
