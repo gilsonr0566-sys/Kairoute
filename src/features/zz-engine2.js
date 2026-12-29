@@ -384,10 +384,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
   // so the day stayed as it was, at its morning times, under "Re-planned at 2:18 pm ... Everything left still fits").
   function livePlan(d, i, ep) {
     if (!ep || ep.error || !Array.isArray(ep.items)) return ep;
-    const L = d.live, done = new Set((L.done || []).map(String)), ate = new Set(L.ate || []);
-    const rest = [...new Set(ep.items.filter(x => x.t === "stop" && x.id != null && !x.bonus && !done.has(String(x.id))).map(x => String(x.id)))];
-    const prefs = Object.assign({}, mealPrefsFor(d) || {}); for (const m of ate) prefs[m] = Object.assign({}, prefs[m] || {}, { skip: true });
-    const over = { live: { at: Math.round(L.at), lat: L.lat, lng: L.lng, name: L.name || "", finish: Math.max(0, Math.round(L.finish || 0)) }, only: rest, locked: null, mealPrefs: prefs };
+    const over = E.liveOver(d.live, ep, mealPrefsFor(d)); // (the engine's one copy: the check of every re-plan plans with it too)
     const was = aloneOver, wasAlone = alone; aloneOver = over; alone = d; let lp;
     try { lp = (tripPlans().plans || [])[i]; } finally { aloneOver = was; alone = wasAlone; }
     if (!lp || lp.error) return { error: (lp && lp.error) || "The rest of the day couldn't be planned from here." };

@@ -119,6 +119,40 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  replan:
+    name: "2c Safety: every re-plan on the day, 15, 45 and 90 min late at every stop and lunch of every saved and odd trip, read by the independent check"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25  # Dec 29 (T12, E180): a new part; its steps took 11.0 min locally (the odd trips made 1.7, every re-plan 5.1, the planted bugs 3.7, setup 0.5), and a runner 1.35 times slower needs 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # The independent lunch rule reads map hours with the opening_hours library, never the planner's reader.
+      - run: npm i --no-save opening_hours@3.16.0
+      # The same 300 odd trips as part 2 (seed 1). Their own checks are part 2's, so their lines stay out of this part's log.
+      - run: NOZIG=1 SLOW_MS=5000 node tools/beta2/odd-trips.cjs --n 300 --seed 1 --warn walk --out odd-trips.json > "$RUNNER_TEMP/odd-made.log" 2>&1 || true
+      - name: Every re-plan on the day, from every stop and lunch of every saved test trip and the 300 odd trips, 15, 45 and 90 min late, each re-planned day read by the independent check (R-06, R-03; T12; E178, E180)
+        if: always()
+        run: |
+          touch "$RUNNER_TEMP/out.log"
+          if [ -s odd-trips.json ]; then node tools/truth/replan-check.cjs --corpus --trips odd-trips.json --show 10 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+          else echo "NOT TESTED: the odd trips could not be made, so only the saved test trips were re-planned" | tee -a "$RUNNER_TEMP/out.log"; node tools/truth/replan-check.cjs --corpus --show 10 2>&1 | tee -a "$RUNNER_TEMP/out.log"; exit 1; fi
+      - name: Each planted defect of a re-plan caught by its own rule (7 planted bugs)
+        if: always()
+        run: node tools/truth/replan-check.cjs --proof 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-replan
+          path: part
+          if-no-files-found: ignore
+
   engine:
     name: "3 Engine: engine rules, rides, the plan ledger, locks"
     runs-on: ubuntu-latest
@@ -745,7 +779,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, mutants, engine, hours, daylight, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:

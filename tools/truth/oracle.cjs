@@ -122,6 +122,15 @@ function lunchRules(d, its, ctx, add) {
   }
 }
 
+// The side of the water the traveler is on after a run of rides that ends at place x: a boat (a ferry, a water taxi;
+// a tender from ship to shore and a cable car land on the town's side) crosses to the other side, but a boat from one
+// place across the water to another (an island to the next, Venice: San Pietro di Castello to San Giorgio Maggiore)
+// keeps the traveler across the water.
+const BOAT = /ferry|boat|water ?taxi|sea ?bus|hydrofoil|catamaran/i;
+const crossed = (away, run, x, wet) => run.some(q => BOAT.test(kindOf(q) + ' ' + (q.how || '') + ' ' + (q.name || ''))) ? (away && x.t === 'stop' && x.id && wet(x) ? true : !away) : away;
+// The side a traveler following the plan is on at its item k (true: across the water), the day starting on the town's side.
+function sideAt(its, wet, k) { let away = false, run = []; for (let j = 0; j <= k && j < its.length; j++) { const x = its[j]; if (x.t === 'ride') { run.push(x); continue; } away = crossed(away, run, x, wet); run = []; } return away; }
+
 function checkDay(d, p, ctx) {
   const out = [], add = (rule, sev, msg) => out.push({ rule, sev, msg });
   if (!d || d.noShore || d.type === 'sea' || !p || p.error || !Array.isArray(p.items)) return out;
@@ -144,13 +153,15 @@ function checkDay(d, p, ctx) {
   // ---- water: the day starts on the town's side of the water; a run of rides with a boat (ferry, tender, cable car) in it
   // crosses to the other side and back. A stop the place's own facts put across the water (ctx.wet) must be on the far
   // side when it is reached, and a stop that is not must be on the town's side: a walk or taxi to an island fails.
-  if (ctx && ctx.wet) { let away = false, run = [];
-    const BOAT = /ferry|boat|water ?taxi|sea ?bus|hydrofoil|catamaran/i; // a tender (ship to shore) and a cable car land on the town's side
+  // The day ends on the town's side when it ends where it started (the ship's pier, the hotel): a taxi back to the ship
+  // from an island fails (Dec 29, E180: a day re-planned on Capri went back to the ship in Naples by "Taxi or car").
+  // (A day re-planned on the day starts where the traveler is: ctx.away0 says that is across the water, and ctx.home is
+  // where the day itself started.)
+  if (ctx && ctx.wet) { let away = !!ctx.away0, run = []; const home = (ctx.home && pos(ctx.home)) ? ctx.home : its.find(y => y.t === 'start' && pos(y));
     for (const x of its) { if (x.t === 'ride') { run.push(x); continue; }
-      // A boat from one place across the water to another (an island to the next, Venice: San Pietro di Castello to San
-      // Giorgio Maggiore) keeps the traveler across the water; any other boat crosses to the other side.
-      if (run.some(q => BOAT.test(kindOf(q) + ' ' + (q.how || '') + ' ' + (q.name || '')))) away = away && x.t === 'stop' && x.id && ctx.wet(x) ? true : !away;
+      away = crossed(away, run, x, ctx.wet);
       if (x.t === 'stop' && x.id) { const w = ctx.wet(x); if (w !== away) add('water', 'S1', `${x.name} is ${w ? 'across the water' : 'on the town\'s side'}, but the plan reaches it by ${run.length ? run.map(q => kindOf(q) + ' ' + (q.min || 0) + ' min').join(' + ') : 'no ride'}${w ? ' with no boat' : ' without crossing back'}`); away = w; }
+      if (x.t === 'end' && away && home && pos(x) && hav(x, home) <= 0.3) add('water', 'S1', `${x.name || 'the day\'s end'}, where the day started, is on the town's side, but the plan reaches it from across the water by ${run.length ? run.map(q => kindOf(q) + ' ' + (q.min || 0) + ' min').join(' + ') : 'no ride'} without crossing back`);
       run = []; } }
   // ---- physics + drift + absurd rides: a run of ride items between two places is one journey (walk to the pier, the
   // boat, the walk from the pier), so the speeds are judged on the whole run, the ends on its first and last leg.
@@ -199,7 +210,11 @@ function checkDay(d, p, ctx) {
       const what = `${kindOf(x)} ${(prevS && prevS.name) || '?'} to ${(nextS && nextS.name) || '?'}`;
       const pickedStop = y => y && y.id != null && (d.selected || []).map(String).includes(String(y.id)) && !(d.wantsOnly && !d.own); // a sight on the traveler's own list
       const prevStop = its.slice(0, j).reverse().find(y => y.t === 'stop'), nextStop = its.slice(j + 1).find(y => y.t === 'stop'); // the sight across the water: the last one before a boat back, the next one after a boat out
-      if (!(pickedStop(prevS) || pickedStop(nextS) || pickedStop(prevStop) || pickedStop(nextStop) || (ctx && ctx.chose && ctx.chose(x.from, x.to)))) return add('boat', 'S1', `a ${what} with no timetable behind it, planned on a day with a time to be back though the traveler chose neither that boat nor the place it goes to`);
+      // A day re-planned from across the water (ctx.away0): the boat back from where the traveler is, is the only way back,
+      // so it is theirs (they are there by the plan they followed, which this rule judged when it was made). It must
+      // still say it has no timetable, and allow an hour at the pier.
+      const backFromHere = !!(ctx && ctx.away0 && prevS && prevS.t === 'start' && !(nextS && nextS.t === 'stop' && nextS.id && ctx.wet && ctx.wet(nextS)));
+      if (!(backFromHere || pickedStop(prevS) || pickedStop(nextS) || pickedStop(prevStop) || pickedStop(nextStop) || (ctx && ctx.chose && ctx.chose(x.from, x.to)))) return add('boat', 'S1', `a ${what} with no timetable behind it, planned on a day with a time to be back though the traveler chose neither that boat nor the place it goes to`);
       if (!sayNo(x)) add('boat', 'S1', `the traveler's ${what} has no timetable behind it and nothing on it says so`);
       if (j > lastV && atPier(x) < 60) add('boat', 'S1', `the traveler's ${what} back has no sailing times known, but allows only ${atPier(x)} min at the pier (an hour is needed)`); }); }
   // ---- before: nothing before the traveler can be there
@@ -274,7 +289,15 @@ function loadEngine(src) {
   for (const sub of ['engine', 'engine-data']) { const dir = path.join(src, sub); if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }); }
   return vm.runInContext('KEngine', ctx);
 }
-module.exports = { checkDay, hav, clk, FLOOR, loadEngine };
+// Which stops are across the water, from the place's own facts (the guide's "by boat" note, a place reachable only by
+// water, the map's island check), never from the ride the planner chose. A stop with no id (the ship, the hotel) is
+// where the day starts, so it counts as on the same side as the town. (E: the engine, for its readers of those facts.)
+const wetOf = (E, bb, d) => { const c = (bb.cities || {})[d.city] || {}, ids = {}; [].concat(c.sites || [], c.farther || []).forEach(s => { ids[s.id] = !!(s.acrossWater || E.byBoat(s.travelNote) || E.waterOnly(s)); });
+  return x => !!(x && x.id && ids[x.id]); };
+// The traveler's own ride choices (trip.legModes: a boat they picked for a ride, either way round, or a ride near it).
+const choseOf = b => (a, z) => Object.entries(b.legModes || {}).some(([k, v]) => /ferry|boat/i.test(JSON.stringify(v)) && (() => { const n = String(k).match(/-?\d+\.\d+/g); if (!n || n.length < 4) return false; const P = { lat: +n[0], lng: +n[1] }, Q = { lat: +n[2], lng: +n[3] };
+  return (hav(P, a) < 1 && hav(Q, z) < 1) || (hav(P, z) < 1 && hav(Q, a) < 1); })());
+module.exports = { checkDay, hav, clk, FLOOR, loadEngine, wetOf, choseOf, sideAt };
 
 // ---- CLI
 if (require.main === module) {
@@ -298,18 +321,10 @@ if (require.main === module) {
   // offline (the saved trips hold few of them).
   const NOTT = arg('no-timetable') ? (a, z) => { const km = hav(a, z); if (!(km >= 1.5)) return []; const ride = Math.round(km / 40 * 60) + 5, wait = 63;
     return [{ id: 'rail|T', label: 'Train T', mode: 'train', kind: 'Train', steps: ['T'], ride, wait, every: 60, everySrc: 'usual', noTimetable: true, min: 5 + wait + ride + 8, access: { how: 'walk', min: 5, km: 0.4 }, egress: { how: 'walk', min: 8, km: 0.6 } }]; } : null;
-  // Which stops are across the water, from the place's own facts (the guide's "by boat" note, a place reachable only by
-  // water, the map's island check), never from the ride the planner chose. A stop with no id (the ship, the hotel) is
-  // where the day starts, so it counts as on the same side as the town.
-  const wetOf = (bb, d) => { const c = (bb.cities || {})[d.city] || {}, ids = {}; [].concat(c.sites || [], c.farther || []).forEach(s => { ids[s.id] = !!(s.acrossWater || E.byBoat(s.travelNote) || E.waterOnly(s)); });
-    return x => !!(x && x.id && ids[x.id]); };
   // --unconfirmed: every place's travel note marked "Not confirmed: ", planned as written and with each number changed.
   const UNC = !!arg('unconfirmed');
   const unconfirm = (bb, alter) => { const c2 = JSON.parse(JSON.stringify(bb)); for (const c of Object.values(c2.cities || {})) for (const x of [].concat(c.sites || [], c.farther || [])) if (x.travelNote) x.travelNote = 'Not confirmed: ' + (alter ? String(x.travelNote).replace(/\d+/g, n => String(+n * 3 + 7)) : x.travelNote); return c2; };
   const sig = p => p && p.items ? p.items.map(x => [x.t, x.name || '', x.at, x.min, x.wait || 0].join('/')).join('|') : String(p && p.error || '');
-  // The traveler's own ride choices (trip.legModes: a boat they picked for a ride, either way round, or a ride near it).
-  const choseOf = b => (a, z) => Object.entries(b.legModes || {}).some(([k, v]) => /ferry|boat/i.test(JSON.stringify(v)) && (() => { const n = String(k).match(/-?\d+\.\d+/g); if (!n || n.length < 4) return false; const P = { lat: +n[0], lng: +n[1] }, Q = { lat: +n[2], lng: +n[3] };
-    return (hav(P, a) < 1 && hav(Q, z) < 1) || (hav(P, z) < 1 && hav(Q, a) < 1); })());
   // --not-mine: every day's list read as the guide's suggestions only (the traveler ticked nothing), so a place across the
   // water is never their choice: a boat with no timetable must then never be planned on a day with a time to be back.
   if (arg('not-mine')) for (const t of trips) t.b = Object.assign({}, t.b, { legModes: {}, days: t.b.days.map(d => Object.assign({}, d, { wantsOnly: true, own: false })) });
@@ -320,7 +335,7 @@ if (require.main === module) {
       if (pa && pb) b.days.forEach((d, i) => { if (sig(pa[i]) !== sig(pb[i])) { const A = (pa[i] && pa[i].items) || [], B = (pb[i] && pb[i].items) || [], k = A.findIndex((x, j) => !B[j] || x.at !== B[j].at || x.min !== B[j].min || (x.wait || 0) !== (B[j].wait || 0));
         found.notetime = (found.notetime || 0) + 1; (ex.notetime = ex.notetime || []).push(`S1 ${name} day ${i + 1} ${d.type} ${d.city || ''}: a time moved when only the numbers in unconfirmed travel words changed` + (k >= 0 ? ` (${A[k].t} ${A[k].name || A[k].kind || ''}: ${A[k].min} min at ${clk(A[k].at)} vs ${B[k] ? B[k].min + ' min at ' + clk(B[k].at) : 'gone'})` : '')); } }); }
     b.days.forEach((d, i) => { days++; const p = plans[i]; if (p && p.items) planned++;
-      for (const f of checkDay(d, p, { places: places[d.city], wet: wetOf(bb, d), chose: choseOf(b), resolved: bb.days[i] && bb.days[i].point })) { const k = f.rule; found[k] = (found[k] || 0) + 1; (ex[k] = ex[k] || []).push(`${f.sev} ${name} day ${i + 1} ${d.type}${d.mode && /arrival|departure/.test(d.type) ? '/' + d.mode : ''} ${d.city || ''}: ${f.msg}`); } });
+      for (const f of checkDay(d, p, { places: places[d.city], wet: wetOf(E, bb, d), chose: choseOf(b), resolved: bb.days[i] && bb.days[i].point })) { const k = f.rule; found[k] = (found[k] || 0) + 1; (ex[k] = ex[k] || []).push(`${f.sev} ${name} day ${i + 1} ${d.type}${d.mode && /arrival|departure/.test(d.type) ? '/' + d.mode : ''} ${d.city || ''}: ${f.msg}`); } });
   }
   console.log(`Independent safety check: ${trips.length} trips, ${days} days, ${planned} planned`);
   const order = ['error', 'terminal', 'gone', 'margin', 'reach', 'leaveby', 'before', 'night', 'unverified', 'boat', 'backwait', 'water', 'notetime', 'about', 'physics', 'clock', 'drift', 'slowride', 'lunchshut', 'lunchlate'];
