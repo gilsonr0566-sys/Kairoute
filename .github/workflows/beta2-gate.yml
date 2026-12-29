@@ -437,16 +437,16 @@ jobs:
   gps:
     # Dec 29 (E184): the re-plan the app makes by itself from the phone's position. No check had ever given the app a
     # position on a day of the trip; this part does, on every saved trip's first shore day with two stops apart.
-    name: "5d The re-plan by the phone's position: on time at a stop and walking on, opened on the way or partway through a visit, walking past a stop stayed at, staying late (5 planted bugs caught)"
+    name: "5d The re-plan by the phone's position: on time at a stop and walking on, opened on the way or partway through a visit, walking past a stop stayed at, staying late, rough positions, two stops close together, arriving late (14 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # Dec 29 (E184): a new part; the whole check took 16.4 min in a 4-core container (986 s: 37 days, 592 moments, then the 5 planted bugs) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 23
+    timeout-minutes: 40  # Dec 29 (E186): the whole check took 24.7 min in a 4-core container (1480 s: 36 days, 1211 moments, then the 14 planted bugs; before E186 it took 16.4 min there and 14.5 min on a runner with its setup, run 52589756351) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 34
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: The re-plan by the phone's position on the first shore day of the example trip and of every saved test trip with two stops 300 m or more apart, phone size, with its 5 planted bugs (R-42, E184)
+      - name: The re-plan by the phone's position on the first shore day of the example trip and of every saved test trip with two stops 300 m or more apart, and on each trip's first day with two stops 45 to 120 m apart, phone size, with its 14 planted bugs (R-42, E184, E186)
         run: node tools/ui/gps-replan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()

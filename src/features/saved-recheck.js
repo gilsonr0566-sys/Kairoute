@@ -55,6 +55,15 @@ function recheckSaved(city) {
     for (const k of ["sites", "farther"]) for (const s of city[k] || []) if (s && typeof s.name === "string" && KEngine.otherScript(s.name)) { if (!s.srcName) s.srcName = s.name; if (!(s.en && !KEngine.otherScript(s.en)) && KEngine.otherScript(KEngine.latin(s.name)) && !/[A-Za-z]{3}/.test(s.name)) s.localOnly = true; }
     KEngine.namesIn({ cities: { c: city } });
   }
+  // A sports ground is never a must-see by its fame alone (R-15; Dec 27 2026, E172), but a guide saved before that rule
+  // keeps the must-see the sources gave it then. With the sources answering, the app takes it off again; opened offline
+  // or while the helper refuses, the saved must-see stayed, and a saved day opened at a football stadium (Dec 29 2026,
+  // E185). So a must-see the sources or the famous-places fill gave a sports ground (by its saved facts, else its saved
+  // kind) is an ordinary sight every time the guide is opened. A written guide's own must-sees stay, and so does an
+  // ancient stadium (its kind is an ancient site).
+  const sportOnly = s => { const k = s.srcFacts && Array.isArray(s.srcFacts.kinds) && s.srcFacts.kinds.length ? s.srcFacts.kinds : null;
+    return k ? k.some(t => /^(stadium|arena|sports-venue)$/.test(t)) && !k.some(t => /^(archaeological|ancient-city|amphitheatre)$/.test(t)) : s.category === "Stadium"; };
+  for (const k of ["sites", "farther"]) for (const s of city[k] || []) if (s && s.mustSee && (s.srcOnly || s.famousFix) && sportOnly(s)) s.mustSee = false;
   city.rechecked = Date.now();
   return city;
 }

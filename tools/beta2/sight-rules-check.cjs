@@ -286,6 +286,29 @@ const ok = (what, cond, got) => { n++; if (!cond) fails.push(what + (got !== und
     ok('a stop saved without its encyclopedia number takes its kind from the facts its id names (a stadium saved as a "Park or garden", Hamburg, Dec 27)', o('Testparkstadion').cat === 'Stadium' && o('Testparkstadion').wd === 'Q960', old);
     ok('it keeps that number and the facts from then on (what it is, and who lists it)', !!o('Testparkstadion').facts && (o('Testparkstadion').facts.kinds || []).includes('stadium') && (o('Testparkstadion').facts.src || []).length === 2, o('Testparkstadion'));
     ok('a saved listed quarter and a saved concert hall with a hotel stay on the list when the sources answer (Hamburg, Dec 27)', o('Testerstadt').cat === 'Historic district' && !!o('Testharmonie').name, old);
+    // Dec 29 2026 (E185): a sports ground is a must-see by its fame alone neither with the sources nor without them. A guide
+    // saved before that rule kept the must-see the sources gave it then, so opened offline (or while the helper refuses) a
+    // saved day opened at a football stadium: the must-see is taken off each time the guide is opened. A written guide's own
+    // must-sees, an ancient stadium and every other must-see stay.
+    const rk = await pg.evaluate(a => { const r = window.__kairouteRecheck({ c: { city: 'Testopolis', country: 'Testland', sites: JSON.parse(JSON.stringify(a)), farther: [], starts: {}, restaurants: [] } });
+      return ((r.c && r.c.sites) || []).map(s => ({ name: s.name, must: !!s.mustSee })); },
+      [sv('src-q970', 'Testopolis Stadium', { category: 'Stadium', fame: 2.1 }), sv('src-q971', 'Test Arena', { srcFacts: { kinds: ['arena', 'building'], area: false, gone: false } }),
+        sv('src-q972', 'Ancient Test Stadium', { category: 'Ancient site', srcFacts: { kinds: ['stadium', 'archaeological'], area: false, gone: false } }),
+        sv('src-q973', 'Test Fame Ground', { category: 'Stadium', srcOnly: false, famousFix: true }), sv('our-974', 'Our Test Stadium', { category: 'Stadium', srcOnly: false }),
+        sv('src-q975', 'Testopolis Museum', { category: 'Museum' })]);
+    const rm = n => (rk.find(x => x.name === n) || {}).must;
+    ok('a saved guide\'s sports ground loses the must-see the sources gave it when the guide is opened with no sources, by its saved kind or its saved facts, and stays on the list (Split, Dec 29)', rm('Testopolis Stadium') === false && rm('Test Arena') === false && rk.length === 6, rk);
+    ok('a famous place written in that is a sports ground loses its must-see the same way', rm('Test Fame Ground') === false, rk);
+    ok('an ancient stadium, a written guide\'s own stadium and a must-see museum stay must-sees', rm('Ancient Test Stadium') === true && rm('Our Test Stadium') === true && rm('Testopolis Museum') === true, rk);
+    // The same on every saved test trip's guides, as the app keeps them (the shared loader), opened as the app opens them.
+    { const L = require('../client/saved-trip.cjs'); let was = 0, left = [];
+      for (const name of L.savedNames(L.CORPUS)) { const cs = L.savedTrip(name).cities || {};
+        const r = await pg.evaluate(a => { const sport = s => s && s.mustSee && (s.srcOnly || s.famousFix) && /stadium|arena|sports/i.test(s.category || '');
+          const all = o => Object.values(o || {}).flatMap(c => ((c && c.sites) || []).concat((c && c.farther) || []));
+          const before = all(a).filter(sport).length, out = window.__kairouteRecheck(JSON.parse(JSON.stringify(a)));
+          return { before, left: all(out).filter(sport).map(s => s.name) }; }, cs);
+        was += r.before; left = left.concat(r.left.map(n => `${name}: ${n}`)); }
+      ok(`no saved test trip's guide keeps a sports ground as a must-see from the sources once it is opened (${was} saved so)`, !left.length, left); }
   }
   ok('no source sight is called "Church" unless it is one', !sites.some(s => s.cat === 'Church' && /mosque|synagogue|shrine|-ji|-taisha/i.test(s.name)));
   await b.close();
