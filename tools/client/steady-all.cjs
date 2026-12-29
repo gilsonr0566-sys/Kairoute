@@ -21,10 +21,16 @@
 //                  (Escaped Nov 27: with the helper answering "too many requests", the Sorrento ferry vanished silently.)
 //   RESUME-LEFT    (R-25) Reopening the app after Exit tour opens the Day plan, never the tour the traveler left. (Escaped
 //                  Nov 23.)
+//   STALLED        (R-26) No step of this check waits for good: every call into the page answers within STEP_S seconds
+//                  (120), or the check says on which screen the page stopped answering and why (the app froze: its page
+//                  runs no one-line check; the browser stopped drawing: the page answers but draws no frame; or the step
+//                  itself never ended), and goes on with the next trip in a new browser. (Escaped Dec 29, E182: in gate
+//                  52542530978 the phone share waited 66 min on the Reykjavik trip until the job's limit cut it off;
+//                  nothing said where or why, and the five trips after it were never opened.)
 //
 // Data sources: built-in places, places from sources, helper answers (refused or hanging), no internet. No AI, no spend.
 // Usage: node tools/client/steady-all.cjs [beta2-site/index.html]   TRIPS=g01,g04 (name prefixes)  SIZES=phone,tablet
-// Exit 1 on any failure. PLANT=redraw|settle|wait|pinbox|ridesaid|mapsgone|mapsmode plants a known defect in the page to prove the check fires.
+// Exit 1 on any failure. PLANT=redraw|settle|wait|pinbox|ridesaid|mapsgone|mapsmode|freeze plants a known defect in the page to prove the check fires.
 const { chromium } = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
 const ROOT = path.join(__dirname, '..', '..'), FILE = path.resolve(process.argv[2] || path.join(ROOT, 'beta2-site', 'index.html'));
 const CORPUS = process.env.CORPUS || path.join(ROOT, 'tools', 'beta2', 'corpus');
@@ -64,6 +70,7 @@ const PROBE = ([seed, plant]) => {
     if (plant === 'mapsgone') new MutationObserver(() => document.querySelectorAll('#view .tl.leg[data-kind="car"] a.mapsgo').forEach(e => e.remove())).observe(document.body, { subtree: true, childList: true }); /* a ride kind with no hand-off */
     if (plant === 'mapsmode') new MutationObserver(() => document.querySelectorAll('#view .tl.leg:not([data-kind="walk"]):not([data-kind="car"]) a.mapsgo').forEach(e => { if (/travelmode=transit/.test(e.href)) e.href = e.href.replace('travelmode=transit', 'travelmode=driving'); })).observe(document.body, { subtree: true, childList: true }); /* a train or boat handed off as a drive */
     if (plant === 'ridesaid') new MutationObserver(() => document.querySelectorAll('#view .ridewait').forEach(e => e.remove())).observe(document.body, { subtree: true, childList: true }); /* the waiting line dropped (the Nov 27 bug) */
+    if (plant === 'freeze') { const t = setInterval(() => { const g = window.__kairouteGo; if (!g) return; clearInterval(t); window.__kairouteGo = (v, i) => { if (v === 'guide') for (;;) {} return g(v, i); }; }, 20); } /* the app freezes on opening the Guide: the check must say so within its step limit and go on, never wait for good (E182) */
     if (plant === 'settle') { let k = 0; const id = setInterval(() => { const v = document.querySelector('#view .dayhead, #view h2'); if (v) v.setAttribute('data-tick', String(k++)); if (k > 40) clearInterval(id); }, 150); }
     if (plant === 'wait') { const v = document.getElementById('view'); new MutationObserver(() => { const c = document.querySelector('#view details .card, #view details > :not(summary), #view .card'); if (c && !c.querySelector('.planted')) c.insertAdjacentHTML('beforeend', '<p class="ai-note planted"><span class="spinner"></span> Looking that up…</p>'); }).observe(v, { childList: true }); }
   });
@@ -76,8 +83,23 @@ const LAYOUT = () => { const out = {}; let n = 0; const all = document.querySele
   return out; };
 const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true"]')].filter(x => x.offsetParent && (!x.checkVisibility || x.checkVisibility({ visibilityProperty: true, opacityProperty: true })))
   .map(x => { let a = x.parentElement; while (a && a !== document.body && !(a.textContent || '').trim()) a = a.parentElement; return ((a && a.textContent) || '').trim().replace(/\s+/g, ' ').slice(0, 70); });
+// The step limit (STALLED): every call into the page from here on carries it; run.where names the step it is on.
+const STEP_MS = (+process.env.STEP_S || 120) * 1000, wait = ms => new Promise(r => setTimeout(r, ms));
+function limited(p, run) { const raw = {};
+  for (const m of ['goto', 'reload', 'evaluate', 'waitForTimeout']) { raw[m] = p[m].bind(p);
+    p[m] = (...a) => { if (run.stalled) return Promise.reject(new Error('the page stopped answering earlier'));
+      const t0 = Date.now(); let t;
+      return Promise.race([raw[m](...a), new Promise((_, no) => { t = setTimeout(() => { run.stalled = { where: run.where, step: m }; no(new Error('STALLED')); }, STEP_MS); })])
+        .finally(() => { clearTimeout(t); const s = Date.now() - t0; if (m !== 'waitForTimeout' && s < STEP_MS && s > counts.slowest) { counts.slowest = s; counts.slowAt = run.where; } }); }; }
+  return raw; }
+// What a page that stopped answering still does: runs a one-line check (no: the app froze), draws a frame (no: the browser stopped drawing).
+async function why(raw) { const answers = await Promise.race([raw.evaluate(() => 1).then(() => true, () => false), wait(5000).then(() => false)]);
+  if (!answers) return 'the app froze: its page ran no one-line check in 5 s';
+  const draws = await Promise.race([raw.evaluate(() => new Promise(r => requestAnimationFrame(() => r(true)))).catch(() => false), wait(5000).then(() => false)]);
+  return draws ? 'a step never ended, though the page still answers and draws' : 'the browser stopped drawing: the page answers but drew no frame in 5 s'; }
+async function relaunch(b) { await Promise.race([b.close().catch(() => {}), wait(30000)]); return chromium.launch(); }
 (async () => {
-  const browser = await chromium.launch(), srv = await serve();
+  let browser = await chromium.launch(); const srv = await serve(); counts.slowest = 0;
   // The saved test trips, and the example trip the app itself puts in front of a first-time traveler (its port days know
   // their piers, so the back-to-the-ship countdown shows; the saved trips' port days ask for the pier first).
   const files = ['example', ...fs.readdirSync(CORPUS).filter(f => f.endsWith('.json')).sort()].filter(f => !ONLY.length || ONLY.some(o => f.startsWith(o)))
@@ -90,15 +112,17 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
     counts.trips++;
     for (const size of PICK) { const vp = SIZES[size]; if (!vp) continue;
       for (const net of ['refused', 'hanging']) {
-        const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: true, deviceScaleFactor: 1, timezoneId: 'America/Chicago' });
+        const ctx = await Promise.race([browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: true, deviceScaleFactor: 1, timezoneId: 'America/Chicago' }), wait(60000).then(() => null)]);
+        if (!ctx) { fail('STALLED', `${name} ${size} ${net}`, 'the browser opened no new window in 60 s'); browser = await relaunch(browser); continue; }
         await ctx.addInitScript(PROBE, [seed, PLANT]);
         const hung = [];
         await ctx.route(u => !/^http:\/\/localhost/.test(String(u)), r => { if (net === 'refused' || !/^(fetch|xhr)$/.test(r.request().resourceType())) return r.fulfill({ status: 503, body: '' }); hung.push(r); }); // hanging: questions to services are never answered
         const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-        const tag = `${name} ${size} ${net}`;
+        const tag = `${name} ${size} ${net}`, run = { where: tag + ' opening the trip', stalled: null }, raw = limited(p, run);
+        try {
         await p.goto(srv.url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2000);
         const ok = await p.evaluate(n => { const s = window.__kairouteState && window.__kairouteState(); return !!(s && window.__kairouteDays && window.__kairouteDays().length); }).catch(() => false);
-        if (!ok) { fail('NOT TESTED', tag, 'the trip did not open in the app'); await ctx.close(); continue; }
+        if (!ok) { fail('NOT TESTED', tag, 'the trip did not open in the app' + (run.stalled ? ' (the page stopped answering: ' + (await why(raw)) + ')' : '')); await Promise.race([ctx.close().catch(() => {}), wait(30000)]); if (run.stalled) browser = await relaunch(browser); continue; }
         const days = await p.evaluate(() => window.__kairouteDays().map((d, i) => ({ i, type: d.type })));
         const shore = days.filter(d => d.type !== 'sea').map(d => d.i);
         // The screens: the trip page, a Day plan of each kind of day (and the first and last), and on the first two shore days Choose sights and the Guide;
@@ -107,8 +131,8 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
         for (const d of [days[0], days[days.length - 1]]) if (d && !kinds.includes(d)) kinds.push(d);
         const screens = [['trip', 0]]; kinds.slice(0, +process.env.DAYS || 7).sort((a, b) => a.i - b.i).forEach(d => screens.push(['plan', d.i])); const port = days.find(d => d.type === 'port'); [...new Set([...shore.slice(0, 2), ...(port ? [port.i] : [])])].forEach(i => screens.push(['sites', i], ['guide', i])); /* and the first port day: its pages carry the back-to-the-ship countdown */ screens.push(['journal', 0], ['settings', 0]);
         for (const [v, i] of (net === 'refused' ? screens : screens.filter(s => s[0] === 'plan' || s[0] === 'guide'))) {
-          const where = `${tag} ${v}${v === 'plan' || v === 'sites' || v === 'guide' ? ' day ' + (i + 1) : ''}`;
-          const t0 = await p.evaluate(([v, i]) => { window.__kairouteGo(v, i); return performance.now(); }, [v, i]).catch(e => { fail('ERROR', where, 'could not open: ' + e.message.slice(0, 80)); return null; });
+          const where = `${tag} ${v}${v === 'plan' || v === 'sites' || v === 'guide' ? ' day ' + (i + 1) : ''}`; if (run.stalled) break; run.where = where;
+          const t0 = await p.evaluate(([v, i]) => { window.__kairouteGo(v, i); return performance.now(); }, [v, i]).catch(e => { if (!run.stalled) fail('ERROR', where, 'could not open: ' + e.message.slice(0, 80)); return null; });
           if (t0 == null) continue; counts.screens++;
           if (net === 'refused') {
             // SETTLES: the last change outside live regions within 2.5 s of opening (watched for 4 s).
@@ -150,7 +174,7 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
         // RIDE-SAID: with the ride lookup refused, every Day plan of the trip; each long road-only ride says its lines
         // haven't come in yet, and no ride that offers a line says so.
         if (net === 'refused' && size === PICK[0]) for (const d of days) {
-          const where = `${tag} plan day ${d.i + 1}`;
+          const where = `${tag} plan day ${d.i + 1}`; if (run.stalled) break; run.where = where + ' (its rides with the lookup refused)';
           const rs = await p.evaluate(async i => { window.__kairouteGo('plan', i); await new Promise(r => setTimeout(r, 150));
             return [...document.querySelectorAll('#view .tl.leg')].map(e => { const kinds = [...e.querySelectorAll('.ridechip')].map(c => (/\bk-(\w+)/.exec(c.className) || [])[1]);
               const t = [...((e.querySelector('.what > span') || e).childNodes)].map(n => n.textContent).join(' ').replace(/\s+/g, ' '), m = /· ([\d.]+) (km|mi)\b/.exec(t), km = m ? +m[1] * (m[2] === 'mi' ? 1.609 : 1) : 0;
@@ -165,7 +189,7 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
         // Maps in one tap: a link from the ride's two ends (never one place to itself) by the ride's own kind (a walk on foot, a
         // taxi by road, any train, metro, tram, bus or boat by public transport). The plan's own times stay the app's.
         if (net === 'refused' && size === PICK[0]) for (const d of days) {
-          const where = `${tag} plan day ${d.i + 1}`;
+          const where = `${tag} plan day ${d.i + 1}`; if (run.stalled) break; run.where = where + ' (its Google Maps links)';
           const ms = await p.evaluate(async i => { window.__kairouteGo('plan', i); await new Promise(r => setTimeout(r, 150));
             const want = k => k === 'walk' ? 'walking' : k === 'car' || k === 'taxi' ? 'driving' : 'transit';
             return [...document.querySelectorAll('#view .tl.leg')].filter(e => !/^\s*Next door/.test((e.querySelector('.what > span') || e).textContent)).map(e => {
@@ -184,7 +208,7 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
         }
         // RESUME-LEFT: on the day Continue opens, start the tour and close the app: reopening goes back into the tour (the
         // control: the check can see a tour). Then Exit tour and reopen: the Day plan, never the tour the traveler left.
-        if (net === 'refused' && size === PICK[0] && shore.length) {
+        if (net === 'refused' && size === PICK[0] && shore.length && !run.stalled) { run.where = tag + ' (reopening the app after a tour)';
           const reopen = async () => { await p.reload(); await p.waitForTimeout(1500);
             return p.evaluate(async () => { const c = document.querySelector('[data-act="continue"]'); if (c) { c.click(); await new Promise(r => setTimeout(r, 600)); }
               const ch = document.querySelector('[data-day][aria-pressed="true"]'); return { v: window.__kairouteState().view, d: ch ? +ch.dataset.day : null }; }).catch(() => ({ v: '?', d: null })); };
@@ -197,23 +221,27 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
               if (v.v === 'tour') fail('RESUME-LEFT', tag, 'reopening the app after Exit tour put the traveler back in the tour'); }
             else counts.noresume = (counts.noresume || 0) + 1; } // a day with no tour to resume: nothing to check here
         }
+        } catch (e) { if (!run.stalled) throw e; } // a call cut off by the step limit: said below, and the check goes on
+        if (run.stalled) fail('STALLED', run.stalled.where, `${await why(raw)} (a call into the page got no answer in ${STEP_MS / 1000} s; the check goes on with the next trip in a new browser)`);
         if (errs.length) fail('ERROR', tag, errs.slice(0, 2).join(' | '));
         for (const r of hung) r.abort().catch(() => {});
-        await ctx.close();
+        const shut = await Promise.race([ctx.close().then(() => true, () => true), wait(30000).then(() => false)]);
+        if (!shut && !run.stalled) fail('STALLED', tag, 'the browser did not close the window in 30 s');
+        if (run.stalled || !shut) browser = await relaunch(browser);
       }
     }
     console.log(`  ${name}: done (${fails.length} problem(s) so far)`);
   }
   await browser.close(); srv.close();
   // Known S2 findings with an owner and an end date at most 7 days ahead (docs/qa/warns.json, tool "steady", optional
-  // "where" pattern) are listed as WARN; WAIT-ENDS, RESUME-LEFT, ERROR, NOT TESTED and PROOF never can be.
-  const NEVER = new Set(['WAIT-ENDS', 'RESUME-LEFT', 'ERROR', 'NOT TESTED', 'PROOF']), today = new Date().toISOString().slice(0, 10), week = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  // "where" pattern) are listed as WARN; WAIT-ENDS, RESUME-LEFT, ERROR, NOT TESTED, STALLED and PROOF never can be.
+  const NEVER = new Set(['WAIT-ENDS', 'RESUME-LEFT', 'ERROR', 'NOT TESTED', 'PROOF', 'STALLED']), today = new Date().toISOString().slice(0, 10), week = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
   let W = []; try { W = (JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'qa', 'warns.json'), 'utf8')).warns || []).filter(w => w.tool === 'steady'); } catch (e) {}
   for (const w of W) if (NEVER.has(w.rule) || !w.owner || !w.until || w.until < today || w.until > week) { console.log(`FAIL warns.json: the steady ${w.rule} warning is not allowed (never-warn rule, or no owner, or end date not between ${today} and ${week})`); fails.push({ rule: 'WARNS' }); }
   for (let k = fails.length - 1; k >= 0; k--) { const x = fails[k], w = W.find(w => w.rule === x.rule && !NEVER.has(w.rule) && w.until >= today && w.until <= week && (!w.where || new RegExp(w.where).test(x.where || '')));
     if (w) { fails.splice(k, 1); console.log(`WARN ${x.rule} 1 (known: ${w.owner} until ${w.until}) [${x.where}] ${x.why}`); } }
   const by = {}; fails.forEach(x => { by[x.rule] = (by[x.rule] || 0) + 1; });
-  console.log(`\nSteady screens: ${counts.trips} trips, ${counts.screens} screens opened, ${counts.redraws} redraws, ${counts.hung} screens with hanging services, ${counts.rides || 0} long rides checked for their waiting line, ${counts.maps || 0} rides handed off to Google Maps, ${counts.resumes} tours reopened, ${counts.scrolled || 0} screens scrolled (${counts.pins || 0} with something pinning)`);
+  console.log(`\nSteady screens: ${counts.trips} trips, ${counts.screens} screens opened, ${counts.redraws} redraws, ${counts.hung} screens with hanging services, ${counts.rides || 0} long rides checked for their waiting line, ${counts.maps || 0} rides handed off to Google Maps, ${counts.resumes} tours reopened, ${counts.scrolled || 0} screens scrolled (${counts.pins || 0} with something pinning); the slowest call into the page took ${(counts.slowest / 1000).toFixed(1)} s${counts.slowAt ? ' (' + counts.slowAt + ')' : ''}, the step limit is ${STEP_MS / 1000} s`);
   if (counts.trips && !counts.pins && PICK.includes('phone')) { fails.push({ rule: 'NOT TESTED' }); console.log('FAIL NOT TESTED [PIN-STEADY] no screen pinned anything while scrolling at phone size'); by['NOT TESTED'] = (by['NOT TESTED'] || 0) + 1; }
   if (counts.trips && !counts.maps) { fails.push({ rule: 'NOT TESTED' }); console.log('FAIL NOT TESTED [MAPS-HANDOFF] no ride on any Day plan was checked for its Google Maps hand-off'); by['NOT TESTED'] = (by['NOT TESTED'] || 0) + 1; }
   if (counts.trips && !counts.resumes) { fails.push({ rule: 'NOT TESTED' }); console.log('FAIL NOT TESTED [RESUME-LEFT] no trip could start and exit a tour'); by['NOT TESTED'] = (by['NOT TESTED'] || 0) + 1; }
@@ -221,8 +249,8 @@ const SPINNERS = () => [...document.querySelectorAll('.spinner, [aria-busy="true
   // Proof, every run: each planted defect (a way this class has gone wrong before) must be caught by its rule.
   if (!PLANT && !process.env.NO_PROOF && !/^[1-9]\d*\//.test(process.env.PART || '')) { // the proof runs once, in part 0 of a split run
     const { spawnSync } = require('child_process');
-    for (const [plant, rule] of [['redraw', 'STEADY-REDRAW'], ['settle', 'SETTLES'], ['wait', 'WAIT-ENDS'], ['pinbox', 'PIN-STEADY'], ['clockflip', 'SETTLES'], ['ridesaid', 'RIDE-SAID'], ['mapsgone', 'MAPS-HANDOFF'], ['mapsmode', 'MAPS-HANDOFF']]) {
-      const r = spawnSync(process.execPath, [__filename, FILE], { env: Object.assign({}, process.env, { PLANT: plant, TRIPS: plant === 'pinbox' || plant === 'clockflip' || plant === 'mapsmode' ? 'example' : 'g01', SIZES: 'phone', NO_PROOF: '1', PART: '' }), encoding: 'utf8', timeout: 900000 });
+    for (const [plant, rule] of [['redraw', 'STEADY-REDRAW'], ['settle', 'SETTLES'], ['wait', 'WAIT-ENDS'], ['pinbox', 'PIN-STEADY'], ['clockflip', 'SETTLES'], ['ridesaid', 'RIDE-SAID'], ['mapsgone', 'MAPS-HANDOFF'], ['mapsmode', 'MAPS-HANDOFF'], ['freeze', 'STALLED']]) {
+      const r = spawnSync(process.execPath, [__filename, FILE], { env: Object.assign({}, process.env, { PLANT: plant, TRIPS: plant === 'pinbox' || plant === 'clockflip' || plant === 'mapsmode' ? 'example' : 'g01', SIZES: 'phone', NO_PROOF: '1', PART: '' }, plant === 'freeze' ? { STEP_S: '20' } : {}), encoding: 'utf8', timeout: 900000 });
       const caught = r.status === 1 && new RegExp('^FAIL ' + rule + ' [0-9]', 'm').test(r.stdout || '');
       console.log(`${caught ? 'ok  ' : 'FAIL'} planted ${plant}: ${caught ? 'caught by ' + rule : 'NOT caught by ' + rule + ' (the check is blind)'}`);
       if (!caught) fails.push({ rule: 'PROOF', where: plant, why: 'planted defect not caught' });
