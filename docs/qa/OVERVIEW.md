@@ -61,7 +61,8 @@ one is cut off. **BUILT**
 5. **Phone flow.** The real app at phone size: taps, ticks, timing. **5b:** days swapped, removed and locked. **5c:** the day itself: every ship, train and flight day with the phone's clock set inside it, at four moments, on phone and tablet (the app's own guard, the countdown, the ship's clock question, nothing laid over the plan).
 6. **What the traveler sees.** Screen rules on every day, phones set to other time zones, no signal, trips saved by
    the last two published versions, trips saved oddly (by another version, a damaged copy, another device or a group's
-   owner) opening on every screen, 5 screen sizes, all recorded voices, and the app's own safety guard.
+   owner) opening on every screen, the saved test trips opened as the app itself keeps them, 5 screen sizes, all
+   recorded voices, and the app's own safety guard.
 7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
    outside text never run as code, the app claims nothing the AI can't do.

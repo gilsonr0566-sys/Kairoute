@@ -435,7 +435,7 @@ jobs:
           if-no-files-found: ignore
 
   screen:
-    name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, sizes, voices, the guard"
+    name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, the saved test trips as the app keeps them, sizes, voices, the guard"
     runs-on: ubuntu-latest
     # Dec 27 (E170): the check of trips saved oddly took 3 min on the cloud machine; this part took 18.6 min before it
     # (run 52131288932).
@@ -459,6 +459,12 @@ jobs:
         # Dec 27 (E170): the press-every-button run found a trip whose days had no way of travel stopping the Trip page
         # with an error; its odd group runs only at night and after a publish, never here.
         run: node tools/ui/odd-saved-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The saved test trips open as the app itself keeps them, with the shared loader the screen checks move onto, all 42 read against the saved trips, 4 with every guide given as written; 6 planted bugs caught (R-26)
+        if: always()
+        # Dec 29 (E181): every screen check gave the app the saved trips' guides in the planner's form, so the app filed them
+        # under one empty name (on the 5 multi-city trips every port day was planned on the Athens guide) and far places lost
+        # their travel notes (the Capri day by road). The check took 1.6 min in a 4-core container with nothing beside it.
+        run: node tools/client/saved-trip-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
