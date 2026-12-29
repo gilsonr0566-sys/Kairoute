@@ -155,9 +155,9 @@ jobs:
           if-no-files-found: ignore
 
   hours:
-    name: "3b Engine: opening hours, daylight, reasons, lunch, names"
+    name: "3b Engine: opening hours, reasons, lunch, names"
     runs-on: ubuntu-latest
-    timeout-minutes: 50  # Dec 27: 35 min on run 52141480468, past three quarters of its 45 (the release report warned), and a runner 1.35 times slower needs 48; Dec 25: moved out of part 3, where these steps took 29 min (run 51687463444: any-hour 9.4, daylight 9.1, empty day 2.4, lunch during a visit 2.1, names 2.0, hours said 1.6, reason numbers 1.4, late lunch 0.9 min), and setting up takes about 2 min; a runner 1.35 times slower needs 42
+    timeout-minutes: 50  # Dec 29 (E179): the any-hour and daylight checks moved to part 3c, 26.2 of the 40.1 min it took on run 52194874892 (past three quarters of its 50: the release report warned). Dec 27: 35 min on run 52141480468, past three quarters of its 45 (the release report warned), and a runner 1.35 times slower needs 48; Dec 25: moved out of part 3, where these steps took 29 min (run 51687463444: any-hour 9.4, daylight 9.1, empty day 2.4, lunch during a visit 2.1, names 2.0, hours said 1.6, reason numbers 1.4, late lunch 0.9 min), and setting up takes about 2 min; a runner 1.35 times slower needs 42
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -168,17 +168,11 @@ jobs:
         run: mkdir -p tools/beta2/snapshots && cp tools/beta2/corpus/*.json tools/beta2/snapshots/ && node tools/beta2/snapshot.cjs && node tools/beta2/noai-trips.cjs
       - if: always()
         run: node tools/beta2/hours-test.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips, and every stop at a place with its own checked hours planned inside them that date (19 planted bugs caught; R-14, E113, E132, E135, E136)
-        if: always()
-        run: node tools/beta2/any-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/reason-numbers-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A day with nothing planned says only what is true, and its free time ends when the traveler must set off (3 planted bugs caught; R-18, R-47, E112)
         if: always()
         run: node tools/beta2/empty-day-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A place out in nature is planned in daylight and said with the sun, and a sight said closed is closed that date (11 planted bugs caught; R-58, R-18, E122, E123)
-        if: always()
-        run: node tools/beta2/daylight-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: A sight's hours are said only as the app has them, a last entry only when one is listed and hours not known as not confirmed (10 planted bugs caught; R-61, R-18, E126, E131)
         if: always()
         run: node tools/beta2/hours-said-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
@@ -206,6 +200,35 @@ jobs:
         if: always()
         with:
           name: part-hours
+          path: part
+          if-no-files-found: ignore
+
+  daylight:
+    name: "3c Engine: a place open at any hour, and a place out in nature planned in daylight"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45  # Dec 29 (E179): moved out of part 3b; these two checks took 26.2 min there on run 52194874892 (any-hour 16.4, daylight 9.8) and its setup 0.8, and a runner 1.35 times slower needs 37
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: A place its guide says is open at any hour, and an open place by the one open-air rule, is never said to have unknown hours, on every Day plan of the example trip and every stop of 162 test trips, and every stop at a place with its own checked hours planned inside them that date (19 planted bugs caught; R-14, E113, E132, E135, E136)
+        if: always()
+        run: node tools/beta2/any-hour-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A place out in nature is planned in daylight and said with the sun, and a sight said closed is closed that date (11 planted bugs caught; R-58, R-18, E122, E123)
+        if: always()
+        run: node tools/beta2/daylight-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-daylight
           path: part
           if-no-files-found: ignore
 
@@ -722,7 +745,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, mutants, engine, hours, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, engine, hours, daylight, leaks, beside, phone, moves, day, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:
