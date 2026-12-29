@@ -374,7 +374,10 @@ function replanNow(d, o) {
   let k = -1, from = null, atStop = true;
   const same = (a, b) => a && b && a.type === b.type && a.place.name === b.place.name;
   if (o.at) k = items.findIndex(i => same(i, o.at));
-  else if (geoFresh()) { const near = items.find(i => hav(geoPos, i.place) <= 0.15); if (near) k = items.indexOf(near); else { atStop = false; from = { name: "Where you are", lat: geoPos.lat, lng: geoPos.lng }; k = items.filter(i => i.time <= now).length - 1; } }
+  else if (geoFresh()) { const near = nearStop(d, items, 0.15); if (near) k = items.indexOf(near); else { atStop = false; from = { name: "Where you are", lat: geoPos.lat, lng: geoPos.lng }; k = items.filter(i => i.time <= now).length - 1;
+      // Between stops, the stop the plan had begun is done once its visit has ended in the plan, or once the phone stayed
+      // there (Dec 29, E184: it was planned again, so a traveler on the way from it was sent back to it).
+      if (k >= 0 && (items[k].time + durOf(items[k]) <= now || beenAt(d, items[k]))) k++; } }
   else if (cdWhere != null && cdWhere !== "auto") k = +cdWhere;
   else k = items.filter(i => i.time <= now).length - 1;
   const doneItems = items.slice(0, atStop ? k + 1 : Math.max(0, k)), cur = atStop ? items[k] : null;
@@ -447,7 +450,21 @@ function legTo(from, to) {
       .then(x => x.ok ? x.json() : null).then(j => { const rt = j && j.routes && j.routes[0]; if (rt && KEngine.fin(rt.min)) { realLegs[k] = rt; alarmTick(); } }).catch(() => {}); }
   return { min: est.min, how: est.how, transit: est.transit, src: "estimate" };
 }
-let alarmFired = {}, liveArrived = {};
+let alarmFired = {};
+// Where the phone has stayed today (Dec 29, E184): for each planned stop, the first and the last fresh position within
+// 120 m of it since the phone came there, per day, while the app is open. A fresh position away from the stop ends the
+// stay (a phone that came back starts a new one); a stay of 5 minutes or more was a visit (walking past takes less).
+let liveSeen = {};
+function noteSeen(d, items, now) { const seen = liveSeen[d.id] = liveSeen[d.id] || {};
+  for (const i of items) { const s = seen[i.place.name];
+    if (hav(geoPos, i.place) <= 0.12) { if (!s || s.out || now < s.last) seen[i.place.name] = { first: now, last: now, out: false, been: !!(s && s.been) }; else { s.last = now; if (now - s.first >= 5) s.been = true; } }
+    else if (s) s.out = true; } }
+const seenOf = (d, i) => (liveSeen[d.id] || {})[i.place.name] || null;
+const beenAt = (d, i) => { const s = seenOf(d, i); return !!s && (s.been || s.last - s.first >= 5); };
+// The stop the phone is at: the nearest one within km that is not behind the traveler in the plan's order (a stop they
+// stayed at before staying at a later one is walked past, not visited again).
+function nearStop(d, items, km) { let been = -1; items.forEach((i, k) => { if (beenAt(d, i)) been = k; });
+  return items.filter((i, k) => k >= been && hav(geoPos, i.place) <= km).sort((a, b) => hav(geoPos, a.place) - hav(geoPos, b.place))[0] || null; }
 function alarmState(d, plan, opt) {
   // opt.before: the before-the-day reading (the one leave-by time), whatever the clock says (calendar reminders).
   const now = opt && opt.before ? null : liveNow(d), items = plan.items.filter(i => i.type === "stop" || ashoreMeal(i));
@@ -581,17 +598,17 @@ function alarmTick() {
   const city = d && cityFor(d), plan = city && !noShore(d) ? buildPlan(d) : null;
   if (!plan || plan.error) { if (bar) bar.hidden = true; document.documentElement.classList.remove("alarmon"); return; }
   const fixed = !!fixedTitle(d) && plan.w.tail.length, st = fixed ? alarmState(d, plan) : null, live = isToday(d) || cdPreview != null;
-  // Running late, noticed by GPS: still at a stop well past the time the plan leaves it, or nowhere near the
-  // stop the plan expected 20 minutes ago. At most once every 10 minutes, and never right after an Undo.
-  if (isToday(d) && geoFresh() && Math.abs(Date.now() - (liveLastAuto[d.id] || 0)) > 10 * 60e3 && Date.now() > liveHold) {
+  // Running late, noticed by GPS (Dec 29, E184): only when the phone has stayed 15 minutes or more at the stop it is at,
+  // and is still there 15 minutes past the time the plan leaves it. One position away from every stop can't tell a
+  // traveler on time between two stops from one running late (the app called an on-time traveler "behind" by the whole
+  // of the visit just finished, and planned that visit again); a phone opened partway through a visit, or walking past a
+  // stop it stayed at before, isn't late there either. At most once every 10 minutes, and never right after an Undo.
+  if (isToday(d) && geoFresh()) {
     const now = nowMin(d), items = plan.items.filter(i => (i.type === "stop" && !i.place.along) || ashoreMeal(i));
-    const near = items.find(i => hav(geoPos, i.place) <= 0.12);
-    if (near) { const k = d.id + "|" + near.place.name; if (!liveArrived[k]) liveArrived[k] = now;
-      // You'll leave here when your visit is done (or now, if you've stayed past it): compare that with the plan.
-      const leave = Math.max(now, liveArrived[k] + durOf(near)), behind = leave - (near.time + durOf(near));
-      if (behind > 15 && !(liveOn(d) && d.live.atStop && d.live.name === near.place.name)) { liveLastAuto[d.id] = Date.now(); replanNow(d, { auto: true, at: near, behind, finish: Math.max(5, leave - now) }); return; } }
-    else { const due = items.filter(i => i.time + 20 < now && !(d.live && (d.live.done || []).includes(i.place.id))).pop();
-      if (due && !(liveOn(d) && d.live.at > due.time)) { liveLastAuto[d.id] = Date.now(); replanNow(d, { auto: true, behind: now - due.time }); return; } }
+    noteSeen(d, items, now);
+    const near = nearStop(d, items, 0.12), quiet = Math.abs(Date.now() - (liveLastAuto[d.id] || 0)) > 10 * 60e3 && Date.now() > liveHold;
+    if (near && quiet) { const stay = now - seenOf(d, near).first, behind = now - (near.time + durOf(near));
+      if (behind > 15 && stay >= 15 && !(liveOn(d) && d.live.atStop && d.live.name === near.place.name)) { liveLastAuto[d.id] = Date.now(); replanNow(d, { auto: true, at: near, behind, finish: 5 }); return; } }
   }
   if (fixed) {
     // R-28: each tick writes the countdown's words once, already in the traveler's clock (12 or 24 hours), and only
@@ -787,6 +804,7 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
     return { endBy: p.endBy, end: p.end, over: p.over, live: !!liveOn(d), closed: (p.closedToday || []).map(s => ({ id: s.id, openOn: s.openOn ? trip.days.indexOf(s.openOn) : -1 })), swaps: p.swaps.map(([a, b]) => [a.id, b.id, !!b.indoor]),
       stops: p.items.filter(x => x.type === "stop" && !x.place.along).map(x => ({ id: x.place.id, name: x.place.name, t: x.time, len: x.place.minutes || 0, indoor: !!x.place.indoor, must: !!x.place.mustSee, oh: x.place.oh ? { spans: x.place.oh.spans, last: x.place.oh.last } : null, late: x.ohLate || 0, busy: x.place.cw ? x.place.cw.busy : [], bonus: !!x.place.bonus })), wx: planWx || wxFor(d, p.city) }; },
   replan: (i, o) => { trip.active = i; return replanNow(trip.days[i], o || {}); },
+  seen: i => JSON.parse(JSON.stringify(liveSeen[trip.days[i].id] || {})),
   render: () => render(),
   wxFor: i => { const d = trip.days[i]; return wxFor(d, cityFor(d)); },
   alarm: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p); return { now: st.now, leaveBy: st.leaveBy, backBy: st.backBy, live: liveOn(d), src: st.src, from: st.from.name, alerts: liveAlertLog.length, ride: st.leg ? cardRide(st) : null }; },
@@ -798,7 +816,7 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
   // Every ride leg of the day (not walks), with its timetable key and how the screen draws it.
   rideLegs: i => { const p = buildPlan(trip.days[i]), wd = dayKind(new Date(trip.days[i].date + "T12:00:00Z").getUTCDay());
     return p.items.map((it, k) => it.type === "travel" && it.leg.mode !== "walk" ? { k, from: p.items[k - 1].place.name, to: p.items[k + 1].place.name, key: pairKey(p.items[k - 1].place, p.items[k + 1].place) + "|" + wd, how: it.leg.how, kind: legKind(it.leg), far: hav(p.items[k - 1].place, p.items[k + 1].place) >= 4 } : null).filter(Boolean); },
-  geo: () => ({ fresh: geoFresh(), age: geoPos && Date.now() - geoPos.at, acc: geoPos && geoPos.acc, watching: liveGeo != null, guideWatch: geoWatch != null, asking: geoAsking, perm: geoPerm }),
+  geo: () => ({ fresh: geoFresh(), age: geoPos && Date.now() - geoPos.at, acc: geoPos && geoPos.acc, lat: geoPos && geoPos.lat, lng: geoPos && geoPos.lng, watching: liveGeo != null, guideWatch: geoWatch != null, asking: geoAsking, perm: geoPerm }),
   addTransit: (k, opts) => { transitMem[k] = { opts, t: Date.now(), v: TRANSIT_V }; nearGen++; },
   ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, planned: r.planned && r.planned.t, arrives: r.planned ? r.planned.t - r.planned.lead + r.planned.dur : null, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
   siteLL: i => { const p = buildPlan(trip.days[i]), s = p.items.find(x => x.type === "stop" && !x.place.along).place; return { name: s.name, lat: s.lat, lng: s.lng }; }
