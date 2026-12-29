@@ -1036,8 +1036,9 @@ const LOST_WORD = { walk: "walking", metro: "the metro", tram: "the tram", train
 function rideExtra(leg) {
   const steps = !leg.transit && leg.steps && leg.steps.length ? `<span class="sub ridesub ridesteps">${leg.steps.map(esc).join(". ")}.</span>` : "";
   const lost = leg.lost ? `<span class="ridenote">You chose ${esc(LOST_WORD[leg.lost] || "another way")} for this ride, but no ${esc((LOST_WORD[leg.lost] || "such ride").replace(/^(the|a) /, ""))} is known between these two places, so it is planned as ${esc(leg.how.toLowerCase())}.</span>` : "";
-  // Each sentence once a day: the ride out and the ride back carry the same guide's words (UI check, Nov 20).
-  const said = leg.note ? String(leg.note).split(/(?<=[.!?])\s+(?=[A-Z])/).map(rideOnce).filter(Boolean).join(" ") : "";
+  // The guide's words once a day (the ride out and the ride back carry the same ones, UI check Nov 20); the rest of the
+  // note is about this ride itself and is said on it every time (rideSays, E188).
+  const said = rideSays(leg, rideOnce);
   const note = said ? `<span class="sub ridesub ridenoteguide">${esc(said)}</span>` : "";
   // R-54: while the lookup is out, a ride whose timetable came with the app says which timetable it is planned from.
   const packWait = leg.asking && leg.askingPack ? (leg.asking === "offline" ? `With no signal, today's timetables for this ride can't be looked up: the one used came with the app (checked ${fmtDate(leg.askingPack)}), and other ways to go may not be shown.` : leg.asking === "unreached" ? `Kairoute can't reach its ride lookup right now: the timetable used came with the app (checked ${fmtDate(leg.askingPack)}), and other ways to go may not be shown. Check before you set out.` : `Today's timetables for this ride haven't come in yet: the one used came with the app (checked ${fmtDate(leg.askingPack)}). More ways to go may appear. The day updates on its own.`) : "";
@@ -1051,6 +1052,18 @@ function rideExtra(leg) {
 // it applies to (UI check, Nov 20: it repeated under every taxi of the day). renderPlan starts each day afresh.
 let rideSaid = new Set();
 const rideOnce = t => !t || rideSaid.has(t) ? "" : (rideSaid.add(t), t);
+// What a ride's own row says of its note. Only the guide's own words (leg.guideNote, a part of the note: "The guide says:
+// ...", "Your guide's pick: ...") go through once, sentence by sentence (said once a day, or once a printed page); all the
+// rest of the note is about this ride itself (where one end of it isn't sure, no timetable confirms it, a boat that isn't
+// planned on its own) and is said on every ride it is true of. The guide's part is found as it is, not by its sentences:
+// its words can end with no full stop ("about 85 min one way"), and a sentence after them must not be taken for them.
+// Dec 29 (E188): every sentence was said once a day, so the way back to the ship from a place whose spot isn't sure was
+// shown as a plain fact: the sentence had been said on the ride there. A note without the guide's part is said whole.
+const RIDE_SENTENCE = /(?<=[.!?])\s+(?=[A-Z])/;
+function rideSays(leg, once) { if (!leg || !leg.note) return "";
+  const note = String(leg.note), g = leg.guideNote ? String(leg.guideNote) : "", at = g ? note.indexOf(g) : -1;
+  if (at < 0) return note;
+  return [note.slice(0, at).trim(), ...g.split(RIDE_SENTENCE).map(once), note.slice(at + g.length).trim()].filter(Boolean).join(" "); }
 // What the day must be back for, in words: the ship, the flight, the train (failure-map check, Nov 22: a flight day
 // said "spare before the ship").
 function deadlineWord(d) {
@@ -1998,7 +2011,7 @@ function checksCard(d, city, plan) {
   // (failure map, Nov 22: one boarding day showed four different leave times).
   const F = !plan.over ? dayFacts(d, plan) : null, freeOn = F && F.left >= 30 && F.leaveBy != null && !(plan.dropped || []).length && !(plan.w && plan.w.straight);
   if (plan.over) add("warn", `The day runs past ${fmt(plan.endBy)}. Take out a stop.`);
-  else if (freeOn) add("ok", noWayBack(plan, F) ? (F.fixed ? `The day fits, with travel, meals and lines allowed for: ${dur(F.left)} of free time. Nothing is planned away from here, so leave in time from wherever you go: be back at ${esc(backWhere(d, plan))} by ${fmt(plan.endBy)}.` : `The day fits, with travel, meals and lines allowed for: ${dur(F.left)} of free time, up to ${fmt(plan.endBy)}, the end of your day.`) : `The day fits, with travel, meals and lines allowed for: ${dur(F.left)} of free time, then leave by ${fmt(F.leaveBy)} to be back by ${fmt(plan.endBy)}.`);
+  else if (freeOn) add("ok", noWayBack(plan, F) ? (F.fixed ? `The day fits, with travel, meals and lines allowed for: ${dur(F.left)} of free time. Nothing is planned away from here, so leave in time from wherever you go: be back at ${esc(backWhere(d, plan))} by ${fmt(plan.endBy)}.` : `The day fits, with travel, meals and lines allowed for: ${dur(F.left)} of free time, up to ${fmt(plan.endBy)}, the end of your day.`) : `The day fits, with travel, meals and lines allowed for: ${dur(F.left)} of free time, then leave by ${fmt(F.leaveBy)} to be back by ${fmt(plan.endBy)}.${leaveSpotDoubt(plan) ? " " + esc(leaveSpotDoubt(plan)) : ""}`);
   else add("ok", `The day fits: done by ${fmt(plan.end)}, with travel, meals and lines allowed for.`);
   if ((plan.dropped || []).length) add("warn", dropLine(d, plan, plan.dropped, true));
   const short = (plan.stops || []).filter(s => s.shortFrom && s.shortFrom > s.minutes);
@@ -4520,7 +4533,7 @@ function toLines(parts) {
   return lines;
 }
 // Quality check for every day of a trip (used by the automated planner test).
-if (typeof window !== "undefined") window.__kairouteLegs = i => { const pl = buildPlan(trip.days[i]); if (!pl || pl.error || !pl.items) return null; return pl.items.filter(x => x.type === "travel").map(x => ({ mode: x.leg.mode, how: x.leg.how, km: x.leg.km, min: x.leg.min, note: x.leg.note || "", asking: x.leg.asking || "", choices: (x.leg.choices || []).map(c => c.label + " " + c.min) })); };
+if (typeof window !== "undefined") window.__kairouteLegs = i => { const pl = buildPlan(trip.days[i]); if (!pl || pl.error || !pl.items) return null; return pl.items.filter(x => x.type === "travel").map(x => ({ mode: x.leg.mode, how: x.leg.how, km: x.leg.km, min: x.leg.min, note: x.leg.note || "", guide: x.leg.guideNote || "", asking: x.leg.asking || "", choices: (x.leg.choices || []).map(c => c.label + " " + c.min) })); };
 if (typeof window !== "undefined") window.__kairouteCrossings = () => trip.days.map((d, i) => { let r = window.__kairouteRoute(i); if (!r) return 0; r = r.filter(x => x.type !== "evening"); const h = r.findIndex(x => x.type === "stop" || x.type === "meal"); if (h > 0) r = r.slice(h - 1); if (r.length < 4) return 0; return crossCount(r[0], r.slice(1, -1), r[r.length - 1]); }); // the part the planner orders: from where the day's sights begin (after a bag drop) to the end point, without the evening dinner
 if (typeof window !== "undefined") window.__kairouteRoute = i => { bonusMemo = new Map(); mealMemo = new Map(); keptMemo = new Map(); eveMemo = new Map(); avoidMeals = new Set(); const pl = buildPlan(trip.days[i]); if (!pl || pl.error || !pl.items) return null;
   return pl.items.filter(x => x.place && x.type !== "travel").map(x => ({ type: x.type, name: x.place.name, lat: +x.place.lat, lng: +x.place.lng, time: x.time, min: x.place.minutes || 0, hours: x.place.hours || "", leg: x.leg ? (x.leg.how || x.leg.mode) : "" })); };
@@ -6674,7 +6687,7 @@ function siteCard(s, d, plan, nr) {
       <div class="tags">${s.mustSee ? `<span class="tag must">Must-see</span>` : ""}${unescoTag(s)}${sightKind(s, city) === "local" ? `<span class="tag local">Local favorite</span>` : `<span class="tag">Famous sight</span>`}${!on && plan && (plan.bonus || []).some(x => x.id === s.id) ? `<span class="tag bonus">On your plan as an optional stop</span>` : ""}${s.indoor ? `<span class="tag">Indoors</span>` : ""}${closedOn(s, d.date) && cl ? `<span class="tag nofit">${esc(cl)}</span>` : ""}</div>
       ${twinNote(s, city)}${partsPick(s)}${s.show && s.show.what ? `<p class="travelnote">⏱ ${esc(showLine(s))}</p>` : ""}${nextDoor(s, city)}
       ${(h => h ? `<p class="travelnote hostnote">Seen on your visit to ${esc(showName(h.place) || h.place.name)} at ${fmt(h.time)}: the Day plan names it there, not as a stop of its own.</p>` : "")(tickOn ? hostStop(plan, s.id) : null)}
-      ${s.posDoubt ? `<p class="travelnote"><b>Where it is isn't sure:</b> the travel guide and the encyclopedia put it in different places, so the ride times to and from it may be wrong. Check the spot on a map before you go.</p>` : ""}
+      ${s.posDoubt ? `<p class="travelnote"><b>Where it is isn't sure:</b> its sources don't agree on where it is, so the ride times to and from it may be wrong. Check the spot on a map before you go.</p>` : ""}
       ${s.far && txt(s.travel) ? (/^Not confirmed: /.test(s.travel) ? `<p class="travelnote">Getting there, not confirmed (an earlier AI guide's words, not a timetable): ${esc(unitText(s.travel.replace(/^Not confirmed: /, "")))}</p>` : s.classic && s.travelSrc ? `<p class="travelnote tripway" data-way="${esc(s.travelSrc)}">Getting there: ${esc(unitText(s.travel))}</p>` : `<p class="travelnote">Getting there, as the travel guide says (not a checked timetable): ${esc(unitText(s.travel))}</p>`) : ""}
       ${hrs ? `<p class="travelnote">${esc(hrs)}${cl ? " · " + esc(cl) : ""}</p>` : ""}
       ${P().access !== "none" && txt(s.access) ? `<p class="travelnote"><b>Access:</b> ${esc(s.access)}</p>` : ""}
