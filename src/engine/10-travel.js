@@ -473,6 +473,9 @@
       const notes = [];
       if (judged && judged.why) notes.push("Your guide's pick: " + String(judged.why).trim());
       if (note && d > 5) notes.push(E.unconfirmedNote(note) ? "An earlier AI guide said (not confirmed, not a timetable): " + note.trim().replace(/^\s*not confirmed:?\s*/i, "").replace(/\s+/g, " ") : "The guide says: " + note.trim().replace(/\s+/g, " "));
+      // The guide's own words so far, kept apart on the ride (guideNote): the page says them once a day, as the ride out and
+      // the ride back carry the same ones; every sentence after them is about this ride itself, said on it every time (E188).
+      const guideN = notes.length;
       if (offMap) notes.push("The guide gives about " + offMap.said + " min for this ride, but the map puts the place only " + Math.round(offMap.km) + " km away (about " + offMap.road + " min by road), so the guide may mean another spot: check where you are going." + (offMap.kept ? " The guide's longer time is kept today, a day with a time to be back." : ""));
       if (missing.length) notes.push("The guide names " + missing.map(k => k === "ferry" ? "a ferry" : "a " + k).join(" and ") + ", but no timetable for it is known here, so this ride is planned " + (pick.kind === "taxi" ? "by taxi" : "as " + pick.how) + ": check at the " + (missing.includes("ferry") && missing.length === 1 ? "pier" : "station") + " or with your hotel.");
       // The ride back to a ship, train or plane on a time no timetable confirms: said, with the extra time already in it.
@@ -487,7 +490,7 @@
         pick.kind !== "walk" && pick.kind !== "taxi" && pick.kind !== "ferry" ? { transitMode: pick.transitMode || (pick.ans && pick.ans.mode) || pick.kind } : {},
         pick.kind === "ferry" ? { cross: pick.cross, pier: pick.pier || E.PIER_MIN, timetable: pick.source === "timetable" } : {}, pick.isle ? { isle: pick.isle } : {}, { source: pick.source },
         pick.parts ? { parts: pick.parts } : {}, pick.first ? { first: pick.first } : {}, pick.ans ? { ans: pick.ans } : {}, pick.leaveTimes && pick.leaveTimes.length ? { leaveTimes: pick.leaveTimes } : {}, pick.slack ? { slack: pick.slack } : {}, pinned ? { pinned: true } : {},
-        notes.length ? { note: notes.join(" ") } : {}, lost ? { lost } : {}, yours ? { mine: true } : {});
+        notes.length ? { note: notes.join(" ") } : {}, guideN ? { guideNote: notes.slice(0, guideN).join(" ") } : {}, lost ? { lost } : {}, yours ? { mine: true } : {});
       if (options.length < 2) delete leg.options;
       return leg;
     }
@@ -597,7 +600,7 @@
   E.rideItem = (leg, extra) => { const o = { t: "ride", mode: leg.mode, kind: leg.kind || (leg.mode === "walk" ? "walk" : "taxi"), min: leg.min, km: Math.round((leg.km || 0) * 100) / 100 };
     if (leg.how && (leg.mode !== "walk" || leg.pierName)) o.how = leg.how; if (leg.options) o.options = leg.options; if (leg.transitMode) o.transitMode = leg.transitMode;
     if (leg.choice) o.choice = leg.choice; if (leg.steps && leg.steps.length) o.steps = leg.steps; if (leg.ans) o.ans = leg.ans; if (leg.note) o.note = leg.note;
-    if (leg.lost) o.lost = leg.lost; if (leg.noConfirm) o.noConfirm = leg.noConfirm; if (leg.backMiss) o.backMiss = leg.backMiss; if (leg.source) o.source = leg.source; if (leg.guess) o.guess = true; if (leg.slack) o.slack = leg.slack; if (leg.pierName) o.pierName = leg.pierName;
+    if (leg.guideNote) o.guideNote = leg.guideNote; if (leg.lost) o.lost = leg.lost; if (leg.noConfirm) o.noConfirm = leg.noConfirm; if (leg.backMiss) o.backMiss = leg.backMiss; if (leg.source) o.source = leg.source; if (leg.guess) o.guess = true; if (leg.slack) o.slack = leg.slack; if (leg.pierName) o.pierName = leg.pierName;
     if (leg.isle) o.isle = leg.isle; if (leg.unsure) o.unsure = leg.unsure; if (leg.mine) o.mine = true; if (leg.ownBoat) o.ownBoat = leg.ownBoat; if (leg.kind === "ferry" && leg.pier) o.pier = leg.pier;
     return extra ? Object.assign(o, extra) : o; };
 })(KEngine);

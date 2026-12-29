@@ -662,11 +662,15 @@ function alarmTick() {
     // Said on the card itself, next to the time (Nov 21 outside check: it was only in the small print, so the card read
     // as sure on a guess as on a timetable): a word under the time, and the sentence first in the details.
     const basis = plan.engine2 && plan.engine2.leaveAt && plan.engine2.leaveAt.basis, bEl = T(document.getElementById("cdBasis")), bLine = T(document.getElementById("cdBasisLine"));
-    const bWord = { timetable: "by timetable", roads: "by road map", estimate: "estimate", walk: "walk back" }[basis] || "";
-    const bSay = basis === "timetable" ? "This time rests on a timetable: the way back is a ride with real departures, with extra time for delays."
+    // Counted from a place whose spot isn't sure (the plan's place, or one the traveler chose; the phone's own position is
+    // never such a place): the time can be wrong by as much as the spot is, so the card says so first and its word is
+    // "not sure" (E188).
+    const unsure = st.from && st.from.posDoubt && typeof unsureSpot === "function" ? unsureSpot(st.from) : "";
+    const bWord = unsure ? "not sure" : { timetable: "by timetable", roads: "by road map", estimate: "estimate", walk: "walk back" }[basis] || "";
+    const bSay = (unsure ? unsure + " " : "") + (basis === "timetable" ? "This time rests on a timetable: the way back is a ride with real departures, with extra time for delays."
       : basis === "roads" ? "This time rests on the road map, with no live traffic: extra time for delays is in it."
       : basis === "walk" ? "This time rests on the walk back, timed on the street map."
-      : basis === "estimate" ? "This time is an estimate: no timetable or road map confirms the way back, so extra time for delays is in it. Check the ride before you set out." : "";
+      : basis === "estimate" ? "This time is an estimate: no timetable or road map confirms the way back, so extra time for delays is in it. Check the ride before you set out." : "");
     if (bEl) { bEl.textContent = bWord; bEl.hidden = !bWord; }
     if (bLine) { bLine.textContent = bSay; bLine.hidden = !bSay; }
     if (srcEl && (d.type === "port" || d.type === "embark")) srcEl.textContent += " Being on board on time is your responsibility: confirm the all-aboard time with your cruise line on the day. Ships don't wait.";
@@ -694,7 +698,7 @@ function alarmTick() {
         // Warn early: about 30 minutes before you must leave for the last safe departure.
         if (!R.none && R.lastLeave != null && R.lastLeave - st.now <= 30 && R.lastLeave - st.now > 0) once("lastsafe", `Last safe ${R.word} soon`, `The last ${R.word} that gets you to ${dest} in time leaves ${R.where} at ${fmt(R.last.t)}. Leave by ${fmt(R.lastLeave)}.`);
       }
-      if (bar) { if (bar.className !== level) bar.className = level; const html = `<span class="ab-time">${esc(big)}</span><span class="ab-txt">${esc(fixedTitle(d))}: leave by ${fmt(st.leaveBy)} · ${esc(legTxt)}${(d.type === "port" || d.type === "embark") && d.allAboard ? ` · official all aboard ${fmt(shipToPort(d, d.allAboard))}` : ""}</span><button data-act="alarmopen">Open</button>`; if (bar.dataset.was !== html) { bar.dataset.was = html; bar.innerHTML = html; } }
+      if (bar) { if (bar.className !== level) bar.className = level; const html = `<span class="ab-time">${esc(big)}</span><span class="ab-txt">${esc(fixedTitle(d))}: leave by ${fmt(st.leaveBy)} · ${esc(legTxt)}${st.from && st.from.posDoubt ? ` · where ${esc(st.from.name)} is isn't sure` : ""}${(d.type === "port" || d.type === "embark") && d.allAboard ? ` · official all aboard ${fmt(shipToPort(d, d.allAboard))}` : ""}</span><button data-act="alarmopen">Open</button>`; if (bar.dataset.was !== html) { bar.dataset.was = html; bar.innerHTML = html; } }
     }
     for (const [e, v] of kept) { const w = typeof clockText === "function" && window.__kairoutePlant !== "clockflip" ? clockText(v) : v; /* plant: the Dec 11 tick that wrote 24-hour times for the clock to rewrite */ if (e.textContent !== w) e.textContent = w; }
   }

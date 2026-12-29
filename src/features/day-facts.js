@@ -77,13 +77,19 @@ const backWhere = (d, plan) => d.type === "port" ? "the ship" : d.type === "emba
 // the sample trip's Athens boarding day: its last stop 33 m from the hotel where the bags wait, so the countdown counted
 // from the hotel, LEAVE BY 11:06 am, while the row said only "Leave here by 10:49 am").
 function freeWayBack(d, plan, F) {
-  const LA = plan && plan.engine2 && plan.engine2.leaveAt, back = `to be back by ${fmt(F.endBy)}`;
+  const LA = plan && plan.engine2 && plan.engine2.leaveAt, back = `to be back by ${fmt(F.endBy)}`, doubt = leaveSpotDoubt(plan) ? " " + esc(leaveSpotDoubt(plan)) : "";
   if (LA && KEngine.fin(LA.bags) && KEngine.fin(LA.out) && LA.out > F.leaveBy) {
     const to = `leave for ${esc(backWhere(d, plan))} by ${fmt(LA.out)} ${back}.`;
-    return LA.bags > F.leaveBy ? `Leave here by ${fmt(F.leaveBy)}, collect your bags at ${fmt(LA.bags)}, and ${to}` : `Collect your bags at ${fmt(LA.bags)} and ${to}`;
+    return (LA.bags > F.leaveBy ? `Leave here by ${fmt(F.leaveBy)}, collect your bags at ${fmt(LA.bags)}, and ${to}` : `Collect your bags at ${fmt(LA.bags)} and ${to}`) + doubt;
   }
-  return `Leave here by ${fmt(F.leaveBy)} ${back}.`;
+  return `Leave here by ${fmt(F.leaveBy)} ${back}.${doubt}`;
 }
+// A time to leave worked out from a place whose spot isn't sure (its sources don't agree on where it is) can be wrong by
+// as much as the spot is: said with the time, wherever it is given from there (Dec 29, E188: the ride there said so, then
+// the way back to the ship from it, its free time row and the countdown gave their times as plain facts).
+function unsureSpot(p) { return p && p.posDoubt && p.name ? `Where ${p.name} is isn't sure (its sources don't agree on where it is), so this time may be wrong: check the spot on a map before you set off.` : ""; }
+// The same for the day's leave-by: it is timed from the day's last stop or meal ashore.
+function leaveSpotDoubt(plan) { const its = (plan && plan.items) || [], j = lastAshoreIdx(plan); return j >= 0 && its[j] ? unsureSpot(its[j].place) : ""; }
 function dayFacts(d, plan) {
   if (!d || !plan || plan.error) return null;
   const fixed = typeof fixedTitle === "function" && !!fixedTitle(d) && plan.w && plan.w.tail && plan.w.tail.length;

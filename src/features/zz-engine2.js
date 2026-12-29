@@ -287,7 +287,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         // R-50: a walk timed only from the distance while no street route can come (no signal, the helper out of reach) says so.
         if (x.mode === "walk" && x.source === "estimate" && x.min >= 5 && typeof routesUnreachable === "function" && routesUnreachable()) leg.walkEst = true;
         if (x.pierName) leg.pier = x.pierName; if (x.from) leg.from = x.from; if (x.to) leg.to = x.to; if (x.options) leg.options = x.options;
-        if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
+        if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.guideNote) leg.guideNote = x.guideNote; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
         // R-49 (E108): a ride is named after a line of the timetable only when the timetable lists that line at the ride's
         // own time. An answer names the quickest way of its kind found in the day (a train known by its own number runs
         // once) and carries every departure of the kind beside it: a ride timed on another of those is named by its kind,

@@ -19,7 +19,10 @@ function printLeg(leg, endBy, start, last) {
   }
   if (gets != null && KEngine.fin(endBy) && endBy >= gets) t += `. It gets you there about ${fmt(gets)}, with ${dur(endBy - gets)} to spare before ${fmt(endBy)}`;
   else if (leg.slack) t += `. Includes ${dur(leg.slack)} spare`;
-  return `<tr class="pleg k-${k}"><td></td><td></td><td>${t}.</td></tr>`;
+  // What the ride's own row says of the ride itself (where one end isn't sure, no timetable confirms it), never the
+  // guide's words (Dec 29, E188: a printed way back to the ship from a place whose spot isn't sure read as a plain fact).
+  const own = typeof rideSays === "function" ? rideSays(leg, () => "") : "";
+  return `<tr class="pleg k-${k}"><td></td><td></td><td>${t}.${own ? " " + esc(own) : ""}</td></tr>`;
 }
 // A stop's ticket note, when it says to book ahead (timed entry, reservations, sells out).
 const printBook = s => { const t = String((s && s.tickets) || "").trim(); return t && /book|advance|reserv|timed|sell|online|ahead/i.test(t) ? t.length > 180 ? t.slice(0, 177).replace(/\s+\S*$/, "") + "…" : t : ""; };

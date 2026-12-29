@@ -148,11 +148,14 @@
         } else { const t = (leg.options || []).find(o => o.kind === "taxi");
           // Refused, said truly: a boat the traveler chose is never told "pick the boat yourself" (they did).
           leg = t ? E.legAs(leg, t, ownBoat ? "You chose the boat, but " + unsure + ", so this ride is planned by taxi to be back in time." : "The boat isn't planned on its own on a day with a time to be back: " + unsure + ", so this ride is planned by taxi. Pick the boat yourself to take it anyway.") : Object.assign({}, leg, { unsure, noRun: true }); if (t) unsure = null; } }
-      // A stop whose spot isn't sure (the travel guide and the encyclopedia put it in different places and nothing told
-      // which is right, tools/places/where.cjs): the ride's time is said as not sure, never shown as a fact (Nov 22 outside
-      // test: a ride of 17 minutes by taxi between two places a 2-minute walk apart).
+      // A stop whose spot isn't sure (its sources don't agree on where it is and nothing told which is right: the travel
+      // guide and the encyclopedia put it in different places, its point is far from the bigger place it is part of, or the
+      // map's own element for it is far from its one written point; tools/places/where.cjs and the helper's placeOf): the
+      // ride's time is said as not sure, never shown as a fact (Nov 22 outside test: a ride of 17 minutes by taxi between
+      // two places a 2-minute walk apart). Dec 29 (E188): the reason is said in words true of each of those; it named the
+      // travel guide and the encyclopedia for a sight whose one point lay 1.9 km from the old town it is part of.
       const dz = [prev, p].find(x => x && x.posDoubt);
-      if (dz) leg = Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + "Where " + dz.name + " is isn't sure (the travel guide and the encyclopedia put it in different places), so this ride's time may be wrong: check the spot on a map before you set off.", posDoubt: dz.name });
+      if (dz) leg = Object.assign({}, leg, { note: (leg.note ? leg.note + " " : "") + "Where " + dz.name + " is isn't sure (its sources don't agree on where it is), so this ride's time may be wrong: check the spot on a map before you set off.", posDoubt: dz.name });
       const ri = E.rideItem(leg, leg.parts ? { parts: leg.parts } : null); if (fit) { ri.fitLeave = fit.leave; ri.fitDep = fit.dep; } items.push(ri); clock += leg.min; rideMin += leg.min;
       if (leg.noRun) { late++; ri.noRun = true; }
       // The way back on a timetable (to a ship, a train or a plane, or a boat on such a day) waits for its real departure:

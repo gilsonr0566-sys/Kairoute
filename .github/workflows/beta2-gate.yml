@@ -461,6 +461,33 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  notsure:
+    # Dec 29 (E188): a place whose spot isn't sure. Every sentence of a ride's note was said once a day on the page, so the
+    # way back to the ship from such a place was shown as a plain fact; no check read the page's rides for one.
+    name: "5e A place whose spot isn't sure: every ride says what its note says of it, the way back, its free time, What we checked, the countdown and the printed day say the spot isn't sure (10 planted bugs caught)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # Dec 29 (E188): the whole check took 5.6 min in a 4-core container beside two other checks (334 s: 43 trips, 177 days, 11 days with a place marked not sure, then the 10 planted bugs; 4.9 min alone with 9) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 8.3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Every day of the example trip and of every saved test trip on the page, and each saved trip's first day with a time to be back that ends at a stop of its guide with that stop marked not sure, phone size, with its 10 planted bugs (R-05, E188)
+        run: node tools/ui/not-sure-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-notsure
+          path: part
+          if-no-files-found: ignore
+
   screen:
     name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, the saved test trips as the app keeps them, sizes, voices, the guard"
     runs-on: ubuntu-latest
@@ -812,7 +839,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, notsure, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:
