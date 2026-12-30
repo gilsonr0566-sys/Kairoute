@@ -38,10 +38,17 @@
   const CRUISE_NOT = /\b(ferry|ferries|marine highway|old (port|harbou?r)|vieux[- ]port|porto (antico|vecchio)|stara luka|eski liman|puerto viejo|alter hafen)\b/i;
   // No ship ties up at an air, cargo or container terminal: never a pier, from a guide, the map or a name the traveler typed.
   const NOT_SHIP = /\b(cargo|carga|freight|container|air ?port|aeroporto|aeropuerto|a[eé]roport|a[eé]rea|aerial)\b/i;
-  E.notShipPlace = c => { const n = String((c && c.name) || ""); return NOT_SHIP.test(n) && !/cruise/i.test(n); };
+  // A seaplane base is an airfield on the water: no ship ties up there either (Dec 30, E193: a saved trip's ship's pier
+  // was a town's seaplane base, from the map search for its port).
+  const SEAPLANE = /\bsea ?planes?\b/i;
+  E.notShipPlace = c => { const n = String((c && c.name) || ""); return (NOT_SHIP.test(n) || SEAPLANE.test(n)) && !/cruise/i.test(n); };
+  // What such a place is, by its name (said when a day asks where the ship docks instead), or "" for one a ship may use.
+  E.notShipKind = c => { if (!E.notShipPlace(c)) return ""; const n = String(c.name);
+    return SEAPLANE.test(n) ? "a seaplane base" : /\b(cargo|carga|freight|container)\b/i.test(n) ? (/\b(air|a[eé]rea|aerial)\b/i.test(n) ? "an air cargo terminal" : "a cargo or container terminal")
+      : /\b(air ?port|aeroporto|aeropuerto|a[eé]roport)\b/i.test(n) ? "an airport" : "an air terminal"; };
   E.cruiseOk = c => { const n = String((c && c.name) || "").trim(); if (!n) return false;
     if (n.length > 70 || /[.!?;]\s|\d+\s*(jd|eur|usd|euros?|dollars?|hours?)\b/i.test(n) || n.split(/\s+/).length > 9) return false; // a sentence
-    if ((CRUISE_NOT.test(n) || NOT_SHIP.test(n)) && !/cruise/i.test(n)) return false;
+    if ((CRUISE_NOT.test(n) || NOT_SHIP.test(n) || SEAPLANE.test(n)) && !/cruise/i.test(n)) return false;
     // An article about a whole port (no map kind) says nothing about where the ships tie up.
     if (c.wiki && !c.kind && /^(port|harbou?r) of\b/i.test(n) && !/cruise|terminal|pier|wharf|berth/i.test(n)) return false;
     return true; };

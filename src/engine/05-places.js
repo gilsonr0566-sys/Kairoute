@@ -34,6 +34,19 @@
     const isleOf = p => p && E.fin(p.lat) && E.fin(p.lng) ? ((E.islandAt(shapes, p) || {}).id || "-") : null;
     const dayHomes = ((b && b.days) || []).filter(d => d.city === key).map(d => [d.point, d.lodging, d.hotel].map(isleOf).filter(Boolean)).filter(h => h.length);
     return new Set(dayHomes.length ? dayHomes[0].filter(id => id !== "-" && dayHomes.every(h => h.every(x => x === id))) : []); };
+  // A ship's pier across the water from its place (R-06): one that stands on a mapped island no path on the map reaches,
+  // that is not the island of the place's centre, more than 300 m from where the middle of the place's sights is (an
+  // outline is drawn simplified, and a middle can fall just off one), and with no ship pier or cruise terminal mapped on
+  // it. No ship of the place ties up there, so no day is planned from it as if a walk or a taxi got there (Dec 30, E190: a
+  // saved trip's pier stood in a cove of an island off the old town, and the plan rode a taxi there). A terminal the map
+  // keeps as an island of its own, with a berth or terminal mapped on it, stays a pier. mid: the middle of the place's
+  // sights, or a function giving it (worked out only for a pier on such an island). The island's name, or null.
+  E.pierAcross = (P, pier, mid) => {
+    const I = P && P.islands, sh = I && Array.isArray(I.shapes) ? E.islandAt(I.shapes, pier) : null;
+    if (!sh || sh.walk !== false || sh.id === I.centreShape) return null;
+    const m = typeof mid === "function" ? mid() : mid; if (!m || !E.fin(m.lat) || !E.fin(m.lng) || E.isleKm(sh, m) <= 0.3) return null;
+    const ship = x => x && E.fin(x.lat) && E.fin(x.lng) && E.cruiseOk(x) && (x.cruise === true || E.cruiseRank(x) > 0) && E.islandAt([sh], x) === sh;
+    return (P.ports || []).concat(P.piers || []).some(ship) ? null : E.say(sh.name, "an island"); };
   E.applyPlaces = (bucket, places) => {
     const b = copy(bucket), notes = b.placeNotes = [];
     const guides = b.cities || {};

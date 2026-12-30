@@ -44,6 +44,15 @@ var KEngine = typeof KEngine !== "undefined" ? KEngine : {};
       if (lat < b.s || lat > b.n || lng < b.w || lng > b.e || b.a >= ba) continue;
       if (E.inRing(f, lat, lng)) { ba = b.a; best = s; } }
     return best; };
+  // How far a point is from an island's outline, in km: 0 inside it, else the nearest edge of any of its rings.
+  E.isleKm = (s, pt) => {
+    if (!s || !pt || !E.fin(pt.lat) || !E.fin(pt.lng)) return Infinity;
+    const lat = +pt.lat, lng = +pt.lng, kx = 111.32 * Math.cos(lat * Math.PI / 180), ky = 110.57; let best = Infinity;
+    for (const f of s.rings || []) { if (!Array.isArray(f) || f.length < 8) continue; if (E.inRing(f, lat, lng)) return 0;
+      for (let i = 0, j = f.length - 2; i < f.length; j = i, i += 2) {
+        const ax = (f[j + 1] - lng) * kx, ay = (f[j] - lat) * ky, dx = (f[i + 1] - f[j + 1]) * kx, dy = (f[i] - f[j]) * ky, l = dx * dx + dy * dy;
+        const t = l ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l)) : 0; best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy)); } }
+    return best; };
   // "09:30" -> 570. Anything else is NaN, never a guess.
   // A clock time, never with a minus sign: past midnight reads as the next morning's time (Nov 20 review).
   // The app may set its own clock format (24-hour or am/pm, from the traveler's setting); the engine's own text is am/pm.

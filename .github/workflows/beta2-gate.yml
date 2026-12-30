@@ -492,16 +492,18 @@ jobs:
     # Dec 29 (E189): on the day itself the countdown worked out the way back with the app's older estimate, not the plans'
     # own rides and extra time, so at the plan's own last place it said to leave later than the plan (78 of 87 places on
     # the test trips); no check compared the countdown's time on the day with the plan's.
-    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train (10 planted bugs caught)"
+    # Dec 30 (the E191 review): after the last safe boat from an island, with no road known, the card gave no next step
+    # beyond the port agent's phone, and only on a port day with it saved.
+    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (17 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 18  # Dec 29 (E189): the whole check took 12.2 min in a 4-core container (489 s for 43 trips and 89 days with the Naples train, alone; then about 245 s for the 10 planted bugs, measured on their own) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 17.2
+    timeout-minutes: 21  # Dec 30 (E191 and its review): the whole check took up to 14.47 min in a 4-core container (868 s in one run, 807 s in another: 43 trips and 86 days, four stand-in days and its 17 planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and a Naples ship day with a train back on a stand-in timetable, phone size, with its 10 planted bugs (R-03, E189)
+      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and two Naples ship days with a train back on a stand-in timetable (the phone on an island after the last one), phone size, with its 12 planted bugs (R-03, R-06, E189, E191)
         run: node tools/ui/day-leave-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
@@ -513,6 +515,36 @@ jobs:
         if: always()
         with:
           name: part-dayleave
+          path: part
+          if-no-files-found: ignore
+
+  pier:
+    # Dec 30 (E190): a ship's pier on an island across the water from its place (the Dubrovnik test trip's pier, a cove on
+    # Lokrum, which no path on the map reaches) was planned from as if the ship docked there, so the way back to it was a
+    # taxi across the water; no check asked whether a day's own pier is across the water from the place's sights.
+    # Dec 30 (E193): the Ponta Delgada test trip's ship day was planned from an air cargo terminal kept in the trip's own list
+    # of piers, and the Ketchikan one from a seaplane base; no check read a trip's listed piers by their names.
+    name: "5g A ship's pier across the water from its place, or no pier for a ship by its name: never planned from; the day asks which pier, says why, and offers the other piers (14 planted bugs caught)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 6  # Dec 30 (E190, E193): the whole check took 3.2 min in a 4-core container (192 s alone: 42 trips and 68 ship days, then its 14 planted bugs) and the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower needs 5.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, and a Venice day from its terminal on an island of its own, phone size, with its 14 planted bugs (R-06, E190; R-07, E193)
+        run: node tools/ui/pier-across-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-pier
           path: part
           if-no-files-found: ignore
 
@@ -867,7 +899,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, notsure, dayleave, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, notsure, dayleave, pier, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:

@@ -17,7 +17,11 @@
 //      less the plan's extra time for the whole way back), where that way back is one ride with no timetable;
 //   F. after the last safe departure of a way back timed on a listed departure (a Naples ship day with a train back from
 //      Pompeii on a stand-in timetable), the taxi back is the plans' own taxi with the extra time the whole way back
-//      needs, and the card says that taxi time;
+//      needs, and the card says that taxi time; with the phone on an island, where no road is known, the card gives a
+//      next step on every kind of day with a time to be back (a ship day, a boarding day, a day leaving by ferry): the
+//      next departure the timetable lists that can still be caught, said as not safe, with when it gets there by the
+//      timetable's own times and whether that is after all aboard or the departure itself (or, with none listed, that a
+//      later one is not confirmed), and whom to call;
 //   and on every moment the card says the leave-by the countdown gives (or, with no safe departure left, the taxi).
 // Dec 29 (E189): on the day the countdown took the app's older estimate (no timetables, no island outlines, no extra
 // time under half an hour) where the plans use their own ride layer, so at the day's last place it said to leave later
@@ -28,7 +32,9 @@
 // last place only before the day; no extra time for the way back; the phone beside the last place, or the spot chosen
 // there, counted as anywhere else; bags on the way without the whole way back's extra time; the pier on a mapped island
 // read as across the water; the taxi after the last safe departure on the older road guess; the card saying another
-// time) must each fail it.
+// time; and with no road known after the last safe departure, Dec 30: no later departure named, whom to call only on a
+// port day with the port agent's phone saved, a later departure's arrival without its ride, a later departure not said
+// to be unsafe, nothing said when none is listed) must each fail it.
 // Usage: node tools/ui/day-leave-check.cjs [beta2-site/index.html]   TRIPS=sample,g10-dubrovnik (default: the example
 //   trip and every saved test trip)   NO_PROOF=1 skips the proofs.   Exit 1 on any failure, or when a part ran on no day.
 'use strict';
@@ -55,7 +61,7 @@ function serve(dir, name) {
     if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
     s.listen(0, () => r0({ base: 'http://localhost:' + s.address().port + '/', close: () => s.close() })); }); }
-const res = [], NT = []; const RAN = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, card: 0 }; const SAME = { A: 0, B: 0 }, VIA = { n: 0, own: 0, at: [] }; let days0 = 0, timedSkip = 0, fromStart = 0;
+const res = [], NT = [], NOPLAN = new Set(); const RAN = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, card: 0, Fnext: 0, Flater: 0, Fnone: 0 }; const SAME = { A: 0, B: 0 }, VIA = { n: 0, own: 0, at: [] }; let days0 = 0, timedSkip = 0, fromStart = 0;
 const check = (name, ok, why) => { res.push({ name, ok }); if (!ok || process.env.VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ': ' + why}`); return ok; };
 const ready = async p => { for (let w = 0; w < 60; w++) { if (await p.evaluate(() => !!(window.__kairouteDays && window.__kairouteDays().length && window.__kairouteLiveTest && window.__kairouteLiveTest.leaveFacts)).catch(() => false)) return true; await p.waitForTimeout(100); } return false; };
 // A trip as the app keeps it (the shared loader, E181), with the phone's position allowed or not.
@@ -102,53 +108,122 @@ function cardSays(R, where, out) {
   const m = /\bLeave\b[^.]*\bby (\d{1,2}:\d{2}(?: ?[ap]m)?)/i.exec(R.msg); if (m && !has(m[1])) out.push(`${where}: the card's banner says leave by ${m[1]}, the countdown ${hm(R.a.leaveBy)}: "${R.msg.slice(0, 160)}"`);
 }
 // F: a way back timed on listed departures, after its last safe departure. No saved test trip has a listed departure
-// without the helper, so a ship day in Naples with a train back from Pompeii whose departures come from a stand-in helper
-// (as tools/ways/next-departure-check.cjs does: the check's own timetable, every 30 min, never shown as real).
+// without the helper, so ship days in Naples with a train back whose departures come from a stand-in helper (as
+// tools/ways/next-departure-check.cjs does: the check's own timetable, never shown as real): from Pompeii (a long day,
+// the taxi back with its own extra time) and from Pozzuoli (a morning call). On them: the taxi back the card says at the
+// day's last place (F1); the way back by road from other places as the countdown works it out (F2: from a street in town,
+// a short taxi with the extra time a short way back needs; from an island, no taxi and no road time, E191); and the
+// phone on an island after the last safe train (F3: the card gives no taxi by road, E191, and a next step: Dec 30, the
+// E191 review). The morning call's train back is also given on a boarding day (its timetable ending with the last safe
+// train) and on a day leaving Naples by ferry, from the same pier.
 const NAPLES = { id: 't-day-leave', name: 'Day leave check', active: 1, style: 'mix', prefs: { pace: 'moderate', walk: 'medium', interests: [], party: 2, lang: 'English' }, lodging: {},
   days: [{ id: 'n0', date: '2027-07-11', destination: 'At sea', type: 'sea', selected: null },
     { id: 'n1', date: '2027-07-12', destination: 'Naples', destOrig: 'Naples, Italy', cityKey: 'naples', type: 'port', portArrive: '07:00', allAboard: '18:30', tender: false, startTime: '07:30', selected: [] },
     { id: 'n2', date: '2027-07-13', destination: 'At sea', type: 'sea', selected: null }] };
 const PIER = [40.8386, 14.2555], LEAD = 6, DUR = 40;
-const trainOpt = (a, b) => { const deps = []; for (let t = 365; t <= 1200; t += 30) deps.push({ t, lead: LEAD, dur: DUR });
-  return { mode: 'train', kind: 'Train', label: 'Train 1 + 1 change', operator: '', from: 'Pompei Scavi Villa dei Misteri', to: 'Municipio', mainFrom: 'Pompei Scavi Villa dei Misteri', mainTo: 'Napoli Garibaldi', changes: 1,
-    ride: DUR - LEAD - 4, wait: 18, every: 30, everySrc: 'timetable', everyN: deps.length, access: { how: 'walk', min: LEAD, km: 0.45 }, egress: { how: 'walk', min: 4, km: 0.3 },
-    min: DUR + 18, km: 27, stops: 20, hours: '', fare: '', steps: ['Train: Pompei Scavi to Napoli Garibaldi, ' + (DUR - LEAD - 10) + ' min', 'Metro 1: Garibaldi to Municipio, 6 min'], deps, kindDeps: deps, checked: '2026-12-07',
+// (a street in town about 3 km from the pier, and a point on Procida, an island the places file maps with no way on foot)
+const TOWN = { name: 'Capodimonte (a street in town)', lat: 40.8670, lng: 14.2507 }, ISLE = { name: 'Procida (an island)', lat: 40.7620, lng: 14.0240 };
+const SCEN = {
+  'naples-train': { where: 'F Naples (a train back from Pompeii on a stand-in timetable)', sight: 'pompeii-far', aboard: '18:30', a: [40.75, 14.487], first: 365, every: 30, lead: LEAD, dur: DUR,
+    from: 'Pompei Scavi Villa dei Misteri', mainTo: 'Napoli Garibaldi', km: 27, points: true },
+  'naples-morning': { where: 'F Naples (a morning call, a train back from Pozzuoli on a stand-in timetable)', sight: 'pozzuoli-far', aboard: '12:30', a: [40.823, 14.121], first: 420, every: 15, lead: 5, dur: 25,
+    from: 'Pozzuoli', mainTo: 'Napoli Garibaldi', km: 14, isle: true },
+  'naples-embark': { where: 'F Naples (a boarding day, a train back from Pozzuoli on a stand-in timetable ending with the last safe train)', sight: 'pozzuoli-far', aboard: '13:30', day: { type: 'embark', noBags: true },
+    a: [40.823, 14.121], first: 420, every: 15, end: 705, lead: 5, dur: 25, from: 'Pozzuoli', mainTo: 'Napoli Garibaldi', km: 14, isle: true },
+  'naples-ferry': { where: 'F Naples (a day leaving by ferry from the pier, a train back from Pozzuoli on a stand-in timetable)', sight: 'pozzuoli-far', day: { type: 'departure', mode: 'ferry', time: '12:30', noBags: true },
+    a: [40.823, 14.121], first: 420, every: 15, lead: 5, dur: 25, from: 'Pozzuoli', mainTo: 'Napoli Garibaldi', km: 14, isle: true } };
+const trainOpt = (S, a, b) => { const deps = standIn(S);
+  return { mode: 'train', kind: 'Train', label: 'Train 1 + 1 change', operator: '', from: S.from, to: 'Municipio', mainFrom: S.from, mainTo: S.mainTo, changes: 1,
+    ride: S.dur - S.lead - 4, wait: 18, every: S.every, everySrc: 'timetable', everyN: deps.length, access: { how: 'walk', min: S.lead, km: 0.45 }, egress: { how: 'walk', min: 4, km: 0.3 },
+    min: S.dur + 18, km: S.km, stops: 20, hours: '', fare: '', steps: ['Train: ' + S.from + ' to ' + S.mainTo + ', ' + (S.dur - S.lead - 10) + ' min', 'Metro 1: Garibaldi to Municipio, 6 min'], deps, kindDeps: deps, checked: '2026-12-07',
     path: [[a[1], a[0]], [b[1], b[0]]], fromPt: [a[1], a[0]], toPt: [b[1], b[0]], src: 'Transitous timetables (test)' }; };
-async function partF(browser, url, out) {
-  const ctx = await browser.newContext(PHONE), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+// The stand-in timetable's departures (from 7:00 until 20:00, or until the scenario's last one).
+function standIn(S) { const deps = []; for (let t = S.first; t <= (S.end || 1200); t += S.every) deps.push({ t, lead: S.lead, dur: S.dur }); return deps; }
+const toM = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '')); return m ? +m[1] * 60 + +m[2] : NaN; };
+// F3's next step (Dec 30, the E191 review): with no safe departure left and no road known from here, the card names the
+// next departure the timetable lists that the traveler can still catch from here (the plans' own ride to where it leaves
+// from), said as not safe, with when it gets there by the timetable's own times (and the plan's own steps after it), and
+// says whether that is after all aboard or the departure itself; with none listed, it says a later one is not confirmed;
+// and on every kind of day it says whom to call.
+const CALL = { port: /call the port agent now/i, embark: /call your cruise line now/i, flight: /call your airline now/i, train: /contact the train company now/i, ferry: /contact the ferry company now/i };
+async function nextStep(p, S, day, G, tq, at, F, w, out) {
+  const said = G.sub + ' ' + G.msg, says = m => clocks(m).some(c => said.toLowerCase().includes(c)), kind = day.type === 'departure' ? day.mode : day.type; RAN.Fnext++;
+  if (!CALL[kind] || !CALL[kind].test(G.msg)) out.push(`${w}: the card gives no one to call (a ${kind} day): "${G.msg.slice(0, 220)}"`);
+  const X0 = await rideNow(p, 1, { name: 'where you are', lat: ISLE.lat, lng: ISLE.lng }, at), extra = X0 && Number.isFinite(X0.min) ? X0.min : null;
+  if (extra == null) { NT.push(`${w}: the ride hook gives no ride from the phone to ${at.name}, so the next departure is not tested`); return; }
+  if (Math.abs((G.r.extra || 0) - extra) > 0.5) out.push(`${w}: the countdown takes ${G.r.extra} min from here to ${at.name}, where the plans' own ride is ${extra} min`);
+  const want = standIn(S).find(x => x.t - x.lead - extra >= tq) || null, L = G.r.later;
+  if (!want) { RAN.Fnone++;
+    if (L) out.push(`${w}: the card names a later departure at ${hm(L.t)}, where the timetable lists none that can still be caught`);
+    else if (!/no later \w+ is listed/i.test(said) || !/not confirmed/i.test(said)) out.push(`${w}: the timetable lists no later departure, and the card says nothing about one: "${said.slice(0, 220)}"`);
+    return; }
+  RAN.Flater++;
+  const ti = F.back.findIndex(x => x.timed), after = ti < 0 ? 0 : F.back.slice(ti + 1).reduce((a, x) => a + x.min - (x.wayBack || 0), 0), arr = want.t - want.lead + want.dur + after;
+  if (!L || Math.abs(L.t - want.t) > 0.5) { out.push(`${w}: the card names no later departure, where the timetable lists the ${hm(want.t)} one that can still be caught${L ? ` (it names ${hm(L.t)})` : ''}: "${said.slice(0, 220)}"`); return; }
+  if (Math.abs(L.arr - arr) > 0.5) out.push(`${w}: the ${hm(want.t)} departure gets there at ${hm(L.arr)} by the countdown, where its own timetable gets there at ${hm(arr)}`);
+  if (!says(want.t) || !says(arr)) out.push(`${w}: the card does not say when the ${hm(want.t)} departure leaves and gets there (${hm(arr)}): "${said.slice(0, 220)}"`);
+  if (!/isn't safe|isn't confirmed/i.test(said)) out.push(`${w}: the card does not say the later departure isn't safe: "${said.slice(0, 220)}"`);
+  const hard = kind === 'port' || kind === 'embark' ? toM(day.allAboard) : toM(day.time);
+  if (Number.isFinite(hard) && arr > hard && !/after all aboard|after your/i.test(said)) out.push(`${w}: the ${hm(want.t)} departure gets there at ${hm(arr)}, after ${kind === 'port' || kind === 'embark' ? 'all aboard' : 'the departure'} at ${hm(hard)}, and the card does not say so: "${said.slice(0, 220)}"`);
+}
+// (the card's words on a taxi by road: "Take a taxi now: about 1 h by road", "Take a taxi to the ship now (about 1 h)")
+const TAXI_SAID = /\btaxi\b[^.]*\babout\b|\bby road\b/i;
+async function partF(browser, url, out, key) {
+  const S = SCEN[key], trip = JSON.parse(JSON.stringify(NAPLES)); trip.days[1].allAboard = S.aboard; if (S.day) Object.assign(trip.days[1], S.day);
+  const ctx = await browser.newContext(Object.assign({}, PHONE, { permissions: ['geolocation'] })), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await ctx.addInitScript(t => { try { const ls = localStorage; if (ls.getItem('b2:__copied')) return; ls.setItem('b2:__copied', '1'); ls.setItem('b2:__merged2', '1'); ls.setItem('b2:wayside.trip2', t);
-    ['lobbySeen', 'intro1', 'sunprincess1', 'spread1', 'bible1', 'coach1', 'coachDone', 'tourTip'].forEach(k => ls.setItem('b2:kairoute.' + k, '1')); } catch (e) {} }, JSON.stringify(NAPLES));
+    ['lobbySeen', 'intro1', 'sunprincess1', 'spread1', 'bible1', 'coach1', 'coachDone', 'tourTip'].forEach(k => ls.setItem('b2:kairoute.' + k, '1')); } catch (e) {} }, JSON.stringify(trip));
   await p.route(u => !/^http:\/\/localhost/.test(String(u)), async r => { const u = new URL(r.request().url()), H = { 'access-control-allow-origin': '*' };
     if (u.hostname === 'mock.test' && u.pathname === '/transit') { const body = JSON.parse(r.request().postData() || '{}');
-      const results = (body.pairs || []).map(q => Math.abs(q.a[0] - 40.75) < 0.02 && Math.abs(q.a[1] - 14.487) < 0.03 && Math.abs(q.b[0] - PIER[0]) < 0.02 && Math.abs(q.b[1] - PIER[1]) < 0.02 ? { opts: [trainOpt(q.a, q.b)], partial: false } : { opts: [], partial: false });
+      const results = (body.pairs || []).map(q => Math.abs(q.a[0] - S.a[0]) < 0.02 && Math.abs(q.a[1] - S.a[1]) < 0.03 && Math.abs(q.b[0] - PIER[0]) < 0.02 && Math.abs(q.b[1] - PIER[1]) < 0.02 ? { opts: [trainOpt(S, q.a, q.b)], partial: false } : { opts: [], partial: false });
       return r.fulfill({ contentType: 'application/json', headers: H, body: JSON.stringify({ results }) }); }
     if (u.hostname === 'mock.test' && u.pathname === '/status') return r.fulfill({ contentType: 'application/json', headers: H, body: '{"ok":true,"on":false,"left":0,"budget":0}' });
     return r.fulfill({ status: 503, headers: H, body: '{}' }); });
   await p.clock.setFixedTime(new Date('2026-12-01T12:00:00Z')); await p.goto(url); await ready(p); await p.waitForTimeout(600);
   await p.evaluate(() => window.__kairouteMockHelper('https://mock.test', null, true));
-  await p.evaluate(() => window.__kairouteEdit(1, { selected: ['pompeii-far'], autoEmpty: false }));
-  await goDay(p, 1); const where = 'F Naples (a train back from Pompeii on a stand-in timetable)';
+  await p.evaluate(s => window.__kairouteEdit(1, { selected: [s], autoEmpty: false }), S.sight);
+  await goDay(p, 1); const where = S.where;
   let F = null; for (let w = 0; w < 120; w++) { F = await p.evaluate(() => window.__kairouteLiveTest.leaveFacts(1)); if (F && F.back.some(x => x.timed)) break; await p.waitForTimeout(250); }
   if (!F || !F.back.some(x => x.timed)) { NT.push(`${where}: the plan never took the train back (${F ? F.back.map(x => x.how).join(', ') : 'no plan'})`); await ctx.close(); return; }
   const last = F.last && F.places.find(x => x.t === F.last.t && x.name === F.last.name);
   if (!last) { NT.push(`${where}: no last place to count from`); await ctx.close(); return; }
-  const noon = Date.parse(NAPLES.days[1].date + 'T12:00:00Z'); await p.clock.setFixedTime(new Date(noon));
+  const noon = Date.parse(trip.days[1].date + 'T12:00:00Z'); await p.clock.setFixedTime(new Date(noon));
   const now0 = await p.evaluate(() => (window.__kairouteLiveTest.alarm(1) || {}).now); if (!Number.isFinite(now0)) { NT.push(`${where}: the app gives no clock on the day`); await ctx.close(); return; }
   const T = m => new Date(noon + (m - now0) * 60e3), at = Object.assign({ name: last.name, lat: last.lat, lng: last.lng }, last.id != null ? { id: last.id } : {}), tgt = F.tail[F.tail.length - 1];
   await p.clock.setFixedTime(T(last.t + 5)); await goDay(p, 1); const R0 = await readAt(p, 1);
   if (!R0.r || !Number.isFinite(R0.r.lastLeave)) { NT.push(`${where}: at ${last.name} on the day the countdown is timed on no departure (${R0.a ? R0.a.ride : 'no countdown'})`); await ctx.close(); return; }
   const tq = Math.max(last.t + 5, R0.r.lastLeave + 5); await p.clock.setFixedTime(T(tq)); await goDay(p, 1); const R = await readAt(p, 1), w = `${where}, at ${last.name} at ${hm(tq)}, after the last safe departure`;
+  // F1: at the day's last place, the taxi back the card says is the plans' own with their extra time.
   if (!R.r || !R.r.none) NT.push(`${w}: the way back still has a departure (${R.r ? 'next ' + hm(R.r.next) : 'none timed'}), so the taxi is not tested`);
   else { const X = await rideNow(p, 1, at, tgt);
     if (!X || !X.taxi) NT.push(`${w}: the ride hook has no taxi back, so the taxi is not tested`);
     else { RAN.F++; cardSays(R, w, out); const nd = wayNeed([{ mode: 'ride', min: X.taxi.min, slack: X.taxi.slack }]), by = F.endBy - (X.taxi.min + nd);
-      // (the taxi said is the plans' own with their extra time: neither later than it allows, nor another time)
       if (R.a.leaveBy > by + 0.5 || Math.abs(R.r.taxiMin - (X.taxi.min + nd)) > 0.5) out.push(`${w}: the taxi back is said to take ${durTxt(R.r.taxiMin)} (leave by ${hm(R.a.leaveBy)}), where the plans' own taxi is ${X.taxi.min} min with ${nd} min extra (leave by ${hm(by)})`);
-      // (a taxi of 30 min or more carries its own extra time for the ship, so the whole way back needs none on top)
-      if (!nd) NT.push(`${w}: the plans' taxi back is ${X.taxi.min} min, with its own extra time, so the extra time on a shorter taxi after the last safe departure is not tested`); } }
+      if (R.r.noRoad || !TAXI_SAID.test(R.sub + ' ' + R.msg)) out.push(`${w}: on land the card gives no taxi by road: "${(R.sub + ' ' + R.msg).slice(0, 200)}"`); } }
+  // F2: the way back by road from other places, as the countdown works it out after the last safe departure.
+  if (S.points) for (const [pt, water] of [[TOWN, false], [ISLE, true]]) {
+    const T2 = await p.evaluate(([k, h]) => window.__kairouteLiveTest.taxiBack(k, h), [1, pt]), w2 = `${where}: the way back by road from ${pt.name}`; RAN.F++;
+    if (!T2) { out.push(`${w2}: the countdown gives none`); continue; }
+    if (water) { if (!T2.noRoad || T2.min != null) out.push(`${w2}: across the water, the countdown gives a taxi by road of ${T2.min} min`); continue; }
+    const X2 = await rideNow(p, 1, pt, tgt);
+    if (T2.noRoad || !X2 || !X2.taxi) { out.push(`${w2}: ${T2.noRoad ? 'no road is said, where the plans ride a taxi' : 'the ride hook has no taxi'}`); continue; }
+    const nd2 = wayNeed([{ mode: 'ride', min: X2.taxi.min, slack: X2.taxi.slack }]);
+    if (Math.abs(T2.min - (X2.taxi.min + nd2)) > 0.5) out.push(`${w2}: the taxi back is ${T2.min} min, where the plans' own taxi is ${X2.taxi.min} min with ${nd2} min extra for the way back`);
+    if (!nd2) NT.push(`${w2}: the plans' taxi from there is ${X2.taxi.min} min with its own extra time, so the extra time on a short taxi is not tested`); }
+  // F3: the phone on an island after the last safe departure: the card gives no taxi by road and says why.
+  if (S.isle) { await ctx.setGeolocation({ latitude: ISLE.lat, longitude: ISLE.lng, accuracy: 10 });
+    await p.evaluate(() => { window.__kairouteGo('day', 1); document.dispatchEvent(new Event('visibilitychange')); });
+    let fresh = false; for (let k = 0; k < 40 && !fresh; k++) { fresh = await p.evaluate(() => { const x = window.__kairouteLiveTest.geo(); return !!(x && x.fresh); }); if (!fresh) await p.waitForTimeout(100); }
+    await goDay(p, 1); const G = await readAt(p, 1), w3 = `${where}: the phone on ${ISLE.name} at ${hm(tq)}, after the last safe departure`;
+    if (!fresh || !G.a || G.a.src !== 'GPS') NT.push(`${w3}: ${fresh ? `the countdown counts from "${G.a ? G.a.from : '?'}" (${G.a ? G.a.src : 'no countdown'})` : 'the position never reached the app'}`);
+    else if (!G.r || !G.r.none) NT.push(`${w3}: the countdown finds a departure still to catch (${G.r ? 'next ' + hm(G.r.next) : 'none timed'})`);
+    else { RAN.F++; const said = G.sub + ' ' + G.msg;
+      if (!G.r.noRoad || G.r.taxiMin != null || TAXI_SAID.test(said)) out.push(`${w3}: the card gives a taxi by road from across the water: "${said.slice(0, 220)}"`);
+      else if (!/no road/i.test(said)) out.push(`${w3}: the card does not say that no road is known from here: "${said.slice(0, 220)}"`);
+      else await nextStep(p, S, trip.days[1], G, tq, at, F, w3, out); } }
   if (errs.length) out.push(`${where}: errors in the app: ${errs.slice(0, 2).join(' | ')}`); await ctx.close(); }
 async function runTrip(browser, url, name, opt = {}) {
-  if (name === 'naples-train') { const out = []; await partF(browser, url, out); return { out, n: 1 }; }
+  if (SCEN[name]) { const out = []; await partF(browser, url, out, name); return { out, n: 1 }; }
   const out = [], o = await openTrip(browser, url, name, false), p = o.p;
   if (!o.ok) { await o.ctx.close(); return { out: [`${name}: the app never got ready`], n: 0 }; }
   const days = await p.evaluate(() => window.__kairouteDays()), todo = [];
@@ -156,6 +231,10 @@ async function runTrip(browser, url, name, opt = {}) {
     const where = `${name} day ${i + 1}`;
     await p.clock.setFixedTime(new Date('2026-12-01T12:00:00Z')); await goDay(p, i);
     const pre = await p.evaluate(k => ({ a: window.__kairouteLiveTest.alarm(k), F: window.__kairouteLiveTest.leaveFacts(k) }), i).catch(e => ({ err: String(e).slice(0, 120) }));
+    // A day the app plans nothing on (offline its pier can't be found, or the place has no guide yet): nothing to count
+    // from, so the day gives no time to leave by (one with no plan behind it would be made up).
+    if (pre && !pre.err && !pre.a) { const said = await p.evaluate(() => { const v = document.getElementById('view'), c = document.getElementById('cdCard'); return { text: v ? v.innerText.replace(/\s+/g, ' ').trim() : '', card: !!(c && c.offsetParent) }; }).catch(() => ({ text: '', card: false }));
+      NOPLAN.add(where); if (said.card || /\bleave\b[^.]{0,60}\bby\b/i.test(said.text)) out.push(`${where}: the app plans nothing on the day, yet the day gives a time to leave by: "${said.text.slice(0, 160)}"`); continue; }
     if (!pre || pre.err || !pre.a || !pre.F || pre.a.leaveBy == null || !pre.F.tail.length) { const said = await p.evaluate(() => { const v = document.getElementById('view'); return v ? v.innerText.replace(/\s+/g, ' ').trim().slice(0, 140) : ''; }).catch(() => '');
       NT.push(`${where}: no countdown before the day (${pre && pre.err ? pre.err : !pre || !pre.a ? 'no plan' : 'no leave-by'}; the day's page says: "${said}")`); continue; }
     const noon = Date.parse(d.date + 'T12:00:00Z'); await p.clock.setFixedTime(new Date(noon));
@@ -217,11 +296,12 @@ async function runTrip(browser, url, name, opt = {}) {
   for (const name of TRIPS) { const r = await runTrip(browser, url, name).catch(e => ({ out: [`error: ${name}: ${String(e.message || e).slice(0, 200)}`], n: 0 }));
     if (!r.n) none.push(name);
     check(`${name}: on the day, the countdown never says to leave later than the plan's own way back allows`, !r.out.length, r.out.slice(0, 8).join('\n      ')); }
-  { const r = await runTrip(browser, url, 'naples-train').catch(e => ({ out: [`error: the Naples train scenario: ${String(e.message || e).slice(0, 200)}`] }));
-    check('a way back timed on listed departures: after its last safe departure, the taxi back with the plans\' own extra time', !r.out.length, r.out.slice(0, 4).join('\n      ')); }
-  const real = { days: days0, ran: Object.assign({}, RAN), same: Object.assign({}, SAME), timed: timedSkip, nt: NT.length, via: Object.assign({}, VIA), start: fromStart };
+  for (const k of Object.keys(SCEN)) { const r = await runTrip(browser, url, k).catch(e => ({ out: [`error: ${SCEN[k].where}: ${String(e.message || e).slice(0, 200)}`] }));
+    check(`${SCEN[k].where}: after its last safe departure, the taxi back with the plans' own extra time, and none by road from across the water, where the card gives a next step`, !r.out.length, r.out.slice(0, 4).join('\n      ')); }
+  const real = { days: days0, ran: Object.assign({}, RAN), same: Object.assign({}, SAME), timed: timedSkip, nt: NT.length, via: Object.assign({}, VIA), start: fromStart, noPlan: [...NOPLAN] };
+  console.log(`${real.noPlan.length} days the app plans nothing on here, each giving no time to leave by${real.noPlan.length ? ': ' + real.noPlan.join(', ') : ''}`);
   console.log(`read ${real.days} days with a time to be back (none on ${none.length} trips${none.length ? ': ' + none.join(', ') : ''})`);
-  console.log(`ran: A last place ${RAN.A} (${SAME.A} the plan's own), B other places ${RAN.B} (${SAME.B} at the latest the rule allows; ${timedSkip} timed on a listed departure, not judged), C phone ${RAN.C}, D chosen ${RAN.D}, E ride layer ${RAN.E}, F taxi after the last departure ${RAN.F}, card ${RAN.card}`);
+  console.log(`ran: A last place ${RAN.A} (${SAME.A} the plan's own), B other places ${RAN.B} (${SAME.B} at the latest the rule allows; ${timedSkip} timed on a listed departure, not judged), C phone ${RAN.C}, D chosen ${RAN.D}, E ride layer ${RAN.E}, F taxi after the last departure ${RAN.F} (a next step with no road known ${RAN.Fnext}: a later departure named ${RAN.Flater}, none listed ${RAN.Fnone}), card ${RAN.card}`);
   console.log(`with bags or a cable car on the way: ${VIA.n} moments, ${VIA.own} where the whole way back from there needs more than the plan's own${VIA.own ? ' (' + VIA.at.slice(0, 4).join('; ') + ')' : ''}; ${fromStart} days with no stop or meal, counted from their start`);
   for (const x of NT) console.log('NOT TESTED ' + x);
   for (const [k, n] of Object.entries(RAN)) if (!n) check(`part ${k} ran`, false, 'NOT TESTED on any day');
@@ -239,18 +319,25 @@ async function runTrip(browser, url, name, opt = {}) {
       ["bags on the way without the whole way back's extra time", '} else if (via) { wb = wayBackFrom(from, d, T); leg = wb.legs[0]; }', '} else if (via) { leg = legTo(from, target, d); }', '^B ', ['g08-southampton'], ['AB']],
       ["the ship's pier on a mapped island read as across the water", '!ownPts.some(o => E.hav(o, q) < 0.05)', 'true', '^E ', ['g10-dubrovnik', 'noai-island'], ['E']],
       ['a lunch on an island read as on the mainland (the start of a ride read without what the plan knows of it)', '!x && start && !endStep(p) ? E.liveFacts(p, planItems) : {}', '{}', '^E ', ['f03-seattle-bainbridge'], ['E']],
-      ['the taxi after the last safe departure on the older road guess (as before E189)', 'const pr = planRide ? planRide(d, here, st.point) : null', 'const pr = null', '^F ', ['naples-train'], ['F']],
-      ['the card saying another leave-by', 'From ${fromTxt}: ${legTxt}, so leave by ${fmt(st.leaveBy)}', 'From ${fromTxt}: ${legTxt}, so leave by ${fmt(st.leaveBy + 10)}', 'the card does not say', ['sample'], ['AB']]];
+      ['the taxi after the last safe departure on the older road guess (as before E189)', 'const pr = planRide ? planRide(d, here, point) : null', 'const pr = null', '^F ', ['naples-train'], ['F']],
+      ['no extra time on a short taxi after the last safe departure (as before E189)', 'min: base + KEngine.wayBackNeed([tx || { mode: "ride", min: base }]) };', 'min: base + (base >= 30 ? KEngine.wayBackNeed([tx || { mode: "ride", min: base }]) : 0) };', '^F .*Capodimonte', ['naples-train'], ['F']],
+      ['a taxi by road from across the water after the last safe departure (as before E191)', 'if (!tx && pr && (pr.kind === "ferry" || pr.mode === "boat")) return { noRoad: true, min: null, base: null };', '', '^F .*across the water', ['naples-train', 'naples-morning'], ['F']],
+      ['the card saying another leave-by', 'From ${fromTxt}: ${legTxt}, so leave by ${fmt(st.leaveBy)}', 'From ${fromTxt}: ${legTxt}, so leave by ${fmt(st.leaveBy + 10)}', 'the card does not say', ['sample'], ['AB']],
+      ['no later departure named after the last safe one, with no road known (as in the first E191 fix)', 'const laterDep = now != null && !next ? all.find(x => leaveFor(x) >= now) || null : null;', 'const laterDep = null;', '^F .*names no later', ['naples-morning'], ['F']],
+      ["whom to call only on a port day with the port agent's phone saved (as before)", '${laterSays(R, d, st, dest, fromTxt)} ${strandedCall(d)}`', '${laterSays(R, d, st, dest, fromTxt)}` + (d.portAgent && d.type === "port" ? " If you can\'t make all aboard, call the port agent: " + d.portAgent + "." : "")', '^F .*no one to call', ['naples-embark'], ['F']],
+      ["a later departure's arrival without its ride", 'arr: laterDep.t - laterDep.lead + laterDep.dur + after', 'arr: laterDep.t', '^F .*gets there', ['naples-morning'], ['F']],
+      ['a later departure not said to be unsafe', "${why}: it isn't safe.`", '${why}.`', "^F .*isn't safe", ['naples-morning'], ['F']],
+      ['nothing said when no later departure is listed', 'if (!L) return `No later ${R.word} is listed in the timetable we have, so a later one is not confirmed.`;', 'if (!L) return "";', '^F .*says nothing', ['naples-embark'], ['F']]];
     for (const [what, from, to, want, trips, only] of PLANTS) { planted++;
       const n = html.split(from).length - 1; if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${from.slice(0, 50)}" is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html'); const found = [];
       for (const name of trips) { const r = await runTrip(browser, s2.base + 'index.html', name, { only }).catch(e => ({ out: [`error: ${String(e.message || e).slice(0, 120)}`] })); found.push(...r.out); }
       s2.close(); const re = new RegExp(want), hit = found.filter(x => re.test(x)); if (hit.length) caught++;
       check(`proof: the planted bug "${what}" is caught`, hit.length > 0, `the check did not see it (${found.length ? found[0].slice(0, 160) : 'nothing found'}): it is blind`);
-      if (hit.length && process.env.VERBOSE) console.log(`   caught: ${hit[0].slice(0, 200)}`); }
+      if (hit.length && process.env.VERBOSE) for (const h of hit.slice(0, 3)) console.log(`   caught: ${h.slice(0, 240)}`); }
     fs.rmSync(tmp, { recursive: true, force: true }); }
   await browser.close(); srv.close();
   const f = res.filter(r => !r.ok).length, proofs = process.env.NO_PROOF ? 'planted bugs NOT TESTED (NO_PROOF set)' : `${caught} of ${planted} planted bugs caught`;
-  console.log(`\nThe day's own countdown (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.days} days, A ${real.ran.A}, B ${real.ran.B}, C ${real.ran.C}, D ${real.ran.D}, E ${real.ran.E}, F ${real.ran.F}, card ${real.ran.card}; ${real.nt} parts NOT TESTED (listed); ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`\nThe day's own countdown (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.days} days, A ${real.ran.A}, B ${real.ran.B}, C ${real.ran.C}, D ${real.ran.D}, E ${real.ran.E}, F ${real.ran.F}, card ${real.ran.card}; ${real.noPlan.length} days with no plan (no leave-by given); ${real.nt} parts NOT TESTED${real.nt ? ' (listed)' : ''}; ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
   process.exitCode = f || !real.days ? 1 : 0;
 })().catch(e => { console.error('FAIL day-leave check crashed:', e); process.exitCode = 2; });
