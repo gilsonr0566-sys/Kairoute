@@ -524,16 +524,19 @@ jobs:
     # taxi across the water; no check asked whether a day's own pier is across the water from the place's sights.
     # Dec 30 (E193): the Ponta Delgada test trip's ship day was planned from an air cargo terminal kept in the trip's own list
     # of piers, and the Ketchikan one from a seaplane base; no check read a trip's listed piers by their names.
-    name: "5g A ship's pier across the water from its place, also one the traveler named, or no pier for a ship by its name: never planned from; the day asks which pier, says why, and offers the other piers (21 planted bugs caught)"
+    # Dec 30 (E194): nine saved test trips' ship days were planned from a pier nothing says ships tie up at (a cargo terminal
+    # by its Croatian name, a whole port's name, an office, a road, a shop), from an older pier search that saved no map
+    # kind, and a ferry's arriving or leaving day had no form to name its terminal.
+    name: "5g A ship's pier across the water from its place, also one the traveler named, no pier for a ship by its name, or one nothing says ships tie up at: never planned from; the day asks which pier (a ferry's day which terminal), says why, and offers the other piers (39 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 7  # Dec 30 (E190, E193, E195): the whole check took 4.4 min in a 4-core container (262 s alone: 42 trips and 68 ship days, 8 of them with a pier named across the water, then its 21 planted bugs) and the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower needs 6.6
+    timeout-minutes: 11  # Dec 30 (E194): the whole check took 6.5 min alone in a 4-core container (392 s: 42 trips and 74 ship days, 8 with a pier nothing says ships tie up at, then its 39 planted bugs) and 7.6 min (453 s) beside two other checks; the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower than the slowest needs 10.9 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, a Venice day from its terminal on an island of its own, and a pier named across the water on every ship day whose place file maps one, with the map search for it, phone size, with its 21 planted bugs (R-06, E190, E195; R-07, E193)
+      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, a Venice day from its terminal on an island of its own, and a pier named across the water on every ship day whose place file maps one, with the map search for it, and what says ships tie up at every ship and ferry day's pier, with a place listed after one nothing says so, phone size, with its 39 planted bugs (R-06, E190, E195; R-07, E193, E194)
         run: node tools/ui/pier-across-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()

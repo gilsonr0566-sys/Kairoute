@@ -30,8 +30,30 @@
 //      with the trip's own pier as one tap when that one is a pier, never the one named; the map search on the day's form
 //      answering with it never offers it and says why, and offers a pier on the mainland it answers with too; the trip's
 //      own pier tapped plans the day from it.
+// Rule R-07, a ship's pier nothing says ships tie up at (Dec 30, E194): in part A too, every ship day's pier is read as
+// this check reads it. Something says ships tie up at a pier when it is one of the app's own written guides' (a guide
+// filed under the day's place, or a cruise terminal one lists, by the same name within 150 m), when its name says so
+// (cruise or passengers, a ship station, a pier, wharf, quay, berth, dock, jetty, landing or mole, in the languages the
+// guides have), when the map's kind for it does, or when the place file maps a ship pier within 150 m of it. A road, a
+// shop or an office by its name is no pier (with the places above no ship ties up at), even one named for cruises. A pier
+// placed on a guess is asked about already. A day whose pier nothing says ships tie up at plans nothing, says so and asks
+// where the ship docks; every other day never says so. Part A reads the days of a place with no place file too, and a
+// ferry's arriving and leaving days (the same list of piers): there a ferry's terminal by its name says a ferry ties up
+// there, and the day asks which ferry terminal and says why in a ferry's words (never a ship's or its cruise papers);
+// on no day but a port day does the reason speak of the way back.
+//   G. a copy of that trip whose pier list also holds, after the first, a place only the map's kind says ships tie up at
+//      (the same spot, named for the town's seafront); and a copy of the Juneau test trip whose pier is named as the whole
+//      port ("Port of Juneau", as the older map search saved such names), with the place file's ship pier nearest it
+//      listed after it, named for the town's seafront (only the place file says ships tie up there): as saved, the day
+//      asks again with the second as one tap, never the first, and the tap plans it; with nothing picked yet, the day
+//      is planned from the second.
 // Where a pier stands, in every part: on an island's outline, or on none and within 100 m of one (the nearest). A pier
 // stands at the water's edge, and an outline is drawn rough.
+// Dec 30 (E194): the Split test trip's ship day was planned from "TTTS - Trgovačko transportni terminal Split", a cargo
+// terminal 7.75 km from the day's sights named in the port's own language, with a taxi of 51 min back to it. The
+// Seattle, Sydney, Southampton, Kotor and Haifa test trips' piers were a whole port's or harbour's name, with nothing
+// that says where ships tie up, and Juneau's, Grand Turk's and Nassau's an office, a road and a shop. All came from an
+// older map search that saved no map kind, and no rule read them.
 // Dec 30 (E195): a pier the traveler named on the day's form, picked from the map search, was planned from even across
 // the water (the Dubrovnik island's own landing: a taxi 25 min there and 43 min back, "Leave here by 4:32 pm"), and the
 // search offered it; the rule refused only a listed pier. And 79 of the 100 piers the place files map by an island no
@@ -48,14 +70,19 @@
 // first when another is listed, no other pier offered when the one picked is no pier; and for a pier the traveler named
 // across the water, E195: the rule off for a named pier, a pier just off an outline read as on no island, the map search
 // offering it, the search leaving it out unsaid, no trip's pier offered to tap, the named pier swapped for a known
-// terminal by a word of its name, the reason said as the trip's pier and not the traveler's).
+// terminal by a word of its name, the reason said as the trip's pier and not the traveler's; and for a pier nothing says ships tie up at, E194: the rule
+// off for a listed pier, a road, a shop and an office each read as a pier, a whole port's name read as a pier, the
+// reason not said, the day's error naming another reason, planned first when another is listed, offered as a choice, no
+// other pier offered when the one picked is one, the place file's ship piers not read, the map's kind not read, a
+// ferry's terminals left out of a ferry's day's choices, a ferry's day asked in a ship's words, its reason told in a ship's words, the way back said on a day with none, a
+// ferry's terminal by its name not read, a ferry's day with no form to name its terminal).
 // Dec 30 (E193): the Ponta Delgada test trip's ship day was planned from "Terminal de Carga Aérea", an air cargo terminal
 // by the airport, kept in its saved guide's list from before rule R-07 (E58); the rule refused only a pier the traveler
 // named. The Ketchikan test trip's pier is a seaplane base.
 // Usage: node tools/ui/pier-across-check.cjs [beta2-site/index.html]   TRIPS=g10-dubrovnik,noai-island (default: every
 //   saved test trip)   NO_PROOF=1 skips the proofs.   Exit 1 on any failure, or when part A found no day to test.
 'use strict';
-const { chromium } = require('playwright'); const path = require('path'); const http = require('http'); const fs = require('fs'); const os = require('os');
+const { chromium } = require('playwright'); const path = require('path'); const http = require('http'); const fs = require('fs'); const os = require('os'); const vm = require('vm');
 const FILE = path.resolve(process.argv[2] || 'beta2-site/index.html');
 const ROOT = path.join(__dirname, '..', '..'), CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus'); const { savedTrip } = require('../client/saved-trip.cjs');
 const PHONE = { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' };
@@ -84,10 +111,42 @@ function readAcross(key, pier, sites) {
   const ss = (sites || []).filter(s => fin(s.lat) && fin(s.lng)); if (!ss.length) return '';
   const mid = { lat: median(ss.map(s => +s.lat)), lng: median(ss.map(s => +s.lng)) }; if (kmOff(sh, mid) <= 0.3) return '';
   return [].concat(P.ports || [], P.piers || []).some(x => shipPier(x) && isleNear(I.shapes, x) === sh) ? '' : (sh.name || 'an island'); }
-// A place no ship ties up at, by its name (rule R-07, written apart from the app's): an airport or an air terminal, a
-// cargo or container terminal, a seaplane base; never a place named for cruises. The kind's own word, or ''.
-const readNotPier = n => { n = String(n || ''); if (/cruise/i.test(n)) return '';
+// A name that says ships tie up there (rule R-07, E194, written apart from the app's): cruise or passengers, a ship
+// station, a pier, wharf, quay, berth, dock, jetty, landing or mole, in the languages the guides have.
+const words = n => String(n || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const PIER_W = new Set(['pier', 'piers', 'wharf', 'wharves', 'quay', 'quays', 'berth', 'berths', 'dock', 'docks', 'jetty', 'jetties', 'landing', 'mole', 'moles', 'molo', 'moll', 'muelle', 'quai', 'kai', 'kade', 'kaj', 'gat', 'iskele', 'anleger', 'brygga', 'cais', 'banchina', 'pontile', 'embarcadero']);
+const SHIP_W = /^(cruise|crucero|croisi[eè]re|crocier[ae]|kreuzfahrt|cruzeiro|kruvazi|passenger|pasajeros|passagers|passeggeri|passagier|putni[cč]k|landungsbr)/;
+const pierWord = n => /stazione marittima|estaci[oó]n mar[ií]tima|gare maritime|terminal mar[ií]timo/i.test(String(n || '')) || words(n).some(w => PIER_W.has(w) || SHIP_W.test(w));
+// A place no ship ties up at, by its name (rule R-07, written apart from the app's): a road, a shop or an office by the
+// name's last word or an office by its first words, with no word for a pier (E194: a road named for the cruise centre is
+// still a road); an airport or an air terminal, a cargo or container terminal, a seaplane base, never one named for
+// cruises. The kind's own word, or ''.
+const ROAD_W = new Set(['road', 'street', 'avenue', 'boulevard', 'highway', 'parkway', 'lane', 'drive']), SHOP_W = new Set(['shop', 'shops', 'store', 'boutique', 'souvenir', 'souvenirs', 'mall', 'outlet']);
+const OFFICE_START = /^(captain of the port|harbou?r ?master|port authority|customs|coast ?guard)\b/i;
+const readNotPier = n => { n = String(n || '').trim(); const w = words(n).slice(-1)[0] || '';
+  if (ROAD_W.has(w)) return 'road'; if (SHOP_W.has(w)) return 'shop'; if ((OFFICE_START.test(n) || w === 'office' || w === 'authority') && !pierWord(n)) return 'office';
+  if (/cruise/i.test(n)) return '';
   return /\bsea ?planes?\b/i.test(n) ? 'seaplane' : /\b(cargo|carga|freight|container)\b/i.test(n) ? 'cargo' : /\b(air ?ports?|aeroporto|aeropuerto|a[eé]roport|a[eé]rea|aerial)\b/i.test(n) ? 'air' : ''; };
+// The app's own written guides (src/data.js and src/cities1-4.js, read as the shared loader reads them): the places they
+// are filed under, and the cruise terminals they list.
+const keyOf = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); // as main.js keyOf
+const OWN = (() => { const code = ['data', 'cities1', 'cities2', 'cities3', 'cities4'].map(f => fs.readFileSync(path.join(ROOT, 'src', f + '.js'), 'utf8')).join('\n;\n');
+  const got = vm.runInNewContext(code + '\n;BUILTIN_CITIES.map(([c, keys]) => ({ c, keys }))', {}), keys = new Set(), piers = [];
+  for (const { c, keys: ks } of got) { for (const k of [...ks, keyOf(c.city)]) keys.add(k); for (const g of (c.starts || {}).cruise || []) if (fin(g.lat) && fin(g.lng)) piers.push(g); }
+  return { keys, piers }; })();
+// What says ships tie up at a listed pier (E194), or '' for nothing: one of the app's own written guides (filed under the
+// day's place, or a cruise terminal one lists by the same name within 150 m), its name, the map's kind for it, or a ship
+// pier the place file maps within 150 m (never a place no ship ties up at by its name).
+const kmTo = (a, b) => Math.hypot((+a.lat - +b.lat) * 110.57, (+a.lng - +b.lng) * 111.32 * Math.cos(+a.lat * Math.PI / 180));
+const BERTH_KINDS = new Set(['pier', 'dock', 'wharf', 'quay', 'berth', 'cruise_terminal', 'ferry_terminal']);
+const SAYS = { 'own guide': "the app's own guide for the place", 'own terminal': "one of the app's own guides (a cruise terminal it lists)", name: 'its name', 'ferry name': "its name (a ferry's terminal, on a ferry's day)", kind: "the map's kind for it", 'place file': 'the place file (a ship pier within 150 m)' };
+// On a day off or onto a ferry, a ferry's terminal by its name says so too.
+const FERRY_W = /^(ferry|ferries|f[äa]hr|f[äa]rj|f(æ|ae)rge|ferje|lautta|traghett|feribot|transbordador)/;
+function readBerth(key, x, ferry) {
+  if (OWN.keys.has(key)) return 'own guide'; if (!x || readNotPier(x.name)) return '';
+  if (fin(x.lat) && fin(x.lng) && OWN.piers.some(g => keyOf(g.name) === keyOf(x.name) && kmTo(g, x) <= 0.15)) return 'own terminal';
+  if (pierWord(x.name)) return 'name'; if (ferry && words(x.name).some(w => FERRY_W.test(w))) return 'ferry name'; if (BERTH_KINDS.has(String(x.kind || ''))) return 'kind';
+  const P = PL[key]; return P && fin(x.lat) && fin(x.lng) && [].concat(P.ports || [], P.piers || []).some(y => y && y.cruise === true && fin(y.lat) && fin(y.lng) && !readNotPier(y.name) && kmTo(y, x) <= 0.15) ? 'place file' : ''; }
 // ---- The page ----
 const SEED = seed => { try { const ls = localStorage; if (ls.getItem('b2:__copied')) return; ls.setItem('b2:__copied', '1'); ls.setItem('b2:__merged2', '1');
   if (seed) { ls.setItem('b2:wayside.trip2', seed.trip); ls.setItem('b2:wayside.cities', seed.cities); }
@@ -97,7 +156,7 @@ function serve(dir, name) {
     if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
     s.listen(0, () => r0({ base: 'http://localhost:' + s.address().port + '/', close: () => s.close() })); }); }
-const res = [], NT = []; const RAN = { across: 0, other: 0, named: 0, listed: 0, terminal: 0, notPier: 0, listedNP: 0, ownAcross: 0, ownSearch: 0, ownTap: 0 };
+const res = [], NT = []; const RAN = { across: 0, other: 0, named: 0, listed: 0, terminal: 0, notPier: 0, listedNP: 0, ownAcross: 0, ownSearch: 0, ownTap: 0, noBerth: 0, listedNB: 0, nbKind: 0, nbPlace: 0, nbFerry: 0 };
 const check = (name, ok, why) => { res.push({ name, ok }); if (!ok || process.env.VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ': ' + why}`); return ok; };
 const settle = async p => { for (let w = 0; w < 80 && await p.evaluate(() => window.__kairouteFitPending && window.__kairouteFitPending()).catch(() => false); w++) await p.waitForTimeout(100); await p.waitForTimeout(250); };
 const ready = async p => { for (let w = 0; w < 60; w++) { if (await p.evaluate(() => !!(window.__kairouteDays && window.__kairouteDays().length && window.__kairoutePierAcross)).catch(() => false)) return true; await p.waitForTimeout(100); } return false; };
@@ -126,34 +185,50 @@ async function readDay(p, i) {
   return p.evaluate(k => { const tx = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', form = document.getElementById('pierform'), main = document.querySelector('main');
     const err = window.__kairoutePortTest ? window.__kairoutePortTest(k, {}) : null, a = window.__kairouteLiveTest && window.__kairouteLiveTest.alarm(k);
     return { listed: window.__kairoutePierAcross(k), err: err && err.error || '', form: !!form, formText: tx(form), main: tx(main).slice(0, 4000),
-      tl: [...document.querySelectorAll('.timeline .tl')].map(tx).slice(0, 4), choices: [...document.querySelectorAll('[data-act="pointpick"]')].map(tx),
+      tl: [...document.querySelectorAll('.timeline .tl')].map(tx).slice(0, 4), tlLast: tx([...document.querySelectorAll('.timeline .tl')].pop()), choices: [...document.querySelectorAll('[data-act="pointpick"]')].map(tx),
       legs: (window.__kairouteLegs(k) || []).length, leaveBy: !!(a && (a.leaveBy != null || a.goBy != null)) }; }, i); }
-const ACROSS_SAID = /across the water from/, NP_SAID = /where no ship ties up/;
+const ACROSS_SAID = /across the water from/, NP_SAID = /where no ship ties up/, NB_SAID = /doesn't name a pier, quay, berth or (cruise|ferry) or passenger terminal/;
+// A day off or onto a ferry is asked for its terminal in a ferry's words (E194); every other ship day where the ship docks.
+// Wrong words for the day: a ship's or its cruise papers on a ferry's day, the way back on a day that has none.
+const ferryDay = d => /^(arrival|departure)$/.test(d.type) && d.mode === 'ferry', ASKS = d => ferryDay(d) ? /Which ferry terminal\?/ : /Where does your ship dock\?/;
+const wrongWords = (d, t) => { const w = []; if (ferryDay(d) && /your ship\b|cruise documents|Where does your ship dock/.test(t)) w.push("a ship's words on a ferry's day");
+  if (d.type !== 'port' && /time to head back/.test(t)) w.push('the way back on a day with none'); return w.join(' and '); };
 // A: every ship day of a saved trip, the check's reading against the app's, and the page.
 async function partA(browser, url, name, out, opt = {}) {
   const raw = JSON.parse(fs.readFileSync(path.join(CORPUS, name + '.json'), 'utf8')), o = await openTrip(browser, url, name), days = await o.p.evaluate(() => window.__kairouteDays());
   const found = [];
-  for (let i = 0; i < days.length; i++) { const d = raw.days[i], ship = d && (/^(port|embark)$/.test(d.type) || (/^(arrival|departure)$/.test(d.type) && d.mode === 'ship'));
-    if (!ship || !d.point || !fin(d.point.lat) || !PL[d.city]) continue;
+  for (let i = 0; i < days.length; i++) { const d = raw.days[i], ship = d && (/^(port|embark)$/.test(d.type) || (/^(arrival|departure)$/.test(d.type) && (d.mode === 'ship' || d.mode === 'ferry')));
+    if (!ship || !d.point || !fin(d.point.lat)) continue;
     const c = raw.cities[d.city] || {}, want = readAcross(d.city, d.point, c.sites), at = `${name} day ${i + 1} (${d.point.name})`, R = await readDay(o.p, i);
     const mine = (R.listed || []).find(x => x.name === d.point.name);
     if (!mine) { out.push(`${at}: the app lists no pier by that name for the day (${JSON.stringify(R.listed).slice(0, 120)})`); continue; }
     if ((mine.across || '') !== want) out.push(`${at}: the app reads the pier as ${mine.across ? `across the water on ${mine.across}` : 'not across the water'}, this check as ${want ? `across the water on ${want}` : 'not across'}`);
     const np = readNotPier(d.point.name);
     if (!!(mine.notPier || '') !== !!np || (np && !String(mine.notPier).includes(np))) out.push(`${at}: the app reads the pier by its name as ${mine.notPier ? mine.notPier : 'a pier'}, this check as ${np ? `no pier (${np})` : 'a pier'}`);
+    // What says ships tie up there, as this check reads it (E194), from the pier as the trip lists it (its map kind).
+    const sc = (o.t.cities || {})[d.city] || {}, me = ((sc.starts || {}).cruise || []).find(x => x && x.name === d.point.name) || d.point, by = readBerth(d.city, me, ferryDay(d)), nb = !me.unknown && !np && !by;
+    const ww = wrongWords(d, R.formText + ' ' + R.err); if (ww) out.push(`${at}: the day says ${ww}: "${(R.err || R.formText).slice(0, 160)}"`);
+    if (!!mine.noBerth !== nb) out.push(`${at}: the app reads the pier as one ${mine.noBerth ? 'nothing' : 'something'} says ships tie up at, this check as ${nb ? 'one nothing says ships tie up at' : np ? 'no pier by its name' : me.unknown ? 'placed on a guess' : `one ${SAYS[by]} says ships tie up at`}`);
     if (want) { RAN.across++; found.push({ i, d, want, kind: 'across' });
       if (!R.form || !R.formText.includes(d.point.name) || !R.formText.includes(want) || !ACROSS_SAID.test(R.formText)) out.push(`${at}: across the water on ${want}, the Day plan does not say why (${R.form ? 'its pier form says: ' + R.formText.slice(0, 160) : 'no pier form: ' + R.main.slice(0, 160)})`);
-      if (!/Where does your ship dock/.test(R.formText)) out.push(`${at}: across the water on ${want}, the day does not ask where the ship docks`);
+      if (!ASKS(d).test(R.formText)) out.push(`${at}: across the water on ${want}, the day does not ask where the ${ferryDay(d) ? 'ferry' : 'ship'} docks`);
       if (R.tl.length || R.legs || R.leaveBy) out.push(`${at}: across the water on ${want}, the day is planned from it (${R.tl.length} timeline rows, ${R.legs} rides, ${R.leaveBy ? 'a time to leave by' : 'no time to leave by'})`);
       if (!R.err.includes(want) || !ACROSS_SAID.test(R.err)) out.push(`${at}: the day's own error names another reason: "${R.err.slice(0, 140)}"`);
       if (R.choices.some(t => t.includes(d.point.name))) out.push(`${at}: the pier across the water is offered as a choice`); }
-    else if (np) { RAN.notPier++; found.push({ i, d, np, kind: 'np' });
+    else if (np) { RAN.notPier++; found.push({ i, d, np, c, kind: 'np' });
       if (!R.form || !R.formText.includes(d.point.name) || !R.formText.includes(np) || !NP_SAID.test(R.formText)) out.push(`${at}: by its name no pier (${np}), the Day plan does not say why (${R.form ? 'its pier form says: ' + R.formText.slice(0, 160) : 'no pier form: ' + R.main.slice(0, 160)})`);
-      if (!/Where does your ship dock/.test(R.formText)) out.push(`${at}: by its name no pier (${np}), the day does not ask where the ship docks`);
+      if (!ASKS(d).test(R.formText)) out.push(`${at}: by its name no pier (${np}), the day does not ask where the ${ferryDay(d) ? 'ferry' : 'ship'} docks`);
       if (R.tl.length || R.legs || R.leaveBy) out.push(`${at}: by its name no pier (${np}), the day is planned from it (${R.tl.length} timeline rows, ${R.legs} rides, ${R.leaveBy ? 'a time to leave by' : 'no time to leave by'})`);
       if (!R.err.includes(d.point.name) || !NP_SAID.test(R.err)) out.push(`${at}: by its name no pier (${np}), the day's own error names another reason: "${R.err.slice(0, 140)}"`);
       if (R.choices.some(t => t.includes(d.point.name))) out.push(`${at}: the pier that is no pier is offered as a choice`); }
-    else { RAN.other++; if (ACROSS_SAID.test(R.formText) || ACROSS_SAID.test(R.err)) out.push(`${at}: the day says its pier is across the water, which this check does not read (${(R.formText || R.err).slice(0, 140)})`);
+    else if (nb) { RAN.noBerth++; found.push({ i, d, c, kind: 'nb' });
+      if (!R.form || !R.formText.includes(d.point.name) || !NB_SAID.test(R.formText)) out.push(`${at}: nothing says ships tie up there, the Day plan does not say why (${R.form ? 'its pier form says: ' + R.formText.slice(0, 160) : 'no pier form: ' + R.main.slice(0, 160)})`);
+      if (!ASKS(d).test(R.formText)) out.push(`${at}: nothing says ships tie up there, the day does not ask where the ${ferryDay(d) ? 'ferry' : 'ship'} docks`);
+      if (R.tl.length || R.legs || R.leaveBy) out.push(`${at}: nothing says ships tie up there, the day is planned from it (${R.tl.length} timeline rows, ${R.legs} rides, ${R.leaveBy ? 'a time to leave by' : 'no time to leave by'})`);
+      if (!R.err.includes(d.point.name) || !NB_SAID.test(R.err)) out.push(`${at}: nothing says ships tie up there, the day's own error names another reason: "${R.err.slice(0, 140)}"`);
+      if (R.choices.some(t => t.includes(d.point.name))) out.push(`${at}: the pier nothing says ships tie up at is offered as a choice`); }
+    else { RAN.other++; if (NB_SAID.test(R.formText) || NB_SAID.test(R.err)) out.push(`${at}: the day says nothing says ships tie up at its pier, which this check does not read (${(R.formText || R.err).slice(0, 140)})`);
+      if (ACROSS_SAID.test(R.formText) || ACROSS_SAID.test(R.err)) out.push(`${at}: the day says its pier is across the water, which this check does not read (${(R.formText || R.err).slice(0, 140)})`);
       if (NP_SAID.test(R.formText) || NP_SAID.test(R.err)) out.push(`${at}: the day says its pier is no pier, which this check does not read (${(R.formText || R.err).slice(0, 140)})`); } }
   if (o.errs.length) out.push(`${name}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close();
   return found; }
@@ -180,7 +255,10 @@ async function partB(browser, url, name, F, out) {
 async function partC(browser, url, name, F, out) {
   const at = `${name} day ${F.i + 1} (a pier on the mainland listed too)`, near = otherPier(F.d.city, F.d.point); if (!near) { NT.push(`${at}: no pier off the island in the place file, so a second listed pier is not tested`); return; }
   const second = { name: 'Cruise terminal ' + near.name, lat: +near.lat, lng: +near.lng };
-  const add = t => { for (const c of Object.values(t.cities || {})) if (c && c.starts && Array.isArray(c.starts.cruise) && c.starts.cruise.some(x => x.name === F.d.point.name)) c.starts.cruise.push(second); };
+  // The pier across the water keeps the map's kind for a pier (as a newer map search saves it), so only its being across
+  // the water keeps it out, never that nothing says ships tie up there (E194).
+  const add = t => { for (const c of Object.values(t.cities || {})) if (c && c.starts && Array.isArray(c.starts.cruise) && c.starts.cruise.some(x => x.name === F.d.point.name)) {
+    c.starts.cruise = c.starts.cruise.map(x => x.name === F.d.point.name ? Object.assign({}, x, { kind: 'pier' }) : x); c.starts.cruise.push(second); } };
   { const o = await openTrip(browser, url, name, { edit: add }), R = await readDay(o.p, F.i); RAN.listed++;
     if (!(R.listed || []).some(x => x.name === second.name)) out.push(`${at}: the second pier did not reach the app's list (${JSON.stringify(R.listed).slice(0, 120)})`);
     else if (R.choices.some(t => t.includes(F.d.point.name))) out.push(`${at}: the pier across the water is offered as a choice (${R.choices.join(' | ').slice(0, 140)})`);
@@ -194,13 +272,19 @@ async function partC(browser, url, name, F, out) {
     if (R.choices.some(t => t.includes(F.d.point.name)) || ACROSS_SAID.test(R.main)) out.push(`${at}, nothing picked yet: the day asks about the pier across the water`);
     if (o.errs.length) out.push(`${at}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close(); } }
 // E: a pier the map has for the place listed after one that is no pier by its name (the nearest that is no ferry's and
-// is a pier by its name). As saved (the first one picked), the day asks again with it as one tap, never the one that is
-// no pier, and that tap plans it; with nothing picked yet, the day is planned from it.
+// is a pier by its name; where the place file maps none, a stand-in at the same point whose name says ships tie up
+// there). As saved (the first one picked), the day asks again with it as one tap, never the one that is no pier, and that
+// tap plans it; with nothing picked yet, the day is planned from it.
 function otherNP(key, pier) { const P = PL[key]; if (!P) return null; return [].concat(P.ports || [], P.piers || []).filter(x => fin(x.lat) && fin(x.lng) && !readNotPier(x.name) && !/ferr(y|ies)/i.test(String(x.name || '')))
   .map(x => ({ x, km: Math.hypot((+x.lat - pier.lat) * 110.57, (+x.lng - pier.lng) * 111.32 * Math.cos(pier.lat * Math.PI / 180)) })).sort((a, b) => a.km - b.km).map(a => a.x)[0] || null; }
 async function partE(browser, url, name, F, out) {
-  const at = `${name} day ${F.i + 1} (a pier listed after one that is no pier)`, near = otherNP(F.d.city, F.d.point); if (!near) { NT.push(`${at}: no other pier in the place file, so a second listed pier is not tested`); return; }
-  const second = { name: 'Cruise terminal ' + near.name, lat: +near.lat, lng: +near.lng };
+  // The second pier is the place file's nearest other pier; with none there, a stand-in at the first one's own point whose
+  // name says ships tie up there (Dec 30, E194: the Grand Turk test trip's pier is a road and its place file maps no pier),
+  // since what this part tests is the app's choice among the trip's listed piers, not where the second one is.
+  const near = otherNP(F.d.city, F.d.point), town = townOf(F.c || {}, F.d.city);
+  const second = near ? { name: 'Cruise terminal ' + near.name, lat: +near.lat, lng: +near.lng } : { name: `${town} ${ferryDay(F.d) ? 'ferry' : 'cruise'} pier`, lat: +F.d.point.lat, lng: +F.d.point.lng };
+  const at = `${name} day ${F.i + 1} (a pier listed after one that is no pier${near ? '' : `; the place file maps no other pier, so a stand-in, ${second.name}, at the same point`})`;
+  if (!near && (readNotPier(second.name) || !readBerth(F.d.city, second, ferryDay(F.d)))) { NT.push(`${at}: this check reads ${second.name} as ${readNotPier(second.name) || readBerth(F.d.city, second, ferryDay(F.d)) || 'nothing'}, so a second listed pier is not tested`); return; }
   const add = t => { for (const c of Object.values(t.cities || {})) if (c && c.starts && Array.isArray(c.starts.cruise) && c.starts.cruise.some(x => x.name === F.d.point.name)) c.starts.cruise.push(second); };
   { const o = await openTrip(browser, url, name, { edit: add }), R = await readDay(o.p, F.i); RAN.listedNP++;
     if (!(R.listed || []).some(x => x.name === second.name)) out.push(`${at}: the second pier did not reach the app's list (${JSON.stringify(R.listed).slice(0, 120)})`);
@@ -251,6 +335,47 @@ async function partF(browser, url, name, F, out) {
     if (!R2.tl.length || !R2.legs || !R2.tl[0].includes(F.d.point.name)) out.push(`${at}: the trip's own pier tapped, the day is not planned from it (${R2.tl.length ? 'it starts: ' + R2.tl[0].slice(0, 100) : (R2.err || R2.main).slice(0, 160)})`);
     if (ACROSS_SAID.test(R2.main)) out.push(`${at}: the trip's own pier tapped, the day still says its pier is across the water`); }
   if (o.errs.length) out.push(`${at}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close(); }
+// G: a place something says ships tie up at, listed after a first pier nothing says ships tie up at (E194). On a day part
+// A found: the same spot named for the town's seafront, with the map's kind for a pier (only that kind says ships tie up
+// there). On a copy of the Juneau test trip whose pier is named as the whole port, "Port of Juneau" (as the older map
+// search saved such names): the place file's ship pier nearest it, named for the town's seafront (only the place file
+// says so). As saved (the first one picked), the day asks again with the second as one tap, never the first, and that
+// tap plans it; with nothing picked yet, the day is planned from the second.
+const townOf = (c, key) => { const s = String(c.city || c.name || key), m = /\(from ([^,)]+)/i.exec(s); return (m ? m[1] : s.split(/[,(]/)[0]).trim(); };
+function seafrontG(F) { const fd = ferryDay(F.d), town = townOf(F.c || {}, F.d.city), want = fd ? 'ferry name' : 'kind';
+  const second = fd ? { name: `${town} ferry terminal`, lat: +F.d.point.lat, lng: +F.d.point.lng } : { name: `${town} seafront`, lat: +F.d.point.lat, lng: +F.d.point.lng, kind: 'pier' };
+  if (readNotPier(second.name) || readBerth(F.d.city, second, fd) !== want) return { nt: `${F.name} day ${F.i + 1}: this check reads ${second.name} as ${readNotPier(second.name) || readBerth(F.d.city, second, fd) || 'nothing'}, so a place only ${fd ? 'its name as a ferry terminal' : "the map's kind"} says ships tie up at is not tested there` };
+  return { name: F.name, F: { i: F.i, d: F.d, was: F.d.point.name, first: { name: F.d.point.name }, second, ferry: fd, by: fd ? "only its name as a ferry's terminal says a ferry ties up at the second" : "only the map's kind says ships tie up at the second" } }; }
+function juneauG() { const name = 'g11-juneau', raw = JSON.parse(fs.readFileSync(path.join(CORPUS, name + '.json'), 'utf8')), i = raw.days.findIndex(d => d && d.type === 'port' && d.point && fin(d.point.lat));
+  if (i < 0) return { nt: `${name}: no port day with a pier, so a place only the place file says ships tie up at is not tested` };
+  const d = raw.days[i], P = PL[d.city], c = raw.cities[d.city] || {}, town = townOf(c, d.city);
+  const sp = P ? [].concat(P.ports || [], P.piers || []).filter(y => y && y.cruise === true && fin(y.lat) && fin(y.lng) && !readNotPier(y.name)).map(y => ({ y, k: kmTo(y, d.point) })).sort((a, b) => a.k - b.k)[0] : null;
+  if (!sp) return { nt: `${name} day ${i + 1}: the place file maps no ship pier, so a place only the place file says ships tie up at is not tested` };
+  const first = { name: `Port of ${town}`, lat: +d.point.lat, lng: +d.point.lng }, second = { name: `${town} seafront`, lat: +(+sp.y.lat).toFixed(6), lng: +(+sp.y.lng).toFixed(6) };
+  if (readNotPier(first.name) || readBerth(d.city, first) || readNotPier(second.name) || readBerth(d.city, second) !== 'place file' || readAcross(d.city, first, c.sites) || readAcross(d.city, second, c.sites)) return { nt: `${name} day ${i + 1}: this check's own reading of ${first.name} or ${second.name} is not the one part G needs, so a place only the place file says ships tie up at is not tested` };
+  return { name, F: { i, d, was: d.point.name, first, second, place: true, by: `only the place file says ships tie up at the second (its ${sp.y.name}, ${Math.round(sp.k * 1000)} m from the first)` } }; }
+async function partG(browser, url, name, F, out) {
+  const at = `${name} day ${F.i + 1} (${F.second.name} listed after ${F.first.name}: ${F.by})`;
+  const edit = t => { for (const c of Object.values(t.cities || {})) if (c && c.starts && Array.isArray(c.starts.cruise) && c.starts.cruise.some(x => x && x.name === F.was)) {
+    c.starts.cruise = c.starts.cruise.map(x => x && x.name === F.was ? Object.assign({}, x, { name: F.first.name }) : x); c.starts.cruise.push(Object.assign({}, F.second)); } };
+  const from = R => !!R.tl.length && !!R.legs && (F.d.type === 'port' || F.d.type === 'arrival' ? R.tl[0].includes(F.second.name) : String(R.tlLast || '').includes(F.second.name)); // a boarding or leaving day ends there
+  { const o = await openTrip(browser, url, name, { edit }), R = await readDay(o.p, F.i); RAN.listedNB++; if (F.place) RAN.nbPlace++; else if (F.ferry) RAN.nbFerry++; else RAN.nbKind++;
+    const L = R.listed || [], one = L.find(x => x.name === F.first.name), two = L.find(x => x.name === F.second.name);
+    if (!two) out.push(`${at}: the second pier did not reach the app's list (${JSON.stringify(L).slice(0, 160)})`);
+    else if (two.noBerth) out.push(`${at}: the app reads ${F.second.name} as one nothing says ships tie up at`);
+    if (!one || !one.noBerth) out.push(`${at}: the app does not read ${F.first.name} as one nothing says ships tie up at (${JSON.stringify(L).slice(0, 160)})`);
+    if (R.choices.some(t => t.includes(F.first.name))) out.push(`${at}: the pier nothing says ships tie up at is offered as a choice (${R.choices.join(' | ').slice(0, 140)})`);
+    else if (!R.choices.some(t => t.includes(F.second.name))) out.push(`${at}: picked before, the pier nothing says ships tie up at is asked about again with no other pier to tap (${R.choices.join(' | ') || (R.formText || R.main).slice(0, 140)})`);
+    else { if (!R.err.includes(F.first.name) || !NB_SAID.test(R.err)) out.push(`${at}: asked again, the day's own error names another reason: "${R.err.slice(0, 140)}"`);
+      if (R.tl.length || R.legs || R.leaveBy) out.push(`${at}: asked again, the day is planned all the same (${R.tl.length} timeline rows, ${R.legs} rides)`);
+      await o.p.locator('[data-act="pointpick"]').filter({ hasText: F.second.name }).first().click(); await o.p.waitForTimeout(1200); const R2 = await readDay(o.p, F.i);
+      if (!from(R2)) out.push(`${at}: ${F.second.name} tapped, the day is not planned from it (${R2.tl.length ? 'it starts: ' + R2.tl[0].slice(0, 100) : (R2.err || R2.main).slice(0, 160)})`);
+      if (NB_SAID.test(R2.main) || NB_SAID.test(R2.err)) out.push(`${at}: ${F.second.name} tapped, the day still says nothing says ships tie up at its pier`); }
+    if (o.errs.length) out.push(`${at}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close(); }
+  { const o = await openTrip(browser, url, name, { edit: t => { edit(t); const x = t.trip.days[F.i]; delete x.pointPicked; x.pointIdx = 0; } }), R = await readDay(o.p, F.i);
+    if (!from(R)) out.push(`${at}, nothing picked yet: the day is not planned from ${F.second.name} (${R.tl.length ? 'it starts: ' + R.tl[0].slice(0, 100) : (R.err || R.formText || R.main).slice(0, 160)})`);
+    if (R.choices.some(t => t.includes(F.first.name)) || NB_SAID.test(R.main) || NB_SAID.test(R.err)) out.push(`${at}, nothing picked yet: the day asks about the pier nothing says ships tie up at`);
+    if (o.errs.length) out.push(`${at}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close(); } }
 // D: a Venice ship day planned from the cruise terminal the map keeps as an island of its own.
 async function partD(browser, url, out) {
   const P = PL['venice italy'], term = P && (P.piers || []).find(x => /croisi|croisè|cruise/i.test(x.name) && isleOf(P.islands.shapes, x));
@@ -271,53 +396,75 @@ async function runAll(browser, url, trips, parts) {
   const out = [], found = [];
   for (const name of trips) { const o2 = []; const f = await partA(browser, url, name, o2).catch(e => (o2.push(`error: ${name}: ${String(e.message || e).slice(0, 160)}`), []));
     found.push(...f.map(x => Object.assign({ name }, x))); out.push(...o2.map(x => 'A ' + x)); }
-  const np = found.filter(x => x.kind === 'np'), across = found.filter(x => x.kind === 'across');
+  const np = found.filter(x => x.kind === 'np'), across = found.filter(x => x.kind === 'across'), nb = found.filter(x => x.kind === 'nb');
   for (const F of np) if (parts.includes('E')) { const o2 = []; await partE(browser, url, F.name, F, o2).catch(e => o2.push(`error: ${String(e.message || e).slice(0, 160)}`)); out.push(...o2.map(x => 'E ' + x)); }
   for (const F of across) { if (parts.includes('B')) { const o2 = []; await partB(browser, url, F.name, F, o2).catch(e => o2.push(`error: ${String(e.message || e).slice(0, 160)}`)); out.push(...o2.map(x => 'B ' + x)); }
     if (parts.includes('C')) { const o2 = []; await partC(browser, url, F.name, F, o2).catch(e => o2.push(`error: ${String(e.message || e).slice(0, 160)}`)); out.push(...o2.map(x => 'C ' + x)); } }
   if (parts.includes('D')) { const o2 = []; await partD(browser, url, o2).catch(e => o2.push(`error: ${String(e.message || e).slice(0, 160)}`)); out.push(...o2.map(x => 'D ' + x)); }
+  if (parts.includes('G')) { const G = nb.map(seafrontG).concat(trips.includes('g11-juneau') ? [juneauG()] : []);
+    for (const g of G) { if (g.nt) { NT.push(g.nt); continue; } const o2 = []; await partG(browser, url, g.name, g.F, o2).catch(e => o2.push(`error: ${String(e.message || e).slice(0, 160)}`)); out.push(...o2.map(x => 'G ' + x)); } }
   const named = parts.includes('F') ? trips.flatMap(name => namedAcross(name).map(x => Object.assign({ name }, x))) : [];
   for (const F of named) { const o2 = []; await partF(browser, url, F.name, F, o2).catch(e => o2.push(`error: ${String(e.message || e).slice(0, 160)}`)); out.push(...o2.map(x => 'F ' + x)); }
-  return { out, across, np, named }; }
+  return { out, across, np, nb, named }; }
 (async () => {
   if (!fs.existsSync(FILE)) { console.log(`FAIL no built app at ${FILE}`); process.exit(1); }
   const browser = await chromium.launch(), srv = await serve(path.dirname(FILE), path.basename(FILE)), url = srv.base + path.basename(FILE); const t0 = Date.now();
-  const r = await runAll(browser, url, TRIPS, ['B', 'C', 'D', 'E', 'F']);
-  for (const part of ['A', 'B', 'C', 'D', 'E', 'F']) { const mine = r.out.filter(x => x.startsWith(part + ' '));
-    check(`part ${part}: ${{ A: 'every ship day of every saved trip: a pier across the water is read as this check reads it, never planned from, said and asked', B: 'the pier named on the day\'s form plans the day', C: 'the pier on the mainland listed too plans the day, never the one across', D: 'the cruise terminal the map keeps as an island of its own plans the day', E: 'a pier listed after one that is no pier by its name plans the day, never the one that is no pier', F: 'a pier the traveler named across the water is never planned from, never offered by the map search, said and asked' }[part]}`, !mine.length, mine.slice(0, 6).join('\n      ')); }
-  console.log(`read ${RAN.across + RAN.other + RAN.notPier} ship days of ${TRIPS.length} trips: ${RAN.across} with a pier across the water (${r.across.map(x => `${x.name} day ${x.i + 1}: ${x.d.point.name} on ${x.want}`).join('; ') || 'none'}), ${RAN.other} neither; ${RAN.notPier} with a pier that is no pier by its name (${r.np.map(x => `${x.name} day ${x.i + 1}: ${x.d.point.name}, ${x.np}`).join('; ') || 'none'}); named on the form ${RAN.named}, listed with another ${RAN.listed}, a terminal on an island of its own ${RAN.terminal}, listed after one that is no pier ${RAN.listedNP}; a pier named across the water ${RAN.ownAcross} (${r.named.map(x => `${x.name} day ${x.i + 1}: ${x.cand.name}, ${x.off ? 'just off' : 'on'} ${x.isle}`).join('; ') || 'none'}), searched for ${RAN.ownSearch}, the trip's own pier tapped instead ${RAN.ownTap}`);
+  const r = await runAll(browser, url, TRIPS, ['B', 'C', 'D', 'E', 'F', 'G']);
+  for (const part of ['A', 'B', 'C', 'D', 'E', 'F', 'G']) { const mine = r.out.filter(x => x.startsWith(part + ' '));
+    check(`part ${part}: ${{ A: 'every ship day of every saved trip: a pier across the water, one that is no pier by its name and one nothing says ships tie up at are read as this check reads them, never planned from, said and asked', B: 'the pier named on the day\'s form plans the day', C: 'the pier on the mainland listed too plans the day, never the one across', D: 'the cruise terminal the map keeps as an island of its own plans the day', E: 'a pier listed after one that is no pier by its name plans the day, never the one that is no pier', F: 'a pier the traveler named across the water is never planned from, never offered by the map search, said and asked', G: 'a place something says ships tie up at, listed after one nothing says so, plans the day, never the first' }[part]}`, !mine.length, mine.slice(0, 6).join('\n      ')); }
+  console.log(`read ${RAN.across + RAN.other + RAN.notPier + RAN.noBerth} ship days of ${TRIPS.length} trips: ${RAN.noBerth} with a pier nothing says ships tie up at (${r.nb.map(x => `${x.name} day ${x.i + 1}: ${x.d.point.name}`).join('; ') || 'none'}), listed before a place something says so ${RAN.listedNB} (by the map's kind ${RAN.nbKind}, by the place file ${RAN.nbPlace}, by a ferry terminal's name on a ferry's day ${RAN.nbFerry}); ${RAN.across} with a pier across the water (${r.across.map(x => `${x.name} day ${x.i + 1}: ${x.d.point.name} on ${x.want}`).join('; ') || 'none'}), ${RAN.other} neither; ${RAN.notPier} with a pier that is no pier by its name (${r.np.map(x => `${x.name} day ${x.i + 1}: ${x.d.point.name}, ${x.np}`).join('; ') || 'none'}); named on the form ${RAN.named}, listed with another ${RAN.listed}, a terminal on an island of its own ${RAN.terminal}, listed after one that is no pier ${RAN.listedNP}; a pier named across the water ${RAN.ownAcross} (${r.named.map(x => `${x.name} day ${x.i + 1}: ${x.cand.name}, ${x.off ? 'just off' : 'on'} ${x.isle}`).join('; ') || 'none'}), searched for ${RAN.ownSearch}, the trip's own pier tapped instead ${RAN.ownTap}`);
   for (const x of NT) console.log('NOT TESTED ' + x);
   if (!RAN.across) check('part A found a day with a pier across the water', false, 'NOT TESTED: no saved trip has one');
   if (!RAN.notPier) check('part A found a day with a pier that is no pier by its name', false, 'NOT TESTED: no saved trip has one');
-  for (const [k, n] of Object.entries({ named: RAN.named, listed: RAN.listed, terminal: RAN.terminal, listedNP: RAN.listedNP, ownAcross: RAN.ownAcross, ownSearch: RAN.ownSearch, ownTap: RAN.ownTap })) if (!n) check(`part ${{ named: 'B', listed: 'C', terminal: 'D', listedNP: 'E', ownAcross: 'F', ownSearch: 'F (the map search)', ownTap: "F (the trip's own pier tapped)" }[k]} ran`, false, 'NOT TESTED on any day');
+  if (!RAN.noBerth) check('part A found a day with a pier nothing says ships tie up at', false, 'NOT TESTED: no saved trip has one');
+  for (const [k, n] of Object.entries({ named: RAN.named, listed: RAN.listed, terminal: RAN.terminal, listedNP: RAN.listedNP, ownAcross: RAN.ownAcross, ownSearch: RAN.ownSearch, ownTap: RAN.ownTap, nbKind: RAN.nbKind, nbPlace: RAN.nbPlace })) if (!n) check(`part ${{ named: 'B', listed: 'C', terminal: 'D', listedNP: 'E', ownAcross: 'F', ownSearch: 'F (the map search)', ownTap: "F (the trip's own pier tapped)", nbKind: "G (a place only the map's kind says ships tie up at)", nbPlace: 'G (a place only the place file says ships tie up at)' }[k]} ran`, false, 'NOT TESTED on any day');
   if (!r.named.some(x => x.off)) check('part F named a pier just off an island\'s outline', false, 'NOT TESTED: no place file maps one by a ship day');
   const real = Object.assign({}, RAN, { nt: NT.length });
   // Its own proofs: one planted bug at a time on a copy of the built app.
   let planted = 0, caught = 0;
   if (!process.env.NO_PROOF) {
-    const html = fs.readFileSync(FILE, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pier-across-')), A1 = ['g10-dubrovnik'], A2 = ['noai-island'], N1 = ['g15-pontadelgada'], N2 = ['g12-ketchikan'], M1 = ['g14-mykonos'];
+    const html = fs.readFileSync(FILE, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pier-across-')), A1 = ['g10-dubrovnik'], A2 = ['noai-island'], N1 = ['g15-pontadelgada'], N2 = ['g12-ketchikan'], M1 = ['g14-mykonos'], B1 = ['f02-split-hvar'], B2 = ['g09-kotor'], B3 = ['g08-southampton'], H1 = ['f07-helsinki-ferry'], R1 = ['g13-grandturk'], S1 = ['live-nassau'], O1 = ['g11-juneau'];
     const PLANTS = [
       ['the rule off (as before E190)', 'return (P && E.pierAcross(P, p, mid)) || ""; };', 'return ""; };', /^A .*reads the pier as not across the water/, A1, []],
       ['the terminal mapped on an island of its own not read', 'return (P.ports || []).concat(P.piers || []).some(ship) ? null : E.say(sh.name, "an island"); };', 'return E.say(sh.name, "an island"); };', /^D .*across the water/, [], ['D']],
       ['no room for a rough outline (the middle of the sights inside the island only)', 'E.isleKm(sh, m) <= 0.3) return null;', 'E.isleKm(sh, m) <= 0) return null;', /^A .*reads the pier as across the water/, A2, []],
-      ['the reason not said on the day\'s form', ': P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : "";', ': "";', /^A .*does not say why/, A1, []],
+      ['the reason not said on the day\'s form', ': P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>`', ': false ? ""', /^A .*does not say why/, A1, []],
       ["the day's error naming another reason", 'if (P && P.acrossIsle && !throughTo(d) && d.type !== "land") return { error: acrossPierMsg(P, d), unsure: true };', '', /^A .*error names another reason/, A1, []],
       ['the pier across the water planned first when another is listed', 'if (isle(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !isle(x)) || p;', '', /^C .*nothing picked yet: the day is not planned from the pier on the mainland/, A1, ['C']],
-      ['the pier across the water offered as a choice', 'list.filter(x => !x.unknown && !isle(x))', 'list.filter(x => !x.unknown)', /^C .*offered as a choice/, A1, ['C']],
+      ['the pier across the water offered as a choice', 'list.filter(x => !x.unknown && !isle(x) && !noBerth(x))', 'list.filter(x => !x.unknown && !noBerth(x))', /^C .*offered as a choice/, A1, ['C']],
       ['no other pier offered when the one picked is across the water', '(!acrossPick && (d.pointPicked || d.pointIdx > 0))', '(d.pointPicked || d.pointIdx > 0)', /^C .*no pier on the mainland to tap/, A1, ['C']],
       ['a listed pier that is no pier by its name planned from (as before E193)', '  if (notPier(p)) return Object.assign({}, p, { unknown: true, notPier: KEngine.notShipKind(p) || "no pier" });\n', '', /^A .*(the day is planned from it|does not say why)/, N1, []],
       ['a seaplane base read as a pier', 'const SEAPLANE = /\\bsea ?planes?\\b/i;', 'const SEAPLANE = /^$/;', /^A .*reads the pier by its name as a pier/, N2, []],
       ['the reason a pier is no pier not said on the day\'s form', 'P && P.notPier && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(notPierMsg(P, d))}</p>`', 'false ? ""', /^A .*no pier \(\w+\), the Day plan does not say why/, N1, []],
       ["the day's error naming another reason than no pier", '  if (P && P.notPier && !throughTo(d) && d.type !== "land") return { error: notPierMsg(P, d), unsure: true };\n', '', /^A .*no pier \(\w+\), the day's own error names another reason/, N1, []],
       ['a pier that is no pier planned first when another is listed', '  if (notPier(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !notPier(x) && !isle(x)) || p;\n', '', /^E .*nothing picked yet: the day is not planned from the other pier/, N1, ['E']],
-      ['no other pier offered when the one picked is no pier', '(!!isle(picked) || (listKey === "cruise" && !!picked && !picked.unknown && !!KEngine.notShipPlace && KEngine.notShipPlace(picked)))', '!!isle(picked)', /^E .*no other pier to tap/, N1, ['E']],
+      ['no other pier offered when the one picked is no pier', ' || (listKey === "cruise" && !!picked && !picked.unknown && !!KEngine.notShipPlace && KEngine.notShipPlace(picked))', '', /^E .*no other pier to tap/, N1, ['E']],
       ['a pier the traveler named across the water planned from (as before E195)', '    const ownIsle = acrossOf(d, city, own); return ownIsle ? Object.assign(own, { unknown: true, acrossIsle: ownIsle }) : own; }', '    return own; }', /^F .*the day is planned from it/, A1, ['F']],
       ['a pier just off an island\'s outline read as on no island (as before E195)', 'E.islandNear(I.shapes, pier, 0.1)', 'E.islandAt(I.shapes, pier)', /^F .*just off .*the day is planned from it/, A1, ['F']],
       ['the map search offering a pier across the water', '.filter(offAcross)', '', /^F .*offers the pier across the water as a pick/, A1, ['F']],
       ['the map search leaving a pier across the water out unsaid', '  if (across.length) f.msg = across.slice(0, 3)', '  if (false) f.msg = across.slice(0, 3)', /^F .*does not say why/, A1, ['F']],
       ["no trip's pier offered to tap when the one named is across the water", 'acrossPick = ownAcross || (', 'acrossPick = (', /^F .*no listed pier to tap/, M1, ['F']],
-      ['a pier the traveler named swapped for a known terminal by a word of its name', '!P.notPier && !P.own) {', '!P.notPier) {', /^F .*(the day is planned from it|the day's own error names another reason)/, M1, ['F']],
-      ["the reason said as the trip's pier, not the one the traveler named", '${P.own ? "the pier you named" : "the pier this trip has for your ship"}', 'the pier this trip has for your ship', /^F .*does not say it is the pier you named/, A1, ['F']]];
+      ['a pier the traveler named swapped for a known terminal by a word of its name', '!P.notPier && !P.own && !P.noBerth) {', '!P.notPier && !P.noBerth) {', /^F .*(the day is planned from it|the day's own error names another reason)/, M1, ['F']],
+      ["the reason said as the trip's pier, not the one the traveler named", '${P.own ? `the ${pierWords(d).pier} you named` : `the ${pierWords(d).pier} this trip has for your ${pierWords(d).v}`}', 'the ${pierWords(d).pier} this trip has for your ${pierWords(d).v}', /^F .*does not say it is the pier you named/, A1, ['F']],
+      // A pier nothing says ships tie up at (E194).
+      ['a listed pier nothing says ships tie up at planned from (as before E194)', '  if (noBerth(p)) return Object.assign({}, p, { unknown: true, noBerth: true });\n', '', /^A .*nothing says ships tie up there, the day is planned from it/, B1, []],
+      ['a road read as a pier', 'const ROAD_NAME = /\\b(road|street|avenue|boulevard|highway|parkway|lane|drive)\\s*$/i', 'const ROAD_NAME = /^$/', /^A .*reads the pier by its name as a pier, this check as no pier \(road\)/, R1, []],
+      ['a shop read as a pier', 'SHOP_NAME = /\\b(shops?|store|boutique|souvenirs?|mall|outlet)\\s*$/i', 'SHOP_NAME = /^$/', /^A .*reads the pier by its name as a pier, this check as no pier \(shop\)/, S1, []],
+      ['an office read as a pier', 'OFFICE_NAME = /^\\s*(captain of the port|harbou?r ?master|port authority|customs|coast ?guard)\\b|\\b(office|authority)\\s*$/i', 'OFFICE_NAME = /^$/', /^A .*reads the pier by its name as a pier, this check as no pier \(office\)/, O1, []],
+      ["a whole port's name read as a pier", '|piers?|wharf|wharves|', '|ports?|piers?|wharf|wharves|', /^A .*the app reads the pier as one something says ships tie up at, this check as one nothing says ships tie up at/, B2, []],
+      ["the reason not said on the day's form (nothing says ships tie up there)", ': P && P.noBerth && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(noBerthMsg(P, d))}</p>`', ': false ? ""', /^A .*nothing says ships tie up there, the Day plan does not say why/, B1, []],
+      ["the day's error naming another reason (nothing says ships tie up there)", '  if (P && P.noBerth && !throughTo(d) && d.type !== "land") return { error: noBerthMsg(P, d), unsure: true };\n', '', /^A .*nothing says ships tie up there, the day's own error names another reason/, B1, []],
+      ['a pier nothing says ships tie up at planned first when another is listed', '  if (noBerth(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !notPier(x) && !isle(x) && !noBerth(x)) || p;\n', '', /^G .*nothing picked yet: the day is not planned from/, B2, ['G']],
+      ['a pier nothing says ships tie up at offered as a choice', 'list.filter(x => !x.unknown && !isle(x) && !noBerth(x))', 'list.filter(x => !x.unknown && !isle(x))', /^G .*offered as a choice/, B2, ['G']],
+      ["a ferry's terminals left out of a ferry's day's choices", '(listKey === "cruise" && !ferryDay(d)) || listKey === "airport" ? listKey : undefined', 'listKey === "cruise" || listKey === "airport" ? listKey : undefined', /^G f07.*no other pier to tap/, H1, ['G']],
+      ['no other pier offered when the one picked is one nothing says ships tie up at', ' || noBerth(picked)', '', /^G .*no other pier to tap/, B2, ['G']],
+      ["the place file's ship piers not read", 'return !!P && [].concat(P.ports || [], P.piers || []).some(x => x && x.cruise === true && E.hasPos(x) && !E.notShipPlace(x) && E.hav(x, p) <= 0.15); };', 'return false; };', /^G .*Juneau seafront.*(no other pier to tap|as one nothing says ships tie up at|not planned from)/, O1, ['G']],
+      ["the map's kind not read", 'const BERTH_KIND = /^(pier|dock|wharf|quay|berth|cruise_terminal|ferry_terminal)$/;', 'const BERTH_KIND = /^$/;', /^G .*(no other pier to tap|as one nothing says ships tie up at|not planned from)/, B2, ['G']],
+      ["a ferry's day asked in a ship's words", 'const askWords = d => ASK_WORDS[ferryDay(d) ? "ferry" : askKind(d) || "cruise"];', 'const askWords = d => ASK_WORDS[askKind(d) || "cruise"];', /^A .*(does not ask where the ferry docks|a ship's words on a ferry's day)/, H1, []],
+      ["a ferry's day told in a ship's words", 'const pierWords = d => ferryDay(d) ? { v: "ferry", pier: "terminal", docs: "your ferry ticket" } : ', 'const pierWords = d => false ? { v: "ferry", pier: "terminal", docs: "your ferry ticket" } : ', /^A .*a ship's words on a ferry's day/, H1, []],
+      ['the way back said on a day with none', 'return d && d.type === "arrival" ? `every ride time depends on where you get off the ${w.v}` : d && (d.type === "embark" || d.type === "departure") ? `every ride time and the time to leave for the ${w.v} depend on where it is` : ', 'return ', /^A .*the way back on a day with none/, B3, []],
+      ["a ferry's terminal by its name not read", 'const FERRY = /\\b(ferr(y|ies)|f[äa]hr\\w*|f[äa]rj\\w*|f(æ|ae)rge\\w*|ferje\\w*|lautta\\w*|traghett\\w*|feribot\\w*|transbordador\\w*)/i;', 'const FERRY = /^$/;', /^G .*(no other pier to tap|as one nothing says ships tie up at|not planned from)/, H1, ['G']],
+      ["a ferry's day with no form to name its terminal", ' || ferryDay(d)) return "cruise";', ') return "cruise";', /^A .*(does not ask where the ferry docks|no pier form)/, H1, []]];
     for (const [what, from, to, want, trips, parts] of PLANTS) { planted++;
       const n = html.split(from).length - 1; if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${from.slice(0, 50)}" is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html');
@@ -328,6 +475,6 @@ async function runAll(browser, url, trips, parts) {
     fs.rmSync(tmp, { recursive: true, force: true }); }
   await browser.close(); srv.close();
   const f = res.filter(x => !x.ok).length, proofs = process.env.NO_PROOF ? 'planted bugs NOT TESTED (NO_PROOF set)' : `${caught} of ${planted} planted bugs caught`;
-  console.log(`\nA ship's pier across the water (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.across + real.other + real.notPier} ship days, ${real.across} across the water, ${real.notPier} with a pier that is no pier by its name, ${real.ownAcross} with a pier named across the water; ${real.nt} parts NOT TESTED${real.nt ? ' (listed)' : ''}; ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`\nA ship's pier across the water (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.across + real.other + real.notPier + real.noBerth} ship days, ${real.across} across the water, ${real.notPier} with a pier that is no pier by its name, ${real.noBerth} with a pier nothing says ships tie up at, ${real.ownAcross} with a pier named across the water; ${real.nt} parts NOT TESTED${real.nt ? ' (listed)' : ''}; ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
   process.exitCode = f || !real.across ? 1 : 0;
 })().catch(e => { console.error('FAIL pier-across check crashed:', e); process.exitCode = 2; });

@@ -41,14 +41,33 @@
   // A seaplane base is an airfield on the water: no ship ties up there either (Dec 30, E193: a saved trip's ship's pier
   // was a town's seaplane base, from the map search for its port).
   const SEAPLANE = /\bsea ?planes?\b/i;
-  E.notShipPlace = c => { const n = String((c && c.name) || ""); return (NOT_SHIP.test(n) || SEAPLANE.test(n)) && !/cruise/i.test(n); };
+  // What says ships tie up at a place, by its name or the map's kind for it (R-07, Dec 30, E194): one for cruise ships or
+  // passengers, a maritime station, or a berth (a pier, wharf, quay, berth, dock, jetty, landing or mole), in English or a
+  // port's own language. A whole port's name ("Port of ...", "... Port"), a terminal of no stated use, or a place the
+  // map files as something else, says nothing about where the ships tie up.
+  const BERTH = /\b(cruise\w*|cruceros?|croisi[eè]res?|crocier[ae]|kreuzfahrt\w*|cruzeiros?|kruvazi\w*|passengers?|pasajeros|passagers|passeggeri|passagier\w*|putni[cč]k\w*|stazione marittima|estaci[oó]n mar[ií]tima|gare maritime|terminal mar[ií]timo|piers?|wharf|wharves|quays?|berths?|docks?|jett(y|ies)|landing|moles?|molo|moll|muelle|quai|kai|kade|kaj|gat|iskele|anleger|landungsbr\w*|brygga|cais|banchina|pontile|embarcadero)\b/i;
+  const BERTH_KIND = /^(pier|dock|wharf|quay|berth|cruise_terminal|ferry_terminal)$/;
+  // A road, a shop or an office is never a pier, whatever its name says of cruises (Dec 30, E194: a saved trip's ship's
+  // pier was the road to a cruise centre, another a port's shop, another the port captain's office). A road or a shop by
+  // the last word of its name; an office by its first words or its last, unless its name also names a berth.
+  const ROAD_NAME = /\b(road|street|avenue|boulevard|highway|parkway|lane|drive)\s*$/i, SHOP_NAME = /\b(shops?|store|boutique|souvenirs?|mall|outlet)\s*$/i,
+    OFFICE_NAME = /^\s*(captain of the port|harbou?r ?master|port authority|customs|coast ?guard)\b|\b(office|authority)\s*$/i;
+  const otherPlace = n => ROAD_NAME.test(n) || SHOP_NAME.test(n) || (OFFICE_NAME.test(n) && !BERTH.test(n));
+  E.notShipPlace = c => { const n = String((c && c.name) || ""); return ((NOT_SHIP.test(n) || SEAPLANE.test(n)) && !/cruise/i.test(n)) || otherPlace(n); };
+  // Something says ships tie up there: its name or its map kind (never a place that is no pier, above).
+  E.berthSaid = c => !!c && !E.notShipPlace(c) && (BERTH.test(String(c.name || "")) || BERTH_KIND.test(String(c.kind || "")));
+  // A ferry's terminal by its name, in English or a port's own language: on a day off or onto a ferry, the place a ferry
+  // ties up at (a cruise ship's day still needs one of the above).
+  const FERRY = /\b(ferr(y|ies)|f[äa]hr\w*|f[äa]rj\w*|f(æ|ae)rge\w*|ferje\w*|lautta\w*|traghett\w*|feribot\w*|transbordador\w*)/i;
+  E.ferrySaid = c => !!c && !E.notShipPlace(c) && FERRY.test(String(c.name || ""));
   // What such a place is, by its name (said when a day asks where the ship docks instead), or "" for one a ship may use.
   E.notShipKind = c => { if (!E.notShipPlace(c)) return ""; const n = String(c.name);
-    return SEAPLANE.test(n) ? "a seaplane base" : /\b(cargo|carga|freight|container)\b/i.test(n) ? (/\b(air|a[eé]rea|aerial)\b/i.test(n) ? "an air cargo terminal" : "a cargo or container terminal")
+    return ROAD_NAME.test(n) ? "a road" : SHOP_NAME.test(n) ? "a shop" : otherPlace(n) ? "an office" : SEAPLANE.test(n) ? "a seaplane base" : /\b(cargo|carga|freight|container)\b/i.test(n) ? (/\b(air|a[eé]rea|aerial)\b/i.test(n) ? "an air cargo terminal" : "a cargo or container terminal")
       : /\b(air ?port|aeroporto|aeropuerto|a[eé]roport)\b/i.test(n) ? "an airport" : "an air terminal"; };
   E.cruiseOk = c => { const n = String((c && c.name) || "").trim(); if (!n) return false;
     if (n.length > 70 || /[.!?;]\s|\d+\s*(jd|eur|usd|euros?|dollars?|hours?)\b/i.test(n) || n.split(/\s+/).length > 9) return false; // a sentence
     if ((CRUISE_NOT.test(n) || NOT_SHIP.test(n) || SEAPLANE.test(n)) && !/cruise/i.test(n)) return false;
+    if (otherPlace(n)) return false; // a road, a shop or an office (E194)
     // An article about a whole port (no map kind) says nothing about where the ships tie up.
     if (c.wiki && !c.kind && /^(port|harbou?r) of\b/i.test(n) && !/cruise|terminal|pier|wharf|berth/i.test(n)) return false;
     return true; };
