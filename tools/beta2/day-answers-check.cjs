@@ -53,8 +53,10 @@ function run(E) {
     const names = p && p.items ? p.items.filter(x => x.t === 'stop').map(x => x.name) : [];
     if (p) t(names.some(n => /St Giles/.test(n)), `${f} day ${i + 1}: 7:30 to 10:00 with 5 picks plans only ${names.join(', ') || 'nothing'}; St Giles' Cathedral (opens 9:00, fits after) is given up for time`); }
   // A cruise pier is never an air or cargo terminal (the map search for a port gave an air cargo terminal by the airport).
-  for (const n of ['Terminal de Carga Aérea', 'Air Cargo Terminal', 'Container Terminal', 'Aeroporto João Paulo II']) t(!E.cruiseOk({ name: n }), `"${n}" is taken for a cruise pier`);
-  for (const n of ['Portas do Mar', 'Prince George Wharf', 'Terminal Marítimo', 'Cruise and Container Terminal']) t(E.cruiseOk({ name: n }), `"${n}" is kept out of cruise piers`);
+  for (const n of ['Terminal de Carga Aérea', 'Air Cargo Terminal', 'Container Terminal', 'Aeroporto João Paulo II', 'Ketchikan Harbor Seaplane Base', 'Seaplane Dock']) t(!E.cruiseOk({ name: n }) && E.notShipPlace({ name: n }), `"${n}" is taken for a cruise pier`);
+  for (const n of ['Portas do Mar', 'Prince George Wharf', 'Terminal Marítimo', 'Cruise and Container Terminal']) t(E.cruiseOk({ name: n }) && !E.notShipPlace({ name: n }), `"${n}" is kept out of cruise piers`);
+  // What such a place is, said when the day asks where the ship docks instead (E193).
+  for (const [n, k] of [['Terminal de Carga Aérea', 'an air cargo terminal'], ['Container Terminal', 'a cargo or container terminal'], ['Aeroporto João Paulo II', 'an airport'], ['Ketchikan Harbor Seaplane Base', 'a seaplane base'], ['Prince George Wharf', '']]) t(E.notShipKind({ name: n }) === k, `"${n}" is said to be ${JSON.stringify(E.notShipKind({ name: n }))}, not ${JSON.stringify(k)}`);
   t(nights >= 3, `too few arrival days planned to check the small hours (${nights})`); t(ticks >= 10, `too few days planned to check every tick (${ticks})`);
   t(boards >= 3, `too few embark days planned to check a missing boarding time (${boards})`);
   return { bad, nights, ticks, boards };
@@ -65,6 +67,7 @@ const PLANTS = [
   ['a small-hours arrival goes sightseeing at once', '30-window.js', 'if (E.fin(arrive) && arrive < E.NIGHT_DEP && morning - at > 30)', 'if (false)'],
   ['a missing boarding time read as midnight', '30-window.js', 'const depAt = ship ? (Number.isFinite(d.boardAt) ? d.boardAt : d.allAboard)', 'const depAt = ship ? (isFinite(d.boardAt) ? +d.boardAt : d.allAboard)'],
   ['an air cargo terminal taken for a cruise pier', '30-window.js', 'const NOT_SHIP = /\\b(cargo|carga|freight|container|air ?port|aeroporto|aeropuerto|a[eé]roport|a[eé]rea|aerial)\\b/i;', 'const NOT_SHIP = /^$/;'],
+  ['a seaplane base taken for a cruise pier', '30-window.js', 'const SEAPLANE = /\\bsea ?planes?\\b/i;', 'const SEAPLANE = /^$/;'],
   ['a stop given up for time tried back only in the shortest order', '70-day.js', '(quickOver(E.bestOrder(keep.concat([x.stop]), win.head[win.head.length - 1], win.tail.length ? win.tail[0] : null, ctx.tr.min)) && quickOver(kept.concat([x.stop])) && quickOver([x.stop].concat(kept)))', 'quickOver(E.bestOrder(keep.concat([x.stop]), win.head[win.head.length - 1], win.tail.length ? win.tail[0] : null, ctx.tr.min))'],
   ['a tick taken by another day left unsaid', '95-plan.js', 'out.forEach((p, i) => { if (!p || !p.items || p.safe || !days[i]) return; const d = days[i], c = guides[d.city]', 'out.forEach((p, i) => { if (true) return; const d = days[i], c = guides[d.city]'],
 ];

@@ -520,16 +520,18 @@ jobs:
     # Dec 30 (E190): a ship's pier on an island across the water from its place (the Dubrovnik test trip's pier, a cove on
     # Lokrum, which no path on the map reaches) was planned from as if the ship docked there, so the way back to it was a
     # taxi across the water; no check asked whether a day's own pier is across the water from the place's sights.
-    name: "5g A ship's pier across the water from its place: never planned from; the day asks which pier, says why, and offers the piers on the mainland (8 planted bugs caught)"
+    # Dec 30 (E193): the Ponta Delgada test trip's ship day was planned from an air cargo terminal kept in the trip's own list
+    # of piers, and the Ketchikan one from a seaplane base; no check read a trip's listed piers by their names.
+    name: "5g A ship's pier across the water from its place, or no pier for a ship by its name: never planned from; the day asks which pier, says why, and offers the other piers (14 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 6  # Dec 30 (E190): the whole check took 2.5 min in a 4-core container (146 s alone: 42 trips and 68 ship days, then its 8 planted bugs) and the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower needs 4.0
+    timeout-minutes: 6  # Dec 30 (E190, E193): the whole check took 3.2 min in a 4-core container (192 s alone: 42 trips and 68 ship days, then its 14 planted bugs) and the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower needs 5.0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship day of every saved test trip read against the place files' own island outlines, the pier named on the day's form, one tap on a pier listed on the mainland, and a Venice day from its terminal on an island of its own, phone size, with its 8 planted bugs (R-06, E190)
+      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, and a Venice day from its terminal on an island of its own, phone size, with its 14 planted bugs (R-06, E190; R-07, E193)
         run: node tools/ui/pier-across-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()

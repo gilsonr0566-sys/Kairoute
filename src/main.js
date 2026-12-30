@@ -1460,6 +1460,8 @@ function pointList(city, listKey) { return (city && city.starts && city.starts[l
 // place's island outlines; KEngine.pierAcross).
 let pierAcross = null;
 const acrossOf = (d, city, p) => typeof pierAcross === "function" && p && !p.unknown && KEngine.fin(p.lat) && KEngine.fin(p.lng) ? pierAcross(d, city, p) || "" : "";
+// A listed pier no ship ties up at, by its name (R-07, E193: KEngine.notShipKind), said the same way.
+const notPierMsg = (P, d) => `${P.name}, the pier this trip has for your ship, is by its name ${P.notPier}, where no ship ties up. So this day isn't planned from it: every ride time and the time to head back depend on where the ship is. ${pointChoices(d, cityFor(d)).length ? "Pick the pier your ship uses, or name it from your cruise documents," : "Name the pier on your cruise documents"} and the day is planned from there.`;
 // Said plainly, before asking where the ship docks.
 const acrossPierMsg = (P, d) => `${P.name}, the pier this trip has for your ship, is on ${P.acrossIsle === "an island" ? "an island" : P.acrossIsle + ", an island"} across the water from ${bareName(d.destination)}, with no path to it on the map and no ship pier mapped there. So this day isn't planned from it: every ride time and the time to head back depend on where the ship is. ${pointChoices(d, cityFor(d)).length ? "Pick the pier your ship uses, or name it from your cruise documents," : "Name the pier on your cruise documents"} and the day is planned from there.`;
 function lodgingFor(d, city) {
@@ -1507,6 +1509,13 @@ function dayPoint(d, city) {
   const isle = x => listKey === "cruise" ? acrossOf(d, city, x) : "";
   if (isle(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !isle(x)) || p;
   const across = isle(p); if (across) return Object.assign({}, p, { unknown: true, acrossIsle: across });
+  // A listed pier no ship ties up at (R-07: by its name an air, cargo or container terminal or a seaplane base) is never
+  // planned from either, also one a saved guide kept from before that rule (Dec 30, E193: a saved trip's ship day was
+  // planned from an air cargo terminal by the airport; the rule refused only a pier the traveler named, E58). Nothing
+  // picked yet: the first listed pier that is one; none, or that one picked: the day says what it is and asks.
+  const notPier = x => listKey === "cruise" && !!x && !x.unknown && typeof KEngine !== "undefined" && !!KEngine.notShipPlace && KEngine.notShipPlace(x);
+  if (notPier(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !notPier(x) && !isle(x)) || p;
+  if (notPier(p)) return Object.assign({}, p, { unknown: true, notPier: KEngine.notShipKind(p) || "no pier" });
   // More than one real station or airport and the traveler hasn't said which: asked, never guessed (Nov 20 tester).
   // The traveler named the airport or station when making the trip and it isn't found yet (not in the guide's list, not
   // on the map): the day is never planned from another one in its place (R-41). It asks, with their name filled in.
@@ -1535,7 +1544,9 @@ function planErrCard(d, plan) {
 function pointAsk(d, list, listKey) {
   // A pier across the water from the place is never offered, and one picked before is asked about again, with the others
   // listed as one tap each, even one alone (E190).
-  const city = listKey === "cruise" ? cityFor(d) : null, isle = x => city && x ? acrossOf(d, city, x) : "", acrossPick = !!(d.pointPicked || d.pointIdx > 0) && !!isle((list || [])[d.pointIdx] || (list || [])[0]);
+  // The same for a picked pier no ship ties up at (E193; the choices never offer one: KEngine.gateChoices).
+  const city = listKey === "cruise" ? cityFor(d) : null, isle = x => city && x ? acrossOf(d, city, x) : "", picked = (list || [])[d.pointIdx] || (list || [])[0],
+    acrossPick = !!(d.pointPicked || d.pointIdx > 0) && (!!isle(picked) || (listKey === "cruise" && !!picked && !picked.unknown && !!KEngine.notShipPlace && KEngine.notShipPlace(picked)));
   if ((!acrossPick && (d.pointPicked || d.pointIdx > 0)) || (listKey !== "station" && listKey !== "airport" && listKey !== "cruise") || (list || []).length < 2 || typeof KEngine === "undefined" || !KEngine.gateChoices) return null;
   // A port with more than one cruise pier is asked too (Round 1: the ride back timed to the wrong pier).
   const ch = KEngine.gateChoices(list.filter(x => !x.unknown && !isle(x)), listKey === "cruise" || listKey === "airport" ? listKey : undefined); return ch.length > (acrossPick ? 0 : 1) ? ch.map(x => x.name) : null;
@@ -1593,11 +1604,12 @@ function dayWindow(d, city) {
   const L = lodgingFor(d, city), P = dayPoint(d, city);
   const w = { head: [], tail: [], start: 0, endBy: 0, notes: [], notesEnd: [], buffer: 0 };
   if (approxStayNote(L) && !throughFrom(d)) w.notes.push(approxStayNote(L));
-  if (unsurePoint(P) && P.unknown && !P.notGate) { // a port already marked unknown in a saved guide: the app's own known terminals first
+  if (unsurePoint(P) && P.unknown && !P.notGate && !P.notPier) { // a port already marked unknown in a saved guide: the app's own known terminals first
     const k = d.type === "port" || d.mode === "ship" ? "cruise" : /airport/i.test(P.name || "") || d.mode === "flight" ? "airport" : "cruise", ss = (city.sites || []).filter(x => KEngine.fin(x.lat)), mid = ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null, g = knownGate(k, P, mid, 150);
     if (g) { P.lat = g.lat; P.lng = g.lng; delete P.unknown; delete P.acrossIsle; } }
   if (P && P.notGate && !throughTo(d) && d.type !== "land") return { error: notGateMsg(P), unsure: true };
   if (P && P.acrossIsle && !throughTo(d) && d.type !== "land") return { error: acrossPierMsg(P, d), unsure: true };
+  if (P && P.notPier && !throughTo(d) && d.type !== "land") return { error: notPierMsg(P, d), unsure: true };
   if (unsurePoint(P) && !throughTo(d) && d.type !== "land") return { error: `We couldn't find exactly where ${P.name} is, so this day isn't planned on a guess (every ride time and the time to head back depend on it). It's being looked up again; you can also pick another ${d.type === "port" || d.type === "embark" || d.mode === "ship" ? "cruise terminal" : "arrival point"} in the day's settings.`, unsure: true };
   if (throughTo(d)) return { error: "This day's plan is on the next page, with your " + (throughTo(d).type === "embark" ? "boarding" : "departure") + ".", through: true };
   if (d.type === "land") {
@@ -2265,7 +2277,7 @@ function pierFormHTML(d) {
   const f = pierForm && pierForm.id === d.id ? pierForm : { q: d.gateWant || "", results: [] }, W = ASK_WORDS[askKind(d) || "cruise"];
   // The place the day had is no airport with passenger flights: said plainly, before asking for the real one.
   // A ship's pier across the water from the place (E190), the same, when no other pier is offered to tap.
-  const P = askKind(d) === "airport" || askKind(d) === "cruise" ? dayPoint(d, cityFor(d)) : null, why = P && P.notGate ? `<p class="banner warn" role="status">${esc(notGateMsg(P))}</p>` : P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : "";
+  const P = askKind(d) === "airport" || askKind(d) === "cruise" ? dayPoint(d, cityFor(d)) : null, why = P && P.notGate ? `<p class="banner warn" role="status">${esc(notGateMsg(P))}</p>` : P && P.notPier && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(notPierMsg(P, d))}</p>` : P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : "";
   return `<div class="card bookform" id="pierform"><h3>${W.h}</h3>${why}<p class="lede small">${W.lede}</p>
     <label>${W.label}<input id="pier-name" type="text" autocomplete="off" value="${esc(f.q || "")}" placeholder="${esc(W.ph)}"></label>
     <div class="actions"><button class="btn" data-act="piersearch" ${f.busy ? "disabled" : ""}>${f.busy ? "Looking it up…" : "Find it"}</button></div>

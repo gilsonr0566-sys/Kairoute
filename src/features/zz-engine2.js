@@ -257,7 +257,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const mid = () => { const ss = (city.sites || []).filter(x => E.hasPos(x)); return ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null; };
     return (P && E.pierAcross(P, p, mid)) || ""; };
   window.__kairoutePierAcross = i => { const d = trip.days[i], c = d && cityFor(d); if (!c) return null; const k = d.type === "port" || d.type === "embark" ? "cruise" : (MODES[d.mode] || {}).list;
-    return k === "cruise" ? pointList(c, "cruise").map(x => ({ name: x.name, across: pierAcross(d, c, x) || "" })) : []; };
+    return k === "cruise" ? pointList(c, "cruise").map(x => ({ name: x.name, across: pierAcross(d, c, x) || "", notPier: E.notShipKind(x) || "" })) : []; };
   window.__kairoutePackedBuy = packedBuy; window.__kairoutePackedWords = r => packedWords(r);
   // For the phone test: every pier a boat may leave from, and whether a place is reached only by boat.
   window.__kairoutePiers = () => E.piersOf(tripPlans().bucket || {});
