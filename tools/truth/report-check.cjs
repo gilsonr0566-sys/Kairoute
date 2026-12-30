@@ -51,6 +51,17 @@ if (gParts.length >= 3) {
 }
 if (!(no.stderr || '').includes('::error title=Release report::DO NOT RELEASE (part safety FAIL')) fail(`a DO NOT RELEASE verdict is not noted on the run with the part that failed: ${(no.stderr || '').trim().slice(0, 200)}`); else ok('a DO NOT RELEASE verdict is noted on the run with the part that failed');
 if (!(yes.stderr || '').includes('::notice title=Release report::RELEASE OK')) fail('a RELEASE OK verdict is not noted on the run'); else ok('a RELEASE OK verdict is noted on the run');
+// Dec 30 (E192): an open S1 row in the escaped-bug ledger blocks the release however its status is written, "**Open**"
+// or a plain "Open: ..." (E190's row, Dec 29, was written plainly and the report counted it as closed). Planted on a copy
+// of the ledger with its own open rows taken out, one planted row at a time.
+{ const led = fs.readFileSync(path.join(ROOT, 'docs', 'qa', 'escapes.md'), 'utf8').split('\n').filter(l => { const c = l.split('|').map(x => x.trim()); return !/^\| E\d+/.test(l) || !/^(S1|P0|P1)\b/.test(c[5] || '') || !/^(\*\*)?open\b/i.test(c[8] || ''); });
+  for (const [id, st] of [['E9001', 'Open: planted by the report check'], ['E9002', '**Open**: planted by the report check'], ['E9003', 'open since the report check planted it']]) {
+    const f = path.join(tmp, 'escapes-' + id + '.md'); fs.writeFileSync(f, led.concat([`| ${id} | Dec 30 | the report check | a planted open safety bug | S1 | planted | none | ${st} |`]).join('\n'));
+    const r = spawnSync(process.execPath, [path.join(__dirname, 'release-report.cjs'), tmp], { cwd: ROOT, env: Object.assign(env(PARTS.map(() => 'success')), { ESCAPES: f }), encoding: 'utf8' });
+    if (r.status !== 1 || !r.stdout.includes(`| Open S1 or P1 rows in the escaped-bug ledger | 1 | NOT MET: ${id} |`)) fail(`an open S1 row written "${st.slice(0, 9)}" does not block the release (exit ${r.status})`); else ok(`an open S1 row written "${st.slice(0, 9)}" blocks the release`); }
+  const f = path.join(tmp, 'escapes-fixed.md'); fs.writeFileSync(f, led.concat(['| E9004 | Dec 30 | the report check | a planted fixed safety bug | S1 | planted | none | Fixed Dec 30 on the gaps branch |']).join('\n'));
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'release-report.cjs'), tmp], { cwd: ROOT, env: Object.assign(env(PARTS.map(() => 'success')), { ESCAPES: f }), encoding: 'utf8' });
+  if (!r.stdout.includes('| Open S1 or P1 rows in the escaped-bug ledger | 0 | met |')) fail('a fixed S1 row is counted as open'); else ok('a fixed S1 row is not counted as open'); }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(bad ? `${bad} failed` : 'The gate verdict follows the report: 0 failed');
 process.exitCode = bad ? 1 : 0;

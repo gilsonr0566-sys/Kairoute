@@ -47,7 +47,8 @@ const notRun = parts.filter(k => !ran(k)).length + (all.match(/^NOT TESTED/mg) |
 const SAFETY_RULES = /^(FAIL|WARN)\s+(gone|reach|leaveby|before|night|unverified|boat|backwait|back|start|order|nan)\s+(\d+)\s*$/;
 const s1Count = parts.some(ran) ? all.split('\n').reduce((a, l) => { const m = SAFETY_RULES.exec(l); return a + (m ? +m[3] : 0); }, 0) + (all.match(/^REFUSED --warn/mg) || []).length : null;
 const T = (n, what) => `| ${what} | ${n == null ? 'NOT TESTED' : n} | ${n === 0 ? 'met' : n == null ? 'NOT MET (not tested)' : 'NOT MET'} |`;
-const escapes = read(path.join(ROOT, 'docs', 'qa', 'escapes.md')).split('\n').filter(l => /^\| E\d+/.test(l));
+// (ESCAPES: another copy of the ledger, for tools/truth/report-check.cjs's planted rows)
+const escapes = read(process.env.ESCAPES || path.join(ROOT, 'docs', 'qa', 'escapes.md')).split('\n').filter(l => /^\| E\d+/.test(l));
 // Spec v2 T2: the latest nightly run. Its new-trips job turns red on a safety finding, which holds this release until a
 // later nightly is clean or docs/qa/nightly-cleared.txt names that run as a proven false alarm.
 const nightly = (process.env.NIGHTLY || '').split(' '), nJobs = (() => { try { return JSON.parse(process.env.NIGHTLY_JOBS || '[]'); } catch (e) { return []; } })();
@@ -60,7 +61,9 @@ const today = new Date().toISOString().slice(0, 10);
 const allowed = (() => { try { return JSON.parse(read(path.join(ROOT, 'docs', 'qa', 'warns.json'))).warns || []; } catch (e) { return []; } })();
 const badWarns = all.split('\n').map(l => /^WARN\s+([\w-]+)\s+(\d+)/.exec(l)).filter(Boolean).filter(m => { const a = allowed.find(w => w.rule === m[1]); return !a || !a.owner || !(a.until >= today); }).map(m => m[1]);
 // Spec v2 T8: an open S1 or P1 row in the escaped-bug ledger.
-const openSevere = escapes.filter(l => { const c = l.split('|').map(x => x.trim()); return /^(S1|P0|P1)\b/.test(c[5] || '') && /^\*\*Open/.test(c[8] || ''); }).map(l => l.split('|')[1].trim());
+// Open however it is written, "**Open**" or a plain "Open: ..." (Dec 30, E192: E190's row was written plainly and the
+// report counted it as closed).
+const openSevere = escapes.filter(l => { const c = l.split('|').map(x => x.trim()); return /^(S1|P0|P1)\b/.test(c[5] || '') && /^(\*\*)?open\b/i.test(c[8] || ''); }).map(l => l.split('|')[1].trim());
 const live = process.env.LIVE || '';
 const range = live && sh(`git cat-file -t ${live}`) === 'commit' ? `${live}..HEAD` : '';
 // Spec v2 T7: every commit since the published build that touches the leave-by and way-back files has a review row in
