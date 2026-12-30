@@ -77,7 +77,11 @@ async function readTrip(browser, base, loader, name, written) {
   const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
   await p.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
   await p.goto(base); await p.waitForFunction(() => typeof window.__kairouteBucket === 'function', null, { timeout: 30000 });
-  const app = await p.evaluate(() => ({ B: window.__kairouteBucket(false), tripId: JSON.parse(localStorage.getItem('wayside.trip2') || '{}').id }));
+  // The app's own reading of each ship day's listed piers (R-06, E190): a pier across the water from its place, with no path
+  // to it on the map and no ship pier mapped there, is not planned from (the day asks which pier). pier-across-check checks
+  // that reading against the place files' own.
+  const app = await p.evaluate(() => ({ B: window.__kairouteBucket(false), tripId: JSON.parse(localStorage.getItem('wayside.trip2') || '{}').id,
+    across: (JSON.parse(localStorage.getItem('wayside.trip2') || '{}').days || []).map((d, i) => typeof window.__kairoutePierAcross === 'function' ? window.__kairoutePierAcross(i) : null) }));
   await ctx.close();
   const B = app.B;
   if (app.tripId !== got.trip.id) { add('opened', `the app opened ${app.tripId || 'no trip'}, not the saved trip`); return { bad, worked, errs, gone }; }
@@ -117,6 +121,9 @@ async function readTrip(browser, base, loader, name, written) {
       if (!(k in d)) { count('day ' + k + ' (not kept by this saved trip)'); continue; }
       if (own && ['lodging', 'point', 'country', 'toCountry'].includes(k)) { count('day ' + k + ' (the app\'s own guide)'); continue; }
       if (lost && ['selected', 'mine'].includes(k)) { count('day ' + k + ' (a pick folded into the place it is part of)'); continue; }
+      // The saved pier, kept as saved, that the app reads as across the water from its place: not planned from (R-06, E190).
+      if (k === 'point' && a && b && !a.unknown && b.unknown && a.name === b.name && same(a.lat, b.lat) && same(a.lng, b.lng)
+        && ((app.across || [])[i] || []).some(x => x.name === a.name && x.across)) { count('day point (a ship\'s pier across the water from its place: the day asks which pier)'); continue; }
       add('day ' + k, `day ${i + 1} (${(c.cities[d.city] || {}).name || d.type}): ${k} ${JSON.stringify(a)} saved, ${JSON.stringify(b)} in the app`); }
     // Each date's opening hours: worked out by the app from what its guide keeps (counted).
     const sh = d.sites || {}, xh = x.sites || {}; for (const id of Object.keys(sh)) if (!same(sh[id] && sh[id].oh, xh[id] && xh[id].oh) || !same(sh[id] && sh[id].closed, xh[id] && xh[id].closed)) count('day hours');

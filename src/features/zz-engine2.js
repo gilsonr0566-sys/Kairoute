@@ -249,6 +249,15 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const leg = tr.estimate(asPlanned(a, true), asPlanned(b)); return leg.noPack && KEngine.hardEnd(d.type) ? leg.noPack : leg;
   };
   window.__kairouteRideNow = (i, a, b) => planRide(trip.days[i], a, b);
+  // A ship's pier across the water from its place (main.js dayPoint, R-06, E190): by the place's island outlines, with
+  // the helper's answers for the islands its file left not known, as the plans read them.
+  pierAcross = (d, city, p) => {
+    if (!city || !p || !E.hasPos(p)) return "";
+    const key = keyOf(city.city), P = (placesWithIsles({ cities: { [key]: 1 } }) || {})[key];
+    const mid = () => { const ss = (city.sites || []).filter(x => E.hasPos(x)); return ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null; };
+    return (P && E.pierAcross(P, p, mid)) || ""; };
+  window.__kairoutePierAcross = i => { const d = trip.days[i], c = d && cityFor(d); if (!c) return null; const k = d.type === "port" || d.type === "embark" ? "cruise" : (MODES[d.mode] || {}).list;
+    return k === "cruise" ? pointList(c, "cruise").map(x => ({ name: x.name, across: pierAcross(d, c, x) || "" })) : []; };
   window.__kairoutePackedBuy = packedBuy; window.__kairoutePackedWords = r => packedWords(r);
   // For the phone test: every pier a boat may leave from, and whether a place is reached only by boat.
   window.__kairoutePiers = () => E.piersOf(tripPlans().bucket || {});
