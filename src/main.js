@@ -1463,7 +1463,9 @@ const acrossOf = (d, city, p) => typeof pierAcross === "function" && p && !p.unk
 // A listed pier no ship ties up at, by its name (R-07, E193: KEngine.notShipKind), said the same way.
 const notPierMsg = (P, d) => `${P.name}, the pier this trip has for your ship, is by its name ${P.notPier}, where no ship ties up. So this day isn't planned from it: every ride time and the time to head back depend on where the ship is. ${pointChoices(d, cityFor(d)).length ? "Pick the pier your ship uses, or name it from your cruise documents," : "Name the pier on your cruise documents"} and the day is planned from there.`;
 // Said plainly, before asking where the ship docks.
-const acrossPierMsg = (P, d) => `${P.name}, the pier this trip has for your ship, is on ${P.acrossIsle === "an island" ? "an island" : P.acrossIsle + ", an island"} across the water from ${bareName(d.destination)}, with no path to it on the map and no ship pier mapped there. So this day isn't planned from it: every ride time and the time to head back depend on where the ship is. ${pointChoices(d, cityFor(d)).length ? "Pick the pier your ship uses, or name it from your cruise documents," : "Name the pier on your cruise documents"} and the day is planned from there.`;
+// A pier the traveler named is said as theirs (E195).
+const isleSaid = s => s === "an island" ? "an island" : s + ", an island";
+const acrossPierMsg = (P, d) => `${P.name}, ${P.own ? "the pier you named" : "the pier this trip has for your ship"}, is on ${isleSaid(P.acrossIsle)} across the water from ${bareName(d.destination)}, with no path to it on the map and no ship pier mapped there. So this day isn't planned from it: every ride time and the time to head back depend on where the ship is. ${pointChoices(d, cityFor(d)).length ? `Pick the pier your ship uses, or name ${P.own ? "another" : "it"} from your cruise documents,` : P.own ? "Check the pier on your cruise documents and name it again" : "Name the pier on your cruise documents"} and the day is planned from there.`;
 function lodgingFor(d, city) {
   const k = cityKeyFor(d) || keyOf(d.destination);
   const L = trip.lodging[k] || { idx: 0 };
@@ -1490,7 +1492,11 @@ function dayPoint(d, city) {
   // a real place they confirmed, never a guess (Nov 21 outside check: Dubrovnik and Reykjavik port days stayed blank).
   // An air, cargo or container terminal is no pier, even one saved before the app knew it (E58): the day asks again.
   const shipOk = p => typeof KEngine === "undefined" || !KEngine.notShipPlace || !KEngine.notShipPlace(p);
-  if (listKey === "cruise" && d.pier && KEngine.fin(d.pier.lat) && KEngine.fin(d.pier.lng) && shipOk(d.pier)) return { name: d.pier.name, lat: +d.pier.lat, lng: +d.pier.lng, note: "The pier you named, found on the map.", own: true };
+  // One that stands across the water from the place (R-06, Dec 30, E195: picked from the map search on the day's form,
+  // it was planned from with a taxi over the water; the rule refused only a listed pier) is never planned from either,
+  // and never swapped for another by a word of its name: the day says so and asks again.
+  if (listKey === "cruise" && d.pier && KEngine.fin(d.pier.lat) && KEngine.fin(d.pier.lng) && shipOk(d.pier)) { const own = { name: d.pier.name, lat: +d.pier.lat, lng: +d.pier.lng, note: "The pier you named, found on the map.", own: true };
+    const ownIsle = acrossOf(d, city, own); return ownIsle ? Object.assign(own, { unknown: true, acrossIsle: ownIsle }) : own; }
   // The same for an airport or station the guide doesn't list (first-time traveler walk, Nov 22: Rome's arrival and
   // leaving days said "Choose your arrival airport" with no airport to choose, and stopped there).
   // An airport that is no airport a traveler flies to (a terminal, a heliport, one closed or not built yet: round 6a
@@ -1546,8 +1552,10 @@ function pointAsk(d, list, listKey) {
   // listed as one tap each, even one alone (E190).
   // The same for a picked pier no ship ties up at (E193; the choices never offer one: KEngine.gateChoices).
   const city = listKey === "cruise" ? cityFor(d) : null, isle = x => city && x ? acrossOf(d, city, x) : "", picked = (list || [])[d.pointIdx] || (list || [])[0],
-    acrossPick = !!(d.pointPicked || d.pointIdx > 0) && (!!isle(picked) || (listKey === "cruise" && !!picked && !picked.unknown && !!KEngine.notShipPlace && KEngine.notShipPlace(picked)));
-  if ((!acrossPick && (d.pointPicked || d.pointIdx > 0)) || (listKey !== "station" && listKey !== "airport" && listKey !== "cruise") || (list || []).length < 2 || typeof KEngine === "undefined" || !KEngine.gateChoices) return null;
+    // A pier the traveler named across the water (E195): the listed piers are offered, even one alone.
+    ownAcross = listKey === "cruise" && !!d.pier && KEngine.fin(d.pier.lat) && KEngine.fin(d.pier.lng) && !(KEngine.notShipPlace && KEngine.notShipPlace(d.pier)) && !!isle({ name: d.pier.name, lat: +d.pier.lat, lng: +d.pier.lng }),
+    acrossPick = ownAcross || (!!(d.pointPicked || d.pointIdx > 0) && (!!isle(picked) || (listKey === "cruise" && !!picked && !picked.unknown && !!KEngine.notShipPlace && KEngine.notShipPlace(picked))));
+  if ((!acrossPick && (d.pointPicked || d.pointIdx > 0)) || (listKey !== "station" && listKey !== "airport" && listKey !== "cruise") || (list || []).length < (acrossPick ? 1 : 2) || typeof KEngine === "undefined" || !KEngine.gateChoices) return null;
   // A port with more than one cruise pier is asked too (Round 1: the ride back timed to the wrong pier).
   const ch = KEngine.gateChoices(list.filter(x => !x.unknown && !isle(x)), listKey === "cruise" || listKey === "airport" ? listKey : undefined); return ch.length > (acrossPick ? 0 : 1) ? ch.map(x => x.name) : null;
 }
@@ -1604,7 +1612,7 @@ function dayWindow(d, city) {
   const L = lodgingFor(d, city), P = dayPoint(d, city);
   const w = { head: [], tail: [], start: 0, endBy: 0, notes: [], notesEnd: [], buffer: 0 };
   if (approxStayNote(L) && !throughFrom(d)) w.notes.push(approxStayNote(L));
-  if (unsurePoint(P) && P.unknown && !P.notGate && !P.notPier) { // a port already marked unknown in a saved guide: the app's own known terminals first
+  if (unsurePoint(P) && P.unknown && !P.notGate && !P.notPier && !P.own) { // a port already marked unknown in a saved guide: the app's own known terminals first (never for one the traveler named, E195)
     const k = d.type === "port" || d.mode === "ship" ? "cruise" : /airport/i.test(P.name || "") || d.mode === "flight" ? "airport" : "cruise", ss = (city.sites || []).filter(x => KEngine.fin(x.lat)), mid = ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null, g = knownGate(k, P, mid, 150);
     if (g) { P.lat = g.lat; P.lng = g.lng; delete P.unknown; delete P.acrossIsle; } }
   if (P && P.notGate && !throughTo(d) && d.type !== "land") return { error: notGateMsg(P), unsure: true };
@@ -2238,7 +2246,9 @@ async function pierSearch() {
   const ss = allSites(city).filter(x => KEngine.fin(x.lat)), mid = ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null;
   const ask = async q => { try { const r = freeAI ? await fetch(freeAI.url + "/findplace?city=" + encodeURIComponent(bareName(d.destination)) + "&q=" + encodeURIComponent(q)) : null, j = r && r.ok ? await r.json() : null;
     return ((j && j.places) || []).filter(m => KEngine.fin(m.lat) && KEngine.fin(m.lng) && (!mid || hav(mid, m) <= 60)); } catch (e) { return []; } };
-  const add = (list, near) => list.filter(m => !PIER_NOT.test(String(m.kind || "")) && !(typeof KEngine !== "undefined" && KEngine.notShipPlace && KEngine.notShipPlace(m)) && (!near || near.some(a => hav(a, m) <= 3))).forEach(m => { if (!f.results.some(y => hav(y, m) < 0.05)) f.results.push({ name: m.name, lat: +(+m.lat).toFixed(5), lng: +(+m.lng).toFixed(5), kind: String(m.kind || "").replace(/_/g, " "), addr: m.addr || "", km: mid ? hav(mid, m) : null }); });
+  // A pier across the water from the place (R-06, E195) is never offered: the day would not be planned from it.
+  const across = [], offAcross = m => { const a = acrossOf(d, city, { name: m.name, lat: +m.lat, lng: +m.lng }); if (a && !across.some(x => x.name === m.name)) across.push({ name: m.name, isle: a }); return !a; };
+  const add = (list, near) => list.filter(m => !PIER_NOT.test(String(m.kind || "")) && !(typeof KEngine !== "undefined" && KEngine.notShipPlace && KEngine.notShipPlace(m)) && (!near || near.some(a => hav(a, m) <= 3))).filter(offAcross).forEach(m => { if (!f.results.some(y => hav(y, m) < 0.05)) f.results.push({ name: m.name, lat: +(+m.lat).toFixed(5), lng: +(+m.lng).toFixed(5), kind: String(m.kind || "").replace(/_/g, " "), addr: m.addr || "", km: mid ? hav(mid, m) : null }); });
   const got = await ask(f.q);
   // An airport or station: only places the map calls one (or named as one), within reach of the city.
   if (kind !== "cruise") { const K = typeof SG_KIND !== "undefined" ? SG_KIND[kind] : null;
@@ -2271,6 +2281,9 @@ async function pierSearch() {
   f.results = f.results.slice(0, 5); f.busy = false;
   if (!f.results.length) f.msg = areas.length ? `The map knows "${f.q}" as a part of ${bareName(d.destination)}, but no pier or terminal in it. Try the name your cruise line uses for the terminal or quay.` : `I couldn't find "${f.q}" on the map near ${bareName(d.destination)}. Try the name your cruise line uses for the terminal or quay, or the port's own word for it.`;
   else if (areas.length && f.area) f.msg = `The map knows "${f.q}" as a part of ${bareName(d.destination)}. These are the piers and terminals there:`;
+  // What was left out for standing across the water, said by name (E195).
+  if (across.length) f.msg = across.slice(0, 3).map(x => `${x.name} is on ${isleSaid(x.isle)} across the water from ${bareName(d.destination)}, with no path to it on the map and no ship pier mapped there, so it isn't offered.`).join(" ")
+    + (f.results.length ? (f.area ? ` These are the piers and terminals in ${f.area}:` : "") : " Try the name your cruise line uses for the terminal or quay.");
   render();
 }
 function pierFormHTML(d) {
