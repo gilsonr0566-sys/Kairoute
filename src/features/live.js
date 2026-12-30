@@ -611,13 +611,18 @@ function rideBack(d, plan, st) {
   const planned = fitted || all.find(x => x.t - x.lead >= ti.time) || null;
   const next = now == null ? (planned && safe.includes(planned) ? planned : safe[safe.length - 1]) : safe.find(x => leaveFor(x) >= now);
   const last = safe[safe.length - 1] || null;
+  // No safe departure left, on the day: the next one the timetable lists that can still be caught, never safe and said so,
+  // with when it gets there (Dec 30, the E191 review: after the last safe boat from an island the card gave no taxi, and
+  // nothing else to do). Only a departure the timetable lists.
+  const laterDep = now != null && !next ? all.find(x => leaveFor(x) >= now) || null : null;
   const other = next ? !isOwn(next) : hasKind, where = other ? "" : where0, lastOther = !other && !!last && last !== next && !isOwn(last);
   // By road from here, as taxiBack works it out (none from across the water).
   const tb = taxiBack(d, here, st.point), km = toPoint, taxiMin = tb.min;
   const sym = (plan.city && plan.city.basics && plan.city.basics.symbol) || "", fare = !tb.noRoad && /^[€£$]$/.test(sym) ? [Math.round((5 + km * 1.3 * 1.6) / 5) * 5, Math.round((8 + km * 1.3 * 2.6) / 5) * 5] : null;
   // Missed: the planned departure (or, failing that, a safe one in the last half hour) has gone while you're still here.
   const gone = now == null ? null : planned && safe.includes(planned) && leaveFor(planned) < now ? planned : safe.filter(x => leaveFor(x) < now && leaveFor(x) >= now - 30).pop() || null;
-  const r = { kind, word, where, other, lastOther, to: other ? "" : o.to || "", next, last, planned: gone || planned, extra, taxiMin, noRoad: tb.noRoad, fare, sym, origin: origin.name, missed: !!gone };
+  const r = { kind, word, where, other, lastOther, to: other ? "" : o.to || "", next, last, planned: gone || planned, extra, taxiMin, noRoad: tb.noRoad, fare, sym, origin: origin.name, missed: !!gone, after, slack, where0,
+    later: laterDep ? { t: laterDep.t, leave: leaveFor(laterDep), arr: laterDep.t - laterDep.lead + laterDep.dur + after, own: isOwn(laterDep), pack: !!o.pack } : null };
   // With no road to take, the time to have left was the last safe departure's own: it has gone.
   r.leaveBy = next ? leaveFor(next) : tb.noRoad ? (last ? leaveFor(last) : st.backBy) : st.backBy - taxiMin;
   r.lastLeave = last ? leaveFor(last) : null;
@@ -634,6 +639,28 @@ function taxiBack(d, here, point) {
   if (!tx && pr && (pr.kind === "ferry" || pr.mode === "boat")) return { noRoad: true, min: null, base: null };
   const base = tx ? tx.min : roadGuess(hav(here, point)).min;
   return { noRoad: false, base, min: base + KEngine.wayBackNeed([tx || { mode: "ride", min: base }]) };
+}
+// With no safe departure left and no road known from here (Dec 30, the E191 review): the next departure the timetable
+// lists that can still be caught, said as not safe, with when it gets there and whether that is after all aboard or the
+// departure itself; or that the timetable lists none, so a later one is not confirmed. Only the timetable's own times.
+function laterSays(R, d, st, dest, fromTxt) {
+  const L = R.later;
+  if (!L) return `No later ${R.word} is listed in the timetable we have, so a later one is not confirmed.`;
+  const by = fmt(st.backBy), hard = (d.type === "port" || d.type === "embark") && d.allAboard ? shipToPort(d, d.allAboard) : d.type === "departure" && d.time ? toMin(d.time) : null;
+  const head = `The next ${R.word}${L.own && R.where0 ? " from " + R.where0 : ""} leaves at ${fmt(L.t)}${R.extra ? ` (leave ${fromTxt} by ${fmt(L.leave)})` : ""}`;
+  // Not safe because it gets there too late, or with too little time for delays; else only because its timetable came
+  // with the app and no live answer confirms it (R-54).
+  const why = L.arr > st.backBy ? `after the ${by} you need to be there by` : L.arr + (R.slack || 0) > st.backBy ? `with too little time for delays before the ${by} you need to be there by` : "";
+  return (why ? `${head} and gets you to ${dest} at about ${fmt(L.arr)}, ${why}: it isn't safe.` : `${head} and would get you to ${dest} at about ${fmt(L.arr)}, but its time comes from a timetable kept with the app and isn't confirmed for today.`)
+    + (hard != null && L.arr > hard ? ` That is after ${d.type === "departure" ? `your ${MODES[d.mode] ? MODES[d.mode].label.toLowerCase() : "departure"} at ${fmt(hard)}` : `all aboard (${fmt(hard)})`}.` : "")
+    + (why && L.pack ? " Its time comes from a timetable kept with the app and isn't confirmed for today." : "");
+}
+// Whom to call when the way back may not make it in time (Dec 30, the E191 review): on every day with a time to be back,
+// not only on a port day with the port agent's phone saved. Never a phone number the traveler didn't give.
+function strandedCall(d) {
+  if (d.type === "port") return d.portAgent ? `If you can't make all aboard, call the port agent now: ${d.portAgent}.` : "If you can't make all aboard, call the port agent now: the number is in your cruise documents for each port.";
+  if (d.type === "embark" || d.mode === "ship") return "If you can't make all aboard, call your cruise line now.";
+  return { flight: "If you can't make your flight, call your airline now.", train: "If you can't make your train, contact the train company now.", ferry: "If you can't make your ferry, contact the ferry company now." }[d.mode] || "If you can't make it in time, contact the company you're travelling with now.";
 }
 function alarmCard(d, plan) {
   if (noShore(d)) return "";
@@ -738,7 +765,9 @@ function alarmTick() {
       const to = T(chip && chip.querySelector(".cdto")); if (to && R) to.textContent = R.none ? (R.noRoad ? `no safe ${R.word} left` : "taxi back now") : `for the ${fmt(R.next.t)} ${R.word}`;
       cls(chip, "amber", left > 15 && left <= 30); cls(chip, "soon", level === "soon"); cls(chip, "go", level === "go");
       let text = left <= 0 ? `Head back now: you're ${dur(Math.ceil(-left))} past your leave-by time.` : left <= 30 ? `Start heading back in ${Math.ceil(left)} minutes.` : `You have time. Leave ${fromTxt} by ${fmt(st.leaveBy)}.`;
-      if (R && R.none) text = (R.noRoad ? `Missed the last safe ${R.word}, and we know of no road to ${dest} from here.` : `Missed the last safe ${R.word}. Take a taxi to ${dest} now (about ${dur(R.taxiMin)}).`) + (d.portAgent && d.type === "port" ? " If you can't make all aboard, call the port agent: " + d.portAgent + "." : "");
+      // With no road known, a next step on every kind of day: the next departure listed, or that none is, and whom to call.
+      if (R && R.none) text = R.noRoad ? `Missed the last safe ${R.word}, and we know of no road to ${dest} from here. ${laterSays(R, d, st, dest, fromTxt)} ${strandedCall(d)}`
+        : `Missed the last safe ${R.word}. Take a taxi to ${dest} now (about ${dur(R.taxiMin)}).` + (d.portAgent && d.type === "port" ? " If you can't make all aboard, call the port agent: " + d.portAgent + "." : "");
       else if (R && left > 0) text = (R.missed ? `Missed the ${fmt(R.planned.t)} ${R.word}: the next safe one is ${fmt(R.next.t)}. ` : "") + (R.next === R.last && left <= 30 ? `Last safe ${R.word} back: leave in ${Math.ceil(left)} minutes.` : left <= 30 ? `Leave in ${Math.ceil(left)} minutes for the ${fmt(R.next.t)} ${R.word}.` : `You have time. Leave by ${fmt(st.leaveBy)} for the ${fmt(R.next.t)} ${R.word}.`);
       if (msg) { msg.hidden = false; msg.className = "banner" + (level ? " warn" : ""); msg.textContent = text; }
       // Alerts at 30, 15 and 5 minutes before leaving, and at leave-by, each once (real days only).
@@ -901,7 +930,7 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
     return p.items.map((it, k) => it.type === "travel" && it.leg.mode !== "walk" ? { k, from: p.items[k - 1].place.name, to: p.items[k + 1].place.name, key: pairKey(p.items[k - 1].place, p.items[k + 1].place) + "|" + wd, how: it.leg.how, kind: legKind(it.leg), far: hav(p.items[k - 1].place, p.items[k + 1].place) >= 4 } : null).filter(Boolean); },
   geo: () => ({ fresh: geoFresh(), age: geoPos && Date.now() - geoPos.at, acc: geoPos && geoPos.acc, lat: geoPos && geoPos.lat, lng: geoPos && geoPos.lng, watching: liveGeo != null, guideWatch: geoWatch != null, asking: geoAsking, perm: geoPerm }),
   addTransit: (k, opts) => { transitMem[k] = { opts, t: Date.now(), v: TRANSIT_V }; nearGen++; },
-  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, lastLeave: r.lastLeave, planned: r.planned && r.planned.t, arrives: r.planned ? r.planned.t - r.planned.lead + r.planned.dur : null, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, noRoad: !!r.noRoad, fare: r.fare } }; },
+  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, lastLeave: r.lastLeave, planned: r.planned && r.planned.t, arrives: r.planned ? r.planned.t - r.planned.lead + r.planned.dur : null, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, noRoad: !!r.noRoad, fare: r.fare, later: r.later || null, after: r.after, slack: r.slack } }; },
   // The way back by road from a place after the last safe departure, as the countdown gives it (the day-leave check, E191).
   taxiBack: (i, here) => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p); return st.point ? taxiBack(d, here, st.point) : null; },
   // The day's own facts the countdown works from (the day-leave check, E189): its places in order (the stops and meals

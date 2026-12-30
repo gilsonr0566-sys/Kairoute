@@ -492,9 +492,11 @@ jobs:
     # Dec 29 (E189): on the day itself the countdown worked out the way back with the app's older estimate, not the plans'
     # own rides and extra time, so at the plan's own last place it said to leave later than the plan (78 of 87 places on
     # the test trips); no check compared the countdown's time on the day with the plan's.
-    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, and none by road from across the water (12 planted bugs caught)"
+    # Dec 30 (the E191 review): after the last safe boat from an island, with no road known, the card gave no next step
+    # beyond the port agent's phone, and only on a port day with it saved.
+    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (17 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 18  # Dec 30 (E191): the whole check took 12.4 min in a 4-core container (745 s in one run: 43 trips and 89 days, two stand-in timetables and its 12 planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 17.5
+    timeout-minutes: 21  # Dec 30 (E191 and its review): the whole check took up to 14.47 min in a 4-core container (868 s in one run, 807 s in another: 43 trips and 86 days, four stand-in days and its 17 planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
