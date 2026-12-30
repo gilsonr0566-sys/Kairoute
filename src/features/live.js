@@ -658,7 +658,7 @@ function laterSays(R, d, st, dest, fromTxt) {
 // Whom to call when the way back may not make it in time (Dec 30, the E191 review): on every day with a time to be back,
 // not only on a port day with the port agent's phone saved. Never a phone number the traveler didn't give.
 function strandedCall(d) {
-  if (d.type === "port") return d.portAgent ? `If you can't make all aboard, call the port agent now: ${d.portAgent}.` : "If you can't make all aboard, call the port agent now: the number is in your cruise documents for each port.";
+  if (d.type === "port") return d.portAgent ? `If you can't make all aboard, call the port agent now: ${d.portAgent}.` : "If you can't make all aboard, call the port agent now: the number is usually in your cruise documents for each port.";
   if (d.type === "embark" || d.mode === "ship") return "If you can't make all aboard, call your cruise line now.";
   return { flight: "If you can't make your flight, call your airline now.", train: "If you can't make your train, contact the train company now.", ferry: "If you can't make your ferry, contact the ferry company now." }[d.mode] || "If you can't make it in time, contact the company you're travelling with now.";
 }
@@ -678,7 +678,7 @@ function alarmCard(d, plan) {
     ${fixed ? `<p class="cdbasisline" id="cdBasisLine" hidden></p><div class="cdsub" id="cdSub"></div><div class="cdsrc" id="cdSrc"></div>
     <div class="banner" id="cdMsg" hidden></div>
     ${d.type === "port" ? `<p class="cdagent" id="cdAgent" ${d.portAgent ? "" : "hidden"}>${d.portAgent ? `Can't make all aboard? Call the port agent: <a href="tel:${esc(String(d.portAgent).replace(/[^\d+]/g, ""))}">${esc(d.portAgent)}</a>` : ""}</p>
-    <details class="cdwhere cdagentfold"><summary>${d.portAgent ? "Port agent's phone" : "Add the port agent's phone"}</summary><div class="field"><label for="cdAgentIn">Port agent's phone (it's in your cruise documents for each port)</label><input id="cdAgentIn" type="tel" inputmode="tel" value="${esc(d.portAgent || "")}" placeholder="+39 081 ..."></div></details>` : ""}
+    <details class="cdwhere cdagentfold"><summary>${d.portAgent ? "Port agent's phone" : "Add the port agent's phone"}</summary><div class="field"><label for="cdAgentIn">Port agent's phone (it's usually in your cruise documents for each port)</label><input id="cdAgentIn" type="tel" inputmode="tel" value="${esc(d.portAgent || "")}" placeholder="+39 081 ..."></div></details>` : ""}
       ${gpsOn ? "" : `<details class="cdwhere" ${cdWhere && cdWhere !== "auto" ? "open" : ""}><summary>${today ? "GPS off? Pick your spot" : "Count from another spot"}</summary><div class="field"><label for="cdWhere">Where are you?</label>
       <select id="cdWhere"><option value="auto">Wherever the plan says</option>${items.map((i, k) => `<option value="${k}" ${String(cdWhere) === String(k) ? "selected" : ""}>${esc(i.place.name)}</option>`).join("")}</select></div></details>`}` : ""}
     <div class="actions">

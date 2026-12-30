@@ -41,11 +41,12 @@
   // saved trip's pier stood in a cove of an island off the old town, and the plan rode a taxi there). A terminal the map
   // keeps as an island of its own, with a berth or terminal mapped on it, stays a pier. mid: the middle of the place's
   // sights, or a function giving it (worked out only for a pier on such an island). The island's name, or null.
+  // A pier, and a ship pier on the island, stands on it also just off its outline, within 100 m (E.islandNear, E195).
   E.pierAcross = (P, pier, mid) => {
-    const I = P && P.islands, sh = I && Array.isArray(I.shapes) ? E.islandAt(I.shapes, pier) : null;
+    const I = P && P.islands, sh = I && Array.isArray(I.shapes) ? E.islandNear(I.shapes, pier, 0.1) : null;
     if (!sh || sh.walk !== false || sh.id === I.centreShape) return null;
     const m = typeof mid === "function" ? mid() : mid; if (!m || !E.fin(m.lat) || !E.fin(m.lng) || E.isleKm(sh, m) <= 0.3) return null;
-    const ship = x => x && E.fin(x.lat) && E.fin(x.lng) && E.cruiseOk(x) && (x.cruise === true || E.cruiseRank(x) > 0) && E.islandAt([sh], x) === sh;
+    const ship = x => x && E.fin(x.lat) && E.fin(x.lng) && E.cruiseOk(x) && (x.cruise === true || E.cruiseRank(x) > 0) && E.islandNear(I.shapes, x, 0.1) === sh;
     return (P.ports || []).concat(P.piers || []).some(ship) ? null : E.say(sh.name, "an island"); };
   E.applyPlaces = (bucket, places) => {
     const b = copy(bucket), notes = b.placeNotes = [];

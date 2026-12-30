@@ -45,6 +45,14 @@ var KEngine = typeof KEngine !== "undefined" ? KEngine : {};
       if (E.inRing(f, lat, lng)) { ba = b.a; best = s; } }
     return best; };
   // How far a point is from an island's outline, in km: 0 inside it, else the nearest edge of any of its rings.
+  // The island a point stands on, or just off: on no outline, within km of an island's (the nearest). A pier stands at
+  // the water's edge, and an outline is drawn rough (Dec 30, E195: 79 of the 100 piers the place files map by an island
+  // no path reaches stood just off its outline, the landing of an island off an old town 1 m off it).
+  E.islandNear = (shapes, pt, km) => { const at = E.islandAt(shapes, pt); if (at || !Array.isArray(shapes) || !pt || !E.fin(pt.lat) || !E.fin(pt.lng) || !(km > 0)) return at;
+    const lat = +pt.lat, lng = +pt.lng, dy = km / 110.57, dx = km / (111.32 * Math.cos(lat * Math.PI / 180)); let best = null, bk = km;
+    for (const s of shapes) { if (!s || !((s.rings || []).some(f => { if (!Array.isArray(f) || f.length < 8) return false; const b = boxOf(f); return lat >= b.s - dy && lat <= b.n + dy && lng >= b.w - dx && lng <= b.e + dx; }))) continue;
+      const k = E.isleKm(s, pt); if (k <= bk) { bk = k; best = s; } }
+    return best; };
   E.isleKm = (s, pt) => {
     if (!s || !pt || !E.fin(pt.lat) || !E.fin(pt.lng)) return Infinity;
     const lat = +pt.lat, lng = +pt.lng, kx = 111.32 * Math.cos(lat * Math.PI / 180), ky = 110.57; let best = Infinity;

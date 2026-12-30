@@ -494,16 +494,16 @@ jobs:
     # the test trips); no check compared the countdown's time on the day with the plan's.
     # Dec 30 (the E191 review): after the last safe boat from an island, with no road known, the card gave no next step
     # beyond the port agent's phone, and only on a port day with it saved.
-    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (17 planted bugs caught)"
+    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (18 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 21  # Dec 30 (E191 and its review): the whole check took up to 14.47 min in a 4-core container (868 s in one run, 807 s in another: 43 trips and 86 days, four stand-in days and its 17 planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
+    timeout-minutes: 21  # Dec 30 (E191 and its review, E196): the whole check took up to 14.47 min in a 4-core container (868 s in one run with 17 planted bugs, 807 s in another, and 807 s with 18: 43 trips and 86 days, four stand-in days and its planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and two Naples ship days with a train back on a stand-in timetable (the phone on an island after the last one), phone size, with its 12 planted bugs (R-03, R-06, E189, E191)
+      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and four Naples days with a train back on a stand-in timetable (a ship day, a morning call, a boarding day and a day leaving by ferry; the phone on an island after the last one), phone size, with its 18 planted bugs (R-03, R-06, R-18, E189, E191, E196)
         run: node tools/ui/day-leave-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
@@ -524,16 +524,16 @@ jobs:
     # taxi across the water; no check asked whether a day's own pier is across the water from the place's sights.
     # Dec 30 (E193): the Ponta Delgada test trip's ship day was planned from an air cargo terminal kept in the trip's own list
     # of piers, and the Ketchikan one from a seaplane base; no check read a trip's listed piers by their names.
-    name: "5g A ship's pier across the water from its place, or no pier for a ship by its name: never planned from; the day asks which pier, says why, and offers the other piers (14 planted bugs caught)"
+    name: "5g A ship's pier across the water from its place, also one the traveler named, or no pier for a ship by its name: never planned from; the day asks which pier, says why, and offers the other piers (21 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 6  # Dec 30 (E190, E193): the whole check took 3.2 min in a 4-core container (192 s alone: 42 trips and 68 ship days, then its 14 planted bugs) and the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower needs 5.0
+    timeout-minutes: 7  # Dec 30 (E190, E193, E195): the whole check took 4.4 min in a 4-core container (262 s alone: 42 trips and 68 ship days, 8 of them with a pier named across the water, then its 21 planted bugs) and the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower needs 6.6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, and a Venice day from its terminal on an island of its own, phone size, with its 14 planted bugs (R-06, E190; R-07, E193)
+      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, a Venice day from its terminal on an island of its own, and a pier named across the water on every ship day whose place file maps one, with the map search for it, phone size, with its 21 planted bugs (R-06, E190, E195; R-07, E193)
         run: node tools/ui/pier-across-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
