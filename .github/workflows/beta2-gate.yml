@@ -496,7 +496,7 @@ jobs:
     # beyond the port agent's phone, and only on a port day with it saved.
     name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (18 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 21  # Dec 30 (E191 and its review, E196): the whole check took up to 14.47 min in a 4-core container (868 s in one run with 17 planted bugs, 807 s in another, and 807 s with 18: 43 trips and 86 days, four stand-in days and its planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
+    timeout-minutes: 21  # Dec 30 (E191 and its review, E196; and the review of E194, its days that now ask read again on vouched copies: 786 s with 88 days and 18 planted bugs beside other checks): the whole check took up to 14.47 min in a 4-core container (868 s in one run with 17 planted bugs, 807 s in another, and 807 s with 18: 43 trips and 86 days, four stand-in days and its planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -527,16 +527,16 @@ jobs:
     # Dec 30 (E194): nine saved test trips' ship days were planned from a pier nothing says ships tie up at (a cargo terminal
     # by its Croatian name, a whole port's name, an office, a road, a shop), from an older pier search that saved no map
     # kind, and a ferry's arriving or leaving day had no form to name its terminal.
-    name: "5g A ship's pier across the water from its place, also one the traveler named, no pier for a ship by its name, or one nothing says ships tie up at: never planned from; the day asks which pier (a ferry's day which terminal), says why, and offers the other piers (39 planted bugs caught)"
+    name: "5g A ship's pier across the water from its place, also one the traveler named, no pier for a ship by its name, or one nothing says ships tie up at: never planned from; the day asks which pier (a ferry's day which terminal), says why, and offers the other piers; a day planned from a later listed pier says so (43 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 11  # Dec 30 (E194): the whole check took 6.5 min alone in a 4-core container (392 s: 42 trips and 74 ship days, 8 with a pier nothing says ships tie up at, then its 39 planted bugs) and 7.6 min (453 s) beside two other checks; the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower than the slowest needs 10.9 min
+    timeout-minutes: 11  # Dec 30 (E194): the whole check took 6.5 min alone in a 4-core container (392 s: 42 trips and 74 ship days, 8 with a pier nothing says ships tie up at, then its 39 planted bugs) and 7.6 min (453 s) beside two other checks; with the switch to a later listed pier read on 15 days and 43 planted bugs (E199), 7.1 min (427 s) beside one other check; the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower than the slowest needs 10.9 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, a Venice day from its terminal on an island of its own, and a pier named across the water on every ship day whose place file maps one, with the map search for it, and what says ships tie up at every ship and ferry day's pier, with a place listed after one nothing says so, phone size, with its 39 planted bugs (R-06, E190, E195; R-07, E193, E194)
+      - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, a Venice day from its terminal on an island of its own, and a pier named across the water on every ship day whose place file maps one, with the map search for it, and what says ships tie up at every ship and ferry day's pier, with a place listed after one nothing says so, and a day planned from a later listed pier said on the Day plan and in Edit this day, phone size, with its 43 planted bugs (R-06, E190, E195; R-07, E193, E194, E199)
         run: node tools/ui/pier-across-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()

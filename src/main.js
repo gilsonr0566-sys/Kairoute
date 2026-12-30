@@ -1481,6 +1481,13 @@ const notPierMsg = (P, d) => `${P.name}, the ${pierWords(d).pier} this trip has 
 // Said plainly, before asking where the ship docks.
 // A pier the traveler named is said as theirs (E195).
 const isleSaid = s => s === "an island" ? "an island" : s + ", an island";
+// The pier or airport a day is planned from when the first one the trip lists isn't used (nothing picked yet), and why
+// each one listed before it isn't (E194 review).
+const switchMsg = (P, d) => { const air = !!P.skipped && P.skipped.some(x => x.notGate), w = air ? { pier: "airport", docs: "your booking", one: true } : Object.assign({ one: ferryDay(d) }, pierWords(d)), S = P.skipped || [];
+  const why = x => x.unknown ? "couldn't be placed on the map" : x.notGate ? "isn't an airport with passenger flights that I know of" : x.acrossIsle ? `is on ${isleSaid(x.acrossIsle)} across the water from ${bareName(d.destination)}` : x.notPier ? `is by its name ${x.notPier}, where no ship ties up`
+    : `doesn't name a pier, quay, berth or ${ferryDay(d) ? "ferry" : "cruise"} or passenger terminal, and nothing else I have says ships tie up there`;
+  const said = S.length === 1 ? `${S[0].name}, listed first for this trip, ${why(S[0])}, so it isn't used.` : `The ${w.pier}s listed before it for this trip aren't used: ${S.map(x => `${x.name} ${why(x)}`).join("; ")}.`;
+  return `Planned from ${P.name}. ${said} If ${w.docs} ${w.one ? "names" : "name"} another ${w.pier}, choose it in Edit this day.`; };
 const acrossPierMsg = (P, d) => `${P.name}, ${P.own ? `the ${pierWords(d).pier} you named` : `the ${pierWords(d).pier} this trip has for your ${pierWords(d).v}`}, is on ${isleSaid(P.acrossIsle)} across the water from ${bareName(d.destination)}, with no path to it on the map and no ship pier mapped there. So this day isn't planned from it: ${pierStakes(d)}. ${pierNext(d, P.own)} and the day is planned from there.`;
 function lodgingFor(d, city) {
   const k = cityKeyFor(d) || keyOf(d.destination);
@@ -1521,7 +1528,7 @@ function dayPoint(d, city) {
   const flag = p => notAir(p) ? Object.assign({}, p, { unknown: true, notGate: true }) : p;
   let dayGate = null;
   if ((listKey === "airport" || listKey === "station") && d.gate && d.gate.kind === listKey && KEngine.fin(d.gate.lat) && KEngine.fin(d.gate.lng)) return flag(dayGate = { name: d.gate.name, lat: +d.gate.lat, lng: +d.gate.lng, note: "The " + listKey + " you named, found on the map.", own: true });
-  const list = pointList(city, listKey); let p = list[d.pointIdx] || list[0] || null;
+  const list = pointList(city, listKey); let p = list[d.pointIdx] || list[0] || null; const p0 = p;
   // Nothing picked yet: the first listed airport that is a real one, never a terminal or a closed field listed before it.
   if (notAir(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !notAir(x)) || p;
   // A ship's pier across the water from the place (on an island no path on the map reaches, with no ship pier mapped
@@ -1551,6 +1558,14 @@ function dayPoint(d, city) {
   // on the map): the day is never planned from another one in its place (R-41). It asks, with their name filled in.
   if (d.gateWant && !d.pointPicked && !(d.pointIdx > 0) && (listKey === "airport" || listKey === "station")) return { name: String(d.gateWant), lat: p ? p.lat : null, lng: p ? p.lng : null, unknown: true, gateWant: true };
   const ask = pointAsk(d, list, listKey);
+  // Planned from another listed pier or airport than the first, with nothing picked: the day says which one and why each
+  // one listed before it isn't used, never silently (Dec 30, the E194 review: a switch said nowhere, for a pier across the
+  // water, E190, one that is no pier by its name, E193, one nothing says ships tie up at, E194, and an airport with no
+  // passenger flights listed first).
+  if ((listKey === "cruise" || listKey === "airport") && p && p0 && p !== p0 && !d.pointPicked && !(d.pointIdx > 0)) {
+    const why = x => x.unknown ? { unknown: true } : notAir(x) ? { notGate: true } : isle(x) ? { acrossIsle: isle(x) } : notPier(x) ? { notPier: KEngine.notShipKind(x) || "no pier" } : noBerth(x) ? { noBerth: true } : null;
+    const skipped = list.slice(0, Math.max(0, list.indexOf(p))).map(x => why(x) && Object.assign({ name: x.name }, why(x))).filter(Boolean);
+    if (skipped.length) return Object.assign({}, p, ask ? { ask } : {}, { skipped, usedIdx: list.indexOf(p) }); }
   return p && ask ? Object.assign({}, p, { ask }) : flag(p);
 }
 // A day that asks which station, airport or cruise terminal: the choices as one tap each, on the page that asks
@@ -1651,6 +1666,8 @@ function dayWindow(d, city) {
   if (P && P.notPier && !throughTo(d) && d.type !== "land") return { error: notPierMsg(P, d), unsure: true };
   if (P && P.noBerth && !throughTo(d) && d.type !== "land") return { error: noBerthMsg(P, d), unsure: true };
   if (unsurePoint(P) && !throughTo(d) && d.type !== "land") return { error: `We couldn't find exactly where ${P.name} is, so this day isn't planned on a guess (every ride time and the time to head back depend on it). It's being looked up again; you can also pick another ${d.type === "port" || d.type === "embark" || d.mode === "ship" ? "cruise terminal" : "arrival point"} in the day's settings.`, unsure: true };
+  // The day is planned from another listed pier or airport than the first: said where it comes in (E194 review).
+  if (P && P.skipped && d.type !== "land") (d.type === "embark" || d.type === "departure" ? w.notesEnd : w.notes).push(switchMsg(P, d));
   if (throughTo(d)) return { error: "This day's plan is on the next page, with your " + (throughTo(d).type === "embark" ? "boarding" : "departure") + ".", through: true };
   if (d.type === "land") {
     if (!L) return { error: "Choose where you're staying in " + d.destination + "." };
@@ -6516,6 +6533,9 @@ function renderTrip(d) {
   const needsLodging = ["land", "arrival", "departure", "embark"].includes(t);
   const listKey = t === "port" || t === "embark" ? "cruise" : MODES[d.mode].list;
   const points = pointList(city, listKey);
+  // Nothing picked and the day planned from a later listed pier or airport than the first (E194 review): that one is shown
+  // as the day's, with why the ones before it aren't used, never the first one while the plan uses another.
+  const usedP = city && (listKey === "cruise" || listKey === "airport") ? dayPoint(d, city) : null, autoIdx = usedP && usedP.skipped && usedP.usedIdx >= 0 ? usedP.usedIdx : null;
   const pointWord = t === "port" || t === "embark" ? "Cruise terminal" : t === "arrival" ? "Arriving at" : "Leaving from";
   return `
   ${!trip.bannerSeen && (trip.sample || tripNote) && (tripNote = true) ? `<div class="banner"><span>${trip.example ? "This is an example trip, to show how Kairoute works: Athens, the 11-night Sun Princess cruise from Piraeus on July 4, 2027, then Barcelona and Madrid. Its flight, hotel and train times are examples. Tap a day to change it, or plan your own trip from Home." : `This is your Sun Princess trip: Athens, the 11-night cruise from Piraeus on July 4, 2027, then Barcelona and Madrid. Ports and times come from your booking; all-aboard is set 30 minutes before sailing. Flight, hotel and train times are my guesses, so tap a day to change them.`}</span><button class="btn ghost small" data-act="gotit" style="white-space:nowrap">Got it</button></div>` : ""}
@@ -6558,7 +6578,7 @@ function renderTrip(d) {
           ${d.modeLost != null ? `<p class="lede warn">${esc(lostWhy(d).replace(/ Choose the way of travel in Edit this day\.$/, ""))} Choose the way of travel:</p>` : ""}
           <div class="seg" role="group" aria-label="Travel mode">${Object.keys(MODES).filter(k => t === "arrival" || k !== "ship").map(k => `<button type="button" data-mode="${k}" aria-pressed="${d.mode === k && d.modeLost == null}">${MODES[k].label}</button>`).join("")}</div></div>` : ""}
         ${t !== "land" ? `<div class="field"><label for="f-point">${pointWord}</label>
-          ${city ? (points.length ? `<select id="f-point"${pointAsk(d, points, listKey) ? ` data-ask="1"><option value="-1" selected>Which ${esc(MODES[d.mode] && t !== "port" && t !== "embark" ? MODES[d.mode].word : "place")}? Choose yours</option>${opts(points, -1)}` : `>${opts(points, d.pointIdx)}`}</select>${d.pier && listKey === "cruise" ? `<span class="hint">Your pier: ${esc(d.pier.name)}, found on the map from the name you gave. Choose one from the list to change it.</span>` : points[d.pointIdx] && points[d.pointIdx].note ? `<span class="hint">${esc(points[d.pointIdx].note)}</span>` : ""}` : (d.gate && d.gate.kind === listKey ? `<span class="hint">Your ${esc(listKey)}: ${esc(d.gate.name)}, found on the map from the name you gave.</span>` : `<span class="hint">No ${esc(listKey)} listed for this city yet. Open the day plan and type its name from your booking.</span>`)) : `<span class="hint">Appears once the guide for ${esc(d.destination || "this city")} is built.</span>`}
+          ${city ? (points.length ? `<select id="f-point"${pointAsk(d, points, listKey) ? ` data-ask="1"><option value="-1" selected>Which ${esc(MODES[d.mode] && t !== "port" && t !== "embark" ? MODES[d.mode].word : "place")}? Choose yours</option>${opts(points, -1)}` : autoIdx != null ? ` data-auto="${autoIdx}">${opts(points, autoIdx)}` : `>${opts(points, d.pointIdx)}`}</select>${d.pier && listKey === "cruise" ? `<span class="hint">Your pier: ${esc(d.pier.name)}, found on the map from the name you gave. Choose one from the list to change it.</span>` : autoIdx != null ? `<span class="hint">${esc(switchMsg(usedP, d).replace(/ If [^.]*, choose it in Edit this day\.$/, ""))}</span>` : points[d.pointIdx] && points[d.pointIdx].note ? `<span class="hint">${esc(points[d.pointIdx].note)}</span>` : ""}` : (d.gate && d.gate.kind === listKey ? `<span class="hint">Your ${esc(listKey)}: ${esc(d.gate.name)}, found on the map from the name you gave.</span>` : `<span class="hint">No ${esc(listKey)} listed for this city yet. Open the day plan and type its name from your booking.</span>`)) : `<span class="hint">Appears once the guide for ${esc(d.destination || "this city")} is built.</span>`}
         </div>` : ""}
         ${t === "land" || t === "arrival" ? `<div class="field"><label for="f-hours">Hours to sightsee</label><input type="number" id="f-hours" min="1" max="14" step="0.5" value="${esc(String(d.hours))}"><div class="seg pace" role="group" aria-label="How long to sightsee">${DAY_LEN.map(([h, l]) => `<button type="button" data-hrs="${h}" aria-pressed="${+d.hours === h}">${l}</button>`).join("")}</div><span class="hint">Also on the Day plan: tap the day's hours to set a start and end time.</span></div>` : ""}
         <div class="row2">
@@ -8199,7 +8219,10 @@ function readForm() {
   if (d.estimated && ([d.time, d.portArrive, d.allAboard].join("|") !== was || (g("f-confirm") && g("f-confirm").checked))) delete d.estimated;
   if (g("f-start")) d.startTime = v("f-start") || "09:00";
   if (g("f-hours")) d.hours = Math.max(1, Math.min(14, parseFloat(v("f-hours")) || 8));
-  if (g("f-point")) { const nv = +v("f-point"); if (nv >= 0) { if (g("f-point").dataset.ask === "1") d.pointPicked = true; d.pointIdx = nv; } }
+  // The pier the day is planned from when nothing was picked (data-auto) stays unpicked when left as it is; another one
+  // chosen there is the traveler's pick, also the first listed one (E194 review).
+  if (g("f-point")) { const el = g("f-point"), nv = +v("f-point"), auto = el.dataset.auto != null && el.dataset.auto !== "" ? +el.dataset.auto : null;
+    if (nv >= 0 && nv !== auto) { if (el.dataset.ask === "1" || auto != null) d.pointPicked = true; d.pointIdx = nv; } }
   if (g("f-tender")) d.tender = g("f-tender").checked;
   if (g("f-return")) d.returnToStart = g("f-return").checked;
   if (g("f-along")) d.alongWay = g("f-along").checked;
