@@ -217,24 +217,38 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     return m;
   }
   window.__kairouteEngine2 = () => JSON.parse(JSON.stringify(tripPlans().plans));
-  // R-40 (Get there): the ways from any point to any point on day i, from the plans' own ride layer: the same walks
-  // (street routes, climbs), lines, timetables, piers and island outlines the plans use, with no ride choice of the
-  // traveler's (a choice belongs to a planned ride). A place on an island the map's paths don't reach is across the water,
-  // as in the plans (R-06); a guide sight is read as the plans read it (its travel note, its island).
-  window.__kairouteRideNow = (i, a, b) => {
-    const d = trip.days[i]; if (!d || !a || !b || !E.hasPos(a) || !E.hasPos(b)) return null;
+  // The ways from any point to any point on a day, from the plans' own ride layer: the same walks (street routes, climbs),
+  // lines, timetables, piers and island outlines the plans use, with no ride choice of the traveler's (a choice belongs to
+  // a planned ride). A place on an island the map's paths don't reach is across the water, as in the plans (R-06); a guide
+  // sight is read as the plans read it (its travel note, its island). Read by Get there (R-40, the hook below) and by the
+  // countdown on the day, from wherever the traveler is (live.js legTo, E189).
+  planRide = (d, a, b) => {
+    if (!d || !a || !b || !E.hasPos(a) || !E.hasPos(b)) return null;
     const bucket = tripPlans().bucket || {}, city = cityFor(d), key = city ? keyOf(city.city) : "", bc = (bucket.cities || {})[key] || {};
-    const P = (placesWithIsles(bucket) || {})[key], I = P && P.islands;
-    const asPlanned = p => { const x = p.id != null ? (bc.sites || []).concat(bc.farther || []).find(s => String(s.id) === String(p.id)) : null;
-      const q = Object.assign({}, x || {}, { lat: +p.lat, lng: +p.lng, name: p.name }, p.backToShip ? { backToShip: true } : {}, p.deadline ? { deadline: true } : {});
-      if (!q.acrossWater && I && Array.isArray(I.shapes)) { const sh = E.islandAt(I.shapes, q); if (sh && sh.id !== I.centreShape && sh.walk === false) q.acrossWater = sh.name || true; }
+    const P = (placesWithIsles(bucket) || {})[key], I = P && P.islands, homes = E.homeIsles(P, bucket, key);
+    // A guide sight as the plans read it (the plans already marked the water it is across); the day's own places (the
+    // ship's pier, the station, the hotel) as the plans read them too, never across the water from the day; any other
+    // point (the phone's, a place not in the guide) by the plans' own island rule, so never across the water on an island
+    // every day of the place starts from (Dec 29, E189: on two test trips whose ship's pier stands on a mapped island, every
+    // way back to the pier from the day's own sights was a boat, where the plan walks or takes a taxi).
+    const di = trip.days.indexOf(d), bd = (bucket.days || []).find(x => x && x.i === di) || {}, ownPts = [bd.point, bd.lodging].filter(o => o && E.hasPos(o));
+    // Where a ride starts that is no guide sight and no step of the day's end (a place to eat, the phone's position): what
+    // the plan knows of that place for a ride from it, as a re-plan from there reads it (E.liveFacts: at a stop or meal of
+    // the plan all of it, anywhere else the side of the water of the plan's nearest place; Dec 29, E189: from a lunch on an
+    // island, a taxi by road where the plan's way back is the ferry).
+    let ep = (tripPlans().plans || [])[di]; if (ep && !ep.error && typeof liveOn === "function" && liveOn(d)) ep = livePlan(d, di, ep);
+    const planItems = ep && Array.isArray(ep.items) ? ep.items : [], endStep = p => !!(p.fixed || p.backToShip || p.deadline || p.viaLift) || ownPts.some(o => E.hav(o, p) < 0.05);
+    const asPlanned = (p, start) => { const x = p.id != null ? (bc.sites || []).concat(bc.farther || []).find(s => String(s.id) === String(p.id)) : null;
+      const q = Object.assign({}, x || {}, !x && start && !endStep(p) ? E.liveFacts(p, planItems) : {}, { lat: +p.lat, lng: +p.lng, name: p.name }, p.backToShip ? { backToShip: true } : {}, p.deadline ? { deadline: true } : {}, p.viaLift ? { viaLift: p.viaLift } : {});
+      if (!x && !q.acrossWater && I && Array.isArray(I.shapes) && !ownPts.some(o => E.hav(o, q) < 0.05)) { const sh = E.islandAt(I.shapes, q); if (sh && sh.id !== I.centreShape && !homes.has(sh.id) && sh.walk === false) q.acrossWater = sh.name || true; }
       return q; };
     const answers = (x, y) => { const was = planDate; planDate = d.date || null; try { const r = withPack(transitFor(x, y), x, y); return r && r.map(o => Object.assign({}, o, { id: rideId(o), kind: rideKind(o) })); } finally { planDate = was; } };
     const routes = (x, y) => typeof routeTimeOf === "function" ? routeTimeOf(x, y) : null; if (typeof routeKnown === "function") routes.known = routeKnown;
     const tr = E.makeTravel(bucket.prefs || {}, null, bucket.legs, bucket.transit, answers, E.piersOf(bucket), routes);
     // R-54: from wherever the traveler stands on a day with a time to be back, never on a timetable that only came with the app.
-    const leg = tr.estimate(asPlanned(a), asPlanned(b)); return leg.noPack && KEngine.hardEnd(d.type) ? leg.noPack : leg;
+    const leg = tr.estimate(asPlanned(a, true), asPlanned(b)); return leg.noPack && KEngine.hardEnd(d.type) ? leg.noPack : leg;
   };
+  window.__kairouteRideNow = (i, a, b) => planRide(trip.days[i], a, b);
   window.__kairoutePackedBuy = packedBuy; window.__kairoutePackedWords = r => packedWords(r);
   // For the phone test: every pier a boat may leave from, and whether a place is reached only by boat.
   window.__kairoutePiers = () => E.piersOf(tripPlans().bucket || {});
@@ -287,7 +301,7 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
         // R-50: a walk timed only from the distance while no street route can come (no signal, the helper out of reach) says so.
         if (x.mode === "walk" && x.source === "estimate" && x.min >= 5 && typeof routesUnreachable === "function" && routesUnreachable()) leg.walkEst = true;
         if (x.pierName) leg.pier = x.pierName; if (x.from) leg.from = x.from; if (x.to) leg.to = x.to; if (x.options) leg.options = x.options;
-        if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.guideNote) leg.guideNote = x.guideNote; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
+        if (x.ans) leg.transit = x.ans.pack && KEngine.fin(x.fitLeave) ? Object.assign({}, x.ans, { lastLeave: x.fitLeave }) : x.ans; if (x.steps) leg.steps = x.steps; if (x.note) leg.note = x.note; if (x.guideNote) leg.guideNote = x.guideNote; if (x.lost) leg.lost = x.lost; if (x.slack) leg.slack = x.slack; if (x.wayBack) leg.wayBack = x.wayBack; if (x.swapWhy) leg.swapWhy = x.swapWhy; if (x.ownBoat) leg.ownBoat = x.ownBoat;
         // R-49 (E108): a ride is named after a line of the timetable only when the timetable lists that line at the ride's
         // own time. An answer names the quickest way of its kind found in the day (a train known by its own number runs
         // once) and carries every departure of the kind beside it: a ride timed on another of those is named by its kind,

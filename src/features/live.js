@@ -437,18 +437,42 @@ function liveShow() {
 const FIXED = { port: "Back to the ship", embark: "Getting to the ship", departure: null };
 const fixedTitle = d => d.type === "departure" ? `Getting to your ${MODES[d.mode].label.toLowerCase()}` : FIXED[d.type] || "";
 const realLegs = {}, legAsked = {};
-// Walking or taxi time from here to the departure point: a real street route when the router answers (walk under
-// 2.5 km, otherwise drive plus 10 minutes to find a taxi), else the app's usual estimate.
-function legTo(from, to) {
-  const est = travel(from, to), foot = hav(from, to) < 2.5, k = [from.lat, from.lng, to.lat, to.lng].map(x => (+x).toFixed(3)).join(",") + (foot ? "f" : "c");
-  const r = realLegs[k];
-  // The more cautious of the street route and the day plan's own time (which uses the train or ferry time the guide
-  // gives, plus time for delays on the way back to the ship), so the countdown never promises more time than the plan.
-  if (r) { const m = foot ? r.min : r.min + 10; return m >= est.min ? (foot ? { min: m, how: "Walk", src: "street route" } : { min: m, how: "Taxi", src: "street route + 10 min to find a taxi" }) : { min: est.min, how: est.how, transit: est.transit, src: "the day plan's time (more cautious than the street route)" }; }
+// The plans' own ride layer from any place to any place on a day (zz-engine2.js sets it: the same walks, lines,
+// timetables, piers and island outlines the plans use). Null in a build without the new planner, whose plans are timed
+// with travel() itself.
+let planRide = null;
+// The time from here to a place on the way back: the plans' own ride from here, with the extra time the plan gives a way
+// back to a ship, train or plane (KEngine.wayBackNeed) when it goes to the day's end (bare: none, the ride's own only);
+// a real street route when the router answers, when it is slower (walk under 2.5 km, otherwise drive plus 10 minutes to
+// find a taxi, with the same extra time), so the countdown never promises more time than the plan. Dec 29 (E189): it was
+// the app's older estimate (travel()), which the plans no longer use since the new planner plans every day: other times
+// for the same ride, and no extra time on a ride back under 15 km, so on the day the countdown at the plan's own last
+// stop said to leave up to 39 minutes later than the plan (the example trip's Rome day: from the Colosseum by taxi in
+// 1 h 30 min, leave by 6:15 pm, where the plan's ride back is 1 h 54 min and its leave-by 5:51 pm).
+function legTo(from, to, d, bare) {
+  const back = !bare && !!(to && (to.backToShip || to.deadline)), more = r => back ? KEngine.wayBackNeed([r]) : 0;
+  const pr = planRide && d ? planRide(d, from, to) : null;
+  let est;
+  if (pr && KEngine.fin(pr.min)) { const n = more(pr), x = n + (+pr.slack || 0);
+    est = { min: pr.min + n, mode: pr.mode || (pr.kind === "walk" ? "walk" : "ride"), slack: x, how: pr.how || (pr.kind === "walk" ? "Walk" : "Taxi or car"), named: pr.kind !== "walk" && pr.kind !== "taxi", src: "the plan's own ride times" + (x ? ", with " + x + " min extra for delays" : "") }; }
+  else { const t = travel(from, to); est = { min: t.min, mode: t.mode === "walk" ? "walk" : "ride", slack: 0, how: t.how, transit: t.transit, src: "estimate" }; }
+  const foot = hav(from, to) < 2.5, k = [from.lat, from.lng, to.lat, to.lng].map(x => (+x).toFixed(3)).join(",") + (foot ? "f" : "c"), r = realLegs[k];
+  if (r) { const m0 = foot ? r.min : r.min + 10, n = more({ mode: foot ? "walk" : "ride", min: m0 }), m = m0 + n, plus = n ? ", with " + n + " min extra for delays" : "";
+    if (m >= est.min) return foot ? { min: m, mode: "walk", slack: n, how: "Walk", src: "street route" + plus } : { min: m, mode: "ride", slack: n, how: "Taxi", src: "street route + 10 min to find a taxi" + plus };
+    return Object.assign({}, est, { src: est.src + " (more cautious than the street route)" }); }
   if (freeAI && !legAsked[k]) { legAsked[k] = 1;
     fetch(freeAI.url + "/route", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ legs: [{ m: foot ? "foot" : "car", a: [+from.lng, +from.lat], b: [+to.lng, +to.lat] }] }) })
       .then(x => x.ok ? x.json() : null).then(j => { const rt = j && j.routes && j.routes[0]; if (rt && KEngine.fin(rt.min)) { realLegs[k] = rt; alarmTick(); } }).catch(() => {}); }
-  return { min: est.min, how: est.how, transit: est.transit, src: "estimate" };
+  return est;
+}
+// The way back from a place through the day's last steps (T: the bags to collect, or the cable car down, then the end):
+// each ride on the plans' own ride times with its own extra minutes, the minutes of each step on the way, and the extra
+// time the whole way back needs (KEngine.wayBackNeed, the plans' one rule), which the plans put on the last ride into the
+// end (Dec 29, E189). after: the minutes from reaching the first step to the end.
+function wayBackFrom(from, d, T) {
+  let p = from, fixed = 0; const legs = T.map((q, k) => { const L = legTo(p, q, d, true); if (q.fixed && k < T.length - 1) fixed += q.minutes || 0; p = q; return L; });
+  const need = KEngine.wayBackNeed(legs.map(L => ({ mode: L.mode || "ride", min: L.min, slack: L.slack || 0 })));
+  return { legs, need, after: legs.slice(1).reduce((a, L) => a + L.min, 0) + fixed + need };
 }
 let alarmFired = {};
 // Where the phone has stayed today (Dec 29, E184): for each planned stop, the first and the last fresh position at it
@@ -488,10 +512,10 @@ function stopAt(d, items, now, km) { let been = -1; items.forEach((i, k) => { if
 function alarmState(d, plan, opt) {
   // opt.before: the before-the-day reading (the one leave-by time), whatever the clock says (calendar reminders).
   const now = opt && opt.before ? null : liveNow(d), items = plan.items.filter(i => i.type === "stop" || ashoreMeal(i));
-  let from = null, src = "";
+  let from = null, src = "", at = null;
   if (geoFresh() && now != null && isToday(d)) { from = { name: "where you are", lat: geoPos.lat, lng: geoPos.lng }; src = "GPS"; }
   else if (!(opt && opt.before) && cdWhere != null && cdWhere !== "auto" && items[+cdWhere]) { from = items[+cdWhere].place; src = "chosen"; }
-  else if (now != null) { const at = items.filter(i => i.time <= now).pop(); from = at ? at.place : plan.w.head[0]; src = "plan"; }
+  else if (now != null) { at = items.filter(i => i.time <= now).pop() || null; from = at ? at.place : plan.w.head[0]; src = "plan"; }
   // Before the day: from the day's last stop (below). Optional stops don't move it (Richard, Nov 13: the same day showed
   // 15:57, then 18:16 a minute later, when optional stops came and went).
   else { from = plan.w.head[0]; src = "plan"; }
@@ -499,33 +523,50 @@ function alarmState(d, plan, opt) {
   // A stop on the way that the traveler can't skip (collecting bags at the hotel before the ship, train or flight):
   // the countdown is to that stop, early enough to finish there and still reach the end in time.
   const via = T.length > 1 && T[0].fixed ? T[0] : null;
-  let viaMin = 0; if (via) T.forEach((p, k) => { viaMin += (p.fixed ? p.minutes || 0 : 0) + (T[k + 1] ? legTo(p, T[k + 1]).min : 0); });
+  // (the rides on from it on the plans' own ride times, the last one into the end with the plan's extra time for the way back)
+  let viaMin = 0; if (via) T.forEach((p, k) => { viaMin += (p.fixed ? p.minutes || 0 : 0) + (T[k + 1] ? legTo(p, T[k + 1], d, k + 2 < T.length).min : 0); });
   const target = via || point;
-  let leg = target ? legTo(from, target) : null;
-  // Before the day: from the place the plan really leaves last (its last stop or meal), with the plan's own ride back
-  // (the same ride, time and spare minutes the plan uses). The leave-by time and the plan are then one and the same: no
-  // stop on the plan runs past it, by construction (Richard's Naples screen, Nov 18: "Leave by 15:20" while Pompeii ran
-  // to 16:01, because the time was taken from the farthest pick of the day, Sorrento, which the plan had already left).
-  // A street route measured later that is slower than the plan's ride makes it earlier, never later.
-  let worst = null;
-  if (target && src === "plan" && now == null) { const its = plan.items; let j = lastAshoreIdx(plan);
-    // No stop at all (straight from the airport to the ship): from the start (or the top of a cable car ridden up), on the
-    // plan's own ride with its extra time (Nov 21, Bahamas test trip: "leave by 1:43" from a 47-min estimate while the plan's ride was 1 h with the extra).
-    // From the bags left in storage (no stop after them): the place is named, never the step ("From Leave your bags in ...").
-    if (j >= 0 && its[j].place && KEngine.fin(its[j].place.lat)) { from = its[j].type === "fixed" && its[j].head && /bags/i.test(its[j].place.name || "") ? Object.assign({}, its[j].place, { name: "the luggage storage" }) : its[j].place; let m = 0, how = "", line = null, getsIn = null; // (line: the timetabled ride the words name, so its own name is said as written)
-      for (let k = j + 1; k < its.length; k++) { const it = its[k]; if (it.type === "travel") { m += it.leg.min || 0; if (!how && it.leg.how) { how = it.leg.how; line = it.leg.transit || null; } if (its[k + 1] && its[k + 1].type === "end") getsIn = rideGetsIn(it.leg); }
-        else if (it.type === "fixed" && !/bags/i.test((it.place && it.place.name) || "")) m += (it.place && it.place.minutes) || 0; else if (it.type === "fixed" || it.type === "end") break; }
-      const lt = legTo(from, target); leg = /street route/.test(lt.src || "") && lt.min > m ? lt : { min: m, how: how || lt.how, transit: line || lt.transit, src: "the day plan's own ride back", getsIn }; } }
+  // The place the plan really leaves last (its last stop or meal ashore; with none, the start, or the top of a cable car
+  // ridden up), and the plan's own ride back from it (the same ride, time and spare minutes the plan uses). The countdown
+  // counts from there before the day, and on the day while the plan's clock has the traveler there or after it, while the
+  // traveler has chosen it, or while the phone is within 150 m of it: the leave-by time and the plan are then one and the
+  // same, no stop on the plan runs past it, by construction (Richard's Naples screen, Nov 18: "Leave by 15:20" while
+  // Pompeii ran to 16:01, because the time was taken from the farthest pick of the day, Sorrento, which the plan had
+  // already left). A street route measured later that is slower than the plan's ride makes it earlier, never later.
+  // Dec 29 (E189): on the day the countdown took the app's older estimate from there instead, and said to leave the
+  // plan's last stop up to 39 minutes later than the plan.
+  // No stop at all (straight from the airport to the ship): from the start (or the top of a cable car ridden up), on the
+  // plan's own ride with its extra time (Nov 21, Bahamas test trip: "leave by 1:43" from a 47-min estimate while the plan's ride was 1 h with the extra).
+  // From the bags left in storage (no stop after them): the place is named, never the step ("From Leave your bags in ...").
+  const its = plan.items, j = target ? lastAshoreIdx(plan) : -1, lastAt = j >= 0 && its[j].place && KEngine.fin(its[j].place.lat) ? its[j] : null;
+  // (On the day with no stop or meal reached yet, the plan has the traveler at its start: that is its last place when the
+  // day has no stop or meal at all.)
+  const atLast = !!lastAt && (src === "plan" ? now == null || (at ? at === lastAt : !(lastAt.type === "stop" || ashoreMeal(lastAt))) : src === "chosen" ? items[+cdWhere] === lastAt : src === "GPS" && hav(from, lastAt.place) <= 0.15);
+  let leg = null, own = false, worst = null, wb = null;
+  if (atLast) {
+    if (src === "plan") from = lastAt.type === "fixed" && lastAt.head && /bags/i.test(lastAt.place.name || "") ? Object.assign({}, lastAt.place, { name: "the luggage storage" }) : lastAt.place;
+    let m = 0, how = "", line = null, getsIn = null; // (line: the timetabled ride the words name, so its own name is said as written)
+    for (let k = j + 1; k < its.length; k++) { const it = its[k]; if (it.type === "travel") { m += it.leg.min || 0; if (!how && it.leg.how) { how = it.leg.how; line = it.leg.transit || null; } if (its[k + 1] && its[k + 1].type === "end") getsIn = rideGetsIn(it.leg); }
+      else if (it.type === "fixed" && !/bags/i.test((it.place && it.place.name) || "")) m += (it.place && it.place.minutes) || 0; else if (it.type === "fixed" || it.type === "end") break; }
+    const lt = legTo(from, target, d);
+    own = !(lt.min > m && /street route/.test(lt.src || ""));
+    leg = own ? { min: m, how: how || lt.how, transit: line || lt.transit, named: !how && !!lt.named, src: "the day plan's own ride back", getsIn } : lt;
+  } else if (via) { wb = wayBackFrom(from, d, T); leg = wb.legs[0]; }
+  else if (target) leg = legTo(from, target, d);
   // One return time, the same before and on the day: the latest safe time back (the plan's cushion before all aboard),
   // never the plan's own finish, which moves whenever stops are added or removed. On the day it counts down from
-  // wherever the traveler really is.
-  const backBy = plan.endBy, goBy = backBy - viaMin;
+  // wherever the traveler really is. With bags to collect on the way (or a cable car down), the plan's own time to be at
+  // them, and from anywhere but the plan's own last place, earlier still when the whole way back from there needs more
+  // extra time than the plan's own way back carries (Dec 29, E189).
+  const LA = plan.engine2 && plan.engine2.leaveAt, backBy = plan.endBy, laBags = via && LA && Number.isFinite(LA.bags) ? LA.bags : null;
+  const goBy = wb ? Math.min(laBags != null ? laBags : Infinity, backBy - wb.after) : laBags != null ? laBags : backBy - viaMin;
   const st = { now, from, src, point, via, goBy, leg, backBy, latest: plan.endBy, leaveBy: leg ? goBy - Math.max(leg.min, worst ? worst.min : 0) : null, early: !!(leg && worst && worst.min > leg.min) };
-  // Before the day, every leave-by time is the plan's own (Nov 20 tester: three different times on one leaving day).
-  const LA = plan.engine2 && plan.engine2.leaveAt;
-  if (LA && now == null && src === "plan" && Number.isFinite(LA.out)) {
+  // From the plan's own last place on its own ride back, every leave-by time is the plan's own, before the day and on it
+  // (Nov 20 tester: three different times on one leaving day; Dec 29, E189: the free time row said the plan's time on
+  // the day, the countdown another).
+  if (LA && atLast && own && Number.isFinite(LA.out)) {
     const sameSpot = !via || (from && hav(from, via) < 0.05);
-    st.leaveBy = sameSpot || !Number.isFinite(LA.last) ? LA.out : LA.last; if (Number.isFinite(LA.bags)) st.goBy = LA.bags; st.early = false; st.sameSpot = !!(sameSpot && via);
+    st.leaveBy = sameSpot || !Number.isFinite(LA.last) ? LA.out : LA.last; st.early = false; st.sameSpot = !!(sameSpot && via);
   }
   // Nothing planned away from the start (an evening call whose picks are all shut): no leave-by from "here" with a 0 min
   // walk; the time is the back-by, and on the day it counts down from where the traveler really is (Nov 23 recheck).
@@ -551,13 +592,13 @@ function rideBack(d, plan, st) {
   const ti = plan.items[ri], o = ti.leg.transit, at = plan.items[ri - 1], origin = at && at.place, land = plan.items[ri + 1] && plan.items[ri + 1].place;
   if (!origin || !KEngine.fin(origin.lat)) return null;
   // After the ride: the walk from where it arrives to the ship (a meal there can be skipped in a pinch).
-  const after = land && KEngine.fin(land.lat) && hav(land, st.point) > 0.05 ? legTo(land, st.point).min : 0;
+  const after = land && KEngine.fin(land.lat) && hav(land, st.point) > 0.05 ? legTo(land, st.point, d, true).min : 0;
   const here = st.from, toPoint = hav(here, st.point), toOrigin = hav(here, origin), span = hav(origin, st.point);
   if (toPoint < 2 || toOrigin > toPoint) return null; // already near the ship, or closer to it than to the ride
   // (R-49: the departures the plan itself is timed on, every one of the kind: see depsOf.)
   const all = depsOf(o), slack = ti.leg.slack || 0, safe = safeDeps(o, st.backBy - after, slack, all);
   // Getting from here to where the planned ride starts (nothing when you're there already).
-  const extra = toOrigin <= 0.3 ? 0 : legTo(here, origin).min;
+  const extra = toOrigin <= 0.3 ? 0 : legTo(here, origin, d, true).min;
   // GPS between the ride's start and the ship, away from the start: you're on your way back.
   if (st.src === "GPS" && toOrigin > 1.5 && toOrigin + toPoint <= span * 1.25) return null;
   const leaveFor = x => x.t - x.lead - extra, now = st.now;
@@ -571,8 +612,10 @@ function rideBack(d, plan, st) {
   const next = now == null ? (planned && safe.includes(planned) ? planned : safe[safe.length - 1]) : safe.find(x => leaveFor(x) >= now);
   const last = safe[safe.length - 1] || null;
   const other = next ? !isOwn(next) : hasKind, where = other ? "" : where0, lastOther = !other && !!last && last !== next && !isOwn(last);
-  // By road from here, with the same cushion the plan gives a long ride back.
-  const km = toPoint, base = roadGuess(km).min, taxiMin = base + (base >= 30 ? Math.max(15, Math.round(base * 0.3 / 5) * 5) : 0);
+  // By road from here, on the plans' own taxi time, with the extra time the plan gives a way back (Dec 29, E189: the app's
+  // older estimate, with no extra time under half an hour).
+  const pr = planRide ? planRide(d, here, st.point) : null, tx0 = pr && (pr.kind === "taxi" ? pr : (pr.options || []).find(o => o.kind === "taxi")), tx = tx0 && KEngine.fin(tx0.min) ? tx0 : null;
+  const km = toPoint, base = tx ? tx.min : roadGuess(km).min, taxiMin = base + KEngine.wayBackNeed([tx || { mode: "ride", min: base }]);
   const sym = (plan.city && plan.city.basics && plan.city.basics.symbol) || "", fare = /^[€£$]$/.test(sym) ? [Math.round((5 + km * 1.3 * 1.6) / 5) * 5, Math.round((8 + km * 1.3 * 2.6) / 5) * 5] : null;
   // Missed: the planned departure (or, failing that, a safe one in the last half hour) has gone while you're still here.
   const gone = now == null ? null : planned && safe.includes(planned) && leaveFor(planned) < now ? planned : safe.filter(x => leaveFor(x) < now && leaveFor(x) >= now - 30).pop() || null;
@@ -819,7 +862,7 @@ function liveAfterRender() { try { camButton(); alarmTick(); shipMount(); if (gt
 // The countdown's ride, in words: its kind and minutes. A ride back timed on a departure says its own minutes from the
 // leave-by to the time it gets there, never the time to the back-by its spare runs to (R-49, E111).
 function cardRide(st) { const L = st.leg, own = KEngine.fin(L.getsIn) && st.leaveBy != null && L.getsIn >= st.leaveBy ? L.getsIn - st.leaveBy : L.min;
-  return `${L.transit ? L.how : L.how.toLowerCase()} ${dur(own)}`; }
+  return `${L.transit || L.named ? L.how : L.how.toLowerCase()} ${dur(own)}`; }
 // Test hooks for the safety net (tools/live-check.cjs): point the app at a stand-in server, load a forecast,
 // read what each day's plan did with hours, weather and crowds, and count the alerts raised.
 if (typeof window !== "undefined") window.__kairouteLiveTest = {
@@ -836,7 +879,8 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
   seen: i => JSON.parse(JSON.stringify(liveSeen[trip.days[i].id] || {})),
   render: () => render(),
   wxFor: i => { const d = trip.days[i]; return wxFor(d, cityFor(d)); },
-  alarm: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p); return { now: st.now, leaveBy: st.leaveBy, backBy: st.backBy, live: liveOn(d), src: st.src, from: st.from.name, alerts: liveAlertLog.length, ride: st.leg ? cardRide(st) : null }; },
+  alarm: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p); return { now: st.now, leaveBy: st.leaveBy, backBy: st.backBy, live: liveOn(d), src: st.src, from: st.from.name, alerts: liveAlertLog.length, ride: st.leg ? cardRide(st) : null,
+    goBy: st.goBy, via: st.via ? st.via.name || "" : null, legMin: st.leg ? st.leg.min : null, legSrc: st.leg ? st.leg.src || "" : null, timed: !!st.ride }; },
   siteIdByName: (i, re) => { const s = allSites(cityFor(trip.days[i])).find(x => new RegExp(re).test(x.name)); return s ? s.id : null; },
   bookCount: i => { const p = buildPlan(trip.days[i]); return p && !p.error ? p.items.filter(x => x.type === "stop" && !x.place.along && !x.place.bonus && bookAhead(x.place)).length : 0; },
   // The ride back: where the plan's last leg starts and ends, a timetable to put on it, and the countdown's view of it.
@@ -847,6 +891,16 @@ if (typeof window !== "undefined") window.__kairouteLiveTest = {
     return p.items.map((it, k) => it.type === "travel" && it.leg.mode !== "walk" ? { k, from: p.items[k - 1].place.name, to: p.items[k + 1].place.name, key: pairKey(p.items[k - 1].place, p.items[k + 1].place) + "|" + wd, how: it.leg.how, kind: legKind(it.leg), far: hav(p.items[k - 1].place, p.items[k + 1].place) >= 4 } : null).filter(Boolean); },
   geo: () => ({ fresh: geoFresh(), age: geoPos && Date.now() - geoPos.at, acc: geoPos && geoPos.acc, lat: geoPos && geoPos.lat, lng: geoPos && geoPos.lng, watching: liveGeo != null, guideWatch: geoWatch != null, asking: geoAsking, perm: geoPerm }),
   addTransit: (k, opts) => { transitMem[k] = { opts, t: Date.now(), v: TRANSIT_V }; nearGen++; },
-  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, planned: r.planned && r.planned.t, arrives: r.planned ? r.planned.t - r.planned.lead + r.planned.dur : null, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
+  ride: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const st = alarmState(d, p), r = st.ride; return { leaveBy: st.leaveBy, src: st.src, ride: r && { next: r.next && r.next.t, last: r.last && r.last.t, lastLeave: r.lastLeave, planned: r.planned && r.planned.t, arrives: r.planned ? r.planned.t - r.planned.lead + r.planned.dur : null, missed: r.missed, none: r.none, other: !!r.other, where: r.where, extra: r.extra, taxiMin: r.taxiMin, fare: r.fare } }; },
+  // The day's own facts the countdown works from (the day-leave check, E189): its places in order (the stops and meals
+  // ashore it can count from), its last place, the steps at its end, the plan's own leave-by times, and its rides on from
+  // the last place.
+  leaveFacts: i => { const d = trip.days[i], p = buildPlan(d); if (!p || !p.items) return null; const its = p.items, j = lastAshoreIdx(p), LA = p.engine2 && p.engine2.leaveAt;
+    const pl = x => x && x.place ? { name: x.place.name, lat: x.place.lat, lng: x.place.lng } : {};
+    return { endBy: p.endBy, start: its[0] ? its[0].time : null, places: its.filter(x => x.type === "stop" || ashoreMeal(x)).map(x => Object.assign(pl(x), { type: x.type, id: x.type === "stop" && x.place.id != null ? x.place.id : null, t: x.time })),
+      last: j >= 0 ? Object.assign(pl(its[j]), { type: its[j].type, t: its[j].time }) : null,
+      tail: p.w.tail.map(q => ({ name: q.name, lat: q.lat, lng: q.lng, fixed: !!q.fixed, minutes: q.minutes || 0, backToShip: !!q.backToShip, deadline: !!q.deadline, viaLift: q.viaLift || null })),
+      leaveAt: LA ? { out: LA.out, bags: LA.bags, last: LA.last } : null,
+      back: j >= 0 ? its.slice(j + 1).filter(x => x.type === "travel").map(x => ({ mode: x.leg.mode, kind: x.leg.kind || "", how: x.leg.how, min: x.leg.min, slack: x.leg.slack || 0, wayBack: x.leg.wayBack || 0, timed: !!x.leg.transit })) : [] }; },
   siteLL: i => { const p = buildPlan(trip.days[i]), s = p.items.find(x => x.type === "stop" && !x.place.along).place; return { name: s.name, lat: s.lat, lng: s.lng }; }
 };

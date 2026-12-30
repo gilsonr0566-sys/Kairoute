@@ -488,6 +488,34 @@ jobs:
           path: part
           if-no-files-found: ignore
 
+  dayleave:
+    # Dec 29 (E189): on the day itself the countdown worked out the way back with the app's older estimate, not the plans'
+    # own rides and extra time, so at the plan's own last place it said to leave later than the plan (78 of 87 places on
+    # the test trips); no check compared the countdown's time on the day with the plan's.
+    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train (10 planted bugs caught)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 18  # Dec 29 (E189): the whole check took 12.2 min in a 4-core container (489 s for 43 trips and 89 days with the Naples train, alone; then about 245 s for the 10 planted bugs, measured on their own) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 17.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
+      - run: sh build-beta2.sh
+      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and a Naples ship day with a train back on a stand-in timetable, phone size, with its 10 planted bugs (R-03, E189)
+        run: node tools/ui/day-leave-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Keep this part's failing lines for the release report
+        if: always()
+        run: |
+          mkdir -p part && touch "$RUNNER_TEMP/out.log"
+          grep -E "^(FAIL|MISSED|NOT TESTED)|FAIL[ :]|[0-9]+ failed|Error:|✗|not ok|exceeded" "$RUNNER_TEMP/out.log" | grep -v "^ok " | head -60 > part/fails.txt || true
+          cp "$RUNNER_TEMP/out.log" part/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-dayleave
+          path: part
+          if-no-files-found: ignore
+
   screen:
     name: "6 What the traveler sees: screen rules, time zones, no signal, older saved trips, trips saved oddly, the saved test trips as the app keeps them, sizes, voices, the guard"
     runs-on: ubuntu-latest
@@ -839,7 +867,7 @@ jobs:
 
   report:
     name: "Release report"
-    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, notsure, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
+    needs: [code, safety, mutants, replan, engine, hours, daylight, leaks, beside, phone, moves, day, gps, notsure, dayleave, screen, odd-screen, words, feel, steady, language, press, proofs, oneday, choose]
     if: always()
     runs-on: ubuntu-latest
     steps:

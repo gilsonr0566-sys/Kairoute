@@ -249,14 +249,21 @@
   // of the plan's nearest place, as a place to eat takes the island it is nearest (part 7). Without it a re-plan at a
   // church on an island walked the traveler across the water to the next stop (Dec 29, T12).
   const WATER = ["acrossWater", "travelNote", "access"];
+  // (One rule for a re-plan from where the traveler is and for any ride from there on the day: the countdown and Get there
+  // read a point that is no guide sight the same way, zz-engine2.js planRide; Dec 29, E189: from a lunch on an island the
+  // countdown's ride was a taxi by road where the plan's way back is the ferry.)
+  E.liveFacts = (L, items) => {
+    let near = null, nd = Infinity;
+    if (E.fin(L.lat) && E.fin(L.lng)) for (const x of items || []) if (x.t !== "ride" && E.fin(x.lat) && E.fin(x.lng)) { const k = E.hav(x, L); if (k < nd) { nd = k; near = x; } }
+    const at = near && nd <= 0.05 && near.name === L.name, rf = (near && near.rideFrom) || {}, facts = {};
+    for (const k of Object.keys(rf)) if (at || (WATER.includes(k) && (k !== "travelNote" || E.byBoat(rf[k])) && (k !== "access" || E.waterOnly(rf)))) facts[k] = rf[k];
+    return facts;
+  };
   E.liveOver = (L, ep, prefs) => {
     const done = new Set(((L && L.done) || []).map(String)), ate = new Set((L && L.ate) || []), items = (ep && ep.items) || [];
     const only = [...new Set(items.filter(x => x.t === "stop" && x.id != null && !x.bonus && !done.has(String(x.id))).map(x => String(x.id)))];
     const mealPrefs = Object.assign({}, prefs || {}); for (const m of ate) mealPrefs[m] = Object.assign({}, mealPrefs[m] || {}, { skip: true });
-    let near = null, nd = Infinity;
-    if (E.fin(L.lat) && E.fin(L.lng)) for (const x of items) if (x.t !== "ride" && E.fin(x.lat) && E.fin(x.lng)) { const k = E.hav(x, L); if (k < nd) { nd = k; near = x; } }
-    const at = near && nd <= 0.05 && near.name === L.name, rf = (near && near.rideFrom) || {}, facts = {};
-    for (const k of Object.keys(rf)) if (at || (WATER.includes(k) && (k !== "travelNote" || E.byBoat(rf[k])) && (k !== "access" || E.waterOnly(rf)))) facts[k] = rf[k];
+    const facts = E.liveFacts(L, items);
     return { live: Object.assign({ at: Math.round(L.at), lat: L.lat, lng: L.lng, name: L.name || "", finish: Math.max(0, Math.round(L.finish || 0)) }, Object.keys(facts).length ? { facts } : {}), only, locked: null, mealPrefs };
   };
 })(KEngine);
