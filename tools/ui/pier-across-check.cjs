@@ -75,7 +75,7 @@
 // first when another is listed, no other pier offered when the one picked is no pier; and for a pier the traveler named
 // across the water, E195: the rule off for a named pier, a pier just off an outline read as on no island, the map search
 // offering it, the search leaving it out unsaid, no trip's pier offered to tap, the named pier swapped for a known
-// terminal by a word of its name, the reason said as the trip's pier and not the traveler's; and for a pier nothing says ships tie up at, E194: the rule
+// terminal by a word of its name (the Day plan's own swap, gone since E197, brought back), the reason said as the trip's pier and not the traveler's; and for a pier nothing says ships tie up at, E194: the rule
 // off for a listed pier, a road, a shop and an office each read as a pier, a whole port's name read as a pier, the
 // reason not said, the day's error naming another reason, planned first when another is listed, offered as a choice, no
 // other pier offered when the one picked is one, the place file's ship piers not read, the map's kind not read, a
@@ -454,6 +454,7 @@ async function runAll(browser, url, trips, parts) {
   let planted = 0, caught = 0;
   if (!process.env.NO_PROOF) {
     const html = fs.readFileSync(FILE, 'utf8'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pier-across-')), A1 = ['g10-dubrovnik'], A2 = ['noai-island'], N1 = ['g15-pontadelgada'], N2 = ['g12-ketchikan'], M1 = ['g14-mykonos'], B1 = ['f02-split-hvar'], B2 = ['g09-kotor'], B3 = ['g08-southampton'], H1 = ['f07-helsinki-ferry'], R1 = ['g13-grandturk'], S1 = ['live-nassau'], O1 = ['g11-juneau'];
+    const OLD_SWAP = '  if (unsurePoint(P) && P.unknown && !P.notGate && !P.notPier && !P.noBerth) { const k = d.type === "port" || d.mode === "ship" ? "cruise" : /airport/i.test(P.name || "") || d.mode === "flight" ? "airport" : "cruise", ss = (city.sites || []).filter(x => KEngine.fin(x.lat)), mid = ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null, W = n => keyOf(n || "").split(" ").filter(w => w.length > 3 && !/^(port|porto|cruise|terminal|terminals|ship|ships|harbou?r|pier|the|of|de|di|del|international|airport|aeroporto|aeropuerto|station)$/.test(w)), m = W(P.name), g = gatesKnown().find(g => g.k === k && W(g.name).some(w => m.includes(w)) && (!mid || hav(g, mid) <= 150));\n    if (g) { P.lat = g.lat; P.lng = g.lng; delete P.unknown; delete P.acrossIsle; } }\n';
     const PLANTS = [
       ['the rule off (as before E190)', 'return (P && E.pierAcross(P, p, mid)) || ""; };', 'return ""; };', /^A .*reads the pier as not across the water/, A1, []],
       ['the terminal mapped on an island of its own not read', 'return (P.ports || []).concat(P.piers || []).some(ship) ? null : E.say(sh.name, "an island"); };', 'return E.say(sh.name, "an island"); };', /^D .*across the water/, [], ['D']],
@@ -474,7 +475,10 @@ async function runAll(browser, url, trips, parts) {
       ['the map search offering a pier across the water', '.filter(offAcross)', '', /^F .*offers the pier across the water as a pick/, A1, ['F']],
       ['the map search leaving a pier across the water out unsaid', '  if (across.length) f.msg = across.slice(0, 3)', '  if (false) f.msg = across.slice(0, 3)', /^F .*does not say why/, A1, ['F']],
       ["no trip's pier offered to tap when the one named is across the water", 'acrossPick = ownAcross || (', 'acrossPick = (', /^F .*no listed pier to tap/, M1, ['F']],
-      ['a pier the traveler named swapped for a known terminal by a word of its name', '!P.notPier && !P.own && !P.noBerth) {', '!P.notPier && !P.noBerth) {', /^F .*(the day is planned from it|the day's own error names another reason)/, M1, ['F']],
+      // The Day plan's own swap of an unknown pier for a known terminal sharing a word of its name (gone since E197: an
+      // unplaced pier is placed once, where the day's point is read, and only by the E200 match), brought back without
+      // its guard for a pier the traveler named.
+      ['a pier the traveler named swapped for a known terminal by a word of its name', '  if (P && P.notGate && !throughTo(d) && d.type !== "land") return { error: notGateMsg(P), unsure: true };\n', OLD_SWAP + '  if (P && P.notGate && !throughTo(d) && d.type !== "land") return { error: notGateMsg(P), unsure: true };\n', /^F .*(the day is planned from it|the day's own error names another reason)/, M1, ['F']],
       ["the reason said as the trip's pier, not the one the traveler named", '${P.own ? `the ${pierWords(d).pier} you named` : `the ${pierWords(d).pier} this trip has for your ${pierWords(d).v}`}', 'the ${pierWords(d).pier} this trip has for your ${pierWords(d).v}', /^F .*does not say it is the pier you named/, A1, ['F']],
       // A pier nothing says ships tie up at (E194).
       ['a listed pier nothing says ships tie up at planned from (as before E194)', '  if (noBerth(p)) return Object.assign({}, p, { unknown: true, noBerth: true });\n', '', /^A .*nothing says ships tie up there, the day is planned from it/, B1, []],

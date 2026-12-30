@@ -176,7 +176,7 @@ async function tsGates() {
     const want = keyOf(d.gateWant), code = /^[A-Z]{3}$/.test(d.gateWant.trim()) ? d.gateWant.trim() : "";
     // Every word the traveler typed (past "airport", "station" and the like) is in the listed name, or the code is.
     const words = n => keyOf(n || "").split(/[^a-z0-9]+/).filter(x => x.length > 2 && !/^(airport|station|international|the|and|railway|train|terminal)$/.test(x));
-    const list = pointList(city, kind), mine = words(d.gateWant);
+    const list = placedList(city, kind), mine = words(d.gateWant);
     const hits = list.map((p, idx) => ({ p, idx })).filter(({ p }) => !p.unknown && (keyOf(p.name) === want || (code && new RegExp("\\b" + code + "\\b").test(p.name || "")) || (mine.length && mine.every(x => words(p.name).includes(x)))));
     if (hits.length === 1) { d.pointIdx = hits[0].idx; d.pointPicked = true; save(); continue; }
     if (typeof navigator !== "undefined" && navigator.onLine === false) continue;

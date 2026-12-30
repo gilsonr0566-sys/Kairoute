@@ -49,8 +49,9 @@ async function sourceGuide(d) {
   const starts = await srcStarts(label, area, port, src.center, d);
   const c = cleanCity(Object.assign({}, raw, { sites: [], farther: [], starts }), label);
   Object.assign(c, { sites: tmp.sites, farther: [], ai: false, srcGuide: SRCG_V, grounded: true, startsOk: STARTS_V, area: label, eatsV: raw.eatsV || 0, verified: raw.verified || 0 });
-  // cleanCity drops a start's "unknown" mark: put it back, so a day is never planned from a guessed port or airport; the
-  // same for the map's kind (a day is planned only from a pier something says ships tie up at, E194).
+  // cleanCity keeps a start's "unknown" mark (E202; set here too, as before it did), so a day is never planned from a
+  // guessed port or airport, but never takes a map kind from a guide: the kind this map search gave is put back (a day is
+  // planned only from a pier something says ships tie up at, E194).
   for (const k of Object.keys(starts)) (starts[k] || []).forEach((p, i) => { if (p.unknown && c.starts[k][i]) c.starts[k][i].unknown = true; if (p.kind && c.starts[k][i]) c.starts[k][i].kind = String(p.kind); });
   // The day trips travelers suggest, where a real line gets there, are part of the guide from the start.
   try { await farNoAI(c, src, true); } catch (e) {}

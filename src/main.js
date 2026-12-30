@@ -1456,6 +1456,19 @@ if (typeof window !== "undefined") window.__kairouteLeadWhy = i => { const d = t
   return { day: d.date + " " + d.destination, lead: ds && ds.lead || null, selected: (d.selected || []).length, mine: (d.mine || []).length, seedSig: d.seedSig ? (d.seedSig === seedSigOf(d) ? "app picks" : "changed") : false, far, town }; };
 // ---------- Places for a day ----------
 function pointList(city, listKey) { return (city && city.starts && city.starts[listKey]) || []; }
+// A listed pier or airport the map lookup couldn't place (marked unknown in a saved guide) is placed at the app's own
+// written guides' terminal that shares a word of its name, within 150 km of the place's sights (as the guide build does,
+// placeStart): here, where every reader of a day's point gets its list, so the plan and the Day plan read the same
+// (Dec 30, E197: the Day plan placed it in its own copy of the day's point only, so the planner kept it unknown and the
+// day showed no plan and no reason). The saved guide keeps it as it was; the copy names the terminal (knownAt).
+const placedMemo = typeof WeakMap === "function" ? new WeakMap() : null;
+function placedList(city, listKey) {
+  const L = pointList(city, listKey); if ((listKey !== "cruise" && listKey !== "airport") || !L.some(x => x && x.unknown)) return L;
+  const ss = ((city && city.sites) || []).filter(x => KEngine.fin(x.lat)), mid = ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null;
+  return L.map(x => { if (!x || !x.unknown) return x; const g = knownGate(listKey, x, mid, 150); if (!g) return x;
+    const sig = [x.name, x.note || "", g.name, g.lat, g.lng].join("|"), m = placedMemo && placedMemo.get(x); if (m && m.sig === sig) return m.p;
+    const p = Object.assign({}, x, { lat: g.lat, lng: g.lng, knownAt: g.name }); delete p.unknown; if (placedMemo) placedMemo.set(x, { sig, p }); return p; });
+}
 // The island a ship's pier stands on across the water from its place, or "" (R-06, E190: zz-engine2.js sets it, from the
 // place's island outlines; KEngine.pierAcross).
 let pierAcross = null;
@@ -1465,7 +1478,7 @@ const acrossOf = (d, city, p) => typeof pierAcross === "function" && p && !p.unk
 // checked when the guide was written, and one placed on a guess (unknown) is asked about already.
 let pierBerth = null;
 const berthOf = (d, city, p) => typeof pierBerth !== "function" || !p || p.unknown || !!(city && city.builtin) || !KEngine.fin(p.lat) || !KEngine.fin(p.lng) || !!pierBerth(d, city, p)
-  || gatesKnown().some(g => g.k === "cruise" && keyOf(g.name) === keyOf(p.name) && hav(g, p) <= 0.15) // one of those terminals, kept in another guide
+  || gatesKnown().some(g => g.k === "cruise" && (keyOf(g.name) === keyOf(p.name) || (!!p.knownAt && keyOf(g.name) === keyOf(p.knownAt))) && hav(g, p) <= 0.15) // one of those terminals, kept in another guide (or placed at one, E197)
   || (ferryDay(d) && !!KEngine.ferrySaid && KEngine.ferrySaid(p)); // on a day off or onto a ferry, a ferry's terminal by its name
 // A day off or onto a ferry is asked and told in a ferry's words: its terminal, on the ferry ticket (E194: a test trip's
 // ferry days were told of "your ship" and "your cruise documents", with no form to name the terminal). What hangs on where
@@ -1528,7 +1541,7 @@ function dayPoint(d, city) {
   const flag = p => notAir(p) ? Object.assign({}, p, { unknown: true, notGate: true }) : p;
   let dayGate = null;
   if ((listKey === "airport" || listKey === "station") && d.gate && d.gate.kind === listKey && KEngine.fin(d.gate.lat) && KEngine.fin(d.gate.lng)) return flag(dayGate = { name: d.gate.name, lat: +d.gate.lat, lng: +d.gate.lng, note: "The " + listKey + " you named, found on the map.", own: true });
-  const list = pointList(city, listKey); let p = list[d.pointIdx] || list[0] || null; const p0 = p;
+  const list = placedList(city, listKey); let p = list[d.pointIdx] || list[0] || null; const p0 = p;
   // Nothing picked yet: the first listed airport that is a real one, never a terminal or a closed field listed before it.
   if (notAir(p) && !d.pointPicked && !(d.pointIdx > 0)) p = list.find(x => !x.unknown && !notAir(x)) || p;
   // A ship's pier across the water from the place (on an island no path on the map reaches, with no ship pier mapped
@@ -1573,7 +1586,7 @@ function dayPoint(d, city) {
 // drop-down away).
 function pointChoices(d, city) {
   if (!d || !city || d.type === "land" || d.type === "sea") return [];
-  const listKey = d.type === "port" || d.type === "embark" ? "cruise" : (MODES[d.mode] || {}).list, list = pointList(city, listKey), ask = pointAsk(d, list, listKey) || [];
+  const listKey = d.type === "port" || d.type === "embark" ? "cruise" : (MODES[d.mode] || {}).list, list = placedList(city, listKey), ask = pointAsk(d, list, listKey) || [];
   return ask.map(n => ({ name: n, idx: list.findIndex(x => x.name === n) })).filter(x => x.idx >= 0);
 }
 function planErrCard(d, plan) {
@@ -1621,27 +1634,40 @@ const lunchIn = (from, hours) => { const end = from + hours * 60, L = MEALS[0]; 
 // reach of the city) gives its real spot. Live Rome day, Nov 16: "Civitavecchia Port" from a written guide wasn't
 // found by the lookup and the day stayed empty although the app knows exactly where that terminal is.
 let gateList = null; if (typeof window !== "undefined") window.__kairouteKnownGate = (k, name, mid) => [knownGate(k, { name }, mid, 150), (gateList || []).length];
-// The cruise terminals and airports the app's own written guides list (checked when each guide was written).
+// The cruise terminals and airports the app's own written guides list (checked when each guide was written), each with
+// its guide's place (a terminal's name may name only its port town, the place it serves being the guide's).
 function gatesKnown() {
-  if (!gateList) { gateList = []; try { for (const [c] of (typeof BUILTIN_CITIES === "undefined" ? [] : BUILTIN_CITIES)) for (const kk of ["cruise", "airport"]) ((c.starts || {})[kk] || []).forEach(g => { if (KEngine.fin(g.lat) && KEngine.fin(g.lng)) gateList.push({ k: kk, name: g.name, lat: +g.lat, lng: +g.lng }); }); } catch (e) {} }
+  if (!gateList) { gateList = []; try { for (const [c] of (typeof BUILTIN_CITIES === "undefined" ? [] : BUILTIN_CITIES)) for (const kk of ["cruise", "airport"]) ((c.starts || {})[kk] || []).forEach(g => { if (KEngine.fin(g.lat) && KEngine.fin(g.lng)) gateList.push({ k: kk, name: g.name, city: c.city || c.name || "", lat: +g.lat, lng: +g.lng }); }); } catch (e) {} }
   return gateList; }
+// A listed pier or airport the map lookup can't place takes a known terminal's spot only where its name names that
+// terminal and no other (Dec 30, E200: on one shared word, "Stazione Marittima di Salerno" took the Naples terminal's spot
+// 45 km away, "Mykonos old port" the new port's, "Madrid airport" Terminal 4's of the two known): every word of its name
+// is in that terminal's name or its guide's place, one of them names a place, and no other known terminal of the kind
+// within reach has them all. Words that name no particular place are left out (port, terminal, maritime station, in the
+// guides' languages); one that tells two apart is kept (old, new, a terminal's number) but never names a place alone.
+const GATE_GENERIC = /^(port|ports|porto|puerto|cruise|cruises|terminal|terminals|ship|ships|harbou?r|pier|piers|quay|berth|dock|docks|wharf|marina|stazione|stazioni|marittima|marittime|molo|banchina|muelle|quai|gare|maritime|limani|limenas|liman|bay|tender|landing|international|airport|airports|aeroporto|aeropuerto|aeroport|station|from|the|of|de|di|del|della|dei|la|le|el|il|lo|da|du|des|and|at|on|in)$/;
+const GATE_QUAL = /^(new|old|main|north|south|east|west|central|centre|center|grand|grande|great|little|upper|lower|inner|outer|[a-z]|\d+[a-z]?)$/;
+const gateWords = n => keyOf(n || "").split(" ").map(w => /^t\d+$/.test(w) ? w.slice(1) : w).filter(w => w && !GATE_GENERIC.test(w));
 function knownGate(k, p, mid, lim) {
   gatesKnown();
-  const GENERIC = /^(port|porto|cruise|terminal|terminals|ship|ships|harbou?r|pier|the|of|de|di|del|international|airport|aeroporto|aeropuerto|station)$/;
-  const words = n => keyOf(n || "").split(/[^a-z0-9]+/).filter(w => w.length > 3 && !GENERIC.test(w));
-  const mine = words(p.name); if (!mine.length) return null;
-  return gateList.find(g => g.k === k && words(g.name).some(w => mine.includes(w)) && (!mid || hav(g, mid) <= lim)) || null;
+  const mine = gateWords(p && p.name); if (!mine.some(w => !GATE_QUAL.test(w))) return null;
+  const hit = gateList.filter(g => g.k === k && (!mid || hav(g, mid) <= lim) && (W => mine.every(w => W.includes(w)))(gateWords(g.name).concat(gateWords(g.city))));
+  return hit.length === 1 ? hit[0] : null;
 }
 function placeStart(k, p, site, r, mid) {
-  const gate = k === "airport" || k === "cruise", lim = gate ? 150 : 15, moved = /Location approximate: city centre\./.test(p.note || "");
+  const gate = k === "airport" || k === "cruise", dep = gate || k === "station", lim = gate ? 150 : 15, moved = /Location approximate: city centre\./.test(p.note || "");
   const at = { lat: numV(p.lat), lng: numV(p.lng) };
   if (moved) p.note = String(p.note).replace(/\s*Location approximate: city centre\./, "").trim();
   if (site && !gate) { p.lat = numV(site.lat); p.lng = numV(site.lng); }
   else if (r && r.real && r.lat != null && hav(r, mid) <= lim) { p.lat = r.lat; p.lng = r.lng; delete p.unknown; }
-  else if (gate && knownGate(k, p, mid, lim)) { const g = knownGate(k, p, mid, lim); p.lat = g.lat; p.lng = g.lng; delete p.unknown; }
-  else if (gate) { if (moved || !KEngine.fin(at.lat) || hav(at, mid) > lim) p.unknown = true; }
-  else if (site) { p.lat = numV(site.lat); p.lng = numV(site.lng); }
-  else if (hav(at, mid) > lim) { p.lat = mid.lat; p.lng = mid.lng; p.note = ((p.note || "") + " Location approximate: city centre.").trim(); }
+  else if (gate && knownGate(k, p, mid, lim)) { const g = knownGate(k, p, mid, lim); p.lat = g.lat; p.lng = g.lng; p.knownAt = g.name; delete p.unknown; } // the terminal it names kept with it (E200: ships tie up there, R-07)
+  // A pier, airport or station nothing sure places (the map lookup doesn't find it, and it is none of the app's own known
+  // terminals) is marked unplaced, wherever the guide put it: the day is never planned from a guess, it asks (Dec 30,
+  // E201: a written guide's own spot was kept as sure within 150 km of the sights, or 15 km for a station, and a station
+  // moved to the city centre before lost its mark when checked again).
+  else if (dep) p.unknown = true;
+  // Anything else far off, or moved before, is at the city centre and says so.
+  else if (moved || hav(at, mid) > lim) { p.lat = mid.lat; p.lng = mid.lng; p.note = ((p.note || "") + " Location approximate: city centre.").trim(); }
   return p;
 }
 if (typeof window !== "undefined") window.__kairoutePlaceStart = (k, p, site, r, mid) => placeStart(k, Object.assign({}, p), site, r, mid);
@@ -1649,23 +1675,32 @@ if (typeof window !== "undefined") window.__kairoutePortTest = (i, patch) => { c
 // Test hook: a port whose pier the map search couldn't find (every listed pier unknown, under a name no built-in guide knows).
 if (typeof window !== "undefined") window.__kairouteLosePier = i => { const d = trip.days[i], c = d && cityFor(d); if (!c) return false; pointList(c, "cruise").forEach(p => { p.unknown = true; p.name = "Cruise port of Nowhere Bay"; }); delete d.pier; render(); return true; };
 // STARTS_V 2: cruise ports and airports are never moved to the city centre (guides checked before are checked again).
-const STARTS_V = 2;
+// STARTS_V 3 (Dec 30, E200, E201): a pier, airport or station nothing sure places is marked unplaced, and a listed name takes
+// a known terminal's spot only by its name, so guides placed before are placed again.
+const STARTS_V = 3;
 // A start point placed on a guess (a port or airport the map lookup couldn't find, or one an older guide moved to the
 // city centre): no plan is built from it, because every ride time and the leave-by would be wrong.
 const notGateMsg = P => `${P.name} isn't an airport with passenger flights that I know of, so this day isn't planned from it. Name the airport on your booking and the day is planned from there.`;
 const unsurePoint = P => !!P && (P.unknown || /Location approximate: city centre/.test(P.note || ""));
+// What a day planned from no start point says when nothing places it (Dec 30, E203: it said "It's being looked up again",
+// but nothing looks a guide's start point up again once it is checked, and it said "arrival point" on a leaving day and
+// "head back" on an arriving one): what is at stake and what to do, in the words of a pier that is none (E193).
+const unsureMsg = (P, d) => {
+  const k = askKind(d), choose = pointChoices(d, cityFor(d)).length > 0, word = (MODES[d.mode] || {}).word || "starting point";
+  const w = k === "cruise" ? pierWords(d) : k === "airport" ? { v: "flight", pier: "airport", docs: "your booking" } : k === "station" ? { v: "train", pier: "station", docs: "your ticket" } : null;
+  const stakes = k === "cruise" ? pierStakes(d) : d.type === "arrival" ? "every ride time depends on where you arrive" : d.type === "departure" ? `every ride time and the time to leave${w ? " for the " + w.v : ""} depend on where it is` : "every ride time depends on where it is";
+  const next = w ? `${choose ? `Pick the ${w.pier} your ${w.v} uses, or name it from ${w.docs},` : `Name the ${w.pier} on ${w.docs}`} and the day is planned from there.` : choose ? `Pick another ${word} in Edit this day and the day is planned from there.` : `Check the ${word} in Edit this day.`;
+  return `We couldn't find exactly where ${P.name} is, so this day isn't planned on a guess: ${stakes}. ${next}`;
+};
 function dayWindow(d, city) {
   const L = lodgingFor(d, city), P = dayPoint(d, city);
   const w = { head: [], tail: [], start: 0, endBy: 0, notes: [], notesEnd: [], buffer: 0 };
   if (approxStayNote(L) && !throughFrom(d)) w.notes.push(approxStayNote(L));
-  if (unsurePoint(P) && P.unknown && !P.notGate && !P.notPier && !P.own && !P.noBerth) { // a port already marked unknown in a saved guide: the app's own known terminals first (never for one the traveler named, E195, or one nothing says ships tie up at, E194)
-    const k = d.type === "port" || d.mode === "ship" ? "cruise" : /airport/i.test(P.name || "") || d.mode === "flight" ? "airport" : "cruise", ss = (city.sites || []).filter(x => KEngine.fin(x.lat)), mid = ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null, g = knownGate(k, P, mid, 150);
-    if (g) { P.lat = g.lat; P.lng = g.lng; delete P.unknown; delete P.acrossIsle; } }
   if (P && P.notGate && !throughTo(d) && d.type !== "land") return { error: notGateMsg(P), unsure: true };
   if (P && P.acrossIsle && !throughTo(d) && d.type !== "land") return { error: acrossPierMsg(P, d), unsure: true };
   if (P && P.notPier && !throughTo(d) && d.type !== "land") return { error: notPierMsg(P, d), unsure: true };
   if (P && P.noBerth && !throughTo(d) && d.type !== "land") return { error: noBerthMsg(P, d), unsure: true };
-  if (unsurePoint(P) && !throughTo(d) && d.type !== "land") return { error: `We couldn't find exactly where ${P.name} is, so this day isn't planned on a guess (every ride time and the time to head back depend on it). It's being looked up again; you can also pick another ${d.type === "port" || d.type === "embark" || d.mode === "ship" ? "cruise terminal" : "arrival point"} in the day's settings.`, unsure: true };
+  if (unsurePoint(P) && !throughTo(d) && d.type !== "land") return { error: unsureMsg(P, d), unsure: true };
   // The day is planned from another listed pier or airport than the first: said where it comes in (E194 review).
   if (P && P.skipped && d.type !== "land") (d.type === "embark" || d.type === "departure" ? w.notesEnd : w.notes).push(switchMsg(P, d));
   if (throughTo(d)) return { error: "This day's plan is on the next page, with your " + (throughTo(d).type === "embark" ? "boarding" : "departure") + ".", through: true };
@@ -3047,7 +3082,11 @@ function cleanCity(c, dest) {
   const okLL = p => p && KEngine.fin(num(p.lat)) && KEngine.fin(num(p.lng)) && !!siteName(p.name);
   const site = normSite;
   const starts = {};
-  for (const k of ["cruise", "airport", "station", "hotel", "point"]) starts[k] = ((c.starts && c.starts[k]) || []).filter(okLL).map(p => ({ name: (k !== "hotel" && enNameOf(String(p.name))) || String(p.name), lat: num(p.lat), lng: num(p.lng), note: p.note ? String(p.note) : "" }));
+  // A start point nothing places on the map keeps its "unplaced" mark, and one placed at a known terminal by its name the
+  // terminal's name, when the guide is saved (Dec 30, E202: both were dropped here, so a written guide's pier, airport or
+  // station the map lookup didn't find was saved as sure and the day planned from the guide's own spot). The map's kind
+  // is not taken from a guide: only the app's own lookups give one (E194).
+  for (const k of ["cruise", "airport", "station", "hotel", "point"]) starts[k] = ((c.starts && c.starts[k]) || []).filter(okLL).map(p => Object.assign({ name: (k !== "hotel" && enNameOf(String(p.name))) || String(p.name), lat: num(p.lat), lng: num(p.lng), note: p.note ? String(p.note) : "" }, p.unknown === true ? { unknown: true } : {}, typeof p.knownAt === "string" && p.knownAt.trim() ? { knownAt: p.knownAt.trim().slice(0, 120) } : {}));
   return {
     city: String(c.city || dest), country: String(c.country || ""), ai: true, verified: c.verified || 0, grounded: !!c.grounded, gv: String(c.gv || ""), eatsV: +c.eatsV || 0, farFillV: +c.farFillV || 0, startsOk: c.startsOk === true ? 1 : +c.startsOk || 0, starts,
     sites: (c.sites || []).filter(okLL).map((s, i) => splitLocalName(site(s, i))),
@@ -4628,6 +4667,8 @@ function toLines(parts) {
 }
 // Quality check for every day of a trip (used by the automated planner test).
 if (typeof window !== "undefined") window.__kairouteLegs = i => { const pl = buildPlan(trip.days[i]); if (!pl || pl.error || !pl.items) return null; return pl.items.filter(x => x.type === "travel").map(x => ({ mode: x.leg.mode, how: x.leg.how, km: x.leg.km, min: x.leg.min, note: x.leg.note || "", guide: x.leg.guideNote || "", asking: x.leg.asking || "", choices: (x.leg.choices || []).map(c => c.label + " " + c.min) })); };
+// The places a day's plan starts and ends at, as planned (the known-terminal check, E197).
+if (typeof window !== "undefined") window.__kairouteDayEnds = i => { const pl = buildPlan(trip.days[i]); if (!pl || pl.error || !pl.items) return null; const ll = x => x && x.place && KEngine.fin(x.place.lat) && KEngine.fin(x.place.lng) ? { name: x.place.name, lat: +x.place.lat, lng: +x.place.lng } : null; return { start: ll(pl.items.find(x => x.type === "start")), end: ll(pl.items.find(x => x.type === "end")) }; };
 if (typeof window !== "undefined") window.__kairouteCrossings = () => trip.days.map((d, i) => { let r = window.__kairouteRoute(i); if (!r) return 0; r = r.filter(x => x.type !== "evening"); const h = r.findIndex(x => x.type === "stop" || x.type === "meal"); if (h > 0) r = r.slice(h - 1); if (r.length < 4) return 0; return crossCount(r[0], r.slice(1, -1), r[r.length - 1]); }); // the part the planner orders: from where the day's sights begin (after a bag drop) to the end point, without the evening dinner
 if (typeof window !== "undefined") window.__kairouteRoute = i => { bonusMemo = new Map(); mealMemo = new Map(); keptMemo = new Map(); eveMemo = new Map(); avoidMeals = new Set(); const pl = buildPlan(trip.days[i]); if (!pl || pl.error || !pl.items) return null;
   return pl.items.filter(x => x.place && x.type !== "travel").map(x => ({ type: x.type, name: x.place.name, lat: +x.place.lat, lng: +x.place.lng, time: x.time, min: x.place.minutes || 0, hours: x.place.hours || "", leg: x.leg ? (x.leg.how || x.leg.mode) : "" })); };
@@ -6532,7 +6573,7 @@ function renderTrip(d) {
   const hotels = pointList(city, "hotel");
   const needsLodging = ["land", "arrival", "departure", "embark"].includes(t);
   const listKey = t === "port" || t === "embark" ? "cruise" : MODES[d.mode].list;
-  const points = pointList(city, listKey);
+  const points = placedList(city, listKey);
   // Nothing picked and the day planned from a later listed pier or airport than the first (E194 review): that one is shown
   // as the day's, with why the ones before it aren't used, never the first one while the plan uses another.
   const usedP = city && (listKey === "cruise" || listKey === "airport") ? dayPoint(d, city) : null, autoIdx = usedP && usedP.skipped && usedP.usedIdx >= 0 ? usedP.usedIdx : null;
