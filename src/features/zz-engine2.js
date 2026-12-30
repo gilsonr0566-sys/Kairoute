@@ -256,8 +256,13 @@ if (typeof window !== "undefined" && window.ENGINE2 && window.KEngine) (function
     const key = keyOf(city.city), P = (placesWithIsles({ cities: { [key]: 1 } }) || {})[key];
     const mid = () => { const ss = (city.sites || []).filter(x => E.hasPos(x)); return ss.length ? { lat: ss.map(x => +x.lat).sort((a, b) => a - b)[ss.length >> 1], lng: ss.map(x => +x.lng).sort((a, b) => a - b)[ss.length >> 1] } : null; };
     return (P && E.pierAcross(P, p, mid)) || ""; };
+  // Whether something says ships tie up at a listed pier (main.js dayPoint, R-07, E194): its name or map kind, or a ship
+  // pier the place's file maps within 150 m of it (the file's own reading: one for cruise ships).
+  pierBerth = (d, city, p) => { if (!p || !E.hasPos(p)) return false; if (E.berthSaid(p)) return true;
+    const P = city && (window.PLACES2 || {})[keyOf(city.city)];
+    return !!P && [].concat(P.ports || [], P.piers || []).some(x => x && x.cruise === true && E.hasPos(x) && !E.notShipPlace(x) && E.hav(x, p) <= 0.15); };
   window.__kairoutePierAcross = i => { const d = trip.days[i], c = d && cityFor(d); if (!c) return null; const k = d.type === "port" || d.type === "embark" ? "cruise" : (MODES[d.mode] || {}).list;
-    return k === "cruise" ? pointList(c, "cruise").map(x => ({ name: x.name, across: pierAcross(d, c, x) || "", notPier: E.notShipKind(x) || "" })) : []; };
+    return k === "cruise" ? pointList(c, "cruise").map(x => ({ name: x.name, across: pierAcross(d, c, x) || "", notPier: E.notShipKind(x) || "", noBerth: !x.unknown && !E.notShipKind(x) && !berthOf(d, c, x) })) : []; };
   window.__kairoutePackedBuy = packedBuy; window.__kairoutePackedWords = r => packedWords(r);
   // For the phone test: every pier a boat may leave from, and whether a place is reached only by boat.
   window.__kairoutePiers = () => E.piersOf(tripPlans().bucket || {});

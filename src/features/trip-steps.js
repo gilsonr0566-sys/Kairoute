@@ -211,7 +211,7 @@ function tripNeeds() {
     if (d.type === "port" && (d.estimated || !d.portArrive || !d.allAboard)) add("f-parr", `The ship's arrival and all-aboard times in ${place}`);
     const city = cityFor(d), kind = askKind(d);
     if (city && kind && (d.type !== "arrival" || d.mode !== "ship")) { let P = null; try { P = dayPoint(d, city); } catch (e) {}
-      if (!P || unsurePoint(P) || P.notGate || (P.ask && P.ask.length > 1)) add("f-point", kind === "cruise" ? `Which pier the ship docks at in ${place}` : `Which ${kind} you ${d.type === "arrival" ? "arrive at in" : "leave from in"} ${place}`); }
+      if (!P || unsurePoint(P) || P.notGate || (P.ask && P.ask.length > 1)) add("f-point", kind === "cruise" && !ferryDay(d) ? `Which pier the ship docks at in ${place}` : `Which ${kind === "cruise" ? "ferry terminal" : kind} you ${d.type === "arrival" ? "arrive at in" : "leave from in"} ${place}`); } // a ferry's in its own words (E194)
     const stay = d.type === "land" || (d.type === "arrival" && !throughTo(d) && !(d.mode === "ship" && i === trip.days.length - 1)) || (d.type === "departure" && !throughFrom(d));
     const k = cityKeyFor(d) || keyOf(d.destination || "");
     if (stay && k && !seenHotel[k]) { seenHotel[k] = 1; const L = trip.lodging && trip.lodging[k];

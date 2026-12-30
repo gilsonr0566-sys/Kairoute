@@ -36,6 +36,12 @@
 // time; and with no road known after the last safe departure, Dec 30: no later departure named, whom to call only on a
 // port day with the port agent's phone saved, a later departure's arrival without its ride, a later departure not said
 // to be unsafe, nothing said when none is listed, where the port agent's number is said as a fact) must each fail it.
+// Dec 30 (E194): a ship's day whose only listed pier is one nothing says ships tie up at, or one that is no pier by its
+// name, is not planned on screen (the day asks where the ship docks), so it has no time to leave by to read; two of the
+// planted bugs went blind that way (the AI rides thread's review). Such a day is read again on a copy of the trip where
+// that pier is vouched for at the same point (a pier by the map's kind; a road, shop or office renamed as the town's
+// cruise pier), and the planted bugs run on that copy: the pier keeps its point, so the day's rides start and end where
+// they did.
 // Usage: node tools/ui/day-leave-check.cjs [beta2-site/index.html]   TRIPS=sample,g10-dubrovnik (default: the example
 //   trip and every saved test trip)   NO_PROOF=1 skips the proofs.   Exit 1 on any failure, or when a part ran on no day.
 'use strict';
@@ -62,13 +68,20 @@ function serve(dir, name) {
     if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
     s.listen(0, () => r0({ base: 'http://localhost:' + s.address().port + '/', close: () => s.close() })); }); }
+// A trip's listed piers the app plans nothing from (E194: one nothing says ships tie up at, or no pier by its name), by
+// trip: the days, and each pier vouched for on a copy at the same point: a pier's map kind, or in place of a road, shop or
+// office, a stand-in named as a cruise pier (the countdown is what this check reads, wherever the pier is vouched for).
+const VOUCH = {};
+const vouch = V => t => { for (const c of Object.values(t.cities || {})) if (c && c.starts && Array.isArray(c.starts.cruise))
+  c.starts.cruise = c.starts.cruise.map(x => { const v = x && V.piers.find(y => y.name === x.name); if (!v) return x;
+    return Object.assign({}, x, { kind: 'pier' }, v.np ? { name: `${String(c.city || c.name || 'The port').split(/[,(]/)[0].trim()} cruise pier` } : {}); }); };
 const res = [], NT = [], NOPLAN = new Set(); const RAN = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, card: 0, Fnext: 0, Flater: 0, Fnone: 0 }; const SAME = { A: 0, B: 0 }, VIA = { n: 0, own: 0, at: [] }; let days0 = 0, timedSkip = 0, fromStart = 0;
 const check = (name, ok, why) => { res.push({ name, ok }); if (!ok || process.env.VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ': ' + why}`); return ok; };
 const ready = async p => { for (let w = 0; w < 60; w++) { if (await p.evaluate(() => !!(window.__kairouteDays && window.__kairouteDays().length && window.__kairouteLiveTest && window.__kairouteLiveTest.leaveFacts)).catch(() => false)) return true; await p.waitForTimeout(100); } return false; };
 // A trip as the app keeps it (the shared loader, E181), with the phone's position allowed or not.
-async function openTrip(browser, url, name, gps) {
+async function openTrip(browser, url, name, gps, edit) {
   const ctx = await browser.newContext(Object.assign({}, PHONE, gps ? { permissions: ['geolocation'] } : {}));
-  const t = name === 'sample' ? null : savedTrip(name, { id: 'dayleave-' + name });
+  const t = name === 'sample' ? null : savedTrip(name, { id: 'dayleave-' + name }); if (t && edit) edit(t);
   await ctx.addInitScript(SEED, t ? { trip: JSON.stringify(t.trip), cities: JSON.stringify(t.cities) } : null);
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await p.route(u => !/^http:\/\/localhost/.test(String(u)), r => r.fulfill({ status: 503, body: '' }));
@@ -227,17 +240,22 @@ async function partF(browser, url, out, key) {
   if (errs.length) out.push(`${where}: errors in the app: ${errs.slice(0, 2).join(' | ')}`); await ctx.close(); }
 async function runTrip(browser, url, name, opt = {}) {
   if (SCEN[name]) { const out = []; await partF(browser, url, out, name); return { out, n: 1 }; }
-  const out = [], o = await openTrip(browser, url, name, false), p = o.p;
+  const out = [], o = await openTrip(browser, url, name, false, opt.edit), p = o.p;
   if (!o.ok) { await o.ctx.close(); return { out: [`${name}: the app never got ready`], n: 0 }; }
   const days = await p.evaluate(() => window.__kairouteDays()), todo = [];
-  for (let i = 0; i < days.length; i++) { const d = days[i]; if (!/^(port|embark|departure)$/.test(d.type)) continue;
-    const where = `${name} day ${i + 1}`;
+  for (let i = 0; i < days.length; i++) { const d = days[i]; if (!/^(port|embark|departure)$/.test(d.type) || (opt.days && !opt.days.includes(i))) continue;
+    const where = `${name} day ${i + 1}${opt.edit ? ' (its pier vouched for)' : ''}`;
     await p.clock.setFixedTime(new Date('2026-12-01T12:00:00Z')); await goDay(p, i);
     const pre = await p.evaluate(k => ({ a: window.__kairouteLiveTest.alarm(k), F: window.__kairouteLiveTest.leaveFacts(k) }), i).catch(e => ({ err: String(e).slice(0, 120) }));
     // A day the app plans nothing on (offline its pier can't be found, or the place has no guide yet): nothing to count
     // from, so the day gives no time to leave by (one with no plan behind it would be made up).
     if (pre && !pre.err && !pre.a) { const said = await p.evaluate(() => { const v = document.getElementById('view'), c = document.getElementById('cdCard'); return { text: v ? v.innerText.replace(/\s+/g, ' ').trim() : '', card: !!(c && c.offsetParent) }; }).catch(() => ({ text: '', card: false }));
-      NOPLAN.add(where); if (said.card || /\bleave\b[^.]{0,60}\bby\b/i.test(said.text)) out.push(`${where}: the app plans nothing on the day, yet the day gives a time to leave by: "${said.text.slice(0, 160)}"`); continue; }
+      NOPLAN.add(where); if (said.card || /\bleave\b[^.]{0,60}\bby\b/i.test(said.text)) out.push(`${where}: the app plans nothing on the day, yet the day gives a time to leave by: "${said.text.slice(0, 160)}"`);
+      // Its piers as the app reads them: one nothing says ships tie up at, or no pier by its name (and none across the
+      // water), is vouched for on a copy, so the countdown on that day is read too (E194).
+      if (!opt.edit && !opt.only) { const L = await p.evaluate(k => window.__kairoutePierAcross ? window.__kairoutePierAcross(k) : [], i).catch(() => []), v = (L || []).filter(x => x && (x.noBerth || x.notPier));
+        if (v.length && (L || []).every(x => !x.across)) { const V = VOUCH[name] = VOUCH[name] || { days: [], piers: [] }; V.days.push(i); for (const x of v) if (!V.piers.some(y => y.name === x.name)) V.piers.push({ name: x.name, np: !!x.notPier }); } }
+      continue; }
     if (!pre || pre.err || !pre.a || !pre.F || pre.a.leaveBy == null || !pre.F.tail.length) { const said = await p.evaluate(() => { const v = document.getElementById('view'); return v ? v.innerText.replace(/\s+/g, ' ').trim().slice(0, 140) : ''; }).catch(() => '');
       NT.push(`${where}: no countdown before the day (${pre && pre.err ? pre.err : !pre || !pre.a ? 'no plan' : 'no leave-by'}; the day's page says: "${said}")`); continue; }
     const noon = Date.parse(d.date + 'T12:00:00Z'); await p.clock.setFixedTime(new Date(noon));
@@ -279,7 +297,7 @@ async function runTrip(browser, url, name, opt = {}) {
         if (walkP !== walkR || Math.abs(R.min - want) > 0.5) out.push(`E ${where}: the ride layer gives ${R.how} ${R.min} min from ${last.name} back to ${tgt.name}, where the plan's own ride back is ${P0.how} ${want} min (${P0.min} with ${P0.wayBack || 0} min extra for the way back)`); } } }
   if (o.errs.length) out.push(`${name}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close();
   // C: the phone's own position, beside the last place and at the first place.
-  if ((!opt.only || opt.only.includes('C')) && todo.length) { const g = await openTrip(browser, url, name, true), q = g.p;
+  if ((!opt.only || opt.only.includes('C')) && todo.length) { const g = await openTrip(browser, url, name, true, opt.edit), q = g.p;
     for (const D of todo) for (const [x, isLast] of [[D.last, true], [D.first, false]]) {
       if (!x || (!isLast && x === D.last)) continue; const pos = { lat: x.lat + 0.0003, lng: x.lng }; // about 33 m north
       await q.clock.setFixedTime(D.T(x.t + 5)); await g.ctx.setGeolocation({ latitude: pos.lat, longitude: pos.lng, accuracy: 10 });
@@ -299,10 +317,17 @@ async function runTrip(browser, url, name, opt = {}) {
   for (const name of TRIPS) { const r = await runTrip(browser, url, name).catch(e => ({ out: [`error: ${name}: ${String(e.message || e).slice(0, 200)}`], n: 0 }));
     if (!r.n) none.push(name);
     check(`${name}: on the day, the countdown never says to leave later than the plan's own way back allows`, !r.out.length, r.out.slice(0, 8).join('\n      ')); }
+  // The days the app plans nothing on for their pier (E194), on a copy where that pier is vouched for at the same point.
+  for (const [name, V] of Object.entries(VOUCH)) { const r = await runTrip(browser, url, name, { edit: vouch(V), days: V.days }).catch(e => ({ out: [`error: ${name}: ${String(e.message || e).slice(0, 200)}`], n: 0 }));
+    if (r.n) { const k = none.indexOf(name); if (k >= 0) none.splice(k, 1); }
+    if (r.n < V.days.length) NT.push(`${name}: with its pier vouched for, ${V.days.length - r.n} of its days ${V.days.map(i => i + 1).join(', ')} still give no countdown to read`);
+    check(`${name}, its pier vouched for (day ${V.days.map(i => i + 1).join(', ')}): on the day, the countdown never says to leave later than the plan's own way back allows`, !r.out.length, r.out.slice(0, 8).join('\n      ')); }
   for (const k of Object.keys(SCEN)) { const r = await runTrip(browser, url, k).catch(e => ({ out: [`error: ${SCEN[k].where}: ${String(e.message || e).slice(0, 200)}`] }));
     check(`${SCEN[k].where}: after its last safe departure, the taxi back with the plans' own extra time, and none by road from across the water, where the card gives a next step`, !r.out.length, r.out.slice(0, 4).join('\n      ')); }
   const real = { days: days0, ran: Object.assign({}, RAN), same: Object.assign({}, SAME), timed: timedSkip, nt: NT.length, via: Object.assign({}, VIA), start: fromStart, noPlan: [...NOPLAN] };
   console.log(`${real.noPlan.length} days the app plans nothing on here, each giving no time to leave by${real.noPlan.length ? ': ' + real.noPlan.join(', ') : ''}`);
+  const vd = Object.values(VOUCH).reduce((a, V) => a + V.days.length, 0);
+  console.log(`${vd} of them read again on a copy where the pier is vouched for at the same point (E194)${vd ? ': ' + Object.entries(VOUCH).map(([n, V]) => `${n} day ${V.days.map(i => i + 1).join(', ')} (${V.piers.map(x => x.name + (x.np ? ', a stand-in for it' : ', a pier by its map kind')).join('; ')})`).join('; ') : ''}`);
   console.log(`read ${real.days} days with a time to be back (none on ${none.length} trips${none.length ? ': ' + none.join(', ') : ''})`);
   console.log(`ran: A last place ${RAN.A} (${SAME.A} the plan's own), B other places ${RAN.B} (${SAME.B} at the latest the rule allows; ${timedSkip} timed on a listed departure, not judged), C phone ${RAN.C}, D chosen ${RAN.D}, E ride layer ${RAN.E}, F taxi after the last departure ${RAN.F} (a next step with no road known ${RAN.Fnext}: a later departure named ${RAN.Flater}, none listed ${RAN.Fnone}), card ${RAN.card}`);
   console.log(`with bags or a cable car on the way: ${VIA.n} moments, ${VIA.own} where the whole way back from there needs more than the plan's own${VIA.own ? ' (' + VIA.at.slice(0, 4).join('; ') + ')' : ''}; ${fromStart} days with no stop or meal, counted from their start`);
@@ -335,7 +360,7 @@ async function runTrip(browser, url, name, opt = {}) {
     for (const [what, from, to, want, trips, only] of PLANTS) { planted++;
       const n = html.split(from).length - 1; if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${from.slice(0, 50)}" is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html'); const found = [];
-      for (const name of trips) { const r = await runTrip(browser, s2.base + 'index.html', name, { only }).catch(e => ({ out: [`error: ${String(e.message || e).slice(0, 120)}`] })); found.push(...r.out); }
+      for (const name of trips) { const r = await runTrip(browser, s2.base + 'index.html', name, Object.assign({ only }, VOUCH[name] ? { edit: vouch(VOUCH[name]) } : {})).catch(e => ({ out: [`error: ${String(e.message || e).slice(0, 120)}`] })); found.push(...r.out); }
       s2.close(); const re = new RegExp(want), hit = found.filter(x => re.test(x)); if (hit.length) caught++;
       check(`proof: the planted bug "${what}" is caught`, hit.length > 0, `the check did not see it (${found.length ? found[0].slice(0, 160) : 'nothing found'}): it is blind`);
       if (hit.length && process.env.VERBOSE) for (const h of hit.slice(0, 3)) console.log(`   caught: ${h.slice(0, 240)}`); }

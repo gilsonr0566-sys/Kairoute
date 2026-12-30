@@ -22,7 +22,10 @@ const fails = []; const SHOT = process.env.SHOT;
       { title: 'Aeroporto (Testville Metro)', lat: 40.06, lng: -20.06, extract: 'Aeroporto is a station on the Red Line of the Testville Metro.' },
       { title: 'Old Testville Airport', lat: 39.90, lng: -19.90, extract: 'Old Testville Airport (IATA: OTV) was the main airport of Testville until it closed in 2001.' }],
       map: [{ name: 'Testville Airport Terminal 2', lat: 40.07, lng: -20.05, kind: 'terminal' }, { name: 'Testville Hospital Heliport', lat: 40.01, lng: -20.0, kind: 'helipad' }, { name: 'Testville Gliding Club Airfield', lat: 40.12, lng: -20.12, kind: 'aerodrome' }] },
-    'Testville international airport': { wiki: [{ title: 'Testville South Airport', lat: 39.85, lng: -20.10, extract: 'Testville South Airport (IATA: TVS, ICAO: XTVS) is a smaller airport south of Testville with flights to nearby islands.' }], map: [] } };
+    'Testville international airport': { wiki: [{ title: 'Testville South Airport', lat: 39.85, lng: -20.10, extract: 'Testville South Airport (IATA: TVS, ICAO: XTVS) is a smaller airport south of Testville with flights to nearby islands.' }], map: [] },
+    // A cruise terminal whose name says nothing of ships, mapped as a cruise terminal (R-07, E194: a day is planned only
+    // from a pier something says ships tie up at, and the map's kind is one of those things, so it is kept with the pier).
+    'Testville cruise terminal': { wiki: [], map: [{ name: 'Testville Terminal B', lat: 40.02, lng: -20.01, kind: 'cruise_terminal' }] } };
   await ctx.route(u => !/^http:\/\/localhost/.test(String(u)), r => { const u = new URL(r.request().url()), H = { 'access-control-allow-origin': '*' };
     if (/workers\.dev/.test(u.hostname) && u.pathname === '/status') return r.fulfill({ status: 200, contentType: 'application/json', headers: H, body: '{"ok":true,"on":false}' });
     // The map and encyclopedia lookup (/ground) for a made-up city: one real airport, a second real one, and places that
@@ -67,6 +70,9 @@ const fails = []; const SHOT = process.env.SHOT;
   { const st = await p.evaluate(C => window.__kairouteSrcStarts('Testville, Testland', C).then(s => s.airport.map(x => x.name)), C0).catch(e => ['error: ' + e]);
     const want = ['Testville Airport', 'Testville South Airport'];
     if (st.length !== want.length || want.some(n => !st.includes(n))) fails.push('airports offered for a city: ' + JSON.stringify(st) + ', wanted only ' + JSON.stringify(want)); }
+  // E194: the cruise pier the map search finds keeps the map's kind for it (a guide built from sources saves it).
+  { const st = await p.evaluate(C => window.__kairouteSrcStarts('Testville, Testland', C).then(s => s.cruise.map(x => x.name + ' (' + (x.kind || 'no kind') + ')')), C0).catch(e => ['error: ' + e]);
+    if (!st.includes('Testville Terminal B (cruise_terminal)')) fails.push('the cruise pier found for a city does not keep the map\'s kind for it: ' + JSON.stringify(st) + ', wanted "Testville Terminal B (cruise_terminal)"'); }
   const air = days.find(d => d.mode === 'flight');
   if (air) {
     const setList = list => p.evaluate(([i, list]) => { const c = window.__kairouteCityOf(i); c.starts = c.starts || {}; if (!c.__was) c.__was = (c.starts.airport || []).slice(); const any = c.__was[0] || (c.sites || [])[0];
@@ -81,6 +87,21 @@ const fails = []; const SHOT = process.env.SHOT;
     await setList([{ name: 'Test International Airport', dy: 0.01 }, { name: 'Test Airport Terminal 3', dy: 0.06 }]); await p.waitForTimeout(2000);
     t = await mainText();
     if (/Terminal 3/.test(t)) fails.push('a terminal on its own is offered or used as the airport: ' + (t.split('\n').find(x => /Terminal 3/.test(x)) || ''));
+    // A heliport listed first and a real airport after it, nothing picked: the day is planned from the airport and says so,
+    // naming the heliport and why it isn't used, and Edit this day shows the airport with the same reason, never the
+    // heliport while the plan uses the airport (Dec 30, the E194 review: a switch to a later listed one was said nowhere).
+    await setList([{ name: 'Test City Heliport', dy: 0.01 }, { name: 'Test International Airport', dy: 0.02 }]); await p.waitForTimeout(2000);
+    t = await mainText();
+    { const note = (t.split('\n').find(x => /^Planned from /.test(x.trim())) || '').trim();
+      if (!/^Planned from Test International Airport\. Test City Heliport, listed first for this trip, isn't an airport with passenger flights that I know of, so it isn't used\. If your booking names another airport, choose it in Edit this day\.$/.test(note)) fails.push('a heliport listed before the airport: the day does not say it is planned from the airport and why the heliport is not used: ' + (note || t.slice(0, 400)));
+      if (/Out of Test City Heliport|Leave for Test City Heliport|At Test City Heliport/i.test(t)) fails.push('a heliport listed before the airport: the day is planned from the heliport');
+      await p.evaluate(i => window.__kairouteGo('trip', i), air.i); await p.waitForTimeout(800);
+      const ed = await p.evaluate(() => { const s = document.getElementById('f-point'), h = s && s.parentElement && s.parentElement.querySelector('.hint');
+        return s ? { sel: s.selectedOptions[0] ? s.selectedOptions[0].textContent.trim() : '', hint: h ? h.textContent.replace(/\s+/g, ' ').trim() : '' } : null; });
+      if (!ed) fails.push('a heliport listed before the airport: Edit this day has no airport to choose');
+      else { if (ed.sel !== 'Test International Airport') fails.push('a heliport listed before the airport: Edit this day shows ' + (ed.sel || 'none') + ' as the airport while the plan uses Test International Airport');
+        if (!/Test City Heliport, listed first for this trip, isn't an airport with passenger flights/.test(ed.hint)) fails.push("a heliport listed before the airport: Edit this day doesn't say why the heliport isn't used: " + (ed.hint || 'no hint')); }
+      await p.evaluate(i => window.__kairouteAt(i, 'plan'), air.i); await p.waitForTimeout(800); }
     // Typed by name: a terminal and a heliport the map finds are never offered, and the traveler is told why.
     await setList([{ name: 'Test City Heliport', dy: 0.01 }]); await p.waitForTimeout(1500);
     const c = await p.evaluate(i => { const s = (window.__kairouteCityOf(i).sites || [])[0]; return { lat: +s.lat, lng: +s.lng }; }, air.i);

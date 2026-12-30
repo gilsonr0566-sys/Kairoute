@@ -49,8 +49,9 @@ async function sourceGuide(d) {
   const starts = await srcStarts(label, area, port, src.center, d);
   const c = cleanCity(Object.assign({}, raw, { sites: [], farther: [], starts }), label);
   Object.assign(c, { sites: tmp.sites, farther: [], ai: false, srcGuide: SRCG_V, grounded: true, startsOk: STARTS_V, area: label, eatsV: raw.eatsV || 0, verified: raw.verified || 0 });
-  // cleanCity drops a start's "unknown" mark: put it back, so a day is never planned from a guessed port or airport.
-  for (const k of Object.keys(starts)) (starts[k] || []).forEach((p, i) => { if (p.unknown && c.starts[k][i]) c.starts[k][i].unknown = true; });
+  // cleanCity drops a start's "unknown" mark: put it back, so a day is never planned from a guessed port or airport; the
+  // same for the map's kind (a day is planned only from a pier something says ships tie up at, E194).
+  for (const k of Object.keys(starts)) (starts[k] || []).forEach((p, i) => { if (p.unknown && c.starts[k][i]) c.starts[k][i].unknown = true; if (p.kind && c.starts[k][i]) c.starts[k][i].kind = String(p.kind); });
   // The day trips travelers suggest, where a real line gets there, are part of the guide from the start.
   try { await farNoAI(c, src, true); } catch (e) {}
   return c;
@@ -117,9 +118,12 @@ async function srcStarts(label, area, port, centre, d) {
   const starts = { cruise: [], airport: [], station: [], hotel: [], point: [] };
   for (const k of ["airport", "station", "cruise"]) {
     let p = found(k);
-    if (Array.isArray(p)) { p.forEach(x => starts[k].push({ name: x.name, lat: x.lat, lng: x.lng, note: "" })); continue; }
+    // Each keeps the map's kind for it, where the map gave one (R-07, E194: a day is planned only from a pier something
+    // says ships tie up at, its name or this kind).
+    const kindOf = x => x && typeof x.kind === "string" && x.kind ? { kind: x.kind } : {};
+    if (Array.isArray(p)) { p.forEach(x => starts[k].push(Object.assign({ name: x.name, lat: x.lat, lng: x.lng, note: "" }, kindOf(x)))); continue; }
     if (!p && k !== "station") { const g = knownGate(k, { name: k === "cruise" ? Pn : A + " airport" }, centre, k === "cruise" && gate ? 300 : SG_KIND[k].km); if (g) p = { name: g.name, lat: g.lat, lng: g.lng }; }
-    starts[k].push(p ? { name: p.name, lat: p.lat, lng: p.lng, note: "" } : { name: (k === "cruise" ? "Cruise port of " + Pn : k === "airport" ? A + " airport" : A + " main station"), lat: centre.lat, lng: centre.lng, note: "", unknown: true });
+    starts[k].push(p ? Object.assign({ name: p.name, lat: p.lat, lng: p.lng, note: "" }, kindOf(p)) : { name: (k === "cruise" ? "Cruise port of " + Pn : k === "airport" ? A + " airport" : A + " main station"), lat: centre.lat, lng: centre.lng, note: "", unknown: true });
   }
   // A port named apart from its city with no pier found near the city: looked for again around the port itself, found
   // from its own encyclopedia article (Round 2 re-check: a port 120 km from the city it serves was searched for only
@@ -128,7 +132,7 @@ async function srcStarts(label, area, port, centre, d) {
     const at = res.flatMap(x => (x && x.wiki) || []).find(w => w && w.lat != null && KEngine.fin(w.lat) && KEngine.fin(w.lng) && nameMatch(Pn, w.title || ""));
     if (at) try { const r = await fetch(freeAI.url + "/ground", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ city: Pn, names: ask.cruise, center: { lat: +at.lat, lng: +at.lng } }) });
       if (r.ok) { const j = await r.json(); if (Array.isArray(j.results)) { const p = found("cruise", j.results, ask.cruise, { lat: +at.lat, lng: +at.lng });
-        if (p) starts.cruise = (Array.isArray(p) ? p : [p]).map(x => ({ name: x.name, lat: x.lat, lng: x.lng, note: "" })); } } } catch (e) {}
+        if (p) starts.cruise = (Array.isArray(p) ? p : [p]).map(x => Object.assign({ name: x.name, lat: x.lat, lng: x.lng, note: "" }, x.kind ? { kind: String(x.kind) } : {})); } } } catch (e) {}
   }
   starts.hotel.push({ name: "Hotel in central " + A, lat: centre.lat, lng: centre.lng, note: "Add your own hotel on the Trip page for exact times." });
   starts.point.push({ name: "Central " + A, lat: centre.lat, lng: centre.lng, note: "" });
