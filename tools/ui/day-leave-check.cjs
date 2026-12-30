@@ -21,7 +21,8 @@
 //      next step on every kind of day with a time to be back (a ship day, a boarding day, a day leaving by ferry): the
 //      next departure the timetable lists that can still be caught, said as not safe, with when it gets there by the
 //      timetable's own times and whether that is after all aboard or the departure itself (or, with none listed, that a
-//      later one is not confirmed), and whom to call;
+//      later one is not confirmed), and whom to call (with no port agent's phone saved, where its number usually is:
+//      never as a fact the trip doesn't hold, Dec 30, E196);
 //   and on every moment the card says the leave-by the countdown gives (or, with no safe departure left, the taxi).
 // Dec 29 (E189): on the day the countdown took the app's older estimate (no timetables, no island outlines, no extra
 // time under half an hour) where the plans use their own ride layer, so at the day's last place it said to leave later
@@ -34,7 +35,7 @@
 // read as across the water; the taxi after the last safe departure on the older road guess; the card saying another
 // time; and with no road known after the last safe departure, Dec 30: no later departure named, whom to call only on a
 // port day with the port agent's phone saved, a later departure's arrival without its ride, a later departure not said
-// to be unsafe, nothing said when none is listed) must each fail it.
+// to be unsafe, nothing said when none is listed, where the port agent's number is said as a fact) must each fail it.
 // Usage: node tools/ui/day-leave-check.cjs [beta2-site/index.html]   TRIPS=sample,g10-dubrovnik (default: the example
 //   trip and every saved test trip)   NO_PROOF=1 skips the proofs.   Exit 1 on any failure, or when a part ran on no day.
 'use strict';
@@ -149,6 +150,8 @@ const CALL = { port: /call the port agent now/i, embark: /call your cruise line 
 async function nextStep(p, S, day, G, tq, at, F, w, out) {
   const said = G.sub + ' ' + G.msg, says = m => clocks(m).some(c => said.toLowerCase().includes(c)), kind = day.type === 'departure' ? day.mode : day.type; RAN.Fnext++;
   if (!CALL[kind] || !CALL[kind].test(G.msg)) out.push(`${w}: the card gives no one to call (a ${kind} day): "${G.msg.slice(0, 220)}"`);
+  // With no port agent's phone saved, where its number is is said as likely, never as a fact the trip doesn't hold (R-18, E196).
+  else if (kind === 'port' && !day.portAgent && (!/usually in your cruise documents/i.test(G.msg) || /\bthe number is in your cruise documents/i.test(G.msg))) out.push(`${w}: with no port agent's phone saved, the card says where the number is as a fact: "${G.msg.slice(0, 220)}"`);
   const X0 = await rideNow(p, 1, { name: 'where you are', lat: ISLE.lat, lng: ISLE.lng }, at), extra = X0 && Number.isFinite(X0.min) ? X0.min : null;
   if (extra == null) { NT.push(`${w}: the ride hook gives no ride from the phone to ${at.name}, so the next departure is not tested`); return; }
   if (Math.abs((G.r.extra || 0) - extra) > 0.5) out.push(`${w}: the countdown takes ${G.r.extra} min from here to ${at.name}, where the plans' own ride is ${extra} min`);
@@ -327,7 +330,8 @@ async function runTrip(browser, url, name, opt = {}) {
       ["whom to call only on a port day with the port agent's phone saved (as before)", '${laterSays(R, d, st, dest, fromTxt)} ${strandedCall(d)}`', '${laterSays(R, d, st, dest, fromTxt)}` + (d.portAgent && d.type === "port" ? " If you can\'t make all aboard, call the port agent: " + d.portAgent + "." : "")', '^F .*no one to call', ['naples-embark'], ['F']],
       ["a later departure's arrival without its ride", 'arr: laterDep.t - laterDep.lead + laterDep.dur + after', 'arr: laterDep.t', '^F .*gets there', ['naples-morning'], ['F']],
       ['a later departure not said to be unsafe', "${why}: it isn't safe.`", '${why}.`', "^F .*isn't safe", ['naples-morning'], ['F']],
-      ['nothing said when no later departure is listed', 'if (!L) return `No later ${R.word} is listed in the timetable we have, so a later one is not confirmed.`;', 'if (!L) return "";', '^F .*says nothing', ['naples-embark'], ['F']]];
+      ['nothing said when no later departure is listed', 'if (!L) return `No later ${R.word} is listed in the timetable we have, so a later one is not confirmed.`;', 'if (!L) return "";', '^F .*says nothing', ['naples-embark'], ['F']],
+      ["where the port agent's number is said as a fact (as before the E191 review's note, E196)", 'the number is usually in your cruise documents for each port.', 'the number is in your cruise documents for each port.', '^F .*as a fact', ['naples-morning'], ['F']]];
     for (const [what, from, to, want, trips, only] of PLANTS) { planted++;
       const n = html.split(from).length - 1; if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${from.slice(0, 50)}" is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html'); const found = [];
