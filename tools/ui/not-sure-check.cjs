@@ -165,6 +165,8 @@ async function runTrip(browser, url, name, opt = {}) {
   for (const x of BDAYS) console.log('part B ' + x);
   for (const x of NT) console.log('NOT TESTED ' + x);
   for (const [k, n] of Object.entries(RAN)) if (!n) check(`part B "${k}" ran`, false, 'NOT TESTED on any day');
+  // (The summary counts the real run only: the proofs below read days too, Dec 29 review of E188.)
+  const real = { days: daysRead, marked, nt: NT.length };
   // Its own proofs: one planted bug at a time on a copy of the built app.
   let planted = 0, caught = 0;
   if (!process.env.NO_PROOF) {
@@ -190,6 +192,6 @@ async function runTrip(browser, url, name, opt = {}) {
     fs.rmSync(tmp, { recursive: true, force: true }); }
   await browser.close(); srv.close();
   const f = res.filter(r => !r.ok).length, proofs = process.env.NO_PROOF ? 'planted bugs NOT TESTED (NO_PROOF set)' : `${caught} of ${planted} planted bugs caught`;
-  console.log(`\nNot-sure places (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${daysRead} days read, ${marked} with a place marked not sure; ${NT.length} parts NOT TESTED (listed); ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
-  process.exitCode = f || !marked ? 1 : 0;
+  console.log(`\nNot-sure places (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.days} days read, ${real.marked} with a place marked not sure; ${real.nt} parts NOT TESTED (listed); ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
+  process.exitCode = f || !real.marked ? 1 : 0;
 })().catch(e => { console.error('FAIL not-sure check crashed:', e); process.exitCode = 2; });

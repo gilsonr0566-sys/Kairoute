@@ -27,6 +27,13 @@
   const nameId = x => { const k = String(E.latin(x.name) || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/ /g, "-");
     return k || "at-" + (+x.lat).toFixed(5) + "-" + (+x.lng).toFixed(5); };
   const eatPos = x => x && E.fin(x[1]) && E.fin(x[2]) ? { lat: x[1], lng: x[2] } : null; // a map place to eat: [name, lat, lng, hours, kind]
+  // The islands of a place that are never across the water from where its traveler is: an island EVERY day of the place
+  // starts from (the ship's pier, a hotel; see applyPlaces). One rule for the plans and for a ride from any point on the
+  // day (zz-engine2.js planRide: the countdown, Get there; Dec 29, E189).
+  E.homeIsles = (P, b, key) => { const shapes = P && P.islands && P.islands.shapes;
+    const isleOf = p => p && E.fin(p.lat) && E.fin(p.lng) ? ((E.islandAt(shapes, p) || {}).id || "-") : null;
+    const dayHomes = ((b && b.days) || []).filter(d => d.city === key).map(d => [d.point, d.lodging, d.hotel].map(isleOf).filter(Boolean)).filter(h => h.length);
+    return new Set(dayHomes.length ? dayHomes[0].filter(id => id !== "-" && dayHomes.every(h => h.every(x => x === id))) : []); };
   E.applyPlaces = (bucket, places) => {
     const b = copy(bucket), notes = b.placeNotes = [];
     const guides = b.cities || {};
@@ -75,9 +82,7 @@
       // the water from itself (Nov 24 Venice build: the cruise terminal's own islet came back as "no way there on foot").
       // Only an island EVERY day of the place starts from: a stay on an island no path reaches, with another day starting on
       // the main island, keeps it across the water (a boat from there; independent review of cce49f79).
-      const isleOf = p => p && E.fin(p.lat) && E.fin(p.lng) ? ((E.islandAt(P.islands && P.islands.shapes, p) || {}).id || "-") : null;
-      const dayHomes = (b.days || []).filter(d => d.city === key).map(d => [d.point, d.lodging, d.hotel].map(isleOf).filter(Boolean)).filter(h => h.length);
-      const homes = new Set(dayHomes.length ? dayHomes[0].filter(id => id !== "-" && dayHomes.every(h => h.every(x => x === id))) : []);
+      const homes = E.homeIsles(P, b, key);
       const across = s => { if (!s || s.acrossWater || !P.islands || !Array.isArray(P.islands.shapes)) return;
         const sh = E.islandAt(P.islands.shapes, s); if (sh && sh.id !== P.islands.centreShape && !homes.has(sh.id) && sh.walk === false) s.acrossWater = sh.name || true; };
       // Every listed sight shows its English name (tools/places/en-names.cjs: the English Wikipedia title, else the

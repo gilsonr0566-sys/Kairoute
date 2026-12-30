@@ -6,6 +6,11 @@
   // Extra time on the way back to a ship, train or plane for t minutes of riding: none under 10, then half of it up to 15,
   // then 30% (at least 15). It only grows with the riding.
   E.slackFor = t => t < 10 ? 0 : t < 30 ? Math.min(15, Math.ceil(t / 2 / 5) * 5) : Math.max(15, Math.round(t * 0.3 / 5) * 5);
+  // The extra time a way back to a ship, train or plane needs on top of what its rides already carry (rides: { mode, min,
+  // slack }): E.slackFor of its riding that isn't on foot, less the extra already in it. One rule for the day's end (walkDay,
+  // below) and for the countdown on the day, from wherever the traveler is (Dec 29, E189).
+  E.wayBackNeed = rides => { const has = rides.reduce((a, x) => a + (+x.slack || 0), 0), base = rides.reduce((a, x) => a + (x.mode === "walk" ? 0 : +x.min || 0), 0) - has;
+    return Math.max(0, E.slackFor(base) - has); };
   E.MEAL_SEATED = 15; // minutes early at a place to eat that are no idle wait
   // seq: stops and meals in order. win: the day's window. ride(a, b) -> leg { min, mode }. siteDay(id) -> today's hours facts.
   // from: { r, k } resumes from an earlier walk r of the same day whose first k stops match seq (lunch tried in each
@@ -209,8 +214,7 @@
     // took the extra off the long taxi back from a far site). Every ride after the day's farthest place counts, and the
     // extra slides with their time (E.slackFor), never less than what the rides already carry.
     if (win.hard && Z && E.hasPos(Z)) {
-      const back = items.slice(backFrom()).filter(x => x.t === "ride"), has = back.reduce((a, x) => a + (x.slack || 0), 0);
-      const base = back.reduce((a, x) => a + (x.mode === "walk" ? 0 : x.min || 0), 0) - has, need = E.slackFor(base) - has;
+      const back = items.slice(backFrom()).filter(x => x.t === "ride"), need = E.wayBackNeed(back);
       // It sits on the last ride, into the ship: the time to leave the last stop comes that much earlier.
       const last = back[back.length - 1];
       if (need > 0 && last) { last.min += need; last.slack = (last.slack || 0) + need; last.wayBack = need; rideMin += need; clock += need; const e = items[items.length - 1]; if (e.t === "end") e.at += need; }
