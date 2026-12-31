@@ -28,6 +28,15 @@ async function open(browser, url) {
   return { p, ctx, errs };
 }
 const dayIdx = (p, re) => p.evaluate(src => window.__kairouteDays().findIndex(d => new RegExp(src, 'i').test(d.dest)), re.source);
+// The app's opening checks (Dec 31, E207): for a few seconds after the app opens, the water check hasn't had its turn for
+// a place's stops yet, and a ship day leaves the stops still waiting out of its plan on purpose (part 7 reads that wait on
+// screen). Once the app opened in a second or two, readings made in those seconds read that wait, not the trip: a reading
+// that compares the trip across a reload first waits for every day's stops to have had their turn and the background
+// seeding to end. True once they have; false if they still haven't after 60 s, and the check that waited then fails.
+const settled = p => p.waitForFunction(() => { const W = window.__kairouteWater, ds = window.__kairouteDays ? window.__kairouteDays() : [];
+  if (!W || !W.state || !ds.length) return false;
+  for (let i = 0; i < ds.length; i++) { const s = W.state(i); if (s && s.waits && s.waits.length) return false; }
+  return !window.__kairouteSettled || window.__kairouteSettled(); }, null, { timeout: 60000, polling: 250 }).then(() => true, () => false);
 const boxes = p => p.$$eval('input[data-site]', xs => xs.map(x => ({ id: x.dataset.site, on: x.checked })));
 async function tapBox(p, id) {
   if (!(await p.$(`input[data-site="${id}"]`))) return false; // not offered at all: the check that wanted it reports the leak
@@ -326,10 +335,10 @@ async function tapTimes(p) { const out = []; const n = await p.evaluate(() => wi
       if (!id) { if (went) continue; done = { i, id: '(none)', went }; continue; }
       const ok = await tapBox(p, id);
       const has = () => p.evaluate(([i, id]) => ((window.__kairouteEngine2()[i].items || []).some(x => x.t === 'stop' && String(x.id) === String(id) && !x.bonus) || (window.__kairouteEngine2()[i].folded || []).map(String).includes(String(id))), [i, id]);
-      const now = ok && await has(); await p.reload(); await p.waitForTimeout(6000);
-      done = { i, id, went, ok, now, after: await has() }; }
+      const now = ok && await has(); await p.reload(); await p.waitForTimeout(6000); const calm = await settled(p);
+      done = { i, id, went, ok, now, calm, after: await has() }; }
     check('No day plan has a sight the app added on its own', !extra.length, extra.slice(0, 3).join('; '));
-    check('Free time\'s "See what fits" opens the sights that fit, and ticking one makes it a pick that stays after a reload', !!done && done.went && done.ok && done.now && done.after, !done ? 'no day offered a sight in its free time' : `day ${done.i + 1} ${done.id}: ${!done.went ? '"See what fits" did not open Choose sights' : !done.ok ? 'could not tick' : !done.now ? 'not on the plan' : 'gone after a reload'}`); }
+    check('Free time\'s "See what fits" opens the sights that fit, and ticking one makes it a pick that stays after a reload', !!done && done.went && done.ok && done.now && done.calm && done.after, !done ? 'no day offered a sight in its free time' : `day ${done.i + 1} ${done.id}: ${!done.went ? '"See what fits" did not open Choose sights' : !done.ok ? 'could not tick' : !done.now ? 'not on the plan' : !done.calm ? "the app's opening checks had not ended 60 s after the reload" : 'gone after a reload'}`); }
 
   // 2a2. A fold opened by the traveler (its title carries a count) stays open when a sight inside it is ticked.
   { const det = await p.$('#view details:not([open]) input[data-site]');
@@ -348,9 +357,9 @@ async function tapTimes(p) { const out = []; const n = await p.evaluate(() => wi
       await p.evaluate(i => { window.__kairouteGo('day', i); window.__kairouteGo('sites'); }, o); await p.waitForTimeout(600);
       const yp2 = p.locator('[data-act="picksfold"][aria-expanded="false"]').first(); if (await yp2.isVisible().catch(() => false)) { await yp2.tap(); await p.waitForTimeout(400); }
       const on = (await boxes(p)).filter(b => b.on); if (on.length) await tapBox(p, on[0].id);
-      await p.reload(); await p.waitForTimeout(6000);
+      await p.reload(); await p.waitForTimeout(6000); const calm = await settled(p);
       const st = await p.evaluate(i => window.__kairouteReady.state(i), h), hp2 = await p.evaluate(i => JSON.stringify((window.__kairouteEngine2()[i].items || []).filter(x => x.t === 'stop').map(x => x.id)), h);
-      check(`A hearted day stays as it was after changes on another day and a reload (day ${h + 1})`, st === 'ok' && hp === hp2, `heart: ${st}; stops ${hp} -> ${hp2}`); } }
+      check(`A hearted day stays as it was after changes on another day and a reload (day ${h + 1})`, calm && st === 'ok' && hp === hp2, calm ? `heart: ${st}; stops ${hp} -> ${hp2}` : "the app's opening checks had not ended 60 s after the reload"); } }
 
   // 2c. Every day of the trip: empty it, then pick one sight in town and one day trip; both stay and are planned.
   if (process.env.FULL) { const days = await p.evaluate(() => window.__kairouteDays()); const bad = [];
@@ -407,10 +416,11 @@ async function tapTimes(p) { const out = []; const n = await p.evaluate(() => wi
     const fbtn = await p.$('[data-act="tlview"][data-v="full"]'); if (fbtn) { await fbtn.evaluate(b => b.click()); await p.waitForTimeout(400); } } }
 
   // 3. Reload: the trip comes back as it was (the traveler's Naples list kept), and every other day is planned the same.
-  const before = await p.evaluate(() => JSON.stringify(window.__kairouteEngine2().map(d => (d.items || []).filter(x => x.t === 'stop').map(x => x.id))));
-  await p.reload(); await p.waitForTimeout(6000);
+  const calmB = await settled(p), before = await p.evaluate(() => JSON.stringify(window.__kairouteEngine2().map(d => (d.items || []).filter(x => x.t === 'stop').map(x => x.id))));
+  await p.reload(); await p.waitForTimeout(6000); const calmA = await settled(p);
   const after = await p.evaluate(() => JSON.stringify(window.__kairouteEngine2().map(d => (d.items || []).filter(x => x.t === 'stop').map(x => x.id))));
-  check('After a reload every day is planned the same', before === after, 'plans changed on reload');
+  { const A = JSON.parse(before), B = JSON.parse(after), moved = A.map((x, i) => JSON.stringify(x) === JSON.stringify(B[i]) ? null : `day ${i + 1}: ${x.join(', ') || 'no stops'} -> ${(B[i] || []).join(', ') || 'no stops'}`).filter(Boolean);
+    check('After a reload every day is planned the same', calmB && calmA && before === after, !(calmB && calmA) ? `the app's opening checks had not ended 60 s ${calmB ? 'after' : 'before'} the reload` : 'plans changed on reload: ' + moved.slice(0, 3).join('; ')); }
 
   // 3b. Picker and plan agree on every day (Nov 18, Madrid: a day the app seeded empty was filled by the engine while its
   // picker showed nothing ticked, so the traveler could neither see nor untick what the plan had). Every stop the plan

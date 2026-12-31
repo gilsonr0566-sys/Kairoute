@@ -344,6 +344,8 @@ jobs:
     name: "5 Phone flow on the Beta 2 build"
     runs-on: ubuntu-latest
     timeout-minutes: 60  # + the steady sights check at 3 screen sizes (Nov 23); Dec 3 every step passed in 45.5 min and 45 cut it off (run 47159238231)
+    # Dec 31 (E164 sum, with the opening check, E207): the part's last 6 runs took 26.8 to 35.5 min (slowest run 52589756351);
+    # the opening check took 1.3 min on Claude's machine (its time on a runner is read on its first run): 36.75 min x 1.35 + 0.7 = 50.3 min, under 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -351,6 +353,8 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - run: VERBOSE=1 node tools/beta2/flow-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - if: always() # R-25 (E207): the app reopens with a trip in it within 6 s at a phone's speed (CPU slowed 4 times), and the countdown still counts where it shows; 1 planted bug every run
+        run: node tools/ui/open-speed-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/ui/steady-sights-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
@@ -494,16 +498,19 @@ jobs:
     # the test trips); no check compared the countdown's time on the day with the plan's.
     # Dec 30 (the E191 review): after the last safe boat from an island, with no road known, the card gave no next step
     # beyond the port agent's phone, and only on a port day with it saved.
-    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (18 planted bugs caught)"
+    # Dec 31 (E209): a spot chosen on the card was kept as its number in the card's list for the whole app: the phone's
+    # Back button to another day counted from the place at that number there, and after a re-plan from it the shorter list
+    # had a place further on at that number.
+    name: "5f The countdown on the day itself: from the plan's place, the phone's position and a spot chosen, never later than the plan's own way back allows; a spot chosen counts on its own day only, through the phone's Back button and a re-plan; the taxi after the last train, none by road from across the water, and a next step there on every kind of day (21 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 21  # Dec 30 (E191 and its review, E196; and the review of E194, its days that now ask read again on vouched copies: 786 s with 88 days and 18 planted bugs beside other checks): the whole check took up to 14.47 min in a 4-core container (868 s in one run with 17 planted bugs, 807 s in another, and 807 s with 18: 43 trips and 86 days, four stand-in days and its planted bugs; the Dec 29 version took 10.97 min on a runner, gate 52656709672) and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 20.2
+    timeout-minutes: 26  # Dec 31 (E209: the Back button and re-plan tests, and 3 more planted bugs): the whole check took 1113 s (18.55 min) in a 4-core container (43 trips, 88 days, the Back button on 7 trips and a re-plan on 27, 21 planted bugs; before, up to 14.47 min with 18), and the setup takes about 0.7 min on a runner (part 5c, run 52568245895), so a runner 1.35 times slower needs 18.55 x 1.35 + 0.7 = 25.7 min, under 26
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and four Naples days with a train back on a stand-in timetable (a ship day, a morning call, a boarding day and a day leaving by ferry; the phone on an island after the last one), phone size, with its 18 planted bugs (R-03, R-06, R-18, E189, E191, E196)
+      - name: Every ship, train and flight day of the example trip and of every saved test trip on the day itself, and four Naples days with a train back on a stand-in timetable (a ship day, a morning call, a boarding day and a day leaving by ferry; the phone on an island after the last one), phone size, a spot chosen and the phone's Back button to another day, and a re-plan from a spot chosen, with its 21 planted bugs (R-03, R-06, R-18, E189, E191, E196, E209)
         run: node tools/ui/day-leave-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
@@ -533,9 +540,12 @@ jobs:
     # station spot as sure when the map didn't find it.
     # (E202) Saving a written guide dropped those marks, so its day was planned from the guide's own spot anyway; no check
     # built a guide through that step. (E203) Such a day said "It's being looked up again", though nothing looks it up again.
-    name: "5g A ship's pier across the water from its place, also one the traveler named, no pier for a ship by its name, or one nothing says ships tie up at: never planned from; the day asks which pier (a ferry's day which terminal), says why, and offers the other piers; a day planned from a later listed pier says so (43 planted bugs caught); a pier or airport a guide lists but the map couldn't place takes a known terminal only when its name names that one, and one the map doesn't find is never kept where the guide put it, also once a guide from the shared store is saved (15 planted bugs caught)"
+    # (E204) With nothing else to tap, the question alone was shown, and nothing said why the trip's own place isn't used.
+    # (E205) When the map lookup gave no answer for a guide's start points, a fresh guide's own pier spot was planned from, and
+    # a name with no answer was taken as not found and never looked up again.
+    name: "5g A ship's pier across the water from its place, also one the traveler named, no pier for a ship by its name, or one nothing says ships tie up at: never planned from; the day asks which pier (a ferry's day which terminal), says why, and offers the other piers; a day planned from a later listed pier says so (43 planted bugs caught); a pier or airport a guide lists but the map couldn't place takes a known terminal only when its name names that one, and one the map doesn't find is never kept where the guide put it, also once a guide from the shared store is saved or when the map gives no answer, and the day asking says why (19 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 16  # Dec 30 (E194): the whole check took 6.5 min alone in a 4-core container (392 s: 42 trips and 74 ship days, 8 with a pier nothing says ships tie up at, then its 39 planted bugs) and 7.6 min (453 s) beside two other checks; with the switch to a later listed pier read on 15 days and 43 planted bugs (E199), 7.1 min (427 s) beside one other check; the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower than the slowest needs 10.9 min; with the known-terminal check after it (E197, E200 to E203: 16 names, 8 placings, 6 days, 4 guides from the shared store, 15 planted bugs), the two took at most 7.7 min (460 s) and 3.6 min (216 s), each beside two other checks, 11.3 min in all, so a runner 1.35 times slower needs 15.9 min
+    timeout-minutes: 17  # Dec 30 (E194): the whole check took 6.5 min alone in a 4-core container (392 s: 42 trips and 74 ship days, 8 with a pier nothing says ships tie up at, then its 39 planted bugs) and 7.6 min (453 s) beside two other checks; with the switch to a later listed pier read on 15 days and 43 planted bugs (E199), 7.1 min (427 s) beside one other check; the setup takes about 0.7 min on a runner (part 5e, run 52656709672: 40 s), so a runner 1.35 times slower than the slowest needs 10.9 min; with the known-terminal check after it (E197, E200 to E205: 16 names, 8 placings, 6 days, 6 guides from the shared store, 19 planted bugs), the two took at most 7.7 min (460 s, beside two other checks) and 4.3 min (259 s, alone), 12.0 min in all, so a runner 1.35 times slower needs 16.9 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -544,7 +554,7 @@ jobs:
       - run: sh build-beta2.sh
       - name: Every ship day of every saved test trip read against the place files' own island outlines and its pier's own name, the pier named on the day's form, one tap on a pier listed on the mainland or after one that is no pier, a Venice day from its terminal on an island of its own, and a pier named across the water on every ship day whose place file maps one, with the map search for it, and what says ships tie up at every ship and ferry day's pier, with a place listed after one nothing says so, and a day planned from a later listed pier said on the Day plan and in Edit this day, phone size, with its 43 planted bugs (R-06, E190, E195; R-07, E193, E194, E199)
         run: node tools/ui/pier-across-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A pier or airport a guide lists but the map couldn't place, given one of the app's own known terminals only when its name names that one and no other, never on one shared word, and placed where the day's point is read; a guide's own pier, airport or station the map doesn't find is unplaced (16 names and 8 placings near a place; a ship day, an arriving and a leaving day of a copy of the sample trip; four guides from the helper's shared store built and saved, read to the Day plan, whose days say what to do; 15 planted bugs)
+      - name: A pier or airport a guide lists but the map couldn't place, given one of the app's own known terminals only when its name names that one and no other, never on one shared word, and placed where the day's point is read; a guide's own pier, airport or station the map doesn't find is unplaced (16 names and 8 placings near a place; a ship day, an arriving and a leaving day of a copy of the sample trip; six guides from the helper's shared store built and saved, read to the Day plan, whose days say what to do, and why they ask, two of them with no map answer until the app opens again; 19 planted bugs)
         if: always()
         run: node tools/ui/known-gate-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report

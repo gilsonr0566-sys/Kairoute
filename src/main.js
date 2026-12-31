@@ -324,7 +324,7 @@ let library = [];
 let view = "lobby", siteFilter = "all", busy = null, aiError = "", tripText = "";
 let resetAsk = false, tourTimer = null, delAsk = null, renameId = null;
 let seedSave = null; // see seedPicks
-let wiz = null, cdTimer = null, cdPreview = null, cdSpoken = false, cdWhere = null;
+let wiz = null, cdTimer = null, cdPreview = null, cdSpoken = false, cdWhere = null, cdWhereDay = null; // cdWhereDay: the day the spot was chosen on (E209)
 const translations = {};
 const deeper = {}, answers = {};
 try {
@@ -2376,7 +2376,10 @@ function pierFormHTML(d) {
   const f = pierForm && pierForm.id === d.id ? pierForm : { q: d.gateWant || "", results: [] }, W = askWords(d);
   // The place the day had is no airport with passenger flights: said plainly, before asking for the real one.
   // A ship's pier across the water from the place (E190), the same, when no other pier is offered to tap.
-  const P = askKind(d) === "airport" || askKind(d) === "cruise" ? dayPoint(d, cityFor(d)) : null, why = P && P.notGate ? `<p class="banner warn" role="status">${esc(notGateMsg(P))}</p>` : P && P.notPier && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(notPierMsg(P, d))}</p>` : P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : P && P.noBerth && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(noBerthMsg(P, d))}</p>` : "";
+  // One nothing places on the map (a guide's pier, airport or station the map lookup didn't find), the same: what is at
+  // stake and what to do, before the question (Dec 30, E204: with no other to tap, the question alone was shown, and
+  // nothing said why the place the trip has for the day isn't used).
+  const P = askKind(d) ? dayPoint(d, cityFor(d)) : null, why = P && P.notGate ? `<p class="banner warn" role="status">${esc(notGateMsg(P))}</p>` : P && P.notPier && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(notPierMsg(P, d))}</p>` : P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : P && P.noBerth && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(noBerthMsg(P, d))}</p>` : P && unsurePoint(P) && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(unsureMsg(P, d))}</p>` : "";
   return `<div class="card bookform" id="pierform"><h3>${W.h}</h3>${why}<p class="lede small">${W.lede}</p>
     <label>${W.label}<input id="pier-name" type="text" autocomplete="off" value="${esc(f.q || "")}" placeholder="${esc(W.ph)}"></label>
     <div class="actions"><button class="btn" data-act="piersearch" ${f.busy ? "disabled" : ""}>${f.busy ? "Looking it up…" : "Find it"}</button></div>
@@ -2466,16 +2469,20 @@ function planPeek(d) { planFresh(); const k = planKey(d), h = planStore.map.get(
 function buildPlan(d) {
   if (!d || typeof d !== "object") return buildPlanRaw(d);
   const sig = planFresh();
+  // Test hook (the phone check's planner forced to fail on one day, zz-engine2): that day is planned afresh and its plan
+  // isn't kept, never served from a plan kept from before the failure was set (Dec 31, E207: with nothing else planning
+  // in between, the check was shown the plan kept a moment earlier).
+  const forced = typeof window !== "undefined" && window.__kairouteFailDay != null && window.__kairouteFailDay === trip.days.indexOf(d);
   const k = planKey(d), restore = e => {
     for (const [m, v] of [[keptMemo, e.kept], [mealMemo, e.meal], [bonusMemo, e.bonus], [eveMemo, e.eve]]) { if (v === undefined) m.delete(d); else m.set(d, v); }
     if (transitSeen) transitSeen.push(...e.rides); // the offline check still learns every ride the plan uses
     return e.plan; };
-  const hit = planStore.map.get(k); if (hit && hit.d === d && planOk(hit, d)) { planStat.hit++; return restore(hit); }
+  const hit = forced ? null : planStore.map.get(k); if (hit && hit.d === d && planOk(hit, d)) { planStat.hit++; return restore(hit); }
   // A tap shows the last plan: when the traveler only moves to another day or screen (renderKeep) and the trip itself
   // is unchanged, a plan made moments ago, before some answer from the internet arrived, is shown at once; the fresh
   // plan follows in the next quiet moment (one redraw). Never for any change the traveler made: the key holds the whole
   // trip, so a changed pick, time or ride never matches.
-  const was = hit && hit.d === d ? hit : planStore.old && planStore.old.get(k);
+  const was = forced ? null : hit && hit.d === d ? hit : planStore.old && planStore.old.get(k);
   if (was && was.d === d) {
     if (was !== hit && planOk(was, d)) { planStore.map.set(k, was); return restore(was); } // made before, and nothing it used has changed
     if (planKeep && (was.shown == null || was.shown === renderNo)) { if (was.shown == null) { was.shown = renderNo; dataRender(true); } planStat.stale++; return restore(was); }
@@ -2485,7 +2492,7 @@ function buildPlan(d) {
   try { plan = buildPlanRaw(d); } finally { rides = transitSeen; transitSeen = outer; if (outer) outer.push(...rides); }
   const st = planStore;
   // Kept only when nothing moved during the build itself.
-  if (st === planStore && planGen + "|" + todayISO() + "|" + citiesSig() === sig && planKey(d) === k) st.map.set(k, { d, plan, rides, dg: dataGen, fp: dayFp(d, rides), kept: keptMemo.get(d), meal: mealMemo.get(d), bonus: bonusMemo.get(d), eve: eveMemo.get(d) });
+  if (!forced && st === planStore && planGen + "|" + todayISO() + "|" + citiesSig() === sig && planKey(d) === k) st.map.set(k, { d, plan, rides, dg: dataGen, fp: dayFp(d, rides), kept: keptMemo.get(d), meal: mealMemo.get(d), bonus: bonusMemo.get(d), eve: eveMemo.get(d) });
   return plan;
 }
 function buildPlanRaw(d) { const prev = planDate, pw = planWx; if (!planDepth) tminEpoch++; planDepth++; planDate = d && d.date; planWx = d && cityFor(d) ? wxFor(d, cityFor(d)) : null; try { let pl = buildPlanFor(d);
@@ -3409,9 +3416,9 @@ async function groundNames(names, label, farSet) {
       const w0 = (x.wiki || [])[0], m0 = w0 && w0.lat != null && (x.map || []).find(m => inArea(m) && nameMatch(w0.title, m.name) && hav(m, w0) <= 1);
       if (m0) { agreed = { wiki: w0, map: m0 }; pos = m0; }
     }
-    if (agreed) { out.set(n, { osm: agreed.map.osm ? String(agreed.map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: true, facts: agreed.wiki.extract.replace(/\s+/g, " ").trim(), title: agreed.wiki.title, lat: +(+pos.lat).toFixed(5), lng: +(+pos.lng).toFixed(5) }); return; }
+    if (agreed) { out.set(n, { answered: !!x.answered, osm: agreed.map.osm ? String(agreed.map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: true, facts: agreed.wiki.extract.replace(/\s+/g, " ").trim(), title: agreed.wiki.title, lat: +(+pos.lat).toFixed(5), lng: +(+pos.lng).toFixed(5) }); return; }
     if (!(wiki || map)) out.miss = (out.miss || []).concat(n + " [wiki: " + ((x.wiki || [])[0] || {}).title + " | map: " + ((x.map || [])[0] || {}).name + "]");
-    out.set(n, { osm: map && map.osm ? String(map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: !!(wiki || map), facts: wiki ? wiki.extract.replace(/\s+/g, " ").trim() : "", title: wiki ? wiki.title : "", lat: pos ? +(+pos.lat).toFixed(5) : null, lng: pos ? +(+pos.lng).toFixed(5) : null });
+    out.set(n, { answered: !!x.answered, osm: map && map.osm ? String(map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: !!(wiki || map), facts: wiki ? wiki.extract.replace(/\s+/g, " ").trim() : "", title: wiki ? wiki.title : "", lat: pos ? +(+pos.lat).toFixed(5) : null, lng: pos ? +(+pos.lng).toFixed(5) : null });
   });
   if (out.miss) console.info("Kairoute left out places it couldn't confirm in " + label + ": " + out.miss.join("; "));
   return out;
@@ -4242,23 +4249,34 @@ async function realPlaces(raw, label) {
   }
   // Start points (hotels, ports, airports, stations) get checked too: a hotel area named after a sight
   // goes to that sight; others are looked up by name; anything still far off moves to the city centre.
+  let open = false;
   { const ss = (raw.sites || []).filter(okLL), la2 = ss.map(x => numV(x.lat)).sort((a, b) => a - b), ln2 = ss.map(x => numV(x.lng)).sort((a, b) => a - b);
     const mid = ss.length ? { lat: la2[la2.length >> 1], lng: ln2[ln2.length >> 1] } : null;
     if (mid && raw.starts) {
       const all = []; for (const k of Object.keys(raw.starts)) (raw.starts[k] || []).filter(okLL).forEach(p => all.push([k, p]));
       const lookup = all.filter(([k, p]) => !ss.some(x => nameMatch(x.name, p.name) || keyOf(p.name).includes(keyOf(x.name))));
       const g = lookup.length ? await groundNames(lookup.map(([, p]) => p.name), label, new Set(lookup.filter(([k]) => k === "airport" || k === "cruise").map(([, p]) => p.name))) : null;
-      if (lookup.length && !g) return raw; // the map lookup is unavailable right now: check again next time rather than guess
+      // Dec 30 (E205): a map lookup that gave no answer just then (it failed, or too few names came back) left a fresh guide's
+      // own pier, airport and station spots as written, unmarked, and its days were planned from them; and a name the lookup
+      // didn't answer was taken as not found, and never looked up again. Now a pier, airport or station of a guide never placed
+      // before, with no answer for it, is placed only by the app's own known terminals, else unplaced (the day asks), and the
+      // guide's start points aren't counted as checked, so they are looked up again. A guide placed before keeps its places as
+      // they were until an answer comes (being offline never unplaces anything).
+      const fresh = !(raw.startsOk > 0), said = p => { const r = g && g.get(p.name); return !!(r && r.answered); };
+      if (lookup.length && !g && !fresh) return raw; // placed before, and the map lookup is unavailable right now: check again next time rather than guess
       for (const [k, p] of all) {
         const site = ss.find(x => nameMatch(x.name, p.name) || keyOf(p.name).includes(keyOf(x.name)));
         // A cruise port or airport is often in another town, far from the city it serves (Civitavecchia is 70 km from
         // Rome, Piraeus 10 km from Athens, Livorno 90 km from Florence): it is never moved to the city centre. Its real
         // spot is looked up; if nothing sure is found, it is marked unknown and the day isn't planned from a guess
         // (a ship day planned from central Rome walked to the Colosseum in 21 minutes, Nov 14).
+        // No answer for this one: a hotel area is placed as with none found (far off, it goes to the centre and says so); a
+        // pier, airport or station only on a guide never placed before.
+        if (lookup.some(([, q]) => q === p) && !said(p)) { open = true; if (fresh || !(k === "airport" || k === "cruise" || k === "station")) placeStart(k, p, site, null, mid); continue; }
         placeStart(k, p, site, g && g.get(p.name), mid);
       }
     } }
-  raw.startsOk = STARTS_V;
+  raw.startsOk = open ? (raw.startsOk || 0) : STARTS_V;
   const main = (raw.sites || []).filter(x => okLL(x) && !x.quick), must = main.filter(x => x.mustSee);
   const pts = main.slice(0, 14).map(pos);
   const pl = pts.length ? await post("/places", { pts, r: 700 }) : null;
@@ -8562,7 +8580,7 @@ document.addEventListener("change", e => {
     return;
   }
   if (t.id === "f-rain") { day().rain = t.checked; save(); render(); return; }
-  if (t.id === "cdWhere") { cdWhere = t.value; tickCountdown(); return; }
+  if (t.id === "cdWhere") { cdWhere = t.value; cdWhereDay = day(); tickCountdown(); return; }
   if (t.id === "cdAgentIn") { const d = day(); if (d) { d.portAgent = t.value.trim().slice(0, 40); save(); render(); } return; }
   if (t.id === "p-lang") { trip.prefs = P(); trip.prefs.lang = t.value; save(); render(); return; }
   if (t.id === "p-homecur") { appSet.homecur = t.value; saveAppSet(); render(); return; }
