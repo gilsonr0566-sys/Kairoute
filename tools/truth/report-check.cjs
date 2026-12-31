@@ -12,7 +12,12 @@ let bad = 0; const fail = m => { bad++; console.log('FAIL report-check ' + m); }
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'report-check-'));
 for (const k of PARTS) { fs.mkdirSync(path.join(tmp, 'part-' + k), { recursive: true }); fs.writeFileSync(path.join(tmp, 'part-' + k, 'log.txt'), 'ok   gone 0\n12 passed, 0 failed\n'); }
 const head = execSync('git rev-parse HEAD', { cwd: ROOT }).toString().trim();
-const env = (results) => Object.assign({}, process.env, { R: JSON.stringify(Object.fromEntries(PARTS.map((k, i) => [k, { result: results[i] }]))), LIVE: head, NIGHTLY: '', NIGHTLY_JOBS: '[]', GATE_RUNS: '[]', THIS_JOBS: '[]' });
+// Dec 30 (E206): the verdict is tested on a copy of the escaped-bug ledger with its open S1 rows taken out. It read the
+// ledger itself, so an S1 recorded open there (E205) made this check say a report with every part passed didn't say
+// RELEASE OK; the gate's own report still counts that row (NOT MET).
+const led = fs.readFileSync(path.join(ROOT, 'docs', 'qa', 'escapes.md'), 'utf8').split('\n').filter(l => { const c = l.split('|').map(x => x.trim()); return !/^\| E\d+/.test(l) || !/^(S1|P0|P1)\b/.test(c[5] || '') || !/^(\*\*)?open\b/i.test(c[8] || ''); });
+const closed = path.join(tmp, 'escapes-closed.md'); fs.writeFileSync(closed, led.join('\n'));
+const env = (results) => Object.assign({}, process.env, { R: JSON.stringify(Object.fromEntries(PARTS.map((k, i) => [k, { result: results[i] }]))), LIVE: head, NIGHTLY: '', NIGHTLY_JOBS: '[]', GATE_RUNS: '[]', THIS_JOBS: '[]', ESCAPES: closed });
 const report = results => spawnSync(process.execPath, [path.join(__dirname, 'release-report.cjs'), tmp], { cwd: ROOT, env: env(results), encoding: 'utf8' });
 // The workflow's own verdict: the lines after "node tools/truth/release-report.cjs parts" that test rc and the report.
 const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'beta2-gate.yml'), 'utf8').split('\n');
@@ -54,7 +59,7 @@ if (!(yes.stderr || '').includes('::notice title=Release report::RELEASE OK')) f
 // Dec 30 (E192): an open S1 row in the escaped-bug ledger blocks the release however its status is written, "**Open**"
 // or a plain "Open: ..." (E190's row, Dec 29, was written plainly and the report counted it as closed). Planted on a copy
 // of the ledger with its own open rows taken out, one planted row at a time.
-{ const led = fs.readFileSync(path.join(ROOT, 'docs', 'qa', 'escapes.md'), 'utf8').split('\n').filter(l => { const c = l.split('|').map(x => x.trim()); return !/^\| E\d+/.test(l) || !/^(S1|P0|P1)\b/.test(c[5] || '') || !/^(\*\*)?open\b/i.test(c[8] || ''); });
+{
   for (const [id, st] of [['E9001', 'Open: planted by the report check'], ['E9002', '**Open**: planted by the report check'], ['E9003', 'open since the report check planted it']]) {
     const f = path.join(tmp, 'escapes-' + id + '.md'); fs.writeFileSync(f, led.concat([`| ${id} | Dec 30 | the report check | a planted open safety bug | S1 | planted | none | ${st} |`]).join('\n'));
     const r = spawnSync(process.execPath, [path.join(__dirname, 'release-report.cjs'), tmp], { cwd: ROOT, env: Object.assign(env(PARTS.map(() => 'success')), { ESCAPES: f }), encoding: 'utf8' });
