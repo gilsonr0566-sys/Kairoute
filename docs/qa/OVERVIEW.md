@@ -65,8 +65,8 @@ one is cut off. **BUILT**
    recorded voices, and the app's own safety guard.
 7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
-   outside text never run as code, the app claims nothing the AI can't do, and a Try again really tries again and shows
-   it did (the storybook's book maker not answering, then answering).
+   outside text never run as code, the app claims nothing the AI can't do, a Try again really tries again and shows it
+   did (the storybook's book maker not answering, then answering), and what a traveler is typing stays through a redraw.
 9. **What the traveler feels.** Real finger taps and swipes on a phone and tablets: jumps, self-scroll, layout shift,
    slow and dead taps, the Back button.
 10. **Steady screens** on every test trip: redraws move nothing, screens settle, every wait ends.
