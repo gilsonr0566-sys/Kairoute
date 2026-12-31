@@ -3412,9 +3412,9 @@ async function groundNames(names, label, farSet) {
       const w0 = (x.wiki || [])[0], m0 = w0 && w0.lat != null && (x.map || []).find(m => inArea(m) && nameMatch(w0.title, m.name) && hav(m, w0) <= 1);
       if (m0) { agreed = { wiki: w0, map: m0 }; pos = m0; }
     }
-    if (agreed) { out.set(n, { osm: agreed.map.osm ? String(agreed.map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: true, facts: agreed.wiki.extract.replace(/\s+/g, " ").trim(), title: agreed.wiki.title, lat: +(+pos.lat).toFixed(5), lng: +(+pos.lng).toFixed(5) }); return; }
+    if (agreed) { out.set(n, { answered: !!x.answered, osm: agreed.map.osm ? String(agreed.map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: true, facts: agreed.wiki.extract.replace(/\s+/g, " ").trim(), title: agreed.wiki.title, lat: +(+pos.lat).toFixed(5), lng: +(+pos.lng).toFixed(5) }); return; }
     if (!(wiki || map)) out.miss = (out.miss || []).concat(n + " [wiki: " + ((x.wiki || [])[0] || {}).title + " | map: " + ((x.map || [])[0] || {}).name + "]");
-    out.set(n, { osm: map && map.osm ? String(map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: !!(wiki || map), facts: wiki ? wiki.extract.replace(/\s+/g, " ").trim() : "", title: wiki ? wiki.title : "", lat: pos ? +(+pos.lat).toFixed(5) : null, lng: pos ? +(+pos.lng).toFixed(5) : null });
+    out.set(n, { answered: !!x.answered, osm: map && map.osm ? String(map.osm).replace(/^node/i, "N").replace(/^way/i, "W").replace(/^relation/i, "R").replace(/^([nwr])/, c => c.toUpperCase()) : "", real: !!(wiki || map), facts: wiki ? wiki.extract.replace(/\s+/g, " ").trim() : "", title: wiki ? wiki.title : "", lat: pos ? +(+pos.lat).toFixed(5) : null, lng: pos ? +(+pos.lng).toFixed(5) : null });
   });
   if (out.miss) console.info("Kairoute left out places it couldn't confirm in " + label + ": " + out.miss.join("; "));
   return out;
@@ -4245,23 +4245,34 @@ async function realPlaces(raw, label) {
   }
   // Start points (hotels, ports, airports, stations) get checked too: a hotel area named after a sight
   // goes to that sight; others are looked up by name; anything still far off moves to the city centre.
+  let open = false;
   { const ss = (raw.sites || []).filter(okLL), la2 = ss.map(x => numV(x.lat)).sort((a, b) => a - b), ln2 = ss.map(x => numV(x.lng)).sort((a, b) => a - b);
     const mid = ss.length ? { lat: la2[la2.length >> 1], lng: ln2[ln2.length >> 1] } : null;
     if (mid && raw.starts) {
       const all = []; for (const k of Object.keys(raw.starts)) (raw.starts[k] || []).filter(okLL).forEach(p => all.push([k, p]));
       const lookup = all.filter(([k, p]) => !ss.some(x => nameMatch(x.name, p.name) || keyOf(p.name).includes(keyOf(x.name))));
       const g = lookup.length ? await groundNames(lookup.map(([, p]) => p.name), label, new Set(lookup.filter(([k]) => k === "airport" || k === "cruise").map(([, p]) => p.name))) : null;
-      if (lookup.length && !g) return raw; // the map lookup is unavailable right now: check again next time rather than guess
+      // Dec 30 (E205): a map lookup that gave no answer just then (it failed, or too few names came back) left a fresh guide's
+      // own pier, airport and station spots as written, unmarked, and its days were planned from them; and a name the lookup
+      // didn't answer was taken as not found, and never looked up again. Now a pier, airport or station of a guide never placed
+      // before, with no answer for it, is placed only by the app's own known terminals, else unplaced (the day asks), and the
+      // guide's start points aren't counted as checked, so they are looked up again. A guide placed before keeps its places as
+      // they were until an answer comes (being offline never unplaces anything).
+      const fresh = !(raw.startsOk > 0), said = p => { const r = g && g.get(p.name); return !!(r && r.answered); };
+      if (lookup.length && !g && !fresh) return raw; // placed before, and the map lookup is unavailable right now: check again next time rather than guess
       for (const [k, p] of all) {
         const site = ss.find(x => nameMatch(x.name, p.name) || keyOf(p.name).includes(keyOf(x.name)));
         // A cruise port or airport is often in another town, far from the city it serves (Civitavecchia is 70 km from
         // Rome, Piraeus 10 km from Athens, Livorno 90 km from Florence): it is never moved to the city centre. Its real
         // spot is looked up; if nothing sure is found, it is marked unknown and the day isn't planned from a guess
         // (a ship day planned from central Rome walked to the Colosseum in 21 minutes, Nov 14).
+        // No answer for this one: a hotel area is placed as with none found (far off, it goes to the centre and says so); a
+        // pier, airport or station only on a guide never placed before.
+        if (lookup.some(([, q]) => q === p) && !said(p)) { open = true; if (fresh || !(k === "airport" || k === "cruise" || k === "station")) placeStart(k, p, site, null, mid); continue; }
         placeStart(k, p, site, g && g.get(p.name), mid);
       }
     } }
-  raw.startsOk = STARTS_V;
+  raw.startsOk = open ? (raw.startsOk || 0) : STARTS_V;
   const main = (raw.sites || []).filter(x => okLL(x) && !x.quick), must = main.filter(x => x.mustSee);
   const pts = main.slice(0, 14).map(pos);
   const pl = pts.length ? await post("/places", { pts, r: 700 }) : null;
