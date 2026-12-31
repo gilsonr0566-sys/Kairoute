@@ -5335,6 +5335,15 @@ document.addEventListener("toggle", e => {
 // name: the screen keeps the thing tapped in place by what tells it apart, its data- names among them, and with one the
 // fold became a piece to keep in place: tapping "Make my storybook" above it scrolled the page 136 px by itself.)
 const foldKey = sm => { const el = sm.parentElement, f = el && el.classList ? [...el.classList].find(c => c.startsWith("fold-")) : null; return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim()); };
+// A piece of a screen drawn again on its own, outside a redraw of the whole screen (the trip steps' "Your days" when a
+// date is changed, the offline card as it saves, a sight's entrance fee row, the won't-fit box as a sight in its list is
+// ticked back), keeps each fold the traveler tapped open, as a redraw of the screen does: drawn from its template, such
+// a fold came back shut, under the traveler's finger (Dec 31, E216). The box sits over the screen, so the whole page is watched.
+const foldsBack = recs => { if (!openFolds.size) return;
+  for (const r of recs) for (const n of r.addedNodes) { if (n.nodeType !== 1) continue;
+    for (const el of [...(n.matches("details") ? [n] : []), ...n.querySelectorAll("details")]) { const sm = el.querySelector("summary"); if (!el.open && sm && openFolds.has(foldKey(sm))) el.open = true; } } };
+const foldObs = typeof MutationObserver === "function" && document.body ? new MutationObserver(foldsBack) : null;
+if (foldObs) foldObs.observe(document.body, { childList: true, subtree: true });
 // The Day plan's More menu closes on any tap outside it, and after picking one of its items.
 document.addEventListener("click", e => {
   document.querySelectorAll("details.planmore[open]").forEach(m => { if (!m.contains(e.target) || e.target.closest(".menuitem:not(.toggle)")) m.open = false; });
@@ -5701,6 +5710,7 @@ function renderNow() {
   if (typed.length && paneMemo.same) typed.forEach(t => { const e = document.getElementById(t.id); if (!e || e.value !== e.defaultValue) return; if (e.value !== t.v) e.value = t.v;
     if (t.sel && document.activeElement !== e) try { e.focus({ preventScroll: true }); if (t.sel[0] != null) e.setSelectionRange(t.sel[0], t.sel[1]); } catch (x) {} }); // typed and not yet sent: kept (E213)
   if (openFolds.size) document.querySelectorAll("#view details").forEach(el => { const sm = el.querySelector("summary"); if (sm && openFolds.has(foldKey(sm))) el.open = true; });
+  if (foldObs) foldObs.takeRecords(); // (the screen's own folds are put back just above, before its places are put back: not again a moment later)
   // A re-render of the same screen (live updates, sync, data arriving) never moves what you're looking at:
   // put every panel, and the page itself, back exactly where it was, after folds have reopened.
   if (paneMemo.same) { panes().forEach(el => { const y = pos[el.dataset.pane || "view"]; if (y) el.scrollTop = y; }); if (winY && Math.abs(window.scrollY - winY) > 1) window.scrollTo(0, winY); }

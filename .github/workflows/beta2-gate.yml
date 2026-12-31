@@ -658,7 +658,7 @@ jobs:
   words:
     name: "8 The app says only what is true: first run, day plan, places it can't reach, no paid AI, trip copy, outside text, Try again, typing and folds kept"
     runs-on: ubuntu-latest
-    timeout-minutes: 49  # Dec 31 (E215): the part took 1854 s (30.9 min) on run 53027231912, and the fold-keep check it gains 270 s in a 4-core container: 2124 s (35.4 min) x 1.35 + 0.7 = 48.5 min, under 49. Dec 31 (E212, E213): the part took 1609 s (26.8 min) on run 53005531034, and the try-again and typed-keep checks it gains 174 s and 64 s in a 4-core container: 30.8 x 1.35 + 0.7 = 42.3 min, under 45. Dec 18 (E118): 28 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 38; before: the stay check (R-38) adds about 6 min (Nov 28: 26 min against 25)
+    timeout-minutes: 53  # Dec 31 (E216): the part took 1854 s (30.9 min) on run 53027231912, and the fold-keep check it gains now takes 443 s in a 4-core container (270 s before its fourth part): 2297 s (38.3 min) x 1.35 + 0.7 = 52.4 min, under 53. Dec 31 (E215): the part took 1854 s (30.9 min) on run 53027231912, and the fold-keep check it gains 270 s in a 4-core container: 2124 s (35.4 min) x 1.35 + 0.7 = 48.5 min, under 49. Dec 31 (E212, E213): the part took 1609 s (26.8 min) on run 53005531034, and the try-again and typed-keep checks it gains 174 s and 64 s in a 4-core container: 30.8 x 1.35 + 0.7 = 42.3 min, under 45. Dec 18 (E118): 28 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 38; before: the stay check (R-38) adds about 6 min (Nov 28: 26 min against 25)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -694,7 +694,7 @@ jobs:
       - name: What is typed and not yet sent stays through a redraw the traveler did not cause, with the keyboard; 2 planted bugs caught (R-28, E213)
         if: always()
         run: node tools/ui/typed-keep-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: A fold the traveler tapped open stays open through every redraw, as its title fills in and when the page is busy as it is tapped; 3 planted bugs caught (R-28, E215)
+      - name: A fold the traveler tapped open stays open through every redraw, as its title fills in, when the page is busy as it is tapped, and when a piece of the screen is drawn again on its own; 4 planted bugs caught (R-28, E215, E216)
         if: always()
         run: node tools/ui/fold-keep-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()

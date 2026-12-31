@@ -12,8 +12,14 @@
 //             title has filled in, the screen is redrawn: it must still be open.
 //   3 EVERY   on the Trip page, Guide, Journal, three Day plans and Choose sights, each fold shown (up to 6 a screen,
 //             menus aside) is tapped open; then the screen is redrawn: each must still be open.
+//   4 PIECE   a piece of a screen drawn again on its own, outside a redraw of the screen (Dec 31, E216): the trip steps'
+//             "Your days", tapped open, then the nights changed (the app draws "Your days" again from its template);
+//             the won't-fit box's "Or choose what to untick yourself", tapped open, then a sight in it unticked and
+//             ticked back (the box is drawn again each time, the second time shut by its template); and each fold of
+//             part 3 drawn again on its own from its template, as such a piece is: each must be open.
 // It proves itself every run on copies of the built app, each with one planted bug: the tap kept only through the
-// browser's word within 1.5 s, a fold known only by its title, and a redraw drawing every fold shut. Each must be caught.
+// browser's word within 1.5 s, a fold known only by its title, a redraw drawing every fold shut, and a piece drawn again
+// on its own drawing its folds shut. Each must be caught.
 // Usage: node tools/ui/fold-keep-check.cjs [beta2-site/index.html]. Exit 1 on any failure. No internet, no AI.
 'use strict';
 const { chromium } = require('playwright'); const path = require('path'); const http = require('http'); const fs = require('fs'); const os = require('os');
@@ -57,7 +63,7 @@ async function tapFold(p, sel) {
 const openOf = (p, sel) => p.evaluate(sel => { const d = document.querySelector(sel); return d ? { open: d.open, title: (d.querySelector('summary') || {}).innerText.replace(/\s+/g, ' ').trim().slice(0, 80) } : null; }, sel);
 
 async function walk(browser, url) {
-  const bad = [], read = { busy: false, fills: false, every: [] }; let errs = [];
+  const bad = [], read = { busy: false, fills: false, every: [], steps: false, box: false, pieces: 0 }; let errs = [];
   // 1 BUSY
   { const A = await app(browser, url), p = A.p;
     try { await show(p, 'journal'); await p.waitForTimeout(3000);
@@ -105,7 +111,57 @@ async function walk(browser, url) {
         const shut = await p.evaluate(([opened, SIG]) => { const sig = (0, eval)(SIG), now = [...document.querySelectorAll('#view details')].map(d => [sig(d), d.open]);
           return opened.filter(s => !now.some(([k, o]) => k === s && o)); }, [opened, SIG.toString()]);
         read.every.push(where + ': ' + opened.length);
-        shut.forEach(s => bad.push(`3 EVERY, ${where}: the fold "${s.slice(0, 60)}", tapped open, is shut by the next redraw`)); }
+        shut.forEach(s => bad.push(`3 EVERY, ${where}: the fold "${s.slice(0, 60)}", tapped open, is shut by the next redraw`));
+        // 4 PIECE: each of them drawn again on its own, from its template (so without "open"), as a piece of a screen is
+        const back = await p.evaluate(async ([opened, SIG]) => { const sig = (0, eval)(SIG), tried = [];
+          for (const s of opened) { const d = [...document.querySelectorAll('#view details')].find(x => sig(x) === s && x.open); if (!d) continue;
+            d.outerHTML = d.outerHTML.replace(/^<details\b([^>]*?)\sopen(="[^"]*")?(?=[\s>])/, '<details$1'); tried.push(s); }
+          await new Promise(r => requestAnimationFrame(() => setTimeout(r, 50)));
+          const now = [...document.querySelectorAll('#view details')].map(d => [sig(d), d.open]);
+          return { tried: tried.length, shut: tried.filter(s => !now.some(([k, o]) => k === s && o)) }; }, [opened, SIG.toString()]);
+        read.pieces += back.tried;
+        back.shut.forEach(s => bad.push(`4 PIECE, ${where}: the fold "${s.slice(0, 60)}", tapped open, is shut once it is drawn again on its own`)); }
+    } finally { errs = errs.concat(A.errs); await A.ctx.close(); } }
+  // 4 PIECE: the trip steps' "Your days", drawn again on its own when the nights of a stay are changed
+  { const A = await app(browser, url), p = A.p, PREV = '#tsPrev details';
+    try { await show(p, 'lobby'); await p.waitForTimeout(800);
+      const nt = p.locator('[data-act="newtrip"]').first();
+      if (!(await nt.isVisible().catch(() => false))) bad.push('4 PIECE: NOT TESTED, the lobby shows no "Plan a new trip"');
+      else { await nt.tap(); await p.waitForTimeout(1200);
+        for (const [id, v] of [['ts-0-place', 'Rome'], ['ts-0-date', '2027-07-10'], ['ts-0-nights', '3']]) { const f = p.locator('#' + id); if (await f.count()) { await f.fill(v); await f.dispatchEvent('change'); } }
+        await p.waitForTimeout(600);
+        if (!(await p.locator(PREV).count())) bad.push('4 PIECE: NOT TESTED, the trip steps show no "Your days" once a stay is filled in');
+        else { await tapFold(p, PREV); await p.waitForTimeout(400); const was = await openOf(p, PREV);
+          if (!was || !was.open) bad.push(`4 PIECE: tapping the trip steps' "Your days" did not open it (${JSON.stringify(was)})`);
+          else { const f = p.locator('#ts-0-nights'); await f.fill('4'); await f.dispatchEvent('change'); await p.waitForTimeout(600); const now = await openOf(p, PREV);
+            if (!now) bad.push('4 PIECE: the trip steps\' "Your days" is gone once the nights are changed');
+            else if (now.title === was.title) bad.push(`4 PIECE: NOT TESTED, "Your days" still says "${now.title}" once the nights are changed (not drawn again)`);
+            else { read.steps = true; if (!now.open) bad.push(`4 PIECE: the trip steps' "Your days", tapped open, is shut once the nights are changed ("${was.title}" to "${now.title}")`); } } } }
+    } finally { errs = errs.concat(A.errs); await A.ctx.close(); } }
+  // 4 PIECE: the won't-fit box's own list, drawn again as a sight in it is unticked and ticked back
+  { const A = await app(browser, url), p = A.p, OWN = '#fitSheet details.fitown';
+    try { const days = await p.evaluate(() => (window.__kairouteDays ? window.__kairouteDays() : []).map(d => d.type));
+      let found = false;
+      for (const i of [days.indexOf('port'), days.indexOf('arrival'), days.indexOf('land')].filter(i => i >= 0)) {
+        await show(p, 'sites', i); await p.waitForTimeout(1200);
+        await p.evaluate(async () => { for (let k = 0; k < 60 && window.__kairouteFitPending && window.__kairouteFitPending() > 0; k++) await new Promise(r => setTimeout(r, 200)); });
+        const n = await p.evaluate(() => { let k = 0; document.querySelectorAll('#view [data-card] button.fitbadge[data-act="fitask"]:not(.shutbadge)').forEach(b => { b.removeAttribute('data-fkb'); if (/^Needs /.test(b.textContent.trim()) && k < 4) b.setAttribute('data-fkb', String(k++)); }); return k; });
+        for (let k = 0; k < n && !found; k++) { const sel = `#view button[data-fkb="${k}"]`;
+          const at = await p.evaluate(sel => { const b = document.querySelector(sel); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+          if (!at) continue; await p.touchscreen.tap(at.x, at.y);
+          for (let t = 0; t < 30 && !(await p.locator(OWN).count()); t++) await p.waitForTimeout(300);
+          if (await p.locator(OWN).count()) { found = true; break; }
+          await p.evaluate(() => { const c = document.querySelector('[data-act="fitcancel"]'); if (c) c.click(); }); await p.waitForTimeout(400); }
+        if (found) break; }
+      if (!found) bad.push('4 PIECE: NOT TESTED, no won\'t-fit box with its own list was opened');
+      else { await tapFold(p, OWN); await p.waitForTimeout(400); const was = await openOf(p, OWN);
+        if (!was || !was.open) bad.push(`4 PIECE: tapping the won't-fit box's "Or choose what to untick yourself" did not open it (${JSON.stringify(was)})`);
+        else { const box = async () => p.evaluate(() => { const c = document.querySelector('#fitSheet details.fitown input[data-fitdrop]'); if (!c) return null; c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, on: c.checked }; });
+          const c1 = await box(); if (c1) { await p.touchscreen.tap(c1.x, c1.y); await p.waitForTimeout(500); }
+          const c2 = await box(); if (c2 && c1 && c2.on !== c1.on) { await p.touchscreen.tap(c2.x, c2.y); await p.waitForTimeout(500); }
+          const c3 = await box(), now = await openOf(p, OWN);
+          if (!c1 || !c2 || !c3 || c2.on === c1.on || c3.on !== c1.on) bad.push(`4 PIECE: NOT TESTED, the sight in the won't-fit box's list could not be unticked and ticked back (${JSON.stringify([c1 && c1.on, c2 && c2.on, c3 && c3.on])})`);
+          else { read.box = true; if (!now || !now.open) bad.push(`4 PIECE: the won't-fit box's "Or choose what to untick yourself", tapped open, is shut once a sight in it is ticked back`); } } }
     } finally { errs = errs.concat(A.errs); await A.ctx.close(); } }
   return { bad, errs, read };
 }
@@ -117,6 +173,7 @@ async function walk(browser, url) {
   check('1 BUSY: the trip cost, tapped open while the page is busy, stays open through a redraw', r.read.busy && !r.bad.some(b => /^1 /.test(b)), r.bad.filter(b => /^1 /.test(b)).join(' || ') || 'NOT TESTED');
   check('2 FILLS: the trip cost, tapped open while it is worked out, stays open once its title fills in', r.read.fills && !r.bad.some(b => /^2 /.test(b)), r.bad.filter(b => /^2 /.test(b)).join(' || ') || 'NOT TESTED');
   check(`3 EVERY: each fold tapped open stays open through a redraw (${folds} folds on ${r.read.every.length} screens: ${r.read.every.join(', ')})`, folds >= 10 && !r.bad.some(b => /^3 /.test(b)), r.bad.filter(b => /^3 /.test(b)).slice(0, 4).join(' || ') || `NOT TESTED: only ${folds} folds were opened`);
+  check(`4 PIECE: a fold tapped open stays open when its piece of the screen is drawn again on its own (the trip steps' "Your days" as the nights change; the won't-fit box's own list as a sight in it is ticked back; ${r.read.pieces} folds of part 3 drawn again from their template)`, r.read.steps && r.read.box && r.read.pieces >= 10 && !r.bad.some(b => /^4 /.test(b)), r.bad.filter(b => /^4 /.test(b)).slice(0, 4).join(' || ') || `NOT TESTED: ${r.read.steps ? '' : 'the trip steps were not read; '}${r.read.box ? '' : 'the won\'t-fit box was not read; '}${r.read.pieces} folds drawn again`);
   check('No errors in the app', !r.errs.length, r.errs.slice(0, 2).join(' | '));
   // Its own proofs: copies of the built app, one planted bug each.
   if (!process.env.NO_PROOF) {
@@ -125,6 +182,7 @@ async function walk(browser, url) {
       ['a fold tap kept only through the browser\'s word that it toggled, within 1.5 s (as before E215)', 'const k = foldKey(sm), open = !el.open; if (open) openFolds.add(k); else openFolds.delete(k);', 'return; const k = foldKey(sm), open = !el.open; if (open) openFolds.add(k); else openFolds.delete(k);', /^1 BUSY: the trip cost, tapped open while the page was busy, is shut/],
       ['a fold known only by its title (as before E215)', 'return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent', 'return view + "|" + (false ? "fold:" + f.slice(5) : sm.textContent', /^2 FILLS: the trip cost, tapped open while it said/],
       ['a redraw drawing every fold shut', 'if (openFolds.size) document.querySelectorAll("#view details").forEach(', 'if (false) document.querySelectorAll("#view details").forEach(', /^3 EVERY, .*is shut by the next redraw/],
+      ['a piece of a screen drawn again on its own drawing its folds shut (as before E216)', 'if (foldObs) foldObs.observe(document.body, { childList: true, subtree: true });', 'if (false) foldObs.observe(document.body, { childList: true, subtree: true });', /^4 PIECE(, .*is shut once it is drawn again on its own|: the trip steps' "Your days", tapped open, is shut|: the won't-fit box's .*is shut)/],
     ];
     for (const [what, from, to, want] of PLANTS) { const n = html.split(from).length - 1;
       if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle is found ${n} times in the built app, not once`); continue; }
