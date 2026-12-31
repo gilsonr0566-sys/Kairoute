@@ -5334,7 +5334,11 @@ document.addEventListener("toggle", e => {
 // is known by its name, a class "fold-<name>", so it stays open as its title fills in (E215). (A class, not a data-
 // name: the screen keeps the thing tapped in place by what tells it apart, its data- names among them, and with one the
 // fold became a piece to keep in place: tapping "Make my storybook" above it scrolled the page 136 px by itself.)
-const foldKey = sm => { const el = sm.parentElement, f = el && el.classList ? [...el.classList].find(c => c.startsWith("fold-")) : null; return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim()); };
+// A fold inside one thing on the screen (a stop of the day, a sight's card, a sight's entrance fee row) is known by that
+// thing too: folds that share a title are kept apart, so opening one sight's "Entrance fee not included · more" never
+// opens every other such fold on the day at the next redraw (Dec 31, E217: three on one day, all three opened).
+const foldOwn = el => { const o = el && el.closest && el.closest("[data-stop],[data-card],[data-tix]"); return o ? "|" + (o.dataset.stop || o.dataset.card || o.dataset.tix) : ""; };
+const foldKey = sm => { const el = sm.parentElement, f = el && el.classList ? [...el.classList].find(c => c.startsWith("fold-")) : null; return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim() + foldOwn(el)); };
 // A piece of a screen drawn again on its own, outside a redraw of the whole screen (the trip steps' "Your days" when a
 // date is changed, the offline card as it saves, a sight's entrance fee row, the won't-fit box as a sight in its list is
 // ticked back), keeps each fold the traveler tapped open, as a redraw of the screen does: drawn from its template, such
