@@ -1,0 +1,33 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: plan:arrival by flight, plan:embark, plan:sea, plan:departure, journal
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Spaccanapoli and the historic center": things on the screen moved 142 px up under the finger at once: "Travel time: the day plan's own ride back, from wh" (134 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 20 · Madrid] "Taxi or car · about 1 h 2 min · leave by 11:58 am": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 229 px down under the finger at once: "Walk · 19 min · 0.7 miUphill: about 30 m of climb," (246 px) came in above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 4 · Athens] "Route and traffic in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 107 px up under the finger at once: "1sight 0.1 miwalking Choose sights🧭 Get there Mor" (109 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "National Garden": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 81 px up under the finger at once: "Walk 11 min to Monastiraki. Metro M3, Monastiraki " (84 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 15 · Barcelona] "Santa Maria del Mar": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 15 · Barcelona] "Santa Maria del Mar": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 357 px up under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 10 · At sea] "Money, manners and safety": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 337 px down under the finger at once: "9:00 am Regional Museum of Messina10:45 am Santa M" (364 px) came in above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome] "St Peter's Basilica": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 102 px up under the finger at once: "kairouteBeta 2 Your own guide, any cityHome Athens" (100 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 6 · Kusadasi] "Temple of Artemis": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: "Trains, buses and boats for this ride haven't come" (106 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 19 · Madrid] "Taxi or car · about 13 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 76 px down under the finger once the screen settled: "Getting around, costs and local words Getting arou" (77 px) came in above it
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Tram · 29 min": things on the screen moved 158 px down under the finger once the screen settled: "Leave8:01 amSOff the ship at Stazione Marittima (N" (157 px) came in above it
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 19 · Madrid > Metro L2, Santo Domingo to Banco de España · about 29 min] "Walk · 11 min": things on the screen moved 920 px down under the finger at once
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Bus · 1 h 55 min": things on the screen moved 1046 px up under the finger at once
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jul 20 · Madrid > Taxi or car · about 1 h 2 min · leave by 11:58 am] "Metro L2, Banco de España to Sol · about 11 min": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Taxi or car · about 1 h 20 min": things on the screen moved 230 px up under the finger at once: "Use Ctrl + scroll to zoom the mapUse two fingers t" (260 px) went away above it
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+NOT PRESSED [example phone / Day plan, arrival by flight day (Athens)] 293 presses: the time allowed for the run was used up
+   example phone Day plan, arrival by flight day (Athens): 605 presses, 20 with a failure, 8999 s
+NOT PRESSED [example phone / Day plan, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [example phone / Day plan, sea day (At sea)] the time allowed for the run was used up
+NOT PRESSED [example phone / Day plan, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example phone / Journal] the time allowed for the run was used up
+   links the app offered: 39 asked for, 0 do not exist
+
+Every button pressed: 431 presses on 5 screens; 12 with a failure; 9 greyed out; 5 screens cut short

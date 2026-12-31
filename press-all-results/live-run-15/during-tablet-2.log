@@ -1,0 +1,12 @@
+
+== during tablet: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   1 screens: trip
+NOTE UNSTEADY [during tablet / Trip] "Sightseeing from my hotel Arriving (flight, train or ship) L" (choose "sea"): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 181 px down under the finger at once: "Still needed for your plan: 1 Each day is planned " (157 px) came in above it
+FAIL JUMP [during tablet / Trip / ✕ Remove this day] "Remove the day": things on the screen moved 216 px down under the finger at once: "Still needed for your plan: 1 Each day is planned " (157 px) came in above it
+NOTE UNSTEADY [during tablet / Trip / More options for this day > Remove this day] "Jul 8 ⚓ Mykonos In port · Ashore 8:00 am, all aboard 8:30 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 926 px up under the finger at once
+NOTE UNSTEADY [during tablet / Trip / Jul 5 ⚓ Heraklion In port · Ashore 7:00 am, all aboard 4:30  > Open > Jul 16 · Barcelona] "Taxi or car · about 18 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 52 px up under the finger once the screen settled: "✓The day fits, with travel, meals and lines allowe" (55 px) went away above it
+NOTE UNSTEADY [during tablet / Trip / Jul 5 ⚓ Heraklion In port · Ashore 7:00 am, all aboard 4:30  > Open > Jul 4 · Athens] "★": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 785 px up under the finger at once
+   during tablet Trip: 700 presses, 5 with a failure, 6412 s
+   links the app offered: 30 asked for, 0 do not exist
+
+Every button pressed: 607 presses on 1 screens; 1 with a failure; 0 greyed out; 1 screens cut short

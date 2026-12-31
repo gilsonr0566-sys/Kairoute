@@ -1,0 +1,16 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: sites:arrival by flight, sites:embark, sites:sea, sites:departure, settings
+FAIL COVERED [example phone / Choose sights, arrival by flight day (Athens)] "All": a finger cannot reach it: div.meter "Visits 2 h 45 min · Lunch 20 min · Walki" lies over it
+FAIL COVERED [example phone / Choose sights, arrival by flight day (Athens)] "Local favorites": a finger cannot reach it: div.meter.near "Visits 2 h 45 min · Lunch 1 h · Walking " lies over it
+FAIL JUMP [example phone / Choose sights, arrival by flight day (Athens)] "Pick Temple of Poseidon at Sounion": the app scrolled the screen by itself, 1740 px down under the finger at once (scrollTo in window. < toTop)
+FAIL DEAD [example phone / Choose sights, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Choose sights, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   example phone Choose sights, arrival by flight day (Athens): 700 presses, 5 with a failure, 8550 s
+NOT PRESSED [example phone / Choose sights, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [example phone / Choose sights, sea day (At sea)] the time allowed for the run was used up
+NOT PRESSED [example phone / Choose sights, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example phone / Settings] the time allowed for the run was used up
+   links the app offered: 7 asked for, 0 do not exist
+
+Every button pressed: 515 presses on 5 screens; 5 with a failure; 104 greyed out; 5 screens cut short

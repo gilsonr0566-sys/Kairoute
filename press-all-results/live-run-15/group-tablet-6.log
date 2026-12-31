@@ -1,0 +1,24 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: guide:land, plan:sea, tour:departure
+NOTE UNSTEADY [group tablet / Guide, land day (Athens)] "Your journal": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 59 px down under the finger at once
+FAIL DEAD [group tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   group tablet Guide, land day (Athens): 700 presses, 4 with a failure, 2677 s
+FAIL JUMP [group tablet / Day plan, sea day (At sea) / Jul 2 · Athens] "Philopappos Hill": things on the screen moved 342 px down under the finger at once (the control itself moved)
+NOTE UNSTEADY [group tablet / Day plan, sea day (At sea) / Jul 2 · Athens] "Book tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 830 px down under the finger at once
+FAIL DEAD [group tablet / Day plan, sea day (At sea) / ‹] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, sea day (At sea) / ‹] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, sea day (At sea) / ‹] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, sea day (At sea) / Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": things on the screen moved 69 px down under the finger at once
+NOTE UNSTEADY [group tablet / Day plan, sea day (At sea) / Jul 3 · Athens] "Walk · 55 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 325 px up under the finger at once (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill)
+FAIL JUMP [group tablet / Day plan, sea day (At sea) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+   group tablet Day plan, sea day (At sea): 700 presses, 8 with a failure, 4452 s
+FAIL DEAD [group tablet / Tour, departure day (Barcelona) / Home > Privacy > Day plan] "Book tickets ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Tour, departure day (Barcelona) / Home > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOT PRESSED [group tablet / Tour, departure day (Barcelona)] 43 presses: the time allowed for the run was used up
+   group tablet Tour, departure day (Barcelona): 326 presses, 2 with a failure, 1852 s
+   links the app offered: 51 asked for, 0 do not exist
+
+Every button pressed: 1507 presses on 3 screens; 11 with a failure; 9 greyed out; 3 screens cut short

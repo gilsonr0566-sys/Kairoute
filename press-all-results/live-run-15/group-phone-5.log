@@ -1,0 +1,25 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: plan:land, tour:port, guide:departure
+FAIL JUMP [group phone / Day plan, land day (Athens)] "Walking route in Google Maps": things on the screen moved 247 px down under the finger at once: "Use Ctrl + scroll to zoom the mapUse two fingers t" (260 px) came in above it
+FAIL JUMP [group phone / Day plan, land day (Athens)] "Walking route in Google Maps": things on the screen moved 109 px down under the finger at once
+FAIL DEAD [group phone / Day plan, land day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, land day (Athens) / Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 2032 px up under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis and Parthenon: drag, or use the up and down a": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Areopagus (Mars Hill): drag, or use the up and down arr": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / Jul 19 · Madrid > Train C10 · 48 min] "Walk · 33 min": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Athens Cathedral and the Little Metropolis: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, land day (Athens) / More > ✨ Suggest my tour] "Walk · 59 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1047 px down under the finger at once
+NOTE UNSTEADY [group phone / Day plan, land day (Athens) / Change lunch > 11:30 am > Lukumades Honey doughnuts · next door to Athens Cathedral an] "Walk · 11 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1859 px up under the finger at once
+   group phone Day plan, land day (Athens): 700 presses, 15 with a failure, 8275 s
+NOT PRESSED [group phone / Tour, port day (Heraklion)] 112 presses: the time allowed for the run was used up
+   group phone Tour, port day (Heraklion): 85 presses, 0 with a failure, 714 s
+NOT PRESSED [group phone / Guide, departure day (Barcelona)] the time allowed for the run was used up
+   links the app offered: 36 asked for, 0 do not exist
+
+Every button pressed: 611 presses on 3 screens; 12 with a failure; 3 greyed out; 3 screens cut short

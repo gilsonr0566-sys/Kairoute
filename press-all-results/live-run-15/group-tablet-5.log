@@ -1,0 +1,24 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: plan:land, tour:port, guide:departure
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jul 1 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jul 1 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jul 1 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / Jul 4 · Athens] "Taxi or car · about 54 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1450 px down under the finger at once
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 84 px up under the finger once the screen settled: "Getting around, costs and local words Getting arou" (79 px) went away above it
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / Jul 10 · At sea > Open the day plan] "Taxi or car · about 21 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 63 px up under the finger at once: "Walk 8 min to Brasile / Imbarchi Caronte. Tram Lin" (63 px) went away above it
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Athens Cathedral and the Little Metropolis: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis and Parthenon: drag, or use the up and down a": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Areopagus (Mars Hill): drag, or use the up and down arr": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, land day (Athens) / Jul 17 · Barcelona > Metro L1, Catalunya to Espanya, then Train R5, Barcelona-Pla] "Taxi or car · about 1 h 20 min": things on the screen moved 62 px up under the finger at once: "Metro L1, Catalunya to Espanya, then Train R5, Bar" (77 px) went away above it
+NOT PRESSED [group tablet / Day plan, land day (Athens)] 52 presses: the time allowed for the run was used up
+   group tablet Day plan, land day (Athens): 648 presses, 14 with a failure, 8996 s
+NOT PRESSED [group tablet / Tour, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Guide, departure day (Barcelona)] the time allowed for the run was used up
+   links the app offered: 39 asked for, 0 do not exist
+
+Every button pressed: 505 presses on 3 screens; 11 with a failure; 18 greyed out; 4 screens cut short

@@ -1,0 +1,30 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: lobby, guide:land, guide:port, guide:arrival by ship, guide:arrival by train
+FAIL DEAD [example tablet / Home / Plan a new trip > Personalize first] "How you get to Lisbon": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Home / Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [example tablet / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [example tablet / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Home / Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [example tablet / Home / Plan a new trip > Personalize first] "Fill them in": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Home / Plan a new trip > Train > Station name on your ticket = Our summer trip] "When you leave Lisbon to go home": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [example tablet / Home / Plan a new trip > Train > Station name on your ticket = Our summer trip] "Fill them in": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [example tablet / Home / Plan a new trip > Train > Station name on your ticket = Our summer trip] "Fill them in": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+   example tablet Home: 333 presses, 5 with a failure, 714 s
+FAIL DEAD [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+   example tablet Guide, land day (Athens): 700 presses, 3 with a failure, 3399 s
+   example tablet Guide, port day (Heraklion): 68 presses, 0 with a failure, 287 s
+FAIL DEAD [example tablet / Guide, arrival by ship day (Barcelona) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+   example tablet Guide, arrival by ship day (Barcelona): 151 presses, 1 with a failure, 511 s
+FAIL DEAD [example tablet / Guide, arrival by train day (Madrid) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+   example tablet Guide, arrival by train day (Madrid): 71 presses, 6 with a failure, 321 s
+   links the app offered: 24 asked for, 0 do not exist
+
+Every button pressed: 1189 presses on 5 screens; 15 with a failure; 0 greyed out; 1 screens cut short

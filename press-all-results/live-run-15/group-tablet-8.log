@@ -1,0 +1,27 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: plan:embark, tour:sea, guide:arrival by train
+FAIL DEAD [group tablet / Day plan, embark day (Athens) / Jul 1 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, embark day (Athens) / Jul 1 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, embark day (Athens) / Jul 1 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Day plan, embark day (Athens) / Jul 13 · Rome] "Taxi or car · about 1 h 55 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Day plan, embark day (Athens) / Jul 13 · Rome] "Taxi or car · about 1 h 55 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 64 px down under the finger at once
+FAIL STUCK [group tablet / Day plan, embark day (Athens) / Journal] "Make my storybook": still waiting 15 s later: Day 2 of 22: Athens
+NOTE UNSTEADY [group tablet / Day plan, embark day (Athens) / Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL JUMP [group tablet / Day plan, embark day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+NOTE UNSTEADY [group tablet / Day plan, embark day (Athens) / Trip > + Add a port day] "Jul 5 ⚓ New day In port · Ashore 8:00 am, all aboard 5:00 pm" (tap, with the field beside it filled in ("Piraeus")): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 50 px up under the finger at once: "✓ Plan✓ Rides✓ Guide text✓ Time zone✓ Map✗ Stories" (45 px) went away above it
+   group tablet Day plan, embark day (Athens): 700 presses, 8 with a failure, 5070 s
+   group tablet Tour, sea day (At sea): 12 presses, 0 with a failure, 40 s
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 175 px down under the finger at once
+NOTE UNSTEADY [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 175 px down under the finger at once
+   group tablet Guide, arrival by train day (Madrid): 700 presses, 8 with a failure, 3114 s
+   links the app offered: 56 asked for, 0 do not exist
+
+Every button pressed: 1208 presses on 3 screens; 13 with a failure; 2 greyed out; 2 screens cut short

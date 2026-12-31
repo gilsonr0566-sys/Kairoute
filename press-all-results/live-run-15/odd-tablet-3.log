@@ -1,0 +1,28 @@
+
+== odd tablet: Odd and empty input: no place, no date, sea day alone, very long and marked-up names, impossible times
+   5 screens: plan:land, plan:sea, plan:port, plan:arrival by flight, journal
+FAIL DEAD [odd tablet / Day plan, land day (no place)] "‹": nothing a traveler can see, hear or get happened
+FAIL DEAD [odd tablet / Day plan, land day (no place)] "Build the guide": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [odd tablet / Day plan, land day (no place) / Mar 4 · A very long name that goes on and on A very long nam] "Build the A very long name that goes on and on A very long n": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 102 px down under the finger at once
+NOTE UNSTEADY [odd tablet / Day plan, land day (no place) / Mar 5 · <img src=x onerror=alert > & "Zürich"] "Build the <img src=x onerror=alert(1)> & "Zürich" guide": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 58 px down under the finger at once
+NOTE UNSTEADY [odd tablet / Day plan, land day (no place) / Mar 7 · Vienna] "Build the Vienna guide": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 58 px down under the finger at once
+FAIL DEAD [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [odd tablet / Day plan, land day (no place) / Mar 4 · A very long name that goes on and on A very long nam > Build the A very long name that goes on and on A very long n] "Try again": nothing a traveler can see, hear or get happened
+FAIL JUMP [odd tablet / Day plan, land day (no place) / Mar 4 · A very long name that goes on and on A very long nam > Build the A very long name that goes on and on A very long n] "Try again": things on the screen moved 115 px down under the finger at once
+FAIL JUMP [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide > 9:00 am–9:00 am 0 min ✎] "Start" (set "10:30"): things on the screen moved 55 px down under the finger at once: "10:30 am–11:30 am1 h ✎" (58 px) came in above it
+FAIL JUMP [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide > 9:00 am–9:00 am 0 min ✎] "End" (set "10:30"): things on the screen moved 55 px down under the finger at once: "9:00 am–10:30 am1 h 30 min ✎" (58 px) came in above it
+FAIL JUMP [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide > 9:00 am–9:00 am 0 min ✎] "Light 2½ h": things on the screen moved 55 px down under the finger at once: "Choose sights🧭 Get there More Plan this day ✨ Sug" (55 px) came in above it
+FAIL JUMP [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide > 9:00 am–9:00 am 0 min ✎] "Half 4 h": things on the screen moved 55 px down under the finger at once: "Choose sights🧭 Get there More Plan this day ✨ Sug" (55 px) came in above it
+FAIL JUMP [odd tablet / Day plan, land day (no place) / Mar 2 · Lisbon > Build the Lisbon guide > 9:00 am–9:00 am 0 min ✎] "Full 8 h": things on the screen moved 55 px down under the finger at once: "Choose sights🧭 Get there More Plan this day ✨ Sug" (55 px) came in above it
+   odd tablet Day plan, land day (no place): 76 presses, 13 with a failure, 126 s
+FAIL DEAD [odd tablet / Day plan, sea day (At sea) / Lock this day > Download for offline > Build the guides for all 5 places] "Build the guides for A very long name that goes on and on A ": nothing a traveler can see, hear or get happened
+   odd tablet Day plan, sea day (At sea): 146 presses, 1 with a failure, 260 s
+FAIL DEAD [odd tablet / Day plan, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on) / Build the A very long name that goes on and on A very long n] "Try again": nothing a traveler can see, hear or get happened
+FAIL JUMP [odd tablet / Day plan, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on) / Build the A very long name that goes on and on A very long n] "Try again": things on the screen moved 115 px down under the finger at once
+   odd tablet Day plan, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on): 13 presses, 1 with a failure, 17 s
+   odd tablet Day plan, arrival by flight day (Vienna): 12 presses, 0 with a failure, 16 s
+   odd tablet Journal: 7 presses, 0 with a failure, 5 s
+   links the app offered: 1 asked for, 0 do not exist
+
+Every button pressed: 244 presses on 5 screens; 12 with a failure; 0 greyed out; 0 screens cut short

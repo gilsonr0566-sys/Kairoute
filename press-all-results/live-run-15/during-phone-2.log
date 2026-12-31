@@ -1,0 +1,10 @@
+
+== during phone: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   1 screens: trip
+NOTE UNSTEADY [during phone / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1691 px wider than the screen
+FAIL JUMP [during phone / Trip / Jul 5 ⚓ Heraklion In port · Ashore 7:00 am, all aboard 4:30  > Open] "Walking route in Google Maps": the app scrolled the screen by itself, 62 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL DEAD [during phone / Trip / Jul 5 ⚓ Heraklion In port · Ashore 7:00 am, all aboard 4:30  > Open > Jul 15 · Barcelona] "Book tickets ↗": nothing a traveler can see, hear or get happened
+   during phone Trip: 700 presses, 3 with a failure, 4176 s
+   links the app offered: 21 asked for, 0 do not exist
+
+Every button pressed: 639 presses on 1 screens; 2 with a failure; 0 greyed out; 1 screens cut short

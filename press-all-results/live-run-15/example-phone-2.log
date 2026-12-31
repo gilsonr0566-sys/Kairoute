@@ -1,0 +1,24 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: trip, tour:land, tour:port, tour:arrival by ship, tour:arrival by train
+FAIL STUCK [example phone / Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL JUMP [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus] "Show where I am on the map": things on the screen moved 122 px down under the finger at once (the control itself moved): "2sights 0.2 miwalking Choose sights🧭 Get there Mo" (109 px) came in above it
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 3 · Athens] "Taxi or car · about 1 h 45 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 3 · Athens] "Taxi or car · about 1 h 45 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 224 px up under the finger at once
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 4 · Athens] "Metro M1: Kifissia → Piraeus · 1 h 8 min · leave by 4:22 pm": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 4 · Athens] "Metro M1: Kifissia → Piraeus · 1 h 8 min · leave by 4:22 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1260 px up under the finger at once
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 3 · Athens] "Train A4: Piraeus → Kiato · 2 h 31 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 224 px up under the finger at once: "A day trip to Ancient Corinth. Not planned on your" (192 px) went away above it
+FAIL JUMP [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": the app scrolled the screen by itself, 2032 px up under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 2 · Athens] "Book tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 758 px up under the finger at once
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 20 · Madrid] "Airport express bus · about 1 h 5 min · leave by 11:55 am": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 20 · Madrid] "Airport express bus · about 1 h 5 min · leave by 11:55 am": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 229 px down under the finger at once
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 3 · Athens] "Ancient Corinth": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 224 px up under the finger at once
+   example phone Trip: 611 presses, 9 with a failure, 5749 s
+   example phone Tour, land day (Athens): 85 presses, 0 with a failure, 682 s
+   example phone Tour, port day (Heraklion): 92 presses, 0 with a failure, 525 s
+   example phone Tour, arrival by ship day (Barcelona): 50 presses, 0 with a failure, 276 s
+   example phone Tour, arrival by train day (Madrid): 39 presses, 0 with a failure, 229 s
+FAIL LINK [example phone / Tour, port day (Heraklion)] "Bull-Leaping Fresco": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Bull-leaping_fresco
+   links the app offered: 49 asked for, 1 do not exist
+
+Every button pressed: 760 presses on 5 screens; 4 with a failure; 1 greyed out; 0 screens cut short

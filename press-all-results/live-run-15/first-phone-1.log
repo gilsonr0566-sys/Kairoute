@@ -1,0 +1,15 @@
+
+== first phone: First open, no trip yet (intro, new trip steps, example offer)
+   1 screens: lobby
+FAIL DEAD [first phone / First open / Skip > Open the example trip] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [first phone / First open / Skip > Open the example trip] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [first phone / First open / Skip > Edit itinerary] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL JUMP [first phone / First open / Skip > Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 910 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [first phone / First open / Skip > Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [first phone / First open / Skip > Settings > Journal] "Memory video": the app scrolled the screen by itself, 120 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL STUCK [first phone / First open / Skip > Settings > Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [first phone / First open / Skip > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   first phone First open: 700 presses, 8 with a failure, 7301 s
+   links the app offered: 18 asked for, 0 do not exist
+
+Every button pressed: 679 presses on 1 screens; 7 with a failure; 0 greyed out; 1 screens cut short

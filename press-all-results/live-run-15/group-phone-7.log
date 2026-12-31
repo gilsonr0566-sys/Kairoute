@@ -1,0 +1,24 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:land, guide:sea, plan:arrival by train
+   group phone Tour, land day (Athens): 76 presses, 0 with a failure, 535 s
+FAIL DEAD [group phone / Guide, sea day (At sea) / Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Jun 30 · Athens > Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, sea day (At sea) / Jun 30 · Athens > Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 176 px down under the finger at once
+FAIL DEAD [group phone / Guide, sea day (At sea) / Jun 30 · Athens > Your journal > ★] "Your journal · ★★": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, sea day (At sea) / Jun 30 · Athens > Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 176 px down under the finger at once
+   group phone Guide, sea day (At sea): 700 presses, 6 with a failure, 3714 s
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, arrival by train day (Madrid) / 4:00 pm–9:34 pm 5 h 34 min ✎ > Full 8 h] "CaixaForum Madrid": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 675 px up under the finger once the screen settled (the control itself moved)
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / More > ⠿ Change the order (drag the stops)] "Move Plaza Mayor and Puerta del Sol: drag, or use the up and": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / More > ⠿ Change the order (drag the stops)] "Move Chocolatería San Ginés: drag, or use the up and down ar": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / More > ⠿ Change the order (drag the stops)] "Move Gran Vía: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / Jul 2 · Athens > Taxi or car · about 13 min] "Walk · 16 min": nothing a traveler can see, hear or get happened
+NOT PRESSED [group phone / Day plan, arrival by train day (Madrid)] 242 presses: the time allowed for the run was used up
+   group phone Day plan, arrival by train day (Madrid): 542 presses, 7 with a failure, 4754 s
+   links the app offered: 55 asked for, 0 do not exist
+
+Every button pressed: 1122 presses on 3 screens; 12 with a failure; 11 greyed out; 2 screens cut short

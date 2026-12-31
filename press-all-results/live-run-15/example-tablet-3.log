@@ -1,0 +1,22 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: plan:arrival by flight, plan:embark, plan:sea, plan:departure, journal
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R4 + 2 changes · 2 h 15 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Day plan, arrival by flight day (Athens) / Jul 4 · Athens > Save > Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL JUMP [example tablet / Day plan, arrival by flight day (Athens) / Jul 13 · Rome > Ways to fit it in > Swap Palace of the Chancellery, Piazza Navona, Castel Sant'A] "Train · 1 h 32 min · leave by 5:02 pm": things on the screen moved 171 px down under the finger at once (the control itself moved)
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jul 18 · Barcelona > Walk · 59 min > Take Walk and leave out Park Güell] "Plaça de Catalunya": nothing a traveler can see, hear or get happened
+   example tablet Day plan, arrival by flight day (Athens): 700 presses, 9 with a failure, 5765 s
+FAIL DEAD [example tablet / Day plan, embark day (Athens)] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, embark day (Athens) / More about today > Ship's tour vs Kairoute] "Compare": nothing a traveler can see, hear or get happened
+   example tablet Day plan, embark day (Athens): 371 presses, 2 with a failure, 2620 s
+NOT PRESSED [example tablet / Day plan, sea day (At sea)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Day plan, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Journal] the time allowed for the run was used up
+   links the app offered: 45 asked for, 0 do not exist
+
+Every button pressed: 799 presses on 5 screens; 10 with a failure; 3 greyed out; 4 screens cut short

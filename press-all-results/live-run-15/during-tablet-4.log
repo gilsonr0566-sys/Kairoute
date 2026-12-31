@@ -1,0 +1,11 @@
+
+== during tablet: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   1 screens: guide:port (today)
+NOTE UNSTEADY [during tablet / Guide, port (today) day (Heraklion) / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1628 px wider than the screen
+FAIL STUCK [during tablet / Guide, port (today) day (Heraklion) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [during tablet / Guide, port (today) day (Heraklion) / Trip > Jul 10 〰 At sea At sea · No stops] "Remove this day": things on the screen moved 915 px down under the finger at once
+NOTE UNSTEADY [during tablet / Guide, port (today) day (Heraklion) / Trip > e.g. Rome, Nashville, Juneau = Lisbon] "Route and traffic in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 80 px down under the finger at once: "These times don't all agree. leaves Now: where you" (68 px) came in above it
+   during tablet Guide, port (today) day (Heraklion): 700 presses, 4 with a failure, 4101 s
+   links the app offered: 6 asked for, 0 do not exist
+
+Every button pressed: 634 presses on 1 screens; 2 with a failure; 0 greyed out; 1 screens cut short

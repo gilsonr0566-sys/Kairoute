@@ -1,0 +1,19 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   4 screens: trip, guide:embark, plan:arrival by ship, tour:arrival by train
+FAIL JUMP [group tablet / Trip / ✕ Remove this day] "Remove the day": things on the screen moved 216 px down under the finger at once: "Still needed for your plan: 1 Each day is planned " (157 px) came in above it
+FAIL JUMP [group tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus] "Zoom out": the app scrolled the screen by itself, 189 px up under the finger once the screen settled (the control itself moved) (scrollTop in run < render < https)
+NOTE UNSTEADY [group tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 12 · Naples] "Bus 204 · 50 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 350 px up under the finger once the screen settled: "Arrive9:00 amLeave9:40 am2 Sansevero Chapel (Veile" (324 px) went away above it
+   group tablet Trip: 606 presses, 3 with a failure, 6440 s
+FAIL DEAD [group tablet / Guide, embark day (Athens) / Jul 2 · Athens] "5 Acropolis Museum": nothing a traveler can see, hear or get happened
+FAIL STUCK [group tablet / Guide, embark day (Athens) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+NOTE UNSTEADY [group tablet / Guide, embark day (Athens) / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1628 px wider than the screen
+FAIL DEAD [group tablet / Guide, embark day (Athens) / Jul 13 · Rome] "6 Trevi Fountain": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, embark day (Athens) / Home > Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+NOT PRESSED [group tablet / Guide, embark day (Athens)] 383 presses: the time allowed for the run was used up
+   group tablet Guide, embark day (Athens): 432 presses, 5 with a failure, 2539 s
+NOT PRESSED [group tablet / Day plan, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Tour, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 30 asked for, 0 do not exist
+
+Every button pressed: 927 presses on 4 screens; 5 with a failure; 0 greyed out; 4 screens cut short

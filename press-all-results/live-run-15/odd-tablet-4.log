@@ -1,0 +1,19 @@
+
+== odd tablet: Odd and empty input: no place, no date, sea day alone, very long and marked-up names, impossible times
+   5 screens: sites:land, sites:sea, sites:port, sites:arrival by flight, settings
+FAIL DEAD [odd tablet / Choose sights, land day (no place)] "‹": nothing a traveler can see, hear or get happened
+FAIL DEAD [odd tablet / Choose sights, land day (no place)] "Build the guide": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [odd tablet / Choose sights, land day (no place) / Mar 4 · A very long name that goes on and on A very long nam] "Build the A very long name that goes on and on A very long n": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 102 px down under the finger at once
+NOTE UNSTEADY [odd tablet / Choose sights, land day (no place) / Mar 5 · <img src=x onerror=alert > & "Zürich"] "Build the <img src=x onerror=alert(1)> & "Zürich" guide": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 58 px down under the finger at once
+NOTE UNSTEADY [odd tablet / Choose sights, land day (no place) / Mar 6 · Nowhereville-That-Does-Not-Exist] "Build the Nowhereville-That-Does-Not-Exist guide": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 58 px down under the finger at once
+FAIL DEAD [odd tablet / Choose sights, land day (no place) / Mar 4 · A very long name that goes on and on A very long nam > Build the A very long name that goes on and on A very long n] "Try again": nothing a traveler can see, hear or get happened
+   odd tablet Choose sights, land day (no place): 34 presses, 6 with a failure, 45 s
+FAIL DEAD [odd tablet / Choose sights, sea day (At sea) / Lock this day > Download for offline > Build the guides for all 5 places] "Build the guides for A very long name that goes on and on A ": nothing a traveler can see, hear or get happened
+   odd tablet Choose sights, sea day (At sea): 146 presses, 1 with a failure, 271 s
+FAIL DEAD [odd tablet / Choose sights, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on) / Build the A very long name that goes on and on A very long n] "Try again": nothing a traveler can see, hear or get happened
+   odd tablet Choose sights, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on): 13 presses, 1 with a failure, 21 s
+   odd tablet Choose sights, arrival by flight day (Vienna): 11 presses, 0 with a failure, 15 s
+   odd tablet Settings: 181 presses, 0 with a failure, 197 s
+   links the app offered: 0 asked for, 0 do not exist
+
+Every button pressed: 385 presses on 5 screens; 5 with a failure; 0 greyed out; 0 screens cut short

@@ -1,0 +1,10 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: tour:arrival by flight, tour:embark, tour:sea, tour:departure
+   example tablet Tour, arrival by flight day (Athens): 53 presses, 0 with a failure, 420 s
+   example tablet Tour, embark day (Athens): 53 presses, 0 with a failure, 423 s
+   example tablet Tour, sea day (At sea): 10 presses, 0 with a failure, 33 s
+   example tablet Tour, departure day (Barcelona): 67 presses, 0 with a failure, 382 s
+   links the app offered: 9 asked for, 0 do not exist
+
+Every button pressed: 138 presses on 4 screens; 0 with a failure; 0 greyed out; 0 screens cut short

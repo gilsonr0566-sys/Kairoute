@@ -1,0 +1,25 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: guide:arrival by flight, plan:port, tour:arrival by ship
+FAIL DEAD [group phone / Guide, arrival by flight day (Athens)] "3 Lyceum": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): things on the screen moved 250 px up under the finger at once: "Wikipedia: Ancient Agora of AthensAmerican School " (256 px) went away above it
+FAIL JUMP [group phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL DEAD [group phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   group phone Guide, arrival by flight day (Athens): 700 presses, 6 with a failure, 4165 s
+FAIL JUMP [group phone / Day plan, port day (Heraklion) / Journal] "Memory video": the app scrolled the screen by itself, 120 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL STUCK [group phone / Day plan, port day (Heraklion) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL DEAD [group phone / Day plan, port day (Heraklion) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, port day (Heraklion) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, port day (Heraklion) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, port day (Heraklion) / Jul 15 · Barcelona] "La Rambla & La Boqueria market": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 84 px up under the finger at once: "Walk · 15 minTaxi or car · about 13 min" (78 px) went away above it
+FAIL JUMP [group phone / Day plan, port day (Heraklion) / Trip > Sightseeing from my hotel Arriving (flight, train or ship) L = arrival] "Jul 5 ↘ Heraklion Arriving · Flight arrives: time not given " (tap, with the field beside it filled in ("10:30")): things on the screen moved 116 px up under the finger at once: "!Not ready for offline yetDownload for offline" (84 px) went away above it
+NOTE UNSTEADY [group phone / Day plan, port day (Heraklion) / Trip > + Add a port day] "Jul 6 ⚓ Kusadasi In port · Ashore 9:00 am, all aboard 6:30 p" (tap, with the field beside it filled in ("Piraeus")): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 58 px down under the finger at once: "Build the guide for Lisbon" (40 px) came in above it
+FAIL WIDE [group phone / Day plan, port day (Heraklion) / Trip > + Add a port day] "Port name, e.g. Kotor" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1691 px wider than the screen
+   group phone Day plan, port day (Heraklion): 700 presses, 9 with a failure, 4761 s
+NOT PRESSED [group phone / Tour, arrival by ship day (Barcelona)] the time allowed for the run was used up
+FAIL LINK [group phone / Guide, arrival by flight day (Athens)] "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea
+   links the app offered: 38 asked for, 1 do not exist
+
+Every button pressed: 1165 presses on 3 screens; 14 with a failure; 9 greyed out; 3 screens cut short

@@ -1,0 +1,22 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:land, guide:sea, plan:arrival by train
+FAIL DEAD [group tablet / Tour, land day (Athens) / Let's go > I'm here] "How we know": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Tour, land day (Athens) / Let's go > I'm here] "How we know": things on the screen moved 362 px down under the finger at once
+FAIL JUMP [group tablet / Tour, land day (Athens) / Let's go > I'm here] "■ Stop audio": things on the screen moved 68 px down under the finger at once
+   group tablet Tour, land day (Athens): 82 presses, 2 with a failure, 1063 s
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Jul 2 · Athens] "2 Philopappos Hill": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Jul 13 · Rome] "6 Trevi Fountain": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, sea day (At sea) / Jul 13 Rome > Open the day plan] "Capitoline Hill": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, sea day (At sea) / Jul 13 Rome > Open the day plan] "Capitoline Hill": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 69 px down under the finger at once
+   group tablet Guide, sea day (At sea): 700 presses, 6 with a failure, 6007 s
+NOTE UNSTEADY [group tablet / Day plan, arrival by train day (Madrid) / Jul 6 · Kusadasi] "House of the Virgin Mary": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 65 px up under the finger at once
+NOTE UNSTEADY [group tablet / Day plan, arrival by train day (Madrid) / Jul 13 · Rome] "Taxi or car · about 1 h 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 280 px up under the finger once the screen settled: "Today's costs · 2 people €10tickets≈ $11 Tap to ad" (276 px) went away above it
+NOT PRESSED [group tablet / Day plan, arrival by train day (Madrid)] 366 presses: the time allowed for the run was used up
+   group tablet Day plan, arrival by train day (Madrid): 170 presses, 2 with a failure, 1914 s
+   links the app offered: 32 asked for, 0 do not exist
+
+Every button pressed: 812 presses on 3 screens; 7 with a failure; 21 greyed out; 2 screens cut short

@@ -1,0 +1,30 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   4 screens: plan:arrival by flight, tour:embark, guide:arrival by ship, settings
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens)] "Monastiraki and the flea market": things on the screen moved 62 px down under the finger at once: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" (44 px) came in above it
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 4 · Athens] "Show where I am on the map": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 84 px down under the finger at once (the control itself moved): "Lunch at Eteroclite bistro is a place to eat on th" (96 px) came in above it
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome] "Castel Sant'Angelo": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 221 px down under the finger at once
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 20 · Madrid] "Train C1 + 1 change · 35 min · leave by 12:02 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 518 px down under the finger at once: "Plan this day ✨ Suggest my tour ⠿ Change the order" (482 px) came in above it
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens) / Jul 19 · Madrid > Train C10 · 48 min] "Taxi or car · about 12 min": things on the screen moved 422 px up under the finger at once
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 13 min] "Taxi or car · about 1 h 20 min": things on the screen moved 230 px up under the finger at once: "Use Ctrl + scroll to zoom the mapUse two fingers t" (260 px) went away above it
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 13 min] "Bus · 1 h 55 min": things on the screen moved 1046 px up under the finger at once
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+   group phone Day plan, arrival by flight day (Athens): 700 presses, 11 with a failure, 6856 s
+NOTE UNSTEADY [group phone / Tour, embark day (Athens) / Let's go] "▶ Hear what's next": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 69 px down under the finger at once
+FAIL DEAD [group phone / Tour, embark day (Athens) / kairoute > More] "Share with my group": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Tour, embark day (Athens) / kairoute > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [group phone / Tour, embark day (Athens) / kairoute > Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 910 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [group phone / Tour, embark day (Athens) / kairoute > Plan a new trip > Personalize first] "How you leave Lisbon to go home": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Tour, embark day (Athens) / kairoute > Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [group phone / Tour, embark day (Athens) / kairoute > Plan a new trip > Personalize first] "Fill them in": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Tour, embark day (Athens) / kairoute > Plan a new trip > + Add a cruise] "e.g. Piraeus (Athens)" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1174 px wider than the screen
+NOT PRESSED [group phone / Tour, embark day (Athens)] 18 presses: the time allowed for the run was used up
+   group phone Tour, embark day (Athens): 354 presses, 6 with a failure, 2143 s
+NOT PRESSED [group phone / Guide, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [group phone / Settings] the time allowed for the run was used up
+   links the app offered: 51 asked for, 0 do not exist
+
+Every button pressed: 831 presses on 4 screens; 12 with a failure; 9 greyed out; 4 screens cut short

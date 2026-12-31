@@ -1,0 +1,21 @@
+
+== during phone: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   2 screens: lobby, tour:port (today)
+FAIL JUMP [during phone / Home / Continue trip > Jul 4 · Athens] "★": things on the screen moved 1138 px up under the finger at once
+NOTE UNSTEADY [during phone / Home / Plan a new trip > + Add a cruise] "e.g. Barcelona" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1174 px wider than the screen
+NOTE UNSTEADY [during phone / Home / Continue trip > Jul 4 · Athens] "★": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1138 px up under the finger at once
+NOTE UNSTEADY [during phone / Home / Continue trip > Jul 16 · Barcelona] "Taxi or car · about 18 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 95 px up under the finger once the screen settled: "Metro L2: Paral·lel => Badalona Pompeu Fabra: 1 le" (96 px) went away above it
+FAIL JUMP [during phone / Home / Continue trip > Journal] "Memory video": the app scrolled the screen by itself, 128 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL JUMP [during phone / Home / Continue trip > Jul 3 · Athens] "Walk · 55 min": the app scrolled the screen by itself, 544 px up under the finger at once (scrollBy in window. < run < render)
+FAIL STUCK [during phone / Home / Continue trip > Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [during phone / Home / Continue trip > Journal] "Make my storybook": the app scrolled the screen by itself, 73 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+   during phone Home: 700 presses, 7 with a failure, 3959 s
+NOTE UNSTEADY [during phone / Tour, port (today) day (Heraklion) / Home > Plan a new trip > + Add a city stay] "Train" (tap, with the fields beside it filled in ("Lisbon", "25is Avgoustou 10", "10:30", "10:30")): on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 171 px up under the finger at once (scrollBy in window. < run < https)
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 694 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL WIDE [during phone / Tour, port (today) day (Heraklion) / Home > Plan a new trip > + Add a cruise] "e.g. Barcelona" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1174 px wider than the screen
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 662 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 950 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   during phone Tour, port (today) day (Heraklion): 363 presses, 5 with a failure, 3337 s
+   links the app offered: 22 asked for, 0 do not exist
+
+Every button pressed: 916 presses on 2 screens; 8 with a failure; 1 greyed out; 1 screens cut short

@@ -1,0 +1,15 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: sites:land, sites:port, sites:arrival by ship, sites:arrival by train
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens)] "kairoute": on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: button.daychip "Jun 30 · Athens" lies over it
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens)] "All": on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: div.meter "Visits 5 h · Lunch 1 h · Walking and rid" lies over it
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens) / Jul 10 · At sea] "Money, manners and safety": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 123 px down under the finger at once: "This former church built early 13th century is a r" (127 px) came in above it
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens) / Jul 10 · At sea] "Local words · Italian": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 525 px down under the finger at once
+FAIL DEAD [example phone / Choose sights, land day (Athens) / Jul 13 · Rome > Needs 4 h 35 min] "Add Lido di Ostia": nothing a traveler can see, hear or get happened
+   example phone Choose sights, land day (Athens): 700 presses, 5 with a failure, 8590 s
+NOT PRESSED [example phone / Choose sights, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [example phone / Choose sights, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example phone / Choose sights, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 0 asked for, 0 do not exist
+
+Every button pressed: 493 presses on 4 screens; 1 with a failure; 93 greyed out; 4 screens cut short

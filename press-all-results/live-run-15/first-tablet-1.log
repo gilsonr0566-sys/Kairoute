@@ -1,0 +1,20 @@
+
+== first tablet: First open, no trip yet (intro, new trip steps, example offer)
+   1 screens: lobby
+FAIL STUCK [first tablet / First open / Skip > Open the example trip > Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [first tablet / First open / Skip > Plan a new trip > Build my trip] "How you leave Lisbon to go home": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [first tablet / First open / Skip > Open the example trip > Jul 2 · Athens] "Mark booked": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 698 px down under the finger at once (the control itself moved)
+FAIL JUMP [first tablet / First open / Skip > Plan a new trip > Build my trip] "Fill them in": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [first tablet / First open / Skip > Plan a new trip > Build my trip] "Fill them in": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip > Lunch: why here] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip > Lunch: why here] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip > Lunch: why here] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [first tablet / First open / Skip > Open the example trip > Jul 2 · Athens] "Metro M2 · 49 min": on the second try only: JUMP, the app scrolled the screen by itself, 261 px up under the finger once the screen settled (scrollTop in https < render < renderKeep; scrollTop in run < render < renderKeep; scrollTop in https < render; scrollTop in run < render < https)
+NOTE UNSTEADY [first tablet / First open / Skip > Open the example trip > Jul 2 · Athens] "Metro M2 · 49 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [first tablet / First open / Skip > Plan a new trip > Build my trip] "How you get to Lisbon": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [first tablet / First open / Skip > Plan a new trip > Build my trip] "How you get to Lisbon": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [first tablet / First open / Skip > Open the example trip > Jul 3 · Athens] "Walk · 51 min": the app scrolled the screen by itself, 325 px up under the finger at once (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill; scrollTop in https < render < renderKeep)
+   first tablet First open: 700 presses, 10 with a failure, 8065 s
+   links the app offered: 25 asked for, 0 do not exist
+
+Every button pressed: 677 presses on 1 screens; 8 with a failure; 0 greyed out; 1 screens cut short
