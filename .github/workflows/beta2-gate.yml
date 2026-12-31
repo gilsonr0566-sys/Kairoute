@@ -344,6 +344,8 @@ jobs:
     name: "5 Phone flow on the Beta 2 build"
     runs-on: ubuntu-latest
     timeout-minutes: 60  # + the steady sights check at 3 screen sizes (Nov 23); Dec 3 every step passed in 45.5 min and 45 cut it off (run 47159238231)
+    # Dec 31 (E164 sum, with the opening check, E207): the part's last 6 runs took 26.8 to 35.5 min (slowest run 52589756351);
+    # the opening check took 1.3 min on Claude's machine (its time on a runner is read on its first run): 36.75 min x 1.35 + 0.7 = 50.3 min, under 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -351,6 +353,8 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - run: VERBOSE=1 node tools/beta2/flow-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - if: always() # R-25 (E207): the app reopens with a trip in it within 6 s at a phone's speed (CPU slowed 4 times), and the countdown still counts where it shows; 1 planted bug every run
+        run: node tools/ui/open-speed-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/ui/steady-sights-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()

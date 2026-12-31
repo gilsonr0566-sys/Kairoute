@@ -695,6 +695,11 @@ function alarmCard(d, plan) {
 function alarmTick() {
   const d = day(), bar = alarmBarEl();
   if (d && geoPos && !geoFresh() && isToday(d)) geoRefresh();
+  // Dec 31 (E207): on a day that isn't today, with no preview and no countdown card on screen, there is nothing to count
+  // down, say, alert or notice (the top bar shows only today or in a preview), so nothing is planned for it. This tick runs
+  // after every screen and every 20 seconds, and it planned the whole trip on the Home screen months before the trip:
+  // the example trip, after a traveler's taps, took 41 s at a phone's speed before the app finished opening.
+  if (!(d && isToday(d)) && cdPreview == null && !document.getElementById("cdCard")) { if (bar) bar.hidden = true; document.documentElement.classList.remove("alarmon"); return; }
   const city = d && cityFor(d), plan = city && !noShore(d) ? buildPlan(d) : null;
   if (!plan || plan.error) { if (bar) bar.hidden = true; document.documentElement.classList.remove("alarmon"); return; }
   const fixed = !!fixedTitle(d) && plan.w.tail.length, st = fixed ? alarmState(d, plan) : null, live = isToday(d) || cdPreview != null;

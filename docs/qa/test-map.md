@@ -51,5 +51,5 @@ a person checks it. **NOT TESTED** = nothing checks it yet.
 | SEC-002 secrets in code | static-check | Gate |
 | SEC-003/004 outside text | inject-check | Gate |
 | REL-001..006 sources down, slow, stale | noai-trips (every source refused), water-wait-check | Gate, partly; stale cache: **NOT TESTED** |
-| Performance | odd trips `slow` (plan time), flow-check tap times | Gate |
+| Performance | odd trips `slow` (plan time), flow-check tap times, open-speed check (the app reopening at a phone's speed, R-25) | Gate; a day's first plan at a phone's speed: **NOT TESTED** (E208) |
 | Mutation testing | tools/truth/mutants.cjs (7 planted defects) | Gate |

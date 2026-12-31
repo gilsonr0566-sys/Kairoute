@@ -2469,16 +2469,20 @@ function planPeek(d) { planFresh(); const k = planKey(d), h = planStore.map.get(
 function buildPlan(d) {
   if (!d || typeof d !== "object") return buildPlanRaw(d);
   const sig = planFresh();
+  // Test hook (the phone check's planner forced to fail on one day, zz-engine2): that day is planned afresh and its plan
+  // isn't kept, never served from a plan kept from before the failure was set (Dec 31, E207: with nothing else planning
+  // in between, the check was shown the plan kept a moment earlier).
+  const forced = typeof window !== "undefined" && window.__kairouteFailDay != null && window.__kairouteFailDay === trip.days.indexOf(d);
   const k = planKey(d), restore = e => {
     for (const [m, v] of [[keptMemo, e.kept], [mealMemo, e.meal], [bonusMemo, e.bonus], [eveMemo, e.eve]]) { if (v === undefined) m.delete(d); else m.set(d, v); }
     if (transitSeen) transitSeen.push(...e.rides); // the offline check still learns every ride the plan uses
     return e.plan; };
-  const hit = planStore.map.get(k); if (hit && hit.d === d && planOk(hit, d)) { planStat.hit++; return restore(hit); }
+  const hit = forced ? null : planStore.map.get(k); if (hit && hit.d === d && planOk(hit, d)) { planStat.hit++; return restore(hit); }
   // A tap shows the last plan: when the traveler only moves to another day or screen (renderKeep) and the trip itself
   // is unchanged, a plan made moments ago, before some answer from the internet arrived, is shown at once; the fresh
   // plan follows in the next quiet moment (one redraw). Never for any change the traveler made: the key holds the whole
   // trip, so a changed pick, time or ride never matches.
-  const was = hit && hit.d === d ? hit : planStore.old && planStore.old.get(k);
+  const was = forced ? null : hit && hit.d === d ? hit : planStore.old && planStore.old.get(k);
   if (was && was.d === d) {
     if (was !== hit && planOk(was, d)) { planStore.map.set(k, was); return restore(was); } // made before, and nothing it used has changed
     if (planKeep && (was.shown == null || was.shown === renderNo)) { if (was.shown == null) { was.shown = renderNo; dataRender(true); } planStat.stale++; return restore(was); }
@@ -2488,7 +2492,7 @@ function buildPlan(d) {
   try { plan = buildPlanRaw(d); } finally { rides = transitSeen; transitSeen = outer; if (outer) outer.push(...rides); }
   const st = planStore;
   // Kept only when nothing moved during the build itself.
-  if (st === planStore && planGen + "|" + todayISO() + "|" + citiesSig() === sig && planKey(d) === k) st.map.set(k, { d, plan, rides, dg: dataGen, fp: dayFp(d, rides), kept: keptMemo.get(d), meal: mealMemo.get(d), bonus: bonusMemo.get(d), eve: eveMemo.get(d) });
+  if (!forced && st === planStore && planGen + "|" + todayISO() + "|" + citiesSig() === sig && planKey(d) === k) st.map.set(k, { d, plan, rides, dg: dataGen, fp: dayFp(d, rides), kept: keptMemo.get(d), meal: mealMemo.get(d), bonus: bonusMemo.get(d), eve: eveMemo.get(d) });
   return plan;
 }
 function buildPlanRaw(d) { const prev = planDate, pw = planWx; if (!planDepth) tminEpoch++; planDepth++; planDate = d && d.date; planWx = d && cityFor(d) ? wxFor(d, cityFor(d)) : null; try { let pl = buildPlanFor(d);
