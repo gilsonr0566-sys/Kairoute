@@ -372,9 +372,25 @@ async function gxImgData(src, maxW) {
   const im = typeof src === "string" ? await loadImg(src) : src; if (!im) return null;
   try { const sc = Math.min(1, (maxW || 900) / im.width), c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return { d: c.toDataURL("image/jpeg", 0.8), w: c.width, h: c.height }; } catch (e) { return null; }
 }
+// The book maker comes from the internet with the app. When it did not come (no connection as the app opened, or the
+// fetch failed), it is fetched again each time the traveler asks for the book, with a line saying so while it loads; a
+// fetch that fails again says how many tries it has been, so each Try again shows its answer (Dec 31, E212: Try again
+// looked only for the copy that never came, so it could never work until the app was opened again, and it showed the same
+// words as before, so a traveler could not tell it had done anything).
+let gxLibTries = 0;
+function gxLoadLib() {
+  return new Promise(done => {
+    const was = [...document.scripts].find(x => /jspdf/i.test(x.src)); if (!was) return done(null);
+    const sc = document.createElement("script"); let over = false;
+    const end = () => { if (over) return; over = true; clearTimeout(t); done(window.jspdf && window.jspdf.jsPDF || null); };
+    const t = setTimeout(end, 10000); sc.onload = end; sc.onerror = () => { sc.remove(); end(); };
+    sc.src = was.src; document.head.appendChild(sc); });
+}
 async function gxMakeBook() {
-  const J = window.jspdf && window.jspdf.jsPDF;
-  if (!J) { gxBook.err = "The book maker couldn't load. Check your connection and try again."; render(); return; }
+  let J = window.jspdf && window.jspdf.jsPDF;
+  if (!J) { gxBook = { busy: true, msg: "Loading the book maker…", err: "" }; render(); J = await gxLoadLib(); }
+  if (!J) { gxLibTries++; gxBook = { busy: false, msg: "", err: `The book maker couldn't load${gxLibTries > 1 ? ` (${gxLibTries} tries)` : ""}. Check your connection and try again.` }; render(); return; }
+  gxLibTries = 0;
   gxBook = { busy: true, msg: "Gathering your days…", err: "" }; render();
   try {
     const doc = new J({ unit: "pt", format: "letter" }), W = 612, H = 792, M = 54, CW = W - 2 * M;

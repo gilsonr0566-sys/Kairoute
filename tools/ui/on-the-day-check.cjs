@@ -221,13 +221,39 @@ async function shipAnswer(p, days) {
 // Dec 27 (E175): from Guide, Choose sights or the Tour both showed nothing, and on a Day plan read further down the
 // answer opened out of sight at its top; a re-plan that could not be made said nothing at all.
 const PANEL_VIEWS = ['plan', 'guide', 'sites', 'tour'];
-async function panel(p, d, m) { const bad = []; let pressed = 0;
+// A finger's scroll down the countdown's open panel to its end (E176): a panel taller than the room left scrolls inside
+// itself and stays where the finger took it, its last line in view. Read on each screen as the screen puts the countdown,
+// whatever else is on it, so the case never hangs on where a button happens to start (Dec 31, E210: the press below alone
+// made it only while the "Get ready for offline" line pushed the countdown low enough for Check the ship's clock to start
+// below a tablet's edge; once the app opened sooner that line was not up yet, every button started in view, and the
+// planted bug went unseen). Short scrolls, as a finger makes them, each from where the last one left the panel. Returns
+// made: false when the panel fits its room (nothing to scroll); the panel is put back at its top after.
+async function panelEnd(p) {
+  const read = () => p.evaluate(() => { const pn = document.querySelector('#cdCard[open] .menupanel'); if (!pn) return null; const b = pn.getBoundingClientRect();
+    const last = [...pn.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return !e.children.length && r.height > 0 && r.width > 0 && (e.innerText || '').trim(); }).pop(), lb = last ? last.getBoundingClientRect() : null;
+    return { over: Math.round(pn.scrollHeight - pn.clientHeight), st: Math.round(pn.scrollTop), x: Math.round(b.left + b.width / 2), y: Math.round(b.top + Math.min(b.height / 2, 120)),
+      lastIn: !!lb && lb.bottom <= Math.min(b.bottom, innerHeight) + 2 && lb.top >= b.top - 2, last: last ? last.innerText.replace(/\s+/g, ' ').trim().slice(0, 40) : '' }; });
+  const a = await read(); if (!a) return { made: false, bad: 'the countdown\'s panel is not open' };
+  if (a.over <= 2) return { made: false, bad: '' };
+  let r = a; await p.mouse.move(a.x, a.y);
+  for (let k = 0; k < 12 && r && r.st < r.over - 2; k++) { await p.mouse.wheel(0, Math.min(150, r.over - r.st)); await p.waitForTimeout(200); r = await read(); }
+  const bad = !r ? 'scrolled toward its end, the countdown\'s panel closed'
+    : r.st < r.over - 2 || !r.lastIn ? `scrolled to its end by a finger, the countdown's panel stands at ${r.st} of ${r.over} px${r.lastIn ? '' : `, its last line ("${r.last}") out of sight`}` : '';
+  await p.evaluate(() => { const pn = document.querySelector('#cdCard[open] .menupanel'); if (pn) pn.scrollTop = 0; }); await p.waitForTimeout(150);
+  return { made: true, bad }; }
+async function panel(p, d, m) { const bad = [], ends = new Set(); let pressed = 0, scrolled = 0;
   if (!await at(p, d, m)) return { bad: ['panel: NOT TESTED: the day cannot be set as today'], pressed };
   for (const v of PANEL_VIEWS) for (const [act, sel, said] of [['shipcheck', '.shipsheet', "Check the ship's clock"], ['livereplan', '#liveNote', 'Running late? Re-plan from now']]) {
     if (act === 'shipcheck' && !/^(port|embark)$/.test(d.type)) continue;
     await p.evaluate(([i, v]) => { window.__kairouteGo('day', i); window.__kairouteGo(v); }, [d.i, v]); await settle(p); await p.evaluate(SCROLL, .5); await p.waitForTimeout(150);
     const sum = p.locator('#cdCard > summary').first(); if (!(await sum.count()) || !(await sum.isVisible())) { bad.push(`panel: ${v}: no countdown to open`); continue; }
     const tapped = await sum.tap({ timeout: 8000 }).then(() => '', e => String(e.message).split('\n')[0].slice(0, 90)); if (tapped) { bad.push(`panel: ${v}: the countdown cannot be opened: ${tapped}`); continue; } await p.waitForTimeout(250);
+    if (!ends.has(v)) { ends.add(v);
+      // Once open, the page stands still: nothing the panel does moves it (E211: on a phone's Guide and Choose sights the
+      // page ran on by itself to its end while the countdown's panel was open, 25 px a step, about 1,500 px a second).
+      const y0 = await p.evaluate(() => Math.round(scrollY)); await p.waitForTimeout(1200); const y1 = await p.evaluate(() => Math.round(scrollY));
+      if (Math.abs(y1 - y0) > 2) bad.push(`panel: ${v}: the page ran on by itself while the countdown's panel was open (${y0} to ${y1} px down in 1.2 s)`);
+      const e = await panelEnd(p); if (e.made) scrolled++; if (e.bad) bad.push(`panel: ${v}: ${e.bad}`); }
     const btn = p.locator(`#cdCard [data-act="${act}"]`).first(); if (!(await btn.count()) || !(await btn.isVisible())) { bad.push(`panel: ${v}: ${said}: not in the countdown's panel`); continue; }
     // A finger reaches it, scrolling the panel if it must (E176: a menu taller than the room left snapped back to its top).
     const fail = await btn.tap({ timeout: 8000 }).then(() => '', e => String(e.message).split('\n')[0].slice(0, 90)); if (fail) { bad.push(`panel: ${v}: ${said}: cannot be pressed: ${fail}`); await p.keyboard.press('Escape').catch(() => {}); continue; }
@@ -240,7 +266,7 @@ async function panel(p, d, m) { const bad = []; let pressed = 0;
     if (r) bad.push(`panel: ${v}: ${said}: ${r}`);
     // Put back as before the press: the re-plan undone, the question put away.
     await p.evaluate(() => { const u = document.querySelector('#liveNote [data-act="liveundo"]'); if (u) u.click(); const l = document.querySelector('.shipsheet [data-act="shiplater"]'); if (l) l.click(); }); await settle(p); }
-  return { bad, pressed }; }
+  return { bad, pressed, scrolled }; }
 
 // A re-plan's note and its Undo stay with that re-plan, on its own day (R-42; Dec 27, E177: both were kept once for the
 // whole app, so a re-plan on another day put its note on this one, reopening the app or pressing Undo turned "left out"
@@ -375,7 +401,7 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
     if (!opt.proof && r) check(`${size} ${tripName} ${r.tag || ''}: the ship's clock answer is saved on its own port day only`, !r.why && r.ok, r.why ? 'NOT TESTED: ' + r.why : r.said); }
   if (days.length && (opt.panel || (!opt.proof && !opt.screensOnly && tripName === 'sample'))) { const d = days[0], first = d.stops[0] + 10, late = d.leaveBy - 20, mid = Math.round((first + late) / 2), m = mid > first && mid < d.leaveBy ? mid : first;
     const tag = `${size} ${tripName} day ${d.i + 1} ${d.dest} (${d.type}) at ${clockOf(m)}, the countdown's panel`, r = await panel(p, d, m); found.push(...r.bad.map(b => ({ tag, b })));
-    if (!opt.proof) check(`${tag}: Check the ship's clock and Running late? Re-plan from now show their answer in view, from every screen the countdown shows on (${r.pressed} presses)`, !r.bad.length && r.pressed > 0, r.pressed ? r.bad.join(' || ') : 'NOT TESTED: nothing was pressed'); }
+    if (!opt.proof) check(`${tag}: Check the ship's clock and Running late? Re-plan from now show their answer in view, from every screen the countdown shows on; its panel open, the page stands still, and the panel scrolled to its end stays there (${r.pressed} presses, ${r.scrolled} panels scrolled)`, !r.bad.length && r.pressed > 0, r.pressed ? r.bad.join(' || ') : 'NOT TESTED: nothing was pressed'); }
   if (!opt.proof) check(`${size} ${tripName}: no errors in the app`, !errs.length, errs.slice(0, 2).join(' | '));
   await ctx.close(); return { days: opt.screensOnly ? 0 : days.length, found };
 }
@@ -457,7 +483,10 @@ async function runTrip(browser, url, size, tripName, opt = {}) {
       ['a re-plan running past the time to be back saying nothing of it (E178)', '+ (m.over ? ` Even so, this plan runs ${dur(m.over)} past the time to be back: follow the countdown.` : m.lost.length ? "" : " Everything left still fits.")', '+ (m.lost.length ? "" : " Everything left still fits.")', /^re-plan: (the plan runs past the time to be back and the note does not say so|says "Everything left still fits" though)/, d => /embark|departure/.test(d.type), { replan: ['past'] }],
       ['a leaving day re-planned too late started earlier than the re-plan, to fit (E178)', 'if ((d.type === "embark" || d.type === "departure") && !w.live) {', 'if (d.type === "embark" || d.type === "departure") {', /^re-plan: (from .* it could not be made|planned before)/, d => /embark|departure/.test(d.type), { replan: ['past'] }],
       ['Undo going straight back to the day\'s own plan, past the re-plan before (E177)', 'undo: wasOn ? liveUndoOf(was, 5) : null };', 'undo: null };', /^re-plan kept: Undo did not bring back the re-plan before/, null, { kept: 'real' }],
-      ['an open menu put back at its top whenever it is scrolled, so the countdown\'s last button stays below a tablet\'s edge (E176)', 'document.addEventListener("scroll", e => { const t = e.target; if (t && t.closest && t.closest(".menupanel")) return; replaceMenus(); }, true);', 'document.addEventListener("scroll", replaceMenus, true);', /^panel: \w+: Check the ship's clock: cannot be pressed/, null, { panel: true, size: 'tablet' }],
+      // Since E211 placing a menu again always keeps how far it was scrolled, so the old scroll listener alone no longer puts it
+      // back at its top: planted together with the placing again losing it, as the scroll down to make room lost it before.
+      ['an open menu put back at its top whenever it is scrolled, so the countdown\'s last button stays below a tablet\'s edge (E176)', [['document.addEventListener("scroll", e => { const t = e.target; if (t && t.closest && t.closest(".menupanel")) return; replaceMenus(); }, true);', 'document.addEventListener("scroll", replaceMenus, true);'], ['if (was) p.scrollTop = was;', '']], null, /^panel: \w+: (Check the ship's clock: cannot be pressed|scrolled to its end by a finger)/, null, { panel: true, size: 'tablet' }],
+      ['an open menu placed again scrolling the page to make room on every scroll, so under the countdown\'s panel, pinned to a phone\'s screen, the page runs on by itself (E211)', 'if (opening && h > below && h > above && !m._scrolled) {', 'if (h > below && h > above && !m._scrolled) {', /^panel: \w+: the page ran on by itself/, null, { panel: true, size: 'phone' }],
       ['the free time row\'s leave time taken from wherever the countdown counts from on the day', 'const st = alarmState(d, plan, { before: true }); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', 'const st = alarmState(d, plan); if (st && KEngine.fin(st.leaveBy)) leaveBy = Math.min(leaveBy, st.leaveBy);', /^guard:.*free time/]];
     // PLANTS=<words> runs only the planted bugs whose description has them (to work on one); the run then says it is partial.
     const only = process.env.PLANTS ? new RegExp(process.env.PLANTS, 'i') : null; if (only) check(`proofs: only the planted bugs matching "${process.env.PLANTS}" were run (${PLANTS.filter(x => only.test(x[0])).length} of ${PLANTS.length})`, false, 'NOT TESTED: a partial run');

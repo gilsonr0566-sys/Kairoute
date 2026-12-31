@@ -5327,7 +5327,12 @@ document.addEventListener("click", e => {
 // The More menu is placed on screen from where its button actually is: lined up with the button, kept
 // clear of the side rail / bottom tab bar and the screen edges, and flipped above the button when there
 // is no room below. Nothing on the page can clip it or cover it, on any day or screen size.
-function placeMenu(m) {
+// It is placed when it opens, and placed again when the page or a pane moves or the screen turns. Only the opening may
+// scroll the page to make room for it, once; placing it again never scrolls the page (Dec 31, E211: placed again on every
+// scroll, a menu too tall for its room scrolled the page again on every scroll it had made itself, and once its button
+// was pinned to the screen, as the countdown's is when the page passes it, nothing it did moved the button: on a phone's
+// Guide the page ran on by itself to its end while the menu was open, and the menu went back to its top on each step).
+function placeMenu(m, opening) {
   const p = m.querySelector(".menupanel"), sm = m.querySelector("summary"); if (!p || !sm) return;
   const vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 8;
   let minL = pad, maxB = vh - pad;
@@ -5347,8 +5352,8 @@ function placeMenu(m) {
   left = Math.max(minL, Math.min(left, vw - pad - w));
   p.style.left = left + "px";
   let h = p.scrollHeight, below = maxB - b.bottom - 4, above = b.top - 4 - pad;
-  if (h > below && h > above && !m._scrolled) {
-    // Too tall for either side: scroll the page up just enough for the whole menu to fit under its button.
+  if (opening && h > below && h > above && !m._scrolled) {
+    // Too tall for either side as it opens: scroll the page up just enough for the whole menu to fit under its button.
     let sc = m.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
     const need = Math.min(h - below + 4, b.top - pad - 60);
     if (need > 0) { m._scrolled = true; if (!sc || sc === document.body) window.scrollBy(0, need); else sc.scrollTop += need; try { placeMenu(m); } finally { m._scrolled = false; } return; }
@@ -5357,7 +5362,7 @@ function placeMenu(m) {
   else { p.style.top = Math.max(pad, b.top - 4 - Math.min(h, above)) + "px"; p.style.bottom = "auto"; p.style.maxHeight = above + "px"; }
   if (was) p.scrollTop = was;
 }
-document.addEventListener("toggle", e => { const m = e.target; if (m.matches && m.matches("details.planmore") && m.open) placeMenu(m); }, true);
+document.addEventListener("toggle", e => { const m = e.target; if (m.matches && m.matches("details.planmore") && m.open) placeMenu(m, true); }, true);
 // The back-to-the-ship countdown never leaves the screen: once the page scrolls it out of view, it pins to the top.
 function pinChip() {
   pinDay(); const c = document.getElementById("cdCard"); if (!c) return pinBand();
@@ -5410,7 +5415,7 @@ function pinDay() {
   const row = pinRow(), p = document.querySelector(".daypin"), h = p && p.parentElement; if (!p) return;
   p.classList.toggle("on", !row && h.getBoundingClientRect().bottom < 8); // the pinned strip already says which day
 }
-const replaceMenus = () => { pinChip(); document.querySelectorAll("details.planmore[open]").forEach(placeMenu); };
+const replaceMenus = () => { pinChip(); document.querySelectorAll("details.planmore[open]").forEach(m => placeMenu(m)); }; // placed again: never scrolls the page (E211)
 // A menu scrolled inside itself stays where the finger took it: only the page or a panel of the page moving places the
 // open menus again (Dec 27, E176: every scroll inside a menu taller than the room left placed it again, back at its top,
 // so on a tablet's Guide the countdown's last button, Check the ship's clock, stayed below the screen's edge).
@@ -5601,7 +5606,17 @@ function placeHoldRoom() {
   }
 }
 function redrawStill(keep) { const y = window.scrollY; if (keep) renderKeep(); else render(); if (!renderSpotted && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y); }
+// A redraw asked for while one is being drawn is drawn right after it, never inside it (Dec 31, E213: a field being typed
+// in, taken off the screen by a redraw, fires its change, and the change asked for a redraw of its own while the first
+// was still putting the screen in: the app failed with "The node to be removed is no longer a child of this node", what
+// was typed was lost and the keyboard taken away).
+let renderDepth = 0, renderAgain = false;
 function render() {
+  if (renderDepth) { renderAgain = true; return; }
+  renderDepth++;
+  try { renderNow(); } finally { renderDepth--; if (renderAgain) { renderAgain = false; setTimeout(() => render(), 0); } }
+}
+function renderNow() {
   renderNo++; if (!planKeep) planGen++;
   // A won't-fit or closed box belongs to the day it was opened on: going to another day closes it,
   // never leaving it over that day's list (Nov 20 sweep: El Escorial's box from one Madrid day covered the next day).
@@ -5625,6 +5640,13 @@ function render() {
   // (data arriving, live updates); only a tap outside or picking an item closes it.
   const menuKey = el => el.id || ((el.querySelector("summary") || {}).getAttribute && el.querySelector("summary").getAttribute("aria-label")) || "";
   const openMenus = [...document.querySelectorAll("#view details.moremenu[open]")].map(menuKey).filter(Boolean);
+  // What the traveler has typed and not yet sent stays through a redraw they did not cause (answers arriving, sync, the
+  // clock), with the keyboard where it was. A redraw their own tap or entry causes draws the fields as the app decides
+  // (Dec 31, E213: answers arriving in the first seconds after the app opens redrew Settings, emptied the group code
+  // being typed and took the keyboard away).
+  const own = typeof window !== "undefined" && window.event && window.event.isTrusted && /^(click|submit|change|keydown|pointerup|touchend)$/.test(window.event.type);
+  const typed = own ? [] : [...document.querySelectorAll("#view input[id], #view textarea[id]")].filter(e => !/^(checkbox|radio|file|hidden|button|submit|reset|range|color|image)$/.test(e.type) && (e.value !== e.defaultValue || e === document.activeElement))
+    .map(e => { let sel = null; if (e === document.activeElement) try { sel = [e.selectionStart, e.selectionEnd]; } catch (x) { sel = [null, null]; } return { id: e.id, v: e.value, sel }; });
   // Choose sights redrawn on the same visit by anything (a plan or fit answer arriving, the clock): the card last
   // ticked, else the first card in view, stays where it was on screen (R-28; Nov 24 gate, Vienna: a badge above grew
   // to two lines 1-2 s after a tick and pushed the ticked card down 12 px).
@@ -5661,6 +5683,8 @@ function render() {
   if (askNotice && !FULL_VIEWS[view]) { const v = document.getElementById("view"); if (v) v.insertAdjacentHTML("afterbegin", `<p class="banner ok" role="status">${esc(askNotice)} <button class="linkbtn" data-act="asknoticeok">OK</button></p>`); }
   mountMaps(); youAfterRender(); liveAfterRender(); offAfterRender(); seenAfterRender(); backAfterRender();
   if (openMenus.length && paneMemo.same) document.querySelectorAll("#view details.moremenu").forEach(el => { if (openMenus.includes(menuKey(el))) { el.open = true; try { placeMenu(el); } catch (e) {} } });
+  if (typed.length && paneMemo.same) typed.forEach(t => { const e = document.getElementById(t.id); if (!e || e.value !== e.defaultValue) return; if (e.value !== t.v) e.value = t.v;
+    if (t.sel && document.activeElement !== e) try { e.focus({ preventScroll: true }); if (t.sel[0] != null) e.setSelectionRange(t.sel[0], t.sel[1]); } catch (x) {} }); // typed and not yet sent: kept (E213)
   if (openFolds.size) document.querySelectorAll("#view details").forEach(el => { const sm = el.querySelector("summary"); if (sm && openFolds.has(foldKey(sm))) el.open = true; });
   // A re-render of the same screen (live updates, sync, data arriving) never moves what you're looking at:
   // put every panel, and the page itself, back exactly where it was, after folds have reopened.

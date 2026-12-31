@@ -5,8 +5,11 @@
 // top, in plain words, and tells the traveler which time to trust: the earliest one shown. It never changes the plan
 // and never hides it; it only refuses to let times that disagree look certain ("I don't know" principle, Nov 21).
 // Everything it found is kept in window.__kairouteGuard for the checks.
-const render_G0 = render;
-render = function () { const r = render_G0.apply(this, arguments); try { guardAfterRender(); } catch (e) {} return r; };
+// It reads the screen after each drawing of it: it wraps the drawing itself (renderNow), not render(), which puts off a
+// redraw asked for while one is being drawn until that one is done (Dec 31, E213). A redraw put off this way has drawn
+// nothing yet, so there is nothing to read; reading then would touch the screen while it is being drawn.
+const renderNow_G0 = renderNow;
+renderNow = function () { const r = renderNow_G0.apply(this, arguments); try { guardAfterRender(); } catch (e) {} return r; };
 function guardAfterRender() {
   const v = document.getElementById("view"); if (!v) return;
   const old = v.querySelector(".guardnote"); if (old) old.remove();
