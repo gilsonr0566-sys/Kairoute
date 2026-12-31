@@ -67,7 +67,8 @@ one is cut off. **BUILT**
    a sight is called closed only when it is closed that whole date, on the Day plan and on its Choose sights card.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
    outside text never run as code, the app claims nothing the AI can't do, a Try again really tries again and shows it
-   did (the storybook's book maker not answering, then answering), and what a traveler is typing stays through a redraw.
+   did (the storybook's book maker not answering, then answering), and what a traveler is typing, and every fold they
+   tapped open, stays through a redraw.
 9. **What the traveler feels.** Real finger taps and swipes on a phone and tablets: jumps, self-scroll, layout shift,
    slow and dead taps, the Back button.
 10. **Steady screens** on every test trip: redraws move nothing, screens settle, every wait ends.

@@ -5312,14 +5312,29 @@ function ensureBuiltins() {
 // to other days (UI check, Nov 20: Mykonos' open notes stayed open on every later day).
 const openFolds = new Set(); let foldTap = null;
 document.addEventListener("click", e => { const sm = e.target.closest && e.target.closest("summary"); if (sm) foldTap = { sm, t: Date.now() }; }, true);
+// The traveler's tap on a fold's title is kept as the tap ends, open or shut as the tap leaves it (the browser opens or
+// shuts it right after every handler of the tap has run), however busy the page is before the browser says it toggled;
+// a redraw made during the tap draws the fold as the tap leaves it. (Dec 31, E215, the release check's every button
+// pressed: on a slow test machine the trip cost's fold, tapped open on the Journal, was shut again by the next redraw:
+// kept only when the browser's word that it toggled came within 1.5 s of the tap, which a busy page delays.)
+document.addEventListener("click", e => {
+  const sm = e.target.closest && e.target.closest("summary"), el = sm && sm.parentElement;
+  if (!el || el.tagName !== "DETAILS" || el.classList.contains("moremenu") || e.defaultPrevented) return;
+  const k = foldKey(sm), open = !el.open; if (open) openFolds.add(k); else openFolds.delete(k);
+  if (!el.isConnected) document.querySelectorAll("#view details").forEach(x => { const s2 = x.querySelector("summary"); if (s2 && foldKey(s2) === k) x.open = open; });
+});
 document.addEventListener("toggle", e => {
   const el = e.target; if (!el.matches || !el.matches("details") || el.classList.contains("moremenu")) return;
   const sm = el.querySelector("summary"); if (!sm || !foldTap || foldTap.sm !== sm || Date.now() - foldTap.t > 1500) return;
   const k = foldKey(sm); if (el.open) openFolds.add(k); else openFolds.delete(k);
 }, true);
 // A fold is known by its title without its count ("More nearby (12)" is still "More nearby" after a tick makes it 11),
-// so ticking a sight inside one never closes it (Nov 18 phone test: the fold shut and the next tap missed).
-const foldKey = sm => view + "|" + sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim();
+// so ticking a sight inside one never closes it (Nov 18 phone test: the fold shut and the next tap missed); a fold
+// whose title says something that changes as it is worked out ("Estimated cost: adding up your days…", then the sum)
+// is known by its name, a class "fold-<name>", so it stays open as its title fills in (E215). (A class, not a data-
+// name: the screen keeps the thing tapped in place by what tells it apart, its data- names among them, and with one the
+// fold became a piece to keep in place: tapping "Make my storybook" above it scrolled the page 136 px by itself.)
+const foldKey = sm => { const el = sm.parentElement, f = el && el.classList ? [...el.classList].find(c => c.startsWith("fold-")) : null; return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim()); };
 // The Day plan's More menu closes on any tap outside it, and after picking one of its items.
 document.addEventListener("click", e => {
   document.querySelectorAll("details.planmore[open]").forEach(m => { if (!m.contains(e.target) || e.target.closest(".menuitem:not(.toggle)")) m.open = false; });
