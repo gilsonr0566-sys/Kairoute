@@ -17,10 +17,14 @@
 //      the day is planned from that terminal's spot (it starts and ends there, with rides and a time to leave by), never
 //      says it couldn't find the pier, and Edit this day shows that pier as the day's; named for the old harbour, or for
 //      another town's maritime station, the day plans nothing and asks where the ship docks (with no other pier listed,
-//      that question is the one thing the Day plan shows).
+//      that question, saying first why the trip's own pier isn't used, is the one thing the Day plan shows).
 //   C. that copy's arriving and leaving flight days with their only listed airport unplaced: named for the place's known
 //      airport, the arriving day is planned from it; named for a closed one, or as a city's airport where two terminals
-//      are known, the day plans nothing and asks which airport.
+//      are known, the day plans nothing and asks which airport, saying why first.
+//   D. four guides from the helper's shared store (AI off), built on the day with "Build the guide" and saved, read all the
+//      way to the Day plan: an airport, a station and a pier the map lookup doesn't find stay unplaced in the saved guide
+//      and those days ask (saying why, or, with stations to tap, what is at stake and what to do); a pier named for a
+//      known terminal is planned from it; one the map finds is planned from where the map has it.
 // Dec 30 (E197): a guide's unplaced pier was given a known terminal's spot only in the Day plan's own copy of the day's
 // point, so the planner kept it unplaced: the day showed no plan and no reason. Dec 30 (E200): the app gave a listed name
 // a known terminal's spot on one shared word of its name ("Stazione Marittima di Salerno" took the Naples terminal's spot
@@ -28,12 +32,18 @@
 // placing step; with the planner reading the placed spot (E197), such a day would be planned from another port's pier.
 // Dec 30 (E201): the same step kept a written guide's own pier, airport or station spot as sure when the map lookup didn't
 // find it (within 150 km of the sights, or 15 km for a station), though nothing sure placed it, and a station moved to the
-// city centre before lost its mark when checked again.
+// city centre before lost its mark when checked again. Dec 30 (E202): saving a written guide kept each start point's name,
+// spot and note only, so those marks were dropped and the day was planned from the guide's own spot anyway; (E203) such a
+// day said "It's being looked up again", though nothing looks it up again; (E204) with no other to tap, the question
+// alone was shown, and nothing said why the place the trip has for the day isn't used.
 // Its own proofs: copies of the built app with one planted bug each must fail it (the planner reading the list as saved;
 // a name placed on one shared word; a word that tells two terminals apart left out; one of two known terminals taken; a
 // word that names no place taken alone; the guide's place not read; a placed pier read as one nothing says ships tie up
 // at; placed without the terminal it names; an unplaced airport left unplaced; a pier or airport, and a station, the map
-// can't confirm kept where the guide put it; the city centre's mark lost when a place moved there is checked again).
+// can't confirm kept where the guide put it; the city centre's mark lost when a place moved there is checked again; a
+// written guide saved without the mark of a start point the map lookup didn't find, or without the known terminal its
+// pier is placed at; the words for a day whose start point nothing places as they were; the question saying nothing of
+// why).
 // Usage: node tools/ui/known-gate-check.cjs [beta2-site/index.html]   NO_PROOF=1 skips the proofs. Exit 1 on any failure.
 'use strict';
 const { chromium } = require('playwright'); const path = require('path'); const http = require('http'); const fs = require('fs'); const os = require('os');
@@ -152,6 +162,8 @@ async function partDay(browser, url, [part, key, type, kind, name, want], out) {
   } else {
     if (R.tl.length || R.legs || R.leaveBy || (R.ends && R.ends.start)) out.push(`${at}: not refused, the day is planned (${R.tl.length} timeline rows, ${R.legs} rides${R.ends && R.ends.start ? ', from ' + R.ends.start.name + ' at ' + R.ends.start.lat.toFixed(4) + ',' + R.ends.start.lng.toFixed(4) : ''})`);
     if (!(kind === 'cruise' ? /Where does your ship dock/ : /Which airport/).test(R.main)) out.push(`${at}: the day does not ask ${kind === 'cruise' ? 'where the ship docks' : 'which airport'}`);
+    // and says why, before the question (E204): with no other to tap, the question alone said nothing of the trip's own.
+    if (!COULDNT.test(R.form)) out.push(`${at}: the question does not say why ${name} isn't used: ${R.form.slice(0, 160)}`);
   }
   if (o.errs.length) out.push(`${at}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close(); }
 // D: a guide from the helper's shared store (AI off), built on the day with "Build the guide" and saved, all the way to the
@@ -226,12 +238,14 @@ async function partWritten(browser, url, [tag, place, C, starts, days], out) {
     await p.evaluate(k => { window.__kairouteGo('day', k); window.__kairouteGo('plan'); }, i); await settle(p);
     const R = await p.evaluate(k => { const tx = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', a = window.__kairouteLiveTest && window.__kairouteLiveTest.alarm(k);
       return { main: tx(document.querySelector('main')).slice(0, 3000), tl: [...document.querySelectorAll('.timeline .tl')].map(tx).slice(0, 3), legs: (window.__kairouteLegs(k) || []).length,
-        leaveBy: !!(a && (a.leaveBy != null || a.goBy != null)), ends: window.__kairouteDayEnds(k), picks: [...document.querySelectorAll('[data-act="pointpick"]')].map(tx) }; }, i);
+        leaveBy: !!(a && (a.leaveBy != null || a.goBy != null)), ends: window.__kairouteDayEnds(k), picks: [...document.querySelectorAll('[data-act="pointpick"]')].map(tx), form: tx(document.getElementById('pierform')) }; }, i);
     const planned = R.tl.length || R.legs || R.leaveBy || (R.ends && R.ends.start);
     if (want === 'asks' || want === 'says') {
       if (planned) out.push(`${w}: planned from a start point the map lookup didn't find (${R.tl.length} timeline rows, ${R.legs} rides${R.ends && R.ends.start ? ', from ' + R.ends.start.name + ' at ' + R.ends.start.lat.toFixed(4) + ',' + R.ends.start.lng.toFixed(4) : ''})`);
       const ask = kind === 'cruise' ? /Where does your ship dock/ : kind === 'airport' ? /Which airport/ : /Which station/;
-      if (!ask.test(R.main)) out.push(`${w}: does not ask ${kind === 'cruise' ? 'where the ship docks' : 'which ' + kind}: ${R.main.slice(0, 200)}`); }
+      if (!ask.test(R.main)) out.push(`${w}: does not ask ${kind === 'cruise' ? 'where the ship docks' : 'which ' + kind}: ${R.main.slice(0, 200)}`);
+      // With nothing else to tap, the question says why the guide's own isn't used, before it asks (E204).
+      if (want === 'asks' && !new RegExp(`We couldn't find exactly where ${rx(name)} is, so this day isn't planned on a guess`).test(R.form)) out.push(`${w}: the question does not say why ${name} isn't used: ${R.form.slice(0, 200)}`); }
     if (want === 'says') { // with stations to tap, the day says what is at stake and what to do (E203)
       const say = new RegExp(`We couldn't find exactly where ${rx(name)} is, so this day isn't planned on a guess: every ride time and the time to leave for the train depend on where it is\\. Pick the station your train uses, or name it from your ticket, and the day is planned from there\\.`);
       if (/looked up again/i.test(R.main)) out.push(`${w}: says it is being looked up again, but nothing looks a guide's start point up again`);
@@ -286,7 +300,8 @@ async function runAll(browser, url, parts) { const out = [];
       // The guide's save step as it was (E202): each start point kept with its name, spot and note only.
       ['a written guide saved without the mark of a start point the map lookup didn\'t find (as before E202)', ', p.unknown === true ? { unknown: true } : {}', '', /^D W1b? .*(saved as sure|planned from a start point the map lookup didn't find)/, ['W1', 'W1b']],
       ['a written guide saved without the known terminal its pier is placed at (as before E202)', ', typeof p.knownAt === "string" && p.knownAt.trim() ? { knownAt: p.knownAt.trim().slice(0, 120) } : {}', '', /^D W2 .*(without the known terminal|plans nothing)/, ['W2']],
-      ['a day with an unplaced start point saying it is being looked up again (as before E203)', 'return { error: unsureMsg(P, d), unsure: true };', 'return { error: `We couldn\'t find exactly where ${P.name} is, so this day isn\'t planned on a guess (every ride time and the time to head back depend on it). It\'s being looked up again; you can also pick another ${d.type === "port" || d.type === "embark" || d.mode === "ship" ? "cruise terminal" : "arrival point"} in the day\'s settings.`, unsure: true };', /^D W1 .*being looked up again/, ['W1']]];
+      ['a day with an unplaced start point saying it is being looked up again (as before E203)', 'return { error: unsureMsg(P, d), unsure: true };', 'return { error: `We couldn\'t find exactly where ${P.name} is, so this day isn\'t planned on a guess (every ride time and the time to head back depend on it). It\'s being looked up again; you can also pick another ${d.type === "port" || d.type === "embark" || d.mode === "ship" ? "cruise terminal" : "arrival point"} in the day\'s settings.`, unsure: true };', /^D W1 .*being looked up again/, ['W1']],
+      ['the question for a pier, airport or station the map couldn\'t place saying nothing of why (as before E204)', ' : P && unsurePoint(P) && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(unsureMsg(P, d))}</p>` : "";', ' : "";', /^D W1b .*does not say why/, ['W1b']]];
     for (const [what, from, to, want, parts] of PLANTS) { planted++;
       const n = html.split(from).length - 1; if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${from.slice(0, 50)}" is found ${n} times in the built app, not once`); continue; }
       fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html');

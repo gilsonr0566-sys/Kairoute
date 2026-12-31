@@ -2376,7 +2376,10 @@ function pierFormHTML(d) {
   const f = pierForm && pierForm.id === d.id ? pierForm : { q: d.gateWant || "", results: [] }, W = askWords(d);
   // The place the day had is no airport with passenger flights: said plainly, before asking for the real one.
   // A ship's pier across the water from the place (E190), the same, when no other pier is offered to tap.
-  const P = askKind(d) === "airport" || askKind(d) === "cruise" ? dayPoint(d, cityFor(d)) : null, why = P && P.notGate ? `<p class="banner warn" role="status">${esc(notGateMsg(P))}</p>` : P && P.notPier && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(notPierMsg(P, d))}</p>` : P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : P && P.noBerth && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(noBerthMsg(P, d))}</p>` : "";
+  // One nothing places on the map (a guide's pier, airport or station the map lookup didn't find), the same: what is at
+  // stake and what to do, before the question (Dec 30, E204: with no other to tap, the question alone was shown, and
+  // nothing said why the place the trip has for the day isn't used).
+  const P = askKind(d) ? dayPoint(d, cityFor(d)) : null, why = P && P.notGate ? `<p class="banner warn" role="status">${esc(notGateMsg(P))}</p>` : P && P.notPier && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(notPierMsg(P, d))}</p>` : P && P.acrossIsle && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(acrossPierMsg(P, d))}</p>` : P && P.noBerth && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(noBerthMsg(P, d))}</p>` : P && unsurePoint(P) && !pointChoices(d, cityFor(d)).length ? `<p class="banner warn" role="status">${esc(unsureMsg(P, d))}</p>` : "";
   return `<div class="card bookform" id="pierform"><h3>${W.h}</h3>${why}<p class="lede small">${W.lede}</p>
     <label>${W.label}<input id="pier-name" type="text" autocomplete="off" value="${esc(f.q || "")}" placeholder="${esc(W.ph)}"></label>
     <div class="actions"><button class="btn" data-act="piersearch" ${f.busy ? "disabled" : ""}>${f.busy ? "Looking it up…" : "Find it"}</button></div>
