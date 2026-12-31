@@ -28,7 +28,7 @@ a person checks it. **NOT TESTED** = nothing checks it yet.
 |---|---|---|
 | PLAN-001..003 basic plans, empty day | engine-test, flow-check, odd trips (emptied days) | Gate |
 | PLAN-004 zero time, PLAN-019 conflicts | odd trips (short calls, too-tight hops say so) | Gate |
-| PLAN-008/009 closed day, closes during visit | hours-test, screen "closed on" | Gate |
+| PLAN-008/009 closed day, closes during visit | hours-test, screen "closed on"; odd-screen (every "closed on <date>" on an odd day shown, and every Choose sights card that says a sight can't be visited, is read against the planner's facts for that day, E214) | Gate |
 | PLAN-010/011/012 pins, own order, removals | odd trips (own order, unticked), flow-check ticks | Gate |
 | PLAN-013 duplicates | odd trips `twice`, screen rule "sight once" | Gate |
 | PLAN-015 same input, same plan | screen gate B/C (time zone, offline give the same plan) | Gate |

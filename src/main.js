@@ -1206,10 +1206,10 @@ function settlePicks(d) {
     if (!out.length) break;
     const gone = new Set(out.map(x => x.id));
     // Each with the one reason the planner knows, never "closed, or ..." (Nov 22, Richard: "How is Sorrento closed").
-    const whyOf = x => shutOn(d, x) ? "is closed on " + fmtDow(d.date) + " " + fmtDate(d.date) : (p.dropWhy && p.dropWhy[x.id]) || "";
+    const whyOf = x => shutSay(d, x).say || (p.dropWhy && p.dropWhy[x.id]) || ""; // closed that date, or open only outside the day's time (E214)
     d.bumped = (d.bumped || []).filter(b => !gone.has(b.id)).concat(out.map(x => Object.assign({ id: x.id, name: x.name, w: win(p) }, whyOf(x) ? { why: whyOf(x) } : {})));
     laterAdd(d, out); // a booked city keeps them in "If you come back"
-    out.forEach(x => offNote(d, x, p.lockBroken ? `Your locked plan had to change: ${p.lockBroken}` : shutOn(d, x) ? "Closed that day" : whyOf(x) ? "It " + whyOf(x) : "No longer fits this day's time", shutOn(d, x) ? "closed" : "fit"));
+    out.forEach(x => { const sh = shutSay(d, x); offNote(d, x, p.lockBroken ? `Your locked plan had to change: ${p.lockBroken}` : sh.closed ? "Closed that day" : whyOf(x) ? "It " + whyOf(x) : "No longer fits this day's time", sh.say ? "closed" : "fit"); });
     d.selected = d.selected.filter(id => !gone.has(id));
     if (gone.has(d.anchor)) d.anchor = d.selected[d.selected.length - 1] || null;
     forget0(d); moved = true;
@@ -1256,7 +1256,7 @@ function cutNote(d) {
 function bumpWhy(d, b) {
   if (b && b.why) return b.why;
   try { const city = cityFor(d), s = city && allSites(city).find(x => x.id === b.id); if (!s) return "";
-    if (shutOn(d, s)) return "is closed on " + fmtDow(d.date) + " " + fmtDate(d.date);
+    const sh = shutSay(d, s).say; if (sh) return sh; // closed that date, or open only outside the day's time (E214)
     const plan = buildPlan(d), need = plan && !plan.error ? fitCostOf(plan, s) : null, t = plan && !plan.error ? timeLeft(plan, d) : null;
     // (the day's other stops named only on a day that has some, R-62)
     if (need && t && need.min > t.left) { const up = Math.ceil(need.min / 5) * 5, dn = Math.floor(t.left / 5) * 5, near = up - dn < 5, others = (plan.items || []).some(x => x.type === "stop" || x.type === "meal"); return "needs about " + dur(near ? need.min : up) + " (the visit and the rides to it and on), and " + ((near ? t.left : dn) > 0 ? (others ? "with today's other stops only " : "only ") + dur(near ? t.left : dn) + " is left" : others ? "today's other stops leave no time" : "no time is left") + " before " + fmt(plan.endBy); }
@@ -1273,8 +1273,8 @@ function lunchInLine(s) {
   return `<div class="sub lunchin">Lunch during this visit: bring your own, eat about ${fmt(L.at)} (${dur(L.min || 0)})${buy ? ". " + esc(buy) : ""}.</div>`;
 }
 function dropLine(d, plan, list, plain) {
-  const why = x => { let w = ""; try { w = shutOn(d, x) ? "closed on " + fmtDow(d.date) + " " + fmtDate(d.date) : (plan.dropWhy && plan.dropWhy[x.id]) || ""; } catch (e) { w = (plan.dropWhy && plan.dropWhy[x.id]) || ""; }
-    return /^is closed on /.test(w) ? w.slice(3) : w; };
+  const why = x => { let w = ""; try { w = shutSay(d, x).say || (plan.dropWhy && plan.dropWhy[x.id]) || ""; } catch (e) { w = (plan.dropWhy && plan.dropWhy[x.id]) || ""; }
+    return /^is (closed on|open only|seen in daylight) /.test(w) ? w.slice(3) : w; };
   const parts = list.map(x => { const w = why(x); return (plain ? esc(x.name) : `<b>${esc(x.name)}</b>`) + (w ? ": " + esc(w) : ""); });
   return `Didn't fit today: ${parts.join(". ")}.`;
 }
@@ -6846,8 +6846,8 @@ function siteCard(s, d, plan, nr) {
       : notToday && notToday.inside ? `<button type="button" class="tag seen fitbadge keptbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">${other === notToday.day ? "Stays on" : "Goes on"} ${esc(fmtDow(notToday.day.date))}</button>`
       // Can't be visited today (closed, or open only outside the day's time), by the page's hours or the planner's own
       // verdict: the card says so, as its box does (Dec 14, the sample trip: 8 cards read "Needs 55 min" and their boxes
-      // "is closed on Sun").
-      : notToday ? `<button type="button" class="tag nofit fitbadge shutbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">Closed ${esc(fmtDow(d.date))}</button>`
+      // "is closed on Sun"), in its one true word: "Closed Sun" only of a sight closed that whole date (E214).
+      : notToday ? `<button type="button" class="tag nofit fitbadge shutbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">${esc(shutWord(d, s, notToday))}</button>`
       : fs === false ? `<button type="button" class="tag nofit fitbadge" data-act="fitask" data-id="${esc(s.id)}" title="Ways to fit it in">Needs ${dur(c.min)}</button>`
       // A fit that waits for the sight's door says so beside its time (R-52: "+4 h 10 min" alone, for a half-hour museum
       // that opens at 4:00 pm, is no reason).

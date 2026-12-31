@@ -63,7 +63,8 @@ one is cut off. **BUILT**
    the last two published versions, trips saved oddly (by another version, a damaged copy, another device or a group's
    owner) opening on every screen, the saved test trips opened as the app itself keeps them, 5 screen sizes, all
    recorded voices, and the app's own safety guard.
-7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips.
+7. **Odd days on screen.** Short, late and after-midnight port calls, ship days while a slow check waits, group trips;
+   a sight is called closed only when it is closed that whole date, on the Day plan and on its Choose sights card.
 8. **True words.** First run, day plan, places it can't reach, no paid AI offered, trips copied from the first app,
    outside text never run as code, the app claims nothing the AI can't do, a Try again really tries again and shows it
    did (the storybook's book maker not answering, then answering), and what a traveler is typing stays through a redraw.

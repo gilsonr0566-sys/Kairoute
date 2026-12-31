@@ -617,14 +617,15 @@ jobs:
   odd-screen:
     name: "7 Odd days on the phone screen, ship days while the water check waits, group trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 70  # Dec 27 (E164): its slowest of the last 19 gate runs took 50 min (run 51873279591), and a runner 1.35 times slower needs 68; 13 min until Dec 15; the two engine checks of the shipped timetables (R-54, R-55: 9 and about 15 min) moved here from part 2, which they pushed past its 50 minutes on a slow runner (run 49604880544)
+    timeout-minutes: 70  # Dec 31 (E214): the odd-days screen check's cards reading and two proofs add 49 s (391 s against 342 s for the check before them, the same build and machine): 50.8 x 1.35 + 0.7 = 69.3 min, under 70. Dec 27 (E164): its slowest of the last 19 gate runs took 50 min (run 51873279591), and a runner 1.35 times slower needs 68; 13 min until Dec 15; the two engine checks of the shipped timetables (R-54, R-55: 9 and about 15 min) moved here from part 2, which they pushed past its 50 minutes on a slow runner (run 49604880544)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - run: VARIANTS=8 node tools/beta2/odd-screen.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Odd days on the phone screen, each read by the screen rules, and "closed" said only of a sight closed that whole date, on the Day plan and the Choose sights cards; 2 planted bugs caught (R-18, E214)
+        run: VARIANTS=8 node tools/beta2/odd-screen.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/water-wait-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()

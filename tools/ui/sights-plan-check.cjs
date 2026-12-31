@@ -28,6 +28,9 @@ const ROOT = path.join(__dirname, '..', '..'), args = process.argv.slice(2), arg
 const FILE = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : path.join(ROOT, 'beta2-site', 'index.html')), SITE = path.dirname(FILE);
 const CORPUS = path.join(ROOT, 'tools', 'beta2', 'corpus'), TRIPS = String(arg('trips', '')).split(',').filter(Boolean), TAPS = +arg('taps', 2), WAYS = +arg('ways', 14), PER = 2, LANES = +(process.env.LANES || 4);
 const log = s => console.log(s);
+// The one reason a sight can't be visited today, as a card says it and as its box's title does: [card, box title, reason].
+const SHUT = [[/^Closed \w{3}$/, / is closed on /, 'closed'], [/^Hours don't fit$/, / can't be visited in this day's time/, 'hours'], [/^Needs daylight$/, / is seen in daylight/, 'dark'], [/^Can't visit today$/, / can't be visited in this day's time/, 'hours']];
+const shutBy = (t, k) => { const x = SHUT.find(r => r[k].test(t)); return x ? x[2] : null; };
 // The planted copies: [name, the rule's own text in the built page, what it becomes, the part that must fail, its trips or days].
 const PLANTS = [
   ['a sight seen inside another visit left unticked', '.map(x => x.id).concat(ep.folded || []))];', '.map(x => x.id))];', 'days', ['example']],
@@ -238,13 +241,15 @@ async function cards(browser, url, first, opt) { // opt: { ways: the most one-ta
         else if (c.kept && !/ is inside .+/.test(bx.kept)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" but its box does not say where the planner keeps it ("${bx.title}")`);
         else if (c.kept && !/^(Stays|Goes) on \S+$/.test(c.badge)) fails.push(`${where}: the card of ${c.id}, kept with its area on another day, says "${c.badge}"`);
         else if (!c.kept && bx.kept) fails.push(`${where}: the card of ${c.id} says "${c.badge}" (a matter of time) but its box says the planner keeps it elsewhere ("${bx.kept.slice(0, 110)}")`);
-        else if (c.shut && !/ is closed on /.test(bx.title)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" but its box is titled "${bx.title}"`);
-        else if (!c.shut && / is closed on /.test(bx.title)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" (a matter of time) but its box says "${bx.title}"`);
+        // (a sight that can't be visited today: its card and box give the same one reason, E214: "Closed Sun" and "is closed
+        // on Sun"; "Hours don't fit" and "can't be visited in this day's time"; "Needs daylight" and "is seen in daylight")
+        else if (c.shut && (!shutBy(c.badge, 0) || shutBy(c.badge, 0) !== shutBy(bx.title, 1))) fails.push(`${where}: the card of ${c.id} says "${c.badge}" but its box is titled "${bx.title}"`);
+        else if (!c.shut && shutBy(bx.title, 1)) fails.push(`${where}: the card of ${c.id} says "${c.badge}" (a matter of time) but its box says "${bx.title}"`);
         // A box that weighs the day's time works out its ways with a handful of full plans of the trip, the page not
         // frozen for seconds meanwhile: every question is asked the quick way first, and only what the box goes on to
         // offer is planned in full (Dec 15: sixteen full plans to fill one box, 8.8 s on a phone-speed test). The page
         // counts its own plans, so the count is the same on any machine.
-        if (!bx.kept && !/ is closed on /.test(bx.title)) { const tk = await p.evaluate(() => window.__kairouteFitTook ? window.__kairouteFitTook() : null);
+        if (!bx.kept && !shutBy(bx.title, 1)) { const tk = await p.evaluate(() => window.__kairouteFitTook ? window.__kairouteFitTook() : null);
           if (!tk) fails.push(`${where}: the box for ${c.id} ("${c.badge}") kept no count of the plans its ways took`);
           else { stat.timed++; stat.plans = Math.max(stat.plans, tk.full); if (tk.full > FULL_MAX) fails.push(`${where}: the box for ${c.id} ("${c.badge}") planned the whole trip ${tk.full} times to work out its ways (at most ${FULL_MAX}; ${tk.quick} quick plans beside them)`); } } }
       seen.push({ c, held: elsewhere.has(c.id), ways: await p.evaluate(() => [...document.querySelectorAll('.fitbox .fitfixes .fixbtn')].map(b => b.innerText.replace(/\s+/g, ' ').trim())) });

@@ -97,9 +97,13 @@ async function scenario(browser, url, size, shots) {
         await openDay(N); await tap('[data-act=dmswap]'); await tap(`[data-act=dmswapto][data-id="${s3[M].id}"]`, 2000);
         const note2 = await p.locator('.dmnote').first().innerText().catch(() => '');
         const s4 = await days(); t(s4[M].picks.includes(cand.id), `${cand.name} did not move to ${s3[M].date} in the swap`);
-        t(new RegExp(cand.name.split(/[(,]/)[0].trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^.]*closed', 'i').test(note2), `the swap note doesn't say ${cand.name} is closed on ${s3[M].date} (note: "${note2.slice(0, 200)}")`);
+        // Its one true reason (E214): "closed that day" only of a sight closed that whole date; one open that date only
+        // outside the day's time says so, and is never called closed.
+        const shut = cand.closed[1] ? 'closed that day' : "not open long enough in that day's time|seen only in daylight";
+        const why = (note2.match(new RegExp(cand.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\(([^)]*)\\)')) || [])[1] || '';
+        t(new RegExp('^(' + shut + ')$').test(why), `the swap note doesn't say ${cand.name} ${cand.closed[1] ? 'is closed' : "can't be visited in the day's time (it is open that date)"} on ${s3[M].date} (note: "${note2.slice(0, 200)}")`);
         const txt = await planText(M), nm = cand.name.split(/[(,]/)[0].trim(), at = txt.indexOf(nm);
-        t(at >= 0 && /closed|shut|not open/i.test(txt), `${s3[M].date}'s Day plan doesn't say ${cand.name} is closed that day`);
+        t(at >= 0 && (cand.closed[1] ? /closed|shut|not open/i : /open only|seen in daylight/i).test(txt), `${s3[M].date}'s Day plan doesn't say ${cand.name} ${cand.closed[1] ? 'is closed that day' : 'is open only outside its time'}`);
         if (process.env.DEBUG) console.log('PLAN TEXT', at, txt.slice(Math.max(0, at - 300), at + 300));
         const planned = await p.evaluate(([M, id]) => { const r = window.__kairoutePlans(); const d = r[M]; return JSON.stringify(d).includes(id); }, [M, cand.id]).catch(() => false);
         void planned;
@@ -202,7 +206,7 @@ const PLANTS = [
   ['a removed day\'s picks moved without saying where', 'if (o) text.push(`Moved to ${dmWhen(o)}: ${ids.map(id => names[id]).join(", ")}.`); });', '});'],
   ['a removed day\'s picks dropped unsaid', 'if (!put) back.push(id); });', '});'],
   ['a travel day removed without asking', 'if (act === "dmswap" || act === "dmremove") {', 'if (act === "dmremove") { removeDay(d); render(); return true; } if (act === "dmswap") {'],
-  ['a sight closed on its new date not said in the swap note', 'return s.name + (shut ? " (closed that day)" : "");', 'return s.name;'],
+  ['a sight closed on its new date not said in the swap note', 'return s.name + (sh.closed ? " (closed that day)" : /^is seen in daylight/.test(sh.say) ? " (seen only in daylight)" : sh.say ? " (not open long enough in that day\'s time)" : ""); }).filter(Boolean);', 'return s.name; }).filter(Boolean);'],
   ['a tour opened to look ahead counts as started (Nov 28)', '&& (!d.date || d.date === todayISO(d)));', ');', 'sweep'],
   ['a tour running today does not stop the swap', 'const dmTourOn = d => !!(', 'const dmTourOn = d => false && !!(', 'sweep'],
 ];
