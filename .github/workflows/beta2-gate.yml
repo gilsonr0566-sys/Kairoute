@@ -808,9 +808,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8] # the screens in eight shares, side by side (about 1.5 s a press)
+        # the screens in nine shares, side by side. Nine, not eight: the screens come in fours (the Day plan, Choose sights,
+        # Guide and Tour of each kind of day), so eight shares dealt every Choose sights screen, the slowest, into two of
+        # them (Dec 31, E219: on run 53041347793 share 4 took 60 of 75 min, 3514 s of presses, share 6 366 s). Dealt into
+        # nine, the same screens' times of that run give at most 2569 s (42.8 min) a share.
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 75  # Dec 31 (E219): a share's presses stop after 55 min (BUDGET_MIN), a screen begun by then may go on 10 more; the longest share dealt into nine, 42.8 min of presses and about 1 min to set up, x 1.35 + 0.7 = 59.8 min, under 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -829,7 +833,7 @@ jobs:
         # report's call in the next step. Only a walk that broke down (any other code) fails here.
         run: |
           set +e
-          TRIPS=first,example SIZES=phone MAXDEPTH=2 PART=${{ matrix.part }}/8 BUDGET_MIN=55 JUMP_WHY=1 OUT=press-out node tools/client/press-all.cjs beta2-site/index.html 2>&1 | grep -vE "^   [·↻.]" | tee -a "$RUNNER_TEMP/out.log"
+          TRIPS=first,example SIZES=phone MAXDEPTH=2 PART=${{ matrix.part }}/9 BUDGET_MIN=55 JUMP_WHY=1 OUT=press-out node tools/client/press-all.cjs beta2-site/index.html 2>&1 | grep -vE "^   [·↻.]" | tee -a "$RUNNER_TEMP/out.log"
           code=${PIPESTATUS[0]}; [ "$code" -le 1 ]
       - name: Report by class (known failures with an owner and an end date are WARN; the action-name rule is judged in the full nightly run)
         if: always()
