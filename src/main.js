@@ -324,7 +324,7 @@ let library = [];
 let view = "lobby", siteFilter = "all", busy = null, aiError = "", tripText = "";
 let resetAsk = false, tourTimer = null, delAsk = null, renameId = null;
 let seedSave = null; // see seedPicks
-let wiz = null, cdTimer = null, cdPreview = null, cdSpoken = false, cdWhere = null;
+let wiz = null, cdTimer = null, cdPreview = null, cdSpoken = false, cdWhere = null, cdWhereDay = null; // cdWhereDay: the day the spot was chosen on (E209)
 const translations = {};
 const deeper = {}, answers = {};
 try {
@@ -8580,7 +8580,7 @@ document.addEventListener("change", e => {
     return;
   }
   if (t.id === "f-rain") { day().rain = t.checked; save(); render(); return; }
-  if (t.id === "cdWhere") { cdWhere = t.value; tickCountdown(); return; }
+  if (t.id === "cdWhere") { cdWhere = t.value; cdWhereDay = day(); tickCountdown(); return; }
   if (t.id === "cdAgentIn") { const d = day(); if (d) { d.portAgent = t.value.trim().slice(0, 40); save(); render(); } return; }
   if (t.id === "p-lang") { trip.prefs = P(); trip.prefs.lang = t.value; save(); render(); return; }
   if (t.id === "p-homecur") { appSet.homecur = t.value; saveAppSet(); render(); return; }

@@ -75,7 +75,7 @@ const VOUCH = {};
 const vouch = V => t => { for (const c of Object.values(t.cities || {})) if (c && c.starts && Array.isArray(c.starts.cruise))
   c.starts.cruise = c.starts.cruise.map(x => { const v = x && V.piers.find(y => y.name === x.name); if (!v) return x;
     return Object.assign({}, x, { kind: 'pier' }, v.np ? { name: `${String(c.city || c.name || 'The port').split(/[,(]/)[0].trim()} cruise pier` } : {}); }); };
-const res = [], NT = [], NOPLAN = new Set(); const RAN = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, card: 0, Fnext: 0, Flater: 0, Fnone: 0 }; const SAME = { A: 0, B: 0 }, VIA = { n: 0, own: 0, at: [] }; let days0 = 0, timedSkip = 0, fromStart = 0;
+const res = [], NT = [], NOPLAN = new Set(); const RAN = { A: 0, B: 0, C: 0, D: 0, D2: 0, D3: 0, E: 0, F: 0, card: 0, Fnext: 0, Flater: 0, Fnone: 0 }; const D2AT = []; const SAME = { A: 0, B: 0 }, VIA = { n: 0, own: 0, at: [] }; let days0 = 0, timedSkip = 0, fromStart = 0;
 const check = (name, ok, why) => { res.push({ name, ok }); if (!ok || process.env.VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ': ' + why}`); return ok; };
 const ready = async p => { for (let w = 0; w < 60; w++) { if (await p.evaluate(() => !!(window.__kairouteDays && window.__kairouteDays().length && window.__kairouteLiveTest && window.__kairouteLiveTest.leaveFacts)).catch(() => false)) return true; await p.waitForTimeout(100); } return false; };
 // A trip as the app keeps it (the shared loader, E181), with the phone's position allowed or not.
@@ -95,6 +95,57 @@ async function openTrip(browser, url, name, gps, edit) {
 const readAt = (p, i) => p.evaluate(k => { const L = window.__kairouteLiveTest, a = L.alarm(k), r = L.ride(k), tx = id => { const e = document.getElementById(id); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
   return { a, r: r && r.ride, sub: tx('cdSub'), msg: tx('cdMsg'), big: tx('cdBig') }; }, i);
 const goDay = (p, i) => p.evaluate(k => { window.__kairouteGo('day', k); }, i).then(() => p.waitForTimeout(150));
+// The card's spot picker as a traveler uses it: the card opened, "Count from another spot" opened, and the spot picked by
+// its line in the list (0 is "Wherever the plan says", n the day's nth place). True, or why it could not be done.
+const pickSpot = (p, n) => (async () => { if (!(await p.evaluate(() => { const c = document.getElementById('cdCard'); return !!(c && c.open); }))) await p.locator('#cdCard > summary').first().click({ timeout: 3000 });
+  if (!(await p.locator('#cdWhere').first().isVisible().catch(() => false))) await p.locator('#cdCard details.cdwhere:has(#cdWhere) > summary').first().click({ timeout: 3000 });
+  await p.selectOption('#cdWhere', { index: n }, { timeout: 3000 }); return true; })().catch(e => String(e.message || e).slice(0, 120));
+// Back to "Wherever the plan says", and made sure of (Dec 31, E209: a reset that failed without a word left the spot
+// chosen, and the countdown counted from it on the next day read). True, or why it could not be done.
+async function unpick(p, i) { let why = 'the countdown still counts from the spot chosen';
+  for (let n = 0; n < 2; n++) { const r = await pickSpot(p, 0); if (r !== true) why = r; await p.waitForTimeout(150);
+    if (await p.evaluate(k => { const x = window.__kairouteLiveTest.alarm(k); return !x || x.src !== 'chosen'; }, i).catch(() => false)) { await p.evaluate(() => { const c = document.getElementById('cdCard'); if (c) c.open = false; }); return true; } }
+  return why; }
+// A day as a step in the phone's history: the app records a screen once the work after drawing it is done (seconds after
+// a day is first shown, here), and redraws in a row before that are one step, so the next day is shown only once this one
+// is recorded (else Back skips it).
+const stepIs = (p, i) => p.waitForFunction(k => !!(history.state && history.state.a === k), i, { timeout: 30000, polling: 100 }).then(() => true, () => false);
+const cardDay = p => p.evaluate(() => { const e = document.querySelector('#cdCard .cdday'); return e ? e.textContent.trim() : ''; });
+// D2 and D3 (Dec 31, E209): the spot chosen on a day's card is that place, on that day. It was kept as its number in the
+// card's list for the whole app.
+// D2: a spot chosen on one day, then the phone's Back button to the day before: that day counts from its own plan, and
+// its picker says "Wherever the plan says". The pair is two days with the same place on both lists where the trip has
+// one (that place chosen on the other day), else the first two days read.
+// D3: "Running late? Re-plan from now" with the day's first place chosen while the plan has the traveler two places on:
+// the re-plan starts from the spot chosen, and the countdown after it counts from there (the list is shorter after a
+// re-plan, so the same number was a place further on).
+async function chosenStays(p, todo, out) {
+  const key = x => x.type + '|' + x.name; let A = null, B = null, s = null;
+  for (const a of todo) { for (const b of todo) if (!s && a !== b) { const x = a.F.places.find(y => b.F.places.some(z => key(z) === key(y))); if (x) { A = a; B = b; s = x; } } if (s) break; }
+  const same = !!s; if (!s && todo.length >= 2) { A = todo[1]; B = todo[0]; s = A.F.places[Math.min(1, A.F.places.length - 1)] || null; }
+  if (A && B && s) { const w = `D2 ${A.where}, the spot "${s.name}" chosen, then the phone's Back button to day ${B.i + 1}${same ? ', which has the same place on its list' : ''}`;
+    await p.clock.setFixedTime(A.T(s.t + 5)); await goDay(p, B.i); const okB = await stepIs(p, B.i), dayB = await cardDay(p); await goDay(p, A.i); const okA = await stepIs(p, A.i);
+    const r = okA && okB ? await pickSpot(p, A.F.places.indexOf(s) + 1) : `the phone's history never recorded day ${okB ? A.i + 1 : B.i + 1}: its last step is ${await p.evaluate(() => JSON.stringify(history.state) + ' of ' + history.length)}`; await p.waitForTimeout(150);
+    const a = r === true ? await p.evaluate(k => window.__kairouteLiveTest.alarm(k), A.i) : null;
+    if (r !== true || !a || a.src !== 'chosen' || a.from !== s.name) NT.push(`${w}: the spot could not be chosen (${r !== true ? r : a ? `the countdown counts from "${a.from}" (${a.src})` : 'no countdown'})`);
+    else { await p.evaluate(() => { const c = document.getElementById('cdCard'); if (c) c.open = false; }); await p.goBack().catch(() => {}); await p.waitForTimeout(500);
+      const now = await cardDay(p), st = await p.evaluate(k => { const x = window.__kairouteLiveTest.alarm(k), e = document.getElementById('cdWhere'); return { src: x ? x.src : null, from: x ? x.from : null, pick: e && e.selectedIndex >= 0 ? e.options[e.selectedIndex].text : null }; }, B.i);
+      if (!dayB || now !== dayB) NT.push(`${w}: Back did not show day ${B.i + 1} (the card says "${now}", day ${B.i + 1}'s says "${dayB}")`);
+      else { RAN.D2++; if (same) D2AT.push(`${A.where} ("${s.name}", then day ${B.i + 1})`);
+        if (st.src === 'chosen') out.push(`${w}: day ${B.i + 1} counts from "${st.from}" (chosen), a spot nobody chose on it`);
+        if (st.pick !== 'Wherever the plan says') out.push(`${w}: day ${B.i + 1}'s picker shows "${st.pick}", not "Wherever the plan says"`); }
+      await goDay(p, A.i); const u = await unpick(p, A.i); if (u !== true) out.push(`${w}: the spot chosen could not be set back to "Wherever the plan says" (${u})`); } }
+  const D = todo.find(x => x.F.places.length >= 3) || todo.find(x => x.F.places.length >= 2); if (!D) return;
+  const s3 = D.F.places[0], on = D.F.places[Math.min(2, D.F.places.length - 1)], w = `D3 ${D.where}, "Running late? Re-plan from now" at ${hm(on.t + 5)} with the spot "${s3.name}" chosen (the plan has the traveler at ${on.name})`;
+  await p.clock.setFixedTime(D.T(on.t + 5)); await goDay(p, D.i); const r = await pickSpot(p, 1); await p.waitForTimeout(150);
+  const a = r === true ? await p.evaluate(k => window.__kairouteLiveTest.alarm(k), D.i) : null;
+  if (r !== true || !a || a.src !== 'chosen' || a.from !== s3.name) { NT.push(`${w}: the spot could not be chosen (${r !== true ? r : a ? `the countdown counts from "${a.from}" (${a.src})` : 'no countdown'})`); return; }
+  const btn = p.locator('#cdCard [data-act="livereplan"]').first(); if (!(await btn.isVisible().catch(() => false))) await p.locator('#cdCard > summary').first().click({ timeout: 3000 }).catch(() => {});
+  const c = await btn.click({ timeout: 3000 }).then(() => true, e => String(e.message || e).slice(0, 120)); await p.waitForTimeout(400);
+  if (c !== true) { NT.push(`${w}: the re-plan button could not be pressed (${c})`); return; }
+  const R = await readAt(p, D.i), made = await p.evaluate(k => { const x = window.__kairouteLiveTest.plan(k); return !!(x && x.live); }, D.i); RAN.D3++;
+  if (R.a.from !== s3.name) out.push(`${w}: after the re-plan${made ? '' : ' (it could not be made)'} the countdown counts from "${R.a.from}" (${R.a.src}), not from the spot chosen`); else cardSays(R, w, out);
+  await unpick(p, D.i); }
 const rideNow = (p, i, a, b) => p.evaluate(([k, a, b]) => { const r = window.__kairouteRideNow(k, a, b); if (!r) return null;
   const tx = r.kind === 'taxi' ? r : (r.options || []).find(o => o.kind === 'taxi');
   return { min: r.min, slack: r.slack || 0, mode: r.mode, kind: r.kind, how: r.how, taxi: tx && Number.isFinite(tx.min) ? { min: tx.min, slack: tx.slack || 0 } : null }; }, [i, a, b]);
@@ -280,21 +331,21 @@ async function runTrip(browser, url, name, opt = {}) {
       if (!pick || !clock || (!isLast && pick === last)) continue;
       const k = F.places.indexOf(pick); await p.clock.setFixedTime(T(clock.t + 5)); await goDay(p, i);
       const w = `D ${where}, the spot "${pick.name}" chosen at ${hm(clock.t + 5)}`;
-      const opened = await (async () => { await p.locator('#cdCard > summary').first().click({ timeout: 3000 }); const wh = p.locator('#cdCard details.cdwhere:has(#cdWhere) > summary').first();
-        if (!(await p.locator('#cdWhere').first().isVisible())) await wh.click({ timeout: 3000 }); await p.selectOption('#cdWhere', String(k), { timeout: 3000 }); return true; })().catch(e => String(e.message || e).slice(0, 120));
+      const opened = await pickSpot(p, k + 1);
       if (opened !== true) { out.push(`${w}: the spot could not be chosen on the card (${opened})`); continue; }
       await p.waitForTimeout(150); const R = await readAt(p, i);
       if (R.a.src !== 'chosen' || R.a.from !== pick.name) out.push(`${w}: the countdown counts from "${R.a.from}" (${R.a.src}), not from the spot chosen`);
       else { cardSays(R, w, out); RAN.D++;
         if (isLast) { if (R.a.leaveBy > before) out.push(`${w}: leave by ${hm(R.a.leaveBy)} (${R.a.ride}), later than the day plan's own ${hm(before)} from there`); }
         else if (!R.a.timed) { const B = await bound(p, i, F, at(pick), laBags); if (B && R.a.leaveBy > B.by + 0.5) out.push(`${w}: leave by ${hm(R.a.leaveBy)} (${R.a.ride}), later than ${hm(B.by)} from the plans' own ride back (${B.says})`); } }
-      await p.selectOption('#cdWhere', 'auto', { timeout: 3000 }).catch(() => {}); await p.evaluate(() => { const c = document.getElementById('cdCard'); if (c) c.open = false; }); }
+      const u = await unpick(p, i); if (u !== true) out.push(`${w}: the spot chosen could not be set back to "Wherever the plan says" (${u})`); }
     // E: the ride layer from the last place to the end is the plan's own ride back.
     if ((!opt.only || opt.only.includes('E')) && last && F.tail.length === 1 && F.back.length === 1 && !F.back[0].timed) {
       const P0 = F.back[0], R = await rideNow(p, i, at(last), tgt);
       if (!R) NT.push(`E ${where}: the ride hook gives no ride from ${last.name}`);
       else { RAN.E++; const want = P0.min - (P0.wayBack || 0), walkP = P0.mode === 'walk', walkR = R.mode === 'walk';
         if (walkP !== walkR || Math.abs(R.min - want) > 0.5) out.push(`E ${where}: the ride layer gives ${R.how} ${R.min} min from ${last.name} back to ${tgt.name}, where the plan's own ride back is ${P0.how} ${want} min (${P0.min} with ${P0.wayBack || 0} min extra for the way back)`); } } }
+  if ((!opt.only || opt.only.includes('D')) && todo.length) await chosenStays(p, todo, out);
   if (o.errs.length) out.push(`${name}: errors in the app: ${o.errs.slice(0, 2).join(' | ')}`); await o.ctx.close();
   // C: the phone's own position, beside the last place and at the first place.
   if ((!opt.only || opt.only.includes('C')) && todo.length) { const g = await openTrip(browser, url, name, true, opt.edit), q = g.p;
@@ -329,7 +380,7 @@ async function runTrip(browser, url, name, opt = {}) {
   const vd = Object.values(VOUCH).reduce((a, V) => a + V.days.length, 0);
   console.log(`${vd} of them read again on a copy where the pier is vouched for at the same point (E194)${vd ? ': ' + Object.entries(VOUCH).map(([n, V]) => `${n} day ${V.days.map(i => i + 1).join(', ')} (${V.piers.map(x => x.name + (x.np ? ', a stand-in for it' : ', a pier by its map kind')).join('; ')})`).join('; ') : ''}`);
   console.log(`read ${real.days} days with a time to be back (none on ${none.length} trips${none.length ? ': ' + none.join(', ') : ''})`);
-  console.log(`ran: A last place ${RAN.A} (${SAME.A} the plan's own), B other places ${RAN.B} (${SAME.B} at the latest the rule allows; ${timedSkip} timed on a listed departure, not judged), C phone ${RAN.C}, D chosen ${RAN.D}, E ride layer ${RAN.E}, F taxi after the last departure ${RAN.F} (a next step with no road known ${RAN.Fnext}: a later departure named ${RAN.Flater}, none listed ${RAN.Fnone}), card ${RAN.card}`);
+  console.log(`ran: A last place ${RAN.A} (${SAME.A} the plan's own), B other places ${RAN.B} (${SAME.B} at the latest the rule allows; ${timedSkip} timed on a listed departure, not judged), C phone ${RAN.C}, D chosen ${RAN.D}, D2 Back button ${RAN.D2} (${D2AT.length} with the same place chosen on another day's list${D2AT.length ? ': ' + D2AT.slice(0, 4).join('; ') : ''}), D3 re-plan from the spot chosen ${RAN.D3}, E ride layer ${RAN.E}, F taxi after the last departure ${RAN.F} (a next step with no road known ${RAN.Fnext}: a later departure named ${RAN.Flater}, none listed ${RAN.Fnone}), card ${RAN.card}`);
   console.log(`with bags or a cable car on the way: ${VIA.n} moments, ${VIA.own} where the whole way back from there needs more than the plan's own${VIA.own ? ' (' + VIA.at.slice(0, 4).join('; ') + ')' : ''}; ${fromStart} days with no stop or meal, counted from their start`);
   for (const x of NT) console.log('NOT TESTED ' + x);
   for (const [k, n] of Object.entries(RAN)) if (!n) check(`part ${k} ran`, false, 'NOT TESTED on any day');
@@ -343,7 +394,12 @@ async function runTrip(browser, url, name, opt = {}) {
       ["the plan's own leave-by at the day's last place only before the day (as before E189)", 'src === "plan" ? now == null || (at ? at === lastAt : !(lastAt.type === "stop" || ashoreMeal(lastAt)))', 'src === "plan" ? now == null', '^A ', S, ['AB']],
       ['no extra time for the way back', 'more = r => back ? KEngine.wayBackNeed([r]) : 0', 'more = r => 0', '^B ', ['sample'], ['AB']],
       ['the phone beside the last place counted as anywhere else', 'src === "GPS" && hav(from, lastAt.place) <= 0.15', 'src === "GPS" && false', '^C .*beside the last place', S, ['C']],
-      ['the spot chosen at the last place counted as anywhere else', 'src === "chosen" ? items[+cdWhere] === lastAt', 'src === "chosen" ? false', '^D .*chosen', S, ['D']],
+      ['the spot chosen at the last place counted as anywhere else', 'src === "chosen" ? chosen === lastAt', 'src === "chosen" ? false', '^D .*chosen', S, ['D']],
+      ['the spot chosen kept as its number in the list, for the whole app (as before E209)', [[' && cdWhereDay === d ? String(cdWhere) : null', ' ? String(cdWhere) : null'], ['items.find(i => spotKey(i) === w) || null', 'items[+w] || null'],
+        ['${items.map(i => `<option value="${esc(spotKey(i))}" ${spotKey(i) === whereOn(d) ? "selected" : ""}>', '${items.map((i, k) => `<option value="${k}" ${String(whereOn(d)) === String(k) ? "selected" : ""}>']], null, '^D2 .*nobody chose', ['sample'], ['D']],
+      ['the spot chosen kept as its number in the day\'s list', [['items.find(i => spotKey(i) === w) || null', 'items[+w] || null'],
+        ['${items.map(i => `<option value="${esc(spotKey(i))}" ${spotKey(i) === whereOn(d) ? "selected" : ""}>', '${items.map((i, k) => `<option value="${k}" ${String(whereOn(d)) === String(k) ? "selected" : ""}>']], null, '^D3 .*not from the spot chosen', ['sample'], ['D']],
+      ['the re-plan from the spot chosen started where the plan has the traveler', 'else if (chosen) { k = items.indexOf(chosen);', 'else if (false) { k = items.indexOf(chosen);', '^D3 .*not from the spot chosen', ['sample'], ['D']],
       ["bags on the way without the whole way back's extra time", '} else if (via) { wb = wayBackFrom(from, d, T); leg = wb.legs[0]; }', '} else if (via) { leg = legTo(from, target, d); }', '^B ', ['g08-southampton'], ['AB']],
       ["the ship's pier on a mapped island read as across the water", '!ownPts.some(o => E.hav(o, q) < 0.05)', 'true', '^E ', ['g10-dubrovnik', 'noai-island'], ['E']],
       ['a lunch on an island read as on the mainland (the start of a ride read without what the plan knows of it)', '!x && start && !endStep(p) ? E.liveFacts(p, planItems) : {}', '{}', '^E ', ['f03-seattle-bainbridge'], ['E']],
@@ -358,8 +414,9 @@ async function runTrip(browser, url, name, opt = {}) {
       ['nothing said when no later departure is listed', 'if (!L) return `No later ${R.word} is listed in the timetable we have, so a later one is not confirmed.`;', 'if (!L) return "";', '^F .*says nothing', ['naples-embark'], ['F']],
       ["where the port agent's number is said as a fact (as before the E191 review's note, E196)", 'the number is usually in your cruise documents for each port.', 'the number is in your cruise documents for each port.', '^F .*as a fact', ['naples-morning'], ['F']]];
     for (const [what, from, to, want, trips, only] of PLANTS) { planted++;
-      const n = html.split(from).length - 1; if (n !== 1) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${from.slice(0, 50)}" is found ${n} times in the built app, not once`); continue; }
-      fs.writeFileSync(path.join(tmp, 'index.html'), html.replace(from, () => to)); const s2 = await serve(tmp, 'index.html'); const found = [];
+      const pairs = Array.isArray(from) ? from : [[from, to]], miss = pairs.find(([f]) => html.split(f).length - 1 !== 1); // a bug planted in one place or in several
+      if (miss) { check(`proof: the planted bug "${what}" is caught`, false, `NOT TESTED: its needle "${miss[0].slice(0, 50)}" is found ${html.split(miss[0]).length - 1} times in the built app, not once`); continue; }
+      fs.writeFileSync(path.join(tmp, 'index.html'), pairs.reduce((h, [f, t]) => h.replace(f, () => t), html)); const s2 = await serve(tmp, 'index.html'); const found = [];
       for (const name of trips) { const r = await runTrip(browser, s2.base + 'index.html', name, Object.assign({ only }, VOUCH[name] ? { edit: vouch(VOUCH[name]) } : {})).catch(e => ({ out: [`error: ${String(e.message || e).slice(0, 120)}`] })); found.push(...r.out); }
       s2.close(); const re = new RegExp(want), hit = found.filter(x => re.test(x)); if (hit.length) caught++;
       check(`proof: the planted bug "${what}" is caught`, hit.length > 0, `the check did not see it (${found.length ? found[0].slice(0, 160) : 'nothing found'}): it is blind`);
@@ -367,6 +424,6 @@ async function runTrip(browser, url, name, opt = {}) {
     fs.rmSync(tmp, { recursive: true, force: true }); }
   await browser.close(); srv.close();
   const f = res.filter(r => !r.ok).length, proofs = process.env.NO_PROOF ? 'planted bugs NOT TESTED (NO_PROOF set)' : `${caught} of ${planted} planted bugs caught`;
-  console.log(`\nThe day's own countdown (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.days} days, A ${real.ran.A}, B ${real.ran.B}, C ${real.ran.C}, D ${real.ran.D}, E ${real.ran.E}, F ${real.ran.F}, card ${real.ran.card}; ${real.noPlan.length} days with no plan (no leave-by given); ${real.nt} parts NOT TESTED${real.nt ? ' (listed)' : ''}; ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`\nThe day's own countdown (${TRIPS.length} trip(s), phone): ${res.length - f} passed, ${f} failed; ${real.days} days, A ${real.ran.A}, B ${real.ran.B}, C ${real.ran.C}, D ${real.ran.D}, D2 ${real.ran.D2}, D3 ${real.ran.D3}, E ${real.ran.E}, F ${real.ran.F}, card ${real.ran.card}; ${real.noPlan.length} days with no plan (no leave-by given); ${real.nt} parts NOT TESTED${real.nt ? ' (listed)' : ''}; ${proofs}; ${Math.round((Date.now() - t0) / 1000)} s`);
   process.exitCode = f || !real.days ? 1 : 0;
 })().catch(e => { console.error('FAIL day-leave check crashed:', e); process.exitCode = 2; });

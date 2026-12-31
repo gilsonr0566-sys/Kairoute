@@ -371,20 +371,23 @@ function replanNow(d, o) {
   o = o || {}; const now = liveNow(d); if (now == null) return false;
   const plan = buildPlan(d); if (!plan || plan.error) return false;
   const items = plan.items.filter(i => (i.type === "stop" && !i.place.along) || ashoreMeal(i));
-  let k = -1, from = null, atStop = true;
+  let k = -1, from = null, atStop = true, byHand = false;
   const same = (a, b) => a && b && a.type === b.type && a.place.name === b.place.name;
+  const chosen = !o.at && !geoFresh() ? chosenIn(d, plan.items.filter(i => i.type === "stop" || ashoreMeal(i))) : null;
   if (o.at) k = items.findIndex(i => same(i, o.at));
   else if (geoFresh()) { const near = stopAt(d, items, now, 0.15); if (near) k = items.indexOf(near); else { atStop = false; from = { name: "Where you are", lat: geoPos.lat, lng: geoPos.lng }; k = items.filter(i => i.time <= now).length - 1;
       // Between stops, the stop the plan had begun is done once its visit has ended in the plan, or once the phone stayed
       // there (Dec 29, E184: it was planned again, so a traveler on the way from it was sent back to it).
       if (k >= 0 && (items[k].time + durOf(items[k]) <= now || beenAt(d, items[k]))) k++; } }
-  else if (cdWhere != null && cdWhere !== "auto") k = +cdWhere;
+  else if (chosen) { k = items.indexOf(chosen);
+    // A stop along the way (the card lists it, the re-plan's list doesn't): the re-plan starts there, between the stops.
+    if (k < 0) { atStop = false; byHand = true; from = { name: chosen.place.name, lat: chosen.place.lat, lng: chosen.place.lng }; k = items.filter(i => i.time <= chosen.time).length; } }
   else k = items.filter(i => i.time <= now).length - 1;
   const doneItems = items.slice(0, atStop ? k + 1 : Math.max(0, k)), cur = atStop ? items[k] : null;
   if (!from) from = cur ? cur.place : plan.w.head[plan.w.head.length - 1];
   const before = plan.stops.filter(i => !i.place.along && !i.place.bonus && !doneItems.some(x => x.place === i.place)).map(i => i.place);
   const was = d.live, wasOn = liveOn(d), prevDone = wasOn ? d.live.done || [] : [], prevAte = wasOn ? d.live.ate || [] : [];
-  d.live = { at: Math.round(now), lat: from.lat, lng: from.lng, name: from.name, gps: !atStop || geoFresh(), atStop: !!cur, finish: Math.max(0, Math.round(o.finish || 0)),
+  d.live = { at: Math.round(now), lat: from.lat, lng: from.lng, name: from.name, gps: (!atStop && !byHand) || geoFresh(), atStop: !!cur, finish: Math.max(0, Math.round(o.finish || 0)),
     done: [...new Set(prevDone.concat(doneItems.filter(i => i.type === "stop").map(i => i.place.id)))], ate: [...new Set(prevAte.concat(doneItems.filter(i => i.type === "meal").map(i => i.meal.label)))],
     stamp: todayISO(d), preview: !isToday(d), undo: wasOn ? liveUndoOf(was, 5) : null };
   // A re-plan that can't be made leaves the day as it was, the re-plan before it with its note and Undo included, and says
@@ -509,12 +512,23 @@ function stopAt(d, items, now, km) { let been = -1; items.forEach((i, k) => { if
   const c = items.map((i, k) => ({ i, k, m: hav(geoPos, i.place) })).filter(x => x.k >= been && x.m <= km).sort((a, b) => a.m - b.m); if (!c.length) return null;
   const tell = Math.max(0.04, Math.min(0.15, +((geoPos && geoPos.acc) || 0) / 1000)), peers = c.filter(x => hav(x.i.place, c[0].i.place) <= tell).sort((a, b) => a.k - b.k);
   return (peers.filter(x => x.i.time <= now).pop() || peers[0]).i; }
+// The spot the traveler chose on a day's countdown card ("Count from another spot") is the place itself, on the day it
+// was chosen on (Dec 31, E209). It was kept as its number in the card's list, for the whole app: the phone's Back button,
+// the Voyage page or a group's leader taking the traveler to another day left it chosen there, and that day counted down
+// from the place at the same number in its own list; and after "Re-plan from now" the day's shorter list had a place
+// further on at that number, so the card counted from a place the traveler was not at. The re-plan's own list leaves out
+// the stops along the way, so the same number could also start the re-plan from another spot than the card's.
+// A spot that is no longer in the day's plan (done in a re-plan, or the plan changed) is chosen no more: the day counts
+// from its plan, and the picker says so.
+const spotKey = i => i.type + "|" + (i.type === "meal" ? i.meal.label + "|" : "") + i.place.name;
+const whereOn = d => cdWhere != null && cdWhere !== "auto" && cdWhereDay === d ? String(cdWhere) : null;
+const chosenIn = (d, items) => { const w = whereOn(d); return w == null ? null : items.find(i => spotKey(i) === w) || null; };
 function alarmState(d, plan, opt) {
   // opt.before: the before-the-day reading (the one leave-by time), whatever the clock says (calendar reminders).
   const now = opt && opt.before ? null : liveNow(d), items = plan.items.filter(i => i.type === "stop" || ashoreMeal(i));
-  let from = null, src = "", at = null;
+  let from = null, src = "", at = null; const chosen = opt && opt.before ? null : chosenIn(d, items);
   if (geoFresh() && now != null && isToday(d)) { from = { name: "where you are", lat: geoPos.lat, lng: geoPos.lng }; src = "GPS"; }
-  else if (!(opt && opt.before) && cdWhere != null && cdWhere !== "auto" && items[+cdWhere]) { from = items[+cdWhere].place; src = "chosen"; }
+  else if (chosen) { from = chosen.place; src = "chosen"; }
   else if (now != null) { at = items.filter(i => i.time <= now).pop() || null; from = at ? at.place : plan.w.head[0]; src = "plan"; }
   // Before the day: from the day's last stop (below). Optional stops don't move it (Richard, Nov 13: the same day showed
   // 15:57, then 18:16 a minute later, when optional stops came and went).
@@ -541,7 +555,7 @@ function alarmState(d, plan, opt) {
   const its = plan.items, j = target ? lastAshoreIdx(plan) : -1, lastAt = j >= 0 && its[j].place && KEngine.fin(its[j].place.lat) ? its[j] : null;
   // (On the day with no stop or meal reached yet, the plan has the traveler at its start: that is its last place when the
   // day has no stop or meal at all.)
-  const atLast = !!lastAt && (src === "plan" ? now == null || (at ? at === lastAt : !(lastAt.type === "stop" || ashoreMeal(lastAt))) : src === "chosen" ? items[+cdWhere] === lastAt : src === "GPS" && hav(from, lastAt.place) <= 0.15);
+  const atLast = !!lastAt && (src === "plan" ? now == null || (at ? at === lastAt : !(lastAt.type === "stop" || ashoreMeal(lastAt))) : src === "chosen" ? chosen === lastAt : src === "GPS" && hav(from, lastAt.place) <= 0.15);
   let leg = null, own = false, worst = null, wb = null;
   if (atLast) {
     if (src === "plan") from = lastAt.type === "fixed" && lastAt.head && /bags/i.test(lastAt.place.name || "") ? Object.assign({}, lastAt.place, { name: "the luggage storage" }) : lastAt.place;
@@ -679,8 +693,8 @@ function alarmCard(d, plan) {
     <div class="banner" id="cdMsg" hidden></div>
     ${d.type === "port" ? `<p class="cdagent" id="cdAgent" ${d.portAgent ? "" : "hidden"}>${d.portAgent ? `Can't make all aboard? Call the port agent: <a href="tel:${esc(String(d.portAgent).replace(/[^\d+]/g, ""))}">${esc(d.portAgent)}</a>` : ""}</p>
     <details class="cdwhere cdagentfold"><summary>${d.portAgent ? "Port agent's phone" : "Add the port agent's phone"}</summary><div class="field"><label for="cdAgentIn">Port agent's phone (it's usually in your cruise documents for each port)</label><input id="cdAgentIn" type="tel" inputmode="tel" value="${esc(d.portAgent || "")}" placeholder="+39 081 ..."></div></details>` : ""}
-      ${gpsOn ? "" : `<details class="cdwhere" ${cdWhere && cdWhere !== "auto" ? "open" : ""}><summary>${today ? "GPS off? Pick your spot" : "Count from another spot"}</summary><div class="field"><label for="cdWhere">Where are you?</label>
-      <select id="cdWhere"><option value="auto">Wherever the plan says</option>${items.map((i, k) => `<option value="${k}" ${String(cdWhere) === String(k) ? "selected" : ""}>${esc(i.place.name)}</option>`).join("")}</select></div></details>`}` : ""}
+      ${gpsOn ? "" : `<details class="cdwhere" ${chosenIn(d, items) ? "open" : ""}><summary>${today ? "GPS off? Pick your spot" : "Count from another spot"}</summary><div class="field"><label for="cdWhere">Where are you?</label>
+      <select id="cdWhere"><option value="auto">Wherever the plan says</option>${items.map(i => `<option value="${esc(spotKey(i))}" ${spotKey(i) === whereOn(d) ? "selected" : ""}>${esc(i.place.name)}</option>`).join("")}</select></div></details>`}` : ""}
     <div class="actions">
       ${today && !gpsOn && geoPerm === "denied" ? `<button class="btn ghost small" data-act="livegps">Try my location again</button>` : ""}
       ${live ? `<button class="btn small" data-act="livereplan">Running late? Re-plan from now</button>` : ""}
