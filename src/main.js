@@ -5327,7 +5327,12 @@ document.addEventListener("click", e => {
 // The More menu is placed on screen from where its button actually is: lined up with the button, kept
 // clear of the side rail / bottom tab bar and the screen edges, and flipped above the button when there
 // is no room below. Nothing on the page can clip it or cover it, on any day or screen size.
-function placeMenu(m) {
+// It is placed when it opens, and placed again when the page or a pane moves or the screen turns. Only the opening may
+// scroll the page to make room for it, once; placing it again never scrolls the page (Dec 31, E211: placed again on every
+// scroll, a menu too tall for its room scrolled the page again on every scroll it had made itself, and once its button
+// was pinned to the screen, as the countdown's is when the page passes it, nothing it did moved the button: on a phone's
+// Guide the page ran on by itself to its end while the menu was open, and the menu went back to its top on each step).
+function placeMenu(m, opening) {
   const p = m.querySelector(".menupanel"), sm = m.querySelector("summary"); if (!p || !sm) return;
   const vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 8;
   let minL = pad, maxB = vh - pad;
@@ -5347,8 +5352,8 @@ function placeMenu(m) {
   left = Math.max(minL, Math.min(left, vw - pad - w));
   p.style.left = left + "px";
   let h = p.scrollHeight, below = maxB - b.bottom - 4, above = b.top - 4 - pad;
-  if (h > below && h > above && !m._scrolled) {
-    // Too tall for either side: scroll the page up just enough for the whole menu to fit under its button.
+  if (opening && h > below && h > above && !m._scrolled) {
+    // Too tall for either side as it opens: scroll the page up just enough for the whole menu to fit under its button.
     let sc = m.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
     const need = Math.min(h - below + 4, b.top - pad - 60);
     if (need > 0) { m._scrolled = true; if (!sc || sc === document.body) window.scrollBy(0, need); else sc.scrollTop += need; try { placeMenu(m); } finally { m._scrolled = false; } return; }
@@ -5357,7 +5362,7 @@ function placeMenu(m) {
   else { p.style.top = Math.max(pad, b.top - 4 - Math.min(h, above)) + "px"; p.style.bottom = "auto"; p.style.maxHeight = above + "px"; }
   if (was) p.scrollTop = was;
 }
-document.addEventListener("toggle", e => { const m = e.target; if (m.matches && m.matches("details.planmore") && m.open) placeMenu(m); }, true);
+document.addEventListener("toggle", e => { const m = e.target; if (m.matches && m.matches("details.planmore") && m.open) placeMenu(m, true); }, true);
 // The back-to-the-ship countdown never leaves the screen: once the page scrolls it out of view, it pins to the top.
 function pinChip() {
   pinDay(); const c = document.getElementById("cdCard"); if (!c) return pinBand();
@@ -5410,7 +5415,7 @@ function pinDay() {
   const row = pinRow(), p = document.querySelector(".daypin"), h = p && p.parentElement; if (!p) return;
   p.classList.toggle("on", !row && h.getBoundingClientRect().bottom < 8); // the pinned strip already says which day
 }
-const replaceMenus = () => { pinChip(); document.querySelectorAll("details.planmore[open]").forEach(placeMenu); };
+const replaceMenus = () => { pinChip(); document.querySelectorAll("details.planmore[open]").forEach(m => placeMenu(m)); }; // placed again: never scrolls the page (E211)
 // A menu scrolled inside itself stays where the finger took it: only the page or a panel of the page moving places the
 // open menus again (Dec 27, E176: every scroll inside a menu taller than the room left placed it again, back at its top,
 // so on a tablet's Guide the countdown's last button, Check the ship's clock, stayed below the screen's edge).
