@@ -20,9 +20,21 @@
 //   5 SAME    folds that share a title on one screen (Day plans, Choose sights, Guide of each day: the first three
 //             screens that have such folds; Dec 31, E217): one tapped open, then the screen redrawn: that one must be
 //             open and every other one as it was before the tap (none opened by itself).
+//   6 STILL   a fold shut by a tap keeps its title where it was on the screen, on a phone, a tablet and an upright
+//             tablet (Guide of a sea day and of a port day, a port day's Day plan, the Journal, the Trip page: up to 3
+//             folds a screen, each tapped open, its title put near the top of the part of the screen that scrolls, then
+//             tapped shut): each title stays within 2 px, 0.15 s and 0.75 s after the tap. Shutting it can leave the
+//             page shorter than where it is scrolled to, and the browser then pulls the page back (Jan 1 2027, E223:
+//             "Local words · Italian" on the Guide moved 599 px down on a phone). Then each screen, freshly drawn and
+//             scrolled to its end, has its last piece drawn again on its own with less in it, as the app draws a piece
+//             again from its template (the Journal's trip cost lost a line as it finished adding up and the page came
+//             down 24 px, E223): that piece stays within 2 px. At least 12 folds shut, 2 of them leaving the page
+//             shorter, and 6 pieces drawn again, or the part is not tested; what it passes over is named.
 // It proves itself every run on copies of the built app, each with one planted bug: the tap kept only through the
 // browser's word within 1.5 s, a fold known only by its title, a redraw drawing every fold shut, a piece drawn again
-// on its own drawing its folds shut, and folds that share a title kept as one. Each must be caught.
+// on its own drawing its folds shut, folds that share a title kept as one, a fold shut by a tap with no room kept for
+// it at the end of the screen, and a piece drawn again on its own let leave the page shorter than where it is
+// scrolled to. Each must be caught.
 // Usage: node tools/ui/fold-keep-check.cjs [beta2-site/index.html]. Exit 1 on any failure. No internet, no AI.
 'use strict';
 const { chromium } = require('playwright'); const path = require('path'); const http = require('http'); const fs = require('fs'); const os = require('os');
@@ -40,8 +52,8 @@ const BUDGET = '#view details.tripbudget';
 // A fold as the check knows it across a redraw: its name if it has one, else its title without numbers.
 const SIG = el => { const f = [...el.classList].find(c => c.startsWith('fold-')); return f ? 'fold:' + f.slice(5) : ((el.querySelector('summary') || {}).textContent || '').replace(/\d+/g, '').replace(/\s+/g, ' ').trim(); };
 
-async function app(browser, url) {
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' });
+async function app(browser, url, vp) {
+  const ctx = await browser.newContext({ viewport: vp || { width: 412, height: 915 }, isMobile: !vp || vp.width < 800, hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block' });
   await ctx.addInitScript(SEED);
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
   await ctx.route(u => !/^http:\/\/localhost/.test(String(u)) || /\/ai\.json$/.test(String(u)), r => { const u = new URL(r.request().url());
@@ -65,8 +77,8 @@ async function tapFold(p, sel) {
 }
 const openOf = (p, sel) => p.evaluate(sel => { const d = document.querySelector(sel); return d ? { open: d.open, title: (d.querySelector('summary') || {}).innerText.replace(/\s+/g, ' ').trim().slice(0, 80) } : null; }, sel);
 
-async function walk(browser, url, parts = [1, 2, 3, 4, 5]) {
-  const bad = [], read = { busy: false, fills: false, every: [], steps: false, box: false, pieces: 0, same: [] }; let errs = [];
+async function walk(browser, url, parts = [1, 2, 3, 4, 5, 6]) {
+  const bad = [], read = { busy: false, fills: false, every: [], steps: false, box: false, pieces: 0, same: [], still: [], shorter: 0, over: [], pieceEnd: [] }; let errs = [];
   // 1 BUSY
   if (parts.includes(1)) { const A = await app(browser, url), p = A.p;
     try { await show(p, 'journal'); await p.waitForTimeout(3000);
@@ -187,6 +199,70 @@ async function walk(browser, url, parts = [1, 2, 3, 4, 5]) {
         const self = after.filter((o, j) => j !== g.idx && o && !before[j]).length;
         if (self) bad.push(`5 SAME, ${where}: one of ${before.length} folds "${g.t.slice(0, 50)}" tapped open, and ${self} more opened by themselves at the next redraw`); }
     } finally { errs = errs.concat(A.errs); await A.ctx.close(); } }
+  // 6 STILL: a fold shut by a tap keeps its title where it was, also where shutting it leaves the page shorter (E223)
+  if (parts.includes(6)) for (const [size, vp] of [['phone', null], ['tablet', { width: 1280, height: 800 }], ['upright', { width: 800, height: 1280 }]]) {
+    const A = await app(browser, url, vp), p = A.p;
+    try { const days = await p.evaluate(() => (window.__kairouteDays ? window.__kairouteDays() : []).map(d => d.type));
+      const screens = [['guide', days.indexOf('sea')], ['guide', days.indexOf('port')], ['plan', days.indexOf('port')], ['journal'], ['trip']].filter(([, d]) => d === undefined || d >= 0);
+      // the fold found again, also when the app drew it anew: by what the check knows it as, and its place among folds known the same way
+      const find = (k, key, at) => p.evaluate(([k, key, at, SIG]) => { let d = document.querySelector(`#view details[data-fk6="${k}"]`);
+        if (!d) { d = [...document.querySelectorAll('#view details')].filter(x => (0, eval)(SIG)(x) === key)[at] || null; if (d) d.setAttribute('data-fk6', String(k)); }
+        const s = d && d.querySelector(':scope > summary'); return s ? { top: s.getBoundingClientRect().top, open: d.open, title: s.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) } : null; }, [k, key, at, SIG.toString()]);
+      for (const [v, day] of screens) {
+        await show(p, v, day); await p.waitForTimeout(1000); const where = `${size} ${v}${typeof day === 'number' ? ' day ' + (day + 1) : ''}`;
+        const marked = await p.evaluate(SIG => { const sig = (0, eval)(SIG), all = [...document.querySelectorAll('#view details')], out = [];
+          all.forEach(d => d.removeAttribute('data-fk6'));
+          for (const d of all) { const s = d.querySelector(':scope > summary'), r = s && s.getBoundingClientRect();
+            if (out.length >= 3 || d.open || !s || !(r.width > 0 && r.height > 0) || d.matches('.moremenu, .planmore') || d.parentElement.closest('details') || d.closest('.maplibregl-map, .maplibregl-ctrl')) continue; // (not the map's own credits)
+            const key = sig(d); d.setAttribute('data-fk6', String(out.length)); out.push({ key, at: all.filter(x => sig(x) === key).indexOf(d) }); }
+          return out; }, SIG.toString());
+        for (let k = 0; k < marked.length; k++) { const { key, at } = marked[k];
+          if (!(await find(k, key, at)) || !(await tapFold(p, `#view details[data-fk6="${k}"]`))) { read.over.push(`${where}: fold ${k + 1} not found to tap`); continue; } await p.waitForTimeout(400);
+          const o = await find(k, key, at);
+          if (!o) { bad.push(`6 STILL, ${where}: NOT TESTED, fold ${k + 1} of the screen is gone once tapped open`); continue; }
+          if (!o.open) { bad.push(`6 STILL, ${where}: NOT TESTED, "${o.title}" tapped did not open`); continue; }
+          // its title near the top of the part of the screen that scrolls, as a traveler who has read it shuts it from there
+          const pos = await p.evaluate(k => { const d = document.querySelector(`#view details[data-fk6="${k}"]`), s = d.querySelector(':scope > summary');
+            s.scrollIntoView({ block: 'start' }); let sc = s.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+            const win = !sc || sc === document.body || sc === document.documentElement; if (win) window.scrollBy(0, -60); else sc.scrollTop -= 60;
+            const r = s.getBoundingClientRect(), body = d.getBoundingClientRect().height - r.height, spare = win ? document.documentElement.scrollHeight - scrollY - innerHeight : sc.scrollHeight - sc.scrollTop - sc.clientHeight;
+            return { x: r.left + Math.min(r.width / 2, 60), y: r.top + r.height / 2, top: r.top, vh: innerHeight, shorter: body > spare + 1, title: s.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) }; }, k);
+          if (pos.top < 0 || pos.y > pos.vh - 10) { read.over.push(`${where}: "${pos.title}" could not be put on the screen to tap (${Math.round(pos.top)} px)`); continue; } await p.waitForTimeout(250);
+          await p.touchscreen.tap(pos.x, pos.y); await p.waitForTimeout(150); const t1 = await find(k, key, at); await p.waitForTimeout(600); const t2 = await find(k, key, at);
+          if (!t1 || !t2) { bad.push(`6 STILL, ${where}: "${pos.title}" is gone once tapped shut`); continue; }
+          if (t2.open) { bad.push(`6 STILL, ${where}: NOT TESTED, tapping "${pos.title}" did not shut it`); continue; }
+          read.still.push(where); if (pos.shorter) read.shorter++;
+          const d1 = Math.round(t1.top - pos.top), d2 = Math.round(t2.top - pos.top);
+          if (Math.abs(d1) > 2 || Math.abs(d2) > 2) bad.push(`6 STILL, ${where}: "${pos.title}" shut by a tap moved ${d1} px under the finger at once, ${d2} px once settled${pos.shorter ? ' (shutting it left the page shorter than where it was)' : ''}`); }
+        // 6b: the last piece of the screen drawn again on its own with less in it, as the app draws one again from its
+        // template (the trip cost as it finishes adding up, Jan 1, E223), with the page scrolled to its end: the screen
+        // freshly drawn (another screen first, so no room is left from the folds above)
+        await show(p, 'settings'); await show(p, v, day); await p.waitForTimeout(800);
+        // the part of the screen that scrolls most, scrolled to its end; then its last piece, picked as it is drawn again
+        const endHost = () => { const vw = document.getElementById('view'), sy = el => /auto|scroll/.test(getComputedStyle(el).overflowY);
+          const hosts = [vw, ...vw.querySelectorAll('.pane[data-pane]')].filter(h => sy(h) && h.scrollHeight > h.clientHeight + 100);
+          if (!hosts.length) return document.documentElement.scrollHeight > innerHeight + 100 ? { host: vw, win: true } : null;
+          return { host: hosts.sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0], win: false }; };
+        let pc = null, q1 = null, q2 = null;
+        for (let tries = 0; tries < 2 && !q1; tries++) {
+          const sc = await p.evaluate(`(() => { const e = (${endHost.toString()})(); if (!e) return false; if (e.win) window.scrollTo(0, document.documentElement.scrollHeight); else e.host.scrollTop = e.host.scrollHeight; return true; })()`);
+          if (!sc) { pc = { none: 'nothing on it scrolls' }; break; } await p.waitForTimeout(400);
+          pc = await p.evaluate(`(() => { const e = (${endHost.toString()})(); if (!e) return { none: 'nothing on it scrolls' };
+            const el = [...e.host.children].filter(x => !x.classList.contains('holdroom') && x.tagName !== 'DETAILS' && x.getBoundingClientRect().height >= 40).pop(); if (!el) return { none: 'no piece at its end' }; // (a fold is as tall drawn again shut)
+            const r = el.getBoundingClientRect(), c = el.cloneNode(false); if (el.firstElementChild) c.appendChild(el.firstElementChild.cloneNode(true)); else c.textContent = el.textContent.slice(0, 20);
+            c.setAttribute('data-fk6p', 'now'); setTimeout(() => { if (el.isConnected) el.outerHTML = c.outerHTML; }, 0);
+            return { top0: r.top, h0: r.height, cls: String(el.className).slice(0, 40) || el.tagName }; })()`);
+          if (pc.none) break;
+          await p.waitForTimeout(150); q1 = await p.evaluate(() => { const el = document.querySelector('[data-fk6p="now"]'); return el ? { top: el.getBoundingClientRect().top, h: el.getBoundingClientRect().height } : null; });
+          await p.waitForTimeout(600); q2 = await p.evaluate(() => { const el = document.querySelector('[data-fk6p="now"]'); return el ? el.getBoundingClientRect().top : null; });
+          if (q2 === null) q1 = null; }
+        if (pc && pc.none) { read.over.push(`${where}: no piece drawn again (${pc.none})`); continue; }
+        if (!q1) { read.over.push(`${where}: the app drew the whole screen again right after its last piece was drawn again, twice`); continue; }
+        const top0 = pc.top0, drew = pc.h0;
+        if (q1.h > drew - 20) { read.over.push(`${where}: the piece drawn again at its end (${pc.cls}) is not shorter`); continue; }
+        read.pieceEnd.push(where); const e1 = Math.round(q1.top - top0), e2 = Math.round(q2 - top0);
+        if (Math.abs(e1) > 2 || Math.abs(e2) > 2) bad.push(`6 STILL, ${where}: a piece drawn again on its own at the end of the screen, ${Math.round(drew - q1.h)} px shorter (${pc.cls}), moved ${e1} px at once, ${e2} px once settled (the page shorter than where it was scrolled to)`); }
+    } finally { errs = errs.concat(A.errs); await A.ctx.close(); } }
   return { bad, errs, read };
 }
 
@@ -199,6 +275,7 @@ async function walk(browser, url, parts = [1, 2, 3, 4, 5]) {
   check(`3 EVERY: each fold tapped open stays open through a redraw (${folds} folds on ${r.read.every.length} screens: ${r.read.every.join(', ')})`, folds >= 10 && !r.bad.some(b => /^3 /.test(b)), r.bad.filter(b => /^3 /.test(b)).slice(0, 4).join(' || ') || `NOT TESTED: only ${folds} folds were opened`);
   check(`4 PIECE: a fold tapped open stays open when its piece of the screen is drawn again on its own (the trip steps' "Your days" as the nights change; the won't-fit box's own list as a sight in it is ticked back; ${r.read.pieces} folds of part 3 drawn again from their template)`, r.read.steps && r.read.box && r.read.pieces >= 10 && !r.bad.some(b => /^4 /.test(b)), r.bad.filter(b => /^4 /.test(b)).slice(0, 4).join(' || ') || `NOT TESTED: ${r.read.steps ? '' : 'the trip steps were not read; '}${r.read.box ? '' : 'the won\'t-fit box was not read; '}${r.read.pieces} folds drawn again`);
   check(`5 SAME: of folds that share a title, only the one tapped open is open after a redraw (${r.read.same.length ? r.read.same.join('; ') : 'none found'})`, r.read.same.length >= 1 && !r.bad.some(b => /^5 /.test(b)), r.bad.filter(b => /^5 /.test(b)).slice(0, 4).join(' || ') || 'NOT TESTED: no screen showed two folds with one title');
+  check(`6 STILL: a fold shut by a tap keeps its title where it was (${r.read.still.length} folds shut on ${new Set(r.read.still).size} screens at 3 sizes, ${r.read.shorter} of them leaving the page shorter than where it was; ${r.read.pieceEnd.length} pieces drawn again on their own at the end of a screen; ${r.read.over.length ? r.read.over.length + ' passed over: ' + r.read.over.join('; ') : 'none passed over'})`, r.read.still.length >= 12 && r.read.shorter >= 2 && r.read.pieceEnd.length >= 6 && !r.bad.some(b => /^6 /.test(b)), r.bad.filter(b => /^6 /.test(b)).slice(0, 4).join(' || ') || `NOT TESTED: ${r.read.still.length} folds shut, ${r.read.shorter} leaving the page shorter, ${r.read.pieceEnd.length} pieces drawn again at the end of a screen`);
   check('No errors in the app', !r.errs.length, r.errs.slice(0, 2).join(' | '));
   // Its own proofs: copies of the built app, one planted bug each.
   if (!process.env.NO_PROOF) {
@@ -208,6 +285,8 @@ async function walk(browser, url, parts = [1, 2, 3, 4, 5]) {
       ['a fold known only by its title (as before E215)', 'return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent', 'return view + "|" + (false ? "fold:" + f.slice(5) : sm.textContent', /^2 FILLS: the trip cost, tapped open while it said/, [2]],
       ['a redraw drawing every fold shut', 'if (openFolds.size) document.querySelectorAll("#view details").forEach(', 'if (false) document.querySelectorAll("#view details").forEach(', /^3 EVERY, .*is shut by the next redraw/, [3]],
       ['folds that share a title kept as one (as before E217)', '+ foldOwn(el)); };', '+ ""); };', /^5 SAME, .*more opened by themselves/, [5]],
+      ['a fold shut by a tap with no room kept for it at the end of the screen (as before E223)', '  else if (!open) foldShutStill(sm, el);', '  else if (false) foldShutStill(sm, el);', /^6 STILL, .* shut by a tap moved -?\d+ px under the finger/, [6]],
+      ['a piece drawn again on its own let leave the page shorter than where it is scrolled to (as before E223)', 'if (endObs) endObs.observe(document.body,', 'if (false) endObs.observe(document.body,', /^6 STILL, .*a piece drawn again on its own at the end of the screen/, [6]],
       ['a piece of a screen drawn again on its own drawing its folds shut (as before E216)', 'if (foldObs) foldObs.observe(document.body, { childList: true, subtree: true });', 'if (false) foldObs.observe(document.body, { childList: true, subtree: true });', /^4 PIECE(, .*is shut once it is drawn again on its own|: the trip steps' "Your days", tapped open, is shut|: the won't-fit box's .*is shut)/, [4]],
     ];
     // (each planted copy is walked through the part that reads its bug only: the whole walk five times over took 14 min)

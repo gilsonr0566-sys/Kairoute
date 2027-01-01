@@ -5323,7 +5323,23 @@ document.addEventListener("click", e => {
   if (!el || el.tagName !== "DETAILS" || el.classList.contains("moremenu") || e.defaultPrevented) return;
   const k = foldKey(sm), open = !el.open; if (open) openFolds.add(k); else openFolds.delete(k);
   if (!el.isConnected) document.querySelectorAll("#view details").forEach(x => { const s2 = x.querySelector("summary"); if (s2 && foldKey(s2) === k) x.open = open; });
+  else if (!open) foldShutStill(sm, el);
 });
+// A fold shut by a tap keeps its title where it was on the screen (R-28). Shutting it can leave the page shorter than
+// where it is scrolled to, and the browser then pulls the whole page back, the title with it (Jan 1 2027, E223: on the
+// Guide, "Local words · Italian" shut from near the top of a phone screen moved 599 px down under the finger; on the
+// live app too). Room as tall as what the fold shuts away goes at the end of the screen with the tap, before the fold
+// shuts (the room the hold keeps there), so the page never gets shorter than where it is. It must be there before: right
+// after a tap, before any watcher of the page has its turn, the browser lays the page out, and a page shorter than
+// where it is scrolled to is pulled back then. Once the fold has shut, the room the page can do without is taken back
+// (endStill, below). Nothing is scrolled. Not on Choose sights (it keeps its own place).
+function foldShutStill(sm, el) {
+  if (view === "sites" || !el.closest("#view")) return; // (a fold in a box over the screen leaves the page as it is)
+  const here = () => view === "trip" ? "trip" : view + "|" + trip.active, key = here(), p = holdScroller(sm);
+  const h = Math.ceil(el.getBoundingClientRect().height - sm.getBoundingClientRect().height); if (!(h >= 1)) return;
+  if (holdRoom.key !== key) holdRoom = { key, pane: "", top: 0, end: 0 };
+  holdRoom.pane = p ? p.dataset.pane || "view" : ""; holdRoom.end += h; placeHoldRoom();
+}
 document.addEventListener("toggle", e => {
   const el = e.target; if (!el.matches || !el.matches("details") || el.classList.contains("moremenu")) return;
   const sm = el.querySelector("summary"); if (!sm || !foldTap || foldTap.sm !== sm || Date.now() - foldTap.t > 1500) return;
@@ -5349,6 +5365,53 @@ const foldsBack = recs => { if (!openFolds.size) return;
     for (const el of [...(n.matches("details") ? [n] : []), ...n.querySelectorAll("details")]) { const sm = el.querySelector("summary"); if (!el.open && sm && openFolds.has(foldKey(sm))) el.open = true; } } };
 const foldObs = typeof MutationObserver === "function" && document.body ? new MutationObserver(foldsBack) : null;
 if (foldObs) foldObs.observe(document.body, { childList: true, subtree: true });
+// The page never gets shorter than where it is scrolled to by a change of its own (R-28). A piece of the screen drawn
+// again on its own can leave the page shorter than where the traveler has it, and the browser then pulls the whole page
+// back, under the finger (Jan 1 2027, E223: the Journal's trip cost, tapped shut while it was still adding up, came down
+// 24 px a second later as its title lost a line, with the page at its end). So, after such a change and before the page
+// is laid out again, room taller than any page goes at the end of the part of the screen that scrolls (the room the
+// hold keeps there): the browser never has a page shorter than where it is scrolled to. Then the room the page can do
+// without is taken back, as much as leaves it no shorter than where it is scrolled to: only room below the screen goes,
+// nothing is scrolled and nothing on the screen moves. Until then nothing may ask where things are or how they look
+// (that lays the page out, shorter, and it is pulled back at once), so the part that scrolls is the one the browser
+// said has scrolled; if the room turns out not to be in what scrolls, it is taken away again and all is as it was. The
+// same takes back the room a fold shut by a tap needed (foldShutStill, above). A redraw of the whole screen keeps its
+// own place (the hold, R-28); not on Choose sights, which keeps its own place.
+const END_ROOM = 100000; // px, taller than any page: there only until the page is measured, before the screen is drawn
+// What has scrolled on this screen, as the browser says it did: asking the page's look instead (which part scrolls)
+// lays the page out on a screen whose look depends on its size (the Day plan's top), and it is pulled back then (Jan 1,
+// E223). Only since the screen was opened: where the screen before it was scrolled to means nothing on this one, and a
+// screen shorter than that is drawn from where it ends (with room kept there, the wide tablet's Trip page opened 664 px
+// down, its panels squeezed).
+let winMoved = false, scrolledEls = new WeakSet(), endOn = "";
+document.addEventListener("scroll", e => { const t = e.target; if (t === document) { if (window.scrollY > 0) winMoved = true; } else if (t && t.nodeType === 1 && t.scrollTop > 0) scrolledEls.add(t); }, { capture: true, passive: true });
+const endStill = recs => {
+  const vw = document.getElementById("view"); if (view === "sites" || !vw) return;
+  const room = x => x.nodeType === 1 && x.classList.contains("holdroom"); // (the room itself, put or taken away)
+  let t = null; for (const r of recs) { const n = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+    if (r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every(room)) continue;
+    if (n && vw.contains(n) && !n.closest(".holdroom, .maplibregl-map")) { t = n; break; } }
+  if (!t) return;
+  // The part of the screen that scrolls, around the change: a panel of the screen, the screen, or the page
+  let pn = null; for (let a = t; a && a !== vw; a = a.parentElement) if (scrolledEls.has(a)) { if (!a.matches(".pane[data-pane]")) return; pn = a; break; } // (a box that scrolls on its own keeps its own place)
+  const host = pn ? pn.dataset.pane : scrolledEls.has(vw) ? "view" : winMoved ? "" : null; if (host === null) return; // (nothing scrolled: nothing to pull back)
+  const key = view === "trip" ? "trip" : view + "|" + trip.active;
+  if (holdRoom.key !== key) holdRoom = { key, pane: host, top: 0, end: 0 };
+  else if (holdRoom.pane !== host && (holdRoom.end || holdRoom.top)) return; // (room kept in another part of the screen stays there)
+  const had = holdRoom.end; holdRoom.pane = host; holdRoom.end += END_ROOM; placeHoldRoom();
+  const sc = pn || (host === "view" ? vw : null), sp = (pn || vw).querySelector(':scope > .holdroom[data-at="end"]');
+  const tall = sc ? sc.scrollHeight : document.documentElement.scrollHeight;
+  // Not the part that scrolls after all (it grew with the room, or the room is not in what scrolls): as it was
+  if (!sp || tall < END_ROOM || (sc && sc.clientHeight >= END_ROOM)) { holdRoom.end = had; placeHoldRoom(); if (endObs) endObs.takeRecords(); return; }
+  const at = sc ? sc.scrollTop : window.scrollY, spare = Math.floor(sc ? tall - at - sc.clientHeight : tall - at - innerHeight);
+  // Taking back all of it takes away the gap before it too: only when there is room to spare for that as well (or the
+  // part is at its top, where a shorter page is never pulled back).
+  const prev = sp.previousElementSibling, gap = prev ? Math.max(0, sp.getBoundingClientRect().top - prev.getBoundingClientRect().bottom) : 0;
+  holdRoom.end -= at < 1 || spare >= holdRoom.end + gap ? holdRoom.end : Math.max(0, Math.min(spare, holdRoom.end - 1)); placeHoldRoom();
+  if (endObs) endObs.takeRecords(); // (its own room put and taken back)
+};
+const endObs = typeof MutationObserver === "function" && document.body ? new MutationObserver(endStill) : null;
+if (endObs) endObs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["open"] });
 // The Day plan's More menu closes on any tap outside it, and after picking one of its items.
 document.addEventListener("click", e => {
   document.querySelectorAll("details.planmore[open]").forEach(m => { if (!m.contains(e.target) || e.target.closest(".menuitem:not(.toggle)")) m.open = false; });
@@ -5722,6 +5785,7 @@ function renderNow() {
   const hkey = view === "trip" ? "trip" : pkey, hold = view !== "sites" && holdOn === hkey ? touchSpot(hkey) : null; if (hold) hold.before(); holdOn = hkey;
   touchWas = null; // the place at the touch counts for the first redraw after it only
   if (holdRoom.key !== hkey) holdRoom = { key: "", pane: "", top: 0, end: 0 };
+  if (endOn !== hkey) { endOn = hkey; winMoved = false; scrolledEls = new WeakSet(); } // (what was scrolled belongs to the screen before)
   // A note about one day's picks belongs to that day's screen: it is gone on any other.
   if (movedNote && movedAt && movedAt !== pkey) movedNote = ""; movedAt = movedNote ? pkey : "";
   if (view !== "trip") tripNote = false;
@@ -5769,6 +5833,7 @@ function renderNow() {
     if (s && mine) { saidKeep = s; keepSaid(); Promise.resolve().then(() => { if (saidKeep === s) saidKeep = null; }); }
     saidTask = busy && saidOwn ? { t: Date.now() } : busy ? saidTask : null; }
   seedSoon();
+  if (endObs) endObs.takeRecords(); // (a redraw of the whole screen keeps its own place: the hold above)
 }
 // Speed: a new trip's days get their starting picks in the background, one day at a time while the app is idle,
 // instead of all at once on the tap that first opens a day (that tap used to take a second or more). The picks

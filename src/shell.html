@@ -45,6 +45,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
    keeping (scroll anchoring) is off: it picked a piece below an opening fold and threw the page up by the fold's height
    (Nov 27, every button pressed: Trip page, "More options for this day", 367 px from under the finger). */
 body { overflow-anchor: none; }
+/* And inside the panels that scroll on their own on tablets (E223, Jan 1 2027): there it undid the room the app keeps at
+   the end of a panel, and the Trip page's day list, drawn again shorter at the end of its panel, threw the panel 1576 px. */
+#view .pane { overflow-anchor: none; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
