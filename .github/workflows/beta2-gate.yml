@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     # Dec 27: the planted defects are part 2b; the rest took 12 min (run 52131288932), and 30 min is two and a half times
     # that. How its limit grew while it held them:
-    timeout-minutes: 30  # Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
+    timeout-minutes: 32  # Jan 1 (E208): the shortcut check plans every trip both ways again with the try back turned off and walks 14 planted copies: 1138 s (19.0 min) in a 4-core container beside other checks, and the part's other steps took 4.1 min on run 53184152576 (9.6 min with the check as it was, 5.5 min there): 23.1 x 1.35 + 0.7 = 31.9 min, under 32. Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -75,7 +75,7 @@ jobs:
         run: |
           NOZIG=1 SLOW_MS=5000 node tools/beta2/odd-trips.cjs --n 300 --seed 1 --warn walk --out odd-trips.json 2>&1 | tee -a "$RUNNER_TEMP/out.log"
           node tools/truth/oracle.cjs --trips odd-trips.json --show 10 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways; 5 planted bugs)
+      - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways, and again with the try back turned off; 14 planted bugs)
         if: always()
         run: node tools/beta2/shortcut-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
@@ -734,6 +734,9 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - run: node tools/ui/back-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The feel test's own clock, proven on a made-up page, and the clock it had before planted and caught (R-25, E224)
+        if: always()
+        run: node tools/client/feel.cjs --self 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: OUT=client-out node tools/client/feel.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
