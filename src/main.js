@@ -3486,11 +3486,12 @@ const srcUnreached = {}, srcMissing = {}, srcSlow = {};   // srcSlow: the helper
 const buildAgain = n => `Tap Build the guide${n === 1 ? "" : "s"} on the Trip page`;
 function notFoundMsg(labels, again) {
   const off = labels.filter(l => srcUnreached[keyOf(l)]), miss = labels.filter(l => !srcUnreached[keyOf(l)]), out = [];
+  const act = String(again).replace(/\s+again$/i, ""); // "Try again" and "Tap Build the guide" alike take " again in a few minutes" once (E221: "Try again again")
   miss.forEach(l => { srcMissing[keyOf(l)] = true; });
   const offline = typeof navigator !== "undefined" && navigator.onLine === false, slow = off.filter(l => !offline && srcSlow[keyOf(l)]), down = off.filter(l => !slow.includes(l));
   // What is true is said (R-18, outside test round 8a): online, with the helper only slow, the words never blame the connection.
-  if (slow.length) out.push(`The travel guides and maps for ${slow.join(" and ")} are taking longer than usual to gather. Your trip is saved. ${again} again in a minute or two.`);
-  if (down.length) out.push(`I couldn't reach the travel guides and maps for ${down.join(" and ")}${offline ? " because there's no internet right now" : ""}. Your trip is saved. ${again}${offline ? " when you're online" : " again in a few minutes"}.`);
+  if (slow.length) out.push(`The travel guides and maps for ${slow.join(" and ")} are taking longer than usual to gather. Your trip is saved. ${act} again in a minute or two.`);
+  if (down.length) out.push(`I couldn't reach the travel guides and maps for ${down.join(" and ")}${offline ? " because there's no internet right now" : ""}. Your trip is saved. ${offline ? again + " when you're online" : act + " again in a few minutes"}.`);
   if (miss.length) out.push(`I couldn't find ${miss.join(" and ")} in the travel guides and maps. Check the spelling (for example "Kotor, Montenegro"), then ${again.replace(/^./, c => c.toLowerCase())}.`);
   return out.join(" ");
 }
@@ -4359,14 +4360,14 @@ function stayFoundLine(L) {
   if (L.how === "door") return "Found on the map: " + esc(L.name) + ".";
   return "Found on the map: " + esc(L.name) + ".";
 }
-async function geocodeLodging(d) {
+async function geocodeLodging(d, byField) { // byField: Find it pressed by the hotel field on the Trip page, which then says the progress
   const k = cityKeyFor(d) || keyOf(d.destination);
   const L = trip.lodging[k];
   if (!L) return;
   // R-38: an empty box says what to type; a search that can't be reached says so (never "couldn't find").
   if (!String(L.name || "").trim()) { if (window.__kairoutePlant === "stay-empty-silent") return; L.miss = "Type your hotel's name, or its street and house number, then tap Find it."; L.failed = false; render(); if (window.__kairoutePlant !== "stay-empty-nofocus") { const f = document.getElementById("f-lname"); if (f) f.focus(); } return; }
   if (!aiReady()) { // no AI: the map's own search finds the hotel by name
-    busy = { text: "Finding " + L.name + "…" }; render();
+    busy = { text: "Finding " + L.name + "…", stay: byField ? k : "" }; render();
     const typed = L.name, h = await findHotelNoAI(typed, d); busy = null;
     // R-38: found by name, at its door, or (a short street only) on its street, and the screen says which; else said plainly.
     L.failed = !!(!h || h.failed) && window.__kairoutePlant !== "stay-down-as-none";
@@ -4374,14 +4375,14 @@ async function geocodeLodging(d) {
     else { L.ll = null; L.how = ""; L.typed = typed; aiError = ""; L.miss = L.failed ? "The map search didn't answer" + (navigator.onLine === false ? " (no internet connection)" : " just now") + ", so " + (nonLatin(typed) ? "that address" : "\u201c" + typed + "\u201d") + " isn't placed on the map yet. Tap Find it again in a minute." : "I couldn't find " + (nonLatin(typed) && window.__kairoutePlant !== "stay-script-garble" ? "that address" : "\u201c" + typed + "\u201d") + " in " + bareName(d.destination) + " on the map. Try the name on your booking, or the street and house number. " + (() => { const f = lodgingFor(d, cityFor(d)); return f && f.name ? "Until then your days start from " + f.name + "." : ""; })(); }
     render(); return;
   }
-  busy = { text: "Finding " + L.name + "…" }; render();
+  busy = { text: "Finding " + L.name + "…", stay: byField ? k : "" }; render();
   try {
     const { text } = await sample(`Give the coordinates of "${L.name}" in or near ${d.destination}. Reply ONLY with JSON {"name": string, "lat": number, "lng": number}.`, { modelTier: "quick" });
     const j = parseJSON(text);
     if (!KEngine.fin(j.lat) || !KEngine.fin(j.lng)) throw 0;
     L.ll = { lat: +j.lat, lng: +j.lng }; L.name = j.name || L.name;
     busy = null; save(); render();
-  } catch (e) { busy = null; aiError = "Couldn't find that place. Try adding the street or neighborhood."; render(); }
+  } catch (e) { busy = null; if (byField) { L.ll = null; L.how = ""; L.typed = L.name; L.failed = false; L.miss = "Couldn't find that place. Try adding the street or neighborhood."; } else aiError = "Couldn't find that place. Try adding the street or neighborhood."; render(); } // by the field, said by the field (E221), as the map search's answer is
 }
 async function buildTripFromText(text, opt) {
   if (!aiReady() || !text.trim()) return;
@@ -5472,7 +5473,22 @@ function coachDone() { coachStep = -1; try { localStorage.setItem("kairoute.intr
 // Re-renders of the same screen keep each panel where it was; toTop() sends them all back to the top.
 let paneMemo = { key: "", pos: {} };
 function panes() { return [document.getElementById("view"), ...document.querySelectorAll("#view .pane[data-pane]")].filter(Boolean); }
-function toTop() { holdOff = renderNo; window.scrollTo(0, 0); panes().forEach(el => { el.scrollTop = 0; }); }
+// What the app says back to the traveler's own press, its progress or why it couldn't (the lines with class "said"), is
+// where the traveler can see it (Jan 1, E221: on a phone the Trip page draws those lines above the day form, below the
+// whole trip list, so Build the guide ran the page to its top and the traveler saw nothing of the build, or of why it
+// failed). A line already on the screen before the redraw is left where it is; a new one out of sight is brought to the
+// middle of the screen, and the hold on what was under the finger (R-28) gives way to it, also when the hold's own second
+// look, a moment later, would move it out of sight (an upright tablet: the form's panel held on the button pressed put
+// "Type a city first." above the panel's top). Going to the top of a screen right after such a redraw (toTop, in the
+// same step) ends on the line too.
+let saidKeep = null, saidTask = null;
+const saidSeen = el => { const r = el.getBoundingClientRect(); if (!r.height || r.bottom <= 0 || r.top >= innerHeight) return false;
+  const at = document.elementFromPoint(Math.min(Math.max(r.left + Math.min(r.width / 2, 40), 1), innerWidth - 2), Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 1), innerHeight - 2));
+  return !!at && (at === el || el.contains(at)); };
+function keepSaid() { const el = saidKeep, no = renderNo; if (!el || !el.isConnected) return;
+  const keepSaidNow = () => { if (renderNo !== no || !el.isConnected || saidSeen(el)) return; holdOff = no; try { el.scrollIntoView({ block: "center" }); } catch (e) {} };
+  keepSaidNow(); requestAnimationFrame(keepSaidNow); } // (after the hold's own look of the next frame, asked for first)
+function toTop() { holdOff = renderNo; window.scrollTo(0, 0); panes().forEach(el => { el.scrollTop = 0; }); keepSaid(); }
 // A redraw that only moves to another day or screen (or brings news that can't change a plan) keeps the plans
 // already made; any other redraw follows a change, so plans are made fresh (see planStore).
 // Speed: answers from the internet (rides, ratings, restaurants, weather, events, the guide's walk-throughs) often
@@ -5693,6 +5709,9 @@ function renderNow() {
   const own = typeof window !== "undefined" && window.event && window.event.isTrusted && /^(click|submit|change|keydown|pointerup|touchend)$/.test(window.event.type);
   const typed = own ? [] : [...document.querySelectorAll("#view input[id], #view textarea[id]")].filter(e => !/^(checkbox|radio|file|hidden|button|submit|reset|range|color|image)$/.test(e.type) && (e.value !== e.defaultValue || e === document.activeElement))
     .map(e => { let sel = null; if (e === document.activeElement) try { sel = [e.selectionStart, e.selectionEnd]; } catch (x) { sel = [null, null]; } return { id: e.id, v: e.value, sel }; });
+  // What the app said back before this redraw, and whether the redraw is the traveler's own: their tap or entry, or the
+  // first redraw in the 10 s after it, for a press whose work starts after a lookup (see keepSaid, E221).
+  const saidText = e => e.textContent.replace(/\s+/g, " ").trim(), saidWas = new Set([...document.querySelectorAll("#view .said")].map(saidText)), saidOwn = own || !!(touchWas && performance.now() - touchWas.t < 10000);
   // Choose sights redrawn on the same visit by anything (a plan or fit answer arriving, the clock): the card last
   // ticked, else the first card in view, stays where it was on screen (R-28; Nov 24 gate, Vienna: a badge above grew
   // to two lines 1-2 s after a tick and pushed the ticked card down 12 px).
@@ -5742,6 +5761,13 @@ function renderNow() {
   renderSpotted = !!spot || !!hold;
   if (spot) { spot(); requestAnimationFrame(spot); }
   if (hold) { hold.run(); requestAnimationFrame(() => hold.run(true)); }
+  // The redraw the traveler's press caused, and the one that ends the work it started (busy until then), when the
+  // traveler has not touched the screen since: on a tablet the answer replacing the progress line is taller than it, and
+  // the hold on the form below it put its first line above the top of the panel (E221, 22 px).
+  saidKeep = null;
+  { const s = [...document.querySelectorAll("#view .said")].find(e => !saidWas.has(saidText(e))), mine = saidOwn || !!(saidTask && lastTouch <= saidTask.t);
+    if (s && mine) { saidKeep = s; keepSaid(); Promise.resolve().then(() => { if (saidKeep === s) saidKeep = null; }); }
+    saidTask = busy && saidOwn ? { t: Date.now() } : busy ? saidTask : null; }
   seedSoon();
 }
 // Speed: a new trip's days get their starting picks in the background, one day at a time while the app is idle,
@@ -5821,9 +5847,17 @@ function renderView() {
   startCountdown();
 }
 function updateBusy() { const el = document.getElementById("busyText"); if (el && busy) el.textContent = busy.text; }
-const busyBlock = () => busy ? `<div class="banner" role="status"><span class="spinner"></span><span id="busyText">${esc(busy.text)}</span></div>` : "";
+// The line that says what the app is doing and the one that says why it couldn't are what the app says back to a press
+// (class "said": brought into view when new and out of sight, see keepSaid). A hotel's Find it on the Trip page says its
+// progress by its field instead, where its answer comes (E221).
+let busyDrawn = -1, errSaid = { text: "", n: 0, no: -1 };
+const busyBlock = () => { if (!busy || (busy.stay && view === "trip")) return ""; busyDrawn = renderNo; return `<div class="banner said" role="status"><span class="spinner"></span><span id="busyText">${esc(busy.text)}</span></div>`; };
 // On a day with no guide, a message about that place alone is said by the day's own card (say it once).
-const errBlock = d => aiError && !(d && d.destination && aiError.startsWith(`I couldn't find ${d.destination} in`)) ? `<div class="banner warn" role="alert">${esc(aiError)}</div>` : "";
+// A try that fails the same way as the one before says how many tries it has been (Jan 1, E221: a second Build the guide
+// that failed as the first did put back the very same words, and nothing told the traveler it had tried again).
+const errBlock = d => { if (!aiError || (d && d.destination && aiError.startsWith(`I couldn't find ${d.destination} in`))) return "";
+  if (aiError !== errSaid.text) errSaid = { text: aiError, n: 1, no: renderNo }; else if (!busy && busyDrawn > errSaid.no) errSaid = { text: aiError, n: errSaid.n + 1, no: renderNo }; else errSaid.no = renderNo;
+  return `<div class="banner warn said" role="alert">${esc(aiError)}${errSaid.n > 1 ? ` (${errSaid.n} tries so far)` : ""}</div>`; };
 // Each day has a name: the traveler's own, or one suggested from the day's main sight ("Ancient Corinth day").
 // The day's main destination, plainly: the city or port the guide is for ("Rome", "Naples"), never side places
 // in brackets ("Naples (Capri, Sorrento)", "Rome (from Civitavecchia)"). A client who reads Capri in a title
@@ -6722,7 +6756,7 @@ function renderTrip(d) {
         ${needsLodging ? `<div class="field"><label for="f-lodging">Where you're staying in ${esc(d.destination || "this city")}</label>
           <select id="f-lodging">${opts(hotels, L.idx)}<option value="custom" ${L.idx === "custom" ? "selected" : ""}>My hotel or rental…</option></select>
           ${L.idx === "custom" ? `<div class="ask"><input type="text" id="f-lname" value="${esc(L.typed || L.name || "")}" placeholder="Hotel name or address"><button type="button" class="btn small" data-act="geo" ${aiReady() || freeAI ? "" : "disabled"}>Find it</button></div>
-          <span class="hint" role="status" data-stay="${L.ll ? L.how || "place" : "none"}">${L.ll ? stayFoundLine(L) : L.miss ? esc(L.miss) : aiReady() || freeAI ? "Type the name and tap Find it." : (typeof navigator !== "undefined" && navigator.onLine === false ? "Pick an area for now. Finding your exact hotel needs the internet." : "Pick an area for now. Finding your exact hotel isn't possible just now; try again in a few minutes.")}</span>` : `<span class="hint">Used for every day you're in ${esc(d.destination || "this city")}.</span>`}
+          <span class="hint said" role="status" data-stay="${L.ll ? L.how || "place" : "none"}">${busy && busy.stay === lk ? `<span class="spinner"></span> ${esc(busy.text)}` : L.ll ? stayFoundLine(L) : L.miss ? esc(L.miss) : aiReady() || freeAI ? "Type the name and tap Find it." : (typeof navigator !== "undefined" && navigator.onLine === false ? "Pick an area for now. Finding your exact hotel needs the internet." : "Pick an area for now. Finding your exact hotel isn't possible just now; try again in a few minutes.")}</span>` : `<span class="hint">Used for every day you're in ${esc(d.destination || "this city")}.</span>`}
         </div>` : ""}
         <details class="more dayopts" ${d.event ? "open" : ""}><summary>More options for this day</summary>
         ${t === "port" ? `<label class="check"><input type="checkbox" id="f-stayaboard" ${d.aboard ? "checked" : ""}><span>Staying on board this day (not going ashore)</span></label>` : ""}
@@ -8564,7 +8598,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (act === "genall") { readForm(); buildAllGuides(); return; }
-  if (act === "geo") { readForm(); geocodeLodging(day()); return; }
+  if (act === "geo") { readForm(); geocodeLodging(day(), true); return; }
   if (act === "parsetrip") { readForm(); buildTripFromText(tripText); return; }
   if (act === "toplan") { view = "plan"; save(); render(); toTop(); return; }
   if (act === "addday") {
