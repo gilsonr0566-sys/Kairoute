@@ -356,7 +356,7 @@ function tsPreview(legs) {
   if (tsCheck(legs)) return "";
   const { days } = tsDays(legs); if (!days.length) return "";
   const n = new Set(days.map(d => d.date)).size, ports = days.filter(d => d.type === "port").length, est = days.some(d => d.estimated && d.type !== "sea");
-  return `<details class="more tsprev"><summary>Your days: ${n} day${n === 1 ? "" : "s"}${ports ? ` · ${ports} port${ports === 1 ? "" : "s"}` : ""}</summary>
+  return `<details class="more tsprev fold-tsdays"><summary>Your days: ${n} day${n === 1 ? "" : "s"}${ports ? ` · ${ports} port${ports === 1 ? "" : "s"}` : ""}</summary>
     <ul class="tips">${days.map(d => { const g = d.estimated && d.type !== "sea", nt = " · time not given yet";
       return `<li><span><b>${esc(fmtDow(d.date))} ${esc(fmtDate(d.date))}</b> · ${esc(kindOf(d).short)}${d.type === "sea" ? "" : " · " + esc(d.destination)}${d.type === "port" ? (g ? " · times not given yet" : ` · ${esc(d.portArrive)}–${esc(d.allAboard)}`) : d.type === "embark" ? (g ? " · all aboard not given yet" : ` · all aboard ${esc(d.allAboard)}`) : d.type === "arrival" || d.type === "departure" ? ` · ${esc(MODES[d.mode].label.toLowerCase())}${g ? nt : " " + esc(d.time)}` : ""}</span></li>`; }).join("")}</ul>
     ${est ? `<p class="hint">A time not given yet is never shown as confirmed. Your Trip page lists it until you add it from your booking.</p>` : ""}</details>`;

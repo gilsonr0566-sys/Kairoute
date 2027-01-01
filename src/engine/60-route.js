@@ -61,9 +61,21 @@
   // absent in Node) count as neighbours up to E.TOGETHER_KM apart: the day's clock still decides (70-day.js arrangeBy).
   E.TOGETHER_KM = 2;
   const together = (a, b) => typeof E.judgedTogether === "function" && E.hav(a, b) <= E.TOGETHER_KM && !!E.judgedTogether(a, b);
-  const split = seq => { for (let i = 0; i < seq.length; i++) for (let j = i + 2; j < seq.length; j++) {
-    const a = seq[i], b = seq[j]; if (a.far || b.far || !E.fin(a.lat) || !E.fin(b.lat) || (E.hav(a, b) > E.NEIGHBOUR_KM && !together(a, b))) continue;
-    if (seq.slice(i + 1, j).some(x => E.fin(x.lat) && E.hav(x, a) > E.DETOUR_KM && E.hav(x, b) > E.DETOUR_KM)) return [i, j]; } return null; };
+  // Which places can be neighbours at all is read once for the order, not again for every pair (planning time, Jan 1
+  // 2027, E208: this check weighs every pair of each order tried). And two places farther apart north to south than
+  // neighbours can be are passed over without working out the distance between them: on the sphere E.hav measures, a
+  // straight line is never shorter than the north-south distance it crosses, 111.19 km a degree (counted here as 111,
+  // for the rounding of the sums), for two places that both have a real position (a latitude within 90 degrees and a
+  // longitude).
+  const split = seq => { const n = seq.length, lim = Math.max(E.NEIGHBOUR_KM, typeof E.judgedTogether === "function" ? E.TOGETHER_KM : 0) / 111;
+    const can = new Array(n), real = new Array(n);
+    for (let k = 0; k < n; k++) { const x = seq[k]; can[k] = !x.far && E.fin(x.lat); real[k] = can[k] && E.fin(x.lng) && Math.abs(x.lat) <= 90; }
+    for (let i = 0; i < n; i++) { if (!can[i]) continue; const a = seq[i];
+      for (let j = i + 2; j < n; j++) { if (!can[j]) continue; const b = seq[j];
+        if (real[i] && real[j] && Math.abs(a.lat - b.lat) > lim) continue;
+        if (E.hav(a, b) > E.NEIGHBOUR_KM && !together(a, b)) continue;
+        if (seq.slice(i + 1, j).some(x => E.fin(x.lat) && E.hav(x, a) > E.DETOUR_KM && E.hav(x, b) > E.DETOUR_KM)) return [i, j]; } }
+    return null; };
   // Every order that keeps the neighbours together, made from the cheapest one by moving one of a split pair next to the
   // other (both ways, a few times over), within a loose bound of the estimate: the day picks among them by its real rides
   // and clock (70-day.js arrangeBy), at most E.SIDE_ALLOW_MIN more riding.

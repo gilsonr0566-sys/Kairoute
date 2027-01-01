@@ -1206,10 +1206,10 @@ function settlePicks(d) {
     if (!out.length) break;
     const gone = new Set(out.map(x => x.id));
     // Each with the one reason the planner knows, never "closed, or ..." (Nov 22, Richard: "How is Sorrento closed").
-    const whyOf = x => shutOn(d, x) ? "is closed on " + fmtDow(d.date) + " " + fmtDate(d.date) : (p.dropWhy && p.dropWhy[x.id]) || "";
+    const whyOf = x => shutSay(d, x).say || (p.dropWhy && p.dropWhy[x.id]) || ""; // closed that date, or open only outside the day's time (E214)
     d.bumped = (d.bumped || []).filter(b => !gone.has(b.id)).concat(out.map(x => Object.assign({ id: x.id, name: x.name, w: win(p) }, whyOf(x) ? { why: whyOf(x) } : {})));
     laterAdd(d, out); // a booked city keeps them in "If you come back"
-    out.forEach(x => offNote(d, x, p.lockBroken ? `Your locked plan had to change: ${p.lockBroken}` : shutOn(d, x) ? "Closed that day" : whyOf(x) ? "It " + whyOf(x) : "No longer fits this day's time", shutOn(d, x) ? "closed" : "fit"));
+    out.forEach(x => { const sh = shutSay(d, x); offNote(d, x, p.lockBroken ? `Your locked plan had to change: ${p.lockBroken}` : sh.closed ? "Closed that day" : whyOf(x) ? "It " + whyOf(x) : "No longer fits this day's time", sh.say ? "closed" : "fit"); });
     d.selected = d.selected.filter(id => !gone.has(id));
     if (gone.has(d.anchor)) d.anchor = d.selected[d.selected.length - 1] || null;
     forget0(d); moved = true;
@@ -1256,7 +1256,7 @@ function cutNote(d) {
 function bumpWhy(d, b) {
   if (b && b.why) return b.why;
   try { const city = cityFor(d), s = city && allSites(city).find(x => x.id === b.id); if (!s) return "";
-    if (shutOn(d, s)) return "is closed on " + fmtDow(d.date) + " " + fmtDate(d.date);
+    const sh = shutSay(d, s).say; if (sh) return sh; // closed that date, or open only outside the day's time (E214)
     const plan = buildPlan(d), need = plan && !plan.error ? fitCostOf(plan, s) : null, t = plan && !plan.error ? timeLeft(plan, d) : null;
     // (the day's other stops named only on a day that has some, R-62)
     if (need && t && need.min > t.left) { const up = Math.ceil(need.min / 5) * 5, dn = Math.floor(t.left / 5) * 5, near = up - dn < 5, others = (plan.items || []).some(x => x.type === "stop" || x.type === "meal"); return "needs about " + dur(near ? need.min : up) + " (the visit and the rides to it and on), and " + ((near ? t.left : dn) > 0 ? (others ? "with today's other stops only " : "only ") + dur(near ? t.left : dn) + " is left" : others ? "today's other stops leave no time" : "no time is left") + " before " + fmt(plan.endBy); }
@@ -1273,8 +1273,8 @@ function lunchInLine(s) {
   return `<div class="sub lunchin">Lunch during this visit: bring your own, eat about ${fmt(L.at)} (${dur(L.min || 0)})${buy ? ". " + esc(buy) : ""}.</div>`;
 }
 function dropLine(d, plan, list, plain) {
-  const why = x => { let w = ""; try { w = shutOn(d, x) ? "closed on " + fmtDow(d.date) + " " + fmtDate(d.date) : (plan.dropWhy && plan.dropWhy[x.id]) || ""; } catch (e) { w = (plan.dropWhy && plan.dropWhy[x.id]) || ""; }
-    return /^is closed on /.test(w) ? w.slice(3) : w; };
+  const why = x => { let w = ""; try { w = shutSay(d, x).say || (plan.dropWhy && plan.dropWhy[x.id]) || ""; } catch (e) { w = (plan.dropWhy && plan.dropWhy[x.id]) || ""; }
+    return /^is (closed on|open only|seen in daylight) /.test(w) ? w.slice(3) : w; };
   const parts = list.map(x => { const w = why(x); return (plain ? esc(x.name) : `<b>${esc(x.name)}</b>`) + (w ? ": " + esc(w) : ""); });
   return `Didn't fit today: ${parts.join(". ")}.`;
 }
@@ -3486,11 +3486,12 @@ const srcUnreached = {}, srcMissing = {}, srcSlow = {};   // srcSlow: the helper
 const buildAgain = n => `Tap Build the guide${n === 1 ? "" : "s"} on the Trip page`;
 function notFoundMsg(labels, again) {
   const off = labels.filter(l => srcUnreached[keyOf(l)]), miss = labels.filter(l => !srcUnreached[keyOf(l)]), out = [];
+  const act = String(again).replace(/\s+again$/i, ""); // "Try again" and "Tap Build the guide" alike take " again in a few minutes" once (E221: "Try again again")
   miss.forEach(l => { srcMissing[keyOf(l)] = true; });
   const offline = typeof navigator !== "undefined" && navigator.onLine === false, slow = off.filter(l => !offline && srcSlow[keyOf(l)]), down = off.filter(l => !slow.includes(l));
   // What is true is said (R-18, outside test round 8a): online, with the helper only slow, the words never blame the connection.
-  if (slow.length) out.push(`The travel guides and maps for ${slow.join(" and ")} are taking longer than usual to gather. Your trip is saved. ${again} again in a minute or two.`);
-  if (down.length) out.push(`I couldn't reach the travel guides and maps for ${down.join(" and ")}${offline ? " because there's no internet right now" : ""}. Your trip is saved. ${again}${offline ? " when you're online" : " again in a few minutes"}.`);
+  if (slow.length) out.push(`The travel guides and maps for ${slow.join(" and ")} are taking longer than usual to gather. Your trip is saved. ${act} again in a minute or two.`);
+  if (down.length) out.push(`I couldn't reach the travel guides and maps for ${down.join(" and ")}${offline ? " because there's no internet right now" : ""}. Your trip is saved. ${offline ? again + " when you're online" : act + " again in a few minutes"}.`);
   if (miss.length) out.push(`I couldn't find ${miss.join(" and ")} in the travel guides and maps. Check the spelling (for example "Kotor, Montenegro"), then ${again.replace(/^./, c => c.toLowerCase())}.`);
   return out.join(" ");
 }
@@ -4359,14 +4360,14 @@ function stayFoundLine(L) {
   if (L.how === "door") return "Found on the map: " + esc(L.name) + ".";
   return "Found on the map: " + esc(L.name) + ".";
 }
-async function geocodeLodging(d) {
+async function geocodeLodging(d, byField) { // byField: Find it pressed by the hotel field on the Trip page, which then says the progress
   const k = cityKeyFor(d) || keyOf(d.destination);
   const L = trip.lodging[k];
   if (!L) return;
   // R-38: an empty box says what to type; a search that can't be reached says so (never "couldn't find").
   if (!String(L.name || "").trim()) { if (window.__kairoutePlant === "stay-empty-silent") return; L.miss = "Type your hotel's name, or its street and house number, then tap Find it."; L.failed = false; render(); if (window.__kairoutePlant !== "stay-empty-nofocus") { const f = document.getElementById("f-lname"); if (f) f.focus(); } return; }
   if (!aiReady()) { // no AI: the map's own search finds the hotel by name
-    busy = { text: "Finding " + L.name + "…" }; render();
+    busy = { text: "Finding " + L.name + "…", stay: byField ? k : "" }; render();
     const typed = L.name, h = await findHotelNoAI(typed, d); busy = null;
     // R-38: found by name, at its door, or (a short street only) on its street, and the screen says which; else said plainly.
     L.failed = !!(!h || h.failed) && window.__kairoutePlant !== "stay-down-as-none";
@@ -4374,14 +4375,14 @@ async function geocodeLodging(d) {
     else { L.ll = null; L.how = ""; L.typed = typed; aiError = ""; L.miss = L.failed ? "The map search didn't answer" + (navigator.onLine === false ? " (no internet connection)" : " just now") + ", so " + (nonLatin(typed) ? "that address" : "\u201c" + typed + "\u201d") + " isn't placed on the map yet. Tap Find it again in a minute." : "I couldn't find " + (nonLatin(typed) && window.__kairoutePlant !== "stay-script-garble" ? "that address" : "\u201c" + typed + "\u201d") + " in " + bareName(d.destination) + " on the map. Try the name on your booking, or the street and house number. " + (() => { const f = lodgingFor(d, cityFor(d)); return f && f.name ? "Until then your days start from " + f.name + "." : ""; })(); }
     render(); return;
   }
-  busy = { text: "Finding " + L.name + "…" }; render();
+  busy = { text: "Finding " + L.name + "…", stay: byField ? k : "" }; render();
   try {
     const { text } = await sample(`Give the coordinates of "${L.name}" in or near ${d.destination}. Reply ONLY with JSON {"name": string, "lat": number, "lng": number}.`, { modelTier: "quick" });
     const j = parseJSON(text);
     if (!KEngine.fin(j.lat) || !KEngine.fin(j.lng)) throw 0;
     L.ll = { lat: +j.lat, lng: +j.lng }; L.name = j.name || L.name;
     busy = null; save(); render();
-  } catch (e) { busy = null; aiError = "Couldn't find that place. Try adding the street or neighborhood."; render(); }
+  } catch (e) { busy = null; if (byField) { L.ll = null; L.how = ""; L.typed = L.name; L.failed = false; L.miss = "Couldn't find that place. Try adding the street or neighborhood."; } else aiError = "Couldn't find that place. Try adding the street or neighborhood."; render(); } // by the field, said by the field (E221), as the map search's answer is
 }
 async function buildTripFromText(text, opt) {
   if (!aiReady() || !text.trim()) return;
@@ -5312,14 +5313,105 @@ function ensureBuiltins() {
 // to other days (UI check, Nov 20: Mykonos' open notes stayed open on every later day).
 const openFolds = new Set(); let foldTap = null;
 document.addEventListener("click", e => { const sm = e.target.closest && e.target.closest("summary"); if (sm) foldTap = { sm, t: Date.now() }; }, true);
+// The traveler's tap on a fold's title is kept as the tap ends, open or shut as the tap leaves it (the browser opens or
+// shuts it right after every handler of the tap has run), however busy the page is before the browser says it toggled;
+// a redraw made during the tap draws the fold as the tap leaves it. (Dec 31, E215, the release check's every button
+// pressed: on a slow test machine the trip cost's fold, tapped open on the Journal, was shut again by the next redraw:
+// kept only when the browser's word that it toggled came within 1.5 s of the tap, which a busy page delays.)
+document.addEventListener("click", e => {
+  const sm = e.target.closest && e.target.closest("summary"), el = sm && sm.parentElement;
+  if (!el || el.tagName !== "DETAILS" || el.classList.contains("moremenu") || e.defaultPrevented) return;
+  const k = foldKey(sm), open = !el.open; if (open) openFolds.add(k); else openFolds.delete(k);
+  if (!el.isConnected) document.querySelectorAll("#view details").forEach(x => { const s2 = x.querySelector("summary"); if (s2 && foldKey(s2) === k) x.open = open; });
+  else if (!open) foldShutStill(sm, el);
+});
+// A fold shut by a tap keeps its title where it was on the screen (R-28). Shutting it can leave the page shorter than
+// where it is scrolled to, and the browser then pulls the whole page back, the title with it (Jan 1 2027, E223: on the
+// Guide, "Local words · Italian" shut from near the top of a phone screen moved 599 px down under the finger; on the
+// live app too). Room as tall as what the fold shuts away goes at the end of the screen with the tap, before the fold
+// shuts (the room the hold keeps there), so the page never gets shorter than where it is. It must be there before: right
+// after a tap, before any watcher of the page has its turn, the browser lays the page out, and a page shorter than
+// where it is scrolled to is pulled back then. Once the fold has shut, the room the page can do without is taken back
+// (endStill, below). Nothing is scrolled. Not on Choose sights (it keeps its own place).
+function foldShutStill(sm, el) {
+  if (view === "sites" || !el.closest("#view")) return; // (a fold in a box over the screen leaves the page as it is)
+  const here = () => view === "trip" ? "trip" : view + "|" + trip.active, key = here(), p = holdScroller(sm);
+  const h = Math.ceil(el.getBoundingClientRect().height - sm.getBoundingClientRect().height); if (!(h >= 1)) return;
+  if (holdRoom.key !== key) holdRoom = { key, pane: "", top: 0, end: 0 };
+  holdRoom.pane = p ? p.dataset.pane || "view" : ""; holdRoom.end += h; placeHoldRoom();
+}
 document.addEventListener("toggle", e => {
   const el = e.target; if (!el.matches || !el.matches("details") || el.classList.contains("moremenu")) return;
   const sm = el.querySelector("summary"); if (!sm || !foldTap || foldTap.sm !== sm || Date.now() - foldTap.t > 1500) return;
   const k = foldKey(sm); if (el.open) openFolds.add(k); else openFolds.delete(k);
 }, true);
 // A fold is known by its title without its count ("More nearby (12)" is still "More nearby" after a tick makes it 11),
-// so ticking a sight inside one never closes it (Nov 18 phone test: the fold shut and the next tap missed).
-const foldKey = sm => view + "|" + sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim();
+// so ticking a sight inside one never closes it (Nov 18 phone test: the fold shut and the next tap missed); a fold
+// whose title says something that changes as it is worked out ("Estimated cost: adding up your days…", then the sum)
+// is known by its name, a class "fold-<name>", so it stays open as its title fills in (E215). (A class, not a data-
+// name: the screen keeps the thing tapped in place by what tells it apart, its data- names among them, and with one the
+// fold became a piece to keep in place: tapping "Make my storybook" above it scrolled the page 136 px by itself.)
+// A fold inside one thing on the screen (a stop of the day, a sight's card, a sight's entrance fee row) is known by that
+// thing too: folds that share a title are kept apart, so opening one sight's "Entrance fee not included · more" never
+// opens every other such fold on the day at the next redraw (Dec 31, E217: three on one day, all three opened).
+const foldOwn = el => { const o = el && el.closest && el.closest("[data-stop],[data-card],[data-tix]"); return o ? "|" + (o.dataset.stop || o.dataset.card || o.dataset.tix) : ""; };
+const foldKey = sm => { const el = sm.parentElement, f = el && el.classList ? [...el.classList].find(c => c.startsWith("fold-")) : null; return view + "|" + (f ? "fold:" + f.slice(5) : sm.textContent.replace(/\(\d+\)|\d+/g, "").replace(/\s+/g, " ").trim() + foldOwn(el)); };
+// A piece of a screen drawn again on its own, outside a redraw of the whole screen (the trip steps' "Your days" when a
+// date is changed, the offline card as it saves, a sight's entrance fee row, the won't-fit box as a sight in its list is
+// ticked back), keeps each fold the traveler tapped open, as a redraw of the screen does: drawn from its template, such
+// a fold came back shut, under the traveler's finger (Dec 31, E216). The box sits over the screen, so the whole page is watched.
+const foldsBack = recs => { if (!openFolds.size) return;
+  for (const r of recs) for (const n of r.addedNodes) { if (n.nodeType !== 1) continue;
+    for (const el of [...(n.matches("details") ? [n] : []), ...n.querySelectorAll("details")]) { const sm = el.querySelector("summary"); if (!el.open && sm && openFolds.has(foldKey(sm))) el.open = true; } } };
+const foldObs = typeof MutationObserver === "function" && document.body ? new MutationObserver(foldsBack) : null;
+if (foldObs) foldObs.observe(document.body, { childList: true, subtree: true });
+// The page never gets shorter than where it is scrolled to by a change of its own (R-28). A piece of the screen drawn
+// again on its own can leave the page shorter than where the traveler has it, and the browser then pulls the whole page
+// back, under the finger (Jan 1 2027, E223: the Journal's trip cost, tapped shut while it was still adding up, came down
+// 24 px a second later as its title lost a line, with the page at its end). So, after such a change and before the page
+// is laid out again, room taller than any page goes at the end of the part of the screen that scrolls (the room the
+// hold keeps there): the browser never has a page shorter than where it is scrolled to. Then the room the page can do
+// without is taken back, as much as leaves it no shorter than where it is scrolled to: only room below the screen goes,
+// nothing is scrolled and nothing on the screen moves. Until then nothing may ask where things are or how they look
+// (that lays the page out, shorter, and it is pulled back at once), so the part that scrolls is the one the browser
+// said has scrolled; if the room turns out not to be in what scrolls, it is taken away again and all is as it was. The
+// same takes back the room a fold shut by a tap needed (foldShutStill, above). A redraw of the whole screen keeps its
+// own place (the hold, R-28); not on Choose sights, which keeps its own place.
+const END_ROOM = 100000; // px, taller than any page: there only until the page is measured, before the screen is drawn
+// What has scrolled on this screen, as the browser says it did: asking the page's look instead (which part scrolls)
+// lays the page out on a screen whose look depends on its size (the Day plan's top), and it is pulled back then (Jan 1,
+// E223). Only since the screen was opened: where the screen before it was scrolled to means nothing on this one, and a
+// screen shorter than that is drawn from where it ends (with room kept there, the wide tablet's Trip page opened 664 px
+// down, its panels squeezed).
+let winMoved = false, scrolledEls = new WeakSet(), endOn = "";
+document.addEventListener("scroll", e => { const t = e.target; if (t === document) { if (window.scrollY > 0) winMoved = true; } else if (t && t.nodeType === 1 && t.scrollTop > 0) scrolledEls.add(t); }, { capture: true, passive: true });
+const endStill = recs => {
+  const vw = document.getElementById("view"); if (view === "sites" || !vw) return;
+  const room = x => x.nodeType === 1 && x.classList.contains("holdroom"); // (the room itself, put or taken away)
+  let t = null; for (const r of recs) { const n = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+    if (r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every(room)) continue;
+    if (n && vw.contains(n) && !n.closest(".holdroom, .maplibregl-map")) { t = n; break; } }
+  if (!t) return;
+  // The part of the screen that scrolls, around the change: a panel of the screen, the screen, or the page
+  let pn = null; for (let a = t; a && a !== vw; a = a.parentElement) if (scrolledEls.has(a)) { if (!a.matches(".pane[data-pane]")) return; pn = a; break; } // (a box that scrolls on its own keeps its own place)
+  const host = pn ? pn.dataset.pane : scrolledEls.has(vw) ? "view" : winMoved ? "" : null; if (host === null) return; // (nothing scrolled: nothing to pull back)
+  const key = view === "trip" ? "trip" : view + "|" + trip.active;
+  if (holdRoom.key !== key) holdRoom = { key, pane: host, top: 0, end: 0 };
+  else if (holdRoom.pane !== host && (holdRoom.end || holdRoom.top)) return; // (room kept in another part of the screen stays there)
+  const had = holdRoom.end; holdRoom.pane = host; holdRoom.end += END_ROOM; placeHoldRoom();
+  const sc = pn || (host === "view" ? vw : null), sp = (pn || vw).querySelector(':scope > .holdroom[data-at="end"]');
+  const tall = sc ? sc.scrollHeight : document.documentElement.scrollHeight;
+  // Not the part that scrolls after all (it grew with the room, or the room is not in what scrolls): as it was
+  if (!sp || tall < END_ROOM || (sc && sc.clientHeight >= END_ROOM)) { holdRoom.end = had; placeHoldRoom(); if (endObs) endObs.takeRecords(); return; }
+  const at = sc ? sc.scrollTop : window.scrollY, spare = Math.floor(sc ? tall - at - sc.clientHeight : tall - at - innerHeight);
+  // Taking back all of it takes away the gap before it too: only when there is room to spare for that as well (or the
+  // part is at its top, where a shorter page is never pulled back).
+  const prev = sp.previousElementSibling, gap = prev ? Math.max(0, sp.getBoundingClientRect().top - prev.getBoundingClientRect().bottom) : 0;
+  holdRoom.end -= at < 1 || spare >= holdRoom.end + gap ? holdRoom.end : Math.max(0, Math.min(spare, holdRoom.end - 1)); placeHoldRoom();
+  if (endObs) endObs.takeRecords(); // (its own room put and taken back)
+};
+const endObs = typeof MutationObserver === "function" && document.body ? new MutationObserver(endStill) : null;
+if (endObs) endObs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["open"] });
 // The Day plan's More menu closes on any tap outside it, and after picking one of its items.
 document.addEventListener("click", e => {
   document.querySelectorAll("details.planmore[open]").forEach(m => { if (!m.contains(e.target) || e.target.closest(".menuitem:not(.toggle)")) m.open = false; });
@@ -5444,7 +5536,22 @@ function coachDone() { coachStep = -1; try { localStorage.setItem("kairoute.intr
 // Re-renders of the same screen keep each panel where it was; toTop() sends them all back to the top.
 let paneMemo = { key: "", pos: {} };
 function panes() { return [document.getElementById("view"), ...document.querySelectorAll("#view .pane[data-pane]")].filter(Boolean); }
-function toTop() { holdOff = renderNo; window.scrollTo(0, 0); panes().forEach(el => { el.scrollTop = 0; }); }
+// What the app says back to the traveler's own press, its progress or why it couldn't (the lines with class "said"), is
+// where the traveler can see it (Jan 1, E221: on a phone the Trip page draws those lines above the day form, below the
+// whole trip list, so Build the guide ran the page to its top and the traveler saw nothing of the build, or of why it
+// failed). A line already on the screen before the redraw is left where it is; a new one out of sight is brought to the
+// middle of the screen, and the hold on what was under the finger (R-28) gives way to it, also when the hold's own second
+// look, a moment later, would move it out of sight (an upright tablet: the form's panel held on the button pressed put
+// "Type a city first." above the panel's top). Going to the top of a screen right after such a redraw (toTop, in the
+// same step) ends on the line too.
+let saidKeep = null, saidTask = null;
+const saidSeen = el => { const r = el.getBoundingClientRect(); if (!r.height || r.bottom <= 0 || r.top >= innerHeight) return false;
+  const at = document.elementFromPoint(Math.min(Math.max(r.left + Math.min(r.width / 2, 40), 1), innerWidth - 2), Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 1), innerHeight - 2));
+  return !!at && (at === el || el.contains(at)); };
+function keepSaid() { const el = saidKeep, no = renderNo; if (!el || !el.isConnected) return;
+  const keepSaidNow = () => { if (renderNo !== no || !el.isConnected || saidSeen(el)) return; holdOff = no; try { el.scrollIntoView({ block: "center" }); } catch (e) {} };
+  keepSaidNow(); requestAnimationFrame(keepSaidNow); } // (after the hold's own look of the next frame, asked for first)
+function toTop() { holdOff = renderNo; window.scrollTo(0, 0); panes().forEach(el => { el.scrollTop = 0; }); keepSaid(); }
 // A redraw that only moves to another day or screen (or brings news that can't change a plan) keeps the plans
 // already made; any other redraw follows a change, so plans are made fresh (see planStore).
 // Speed: answers from the internet (rides, ratings, restaurants, weather, events, the guide's walk-throughs) often
@@ -5495,7 +5602,7 @@ let renderSpotted = false;
 // closes it or leaves the screen (tripNote): it never goes away as a side effect of a tap elsewhere.
 let touchEl = null, touchRef = null, touchWas = null, touchText = "", touchListy = false, touchNear = [], touchNearUp = 0, holdOn = "", tripNote = false, holdRoom = { key: "", pane: "", top: 0, end: 0 }, holdOff = -1;
 const holdKeyOf = el => { const ds = Object.keys(el.dataset).filter(k => !/^press/.test(k)).sort().map(k => k + "=" + el.dataset[k]).join(","); return el.tagName + "|" + (el.id || "") + "|" + ds + "|" + (el.getAttribute("name") || "") + (el.id || ds ? "" : "|" + (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)); };
-const holdAll = key => [...document.querySelectorAll("#view " + key.split("|")[0])].filter(o => holdKeyOf(o) === key);
+const holdAll = key => key[0] === "@" ? [...document.querySelectorAll("#view " + key.slice(1))] : [...document.querySelectorAll("#view " + key.split("|")[0])].filter(o => holdKeyOf(o) === key); // "@": a box known by its look (E220)
 const holdScroller = nx => { let p = nx.parentElement; while (p && p !== document.body && !(p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement; return p && p !== document.body && p !== document.documentElement ? p : null; };
 const holdAt = p => (p ? p.scrollTop : window.scrollY);
 function touchMark(t, press) {
@@ -5507,7 +5614,17 @@ function touchMark(t, press) {
   // Where it was under the finger, for a press that changes the page before the redraw (text size, a setting).
   try { touchWas = { top: el.getBoundingClientRect().top, at: holdAt(holdScroller(el)), t: performance.now() }; } catch (e) { touchWas = null; }
   touchEl = el; touchRef = null; touchText = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
-  try { const chain = []; for (let a = el; a && a.id !== "view" && chain.length < 5; a = a.parentElement) if (a === el || a.id || Object.keys(a.dataset).some(k => !/^press/.test(k))) { const key = holdKeyOf(a); chain.push([key, holdAll(key).indexOf(a)]); } touchRef = chain; } catch (e) {}
+  try { const chain = []; for (let a = el; a && a.id !== "view" && chain.length < 5; a = a.parentElement) if (a === el || a.id || Object.keys(a.dataset).some(k => !/^press/.test(k))) { const key = holdKeyOf(a); chain.push([key, holdAll(key).indexOf(a)]); }
+    // The box the finger is in, when it has no name of its own but is the only one of its look on the page (a page's
+    // head), comes before the things next to the finger: when the thing pressed goes away, the box stays where it was,
+    // not the page held on something that moved for a reason of its own (Jan 1, E220: with the storybook's Try again on
+    // the Journal, the head's Make my storybook was one of two alike, so Memory video held still a card below the
+    // finger, and its own card, opening above that card, ran the page 142 px up under the finger; on a tablet, with
+    // nothing above the finger on the screen, the page was held the same way on a thing below it: 73 px).
+    const v = document.getElementById("view"); let b = el; while (v && b.parentElement && b.parentElement !== v && !b.parentElement.matches(".pane") && v.contains(b.parentElement)) b = b.parentElement;
+    if (v && b !== el && b.parentElement && b.classList.length && !b.id && !Object.keys(b.dataset).some(k => !/^press/.test(k))) { const key = "@" + b.tagName.toLowerCase() + [...b.classList].map(c => "." + CSS.escape(c)).join(""), r = b.getBoundingClientRect(); let pin = false; for (let a = b; a && a !== v; a = a.parentElement) if (/sticky|fixed/.test(getComputedStyle(a).position)) pin = true;
+      if (!pin && r.height && r.height <= innerHeight * 0.4 && holdAll(key).length === 1) chain.push([key, 0]); }
+    touchRef = chain; } catch (e) {}
 }
 // When the thing touched is gone after the redraw (a menu that closes, a choice that is taken, a card that shuts),
 // what was on the screen next to the finger stays where it was instead: the named things in sight, nearest first,
@@ -5581,9 +5698,17 @@ function touchSpot(pkey) {
       if (Math.abs(left) >= 1) {
         if (holdRoom.key !== pkey) holdRoom = { key: pkey, pane: "", top: 0, end: 0 };
         holdRoom.pane = p ? p.dataset.pane || "view" : "";
-        if (left < 0) holdRoom.top += Math.ceil(-left); else holdRoom.end += Math.ceil(left);
-        placeHoldRoom(); if (left > 0) { if (p) p.scrollTop += left; else window.scrollBy(0, left); }
-        left = nx.getBoundingClientRect().top - top;
+        // Room put at the top to hold a thing down is taken back first when it must go up again (a head that shrank as
+        // its button went away, and grew back as it came back): a page shorter than the screen cannot be scrolled, and
+        // the room would have kept the thing where it put it (Jan 1, E220: on an upright tablet, the storybook's Try
+        // again came back 28 px lower after a tap).
+        const back = left > 0 ? Math.min(holdRoom.top, Math.round(left)) : 0;
+        if (back) { holdRoom.top -= back; placeHoldRoom(); left = nx.getBoundingClientRect().top - top; }
+        if (Math.abs(left) >= 1) {
+          if (left < 0) holdRoom.top += Math.ceil(-left); else holdRoom.end += Math.ceil(left);
+          placeHoldRoom(); if (left > 0) { if (p) p.scrollTop += left; else window.scrollBy(0, left); }
+          left = nx.getBoundingClientRect().top - top;
+        }
       }
       after = at(p); return left;
     }
@@ -5647,6 +5772,9 @@ function renderNow() {
   const own = typeof window !== "undefined" && window.event && window.event.isTrusted && /^(click|submit|change|keydown|pointerup|touchend)$/.test(window.event.type);
   const typed = own ? [] : [...document.querySelectorAll("#view input[id], #view textarea[id]")].filter(e => !/^(checkbox|radio|file|hidden|button|submit|reset|range|color|image)$/.test(e.type) && (e.value !== e.defaultValue || e === document.activeElement))
     .map(e => { let sel = null; if (e === document.activeElement) try { sel = [e.selectionStart, e.selectionEnd]; } catch (x) { sel = [null, null]; } return { id: e.id, v: e.value, sel }; });
+  // What the app said back before this redraw, and whether the redraw is the traveler's own: their tap or entry, or the
+  // first redraw in the 10 s after it, for a press whose work starts after a lookup (see keepSaid, E221).
+  const saidText = e => e.textContent.replace(/\s+/g, " ").trim(), saidWas = new Set([...document.querySelectorAll("#view .said")].map(saidText)), saidOwn = own || !!(touchWas && performance.now() - touchWas.t < 10000);
   // Choose sights redrawn on the same visit by anything (a plan or fit answer arriving, the clock): the card last
   // ticked, else the first card in view, stays where it was on screen (R-28; Nov 24 gate, Vienna: a badge above grew
   // to two lines 1-2 s after a tick and pushed the ticked card down 12 px).
@@ -5657,6 +5785,7 @@ function renderNow() {
   const hkey = view === "trip" ? "trip" : pkey, hold = view !== "sites" && holdOn === hkey ? touchSpot(hkey) : null; if (hold) hold.before(); holdOn = hkey;
   touchWas = null; // the place at the touch counts for the first redraw after it only
   if (holdRoom.key !== hkey) holdRoom = { key: "", pane: "", top: 0, end: 0 };
+  if (endOn !== hkey) { endOn = hkey; winMoved = false; scrolledEls = new WeakSet(); } // (what was scrolled belongs to the screen before)
   // A note about one day's picks belongs to that day's screen: it is gone on any other.
   if (movedNote && movedAt && movedAt !== pkey) movedNote = ""; movedAt = movedNote ? pkey : "";
   if (view !== "trip") tripNote = false;
@@ -5686,6 +5815,7 @@ function renderNow() {
   if (typed.length && paneMemo.same) typed.forEach(t => { const e = document.getElementById(t.id); if (!e || e.value !== e.defaultValue) return; if (e.value !== t.v) e.value = t.v;
     if (t.sel && document.activeElement !== e) try { e.focus({ preventScroll: true }); if (t.sel[0] != null) e.setSelectionRange(t.sel[0], t.sel[1]); } catch (x) {} }); // typed and not yet sent: kept (E213)
   if (openFolds.size) document.querySelectorAll("#view details").forEach(el => { const sm = el.querySelector("summary"); if (sm && openFolds.has(foldKey(sm))) el.open = true; });
+  if (foldObs) foldObs.takeRecords(); // (the screen's own folds are put back just above, before its places are put back: not again a moment later)
   // A re-render of the same screen (live updates, sync, data arriving) never moves what you're looking at:
   // put every panel, and the page itself, back exactly where it was, after folds have reopened.
   if (paneMemo.same) { panes().forEach(el => { const y = pos[el.dataset.pane || "view"]; if (y) el.scrollTop = y; }); if (winY && Math.abs(window.scrollY - winY) > 1) window.scrollTo(0, winY); }
@@ -5695,7 +5825,15 @@ function renderNow() {
   renderSpotted = !!spot || !!hold;
   if (spot) { spot(); requestAnimationFrame(spot); }
   if (hold) { hold.run(); requestAnimationFrame(() => hold.run(true)); }
+  // The redraw the traveler's press caused, and the one that ends the work it started (busy until then), when the
+  // traveler has not touched the screen since: on a tablet the answer replacing the progress line is taller than it, and
+  // the hold on the form below it put its first line above the top of the panel (E221, 22 px).
+  saidKeep = null;
+  { const s = [...document.querySelectorAll("#view .said")].find(e => !saidWas.has(saidText(e))), mine = saidOwn || !!(saidTask && lastTouch <= saidTask.t);
+    if (s && mine) { saidKeep = s; keepSaid(); Promise.resolve().then(() => { if (saidKeep === s) saidKeep = null; }); }
+    saidTask = busy && saidOwn ? { t: Date.now() } : busy ? saidTask : null; }
   seedSoon();
+  if (endObs) endObs.takeRecords(); // (a redraw of the whole screen keeps its own place: the hold above)
 }
 // Speed: a new trip's days get their starting picks in the background, one day at a time while the app is idle,
 // instead of all at once on the tap that first opens a day (that tap used to take a second or more). The picks
@@ -5774,9 +5912,17 @@ function renderView() {
   startCountdown();
 }
 function updateBusy() { const el = document.getElementById("busyText"); if (el && busy) el.textContent = busy.text; }
-const busyBlock = () => busy ? `<div class="banner" role="status"><span class="spinner"></span><span id="busyText">${esc(busy.text)}</span></div>` : "";
+// The line that says what the app is doing and the one that says why it couldn't are what the app says back to a press
+// (class "said": brought into view when new and out of sight, see keepSaid). A hotel's Find it on the Trip page says its
+// progress by its field instead, where its answer comes (E221).
+let busyDrawn = -1, errSaid = { text: "", n: 0, no: -1 };
+const busyBlock = () => { if (!busy || (busy.stay && view === "trip")) return ""; busyDrawn = renderNo; return `<div class="banner said" role="status"><span class="spinner"></span><span id="busyText">${esc(busy.text)}</span></div>`; };
 // On a day with no guide, a message about that place alone is said by the day's own card (say it once).
-const errBlock = d => aiError && !(d && d.destination && aiError.startsWith(`I couldn't find ${d.destination} in`)) ? `<div class="banner warn" role="alert">${esc(aiError)}</div>` : "";
+// A try that fails the same way as the one before says how many tries it has been (Jan 1, E221: a second Build the guide
+// that failed as the first did put back the very same words, and nothing told the traveler it had tried again).
+const errBlock = d => { if (!aiError || (d && d.destination && aiError.startsWith(`I couldn't find ${d.destination} in`))) return "";
+  if (aiError !== errSaid.text) errSaid = { text: aiError, n: 1, no: renderNo }; else if (!busy && busyDrawn > errSaid.no) errSaid = { text: aiError, n: errSaid.n + 1, no: renderNo }; else errSaid.no = renderNo;
+  return `<div class="banner warn said" role="alert">${esc(aiError)}${errSaid.n > 1 ? ` (${errSaid.n} tries so far)` : ""}</div>`; };
 // Each day has a name: the traveler's own, or one suggested from the day's main sight ("Ancient Corinth day").
 // The day's main destination, plainly: the city or port the guide is for ("Rome", "Naples"), never side places
 // in brackets ("Naples (Capri, Sorrento)", "Rome (from Civitavecchia)"). A client who reads Capri in a title
@@ -6675,7 +6821,7 @@ function renderTrip(d) {
         ${needsLodging ? `<div class="field"><label for="f-lodging">Where you're staying in ${esc(d.destination || "this city")}</label>
           <select id="f-lodging">${opts(hotels, L.idx)}<option value="custom" ${L.idx === "custom" ? "selected" : ""}>My hotel or rental…</option></select>
           ${L.idx === "custom" ? `<div class="ask"><input type="text" id="f-lname" value="${esc(L.typed || L.name || "")}" placeholder="Hotel name or address"><button type="button" class="btn small" data-act="geo" ${aiReady() || freeAI ? "" : "disabled"}>Find it</button></div>
-          <span class="hint" role="status" data-stay="${L.ll ? L.how || "place" : "none"}">${L.ll ? stayFoundLine(L) : L.miss ? esc(L.miss) : aiReady() || freeAI ? "Type the name and tap Find it." : (typeof navigator !== "undefined" && navigator.onLine === false ? "Pick an area for now. Finding your exact hotel needs the internet." : "Pick an area for now. Finding your exact hotel isn't possible just now; try again in a few minutes.")}</span>` : `<span class="hint">Used for every day you're in ${esc(d.destination || "this city")}.</span>`}
+          <span class="hint said" role="status" data-stay="${L.ll ? L.how || "place" : "none"}">${busy && busy.stay === lk ? `<span class="spinner"></span> ${esc(busy.text)}` : L.ll ? stayFoundLine(L) : L.miss ? esc(L.miss) : aiReady() || freeAI ? "Type the name and tap Find it." : (typeof navigator !== "undefined" && navigator.onLine === false ? "Pick an area for now. Finding your exact hotel needs the internet." : "Pick an area for now. Finding your exact hotel isn't possible just now; try again in a few minutes.")}</span>` : `<span class="hint">Used for every day you're in ${esc(d.destination || "this city")}.</span>`}
         </div>` : ""}
         <details class="more dayopts" ${d.event ? "open" : ""}><summary>More options for this day</summary>
         ${t === "port" ? `<label class="check"><input type="checkbox" id="f-stayaboard" ${d.aboard ? "checked" : ""}><span>Staying on board this day (not going ashore)</span></label>` : ""}
@@ -6846,8 +6992,8 @@ function siteCard(s, d, plan, nr) {
       : notToday && notToday.inside ? `<button type="button" class="tag seen fitbadge keptbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">${other === notToday.day ? "Stays on" : "Goes on"} ${esc(fmtDow(notToday.day.date))}</button>`
       // Can't be visited today (closed, or open only outside the day's time), by the page's hours or the planner's own
       // verdict: the card says so, as its box does (Dec 14, the sample trip: 8 cards read "Needs 55 min" and their boxes
-      // "is closed on Sun").
-      : notToday ? `<button type="button" class="tag nofit fitbadge shutbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">Closed ${esc(fmtDow(d.date))}</button>`
+      // "is closed on Sun"), in its one true word: "Closed Sun" only of a sight closed that whole date (E214).
+      : notToday ? `<button type="button" class="tag nofit fitbadge shutbadge" data-act="fitask" data-id="${esc(s.id)}" title="Why it isn't planned today">${esc(shutWord(d, s, notToday))}</button>`
       : fs === false ? `<button type="button" class="tag nofit fitbadge" data-act="fitask" data-id="${esc(s.id)}" title="Ways to fit it in">Needs ${dur(c.min)}</button>`
       // A fit that waits for the sight's door says so beside its time (R-52: "+4 h 10 min" alone, for a half-hour museum
       // that opens at 4:00 pm, is no reason).
@@ -8517,7 +8663,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (act === "genall") { readForm(); buildAllGuides(); return; }
-  if (act === "geo") { readForm(); geocodeLodging(day()); return; }
+  if (act === "geo") { readForm(); geocodeLodging(day(), true); return; }
   if (act === "parsetrip") { readForm(); buildTripFromText(tripText); return; }
   if (act === "toplan") { view = "plan"; save(); render(); toTop(); return; }
   if (act === "addday") {

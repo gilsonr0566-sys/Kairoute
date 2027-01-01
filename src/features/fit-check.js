@@ -116,6 +116,33 @@ function fitsWith(d, ids, base) { const r = fitTrial(d, [...new Set([...(d.selec
 // own facts, where the plans shown have them): what the planner will not visit that day is never offered as a pick.
 const plannerShut = (d, x, w) => { try { const f = typeof window !== "undefined" && window.__kairouteSiteDay ? window.__kairouteSiteDay(d, x.id) : null; return !!(f && typeof KEngine !== "undefined" && KEngine.closedForDay && KEngine.closedForDay(f, w && !w.error ? w : null, x.minutes)); } catch (e) { return false; } };
 const shutOn = (d, x) => { const c = cityFor(d); let w = null; try { w = c ? dayWindow(d, c) : null; } catch (e) {} return closedForDay(x, d, w) || plannerShut(d, x, w); };
+// The one true reason a sight can't be visited on a day, in the planner's own words (95-plan.js offWhy, R-18): "is closed
+// on Thu Jul 15" only when it is closed that whole date; open that date, but not long enough inside the day's time here,
+// it says its hours that day; a place out in nature seen only in daylight is never called closed (R-58). (Dec 31, E214:
+// a Barcelona arrival day ashore from 6:40 am to about 10 am said the cathedral, open 9:30 am to 6:30 pm that Thursday,
+// was "closed on Thu Jul 15".) The facts are the ones that said it can't be visited: the planner's, else the page's hours. (The day's
+// time is not quoted: it is measured here as the page measures it, which can end a few minutes before the planner's.)
+// Returns { say, closed } ("" and false when it can be visited that day).
+function shutSay(d, x) {
+  const no = { say: "", closed: false }, c = d && x ? cityFor(d) : null; if (!c || !d.date) return no;
+  let w = null; try { w = dayWindow(d, c); } catch (e) {} if (w && w.error) w = null;
+  const byPlan = plannerShut(d, x, w), byPage = !byPlan && closedForDay(x, d, w); if (!byPlan && !byPage) return no; // shutOn's own two tests
+  let f = null; try { f = window.__kairouteSiteDay(d, x.id); } catch (e) {}
+  const sw = byPage ? siteWindow(x, d.date, c) : null, spans = byPlan ? (f && !f.closed && f.oh && f.oh.spans) || [] : (sw && sw.spans) || [];
+  const on = fmtDow(d.date) + " " + fmtDate(d.date);
+  if (!spans.length) return { say: "is closed on " + on, closed: true };
+  const sp = spans.map(([a, b]) => KEngine.clock(a) + " to " + KEngine.clock(b)).join(" and ");
+  return { say: (byPlan && f && f.daylight ? "is seen in daylight, " : "is open only ") + sp + " on " + on + ", not long enough inside that day's time", closed: false };
+}
+// The same one reason as a Choose sights card's word, for a sight that can't be visited today, as its box says it: the
+// planner's own reason when it moved the sight (nt: its move), else the day's own test (shutSay). "Closed Thu" only of a
+// sight closed that whole date (E214: every such card said "Closed Thu", one open that day only outside its time too).
+function shutWord(d, s, nt) {
+  const k = nt && nt.kind, sh = k ? null : shutSay(d, s);
+  if (k === "closed" || (sh && sh.closed)) return "Closed " + fmtDow(d.date);
+  if (k === "dark" || (sh && /^is seen in daylight/.test(sh.say))) return "Needs daylight";
+  return k === "hours" || (sh && sh.say) ? "Hours don't fit" : "Can't visit today";
+}
 function addPick(d, id, ask) {
   const city = cityFor(d); if (!city) return false;
   d.selected = d.selected || []; if (d.selected.includes(id)) return true;
@@ -299,11 +326,14 @@ function closedOpen(d, s, from, planner) { // from: the day it was on until this
   // (The page's hours give the reason only when they are what says it is closed; the planner's verdict stands without one.)
   // (The planner's move says its one real reason in its own sentence (R-18): closed that date, open only outside the day's
   // time, or a place out in nature with daylight only outside it (R-58). A place in the dark is never called closed.)
-  const dark = !!(planner && planner.kind === "dark"), said = planner && planner.kind && planner.kind !== "closed" && planner.say ? String(planner.say).replace(/, (so it's|and it's|and it didn't) .*$/, "") : "";
-  closedState = { d, s, others, alt, why: said || (planner || !closedForDay(s, d, w) ? "" : closedForDayWhy(s, d, w)) };
+  // (open that day, only not long enough inside the day's time, or seen only in daylight: never called closed in the
+  // title either, as its card says it (shutWord); "closed" only of a sight closed that whole date, E214)
+  const sh = planner ? null : shutSay(d, s);
+  const dark = planner ? planner.kind === "dark" : /^is seen in daylight/.test(sh.say), said = planner && planner.kind && planner.kind !== "closed" && planner.say ? String(planner.say).replace(/, (so it's|and it's|and it didn't) .*$/, "") : "";
+  closedState = { d, s, others, alt, why: said || (planner || !closedForDay(s, d, w) ? "" : closedForDayWhy(s, d, w)), open: planner ? planner.kind === "hours" : !sh.closed };
   const old = document.querySelector(".fitbox"); if (old) old.remove();
   document.body.insertAdjacentHTML("beforeend", `<div class="fitbox" data-day="${trip.active}" data-view="${view}" role="dialog" aria-modal="true" aria-labelledby="fitTitle"><div class="sheet" id="fitSheet">
-    <h3 id="fitTitle">${esc(s.name)} ${dark ? "is seen in daylight" : "is closed on " + esc(fmtDow(d.date))}</h3>
+    <h3 id="fitTitle">${esc(s.name)} ${dark ? "is seen in daylight" : closedState.open ? "can't be visited in this day's time" : "is closed on " + esc(fmtDow(d.date))}</h3>
     <p>${closedState.why ? esc(closedState.why.replace(/\.$/, "")) + ". " : ""}Kairoute never plans a sight for a day it can't be visited.</p>
     ${others.length || alt ? `<div class="fitfixes"><p class="lbl">One tap</p>${others.map((o, k) => `<button type="button" class="btn ${k ? "ghost " : ""}fixbtn" data-act="closedday" data-to="${trip.days.indexOf(o)}">Add it to ${esc(fmtDow(o.date))} ${esc(fmtDate(o.date))}${dark ? ", in daylight" : ", when it's open"}</button>`).join("")}${alt ? `<button type="button" class="btn ${others.length ? "ghost " : ""}fixbtn" data-act="closedalt">Add ${esc(alt.name)} today instead (open today)</button>` : ""}</div>` : `<p class="mparts"><b>It isn't open on any day you're here.</b></p>`}
     <div class="row"><button type="button" class="btn ghost" data-act="fitcancel">Keep my day as is</button></div></div></div>`);

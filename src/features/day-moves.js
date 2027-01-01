@@ -76,7 +76,8 @@ let dmLastSwap = null;
 const dmPlanOf = d => { const o = {}; for (const k of DM_PLAN) if (Object.prototype.hasOwnProperty.call(d, k)) o[k] = JSON.parse(JSON.stringify(d[k] === undefined ? null : d[k])); return o; };
 function dmSetPlan(d, o) { for (const k of DM_PLAN) { if (Object.prototype.hasOwnProperty.call(o, k)) d[k] = JSON.parse(JSON.stringify(o[k])); else delete d[k]; } }
 // What a swapped day shows after it is planned again for its new date: the picks it doesn't plan, and why when the
-// sight is closed that day. The day's own page says the same (R-21); the note only points to it.
+// sight can't be visited that day (closed that date, or open only outside the day's time). The day's own page says the
+// same (R-21); the note only points to it.
 function dmUnplanned(d) {
   let p = null; try { p = buildPlan(d); } catch (e) { return []; }
   if (!p || p.error || !p.items) return [];
@@ -84,7 +85,9 @@ function dmUnplanned(d) {
   (p.folded || []).forEach(x => on.add(String(x && x.id != null ? x.id : x)));
   const c = cityFor(d);
   return dmPicks(d).filter(id => !on.has(String(id))).map(id => { const s = c ? allSites(c).find(x => x.id === id) : null; if (!s) return null;
-    const shut = typeof shutOn === "function" && shutOn(d, s); return s.name + (shut ? " (closed that day)" : ""); }).filter(Boolean);
+    // (its one true reason: "closed" only of a sight closed that whole date, E214)
+    const sh = typeof shutSay === "function" ? shutSay(d, s) : { say: "", closed: false };
+    return s.name + (sh.closed ? " (closed that day)" : /^is seen in daylight/.test(sh.say) ? " (seen only in daylight)" : sh.say ? " (not open long enough in that day's time)" : ""); }).filter(Boolean);
 }
 function dmSwapNote(a, b) {
   const parts = [`Swapped: ${dmWhen(a)} now has the plan that was on ${dmWhen(b)}, and ${dmWhen(b)} the plan from ${dmWhen(a)}. Both days were planned again for their new dates (opening hours, closed days and lunch).`];
@@ -176,6 +179,7 @@ function dayMoveAct(act, t) {
 // Test hook (tools/ui/day-moves-check.cjs): each day as the check needs it.
 if (typeof window !== "undefined") window.__kairouteDayMoves = () => trip.days.map((d, i) => { const o = {}; for (const k in d) if (!DM_PLAN.includes(k) && k !== "ready" && k !== "askReady" && typeof d[k] !== "function") o[k] = d[k];
   return { i, id: d.id, date: d.date, type: d.type, place: dmPlace(d), picks: dmPicks(d).slice(), names: dmPicks(d).map(id => dmName(d, id)), ready: !!d.ready, title: d.title || "", fixed: JSON.stringify(o), active: i === trip.active }; });
-// Test hook: the sights of a day's place that are shut on any of the given days (by the app's one hours reader).
+// Test hook: the sights of a day's place that are shut on any of the given days (by the app's one hours reader), and on
+// which of them closed that whole date (else open only outside the day's time).
 if (typeof window !== "undefined") window.__kairouteDayMovesShut = (idx) => { const ds = idx.map(i => trip.days[i]), c = cityFor(ds[0]); if (!c) return [];
-  return allSites(c).map(x => ({ id: x.id, name: x.name, shut: ds.map(d => !!shutOn(d, x)) })).filter(x => x.shut.some(Boolean)); };
+  return allSites(c).map(x => ({ id: x.id, name: x.name, shut: ds.map(d => !!shutOn(d, x)), closed: ds.map(d => !!shutSay(d, x).closed) })).filter(x => x.shut.some(Boolean)); };

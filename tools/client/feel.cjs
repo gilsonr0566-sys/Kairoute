@@ -8,7 +8,8 @@
 //   - DRIFT: the screen keeps moving after it settled (layout shifts or scrolling with no touch, 3 s watched);
 //   - SHIFT: layout-shift score of a screen (Chrome's own layout-shift entries, INCLUDING those right after a tap,
 //     which Chrome's CLS leaves out but a person sees) over 0.10;
-//   - SLOW: a tap that takes over 500 ms to show anything (first change on screen) or 2.5 s to settle;
+//   - SLOW: a tap that takes over 500 ms to show anything (first change on screen: the frame the browser draws after the
+//     tap's first change, timed in the page) or 2.5 s to settle;
 //   - DEAD: a tap after which nothing on the screen changed;
 //   - COVERED: something on top (a pinned strip or band) covers a button where a finger taps it, even mid-screen;
 //   - SCROLL: a swipe that doesn't move the page, or a page you cannot scroll to the end of;
@@ -20,8 +21,12 @@
 // It records a video per size and a picture of every screen, and writes client-out/<size>/result.json and
 // client-out/summary.md (Richard's report items). Exit 1 if any FAIL. Nothing is deleted; no AI; paid helper paths are
 // refused at the network layer (zero spend).
+// Before any screen is read, the test's own clock is proven on a page made up here (SELF, below): a test that times the
+// first change wrongly times every tap of the app wrongly.
 // Usage: node tools/client/feel.cjs [beta2-site/index.html | https://gilsonr0566-sys.github.io/Kairoute-Beta2/]
 //   SIZES=phone,tablet,upright (default all)   OUT=client-out   VIDEO=0 to skip video
+//   node tools/client/feel.cjs --self: only the test's own clock, as it is and with the clock it had before planted (the
+//   planted one must fail)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const http = require('http');
 const ARG = process.argv[2] || 'beta2-site/index.html', LIVE = /^https?:/.test(ARG), ROOT = path.join(__dirname, '..', '..');
 const OUT = path.resolve(process.env.OUT || 'client-out'); fs.mkdirSync(OUT, { recursive: true });
@@ -60,10 +65,49 @@ const PROBE = () => {
   // Progress messages in live regions (offline saving, "Playing…") change by design; they don't count as the screen
   // still changing (any movement they cause is still measured as layout shift).
   const live = n => { const e = n && (n.nodeType === 1 ? n : n.parentElement); return !!(e && e.closest && e.closest('[role=status], [aria-live], .clock, .countdown, time')); };
-  const start = () => new MutationObserver(m => { m = m.filter(r => !live(r.target)); if (!m.length) return; F.muts += m.length; F.lastMut = performance.now(); }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+  // A change is there to be seen when the browser next draws the screen after it: each run of changes is kept with the
+  // time of the frame drawn after it ([first change, last change, frame]). Timed in the page, it holds however late the
+  // test gets to look: a page that has drawn "Checking…" and is busy working out what comes next answers the test only
+  // once it is done, and by then the newest change is not the first (Jan 1 2027, E224: the ways-to-fit-it-in tap read
+  // 635 ms "before anything showed" on an upright tablet, where the browser's own timing of that tap had the next frame
+  // drawn 48 ms after it). And a change not drawn until the page has worked on is not seen until then.
+  F.drawn = []; let runFrom = 0, runTo = 0;
+  const drawn = () => { F.drawn.push([runFrom, runTo, performance.now()]); runFrom = 0; if (F.drawn.length > 400) F.drawn.splice(0, 200); };
+  const start = () => new MutationObserver(m => { m = m.filter(r => !live(r.target)); if (!m.length) return; F.muts += m.length; F.lastMut = performance.now();
+    runTo = F.lastMut; if (!runFrom) { runFrom = F.lastMut; requestAnimationFrame(drawn); } }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
   if (document.documentElement) start(); else document.addEventListener('DOMContentLoaded', start);
 };
 
+// Wait until the screen has stopped changing (no DOM change for 600 ms), at most `max` ms. Returns when it first showed
+// a change (the frame drawn after the first change since t0) and when it settled. look: the clock this test had before
+// (the newest change when the test first gets to look), planted only to prove the made-up page tells it apart (SELF).
+async function settleOn(p, t0, max = 6000, look = false) { const end = Date.now() + max; let first = null, seen = null;
+  while (Date.now() < end) { const s = await p.evaluate(t0 => { const F = window.__feel, d = F.drawn.find(x => x[1] > t0); return { now: performance.now(), last: F.lastMut, shown: d ? Math.max(d[2], t0) : null }; }, t0).catch(() => null);
+    if (!s) { await sleep(500); continue; }
+    if (s.last > t0 && seen === null) seen = s.last - t0; // (kept for a page whose frames are never drawn, below)
+    if (first === null && (look ? s.last > t0 : s.shown != null)) first = look ? s.last - t0 : s.shown - t0;
+    if (s.now - Math.max(s.last, t0) > 600 && (first !== null || s.now - t0 > 1500)) return { first: first !== null ? first : seen, settled: Math.max(s.last, t0) - t0 }; await sleep(100); }
+  return { first: first !== null ? first : seen, settled: max, timeout: true }; }
+// The test's own clock, on a page made up here (Jan 1 2027, E224). A: the tap draws "Checking…" at once, then the page
+// works for 0.7 s before its answer, and the test gets to look only 50 ms after the tap: something showed at once. B:
+// the tap's change is made, then the page works for 0.7 s before the screen can be drawn again: nothing showed for 0.7 s.
+// Each must be read so, or no tap of the app is timed right; with the clock this test had before, both are read wrongly.
+const SELF = `<!doctype html><meta name="viewport" content="width=device-width"><body style="font:18px sans-serif;margin:0">
+<button id="a" style="display:block;margin:60px 20px;padding:20px">Ways to fit it in</button><p id="out">&nbsp;</p>
+<button id="b" style="display:block;margin:60px 20px;padding:20px">Add it</button>
+<script>const busy = ms => { const t = performance.now(); while (performance.now() - t < ms); };
+document.getElementById('a').addEventListener('click', e => { e.target.textContent = 'Checking\u2026'; requestAnimationFrame(() => setTimeout(() => { busy(700); document.getElementById('out').textContent = 'Three ways to fit it in'; }, 0)); });
+document.getElementById('b').addEventListener('click', e => { e.target.textContent = 'Adding\u2026'; queueMicrotask(() => busy(700)); });
+</script>`;
+async function selfTest(browser, look) { const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  try { await ctx.addInitScript(PROBE); await ctx.route('http://feel-self.test/**', r => r.fulfill({ contentType: 'text/html', body: SELF }));
+    const p = await ctx.newPage(); await p.goto('http://feel-self.test/'); await sleep(400);
+    const one = async (id, late) => { const b = await p.locator('#' + id).boundingBox(); const t0 = await p.evaluate(() => performance.now()); await p.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); if (late) await sleep(late); const s = await settleOn(p, t0, 4000, look); await sleep(300); return s; };
+    const a = await one('a', 50), b = await one('b', 0), bad = [];
+    if (!(a.first != null && a.first < LIM.firstPaint)) bad.push(`A ("Checking…" drawn at once, then 0.7 s of work, the test looking 50 ms late) read ${a.first == null ? 'as nothing shown' : Math.round(a.first) + ' ms before anything showed'}, where it showed at once`);
+    if (!(a.settled >= 600)) bad.push(`A read as settled after ${Math.round(a.settled)} ms, where its answer came after 0.7 s of work`);
+    if (!(b.first != null && b.first >= LIM.firstPaint)) bad.push(`B (a change not drawn until 0.7 s of work after it) read ${b.first == null ? 'as nothing shown' : Math.round(b.first) + ' ms before anything showed'}, where nothing showed for 0.7 s`);
+    return { a, b, bad }; } finally { await ctx.close().catch(() => {}); } }
 async function runSize(browser, size, base) {
   const D = SIZES[size], dir = path.join(OUT, size); fs.mkdirSync(dir, { recursive: true });
   const R = { size, device: D.label, url: base, started: new Date().toISOString(), steps: [], fails: [], notes: [], errors: [], refused: {}, passed: {}, screens: 0 };
@@ -86,11 +130,7 @@ async function runSize(browser, size, base) {
   const now = () => p.evaluate(() => performance.now()).catch(() => 0);
   const feelSince = t0 => p.evaluate(t0 => { const F = window.__feel; return { shifts: F.shifts.filter(s => s.t >= t0), scrolls: F.scrolls.filter(s => s.t >= t0), events: F.events.filter(e => e.t >= t0 - 5), y: F.y(), muts: F.muts, lastMut: F.lastMut }; }, t0).catch(() => { R.notes.push(`[${where}] the page reloaded itself during a measurement`); return { shifts: [], scrolls: [], events: [], y: 0, muts: 0, lastMut: 0 }; });
   const geom = () => p.evaluate(() => ({ y: window.__feel.y(), vh: innerHeight, wide: document.documentElement.scrollWidth - innerWidth, h: (() => { const z = [...document.querySelectorAll('.pane, main, #view')].filter(x => x.scrollHeight > x.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(x).overflowY)).sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0]; return z ? z.scrollHeight : document.documentElement.scrollHeight; })(), ph: (() => { const z = [...document.querySelectorAll('.pane, main, #view')].filter(x => x.scrollHeight > x.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(x).overflowY)).sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0]; return z ? z.clientHeight : innerHeight; })(), spin: [...document.querySelectorAll('.spinner, .spin, [aria-busy="true"]')].filter(x => x.offsetParent && (!x.checkVisibility || x.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true, opacityProperty: true })) && !x.closest('details:not([open]) > :not(summary)')).map(x => x.tagName.toLowerCase() + '.' + String(x.className).trim().split(/\s+/).slice(0, 2).join('.') + ' "' + (() => { let a = x.parentElement; while (a && a !== document.body && !(a.textContent || '').trim()) a = a.parentElement; return ((a && a.textContent) || '').trim().replace(/\s+/g, ' ').slice(0, 60); })() + '" at ' + Math.round(x.getBoundingClientRect().top) + 'px in ' + (x.closest('[id]') || {}).id), head: ((document.querySelector('main h1, main h2, .dayhead, header h1') || {}).innerText || '').trim().slice(0, 60), hash: location.hash })).catch(() => ({ y: 0, vh: D.viewport.height, ph: D.viewport.height, wide: 0, h: 0, spin: [], head: '', hash: '' }));
-  // Wait until the screen has stopped changing (no DOM change for 600 ms), at most `max` ms. Returns when it first changed.
-  const settle = async (t0, max = 6000) => { const end = Date.now() + max; let first = null;
-    while (Date.now() < end) { const s = await p.evaluate(t0 => ({ now: performance.now(), last: window.__feel.lastMut }), t0).catch(() => null); if (!s) { await sleep(500); continue; } if (s.last > t0 && first === null) first = s.last - t0;
-      if (s.now - Math.max(s.last, t0) > 600 && (first !== null || s.now - t0 > 1500)) return { first, settled: Math.max(s.last, t0) - t0 }; await sleep(100); }
-    return { first, settled: max, timeout: true }; };
+  const settle = (t0, max) => settleOn(p, t0, max);
   // A finger drag (touch start, 12 moves, touch end), as a thumb does it; the browser's own touch scrolling, with fling.
   const drag = async (x, y, dx, dy) => { await p.evaluate(() => { window.__feel.touchUntil = performance.now() + 3000; });
     const n = 12; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
@@ -266,8 +306,18 @@ async function runSize(browser, size, base) {
 }
 
 (async () => {
+  if (process.argv.includes('--self')) { const browser = await chromium.launch(); let bad = 0;
+    for (const look of [false, true]) { const r = await selfTest(browser, look), name = look ? 'the clock this test had before, planted' : 'the test\'s own clock';
+      console.log(`SELF ${name}: A first ${r.a.first == null ? '-' : Math.round(r.a.first)} ms, settled ${Math.round(r.a.settled)} ms; B first ${r.b.first == null ? '-' : Math.round(r.b.first)} ms`);
+      if (!look) { if (r.bad.length) { bad++; r.bad.forEach(x => console.log('FAIL SELF ' + x)); } else console.log('ok   SELF the made-up taps are timed as they are drawn'); }
+      else if (r.bad.length) console.log('ok   SELF planted: caught: ' + r.bad[0]); else { bad++; console.log('FAIL SELF planted: MISSED: the made-up page reads the old clock as right'); } }
+    await browser.close(); console.log(`feel self: ${bad ? bad + ' failed' : 'passed'}`); process.exit(bad ? 1 : 0); }
   let srv = null, base = ARG; if (!LIVE) { srv = await serve(path.resolve(ARG)); base = srv.url; }
   const browser = await chromium.launch(); const all = [];
+  // The test's own clock first: a test that times the first change wrongly times every tap wrongly.
+  { const r = await selfTest(browser, false).catch(e => ({ bad: ['the made-up page could not be read: ' + String(e.message).slice(0, 120)] }));
+    if (r.bad.length) all.push({ size: 'self', device: 'a page made up by this test', fails: r.bad.map(x => ({ size: 'self', where: 'the test\'s own clock', kind: 'NOT TESTED', what: x })), steps: [], notes: [] });
+    else console.log(`ok   the test's own clock: a tap drawn at once read ${Math.round(r.a.first)} ms, one drawn after 0.7 s of work ${Math.round(r.b.first)} ms`); }
   for (const size of (process.env.SIZES || 'phone,tablet,upright').split(',')) { console.log('\n===== ' + size + ' ' + SIZES[size].label); try { all.push(await runSize(browser, size, base)); } catch (e) { console.log('RUN ERROR', e); all.push({ size, device: SIZES[size].label, fails: [{ size, where: 'harness', kind: 'NOT TESTED', what: 'the walk stopped: ' + String(e.message).slice(0, 200) }], steps: [], notes: [] }); } }
   await browser.close(); srv && srv.close();
   // Known P2 findings may be listed in docs/qa/warns.json (tool "feel", rule = kind, optional "where" pattern) with an

@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     # Dec 27: the planted defects are part 2b; the rest took 12 min (run 52131288932), and 30 min is two and a half times
     # that. How its limit grew while it held them:
-    timeout-minutes: 30  # Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
+    timeout-minutes: 32  # Jan 1 (E208): the shortcut check plans every trip both ways again with the try back turned off and walks 14 planted copies: 1138 s (19.0 min) in a 4-core container beside other checks, and the part's other steps took 4.1 min on run 53184152576 (9.6 min with the check as it was, 5.5 min there): 23.1 x 1.35 + 0.7 = 31.9 min, under 32. Dec 27 (E164): its slowest of the last 19 gate runs took 45 min (run 52042256917), and a runner 1.35 times slower needs 61; the mutant step took 15 min after R-44 (Nov 28), 20 cut part 2 off; Dec 13: the order plant runs on 300 trips; Dec 23: + the shortcut check (about 5 min; part 2 took 42 min on a slow runner that day, run 51216763624)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -75,7 +75,7 @@ jobs:
         run: |
           NOZIG=1 SLOW_MS=5000 node tools/beta2/odd-trips.cjs --n 300 --seed 1 --warn walk --out odd-trips.json 2>&1 | tee -a "$RUNNER_TEMP/out.log"
           node tools/truth/oracle.cjs --trips odd-trips.json --show 10 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways; 5 planted bugs)
+      - name: Shortcuts for planning time plan every day the same as without them (R-25; the saved trips and 300 odd trips planned both ways, and again with the try back turned off; 14 planted bugs)
         if: always()
         run: node tools/beta2/shortcut-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
@@ -617,14 +617,15 @@ jobs:
   odd-screen:
     name: "7 Odd days on the phone screen, ship days while the water check waits, group trips"
     runs-on: ubuntu-latest
-    timeout-minutes: 70  # Dec 27 (E164): its slowest of the last 19 gate runs took 50 min (run 51873279591), and a runner 1.35 times slower needs 68; 13 min until Dec 15; the two engine checks of the shipped timetables (R-54, R-55: 9 and about 15 min) moved here from part 2, which they pushed past its 50 minutes on a slow runner (run 49604880544)
+    timeout-minutes: 70  # Dec 31 (E214): the odd-days screen check's cards reading and two proofs add 49 s (391 s against 342 s for the check before them, the same build and machine): 50.8 x 1.35 + 0.7 = 69.3 min, under 70. Dec 27 (E164): its slowest of the last 19 gate runs took 50 min (run 51873279591), and a runner 1.35 times slower needs 68; 13 min until Dec 15; the two engine checks of the shipped timetables (R-54, R-55: 9 and about 15 min) moved here from part 2, which they pushed past its 50 minutes on a slow runner (run 49604880544)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
-      - run: VARIANTS=8 node tools/beta2/odd-screen.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: Odd days on the phone screen, each read by the screen rules, and "closed" said only of a sight closed that whole date, on the Day plan and the Choose sights cards; 2 planted bugs caught (R-18, E214)
+        run: VARIANTS=8 node tools/beta2/odd-screen.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/beta2/water-wait-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
@@ -655,9 +656,9 @@ jobs:
           if-no-files-found: ignore
 
   words:
-    name: "8 The app says only what is true: first run, day plan, places it can't reach, no paid AI, trip copy, outside text, Try again, typing kept"
+    name: "8 The app says only what is true: first run, day plan, places it can't reach, no paid AI, trip copy, outside text, Try again, typing and folds kept, the page still under the finger, what a press says back in sight"
     runs-on: ubuntu-latest
-    timeout-minutes: 45  # Dec 31 (E212, E213): the part took 1609 s (26.8 min) on run 53005531034, and the try-again and typed-keep checks it gains 174 s and 64 s in a 4-core container: 30.8 x 1.35 + 0.7 = 42.3 min, under 45. Dec 18 (E118): 28 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 38; before: the stay check (R-38) adds about 6 min (Nov 28: 26 min against 25)
+    timeout-minutes: 87  # Jan 1 (run 53184152576 was cut off at 85 in the said-seen check, 14 min on the run before): the said-seen check's sixth planted bug (a press that never lets go of the page, 75 s for its case) took 76 s in a 4-core container: 3745 + 76 = 3821 s (63.7 min) x 1.35 + 0.7 = 86.7 min, under 87; a case whose page stops answering takes at most 3.6 min, and after 2 such cases the cases left are not walked. Jan 1 (E223): the part took 3360 s (56.0 min) on run 53165529280 with the fold-keep check's five parts (273 s there), and that check with its sixth part took 658 s and 644 s in a 4-core container (the first time beside two other checks): 3745 s (62.4 min) x 1.35 + 0.7 = 84.96 min, under 85. Jan 1 (E221): the part took 2326 s (38.8 min) on run 53154325286 with the press-still check (400 s there), and the said-seen check it gains took 823 s in a 4-core container (the every-button walk of one screen running beside it for its first 3 min): 3149 s (52.5 min) x 1.35 + 0.7 = 71.6 min, under 72. Jan 1 (E220): the part took 1976 s (32.9 min) on run 53056250882 with the fold-keep check's five parts (258 s there, 273 s in a 4-core container), and the press-still check it gains takes 444 s in a 4-core container: 2420 s (40.3 min) x 1.35 + 0.7 = 55.1 min, under 56. Dec 31 (E217): the part took 1854 s (30.9 min) on run 53027231912, before the fold-keep check, and 1960 s (32.7 min) on run 53041347793 with its first three parts (233 s there); with all five parts, each planted copy now walked through its own part only, the check takes 273 s in a 4-core container: 2127 s (35.5 min) x 1.35 + 0.7 = 48.6 min, under 49. Dec 31 (E216): the part took 1854 s (30.9 min) on run 53027231912, and the fold-keep check it gains now takes 443 s in a 4-core container (270 s before its fourth part): 2297 s (38.3 min) x 1.35 + 0.7 = 52.4 min, under 53. Dec 31 (E215): the part took 1854 s (30.9 min) on run 53027231912, and the fold-keep check it gains 270 s in a 4-core container: 2124 s (35.4 min) x 1.35 + 0.7 = 48.5 min, under 49. Dec 31 (E212, E213): the part took 1609 s (26.8 min) on run 53005531034, and the try-again and typed-keep checks it gains 174 s and 64 s in a 4-core container: 30.8 x 1.35 + 0.7 = 42.3 min, under 45. Dec 18 (E118): 28 min on Dec 17 (run 50171936675), and a runner 1.35 times slower (Dec 15) needs 38; before: the stay check (R-38) adds about 6 min (Nov 28: 26 min against 25)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -693,6 +694,15 @@ jobs:
       - name: What is typed and not yet sent stays through a redraw the traveler did not cause, with the keyboard; 2 planted bugs caught (R-28, E213)
         if: always()
         run: node tools/ui/typed-keep-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: A fold the traveler tapped open stays open through every redraw, as its title fills in, when the page is busy as it is tapped, and when a piece of the screen is drawn again on its own, and no other fold of its title opens with it, and a fold shut by a tap, or a piece drawn again on its own at the end of a screen, leaves the page where it was; 7 planted bugs caught (R-28, E215, E216, E217, E223)
+        if: always()
+        run: node tools/ui/fold-keep-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: After a tap, what is just above the finger stays where it was when the thing tapped goes away (the Journal's head and the storybook's card, as the storybook and the memory video leave them, on a phone and tablets); 3 planted bugs caught (R-28, E220)
+        if: always()
+        run: node tools/ui/press-still-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: What a press says back is in sight, and a second try that fails as the first says so (the Trip page's Build the guide, its button with no port, the trip's own Build the guide and a hotel's Find it, on a phone and tablets, lookups answered late); 5 planted bugs caught (R-42, E221)
+        if: always()
+        run: node tools/ui/said-seen-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: node tools/ui/trip-copy-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Saved content (AI-era guides, guides copied from the first app) passes today's rules on every open; planted miss caught (R-30)
@@ -724,6 +734,9 @@ jobs:
       - run: npm i --no-save playwright@1.65.1 && npx playwright install --with-deps chromium
       - run: sh build-beta2.sh
       - run: node tools/ui/back-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The feel test's own clock, proven on a made-up page, and the clock it had before planted and caught (R-25, E224)
+        if: always()
+        run: node tools/client/feel.cjs --self 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: OUT=client-out node tools/client/feel.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
@@ -804,9 +817,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8] # the screens in eight shares, side by side (about 1.5 s a press)
+        # the screens in eight shares, side by side. The walk deals each view's screens to two shares by turns and presses
+        # the shared bars once on the first screen of each view in a share; it takes the kinds of day in pairs by turns, so
+        # neither share of a view gets every other kind of day (Jan 1, E219: on run 53041347793 share 4 took 60 of 75 min,
+        # 3514 s of presses, share 6 366 s; nine shares, tried on run 53056250882, pressed every shared bar again: 9,818
+        # presses, not 4,451, three shares out of time). On run 53041347793's own screen times the longest share is now
+        # 2734 s (45.6 min).
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 75  # Jan 1 (E219): a share's presses stop after 55 min (BUDGET_MIN), a screen begun by then may go on 10 more; the longest share, 45.6 min of presses and about 1 min to set up, x 1.35 + 0.7 = 63.6 min, under 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
