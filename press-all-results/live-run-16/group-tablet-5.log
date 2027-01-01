@@ -1,0 +1,45 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: plan:land, tour:port, guide:departure
+FAIL JUMP [group tablet / Day plan, land day (Athens)] "Dinner: why here": things on the screen moved 106 px down under the finger at once: "Sunrise6:07 amMorning gold6:07 am–6:46 amEvening g" (96 px) came in above it
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / Jul 18 · Barcelona] "Taxi or car · about 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 148 px up under the finger at once: "Walk 6 min to Barcelona - Plaça Catalunya, runs ab" (169 px) went away above it
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jul 3 · Athens > Walk · 51 min] "Taxi or car · about 17 min": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Athens Cathedral and the Little Metropolis: drag, or us": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / Change lunch > 12:30 pm] "Taxi or car · about 12 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 65 px up under the finger once the screen settled (the control itself moved) (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill; scrollTop in https < render; scrollTop in run < render < https)
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / Change lunch > Sinathina Breakfast · 0.3 mi from Areopagus (Mars Hill)] "Walk · 27 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 66 px up under the finger at once (the control itself moved) (scrollTop in https < render < redrawStill)
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / More > ✨ Suggest my tour] "Taxi or car · about 18 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 448 px down under the finger once the screen settled: "S1234567L89 0.5 mi N Use Ctrl + scroll to zoom the" (457 px) came in above it
+NOTE UNSTEADY [group tablet / Day plan, land day (Athens) / More > ✨ Suggest my tour] "Roman Agora and Tower of the Winds": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1597 px down under the finger at once (the control itself moved)
+FAIL JUMP [group tablet / Day plan, land day (Athens) / More > ✨ Suggest my tour] "Walk · 1 h 7 min": the app scrolled the screen by itself, 338 px down under the finger once the screen settled (the control itself moved) (scrollTop in https < render; scrollTop in run < render < https)
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jul 19 · Madrid > Train C10 · 48 min] "Taxi or car · about 15 min": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, land day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 13 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+FAIL DEAD [group tablet / Day plan, land day (Athens) / Jul 18 · Barcelona > Mark booked] "Ticket site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis and Parthenon: drag, or use the up and down a": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Areopagus (Mars Hill): drag, or use the up and down arr": nothing a traveler can see, hear or get happened
+   group tablet Day plan, land day (Athens): 700 presses, 21 with a failure, 5130 s
+NOTE UNSTEADY [group tablet / Tour, port day (Heraklion) / Let's go > Open the journal] "Make my storybook": on the second try only: STUCK, still waiting 15 s later: Day 1 of 22: Athens
+NOTE UNSTEADY [group tablet / Tour, port day (Heraklion) / Let's go > Open the journal] "Make my storybook": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 110 px down under the finger once the screen settled (the control itself moved)
+FAIL JUMP [group tablet / Tour, port day (Heraklion) / kairoute > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [group tablet / Tour, port day (Heraklion) / kairoute > Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [group tablet / Tour, port day (Heraklion) / kairoute > Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   group tablet Tour, port day (Heraklion): 311 presses, 4 with a failure, 1742 s
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "Book tickets ↗": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, departure day (Barcelona) / Journal] "Make my storybook": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 110 px down under the finger once the screen settled (the control itself moved)
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, departure day (Barcelona) / Trip > ✕ Remove this day] "Remove the day": things on the screen moved 308 px down under the finger at once: "Still needed for your plan: 2 Each day is planned " (205 px) came in above it
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, departure day (Barcelona) / Home > Continue trip] "Book tickets ↗": nothing a traveler can see, hear or get happened
+NOT PRESSED [group tablet / Guide, departure day (Barcelona)] 427 presses: the time allowed for the run was used up
+   group tablet Guide, departure day (Barcelona): 586 presses, 9 with a failure, 2124 s
+   links the app offered: 42 asked for, 0 do not exist
+
+Every button pressed: 1392 presses on 3 screens; 27 with a failure; 3 greyed out; 3 screens cut short

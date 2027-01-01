@@ -1,0 +1,13 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   4 screens: trip, guide:embark, plan:arrival by ship, tour:arrival by train
+NOTE UNSTEADY [group tablet / Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL JUMP [group tablet / Trip / ✕ Remove this day] "Remove the day": things on the screen moved 181 px down under the finger at once: "Still needed for your plan: 1 Each day is planned " (157 px) came in above it
+NOT PRESSED [group tablet / Trip] 107 presses: the time allowed for the run was used up
+   group tablet Trip: 537 presses, 2 with a failure, 9007 s
+NOT PRESSED [group tablet / Guide, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Day plan, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Tour, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 22 asked for, 0 do not exist
+
+Every button pressed: 494 presses on 4 screens; 1 with a failure; 0 greyed out; 4 screens cut short

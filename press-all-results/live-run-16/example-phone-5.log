@@ -1,0 +1,34 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: guide:arrival by flight, guide:embark, guide:sea, guide:departure
+FAIL DEAD [example phone / Guide, arrival by flight day (Athens) / Jul 3 · Athens] "The story": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Guide, arrival by flight day (Athens) / Your journal] "What did you think? Anything to remember?" (type ""): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★": things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★": things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): the app scrolled the screen by itself, 1849 px down under the finger at once (scrollTo in window. < toTop)
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): things on the screen moved 250 px up under the finger at once: "Wikipedia: Ancient Agora of AthensAmerican School " (256 px) went away above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★": things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★": things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): things on the screen moved 250 px up under the finger at once: "Wikipedia: Ancient Agora of AthensAmerican School " (256 px) went away above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "★" (tap, with the field beside it filled in ("Acropolis")): things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal] "What did you think? Anything to remember?" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it
+FAIL DEAD [example phone / Guide, arrival by flight day (Athens) / How we know > 1 Panagia Kapnikarea] "Athenian Agora | American School of Classical Studies at Ath": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": on the second try only: JUMP, things on the screen moved 603 px down under the finger at once (the control itself moved)
+NOTE UNSTEADY [example phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal > ★ > ★] "Your journal · ★★": the app scrolled the screen by itself, 176 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal > ★ > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+   example phone Guide, arrival by flight day (Athens): 700 presses, 17 with a failure, 5506 s
+   example phone Guide, embark day (Athens): 78 presses, 0 with a failure, 569 s
+FAIL DEAD [example phone / Guide, sea day (At sea) / Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+NOT PRESSED [example phone / Guide, sea day (At sea)] 205 presses: the time allowed for the run was used up
+   example phone Guide, sea day (At sea): 331 presses, 2 with a failure, 2938 s
+NOT PRESSED [example phone / Guide, departure day (Barcelona)] the time allowed for the run was used up
+FAIL LINK [example phone / Guide, arrival by flight day (Athens)] "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea
+FAIL LINK [example phone / Guide, embark day (Athens)] "Old Royal Palace": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Old_Royal_Palace_Athens_Hellenic_Parliament
+FAIL LINK [example phone / Guide, embark day (Athens)] "Tomb of the Unknown Soldier (Athens)": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_Athens
+   links the app offered: 38 asked for, 3 do not exist
+
+Every button pressed: 931 presses on 4 screens; 20 with a failure; 14 greyed out; 3 screens cut short

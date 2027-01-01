@@ -1,0 +1,20 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: guide:arrival by flight, plan:port, tour:arrival by ship
+FAIL DEAD [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, arrival by flight day (Athens) / Hours, tickets and photo tips > See photos] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Route and traffic in Google Maps": things on the screen moved 1220 px up under the finger once the screen settled
+NOTE UNSTEADY [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Piazza del Plebiscito and the Royal Palace": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Piazza del Plebiscito and the Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 535 px up under the finger at once: "Back to the ship This time rests on the walk back," (450 px) went away above it
+FAIL JUMP [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Mark booked": things on the screen moved 769 px up under the finger at once
+FAIL JUMP [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Walk · 45 min": things on the screen moved 350 px up under the finger at once: "Arrive9:00 amLeave9:40 am2 Sansevero Chapel (Veile" (324 px) went away above it
+NOTE UNSTEADY [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Find official tickets ↗": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Jul 12 Naples > Open the day plan] "Find official tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 165 px up under the finger at once: "Naples Cathedral and the Chapel of San Gennaro: Sh" (144 px) went away above it
+   group tablet Guide, arrival by flight day (Athens): 700 presses, 8 with a failure, 8457 s
+NOT PRESSED [group tablet / Day plan, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Tour, arrival by ship day (Barcelona)] the time allowed for the run was used up
+FAIL LINK [group tablet / Guide, arrival by flight day (Athens)] "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea
+   links the app offered: 25 asked for, 1 do not exist
+
+Every button pressed: 595 presses on 3 screens; 7 with a failure; 11 greyed out; 3 screens cut short

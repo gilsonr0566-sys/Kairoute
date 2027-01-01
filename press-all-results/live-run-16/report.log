@@ -1,0 +1,418 @@
+FAIL COVERED "All": a finger cannot reach it: div.meter "Visits 2 h 45 min · Lunch 20 min · Walki" lies over it [2x; example; phone; Choose sights, arrival by flight day (Athens)]
+FAIL COVERED "Must-sees": a finger cannot reach it: div.meter "Visits 2 h 45 min · Lunch 20 min · Walki" lies over it [2x; example; phone; Choose sights, arrival by flight day (Athens)]
+FAIL COVERED "Local favorites": a finger cannot reach it: div.meter "Walking and rides 1 h 9 min Nothing pick" lies over it [2x; example; phone; Choose sights, embark day (Athens)]
+FAIL COVERED "Home" (lobby): a finger cannot reach it: b "Jul 3" lies over it [1x; example; phone; Choose sights, arrival by flight day (Athens)]
+FAIL COVERED "Famous": a finger cannot reach it: div.meter "Visits 2 h 35 min · Lunch 1 h · Walking " lies over it [1x; example; phone; Choose sights, arrival by flight day (Athens)]
+FAIL DEAD "Show where I am on the map": nothing a traveler can see, hear or get happened [35x; during, example, first, group, odd; phone+tablet; Day plan, port (today) day (Heraklion)]
+FAIL DEAD "Zoom out": nothing a traveler can see, hear or get happened [30x; during, example, first, group, odd; phone+tablet; Day plan, port (today) day (Heraklion)]
+FAIL DEAD "Zoom in": nothing a traveler can see, hear or get happened [27x; during, example, first, group, odd; phone+tablet; Day plan, port (today) day (Heraklion)]
+FAIL DEAD "Build the guide" (gen): nothing a traveler can see, hear or get happened [16x; odd; phone+tablet; Guide, land day (no place)]
+FAIL DEAD "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened [9x; example, group; phone+tablet; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Build the guides for A very long name that goes on and on A " (genall): nothing a traveler can see, hear or get happened [9x; odd; phone+tablet; Trip]
+FAIL DEAD "See photos": nothing a traveler can see, hear or get happened [5x; example, group; phone+tablet; Guide, arrival by ship day (Barcelona)]
+FAIL DEAD "Book tickets ↗": nothing a traveler can see, hear or get happened [5x; example, first, group; phone+tablet; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "The story": nothing a traveler can see, hear or get happened [4x; example, group; phone+tablet; Guide, arrival by train day (Madrid)]
+FAIL DEAD "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened [4x; example, group; phone+tablet; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Ticket site ↗": nothing a traveler can see, hear or get happened [4x; example, first, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened [4x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened [4x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "How you leave Lisbon to go home": nothing a traveler can see, hear or get happened [3x; during, odd; phone+tablet; Tour, port (today) day (Heraklion)]
+FAIL DEAD "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened [3x; example, group; phone+tablet; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Move Acropolis and Parthenon: drag, or use the up and down a": nothing a traveler can see, hear or get happened [3x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Move Athens Cathedral and the Little Metropolis: drag, or us": nothing a traveler can see, hear or get happened [3x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Move Areopagus (Mars Hill): drag, or use the up and down arr": nothing a traveler can see, hear or get happened [3x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo": nothing a traveler can see, hear or get happened [3x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened [3x; example, group; tablet+phone; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Taxi or car · about 17 min": nothing a traveler can see, hear or get happened [3x; group; phone+tablet; Day plan, land day (Athens)]
+FAIL DEAD "Official site ↗": nothing a traveler can see, hear or get happened [3x; group; phone+tablet; Guide, sea day (At sea)]
+FAIL DEAD "‹" (prevday): nothing a traveler can see, hear or get happened [3x; odd; tablet; Guide, land day (no place)]
+FAIL DEAD "Athenian Agora | American School of Classical Studies at Ath": nothing a traveler can see, hear or get happened [2x; example; phone+tablet; Guide, arrival by flight day (Athens)]
+FAIL DEAD "Compare": nothing a traveler can see, hear or get happened [2x; example; phone+tablet; Day plan, port day (Heraklion)]
+FAIL DEAD "Fill them in": nothing a traveler can see, hear or get happened [2x; example, odd; tablet+phone; Home]
+FAIL DEAD "How you get to Lisbon": nothing a traveler can see, hear or get happened [2x; example, odd; tablet; Home]
+FAIL DEAD "★" (raterow): nothing a traveler can see, hear or get happened [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL DEAD "2 Classical Athens": nothing a traveler can see, hear or get happened [1x; during; phone; Guide, port (today) day (Heraklion)]
+FAIL DEAD "Metro M2 · 49 min": nothing a traveler can see, hear or get happened [1x; during; tablet; Home]
+FAIL DEAD "Your journal · ★★★★★": nothing a traveler can see, hear or get happened [1x; example; phone; Guide, land day (Athens)]
+FAIL DEAD "Your journal · ★★": nothing a traveler can see, hear or get happened [1x; example; phone; Guide, land day (Athens)]
+FAIL DEAD "Pick Historic Centre of Naples": nothing a traveler can see, hear or get happened [1x; example; phone; Guide, land day (Athens)]
+FAIL DEAD "Lukumades Honey doughnuts · 0.2 mi from Monastiraki and the ": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Kuzina Modern Greek · 0.1 mi from Ancient Agora": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Move El Born Centre de Cultura: drag, or use the up and down": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL DEAD "Move Santa Maria del Mar: drag, or use the up and down arrow": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL DEAD "Move Gothic Quarter & Cathedral: drag, or use the up and dow": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL DEAD "Move La Rambla & La Boqueria market: drag, or use the up and": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL DEAD "Move Palau de la Música Catalana: drag, or use the up and do": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL DEAD "Move Museu Picasso: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL DEAD "Taxi or car · about 1 h 52 min": nothing a traveler can see, hear or get happened [1x; example; tablet; Trip]
+FAIL DEAD "Taxi or car · about 16 min": nothing a traveler can see, hear or get happened [1x; example; tablet; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Mirch Indian · 0.1 mi from Monastiraki and the flea market": nothing a traveler can see, hear or get happened [1x; example; tablet; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "Add Platonic Academy" (fitadd): nothing a traveler can see, hear or get happened [1x; example; tablet; Choose sights, arrival by flight day (Athens)]
+FAIL DEAD "Walk · 1 h 7 min": nothing a traveler can see, hear or get happened [1x; example; tablet; Day plan, land day (Athens)]
+FAIL DEAD "Taxi or car · about 13 min": nothing a traveler can see, hear or get happened [1x; example; tablet; Day plan, land day (Athens)]
+FAIL DEAD "Diporto Old Athens taverna · 0.3 mi from Monastiraki and the": nothing a traveler can see, hear or get happened [1x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL DEAD "6 St Peter's Basilica": nothing a traveler can see, hear or get happened [1x; group; phone; Guide, port day (Heraklion)]
+FAIL DEAD "2 Chocolatería San Ginés": nothing a traveler can see, hear or get happened [1x; group; phone; Guide, land day (Athens)]
+FAIL DEAD "BACK BY all aboard 4:30 pm 3:45 pm": nothing a traveler can see, hear or get happened [1x; group; phone; Guide, land day (Athens)]
+FAIL DEAD "Your journal · ★": nothing a traveler can see, hear or get happened [1x; group; phone; Guide, sea day (At sea)]
+FAIL DEAD "Move Gran Vía: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened [1x; group; phone; Day plan, arrival by train day (Madrid)]
+FAIL DEAD "Taxi or car · about 15 min": nothing a traveler can see, hear or get happened [1x; group; tablet; Day plan, land day (Athens)]
+FAIL DEAD "Book tickets ↗": nothing a traveler can see, hear or get happened [1x; group; tablet; Guide, departure day (Barcelona)]
+FAIL DEAD "6 Trevi Fountain": nothing a traveler can see, hear or get happened [1x; group; tablet; Guide, sea day (At sea)]
+FAIL DEAD "2 Royal Palace": nothing a traveler can see, hear or get happened [1x; group; tablet; Guide, arrival by train day (Madrid)]
+FAIL DEAD "Pause" (offstop): nothing a traveler can see, hear or get happened [1x; odd; phone; Trip]
+FAIL ERROR "Clara (Woman, American, warm) Maya (Woman, American, bright)": the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus') [1x; example; tablet; Tour, embark day (Athens)]
+FAIL JUMP "★": things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it [12x; example, group; phone; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Fill them in": the app scrolled the screen by itself, 662 px up under the finger at once (scrollIntoView in H.; focus in H.) [11x; during, example, first, group, odd; phone+tablet; Home]
+FAIL JUMP "How you leave Lisbon to go home": the app scrolled the screen by itself, 950 px up under the finger at once (scrollIntoView in H.; focus in H.) [10x; during, example, first, group, odd; phone+tablet; Home]
+FAIL JUMP "Try again" (gen): the app scrolled the screen by itself, 215 px down under the finger at once (scrollBy in window. < run < render; scrollTo in window. < toTop < guideNoAI) [10x; odd; phone+tablet; Guide, land day (no place)]
+FAIL JUMP "How you get to Lisbon": the app scrolled the screen by itself, 694 px up under the finger at once (scrollIntoView in H.; focus in H.) [9x; during, example, first, group, odd; phone+tablet; Home]
+FAIL JUMP "Remove the day" (dmremoveyes): things on the screen moved 216 px down under the finger at once: "Still needed for your plan: 1 Each day is planned " (157 px) came in above it [9x; during, example, group; tablet; Trip]
+FAIL JUMP "Your journal · ★": the app scrolled the screen by itself, 177 px down under the finger at once [9x; example, group; phone+tablet; Guide, land day (Athens)]
+FAIL JUMP "Your journal · ★★★★": the app scrolled the screen by itself, 177 px down under the finger at once [8x; example, group; phone+tablet; Guide, land day (Athens)]
+FAIL JUMP "Your journal · ★★": the app scrolled the screen by itself, 177 px down under the finger at once [8x; example, group; phone+tablet; Guide, land day (Athens)]
+FAIL JUMP "Memory video" (memmake): the app scrolled the screen by itself, 128 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [7x; during, group; phone; Home]
+FAIL JUMP "★" (raterow): the app scrolled the screen by itself, 63 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [7x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Your journal · ★★★★★": the app scrolled the screen by itself, 177 px down under the finger at once [7x; example, group; phone+tablet; Guide, land day (Athens)]
+FAIL JUMP "Your journal · ★★★": the app scrolled the screen by itself, 177 px down under the finger at once [7x; example, group; phone+tablet; Guide, land day (Athens)]
+FAIL JUMP "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it [5x; example, group; tablet; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Walk · 51 min": the app scrolled the screen by itself, 544 px up under the finger at once (scrollBy in window. < run < render) [4x; during, group; phone+tablet; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "★": things on the screen moved 250 px up under the finger at once: "Wikipedia: Ancient Agora of AthensAmerican School " (256 px) went away above it [4x; example, group; phone; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Mar 3 ↘ At sea Arriving · Flight arrives: time not given yet": things on the screen moved 70 px up under the finger at once: "When your flight lands in At sea (Wed Mar 3)" (60 px) went away above it [4x; odd; phone; Guide, sea day (At sea)]
+FAIL JUMP "Mar 3 ⚓ At sea Boarding · All aboard (time not given yet) Gu": things on the screen moved 70 px up under the finger at once: "All-aboard time on boarding day in At sea (Wed Mar" (60 px) went away above it [4x; odd; phone; Guide, sea day (At sea)]
+FAIL JUMP "Mar 3 ⚓ At sea In port · Ashore (time not given yet), all ab": things on the screen moved 70 px up under the finger at once: "The ship's arrival and all-aboard times in At sea " (60 px) went away above it [4x; odd; phone; Guide, sea day (At sea)]
+FAIL JUMP "✎ Rename" (daytitle): things on the screen moved 191 px down under the finger at once [3x; odd; phone; Guide, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)]
+FAIL JUMP "Light 2½ h" (daylen): things on the screen moved 55 px down under the finger at once: "Choose sights🧭 Get there More Plan this day ✨ Sug" (55 px) came in above it [3x; odd; tablet; Day plan, land day (no place)]
+FAIL JUMP "Make my storybook": the app scrolled the screen by itself, 73 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [2x; during; phone; Home]
+FAIL JUMP "Taxi or car · about 1 h 20 min": things on the screen moved 230 px up under the finger at once: "Use Ctrl + scroll to zoom the mapUse two fingers t" (260 px) went away above it [2x; example, group; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Bus · 1 h 55 min": things on the screen moved 1046 px up under the finger at once [2x; example, group; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "★": the app scrolled the screen by itself, 1849 px down under the finger at once (scrollTo in window. < toTop) [2x; example, group; phone; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Mark booked" (tixdone): things on the screen moved 898 px down under the finger at once [2x; group; phone+tablet; Trip]
+FAIL JUMP "Walk · 1 h 4 min": the app scrolled the screen by itself, 3445 px down under the finger at once (scrollTo in window. < toTop) [2x; group; phone+tablet; Day plan, land day (Athens)]
+FAIL JUMP "Taxi or car · about 12 min": things on the screen moved 92 px up under the finger at once: "Lunch at GH Attikos is a place to eat on the map b" (96 px) went away above it [1x; during; phone; Home]
+FAIL JUMP "Let's go" (tournext): things on the screen moved 59 px down under the finger at once: "Tour · Heraklion · Jul 5 Step 2 of 8 · planned for" (58 px) came in above it [1x; during; phone; Tour, port (today) day (Heraklion)]
+FAIL JUMP "Taxi or car · about 12 min · leave by 5:33 pm": the app scrolled the screen by itself, 83 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; during; phone; Trip]
+FAIL JUMP "Walk · 30 min": things on the screen moved 390 px down under the finger at once: "Metro M2 · 35 min · 1.5 miWalk 15 min to Akropoli," (395 px) came in above it [1x; during; phone; Trip]
+FAIL JUMP "Metro L5, Sagrada Família to Sant Pau | Dos de Maig · about ": things on the screen moved 170 px down under the finger once the screen settled: "9:00 am–6:00 pm9 h ✎ 5sights 3.0 miwalking Choose " (121 px) came in above it [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Walk · 59 min": the app scrolled the screen by itself, 163 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Your hotel in Heraklion" (needgo): things on the screen moved 60 px down under the finger at once [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Taxi or car · about 1 h 20 min": things on the screen moved 124 px up under the finger at once: "Walk 1 min to Catalunya. Metro L1, Catalunya to Es" (127 px) went away above it [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Taxi or car · about 14 min": the app scrolled the screen by itself, 62 px down under the finger at once (scrollBy in window. < run < render) [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Jul 5 ↘ Heraklion Arriving · Flight arrives: time not given ": things on the screen moved 116 px up under the finger at once: "When your flight lands in Heraklion (Mon Jul 5)You" (152 px) went away above it [1x; during; phone; Guide, port (today) day (Heraklion)]
+FAIL JUMP "Airport express bus · about 1 h 5 min · leave by 11:55 am": things on the screen moved 404 px down under the finger at once: "S1E 2 mi N WalkBus■ Hotel" (408 px) came in above it [1x; during; tablet; Trip]
+FAIL JUMP "Taxi or car · about 18 min": things on the screen moved 52 px up under the finger once the screen settled: "✓The day fits, with travel, meals and lines allowe" (55 px) went away above it [1x; during; tablet; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Walk · 32 min": things on the screen moved 1000 px up under the finger at once [1x; during; tablet; Day plan, port (today) day (Heraklion)]
+FAIL JUMP "Taxi or car · about 17 min": things on the screen moved 64 px up under the finger at once: "Tram Line 28, Municipio to Brasile / Imbarchi Caro" (77 px) went away above it [1x; during; tablet; Guide, port (today) day (Heraklion)]
+FAIL JUMP "Pick Amalfi": things on the screen moved 3465 px up under the finger once the screen settled [1x; example; phone; Guide, land day (Athens)]
+FAIL JUMP "Metro · 1 h 9 min": things on the screen moved 66 px up under the finger at once: "Panagia Kapnikarea: Shoot from a few meters up Erm" (66 px) went away above it [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Panagia Paraportiani church": the app scrolled the screen by itself, 1372 px down under the finger at once (scrollTo in window. < toTop) [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Walking route in Google Maps": things on the screen moved 872 px up under the finger once the screen settled [1x; example; phone; Day plan, embark day (Athens)]
+FAIL JUMP "Walk · 39 min": things on the screen moved 1158 px up under the finger at once [1x; example; phone; Day plan, land day (Athens)]
+FAIL JUMP "Taxi or car · about 12 min": things on the screen moved 422 px up under the finger at once [1x; example; phone; Day plan, land day (Athens)]
+FAIL JUMP "Ship's tour vs Kairoute · save about $6": the app scrolled the screen by itself, 137 px down under the finger at once [1x; example; phone; Day plan, port day (Heraklion)]
+FAIL JUMP "Money, manners and safety": things on the screen moved 321 px down under the finger at once [1x; example; phone; Choose sights, land day (Athens)]
+FAIL JUMP "Local words · Italian": things on the screen moved 525 px down under the finger at once: "Go deeper: the Bible and churchesSant'EustochiaThe" (452 px) came in above it [1x; example; phone; Choose sights, land day (Athens)]
+FAIL JUMP "Airport express bus · about 1 h 5 min · leave by 11:55 am": things on the screen moved 189 px down under the finger at once: "Walk · 19 min · 0.7 miUphill: about 30 m of climb," (208 px) came in above it [1x; example; tablet; Day plan, land day (Athens)]
+FAIL JUMP "Find official tickets ↗": things on the screen moved 1358 px up under the finger at once [1x; example; tablet; Day plan, land day (Athens)]
+FAIL JUMP "Taxi or car · about 13 min": things on the screen moved 64 px down under the finger at once [1x; example; tablet; Day plan, land day (Athens)]
+FAIL JUMP "Taxi or car · about 17 min": things on the screen moved 107 px up under the finger at once: "Trains, buses and boats for this ride haven't come" (106 px) went away above it [1x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Lyceum": things on the screen moved 865 px up under the finger at once [1x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Walk · 33 min": things on the screen moved 703 px up under the finger once the screen settled: "✓All 9 stops are named by at least two independent" (572 px) went away above it [1x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "▶ Play": the app scrolled the screen by itself, 154 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; group; phone; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Entrance fee not included · more": things on the screen moved 253 px up under the finger at once [1x; group; phone; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Taxi or car · about 14 min": things on the screen moved 135 px down under the finger at once: "Walk · 17 min · 0.7 miWalk · 17 minTaxi or car · a" (143 px) came in above it [1x; group; phone; Day plan, port day (Heraklion)]
+FAIL JUMP "Jul 5 ↗ Heraklion Leaving · Flight leaves: time not given ye": things on the screen moved 116 px up under the finger at once [1x; group; phone; Guide, port day (Heraklion)]
+FAIL JUMP "Jul 5 ↘ Heraklion Arriving · Flight arrives: time not given ": things on the screen moved 116 px up under the finger at once: "!Not ready for offline yetDownload for offline" (84 px) went away above it [1x; group; phone; Guide, port day (Heraklion)]
+FAIL JUMP "Panagia Kapnikarea": things on the screen moved 270 px up under the finger at once: "Lunch at Eteroclite bistro is a place to eat on th" (264 px) went away above it [1x; group; phone; Day plan, arrival by train day (Madrid)]
+FAIL JUMP "Train · 1 h 29 min · leave by 5:05 pm": things on the screen moved 141 px up under the finger once the screen settled: "€233getting around≈ $246 Tap to add what you spent" (135 px) went away above it [1x; group; phone; Day plan, embark day (Athens)]
+FAIL JUMP "Taxi or car · about 1 h 20 min": things on the screen moved 62 px up under the finger at once: "Metro L1, Catalunya to Espanya, then Train R5, Bar" (77 px) went away above it [1x; group; tablet; Day plan, arrival by flight day (Athens)]
+FAIL JUMP "Route and traffic in Google Maps": things on the screen moved 1220 px up under the finger once the screen settled [1x; group; tablet; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Walk · 45 min": things on the screen moved 350 px up under the finger at once: "Arrive9:00 amLeave9:40 am2 Sansevero Chapel (Veile" (324 px) went away above it [1x; group; tablet; Guide, arrival by flight day (Athens)]
+FAIL JUMP "Dinner: why here": things on the screen moved 106 px down under the finger at once: "Sunrise6:07 amMorning gold6:07 am–6:46 amEvening g" (96 px) came in above it [1x; group; tablet; Day plan, land day (Athens)]
+FAIL JUMP "Build the Vienna guide" (gen): things on the screen moved 55 px down under the finger at once: "Finding Vienna in travel guides and maps…" (41 px) came in above it [1x; odd; phone; Guide, land day (no place)]
+FAIL JUMP "Mar 2 ⌂ Lisbon Land day · 9:00 am–9:00 am Guide not built ye": things on the screen moved 118 px up under the finger at once: "Mar 1 ⌂ New dayLand day · 9:00 am–6:30 pmGuide not" (80 px) went away above it [1x; odd; phone; Trip]
+FAIL JUMP "Mar 2 ⌂ Lisbon Land day · 9:00 am–9:00 am Guide not built ye": things on the screen moved 60 px up under the finger at once: "New dayLand day · 9:00 am–6:00 pmGuide not built y" (68 px) went away above it [1x; odd; phone; Trip]
+FAIL JUMP "Mar 1 ⚓ New day In port · Ashore (time not given yet), all a": things on the screen moved 70 px up under the finger at once: "The ship's arrival and all-aboard times in this da" (60 px) went away above it [1x; odd; phone; Trip]
+FAIL JUMP "Mar 6 ⚓ Nowhereville-That-Does-Not-Exist Boarding · All aboa": things on the screen moved 94 px up under the finger at once: "All-aboard time on boarding day in Nowhereville-Th" (84 px) went away above it [1x; odd; phone; Trip]
+FAIL JUMP "Mar 6 ⚓ Nowhereville-That-Does-Not-Exist In port · Ashore (t": things on the screen moved 94 px up under the finger at once: "The ship's arrival and all-aboard times in Nowhere" (84 px) went away above it [1x; odd; phone; Trip]
+FAIL JUMP "Remove this day" (delday): things on the screen moved 445 px down under the finger at once [1x; odd; tablet; Trip]
+FAIL JUMP "About today's plan6 notes": things on the screen moved 68 px down under the finger at once [1x; odd; tablet; Trip]
+FAIL JUMP "End": things on the screen moved 55 px down under the finger at once: "9:00 am–10:30 am1 h 30 min ✎" (58 px) came in above it [1x; odd; tablet; Day plan, land day (no place)]
+FAIL JUMP "Start": things on the screen moved 55 px down under the finger at once: "10:30 am–11:30 am1 h ✎" (58 px) came in above it [1x; odd; tablet; Day plan, land day (no place)]
+FAIL LINK "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea [1x; group; phone; Guide, arrival by flight day (Athens)]
+FAIL STUCK "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens [14x; during, first, group; phone+tablet; Home]
+FAIL STUCK "e.g. Rome, Nashville, Juneau": still waiting 15 s later: Finding Lisbon in travel guides and maps… [2x; during, example; phone; Day plan, port (today) day (Heraklion)]
+FAIL STUCK "Build the Vienna guide" (gen): still waiting 15 s later: Finding Vienna in travel guides and maps… [1x; odd; phone; Guide, land day (no place)]
+FAIL STUCK "Build the guides for all 5 places" (genall): still waiting 15 s later: 5 of 5: starting Vienna… [1x; odd; phone; Guide, sea day (At sea)]
+FAIL UNSTEADY "Build the A very long name that goes on and on A very long n" (gen): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 209 px down under the finger at once [17x; odd; phone+tablet; Guide, land day (no place)]
+FAIL UNSTEADY "★" (raterow): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 925 px up under the finger at once [13x; during; phone+tablet; Home]
+FAIL UNSTEADY "e.g. Rome, Nashville, Juneau": on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps… [6x; during, example, first, group; phone+tablet; Home]
+FAIL UNSTEADY "Mark booked" (tixdone): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 334 px up under the finger at once: "Getting around todayWalk: 7 legs · Taxi or car: 4 " (266 px) went away above it [6x; example, group; tablet+phone; Day plan, land day (Athens)]
+FAIL UNSTEADY "Walking route in Google Maps": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [5x; example, group; tablet+phone; Guide, land day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 54 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 2477 px down under the finger once the screen settled [4x; during, example, group; phone+tablet; Day plan, port (today) day (Heraklion)]
+FAIL UNSTEADY "Bus AA960D + 1 change · 2 h 32 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 106 px up under the finger once the screen settled: "7sights 4.1 miwalking Choose sights🧭 Get there Mo" (109 px) went away above it [4x; example, group; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Zoom out": on the second try only: JUMP, things on the screen moved 603 px down under the finger at once (the control itself moved) [4x; example, group; phone; Guide, arrival by flight day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [4x; example, group; phone+tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Airport express bus · about 1 h 5 min · leave by 11:55 am": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [4x; example, group; tablet+phone; Day plan, land day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 1 h 2 min · leave by 11:58 am": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [4x; group; phone; Trip]
+FAIL UNSTEADY "How you get to Lisbon": on the second try only: DEAD, nothing a traveler can see, hear or get happened [3x; during, example; phone+tablet; Home]
+FAIL UNSTEADY "e.g. Athens, Lisbon, Nashville": on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen [3x; during, first, group; tablet; Home]
+FAIL UNSTEADY "How you leave Lisbon to go home": on the second try only: DEAD, nothing a traveler can see, hear or get happened [3x; during, example, first; tablet+phone; Home]
+FAIL UNSTEADY "Your journal · ★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [3x; example, group; phone; Guide, arrival by train day (Madrid)]
+FAIL UNSTEADY "Philopappos Hill": on the second try only: DEAD, nothing a traveler can see, hear or get happened [3x; group; phone+tablet; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Piazza del Plebiscito and the Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1624 px down under the finger at once [3x; group; phone+tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Find official tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1079 px up under the finger at once [3x; group; phone+tablet; Guide, land day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 274 px up under the finger at once: "Walk 6 min to Barcelona - Plaça Catalunya, runs ab" (274 px) went away above it [3x; group; phone+tablet; Day plan, embark day (Athens)]
+FAIL UNSTEADY "Make my storybook": on the second try only: STUCK, still waiting 15 s later: Day 1 of 22: Athens [3x; group; tablet; Tour, port day (Heraklion)]
+FAIL UNSTEADY "Piazza Navona": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px down under the finger once the screen settled (the control itself moved) [2x; during, group; phone+tablet; Day plan, port (today) day (Heraklion)]
+FAIL UNSTEADY "Add the port agent's phone": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [2x; during; tablet; Tour, port (today) day (Heraklion)]
+FAIL UNSTEADY "e.g. Piraeus (Athens)": on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen [2x; during; tablet; Tour, port (today) day (Heraklion)]
+FAIL UNSTEADY "Taxi or car · about 17 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 64 px up under the finger at once: "Tram Line 28, Municipio to Brasile / Imbarchi Caro" (77 px) went away above it [2x; during, group; tablet+phone; Trip]
+FAIL UNSTEADY "Fill them in": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [2x; example, odd; phone+tablet; Home]
+FAIL UNSTEADY "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [2x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Local favorites": on the second try only: JUMP, the app scrolled the screen by itself, 557 px up under the finger at once (scrollBy in window. < scrollIt < https) [2x; example; phone; Choose sights, arrival by flight day (Athens)]
+FAIL UNSTEADY "Famous": on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: div.meter "Walking and rides 1 h 9 min Nothing pick" lies over it [2x; example; phone; Choose sights, embark day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 1 h 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 280 px up under the finger once the screen settled: "Today's costs · 2 people €10tickets≈ $11 Tap to ad" (276 px) went away above it [2x; example, group; tablet+phone; Guide, land day (Athens)]
+FAIL UNSTEADY "Your journal · ★★": on the second try only: DEAD, nothing a traveler can see, hear or get happened [2x; example, group; tablet+phone; Guide, arrival by train day (Madrid)]
+FAIL UNSTEADY "Teatro di San Carlo": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 67 px up under the finger at once (the control itself moved) (scrollTop in https < render) [2x; example, group; tablet+phone; Trip]
+FAIL UNSTEADY "Dinner: why here": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 82 px down under the finger at once: "What we checked for this day 2 things to double-ch" (83 px) came in above it [2x; example, group; tablet+phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Train C10 · 48 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 75 px down under the finger once the screen settled: "Walk · 17 minTaxi or car · about 13 min" (78 px) came in above it [2x; group; phone; Trip]
+FAIL UNSTEADY "La Rambla & La Boqueria market": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [2x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 12 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 65 px up under the finger once the screen settled (the control itself moved) (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill; scrollTop in https < render; scrollTop in run < render < https) [2x; group; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Build the guides for all 5 places" (genall): on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 172 px down under the finger once the screen settled: "Build the guides for A very long name that goes on" (169 px) came in above it [2x; odd; tablet; Trip]
+FAIL UNSTEADY "Taxi or car · about 12 min · leave by 5:33 pm": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 83 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; during; phone; Home]
+FAIL UNSTEADY "Walk · 55 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 544 px up under the finger at once (scrollBy in window. < run < render) [1x; during; phone; Home]
+FAIL UNSTEADY "Sagrada Família": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 2442 px down under the finger at once [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL UNSTEADY "Castel Sant'Angelo": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px up under the finger at once: "This day has 5 h 43 min of travel for 5 h 40 min a" (83 px) went away above it [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL UNSTEADY "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px up under the finger at once: "Lunch at Osteria Pizzeria Come Va? is a place to e" (96 px) went away above it [1x; during; phone; Day plan, port (today) day (Heraklion)]
+FAIL UNSTEADY "Metro L5, Sagrada Família to Sant Pau | Dos de Maig · about ": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 87 px down under the finger once the screen settled (the control itself moved): "9:00 am–6:00 pm9 h ✎ 5sights 3.0 miwalking Choose " (115 px) came in above it [1x; during; tablet; Day plan, port (today) day (Heraklion)]
+FAIL UNSTEADY "Taxi or car · about 17 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 63 px up under the finger at once: "Walk 8 min to Brasile / Imbarchi Caronte. Tram Lin" (63 px) went away above it [1x; during; tablet; Guide, port (today) day (Heraklion)]
+FAIL UNSTEADY "e.g. Barcelona": on the first try only (not on a second, freshly opened app): WIDE, the page became 1174 px wider than the screen [1x; example; phone; Home]
+FAIL UNSTEADY "Your journal · ★★★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [1x; example; phone; Guide, land day (Athens)]
+FAIL UNSTEADY "■ Stop audio": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 88 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; example; phone; Guide, land day (Athens)]
+FAIL UNSTEADY "Book tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 818 px down under the finger at once [1x; example; phone; Trip]
+FAIL UNSTEADY "Departure times in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 99 px down under the finger at once: "What we checked for this day 4 things to double-ch" (99 px) came in above it [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Walk · 59 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 163 px up under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Train · 1 h 25 min · leave by 5:09 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 209 px down under the finger at once [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 12 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px down under the finger at once: "Until7:01 pm+Free time: 1 h 21 min Yours to spend " (102 px) came in above it [1x; example; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "What did you think? Anything to remember?": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 316 px down under the finger at once: "Welcome to the Agora, the heart of ancient Athens." (303 px) came in above it [1x; example; phone; Guide, arrival by flight day (Athens)]
+FAIL UNSTEADY "More about today": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 171 px down under the finger at once: "9:00 am–6:00 pm9 h ✎ 6sights 2.4 miwalking Choose " (187 px) came in above it [1x; example; phone; Day plan, land day (Athens)]
+FAIL UNSTEADY "Lunch: why here": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 319 px up under the finger at once [1x; example; phone; Day plan, port day (Heraklion)]
+FAIL UNSTEADY "Casa Milà (La Pedrera)": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 813 px down under the finger at once [1x; example; phone; Day plan, arrival by ship day (Barcelona)]
+FAIL UNSTEADY "kairoute" (lobby): on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: button.daychip "Jun 30 · Athens" lies over it [1x; example; phone; Choose sights, land day (Athens)]
+FAIL UNSTEADY "Pick Corinth Canal": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 174 px up under the finger once the screen settled: "Acropolis promenade (Dionysiou Areopagitou and Apo" (178 px) went away above it [1x; example; phone; Choose sights, land day (Athens)]
+FAIL UNSTEADY "Your journal · ★★★★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened [1x; example; tablet; Guide, arrival by train day (Madrid)]
+FAIL UNSTEADY "Taxi or car · about 27 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 127 px up under the finger at once: "Walk 15 min to Piraeus. 17 min ride (6 stops), the" (148 px) went away above it [1x; example; tablet; Trip]
+FAIL UNSTEADY "Walk · 45 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 165 px down under the finger at once: "Arrive7:54 amLeave8:29 am1 Spaccanapoli and the hi" (164 px) came in above it [1x; example; tablet; Trip]
+FAIL UNSTEADY "Bus 151 · 50 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 56 px up under the finger at once (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill; scrollTop in https < render; scrollTop in run < render < https) [1x; example; tablet; Trip]
+FAIL UNSTEADY "Montserrat monastery": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 195 px down under the finger at once (the control itself moved) [1x; example; tablet; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Clara (Woman, American, warm) Maya (Woman, American, bright)": on the first try only (not on a second, freshly opened app): ERROR, the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus') [1x; example; tablet; Tour, embark day (Athens)]
+FAIL UNSTEADY "Museo di Capodimonte": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 113 px up under the finger once the screen settled (scrollTop in https < render; scrollTop in https < render < apply) [1x; example; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Temple of Artemis": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 59 px down under the finger at once: "Walk · 1 hTaxi or car · about 18 min" (36 px) came in above it [1x; example; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 364 px up under the finger once the screen settled (the control itself moved) [1x; example; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Train C1 + 1 change · 35 min · leave by 12:02 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 189 px down under the finger at once: "S12E 2 mi N Use Ctrl + scroll to zoom the mapUse t" (249 px) came in above it [1x; example; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Plaza de España": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 198 px down under the finger at once (the control itself moved) [1x; example; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "See what fits": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 68 px down under the finger at once: "National Archaeological Museum: Photograph the Art" (66 px) came in above it [1x; group; phone; Trip]
+FAIL UNSTEADY "Basilica of Saint John": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: "!1 of 5 stops are named by two or more sources. Fe" (96 px) went away above it [1x; group; phone; Trip]
+FAIL UNSTEADY "Prado Museum": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 148 px down under the finger once the screen settled: "Walk · 15 min · 0.7 miWalk · 15 minTaxi or car · a" (149 px) came in above it [1x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Route and traffic in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: "Trains, buses and boats for this ride haven't come" (106 px) went away above it [1x; group; phone; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "🎧 Play with earbuds": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 176 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; group; phone; Guide, arrival by flight day (Athens)]
+FAIL UNSTEADY "Entrance fee not included · more": on the second try only: DEAD, nothing a traveler can see, hear or get happened [1x; group; phone; Guide, arrival by flight day (Athens)]
+FAIL UNSTEADY "Santa Maria del Mar": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 357 px up under the finger at once: "Arrive9:57 amLeave10:57 am2 Gothic Quarter & Cathe" (313 px) went away above it [1x; group; phone; Day plan, port day (Heraklion)]
+FAIL UNSTEADY "Walk · 11 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 138 px up under the finger at once: "€5getting around≈ $5 Tap to add what you spent" (135 px) went away above it [1x; group; phone; Day plan, land day (Athens)]
+FAIL UNSTEADY "National Garden": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 116 px up under the finger at once: "Fri Jul 2 · Athens · Land dayAthens ✎ RenameLock t" (104 px) went away above it [1x; group; phone; Day plan, land day (Athens)]
+FAIL UNSTEADY "▶ Play": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 66 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https) [1x; group; phone; Guide, land day (Athens)]
+FAIL UNSTEADY "Almudena Cathedral": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 422 px down under the finger at once: "S12L345 0.25 mi N Use Ctrl + scroll to zoom the ma" (355 px) came in above it [1x; group; phone; Day plan, embark day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 13 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 56 px down under the finger once the screen settled (the control itself moved): "2.3 miwalking" (58 px) came in above it [1x; group; tablet; Day plan, arrival by flight day (Athens)]
+FAIL UNSTEADY "Walk · 27 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 66 px up under the finger at once (the control itself moved) (scrollTop in https < render < redrawStill) [1x; group; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Roman Agora and Tower of the Winds": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1597 px down under the finger at once (the control itself moved) [1x; group; tablet; Day plan, land day (Athens)]
+FAIL UNSTEADY "Taxi or car · about 20 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 188 px up under the finger once the screen settled (scrollTop in https < render; scrollTop in run < render < https) [1x; group; tablet; Day plan, sea day (At sea)]
+FAIL UNSTEADY "Walk · 22 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 69 px down under the finger at once: "The porch 10:52 amUnder the dome 10:58 amA temple " (66 px) came in above it [1x; group; tablet; Day plan, embark day (Athens)]
+FAIL WIDE "e.g. Rome, Nashville, Juneau": the page became 1628 px wider than the screen [3x; example, group; tablet; Day plan, embark day (Athens)]
+FAIL WIDE "e.g. Athens, Lisbon, Nashville": the page became 1174 px wider than the screen [1x; during; phone; Home]
+FAIL WIDE "e.g. Barcelona": the page became 306 px wider than the screen [1x; first; tablet; First open]
+NOT PRESSED action "addplace"
+NOT PRESSED action "asknoticeok"
+NOT PRESSED action "asktime"
+NOT PRESSED action "bonusadd"
+NOT PRESSED action "bonusskip"
+NOT PRESSED action "bookremove"
+NOT PRESSED action "camclose"
+NOT PRESSED action "campick"
+NOT PRESSED action "camplay"
+NOT PRESSED action "cardclose"
+NOT PRESSED action "changetrip"
+NOT PRESSED action "clearanchor"
+NOT PRESSED action "clearkey"
+NOT PRESSED action "closedmove"
+NOT PRESSED action "closedswap"
+NOT PRESSED action "daytitleauto"
+NOT PRESSED action "earlystart"
+NOT PRESSED action "esimback"
+NOT PRESSED action "esimbuy"
+NOT PRESSED action "esimclose"
+NOT PRESSED action "esimnext"
+NOT PRESSED action "esimopen"
+NOT PRESSED action "esimphones"
+NOT PRESSED action "esimpick"
+NOT PRESSED action "esimundo"
+NOT PRESSED action "fitday"
+NOT PRESSED action "fitleave"
+NOT PRESSED action "fitmove"
+NOT PRESSED action "fittime"
+NOT PRESSED action "fixstops"
+NOT PRESSED action "gtmap"
+NOT PRESSED action "livealerts"
+NOT PRESSED action "livegps"
+NOT PRESSED action "memsave"
+NOT PRESSED action "memshare"
+NOT PRESSED action "moretrips"
+NOT PRESSED action "mytrips"
+NOT PRESSED action "nightdep"
+NOT PRESSED action "offback"
+NOT PRESSED action "offlater"
+NOT PRESSED action "opentrip"
+NOT PRESSED action "orderback"
+NOT PRESSED action "orderkeep"
+NOT PRESSED action "orderreset"
+NOT PRESSED action "parsetrip"
+NOT PRESSED action "picks"
+NOT PRESSED action "piersearch"
+NOT PRESSED action "pointpick"
+NOT PRESSED action "readyorderno"
+NOT PRESSED action "readyorderyes"
+NOT PRESSED action "ridechangeok"
+NOT PRESSED action "rideundo"
+NOT PRESSED action "savekey"
+NOT PRESSED action "shiptimes"
+NOT PRESSED action "shipuseread"
+NOT PRESSED action "sortagain"
+NOT PRESSED action "syncnow"
+NOT PRESSED action "syncoff"
+NOT PRESSED action "wxkeep"
+NOT PRESSED action "wxswap"
+NOT PRESSED action "wxundo"
+NOT TESTED trip rail was not in this run
+NOT TESTED trip port was not in this run
+NOT TESTED trip ferry was not in this run
+NOT PRESSED [during phone / Home] 532 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during phone / Trip] 38 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during phone / Day plan, port (today) day (Heraklion)] 539 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during phone / Guide, port (today) day (Heraklion)] 490 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during tablet / Home] 496 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during tablet / Trip] 72 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during tablet / Day plan, port (today) day (Heraklion)] 456 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [during tablet / Guide, port (today) day (Heraklion)] 583 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Guide, land day (Athens)] 91 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Trip] 105 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Tour, land day (Athens)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Tour, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Tour, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Tour, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Day plan, arrival by flight day (Athens)] 232 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Day plan, embark day (Athens)] 80 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Day plan, sea day (At sea)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Day plan, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Journal] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Choose sights, arrival by flight day (Athens)] 345 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Choose sights, sea day (At sea)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Choose sights, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Settings] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Guide, arrival by flight day (Athens)] 98 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Guide, sea day (At sea)] 205 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Guide, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Day plan, land day (Athens)] 124 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Day plan, arrival by ship day (Barcelona)] 51 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Day plan, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Choose sights, land day (Athens)] 299 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example phone / Choose sights, land day (Athens)] 118 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Choose sights, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Choose sights, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example phone / Choose sights, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Guide, land day (Athens)] 32 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example tablet / Trip] 164 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Tour, land day (Athens)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Tour, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Tour, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Tour, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, arrival by flight day (Athens)] 205 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example tablet / Day plan, embark day (Athens)] 181 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, sea day (At sea)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Journal] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, arrival by flight day (Athens)] 248 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example tablet / Choose sights, arrival by flight day (Athens)] 217 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, embark day (Athens)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, sea day (At sea)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Settings] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Guide, arrival by flight day (Athens)] 94 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example tablet / Guide, sea day (At sea)] 92 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Guide, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, land day (Athens)] 41 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example tablet / Day plan, land day (Athens)] 284 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Day plan, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, land day (Athens)] 244 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [example tablet / Choose sights, land day (Athens)] 215 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [example tablet / Choose sights, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [first phone / First open] 287 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [first tablet / First open] 282 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Guide, embark day (Athens)] 479 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Day plan, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Tour, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Day plan, arrival by flight day (Athens)] 17 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Day plan, arrival by flight day (Athens)] 273 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Tour, embark day (Athens)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Guide, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Settings] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Guide, arrival by flight day (Athens)] 127 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Day plan, port day (Heraklion)] 521 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Tour, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Guide, port day (Heraklion)] 432 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Day plan, departure day (Barcelona)] 205 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Day plan, departure day (Barcelona)] 320 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Day plan, land day (Athens)] 63 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Day plan, land day (Athens)] 104 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Tour, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Guide, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Guide, land day (Athens)] 97 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Guide, land day (Athens)] 27 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Day plan, sea day (At sea)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Tour, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Guide, sea day (At sea)] 326 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Day plan, arrival by train day (Madrid)] 269 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group phone / Day plan, embark day (Athens)] 512 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Guide, arrival by train day (Madrid)] 36 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group phone / Guide, arrival by train day (Madrid)] 219 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Trip] 107 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Guide, embark day (Athens)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Day plan, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Tour, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Day plan, arrival by flight day (Athens)] 19 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Day plan, arrival by flight day (Athens)] 280 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Tour, embark day (Athens)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Guide, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Settings] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Guide, arrival by flight day (Athens)] 137 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Day plan, port day (Heraklion)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Tour, arrival by ship day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Guide, port day (Heraklion)] 543 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Day plan, departure day (Barcelona)] 502 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Day plan, land day (Athens)] 98 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Guide, departure day (Barcelona)] 134 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Guide, departure day (Barcelona)] 427 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Guide, land day (Athens)] 254 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Day plan, sea day (At sea)] 358 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Tour, departure day (Barcelona)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Guide, sea day (At sea)] 19 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Guide, sea day (At sea)] 461 presses on this screen were not made: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Day plan, arrival by train day (Madrid)] this screen was not walked: the time allowed for the run (140 min) was used up
+NOT PRESSED [group tablet / Day plan, embark day (Athens)] 563 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Guide, arrival by train day (Madrid)] 98 presses on this screen were not made: the limit of 700 presses a screen was reached
+NOT PRESSED [group tablet / Guide, arrival by train day (Madrid)] 201 presses on this screen were not made: the time allowed for the run (140 min) was used up
+
+Every button pressed: 33505 presses, 176 screens, 589 failures in 233 classes, 123 of 184 action names pressed, 61 NOT PRESSED, 0 cannot be pressed

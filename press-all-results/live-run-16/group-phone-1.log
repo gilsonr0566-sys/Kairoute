@@ -1,0 +1,23 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   4 screens: trip, guide:embark, plan:arrival by ship, tour:arrival by train
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide] "See what fits": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 68 px down under the finger at once: "National Archaeological Museum: Photograph the Art" (66 px) came in above it
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 12 · Naples] "Teatro di San Carlo": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 341 px up under the finger once the screen settled: "Getting around todayWalk: 8 legs · Taxi or car: 3 " (350 px) went away above it
+FAIL JUMP [group phone / Trip / + Add a port day > Build the guide > Jul 2 · Athens] "Mark booked": things on the screen moved 898 px down under the finger at once
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 6 · Kusadasi] "Basilica of Saint John": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: "!1 of 5 stops are named by two or more sources. Fe" (96 px) went away above it
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 12 · Naples] "Mark booked": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 677 px down under the finger at once: "Metro L1 · 26 min · 1.3 miWalk 5 min to Municipio," (485 px) came in above it
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 20 · Madrid] "Taxi or car · about 1 h 2 min · leave by 11:58 am": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 20 · Madrid] "Taxi or car · about 1 h 2 min · leave by 11:58 am": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 142 px up under the finger at once
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 4 · Athens] "Taxi or car · about 54 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1153 px up under the finger at once
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 19 · Madrid] "Train C10 · 48 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 75 px down under the finger once the screen settled: "Walk · 17 minTaxi or car · about 13 min" (78 px) came in above it
+NOTE UNSTEADY [group phone / Trip / + Add a port day > Build the guide > Jul 11 · Messina] "Taxi or car · about 17 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 147 px up under the finger at once: "Tram Line 28, Municipio to Brasile / Imbarchi Caro" (96 px) went away above it
+   group phone Trip: 624 presses, 9 with a failure, 7706 s
+FAIL STUCK [group phone / Guide, embark day (Athens) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [group phone / Guide, embark day (Athens) / Journal] "Memory video": the app scrolled the screen by itself, 120 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+NOT PRESSED [group phone / Guide, embark day (Athens)] 479 presses: the time allowed for the run was used up
+   group phone Guide, embark day (Athens): 253 presses, 2 with a failure, 1271 s
+NOT PRESSED [group phone / Day plan, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [group phone / Tour, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 35 asked for, 0 do not exist
+
+Every button pressed: 772 presses on 4 screens; 3 with a failure; 0 greyed out; 3 screens cut short

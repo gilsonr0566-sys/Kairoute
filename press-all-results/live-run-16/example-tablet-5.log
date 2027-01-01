@@ -1,0 +1,15 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: guide:arrival by flight, guide:embark, guide:sea, guide:departure
+FAIL DEAD [example tablet / Guide, arrival by flight day (Athens) / How we know > 2 Panathenaic Stadium] "Athenian Agora | American School of Classical Studies at Ath": nothing a traveler can see, hear or get happened
+   example tablet Guide, arrival by flight day (Athens): 700 presses, 1 with a failure, 4937 s
+   example tablet Guide, embark day (Athens): 35 presses, 0 with a failure, 221 s
+FAIL DEAD [example tablet / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Guide, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOT PRESSED [example tablet / Guide, sea day (At sea)] 92 presses: the time allowed for the run was used up
+   example tablet Guide, sea day (At sea): 467 presses, 2 with a failure, 3847 s
+NOT PRESSED [example tablet / Guide, departure day (Barcelona)] the time allowed for the run was used up
+FAIL LINK [example tablet / Guide, arrival by flight day (Athens)] "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea
+   links the app offered: 36 asked for, 1 do not exist
+
+Every button pressed: 1016 presses on 4 screens; 4 with a failure; 11 greyed out; 3 screens cut short

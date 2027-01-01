@@ -1,0 +1,17 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: trip, tour:land, tour:port, tour:arrival by ship, tour:arrival by train
+FAIL STUCK [example phone / Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL DEAD [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 1 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 1 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 1 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 2 · Athens] "Book tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 818 px down under the finger at once
+NOT PRESSED [example phone / Trip] 105 presses: the time allowed for the run was used up
+   example phone Trip: 541 presses, 5 with a failure, 9015 s
+NOT PRESSED [example phone / Tour, land day (Athens)] the time allowed for the run was used up
+NOT PRESSED [example phone / Tour, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [example phone / Tour, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example phone / Tour, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 25 asked for, 0 do not exist
+
+Every button pressed: 489 presses on 5 screens; 4 with a failure; 1 greyed out; 5 screens cut short

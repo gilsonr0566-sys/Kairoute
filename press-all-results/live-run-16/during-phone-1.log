@@ -1,0 +1,26 @@
+
+== during phone: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   2 screens: lobby, tour:port (today)
+FAIL WIDE [during phone / Home / Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1174 px wider than the screen
+NOTE UNSTEADY [during phone / Home / Continue trip > Jul 4 · Athens] "★": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 925 px up under the finger at once
+FAIL JUMP [during phone / Home / Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 694 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during phone / Home / Plan a new trip > Personalize first] "How you get to Lisbon": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [during phone / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 950 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during phone / Home / Continue trip > Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL JUMP [during phone / Home / Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 662 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during phone / Home / Continue trip > Jul 6 · Kusadasi] "Taxi or car · about 12 min · leave by 5:33 pm": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 83 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL JUMP [during phone / Home / Continue trip > Jul 2 · Athens] "Taxi or car · about 12 min": things on the screen moved 92 px up under the finger at once: "Lunch at GH Attikos is a place to eat on the map b" (96 px) went away above it
+FAIL JUMP [during phone / Home / Continue trip > Journal] "Memory video": the app scrolled the screen by itself, 128 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL STUCK [during phone / Home / Continue trip > Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [during phone / Home / Continue trip > Journal] "Make my storybook": the app scrolled the screen by itself, 73 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+NOTE UNSTEADY [during phone / Home / Continue trip > Jul 3 · Athens] "Walk · 55 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 544 px up under the finger at once (scrollBy in window. < run < render)
+   during phone Home: 700 presses, 11 with a failure, 2709 s
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion)] "Let's go": things on the screen moved 59 px down under the finger at once: "Tour · Heraklion · Jul 5 Step 2 of 8 · planned for" (58 px) came in above it
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion) / kairoute > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 694 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion) / kairoute > Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 662 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL DEAD [during phone / Tour, port (today) day (Heraklion) / kairoute > Plan a new trip > Personalize first] "How you leave Lisbon to go home": nothing a traveler can see, hear or get happened
+FAIL JUMP [during phone / Tour, port (today) day (Heraklion) / kairoute > Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 950 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   during phone Tour, port (today) day (Heraklion): 344 presses, 4 with a failure, 1300 s
+   links the app offered: 24 asked for, 0 do not exist
+
+Every button pressed: 966 presses on 2 screens; 11 with a failure; 1 greyed out; 1 screens cut short

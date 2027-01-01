@@ -1,0 +1,30 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: lobby, guide:land, guide:port, guide:arrival by ship, guide:arrival by train
+FAIL DEAD [example tablet / Home / Plan a new trip > Personalize first] "Fill them in": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Home / Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [example tablet / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL DEAD [example tablet / Home / Plan a new trip > Personalize first] "How you get to Lisbon": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Home / Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   example tablet Home: 328 presses, 3 with a failure, 863 s
+FAIL DEAD [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Jul 13 Rome > Open the day plan] "Taxi or car · about 1 h 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 280 px up under the finger once the screen settled: "Today's costs · 2 people €10tickets≈ $11 Tap to ad" (276 px) went away above it
+NOTE UNSTEADY [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Jul 13 Rome > Open the day plan] "Walking route in Google Maps": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Guide, land day (Athens) / Jul 10 · At sea > Jul 13 Rome > Open the day plan] "Walking route in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 265 px down under the finger at once
+   example tablet Guide, land day (Athens): 700 presses, 5 with a failure, 4908 s
+   example tablet Guide, port day (Heraklion): 82 presses, 0 with a failure, 414 s
+FAIL DEAD [example tablet / Guide, arrival by ship day (Barcelona) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+   example tablet Guide, arrival by ship day (Barcelona): 151 presses, 1 with a failure, 691 s
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 175 px down under the finger at once
+NOTE UNSTEADY [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+NOTE UNSTEADY [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+   example tablet Guide, arrival by train day (Madrid): 71 presses, 5 with a failure, 425 s
+   links the app offered: 28 asked for, 0 do not exist
+
+Every button pressed: 1171 presses on 5 screens; 12 with a failure; 0 greyed out; 1 screens cut short

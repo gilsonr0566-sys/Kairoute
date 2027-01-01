@@ -1,0 +1,5169 @@
+{
+ "live": true,
+ "url": "https://gilsonr0566-sys.github.io/Kairoute-Beta2/",
+ "presses": 33505,
+ "screens": 176,
+ "failed": 589,
+ "classes": [
+  {
+   "rule": "COVERED",
+   "control": "data filter tap \"All\"",
+   "label": "All",
+   "act": "",
+   "why": "a finger cannot reach it: div.meter \"Visits 2 h 45 min · Lunch 20 min · Walki\" lies over it",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, arrival by flight day (Athens)",
+    "Choose sights, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "COVERED",
+   "control": "data filter tap \"Must-sees\"",
+   "label": "Must-sees",
+   "act": "",
+   "why": "a finger cannot reach it: div.meter \"Visits 2 h 45 min · Lunch 20 min · Walki\" lies over it",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, arrival by flight day (Athens)",
+    "Choose sights, embark day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "COVERED",
+   "control": "data filter tap \"Local favorites\"",
+   "label": "Local favorites",
+   "act": "",
+   "why": "a finger cannot reach it: div.meter \"Walking and rides 1 h 9 min Nothing pick\" lies over it",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, embark day (Athens)",
+    "Choose sights, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "COVERED",
+   "control": "act lobby",
+   "label": "Home",
+   "act": "lobby",
+   "why": "a finger cannot reach it: b \"Jul 3\" lies over it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, arrival by flight day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "COVERED",
+   "control": "data filter tap \"Famous\"",
+   "label": "Famous",
+   "act": "",
+   "why": "a finger cannot reach it: div.meter \"Visits 2 h 35 min · Lunch 1 h · Walking \" lies over it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, arrival by flight day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "DEAD",
+   "control": "tap \"Show where I am on the map\"",
+   "label": "Show where I am on the map",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 35,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group",
+    "odd"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Guide, land day (Athens)",
+    "Trip",
+    "Day plan, arrival by flight day (Athens)",
+    "Guide, arrival by flight day (Athens)",
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jun 30 · Athens"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "tap \"Zoom out\"",
+   "label": "Zoom out",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 30,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group",
+    "odd"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Trip",
+    "Day plan, arrival by flight day (Athens)",
+    "Guide, sea day (At sea)",
+    "Day plan, land day (Athens)",
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "Jun 30 · Athens"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "tap \"Zoom in\"",
+   "label": "Zoom in",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 27,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group",
+    "odd"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Trip",
+    "Guide, sea day (At sea)",
+    "Day plan, land day (Athens)",
+    "Day plan, arrival by ship day (Barcelona)",
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jun 30 · Athens"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "act gen",
+   "label": "Build the guide",
+   "act": "gen",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 16,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, land day (no place)",
+    "Trip",
+    "Tour, land day (no place)",
+    "Day plan, land day (no place)",
+    "Choose sights, land day (no place)",
+    "Guide, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Lunch: drag, or use the up and down\"",
+   "label": "Move Lunch: drag, or use the up and down arrow keys",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 9,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)",
+    "Day plan, land day (Athens)",
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "act genall",
+   "label": "Build the guides for A very long name that goes on and on A ",
+   "act": "genall",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 9,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip",
+    "Tour, sea day (At sea)",
+    "Day plan, sea day (At sea)",
+    "Choose sights, sea day (At sea)",
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Build the guides for all 5 places"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "link \"See photos\"",
+   "label": "See photos",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 5,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by ship day (Barcelona)",
+    "Guide, port day (Heraklion)",
+    "Guide, sea day (At sea)",
+    "Guide, departure day (Barcelona)"
+   ],
+   "path": [
+    "Hours, tickets and photo tips"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data tixurl link \"Book tickets ↗\"",
+   "label": "Book tickets ↗",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 5,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "first",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)",
+    "Day plan, land day (Athens)",
+    "First open",
+    "Guide, departure day (Barcelona)"
+   ],
+   "path": [
+    "Jul 15 · Barcelona"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "fold \"The story\"",
+   "label": "The story",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by train day (Madrid)",
+    "Guide, arrival by flight day (Athens)",
+    "Guide, sea day (At sea)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Temple of Olympian Zeus and Hadrian\"",
+   "label": "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data tixurl link \"Ticket site ↗\"",
+   "label": "Ticket site ↗",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "first",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)",
+    "First open",
+    "Day plan, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 15 · Barcelona",
+    "Mark booked"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Agia Ekaterini (St Catherine's Chur\"",
+   "label": "Move Agia Ekaterini (St Catherine's Church): drag, or use th",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Plaka and Anafiotika: drag, or use \"",
+   "label": "Move Plaka and Anafiotika: drag, or use the up and down arro",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data f,ts tap \"How you leave Lisbon to go home\"",
+   "label": "How you leave Lisbon to go home",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "odd"
+   ],
+   "where": [
+    "Tour, port (today) day (Heraklion)",
+    "Home"
+   ],
+   "path": [
+    "kairoute",
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Monastiraki and the flea market: dr\"",
+   "label": "Move Monastiraki and the flea market: drag, or use the up an",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Acropolis and Parthenon: drag, or u\"",
+   "label": "Move Acropolis and Parthenon: drag, or use the up and down a",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Athens Cathedral and the Little Met\"",
+   "label": "Move Athens Cathedral and the Little Metropolis: drag, or us",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Areopagus (Mars Hill): drag, or use\"",
+   "label": "Move Areopagus (Mars Hill): drag, or use the up and down arr",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Acropolis promenade (Dionysiou Areo\"",
+   "label": "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Ancient Agora: drag, or use the up \"",
+   "label": "Move Ancient Agora: drag, or use the up and down arrow keys",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,23.734 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 17 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)",
+    "Day plan, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 3 · Athens",
+    "Walk · 55 min"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "link \"Official site ↗\"",
+   "label": "Official site ↗",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, sea day (At sea)",
+    "Guide, arrival by flight day (Athens)",
+    "Guide, departure day (Barcelona)"
+   ],
+   "path": [
+    "Jun 30 · Athens",
+    "Hours, tickets and photo tips"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "act prevday",
+   "label": "‹",
+   "act": "prevday",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, land day (no place)",
+    "Day plan, land day (no place)",
+    "Choose sights, land day (no place)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "DEAD",
+   "control": "link \"Athenian Agora | American School of Clas\"",
+   "label": "Athenian Agora | American School of Classical Studies at Ath",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "How we know",
+    "1 Panagia Kapnikarea"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "tap \"Compare\"",
+   "label": "Compare",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, port day (Heraklion)",
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "More about today",
+    "Ship's tour vs Kairoute"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data f,ts tap \"Fill them in\"",
+   "label": "Fill them in",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "odd"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data f,ts tap \"How you get to Lisbon\"",
+   "label": "How you get to Lisbon",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "odd"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "act raterow",
+   "label": "★",
+   "act": "raterow",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 3 · Athens"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data jump tap \"# Classical Athens\"",
+   "label": "2 Classical Athens",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Guide, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 2 · Athens",
+    "3 Monastiraki and the flea market"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,23.722 tap \"Metro M# · # min\"",
+   "label": "Metro M2 · 49 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Continue trip",
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "fold \"Your journal · ★★★★★\"",
+   "label": "Your journal · ★★★★★",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "fold \"Your journal · ★★\"",
+   "label": "Your journal · ★★",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data site check \"Pick Historic Centre of Naples\"",
+   "label": "Pick Historic Centre of Naples",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Choose sights"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data mealpick tap \"Lukumades Honey doughnuts · #.# mi from \"",
+   "label": "Lukumades Honey doughnuts · 0.2 mi from Monastiraki and the ",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Change lunch",
+    "12:00 pm"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data mealpick tap \"Kuzina Modern Greek · #.# mi from Ancien\"",
+   "label": "Kuzina Modern Greek · 0.1 mi from Ancient Agora",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Change lunch",
+    "12:00 pm"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move El Born Centre de Cultura: drag, or\"",
+   "label": "Move El Born Centre de Cultura: drag, or use the up and down",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Santa Maria del Mar: drag, or use t\"",
+   "label": "Move Santa Maria del Mar: drag, or use the up and down arrow",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Gothic Quarter & Cathedral: drag, o\"",
+   "label": "Move Gothic Quarter & Cathedral: drag, or use the up and dow",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move La Rambla & La Boqueria market: dra\"",
+   "label": "Move La Rambla & La Boqueria market: drag, or use the up and",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Palau de la Música Catalana: drag, \"",
+   "label": "Move Palau de la Música Catalana: drag, or use the up and do",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Museu Picasso: drag, or use the up \"",
+   "label": "Move Museu Picasso: drag, or use the up and down arrow keys",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,12.466 tap \"Taxi or car · about # h # min\"",
+   "label": "Taxi or car · about 1 h 52 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,23.733 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 16 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 3 · Athens",
+    "Route and traffic in Google Maps"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data mealpick tap \"Mirch Indian · #.# mi from Monastiraki a\"",
+   "label": "Mirch Indian · 0.1 mi from Monastiraki and the flea market",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Change lunch",
+    "12:30 pm"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "act fitadd",
+   "label": "Add Platonic Academy",
+   "act": "fitadd",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Pick Platonic Academy"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,23.708 tap \"Walk · # h # min\"",
+   "label": "Walk · 1 h 7 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "✨ Suggest my tour"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,-3.693 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 13 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 20 · Madrid",
+    "Taxi or car · about 16 min"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data mealpick tap \"Diporto Old Athens taverna · #.# mi from\"",
+   "label": "Diporto Old Athens taverna · 0.3 mi from Monastiraki and the",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Change lunch",
+    "12:30 pm"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data jump tap \"# St Peter's Basilica\"",
+   "label": "6 St Peter's Basilica",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, port day (Heraklion)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data jump tap \"# Chocolatería San Ginés\"",
+   "label": "2 Chocolatería San Ginés",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 18 · Madrid"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "fold \"BACK BY all aboard #:# pm #:# pm\"",
+   "label": "BACK BY all aboard 4:30 pm 3:45 pm",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 5 · Heraklion"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "fold \"Your journal · ★\"",
+   "label": "Your journal · ★",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Jun 30 · Athens",
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data drag tap \"Move Gran Vía: drag, or use the up and d\"",
+   "label": "Move Gran Vía: drag, or use the up and down arrow keys",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "More",
+    "⠿ Change the order (drag the stops)"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data ridekey,-3.709 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 15 min",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid",
+    "Train C10 · 48 min"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "link \"Book tickets ↗\"",
+   "label": "Book tickets ↗",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, departure day (Barcelona)"
+   ],
+   "path": [
+    "Hours, tickets and photo tips"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data jump tap \"# Trevi Fountain\"",
+   "label": "6 Trevi Fountain",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "data jump tap \"# Royal Palace\"",
+   "label": "2 Royal Palace",
+   "act": "",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "DEAD",
+   "control": "act offstop",
+   "label": "Pause",
+   "act": "offstop",
+   "why": "nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "Download for offline"
+   ]
+  },
+  {
+   "rule": "ERROR",
+   "control": "data guidepick select \"Clara (Woman, American, warm) Maya (Woma\"",
+   "label": "Clara (Woman, American, warm) Maya (Woman, American, bright)",
+   "act": "",
+   "why": "the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Tour, embark day (Athens)"
+   ],
+   "path": [
+    "Let's go",
+    "I'm here"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Welcome to the Agora, the heart of ancient Athens.\"",
+   "label": "★",
+   "act": "",
+   "why": "things on the screen moved 316 px down under the finger at once: \"Welcome to the Agora, the heart of ancient Athens.\" (303 px) came in above it",
+   "n": 12,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Your journal"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data f,ts tap \"Fill them in\"",
+   "label": "Fill them in",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 662 px up under the finger at once (scrollIntoView in H.; focus in H.)",
+   "n": 11,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group",
+    "odd"
+   ],
+   "where": [
+    "Home",
+    "Tour, port (today) day (Heraklion)",
+    "First open",
+    "Tour, port day (Heraklion)"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data f,ts tap \"How you leave Lisbon to go home\"",
+   "label": "How you leave Lisbon to go home",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 950 px up under the finger at once (scrollIntoView in H.; focus in H.)",
+   "n": 10,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group",
+    "odd"
+   ],
+   "where": [
+    "Home",
+    "Tour, port (today) day (Heraklion)",
+    "First open",
+    "Tour, port day (Heraklion)"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act gen",
+   "label": "Try again",
+   "act": "gen",
+   "why": "the app scrolled the screen by itself, 215 px down under the finger at once (scrollBy in window. < run < render; scrollTo in window. < toTop < guideNoAI)",
+   "n": 10,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, land day (no place)",
+    "Guide, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)",
+    "Day plan, land day (no place)",
+    "Day plan, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)",
+    "Choose sights, land day (no place)",
+    "Choose sights, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)"
+   ],
+   "path": [
+    "Mar 4 · A very long name that goes on and on A very long nam",
+    "Build the A very long name that goes on and on A very long n"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data f,ts tap \"How you get to Lisbon\"",
+   "label": "How you get to Lisbon",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 694 px up under the finger at once (scrollIntoView in H.; focus in H.)",
+   "n": 9,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group",
+    "odd"
+   ],
+   "where": [
+    "Home",
+    "Tour, port (today) day (Heraklion)",
+    "First open",
+    "Tour, port day (Heraklion)"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Still needed for your plan: 1 Each day is planned \"",
+   "label": "Remove the day",
+   "act": "dmremoveyes",
+   "why": "things on the screen moved 216 px down under the finger at once: \"Still needed for your plan: 1 Each day is planned \" (157 px) came in above it",
+   "n": 9,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "group"
+   ],
+   "where": [
+    "Trip",
+    "Day plan, port (today) day (Heraklion)",
+    "Guide, port (today) day (Heraklion)",
+    "Guide, port day (Heraklion)",
+    "Day plan, departure day (Barcelona)",
+    "Guide, departure day (Barcelona)"
+   ],
+   "path": [
+    "✕ Remove this day"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Your journal · ★\"",
+   "label": "Your journal · ★",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 177 px down under the finger at once",
+   "n": 9,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Guide, arrival by ship day (Barcelona)",
+    "Guide, arrival by train day (Madrid)",
+    "Guide, arrival by flight day (Athens)",
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Your journal · ★★★★\"",
+   "label": "Your journal · ★★★★",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 177 px down under the finger at once",
+   "n": 8,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Guide, arrival by ship day (Barcelona)",
+    "Guide, arrival by train day (Madrid)",
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Your journal · ★★\"",
+   "label": "Your journal · ★★",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 177 px down under the finger at once",
+   "n": 8,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Guide, arrival by ship day (Barcelona)",
+    "Guide, arrival by train day (Madrid)",
+    "Guide, arrival by flight day (Athens)",
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act memmake",
+   "label": "Memory video",
+   "act": "memmake",
+   "why": "the app scrolled the screen by itself, 128 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 7,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during",
+    "group"
+   ],
+   "where": [
+    "Home",
+    "Guide, port (today) day (Heraklion)",
+    "Guide, embark day (Athens)",
+    "Day plan, port day (Heraklion)",
+    "Guide, port day (Heraklion)",
+    "Day plan, departure day (Barcelona)"
+   ],
+   "path": [
+    "Continue trip",
+    "Journal"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act raterow",
+   "label": "★",
+   "act": "raterow",
+   "why": "the app scrolled the screen by itself, 63 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 7,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jun 30 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Your journal · ★★★★★\"",
+   "label": "Your journal · ★★★★★",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 177 px down under the finger at once",
+   "n": 7,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Guide, arrival by ship day (Barcelona)",
+    "Guide, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Your journal · ★★★\"",
+   "label": "Your journal · ★★★",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 177 px down under the finger at once",
+   "n": 7,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Guide, arrival by ship day (Barcelona)",
+    "Guide, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Getting around, costs and local words Getting arou\"",
+   "label": "Taxi or car · about 1 h 20 min",
+   "act": "",
+   "why": "things on the screen moved 83 px up under the finger at once: \"Getting around, costs and local words Getting arou\" (79 px) went away above it",
+   "n": 5,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)",
+    "Day plan, land day (Athens)",
+    "Day plan, departure day (Barcelona)",
+    "Day plan, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 17 · Barcelona",
+    "Train R5 + 2 changes · 2 h 10 min"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,23.730 tap \"Walk · # min\"",
+   "label": "Walk · 51 min",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 544 px up under the finger at once (scrollBy in window. < run < render)",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "group"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Day plan, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Jul 3 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Wikipedia: Ancient Agora of AthensAmerican School \"",
+   "label": "★",
+   "act": "",
+   "why": "things on the screen moved 250 px up under the finger at once: \"Wikipedia: Ancient Agora of AthensAmerican School \" (256 px) went away above it",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Your journal"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"When your flight lands in At sea (Wed Mar 3)\"",
+   "label": "Mar 3 ↘ At sea Arriving · Flight arrives: time not given yet",
+   "act": "",
+   "why": "things on the screen moved 70 px up under the finger at once: \"When your flight lands in At sea (Wed Mar 3)\" (60 px) went away above it",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, sea day (At sea)",
+    "Tour, sea day (At sea)",
+    "Day plan, sea day (At sea)",
+    "Choose sights, sea day (At sea)"
+   ],
+   "path": [
+    "Lock this day",
+    "Download for offline",
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = arrival"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"All-aboard time on boarding day in At sea (Wed Mar\"",
+   "label": "Mar 3 ⚓ At sea Boarding · All aboard (time not given yet) Gu",
+   "act": "",
+   "why": "things on the screen moved 70 px up under the finger at once: \"All-aboard time on boarding day in At sea (Wed Mar\" (60 px) went away above it",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, sea day (At sea)",
+    "Tour, sea day (At sea)",
+    "Day plan, sea day (At sea)",
+    "Choose sights, sea day (At sea)"
+   ],
+   "path": [
+    "Lock this day",
+    "Download for offline",
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = embark"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"The ship's arrival and all-aboard times in At sea \"",
+   "label": "Mar 3 ⚓ At sea In port · Ashore (time not given yet), all ab",
+   "act": "",
+   "why": "things on the screen moved 70 px up under the finger at once: \"The ship's arrival and all-aboard times in At sea \" (60 px) went away above it",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, sea day (At sea)",
+    "Tour, sea day (At sea)",
+    "Day plan, sea day (At sea)",
+    "Choose sights, sea day (At sea)"
+   ],
+   "path": [
+    "Lock this day",
+    "Download for offline",
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = port"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act daytitle",
+   "label": "✎ Rename",
+   "act": "daytitle",
+   "why": "things on the screen moved 191 px down under the finger at once",
+   "n": 3,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)",
+    "Tour, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)",
+    "Day plan, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Choose sights🧭 Get there More Plan this day ✨ Sug\"",
+   "label": "Light 2½ h",
+   "act": "daylen",
+   "why": "things on the screen moved 55 px down under the finger at once: \"Choose sights🧭 Get there More Plan this day ✨ Sug\" (55 px) came in above it",
+   "n": 3,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Day plan, land day (no place)"
+   ],
+   "path": [
+    "Mar 2 · Lisbon",
+    "Build the Lisbon guide",
+    "9:00 am–9:00 am 0 min ✎"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data gxBook tap \"Make my storybook\"",
+   "label": "Make my storybook",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 73 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home",
+    "Guide, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Continue trip",
+    "Journal"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Use Ctrl + scroll to zoom the mapUse two fingers t\"",
+   "label": "Taxi or car · about 1 h 20 min",
+   "act": "",
+   "why": "things on the screen moved 230 px up under the finger at once: \"Use Ctrl + scroll to zoom the mapUse two fingers t\" (260 px) went away above it",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)",
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 17 · Barcelona",
+    "Train R5 + 2 changes · 2 h 10 min"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,1.838 tap \"Bus · # h # min\"",
+   "label": "Bus · 1 h 55 min",
+   "act": "",
+   "why": "things on the screen moved 1046 px up under the finger at once",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)",
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 17 · Barcelona",
+    "Train R5 + 2 changes · 2 h 10 min"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data rate,sid tap \"★\"",
+   "label": "★",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 1849 px down under the finger at once (scrollTo in window. < toTop)",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Your journal"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act tixdone",
+   "label": "Mark booked",
+   "act": "tixdone",
+   "why": "things on the screen moved 898 px down under the finger at once",
+   "n": 2,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Trip",
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Build the guide",
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,23.708 tap \"Walk · # h # min\"",
+   "label": "Walk · 1 h 4 min",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 3445 px down under the finger at once (scrollTo in window. < toTop)",
+   "n": 2,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "✨ Suggest my tour"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Lunch at GH Attikos is a place to eat on the map b\"",
+   "label": "Taxi or car · about 12 min",
+   "act": "",
+   "why": "things on the screen moved 92 px up under the finger at once: \"Lunch at GH Attikos is a place to eat on the map b\" (96 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Continue trip",
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Tour · Heraklion · Jul 5 Step 2 of 8 · planned for\"",
+   "label": "Let's go",
+   "act": "tournext",
+   "why": "things on the screen moved 59 px down under the finger at once: \"Tour · Heraklion · Jul 5 Step 2 of 8 · planned for\" (58 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Tour, port (today) day (Heraklion)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,27.249 tap \"Taxi or car · about # min · leave by #:#\"",
+   "label": "Taxi or car · about 12 min · leave by 5:33 pm",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 83 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 6 · Kusadasi"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Metro M2 · 35 min · 1.5 miWalk 15 min to Akropoli,\"",
+   "label": "Walk · 30 min",
+   "act": "",
+   "why": "things on the screen moved 390 px down under the finger at once: \"Metro M2 · 35 min · 1.5 miWalk 15 min to Akropoli,\" (395 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "Jul 5 ⚓ Heraklion In port · Ashore 7:00 am, all aboard 4:30 ",
+    "Open",
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"9:00 am–6:00 pm9 h ✎ 5sights 3.0 miwalking Choose \"",
+   "label": "Metro L5, Sagrada Família to Sant Pau | Dos de Maig · about ",
+   "act": "",
+   "why": "things on the screen moved 170 px down under the finger once the screen settled: \"9:00 am–6:00 pm9 h ✎ 5sights 3.0 miwalking Choose \" (121 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 16 · Barcelona"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,2.153 tap \"Walk · # min\"",
+   "label": "Walk · 59 min",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 163 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 18 · Barcelona"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act needgo",
+   "label": "Your hotel in Heraklion",
+   "act": "needgo",
+   "why": "things on the screen moved 60 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Trip",
+    "+ Add a day"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Walk 1 min to Catalunya. Metro L1, Catalunya to Es\"",
+   "label": "Taxi or car · about 1 h 20 min",
+   "act": "",
+   "why": "things on the screen moved 124 px up under the finger at once: \"Walk 1 min to Catalunya. Metro L1, Catalunya to Es\" (127 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 17 · Barcelona",
+    "Metro L1, Catalunya to Espanya, then Train R5, Barcelona-Pla"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,23.726 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 14 min",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 62 px down under the finger at once (scrollBy in window. < run < render)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jun 30 · Athens",
+    "★"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"When your flight lands in Heraklion (Mon Jul 5)You\"",
+   "label": "Jul 5 ↘ Heraklion Arriving · Flight arrives: time not given ",
+   "act": "",
+   "why": "things on the screen moved 116 px up under the finger at once: \"When your flight lands in Heraklion (Mon Jul 5)You\" (152 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Guide, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Trip",
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = arrival"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"S1E 2 mi N WalkBus■ Hotel\"",
+   "label": "Airport express bus · about 1 h 5 min · leave by 11:55 am",
+   "act": "",
+   "why": "things on the screen moved 404 px down under the finger at once: \"S1E 2 mi N WalkBus■ Hotel\" (408 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 20 · Madrid"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"✓The day fits, with travel, meals and lines allowe\"",
+   "label": "Taxi or car · about 18 min",
+   "act": "",
+   "why": "things on the screen moved 52 px up under the finger once the screen settled: \"✓The day fits, with travel, meals and lines allowe\" (55 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 16 · Barcelona"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,23.729 tap \"Walk · # min\"",
+   "label": "Walk · 32 min",
+   "act": "",
+   "why": "things on the screen moved 1000 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 2 · Athens",
+    "Metro M3, Syntagma to Evangelismos · about 24 min"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Tram Line 28, Municipio to Brasile / Imbarchi Caro\"",
+   "label": "Taxi or car · about 17 min",
+   "act": "",
+   "why": "things on the screen moved 64 px up under the finger at once: \"Tram Line 28, Municipio to Brasile / Imbarchi Caro\" (77 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Guide, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data site check \"Pick Amalfi\"",
+   "label": "Pick Amalfi",
+   "act": "",
+   "why": "things on the screen moved 3465 px up under the finger once the screen settled",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Choose sights"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Panagia Kapnikarea: Shoot from a few meters up Erm\"",
+   "label": "Metro · 1 h 9 min",
+   "act": "",
+   "why": "things on the screen moved 66 px up under the finger at once: \"Panagia Kapnikarea: Shoot from a few meters up Erm\" (66 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "JUMP",
+   "control": "data open tap \"Panagia Paraportiani church\"",
+   "label": "Panagia Paraportiani church",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 1372 px down under the finger at once (scrollTo in window. < toTop)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 8 · Mykonos"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data kind link \"Walking route in Google Maps\"",
+   "label": "Walking route in Google Maps",
+   "act": "",
+   "why": "things on the screen moved 872 px up under the finger once the screen settled",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "📅 Add reminders to my calendar"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,23.720 tap \"Walk · # min\"",
+   "label": "Walk · 39 min",
+   "act": "",
+   "why": "things on the screen moved 1158 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 2 · Athens",
+    "Book tickets ↗"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,-3.715 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 12 min",
+   "act": "",
+   "why": "things on the screen moved 422 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid",
+    "Train C10 · 48 min"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Ship's tour vs Kairoute · save about $#\"",
+   "label": "Ship's tour vs Kairoute · save about $6",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 137 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, port day (Heraklion)"
+   ],
+   "path": [
+    "More about today",
+    "Ship's tour vs Kairoute",
+    "Compare"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Money, manners and safety\"",
+   "label": "Money, manners and safety",
+   "act": "",
+   "why": "things on the screen moved 321 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, land day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Go deeper: the Bible and churchesSant'EustochiaThe\"",
+   "label": "Local words · Italian",
+   "act": "",
+   "why": "things on the screen moved 525 px down under the finger at once: \"Go deeper: the Bible and churchesSant'EustochiaThe\" (452 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, land day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Walk · 19 min · 0.7 miUphill: about 30 m of climb,\"",
+   "label": "Airport express bus · about 1 h 5 min · leave by 11:55 am",
+   "act": "",
+   "why": "things on the screen moved 189 px down under the finger at once: \"Walk · 19 min · 0.7 miUphill: about 30 m of climb,\" (208 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 20 · Madrid"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data tixurl link \"Find official tickets ↗\"",
+   "label": "Find official tickets ↗",
+   "act": "",
+   "why": "things on the screen moved 1358 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data ridekey,-3.693 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 13 min",
+   "act": "",
+   "why": "things on the screen moved 64 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 20 · Madrid",
+    "Taxi or car · about 16 min"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Trains, buses and boats for this ride haven't come\"",
+   "label": "Taxi or car · about 17 min",
+   "act": "",
+   "why": "things on the screen moved 107 px up under the finger at once: \"Trains, buses and boats for this ride haven't come\" (106 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 3 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data open tap \"Lyceum\"",
+   "label": "Lyceum",
+   "act": "",
+   "why": "things on the screen moved 865 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"✓All 9 stops are named by at least two independent\"",
+   "label": "Walk · 33 min",
+   "act": "",
+   "why": "things on the screen moved 703 px up under the finger once the screen settled: \"✓All 9 stops are named by at least two independent\" (572 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data label,play tap \"▶ Play\"",
+   "label": "▶ Play",
+   "act": "",
+   "why": "the app scrolled the screen by itself, 154 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "6 St Peter's Basilica"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"Entrance fee not included · more\"",
+   "label": "Entrance fee not included · more",
+   "act": "",
+   "why": "things on the screen moved 253 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Walk · 17 min · 0.7 miWalk · 17 minTaxi or car · a\"",
+   "label": "Taxi or car · about 14 min",
+   "act": "",
+   "why": "things on the screen moved 135 px down under the finger at once: \"Walk · 17 min · 0.7 miWalk · 17 minTaxi or car · a\" (143 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, port day (Heraklion)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data day tap \"Jul # ↗ Heraklion Leaving · Flight leave\"",
+   "label": "Jul 5 ↗ Heraklion Leaving · Flight leaves: time not given ye",
+   "act": "",
+   "why": "things on the screen moved 116 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, port day (Heraklion)"
+   ],
+   "path": [
+    "Trip",
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = departure"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"!Not ready for offline yetDownload for offline\"",
+   "label": "Jul 5 ↘ Heraklion Arriving · Flight arrives: time not given ",
+   "act": "",
+   "why": "things on the screen moved 116 px up under the finger at once: \"!Not ready for offline yetDownload for offline\" (84 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, port day (Heraklion)"
+   ],
+   "path": [
+    "Trip",
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = arrival"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Lunch at Eteroclite bistro is a place to eat on th\"",
+   "label": "Panagia Kapnikarea",
+   "act": "",
+   "why": "things on the screen moved 270 px up under the finger at once: \"Lunch at Eteroclite bistro is a place to eat on th\" (264 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Jul 4 · Athens"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"€233getting around≈ $246 Tap to add what you spent\"",
+   "label": "Train · 1 h 29 min · leave by 5:05 pm",
+   "act": "",
+   "why": "things on the screen moved 141 px up under the finger once the screen settled: \"€233getting around≈ $246 Tap to add what you spent\" (135 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Metro L1, Catalunya to Espanya, then Train R5, Bar\"",
+   "label": "Taxi or car · about 1 h 20 min",
+   "act": "",
+   "why": "things on the screen moved 62 px up under the finger at once: \"Metro L1, Catalunya to Espanya, then Train R5, Bar\" (77 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 17 · Barcelona",
+    "Metro L1, Catalunya to Espanya, then Train R5, Barcelona-Pla"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "data kind link \"Route and traffic in Google Maps\"",
+   "label": "Route and traffic in Google Maps",
+   "act": "",
+   "why": "things on the screen moved 1220 px up under the finger once the screen settled",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Arrive9:00 amLeave9:40 am2 Sansevero Chapel (Veile\"",
+   "label": "Walk · 45 min",
+   "act": "",
+   "why": "things on the screen moved 350 px up under the finger at once: \"Arrive9:00 amLeave9:40 am2 Sansevero Chapel (Veile\" (324 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Sunrise6:07 amMorning gold6:07 am–6:46 amEvening g\"",
+   "label": "Dinner: why here",
+   "act": "",
+   "why": "things on the screen moved 106 px down under the finger at once: \"Sunrise6:07 amMorning gold6:07 am–6:46 amEvening g\" (96 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Finding Vienna in travel guides and maps…\"",
+   "label": "Build the Vienna guide",
+   "act": "gen",
+   "why": "things on the screen moved 55 px down under the finger at once: \"Finding Vienna in travel guides and maps…\" (41 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, land day (no place)"
+   ],
+   "path": [
+    "Mar 7 · Vienna"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"Mar 1 ⌂ New dayLand day · 9:00 am–6:30 pmGuide not\"",
+   "label": "Mar 2 ⌂ Lisbon Land day · 9:00 am–9:00 am Guide not built ye",
+   "act": "",
+   "why": "things on the screen moved 118 px up under the finger at once: \"Mar 1 ⌂ New dayLand day · 9:00 am–6:30 pmGuide not\" (80 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": []
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"New dayLand day · 9:00 am–6:00 pmGuide not built y\"",
+   "label": "Mar 2 ⌂ Lisbon Land day · 9:00 am–9:00 am Guide not built ye",
+   "act": "",
+   "why": "things on the screen moved 60 px up under the finger at once: \"New dayLand day · 9:00 am–6:00 pmGuide not built y\" (68 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a day"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"The ship's arrival and all-aboard times in this da\"",
+   "label": "Mar 1 ⚓ New day In port · Ashore (time not given yet), all a",
+   "act": "",
+   "why": "things on the screen moved 70 px up under the finger at once: \"The ship's arrival and all-aboard times in this da\" (60 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "Sightseeing from my hotel Arriving (flight, train or ship) L = port"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"All-aboard time on boarding day in Nowhereville-Th\"",
+   "label": "Mar 6 ⚓ Nowhereville-That-Does-Not-Exist Boarding · All aboa",
+   "act": "",
+   "why": "things on the screen moved 94 px up under the finger at once: \"All-aboard time on boarding day in Nowhereville-Th\" (84 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "Your hotel in Nowhereville-That-Does-Not-Exist",
+    "Choose the kind of day Sightseeing from my hotel Arriving (f = embark"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"The ship's arrival and all-aboard times in Nowhere\"",
+   "label": "Mar 6 ⚓ Nowhereville-That-Does-Not-Exist In port · Ashore (t",
+   "act": "",
+   "why": "things on the screen moved 94 px up under the finger at once: \"The ship's arrival and all-aboard times in Nowhere\" (84 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "Your hotel in Nowhereville-That-Does-Not-Exist",
+    "Choose the kind of day Sightseeing from my hotel Arriving (f = port"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "act delday",
+   "label": "Remove this day",
+   "act": "delday",
+   "why": "things on the screen moved 445 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "Mar 3 〰 At sea At sea · No stops"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "fold \"About today's plan# notes\"",
+   "label": "About today's plan6 notes",
+   "act": "",
+   "why": "things on the screen moved 68 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"9:00 am–10:30 am1 h 30 min ✎\"",
+   "label": "End",
+   "act": "",
+   "why": "things on the screen moved 55 px down under the finger at once: \"9:00 am–10:30 am1 h 30 min ✎\" (58 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Day plan, land day (no place)"
+   ],
+   "path": [
+    "Mar 2 · Lisbon",
+    "Build the Lisbon guide",
+    "9:00 am–9:00 am 0 min ✎"
+   ]
+  },
+  {
+   "rule": "JUMP",
+   "control": "any control below \"10:30 am–11:30 am1 h ✎\"",
+   "label": "Start",
+   "act": "",
+   "why": "things on the screen moved 55 px down under the finger at once: \"10:30 am–11:30 am1 h ✎\" (58 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Day plan, land day (no place)"
+   ],
+   "path": [
+    "Mar 2 · Lisbon",
+    "Build the Lisbon guide",
+    "9:00 am–9:00 am 0 min ✎"
+   ]
+  },
+  {
+   "rule": "LINK",
+   "control": "link \"Church of Panagia Kapnikarea\"",
+   "label": "Church of Panagia Kapnikarea",
+   "act": "",
+   "why": "the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "How we know"
+   ]
+  },
+  {
+   "rule": "STUCK",
+   "control": "data gxBook tap \"Make my storybook\"",
+   "label": "Make my storybook",
+   "act": "",
+   "why": "still waiting 15 s later: Day 1 of 22: Athens",
+   "n": 14,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "first",
+    "group"
+   ],
+   "where": [
+    "Home",
+    "Day plan, port (today) day (Heraklion)",
+    "Guide, port (today) day (Heraklion)",
+    "Tour, port (today) day (Heraklion)",
+    "First open",
+    "Guide, embark day (Athens)"
+   ],
+   "path": [
+    "Continue trip",
+    "Journal"
+   ]
+  },
+  {
+   "rule": "STUCK",
+   "control": "field \"e.g. Rome, Nashville, Juneau\"",
+   "label": "e.g. Rome, Nashville, Juneau",
+   "act": "",
+   "why": "still waiting 15 s later: Finding Lisbon in travel guides and maps…",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during",
+    "example"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Trip"
+   ],
+   "path": [
+    "Trip"
+   ]
+  },
+  {
+   "rule": "STUCK",
+   "control": "act gen",
+   "label": "Build the Vienna guide",
+   "act": "gen",
+   "why": "still waiting 15 s later: Finding Vienna in travel guides and maps…",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, land day (no place)"
+   ],
+   "path": [
+    "Mar 7 · Vienna"
+   ]
+  },
+  {
+   "rule": "STUCK",
+   "control": "act genall",
+   "label": "Build the guides for all 5 places",
+   "act": "genall",
+   "why": "still waiting 15 s later: 5 of 5: starting Vienna…",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Lock this day",
+    "Download for offline"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "act gen",
+   "label": "Build the A very long name that goes on and on A very long n",
+   "act": "gen",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 209 px down under the finger at once",
+   "n": 17,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Guide, land day (no place)",
+    "Day plan, land day (no place)",
+    "Choose sights, land day (no place)"
+   ],
+   "path": [
+    "Mar 4 · A very long name that goes on and on A very long nam"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "act raterow",
+   "label": "★",
+   "act": "raterow",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 925 px up under the finger at once",
+   "n": 13,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home",
+    "Trip",
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Continue trip",
+    "Jul 4 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "field \"e.g. Rome, Nashville, Juneau\"",
+   "label": "e.g. Rome, Nashville, Juneau",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…",
+   "n": 6,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first",
+    "group"
+   ],
+   "where": [
+    "Home",
+    "Day plan, port (today) day (Heraklion)",
+    "Day plan, land day (Athens)",
+    "First open",
+    "Trip",
+    "Guide, port day (Heraklion)"
+   ],
+   "path": [
+    "Continue trip",
+    "Trip"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "act tixdone",
+   "label": "Mark booked",
+   "act": "tixdone",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 334 px up under the finger at once: \"Getting around todayWalk: 7 legs · Taxi or car: 4 \" (266 px) went away above it",
+   "n": 6,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)",
+    "Trip",
+    "Day plan, arrival by flight day (Athens)",
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data kind link \"Walking route in Google Maps\"",
+   "label": "Walking route in Google Maps",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 5,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Day plan, land day (Athens)",
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 13 Rome",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.730 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 54 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 2477 px down under the finger once the screen settled",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Day plan, embark day (Athens)",
+    "Trip",
+    "Day plan, port day (Heraklion)"
+   ],
+   "path": [
+    "Jul 4 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,11.790 tap \"Bus AA#D + # change · # h # min\"",
+   "label": "Bus AA960D + 1 change · 2 h 32 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 106 px up under the finger once the screen settled: \"7sights 4.1 miwalking Choose sights🧭 Get there Mo\" (109 px) went away above it",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)",
+    "Day plan, port day (Heraklion)",
+    "Day plan, land day (Athens)",
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "Taxi or car · about 13 min"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "tap \"Zoom out\"",
+   "label": "Zoom out",
+   "act": "",
+   "why": "on the second try only: JUMP, things on the screen moved 603 px down under the finger at once (the control itself moved)",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)",
+    "Guide, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,12.476 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 14 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)",
+    "Day plan, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "Bus AA960D + 1 change · 2 h 32 min"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,-3.704 tap \"Airport express bus · about # h # min · \"",
+   "label": "Airport express bus · about 1 h 5 min · leave by 11:55 am",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)",
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 20 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,-3.704 tap \"Taxi or car · about # h # min · leave by\"",
+   "label": "Taxi or car · about 1 h 2 min · leave by 11:58 am",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 4,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Trip",
+    "Day plan, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Build the guide",
+    "Jul 20 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data f,ts tap \"How you get to Lisbon\"",
+   "label": "How you get to Lisbon",
+   "act": "",
+   "why": "on the second try only: DEAD, nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "example"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data tsf field \"e.g. Athens, Lisbon, Nashville\"",
+   "label": "e.g. Athens, Lisbon, Nashville",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen",
+   "n": 3,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "first",
+    "group"
+   ],
+   "where": [
+    "Home",
+    "First open",
+    "Day plan, departure day (Barcelona)"
+   ],
+   "path": [
+    "Plan a new trip"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data f,ts tap \"How you leave Lisbon to go home\"",
+   "label": "How you leave Lisbon to go home",
+   "act": "",
+   "why": "on the second try only: DEAD, nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "during",
+    "example",
+    "first"
+   ],
+   "where": [
+    "Home",
+    "First open"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Build my trip"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Your journal · ★\"",
+   "label": "Your journal · ★",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by train day (Madrid)",
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Philopappos Hill\"",
+   "label": "Philopappos Hill",
+   "act": "",
+   "why": "on the second try only: DEAD, nothing a traveler can see, hear or get happened",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Piazza del Plebiscito and the Royal Pala\"",
+   "label": "Piazza del Plebiscito and the Royal Palace",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1624 px down under the finger at once",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)",
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data tixurl link \"Find official tickets ↗\"",
+   "label": "Find official tickets ↗",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1079 px up under the finger at once",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,2.170 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 23 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 274 px up under the finger at once: \"Walk 6 min to Barcelona - Plaça Catalunya, runs ab\" (274 px) went away above it",
+   "n": 3,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, embark day (Athens)",
+    "Day plan, land day (Athens)",
+    "Day plan, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 18 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data gxBook tap \"Make my storybook\"",
+   "label": "Make my storybook",
+   "act": "",
+   "why": "on the second try only: STUCK, still waiting 15 s later: Day 1 of 22: Athens",
+   "n": 3,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Tour, port day (Heraklion)",
+    "Guide, departure day (Barcelona)"
+   ],
+   "path": [
+    "Let's go",
+    "Open the journal"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Piazza Navona\"",
+   "label": "Piazza Navona",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px down under the finger once the screen settled (the control itself moved)",
+   "n": 2,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "during",
+    "group"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)",
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Add the port agent's phone\"",
+   "label": "Add the port agent's phone",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Tour, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "📷 What's this?",
+    "🚢 LEAVE IN all aboard 4:30 pm 4h 54m"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data tsf field \"e.g. Piraeus (Athens)\"",
+   "label": "e.g. Piraeus (Athens)",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen",
+   "n": 2,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Tour, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Home",
+    "Plan a new trip",
+    "+ Add a cruise"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,15.556 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 17 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 64 px up under the finger at once: \"Tram Line 28, Municipio to Brasile / Imbarchi Caro\" (77 px) went away above it",
+   "n": 2,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "during",
+    "group"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 11 · Messina"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data f,ts tap \"Fill them in\"",
+   "label": "Fill them in",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "phone",
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "odd"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Plan a new trip",
+    "Personalize first"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,12.466 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 14 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "Taxi or car · about 13 min"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data filter tap \"Local favorites\"",
+   "label": "Local favorites",
+   "act": "",
+   "why": "on the second try only: JUMP, the app scrolled the screen by itself, 557 px up under the finger at once (scrollBy in window. < scrollIt < https)",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, arrival by flight day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data filter tap \"Famous\"",
+   "label": "Famous",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: div.meter \"Walking and rides 1 h 9 min Nothing pick\" lies over it",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, embark day (Athens)",
+    "Choose sights, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,11.790 tap \"Taxi or car · about # h # min\"",
+   "label": "Taxi or car · about 1 h 23 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 280 px up under the finger once the screen settled: \"Today's costs · 2 people €10tickets≈ $11 Tap to ad\" (276 px) went away above it",
+   "n": 2,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)",
+    "Day plan, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 13 Rome",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Your journal · ★★\"",
+   "label": "Your journal · ★★",
+   "act": "",
+   "why": "on the second try only: DEAD, nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by train day (Madrid)",
+    "Guide, sea day (At sea)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Teatro di San Carlo\"",
+   "label": "Teatro di San Carlo",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 67 px up under the finger at once (the control itself moved) (scrollTop in https < render)",
+   "n": 2,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Dinner: why here\"",
+   "label": "Dinner: why here",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 82 px down under the finger at once: \"What we checked for this day 2 things to double-ch\" (83 px) came in above it",
+   "n": 2,
+   "sizes": [
+    "tablet",
+    "phone"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,-3.713 tap \"Train C# · # min\"",
+   "label": "Train C10 · 48 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 75 px down under the finger once the screen settled: \"Walk · 17 minTaxi or car · about 13 min\" (78 px) came in above it",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Trip",
+    "Day plan, departure day (Barcelona)"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Build the guide",
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"La Rambla & La Boqueria market\"",
+   "label": "La Rambla & La Boqueria market",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 2,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 15 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.723 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 12 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 65 px up under the finger once the screen settled (the control itself moved) (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill; scrollTop in https < render; scrollTop in run < render < https)",
+   "n": 2,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Change lunch",
+    "12:30 pm"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "act genall",
+   "label": "Build the guides for all 5 places",
+   "act": "genall",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 172 px down under the finger once the screen settled: \"Build the guides for A very long name that goes on\" (169 px) came in above it",
+   "n": 2,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "odd"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,27.249 tap \"Taxi or car · about # min · leave by #:#\"",
+   "label": "Taxi or car · about 12 min · leave by 5:33 pm",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 83 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Continue trip",
+    "Jul 6 · Kusadasi"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.730 tap \"Walk · # min\"",
+   "label": "Walk · 55 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 544 px up under the finger at once (scrollBy in window. < run < render)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Continue trip",
+    "Jul 3 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Sagrada Família\"",
+   "label": "Sagrada Família",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 2442 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 16 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Castel Sant'Angelo\"",
+   "label": "Castel Sant'Angelo",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px up under the finger at once: \"This day has 5 h 43 min of travel for 5 h 40 min a\" (83 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,12.454 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 14 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px up under the finger at once: \"Lunch at Osteria Pizzeria Come Va? is a place to e\" (96 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 13 · Rome"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,2.174 tap \"Metro L#, Sagrada Família to Sant Pau | \"",
+   "label": "Metro L5, Sagrada Família to Sant Pau | Dos de Maig · about ",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 87 px down under the finger once the screen settled (the control itself moved): \"9:00 am–6:00 pm9 h ✎ 5sights 3.0 miwalking Choose \" (115 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Day plan, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 16 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,15.559 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 17 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 63 px up under the finger at once: \"Walk 8 min to Brasile / Imbarchi Caronte. Tram Lin\" (63 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Guide, port (today) day (Heraklion)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data tsf field \"e.g. Barcelona\"",
+   "label": "e.g. Barcelona",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): WIDE, the page became 1174 px wider than the screen",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Plan a new trip",
+    "+ Add a cruise"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Your journal · ★★★\"",
+   "label": "Your journal · ★★★",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data label,play tap \"■ Stop audio\"",
+   "label": "■ Stop audio",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 88 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "6 St Peter's Basilica",
+    "▶ Play"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data tixurl link \"Book tickets ↗\"",
+   "label": "Book tickets ↗",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 818 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data kind link \"Departure times in Google Maps\"",
+   "label": "Departure times in Google Maps",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 99 px down under the finger at once: \"What we checked for this day 4 things to double-ch\" (99 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,2.153 tap \"Walk · # min\"",
+   "label": "Walk · 59 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 163 px up under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 18 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,12.454 tap \"Train · # h # min · leave by #:# pm\"",
+   "label": "Train · 1 h 25 min · leave by 5:09 pm",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 209 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "Taxi or car · about 13 min"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.724 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 12 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px down under the finger at once: \"Until7:01 pm+Free time: 1 h 21 min Yours to spend \" (102 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "More",
+    "✨ Suggest my tour"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data note field \"What did you think? Anything to remember\"",
+   "label": "What did you think? Anything to remember?",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 316 px down under the finger at once: \"Welcome to the Agora, the heart of ancient Athens.\" (303 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Your journal"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"More about today\"",
+   "label": "More about today",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 171 px down under the finger at once: \"9:00 am–6:00 pm9 h ✎ 6sights 2.4 miwalking Choose \" (187 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Lunch: why here\"",
+   "label": "Lunch: why here",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 319 px up under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, port day (Heraklion)"
+   ],
+   "path": [
+    "More",
+    "✨ Suggest my tour"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Casa Milà (La Pedrera)\"",
+   "label": "Casa Milà (La Pedrera)",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 813 px down under the finger at once",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by ship day (Barcelona)"
+   ],
+   "path": [
+    "More",
+    "✨ Suggest my tour"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "act lobby",
+   "label": "kairoute",
+   "act": "lobby",
+   "why": "on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: button.daychip \"Jun 30 · Athens\" lies over it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data site check \"Pick Corinth Canal\"",
+   "label": "Pick Corinth Canal",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 174 px up under the finger once the screen settled: \"Acropolis promenade (Dionysiou Areopagitou and Apo\" (178 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Choose sights, land day (Athens)"
+   ],
+   "path": []
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Your journal · ★★★★\"",
+   "label": "Your journal · ★★★★",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Guide, arrival by train day (Madrid)"
+   ],
+   "path": [
+    "Your journal",
+    "★"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.637 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 27 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 127 px up under the finger at once: \"Walk 15 min to Piraeus. 17 min ride (6 stops), the\" (148 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Build the guide"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,14.260 tap \"Walk · # min\"",
+   "label": "Walk · 45 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 165 px down under the finger at once: \"Arrive7:54 amLeave8:29 am1 Spaccanapoli and the hi\" (164 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,14.255 tap \"Bus # · # min\"",
+   "label": "Bus 151 · 50 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 56 px up under the finger at once (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill; scrollTop in https < render; scrollTop in run < render < https)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Port name, e.g. Kotor = Piraeus",
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Montserrat monastery\"",
+   "label": "Montserrat monastery",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 195 px down under the finger at once (the control itself moved)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 17 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data guidepick select \"Clara (Woman, American, warm) Maya (Woma\"",
+   "label": "Clara (Woman, American, warm) Maya (Woman, American, bright)",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): ERROR, the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Tour, embark day (Athens)"
+   ],
+   "path": [
+    "Let's go",
+    "I'm here"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Museo di Capodimonte\"",
+   "label": "Museo di Capodimonte",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 113 px up under the finger once the screen settled (scrollTop in https < render; scrollTop in https < render < apply)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 12 · Naples"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Temple of Artemis\"",
+   "label": "Temple of Artemis",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 59 px down under the finger at once: \"Walk · 1 hTaxi or car · about 18 min\" (36 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 6 · Kusadasi"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Royal Palace\"",
+   "label": "Royal Palace",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 364 px up under the finger once the screen settled (the control itself moved)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,-3.704 tap \"Train C# + # change · # min · leave by #\"",
+   "label": "Train C1 + 1 change · 35 min · leave by 12:02 pm",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 189 px down under the finger at once: \"S12E 2 mi N Use Ctrl + scroll to zoom the mapUse t\" (249 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 20 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Plaza de España\"",
+   "label": "Plaza de España",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 198 px down under the finger at once (the control itself moved)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data goto tap \"See what fits\"",
+   "label": "See what fits",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 68 px down under the finger at once: \"National Archaeological Museum: Photograph the Art\" (66 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Build the guide"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Basilica of Saint John\"",
+   "label": "Basilica of Saint John",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: \"!1 of 5 stops are named by two or more sources. Fe\" (96 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Trip"
+   ],
+   "path": [
+    "+ Add a port day",
+    "Build the guide",
+    "Jul 6 · Kusadasi"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Prado Museum\"",
+   "label": "Prado Museum",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 148 px down under the finger once the screen settled: \"Walk · 15 min · 0.7 miWalk · 15 minTaxi or car · a\" (149 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data kind link \"Route and traffic in Google Maps\"",
+   "label": "Route and traffic in Google Maps",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: \"Trains, buses and boats for this ride haven't come\" (106 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 6 · Kusadasi"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data label,play tap \"🎧 Play with earbuds\"",
+   "label": "🎧 Play with earbuds",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 176 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "6 St Peter's Basilica"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "fold \"Entrance fee not included · more\"",
+   "label": "Entrance fee not included · more",
+   "act": "",
+   "why": "on the second try only: DEAD, nothing a traveler can see, hear or get happened",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 10 · At sea",
+    "Jul 12 Naples",
+    "Open the day plan"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Santa Maria del Mar\"",
+   "label": "Santa Maria del Mar",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 357 px up under the finger at once: \"Arrive9:57 amLeave10:57 am2 Gothic Quarter & Cathe\" (313 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, port day (Heraklion)"
+   ],
+   "path": [
+    "Jul 15 · Barcelona"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.737 tap \"Walk · # min\"",
+   "label": "Walk · 11 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 138 px up under the finger at once: \"€5getting around≈ $5 Tap to add what you spent\" (135 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"National Garden\"",
+   "label": "National Garden",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 116 px up under the finger at once: \"Fri Jul 2 · Athens · Land dayAthens ✎ RenameLock t\" (104 px) went away above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Jul 2 · Athens"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data label,play tap \"▶ Play\"",
+   "label": "▶ Play",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 66 px down under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Guide, land day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "6 St Peter's Basilica"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Almudena Cathedral\"",
+   "label": "Almudena Cathedral",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 422 px down under the finger at once: \"S12L345 0.25 mi N Use Ctrl + scroll to zoom the ma\" (355 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,-3.715 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 13 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 56 px down under the finger once the screen settled (the control itself moved): \"2.3 miwalking\" (58 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, arrival by flight day (Athens)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,23.726 tap \"Walk · # min\"",
+   "label": "Walk · 27 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 66 px up under the finger at once (the control itself moved) (scrollTop in https < render < redrawStill)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "Change lunch",
+    "Sinathina Breakfast · 0.3 mi from Areopagus (Mars Hill)"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data open tap \"Roman Agora and Tower of the Winds\"",
+   "label": "Roman Agora and Tower of the Winds",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1597 px down under the finger at once (the control itself moved)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, land day (Athens)"
+   ],
+   "path": [
+    "More",
+    "✨ Suggest my tour"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,-3.713 tap \"Taxi or car · about # min\"",
+   "label": "Taxi or car · about 20 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 188 px up under the finger once the screen settled (scrollTop in https < render; scrollTop in run < render < https)",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, sea day (At sea)"
+   ],
+   "path": [
+    "Jul 19 · Madrid"
+   ]
+  },
+  {
+   "rule": "UNSTEADY",
+   "control": "data ridekey,12.476 tap \"Walk · # min\"",
+   "label": "Walk · 22 min",
+   "act": "",
+   "why": "on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 69 px down under the finger at once: \"The porch 10:52 amUnder the dome 10:58 amA temple \" (66 px) came in above it",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "group"
+   ],
+   "where": [
+    "Day plan, embark day (Athens)"
+   ],
+   "path": [
+    "Jul 13 · Rome",
+    "Train · 1 h 29 min"
+   ]
+  },
+  {
+   "rule": "WIDE",
+   "control": "field \"e.g. Rome, Nashville, Juneau\"",
+   "label": "e.g. Rome, Nashville, Juneau",
+   "act": "",
+   "why": "the page became 1628 px wider than the screen",
+   "n": 3,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "example",
+    "group"
+   ],
+   "where": [
+    "Day plan, embark day (Athens)",
+    "Day plan, departure day (Barcelona)"
+   ],
+   "path": [
+    "Save",
+    "Trip"
+   ]
+  },
+  {
+   "rule": "WIDE",
+   "control": "data tsf field \"e.g. Athens, Lisbon, Nashville\"",
+   "label": "e.g. Athens, Lisbon, Nashville",
+   "act": "",
+   "why": "the page became 1174 px wider than the screen",
+   "n": 1,
+   "sizes": [
+    "phone"
+   ],
+   "trips": [
+    "during"
+   ],
+   "where": [
+    "Home"
+   ],
+   "path": [
+    "Plan a new trip"
+   ]
+  },
+  {
+   "rule": "WIDE",
+   "control": "data tsf field \"e.g. Barcelona\"",
+   "label": "e.g. Barcelona",
+   "act": "",
+   "why": "the page became 306 px wider than the screen",
+   "n": 1,
+   "sizes": [
+    "tablet"
+   ],
+   "trips": [
+    "first"
+   ],
+   "where": [
+    "First open"
+   ],
+   "path": [
+    "Skip",
+    "Plan a new trip",
+    "+ Add a cruise"
+   ]
+  }
+ ],
+ "acts": 184,
+ "actsPressed": 123,
+ "notPressed": [
+  "addplace",
+  "asknoticeok",
+  "asktime",
+  "bonusadd",
+  "bonusskip",
+  "bookremove",
+  "camclose",
+  "campick",
+  "camplay",
+  "cardclose",
+  "changetrip",
+  "clearanchor",
+  "clearkey",
+  "closedmove",
+  "closedswap",
+  "daytitleauto",
+  "earlystart",
+  "esimback",
+  "esimbuy",
+  "esimclose",
+  "esimnext",
+  "esimopen",
+  "esimphones",
+  "esimpick",
+  "esimundo",
+  "fitday",
+  "fitleave",
+  "fitmove",
+  "fittime",
+  "fixstops",
+  "gtmap",
+  "livealerts",
+  "livegps",
+  "memsave",
+  "memshare",
+  "moretrips",
+  "mytrips",
+  "nightdep",
+  "offback",
+  "offlater",
+  "opentrip",
+  "orderback",
+  "orderkeep",
+  "orderreset",
+  "parsetrip",
+  "picks",
+  "piersearch",
+  "pointpick",
+  "readyorderno",
+  "readyorderyes",
+  "ridechangeok",
+  "rideundo",
+  "savekey",
+  "shiptimes",
+  "shipuseread",
+  "sortagain",
+  "syncnow",
+  "syncoff",
+  "wxkeep",
+  "wxswap",
+  "wxundo"
+ ],
+ "cannot": [],
+ "missingTrips": [
+  "rail",
+  "port",
+  "ferry"
+ ],
+ "cut": 119,
+ "harness": 0,
+ "ownRules": 0
+}

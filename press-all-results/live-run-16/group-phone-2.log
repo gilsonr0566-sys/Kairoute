@@ -1,0 +1,33 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   4 screens: plan:arrival by flight, tour:embark, guide:arrival by ship, settings
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens)] "Dinner: why here": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 632 px up under the finger at once
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens) / Jul 3 · Athens] "Taxi or car · about 17 min": things on the screen moved 107 px up under the finger at once: "Trains, buses and boats for this ride haven't come" (106 px) went away above it
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 19 · Madrid] "Prado Museum": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 148 px down under the finger once the screen settled: "Walk · 15 min · 0.7 miWalk · 15 minTaxi or car · a" (149 px) came in above it
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 6 · Kusadasi] "Route and traffic in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 108 px up under the finger at once: "Trains, buses and boats for this ride haven't come" (106 px) went away above it
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 20 · Madrid] "Airport express bus · about 1 h 5 min · leave by 11:55 am": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 20 · Madrid] "Airport express bus · about 1 h 5 min · leave by 11:55 am": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 518 px down under the finger at once
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "Philopappos Hill": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "Philopappos Hill": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1224 px down under the finger once the screen settled
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 15 · Barcelona] "La Rambla & La Boqueria market": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 15 · Barcelona] "La Rambla & La Boqueria market": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 84 px up under the finger at once
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "Mark booked": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "Mark booked": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1077 px down under the finger at once
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "Lyceum": things on the screen moved 865 px up under the finger at once
+FAIL JUMP [group phone / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Walk · 33 min": things on the screen moved 703 px up under the finger once the screen settled: "✓All 9 stops are named by at least two independent" (572 px) went away above it
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / Change lunch > 12:30 pm] "Diporto Old Athens taverna · 0.3 mi from Monastiraki and the": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+NOT PRESSED [group phone / Day plan, arrival by flight day (Athens)] 273 presses: the time allowed for the run was used up
+   group phone Day plan, arrival by flight day (Athens): 619 presses, 18 with a failure, 8983 s
+NOT PRESSED [group phone / Tour, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [group phone / Guide, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [group phone / Settings] the time allowed for the run was used up
+   links the app offered: 33 asked for, 0 do not exist
+
+Every button pressed: 437 presses on 4 screens; 11 with a failure; 15 greyed out; 5 screens cut short

@@ -1,0 +1,20 @@
+
+== first tablet: First open, no trip yet (intro, new trip steps, example offer)
+   1 screens: lobby
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Book tickets ↗": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [first tablet / First open / Skip > Edit itinerary] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Zoom out": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [first tablet / First open / Skip > Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+FAIL JUMP [first tablet / First open / Skip > Plan a new trip > Build my trip] "Fill them in": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [first tablet / First open / Skip > Plan a new trip > Build my trip] "How you get to Lisbon": the app scrolled the screen by itself, 304 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [first tablet / First open / Skip > Plan a new trip > Build my trip] "How you leave Lisbon to go home": the app scrolled the screen by itself, 556 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [first tablet / First open / Skip > Plan a new trip > Build my trip] "How you leave Lisbon to go home": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL STUCK [first tablet / First open / Skip > Settings > Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL DEAD [first tablet / First open / Skip > Open the example trip > Mark booked] "Ticket site ↗": nothing a traveler can see, hear or get happened
+FAIL WIDE [first tablet / First open / Skip > Plan a new trip > + Add a cruise] "e.g. Barcelona" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 306 px wider than the screen
+   first tablet First open: 700 presses, 12 with a failure, 6470 s
+   links the app offered: 17 asked for, 0 do not exist
+
+Every button pressed: 685 presses on 1 screens; 10 with a failure; 0 greyed out; 1 screens cut short

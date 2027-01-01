@@ -1,0 +1,30 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: plan:land, plan:port, plan:arrival by ship, plan:arrival by train
+FAIL DEAD [example tablet / Day plan, land day (Athens) / ‹] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, land day (Athens) / ‹] "Zoom in": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 12 · Naples] "Museo di Capodimonte": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 113 px up under the finger once the screen settled (scrollTop in https < render; scrollTop in https < render < apply)
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 12 · Naples] "Mark booked": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 334 px up under the finger at once: "Getting around todayWalk: 7 legs · Taxi or car: 4 " (266 px) went away above it
+FAIL JUMP [example tablet / Day plan, land day (Athens) / Jul 20 · Madrid] "Airport express bus · about 1 h 5 min · leave by 11:55 am": things on the screen moved 189 px down under the finger at once: "Walk · 19 min · 0.7 miUphill: about 30 m of climb," (208 px) came in above it
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 20 · Madrid] "Airport express bus · about 1 h 5 min · leave by 11:55 am": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 6 · Kusadasi] "Temple of Artemis": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 59 px down under the finger at once: "Walk · 1 hTaxi or car · about 18 min" (36 px) came in above it
+FAIL JUMP [example tablet / Day plan, land day (Athens) / Jul 12 · Naples] "Find official tickets ↗": things on the screen moved 1358 px up under the finger at once
+FAIL DEAD [example tablet / Day plan, land day (Athens) / ‹] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Day plan, land day (Athens) / Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": things on the screen moved 84 px up under the finger once the screen settled: "Getting around, costs and local words Getting arou" (79 px) went away above it
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 19 · Madrid] "Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 364 px up under the finger once the screen settled (the control itself moved)
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 20 · Madrid] "Train C1 + 1 change · 35 min · leave by 12:02 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 189 px down under the finger at once: "S12E 2 mi N Use Ctrl + scroll to zoom the mapUse t" (249 px) came in above it
+NOTE UNSTEADY [example tablet / Day plan, land day (Athens) / Jul 19 · Madrid] "Plaza de España": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 198 px down under the finger at once (the control itself moved)
+FAIL DEAD [example tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, land day (Athens) / More > ✨ Suggest my tour] "Walk · 1 h 7 min": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, land day (Athens) / Jul 20 · Madrid > Taxi or car · about 16 min] "Taxi or car · about 13 min": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Day plan, land day (Athens) / Jul 20 · Madrid > Taxi or car · about 16 min] "Taxi or car · about 13 min": things on the screen moved 64 px down under the finger at once
+NOT PRESSED [example tablet / Day plan, land day (Athens)] 284 presses: the time allowed for the run was used up
+   example tablet Day plan, land day (Athens): 582 presses, 17 with a failure, 9016 s
+NOT PRESSED [example tablet / Day plan, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Day plan, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Day plan, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 34 asked for, 0 do not exist
+
+Every button pressed: 426 presses on 4 screens; 11 with a failure; 6 greyed out; 5 screens cut short

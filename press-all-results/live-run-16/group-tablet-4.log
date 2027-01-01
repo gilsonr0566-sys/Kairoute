@@ -1,0 +1,19 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:arrival by flight, guide:port, plan:departure
+   group tablet Tour, arrival by flight day (Athens): 51 presses, 0 with a failure, 291 s
+NOTE UNSTEADY [group tablet / Guide, port day (Heraklion) / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1628 px wider than the screen
+FAIL JUMP [group tablet / Guide, port day (Heraklion) / Trip > ✕ Remove this day] "Remove the day": things on the screen moved 229 px down under the finger at once: "Still needed for your plan: 2 Each day is planned " (205 px) came in above it
+FAIL DEAD [group tablet / Guide, port day (Heraklion) / Home > Continue trip] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   group tablet Guide, port day (Heraklion): 700 presses, 3 with a failure, 2602 s
+FAIL DEAD [group tablet / Day plan, departure day (Barcelona)] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, departure day (Barcelona)] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL STUCK [group tablet / Day plan, departure day (Barcelona) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL WIDE [group tablet / Day plan, departure day (Barcelona) / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1628 px wider than the screen
+FAIL JUMP [group tablet / Day plan, departure day (Barcelona) / Trip > ✕ Remove this day] "Remove the day": things on the screen moved 308 px down under the finger at once: "Still needed for your plan: 2 Each day is planned " (205 px) came in above it
+FAIL JUMP [group tablet / Day plan, departure day (Barcelona) / ‹ > Train R4 + 2 changes · 2 h 15 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+NOTE UNSTEADY [group tablet / Day plan, departure day (Barcelona) / Home > Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+   group tablet Day plan, departure day (Barcelona): 700 presses, 7 with a failure, 4652 s
+   links the app offered: 31 asked for, 0 do not exist
+
+Every button pressed: 1335 presses on 3 screens; 8 with a failure; 3 greyed out; 2 screens cut short

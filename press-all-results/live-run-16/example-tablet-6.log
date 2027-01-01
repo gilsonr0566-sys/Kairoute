@@ -1,0 +1,13 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: tour:arrival by flight, tour:embark, tour:sea, tour:departure
+FAIL DEAD [example tablet / Tour, arrival by flight day (Athens) / 📷 What's this?] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   example tablet Tour, arrival by flight day (Athens): 42 presses, 1 with a failure, 330 s
+FAIL ERROR [example tablet / Tour, embark day (Athens) / Let's go > I'm here] "Clara (Woman, American, warm) Maya (Woman, American, bright)" (undefined): the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')
+NOTE UNSTEADY [example tablet / Tour, embark day (Athens) / Let's go > I'm here] "Clara (Woman, American, warm) Maya (Woman, American, bright)" (choose "henry"): on the first try only (not on a second, freshly opened app): ERROR, the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')
+   example tablet Tour, embark day (Athens): 85 presses, 2 with a failure, 899 s
+   example tablet Tour, sea day (At sea): 10 presses, 0 with a failure, 57 s
+   example tablet Tour, departure day (Barcelona): 67 presses, 0 with a failure, 406 s
+   links the app offered: 11 asked for, 0 do not exist
+
+Every button pressed: 154 presses on 4 screens; 2 with a failure; 0 greyed out; 0 screens cut short

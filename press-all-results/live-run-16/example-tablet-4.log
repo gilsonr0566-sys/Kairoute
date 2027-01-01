@@ -1,0 +1,13 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: sites:arrival by flight, sites:embark, sites:sea, sites:departure, settings
+FAIL DEAD [example tablet / Choose sights, arrival by flight day (Athens) / Pick Platonic Academy] "Add Platonic Academy": nothing a traveler can see, hear or get happened
+NOT PRESSED [example tablet / Choose sights, arrival by flight day (Athens)] 217 presses: the time allowed for the run was used up
+   example tablet Choose sights, arrival by flight day (Athens): 556 presses, 1 with a failure, 8998 s
+NOT PRESSED [example tablet / Choose sights, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Choose sights, sea day (At sea)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Choose sights, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Settings] the time allowed for the run was used up
+   links the app offered: 3 asked for, 0 do not exist
+
+Every button pressed: 417 presses on 5 screens; 1 with a failure; 103 greyed out; 6 screens cut short

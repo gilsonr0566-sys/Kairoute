@@ -1,0 +1,28 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: plan:embark, tour:sea, guide:arrival by train
+FAIL DEAD [group tablet / Day plan, embark day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, embark day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, embark day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Day plan, embark day (Athens) / Jul 13 · Rome] "Piazza Navona": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 69 px down under the finger at once
+FAIL STUCK [group tablet / Day plan, embark day (Athens) / Journal] "Make my storybook": still waiting 15 s later: Day 2 of 22: Athens
+FAIL WIDE [group tablet / Day plan, embark day (Athens) / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1628 px wider than the screen
+FAIL JUMP [group tablet / Day plan, embark day (Athens) / Trip > ✕ Remove this day] "Remove the day": things on the screen moved 229 px down under the finger at once: "Still needed for your plan: 2 Each day is planned " (205 px) came in above it
+NOTE UNSTEADY [group tablet / Day plan, embark day (Athens) / Jul 13 · Rome > Train · 1 h 29 min] "Walk · 22 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 69 px down under the finger at once: "The porch 10:52 amUnder the dome 10:58 amA temple " (66 px) came in above it
+   group tablet Day plan, embark day (Athens): 700 presses, 8 with a failure, 6813 s
+   group tablet Tour, sea day (At sea): 12 presses, 0 with a failure, 55 s
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 19 · Madrid] "2 Royal Palace": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 175 px down under the finger at once
+FAIL DEAD [group tablet / Guide, arrival by train day (Madrid) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+NOT PRESSED [group tablet / Guide, arrival by train day (Madrid)] 201 presses: the time allowed for the run was used up
+   group tablet Guide, arrival by train day (Madrid): 499 presses, 9 with a failure, 2119 s
+FAIL LINK [group tablet / Guide, arrival by train day (Madrid)] "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea
+   links the app offered: 43 asked for, 1 do not exist
+
+Every button pressed: 1025 presses on 3 screens; 16 with a failure; 9 greyed out; 3 screens cut short

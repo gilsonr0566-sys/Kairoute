@@ -1,0 +1,44 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: plan:land, plan:port, plan:arrival by ship, plan:arrival by train
+NOTE UNSTEADY [example phone / Day plan, land day (Athens)] "More about today": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 171 px down under the finger at once: "9:00 am–6:00 pm9 h ✎ 6sights 2.4 miwalking Choose " (187 px) came in above it
+FAIL DEAD [example phone / Day plan, land day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / Jul 15 · Barcelona] "Book tickets ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, land day (Athens) / Jul 2 · Athens > Book tickets ↗] "Walk · 39 min": things on the screen moved 1158 px up under the finger at once
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis and Parthenon: drag, or use the up and down a": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Athens Cathedral and the Little Metropolis: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / Jul 15 · Barcelona > Mark booked] "Ticket site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Areopagus (Mars Hill): drag, or use the up and down arr": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, land day (Athens) / Jul 19 · Madrid > Train C10 · 48 min] "Taxi or car · about 12 min": things on the screen moved 422 px up under the finger at once
+NOTE UNSTEADY [example phone / Day plan, land day (Athens) / Jul 13 · Rome > Bus AA960D + 1 change · 2 h 32 min] "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, land day (Athens) / Jul 13 · Rome > Bus AA960D + 1 change · 2 h 32 min] "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 298 px down under the finger at once
+NOTE UNSTEADY [example phone / Day plan, land day (Athens) / Jul 4 · Athens > Save > Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1691 px wider than the screen
+   example phone Day plan, land day (Athens): 700 presses, 17 with a failure, 5761 s
+FAIL DEAD [example phone / Day plan, port day (Heraklion)] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, port day (Heraklion) / More about today > Ship's tour vs Kairoute] "Compare": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, port day (Heraklion) / More > ✨ Suggest my tour] "Lunch: why here": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 319 px up under the finger at once
+FAIL JUMP [example phone / Day plan, port day (Heraklion) / More about today > Ship's tour vs Kairoute > Compare] "Ship's tour vs Kairoute · save about $6": the app scrolled the screen by itself, 137 px down under the finger at once
+   example phone Day plan, port day (Heraklion): 241 presses, 4 with a failure, 1477 s
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / Lock this day] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / Lock this day] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / Lock this day] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move El Born Centre de Cultura: drag, or use the up and down": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move Santa Maria del Mar: drag, or use the up and down arrow": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move Gothic Quarter & Cathedral: drag, or use the up and dow": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move La Rambla & La Boqueria market: drag, or use the up and": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by ship day (Barcelona) / More > ✨ Suggest my tour] "Casa Milà (La Pedrera)": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 813 px down under the finger at once
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move Palau de la Música Catalana: drag, or use the up and do": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by ship day (Barcelona) / More > ⠿ Change the order (drag the stops)] "Move Museu Picasso: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+NOT PRESSED [example phone / Day plan, arrival by ship day (Barcelona)] 51 presses: the time allowed for the run was used up
+   example phone Day plan, arrival by ship day (Barcelona): 273 presses, 11 with a failure, 1760 s
+NOT PRESSED [example phone / Day plan, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 86 asked for, 0 do not exist
+
+Every button pressed: 1011 presses on 4 screens; 27 with a failure; 5 greyed out; 3 screens cut short

@@ -1,0 +1,23 @@
+
+== during tablet: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   2 screens: lobby, tour:port (today)
+NOTE UNSTEADY [during tablet / Home / Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+FAIL JUMP [during tablet / Home / Plan a new trip > Build my trip] "How you get to Lisbon": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Home / Plan a new trip > Build my trip] "How you get to Lisbon": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [during tablet / Home / Plan a new trip > Build my trip] "Fill them in": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Home / Continue trip > Jul 4 · Athens] "★": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 785 px up under the finger at once
+NOTE UNSTEADY [during tablet / Home / Continue trip > Jul 4 · Athens] "★": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 785 px up under the finger at once
+FAIL JUMP [during tablet / Home / Plan a new trip > Build my trip] "How you leave Lisbon to go home": the app scrolled the screen by itself, 584 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Home / Plan a new trip > Build my trip] "How you leave Lisbon to go home": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL DEAD [during tablet / Home / Continue trip > Jul 2 · Athens] "Metro M2 · 49 min": nothing a traveler can see, hear or get happened
+   during tablet Home: 700 presses, 7 with a failure, 4541 s
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / 📷 What's this? > 🚢 LEAVE IN all aboard 4:30 pm 4h 54m] "Add the port agent's phone": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / 📷 What's this? > 🚢 LEAVE IN all aboard 4:30 pm 4h 54m] "Add the port agent's phone": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 61 px down under the finger at once (the control itself moved)
+FAIL STUCK [during tablet / Tour, port (today) day (Heraklion) / Let's go > Open the journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > + Add a cruise] "e.g. Piraeus (Athens)" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+FAIL JUMP [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Build my trip] "Fill them in": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > + Add a cruise] "e.g. Piraeus (Athens)" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+   during tablet Tour, port (today) day (Heraklion): 368 presses, 5 with a failure, 3808 s
+   links the app offered: 30 asked for, 0 do not exist
+
+Every button pressed: 945 presses on 2 screens; 6 with a failure; 1 greyed out; 1 screens cut short

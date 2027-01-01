@@ -1,0 +1,43 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: lobby, guide:land, guide:port, guide:arrival by ship, guide:arrival by train
+FAIL JUMP [example phone / Home / Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [example phone / Home / Plan a new trip > Personalize first] "How you get to Lisbon": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Home / Plan a new trip > + Add a cruise] "e.g. Barcelona" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1174 px wider than the screen
+FAIL JUMP [example phone / Home / Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [example phone / Home / Plan a new trip > Personalize first] "Fill them in": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 910 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [example phone / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+   example phone Home: 326 presses, 4 with a failure, 1060 s
+FAIL DEAD [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★★★": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+NOTE UNSTEADY [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL DEAD [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 177 px down under the finger at once
+NOTE UNSTEADY [example phone / Guide, land day (Athens) / Jul 13 · Rome > 6 St Peter's Basilica > ▶ Play] "■ Stop audio": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 88 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL JUMP [example phone / Guide, land day (Athens) / Jul 10 · At sea > Jul 12 Naples > Choose sights] "Pick Amalfi": things on the screen moved 3465 px up under the finger once the screen settled
+FAIL DEAD [example phone / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan > Walking route in Google Maps] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, land day (Athens) / Jul 10 · At sea > Jul 12 Naples > Choose sights] "Pick Historic Centre of Naples": nothing a traveler can see, hear or get happened
+   example phone Guide, land day (Athens): 700 presses, 9 with a failure, 6046 s
+   example phone Guide, port day (Heraklion): 55 presses, 0 with a failure, 388 s
+FAIL DEAD [example phone / Guide, arrival by ship day (Barcelona) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, arrival by ship day (Barcelona) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by ship day (Barcelona) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by ship day (Barcelona) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by ship day (Barcelona) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by ship day (Barcelona) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 177 px down under the finger at once
+   example phone Guide, arrival by ship day (Barcelona): 150 presses, 6 with a failure, 847 s
+FAIL DEAD [example phone / Guide, arrival by train day (Madrid)] "The story": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 176 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 176 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 176 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 176 px down under the finger at once
+FAIL JUMP [example phone / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 176 px down under the finger at once
+NOTE UNSTEADY [example phone / Guide, arrival by train day (Madrid) / Your journal > ★] "Your journal · ★": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+   example phone Guide, arrival by train day (Madrid): 69 presses, 6 with a failure, 523 s
+   links the app offered: 24 asked for, 0 do not exist
+
+Every button pressed: 1075 presses on 5 screens; 23 with a failure; 0 greyed out; 1 screens cut short

@@ -1,0 +1,12 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:land, guide:sea, plan:arrival by train
+   group tablet Tour, land day (Athens): 84 presses, 0 with a failure, 1363 s
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Jul 13 · Rome] "6 Trevi Fountain": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Jul 3 · Athens] "The story": nothing a traveler can see, hear or get happened
+NOT PRESSED [group tablet / Guide, sea day (At sea)] 461 presses: the time allowed for the run was used up
+   group tablet Guide, sea day (At sea): 581 presses, 2 with a failure, 7614 s
+NOT PRESSED [group tablet / Day plan, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 21 asked for, 0 do not exist
+
+Every button pressed: 544 presses on 3 screens; 2 with a failure; 40 greyed out; 3 screens cut short

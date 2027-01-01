@@ -1,0 +1,32 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: plan:arrival by flight, plan:embark, plan:sea, plan:departure, journal
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens)] "Metro · 1 h 9 min": things on the screen moved 66 px up under the finger at once: "Panagia Kapnikarea: Shoot from a few meters up Erm" (66 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens)] "Departure times in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 99 px down under the finger at once: "What we checked for this day 4 things to double-ch" (99 px) came in above it
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 8 · Mykonos] "Panagia Paraportiani church": the app scrolled the screen by itself, 1372 px down under the finger at once (scrollTo in window. < toTop)
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jul 15 · Barcelona] "Book tickets ↗": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 18 · Barcelona] "Walk · 59 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 163 px up under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Taxi or car · about 1 h 20 min": things on the screen moved 230 px up under the finger at once: "Use Ctrl + scroll to zoom the mapUse two fingers t" (260 px) went away above it
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Bus · 1 h 55 min": things on the screen moved 1046 px up under the finger at once
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Change lunch > 12:00 pm] "Lukumades Honey doughnuts · 0.2 mi from Monastiraki and the ": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome > Taxi or car · about 13 min] "Bus AA960D + 1 change · 2 h 32 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 106 px up under the finger once the screen settled: "7sights 4.1 miwalking Choose sights🧭 Get there Mo" (109 px) went away above it
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome > Taxi or car · about 13 min] "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome > Taxi or car · about 13 min] "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 86 px down under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome > Taxi or car · about 13 min] "Train · 1 h 25 min · leave by 5:09 pm": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 209 px down under the finger at once
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / More > ✨ Suggest my tour] "Taxi or car · about 12 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px down under the finger at once: "Until7:01 pm+Free time: 1 h 21 min Yours to spend " (102 px) came in above it
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Change lunch > 12:00 pm] "Kuzina Modern Greek · 0.1 mi from Ancient Agora": nothing a traveler can see, hear or get happened
+   example phone Day plan, arrival by flight day (Athens): 700 presses, 18 with a failure, 8208 s
+FAIL JUMP [example phone / Day plan, embark day (Athens) / 📅 Add reminders to my calendar] "Walking route in Google Maps": things on the screen moved 872 px up under the finger once the screen settled
+NOT PRESSED [example phone / Day plan, embark day (Athens)] 80 presses: the time allowed for the run was used up
+   example phone Day plan, embark day (Athens): 83 presses, 1 with a failure, 778 s
+NOT PRESSED [example phone / Day plan, sea day (At sea)] the time allowed for the run was used up
+NOT PRESSED [example phone / Day plan, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example phone / Journal] the time allowed for the run was used up
+   links the app offered: 43 asked for, 0 do not exist
+
+Every button pressed: 571 presses on 5 screens; 13 with a failure; 9 greyed out; 5 screens cut short
