@@ -463,9 +463,17 @@ async function walk(browser, base, size, tripName, helper) {
   const kinds = new Map(); days.forEach(d => { const k = d.type + (d.mode && /arriv|leav|board/.test(d.type) ? ' by ' + d.mode : ''); if (!kinds.has(k)) kinds.set(k, d.i); });
   if (def.clock) { const today = new Date(def.clock).toISOString().slice(0, 10); const i = days.findIndex(d => d.date === today || d.date === def.clock.slice(0, 10)); if (i >= 0) { kinds.clear(); kinds.set(days[i].type + ' (today)', i); } }
   let roots = [];
+  // The kinds of day taken in pairs by turns (1, 2, 4, 3, 5, 6, 8, 7, ...). The screens are dealt to the gate's shares by
+  // their place in this list (i mod n) and come in fours, so with eight shares each view's screens go to two shares by
+  // turns, and the shared bars are pressed once on the first screen of each view in a share. In the order the days come,
+  // one share got every other kind of day: the Choose sights of the arrival, embark, sea and departure days, 60 of its
+  // 75 min, the other 26 (Dec 31, E219). Dealt nine ways instead, each screen was the first of its view in its share and
+  // its shared bars were pressed again: 9,818 presses, not 4,451, and three shares out of time. Taken by turns in pairs,
+  // each of a view's two shares gets early and late kinds of day alike, and every screen is still walked.
+  const kindsDealt = [...kinds]; for (let j = 2; j + 1 < kindsDealt.length; j += 4) [kindsDealt[j], kindsDealt[j + 1]] = [kindsDealt[j + 1], kindsDealt[j]];
   if (def.first) roots = [{ name: 'lobby', view: null, label: 'First open' }];
   else { roots.push({ name: 'lobby', view: 'lobby', label: 'Home' }, { name: 'trip', view: 'trip', day: 0, dest: (days[0] || {}).dest || '', label: 'Trip' });
-    for (const [k, i] of kinds) for (const v of ['plan', 'sites', 'guide', 'tour']) roots.push({ name: v + ':' + k, view: v, day: i, dest: days[i].dest || '', label: ({ plan: 'Day plan', sites: 'Choose sights', guide: 'Guide', tour: 'Tour' })[v] + ', ' + k + ' day (' + (days[i].dest || 'no place') + ')' });
+    for (const [k, i] of kindsDealt) for (const v of ['plan', 'sites', 'guide', 'tour']) roots.push({ name: v + ':' + k, view: v, day: i, dest: days[i].dest || '', label: ({ plan: 'Day plan', sites: 'Choose sights', guide: 'Guide', tour: 'Tour' })[v] + ', ' + k + ' day (' + (days[i].dest || 'no place') + ')' });
     roots.push({ name: 'journal', view: 'journal', day: 0, label: 'Journal' }, { name: 'settings', view: 'settings', day: 0, label: 'Settings' }); }
   if (def.only) roots = roots.filter(r => def.only.test(r.name));
   if (ONLYROOT.length) roots = roots.filter(r => ONLYROOT.some(o => r.name.includes(o)));
