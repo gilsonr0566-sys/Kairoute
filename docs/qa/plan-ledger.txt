@@ -2999,7 +2999,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd076-stay a0a36a9611 a49a6109c0 01b4f036ee f0faa82345
 #odd odd077-cruise 0a5c5ea0f1 dff41a4b0e 8b8affa261 4217144cb9 504a59c7c6 5405210e38 87f495670a d6e357df49 51a69b684b
 #odd odd078-multicity 41eeb18ac1 654b6260dc 6b6a5ee875 a2c93c4a8c ab75fe5aea 5d0efb3fc1 44ea8e18f5 35d74c7df2
-#odd odd079-hop b6a57723ba
+#odd odd079-hop 0e6a758ba4
 #odd odd080-stay 3fcc76fc63 3e1e4ff443
 #odd odd081-cruise 23d91b43bf 47eee45e13 c9e03f9bc7 41dc791265 1bb9181519 a2fb736111
 #odd odd082-multicity 8a0cd72be7 f9046732be ef2176d207 d0fb8e0137 3ea3d87af7 3a80e24a00 1d9a28bb30 4b25f78506
@@ -3094,7 +3094,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd171-hop 420378d7c5
 #odd odd172-stay c45fbd50c9 dc02e72410 47f9f94d2c f5d3bbf8d4
 #odd odd173-cruise 878fbc4815 153dfe0e82 86aff96f6f 63d913b2cd c5b8ddcbe5 d01286feef 5aa207096b b61ec7f67a
-#odd odd174-multicity e03cbb5303 e703c53c7b d527ddb120 d58344adc3 95411e07f0 a54f0120d4 73ee3a99f1 2f3f4cbf9e 82ad30cc29
+#odd odd174-multicity e03cbb5303 e703c53c7b d527ddb120 d58344adc3 3e0b8f34d5 a54f0120d4 73ee3a99f1 2f3f4cbf9e 82ad30cc29
 #odd odd175-hop 47f7cb19ce
 #odd odd176-stay 3b80dd24ce 92274f61fb
 #odd odd177-cruise 23a4fd4484 9a62f9cd9a 1b5763e758 52c629fe54 42c3208956 3c5e1cb942 a25f211d72 1d07866858
@@ -3134,7 +3134,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd211-hop 77fb4cfee1
 #odd odd212-stay cd435f399b ef73199d04 d77d2866e9
 #odd odd213-cruise 660d254995 19ced40c3f f268c88a86 250869e82a da832c1763 576125505d
-#odd odd214-multicity f63a3c0761 698d3e9a84 06c516793f 752ed96df7 e381ce19d8 c6ad6e21c5 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f 666518ed02 708e8f4e1f
+#odd odd214-multicity f63a3c0761 698d3e9a84 9da2894e22 752ed96df7 e381ce19d8 c6ad6e21c5 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f 666518ed02 708e8f4e1f
 #odd odd215-hop 101c42cb96
 #odd odd216-stay 179edb961b de96903622 83113bd498 2654292a40
 #odd odd217-cruise 7e01aeee8d 9e2fdf2681 f9941ff4fd 295c89e858

@@ -155,6 +155,27 @@ chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-03-26', '
 chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-03-29', '9:00 am-6:00 pm'); // the Monday after
 chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2027-07-11', 'unknown'); // a Sunday
 chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2026-12-25', 'closed');
+// A last entry that is the earlier of a set hour and a time before closing (R-14, Jan 1 2027): the zoo's own page has
+// its cash desks close at 4 pm every day and last admission an hour before closing. On a summer day the desks decide,
+// on a winter day (closing 4:30 pm) the hour before closing, on a short day (closing 1 pm) the hour before closing too;
+// past the last date its page gives, the hours are not confirmed.
+{ const last = (iso, want, hrs) => { const r = chk('Tierpark Hagenbeck', 'Hamburg', iso, hrs); ok(r && r.last === want, `Tierpark Hagenbeck on ${iso}: last entry ${C(want)} (got ${r && r.last != null ? C(r.last) : 'none'})`); return r; };
+  last('2027-05-11', 16 * 60, '9:00 am-6:00 pm'); last('2027-01-12', 15 * 60 + 30, '9:00 am-4:30 pm'); last('2026-12-24', 12 * 60, '9:00 am-1:00 pm');
+  chk('Tierpark Hagenbeck', 'Hamburg', '2027-10-25', 'unknown');
+  // Either part in words the reader doesn't read, and no last entry is read at all (never half of one).
+  const c = at('Tierpark Hagenbeck', null, null, 'Hamburg'), alt = t => E.readCheckedHours(Object.assign({}, c, { last: t }), '2027-05-11', { holiday: false }).last;
+  ok(alt('16:00 or at dusk, whichever is earlier') == null && alt('about 4 pm or 1 hour before closing, whichever is earlier') == null && alt('17:30 or 1 hour before closing, whichever is earlier') === 17 * 60,
+    'a last entry read as the earlier of two only when both are read; 17:30 or an hour before 6 pm is 5 pm');
+  // PLANTED: the reader as it was, which read such words as their first time only, must fail the winter day.
+  const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hours-plant-')), SRC = path.join(__dirname, '..', '..', 'src');
+  fs.cpSync(path.join(SRC, 'engine'), path.join(dir, 'engine'), { recursive: true }); fs.cpSync(path.join(SRC, 'engine-data'), path.join(dir, 'engine-data'), { recursive: true });
+  const f = path.join(dir, 'engine', '22-ohours.js'), s = fs.readFileSync(f, 'utf8'), from = 'const two = /^(.+?)\\s+or\\s+(.+?),?\\s+whichever is earlier\\b/i.exec(t);';
+  ok(s.includes(from), 'the planted copy finds the line it takes out');
+  fs.writeFileSync(f, s.replace(from, 'const two = null; { const m = /^(\\d{1,2}:\\d{2})\\s+or\\b/.exec(t); if (m) return lastFrom(m[1], spans); }'));
+  const was = process.env.ENGINE_SRC, key = require.resolve('./engine.cjs'), keep = require.cache[key]; process.env.ENGINE_SRC = dir; delete require.cache[key];
+  let P; try { P = require('./engine.cjs'); } finally { if (was == null) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; require.cache[key] = keep; fs.rmSync(dir, { recursive: true, force: true }); }
+  const pc = P.checkedHoursFor({ name: 'Tierpark Hagenbeck' }, 'Hamburg'), pr = pc && P.readCheckedHours(pc, '2027-01-12', { holiday: false });
+  ok(pr && pr.known && pr.last === 16 * 60 && pr.last !== 15 * 60 + 30, `PLANTED: the reader that reads only the first time gives the winter day's last entry as 4:00 pm, which the check above would catch (got ${pr && pr.last != null ? C(pr.last) : 'none'})`); }
 { const c = L.find(c => c.checked); const r = E.readCheckedHours(c, '2028-02-01', { holiday: false }); ok(!r.known && r.stale && /more than a year/.test(r.why), 'checked hours older than a year are not confirmed, and say why'); }
 { const newest = L.map(c => c.checked).sort().pop(), age = (Date.now() - Date.parse(newest)) / 864e5; ok(age < 330, `the checked hours are rechecked within 11 months (newest check ${newest}, ${Math.round(age)} days ago)`); }
 

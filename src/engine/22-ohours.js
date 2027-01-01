@@ -486,8 +486,15 @@
     return null;
   };
   // "20 min before closing", "1 hour before closing", "15:10": the last entry on a date with these spans, or null.
+  // "16:00 or 1 hour before closing, whichever is earlier" (a ticket desk that shuts at a set hour every day, and entry
+  // that ends an hour before closing): each read for the date and the earlier kept; a set hour at or after the date's
+  // closing doesn't bind that date (a short day). Either part in other words, and the last entry is not read at all.
+  // (R-14, Jan 1 2027: read as "16:00" alone, the last entry came 30 min after the real one on days closing at 4:30 pm.)
   const lastFrom = (text, spans) => {
     const t = String(text || "").trim(), close = spans.length ? spans[spans.length - 1][1] : null; if (close == null) return null;
+    const two = /^(.+?)\s+or\s+(.+?),?\s+whichever is earlier\b/i.exec(t);
+    if (two) { const a = two[1].trim(), b = two[2].trim(), reads = s => /^\d{1,3}\s*(min|minutes?|h|hours?)\b[^;(]*?before\s+clos/i.test(s) || /^\d{1,2}:\d{2}$/.test(s);
+      if (!reads(a) || !reads(b)) return null; const x = lastFrom(a, spans), y = lastFrom(b, spans); return x == null ? y : y == null ? x : Math.min(x, y); }
     let m = /^(\d{1,3})\s*(min|minutes?|h|hours?)\b[^;(]*?before\s+clos/i.exec(t); if (m) return close - +m[1] * (/^h/i.test(m[2]) ? 60 : 1);
     m = /^(\d{1,2}):(\d{2})\s*(\([^)]*\))?$/.exec(t); if (m) { const v = +m[1] * 60 + +m[2]; return v > spans[0][0] && v < close ? v : null; }
     return null;
