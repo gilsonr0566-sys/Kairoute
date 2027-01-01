@@ -150,7 +150,7 @@ button.tag.fitbadge { cursor: pointer; font: inherit; font-size: 0.74rem; font-w
 .site .l2 { color: var(--muted); font-size: 0.86rem; }
 .site .cdet { display: none; gap: 6px; margin-top: 4px; }
 /* A card's details open in a panel over the bottom of the screen, never inside the list (R-28, Dec 12). */
-.cardsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 42vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--ink); box-shadow: 0 -6px 24px rgba(0,0,0,.18); padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+.cardsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 42vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--ink); box-shadow: 0 -6px 24px rgba(0,0,0,.18); padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 8px; align-content: start; }
 .cardsheet .cshead { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: -10px; background: var(--card); padding-top: 4px; }
 .cardsheet .cdet { display: grid; margin-top: 0; }
 @media (min-width: 900px) { .cardsheet { left: auto; right: 16px; bottom: 16px; width: min(440px, 40vw); max-height: 60vh; border: 2px solid var(--ink); border-radius: 12px; } }

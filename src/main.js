@@ -5780,6 +5780,7 @@ function renderNow() {
   // to two lines 1-2 s after a tick and pushed the ticked card down 12 px).
   if (paneMemo.key !== pkey) { spotRef = null; openCard = null; } // the card kept in place belongs to one visit of one day (Nov 28: a card ticked on day 4 was "kept" on day 5)
   const spot = view === "sites" && paneMemo.key === pkey ? viewSpot() : null;
+  const sheet = view === "sites" && paneMemo.key === pkey ? sheetSpot() : null; // the open card's panel, drawn again with the screen, keeps its place too
   // Every other screen: what the traveler last touched stays where it was (R-28).
   // The Trip page is one screen whichever day is open in it.
   const hkey = view === "trip" ? "trip" : pkey, hold = view !== "sites" && holdOn === hkey ? touchSpot(hkey) : null; if (hold) hold.before(); holdOn = hkey;
@@ -5819,6 +5820,7 @@ function renderNow() {
   // A re-render of the same screen (live updates, sync, data arriving) never moves what you're looking at:
   // put every panel, and the page itself, back exactly where it was, after folds have reopened.
   if (paneMemo.same) { panes().forEach(el => { const y = pos[el.dataset.pane || "view"]; if (y) el.scrollTop = y; }); if (winY && Math.abs(window.scrollY - winY) > 1) window.scrollTo(0, winY); }
+  if (sheet) { sheet(); requestAnimationFrame(() => sheet(true)); }
   centerChip(); shownFp = viewFp(); pinChip();
   // After the pinned strip has its spacer back, and once more just before the screen is drawn: pieces filled in right
   // after the redraw (answers already at hand, delivered a moment later) can still change what is above the card.
@@ -7044,13 +7046,42 @@ function toggleCard(el) {
 }
 // The panel shows the open card's own details, moved out of the card (never a copy: one control, one place).
 function cardSheet() {
-  const old = document.getElementById("cardSheet"); if (old) old.remove();
+  // The panel put away (Close, the card tapped again, another card opened) gives the card back its details: they were
+  // thrown away with it, and the card, tapped again, showed nothing until the screen was next redrawn (R-42; Jan 1 2027,
+  // E228).
+  const old = document.getElementById("cardSheet");
+  if (old) { const d = old.querySelector(":scope > .cdet"), c0 = old._card ? document.querySelector(`#view .site[data-card="${CSS.escape(old._card)}"] > .body`) : null;
+    if (d && c0 && !c0.querySelector(":scope > .cdet")) { d.style.marginTop = ""; c0.appendChild(d); } old.remove(); }
   const c = openCard && view === "sites" ? document.querySelector(`#view .site[data-card="${CSS.escape(openCard)}"]`) : null, det = c && c.querySelector(".cdet");
   if (!det) return;
   const nm = (c.querySelector(".name") || {}).textContent || "";
   const sh = document.createElement("div"); sh.id = "cardSheet"; sh.className = "cardsheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", nm);
   sh.innerHTML = `<div class="cshead"><b>${esc(nm)}</b><button type="button" class="btn ghost small" data-act="cardclose">Close</button></div>`;
-  sh.appendChild(det); (document.getElementById("view") || document.body).appendChild(sh);
+  sh.appendChild(det); (document.getElementById("view") || document.body).appendChild(sh); sh._card = openCard;
+}
+// The open card's panel is drawn again with the screen (a part ticked in it, an answer arriving): it keeps its height,
+// and the thing the traveler last touched in it, else the first thing wholly in view in it, stays where it was on the
+// screen, with room at the top or the end of its list when what it now holds leaves too little to scroll. Drawn new, it
+// came back scrolled to its top: a part ticked in a panel scrolled to its end came back 68 px lower, under the finger
+// (R-28; Jan 1 2027 release check, Choose sights on a phone). Another card's panel opens at its own top.
+function sheetSpot() {
+  const sh = document.getElementById("cardSheet"); if (!sh || !openCard || sh._card !== openCard) return null;
+  const r = sh.getBoundingClientRect(), hd = sh.querySelector(".cshead"), top0 = hd ? hd.getBoundingClientRect().bottom : r.top;
+  const seen = x => { const b = x.getBoundingClientRect(); return b.height > 0 && b.top >= top0 - 1 && b.bottom <= r.bottom + 1; };
+  const all = [...sh.querySelectorAll(".cdet *")].filter(seen), named = x => x.id || Object.keys(x.dataset).some(k => !/^press/.test(k));
+  const t = (touchEl && sh.contains(touchEl) && seen(touchEl) ? touchEl : null) || all.find(named) || all[0];
+  const card = openCard, h = r.height, st = sh.scrollTop, gen = spotGen, key = t ? holdKeyOf(t) : "", tag = t ? t.tagName : "";
+  const nth = t ? [...sh.querySelectorAll(tag)].filter(o => holdKeyOf(o) === key).indexOf(t) : -1, at = t ? t.getBoundingClientRect().top : 0;
+  let mine = null; // the panel this keeps in place: once at the redraw, once more just before the screen is drawn
+  return again => {
+    const nw = document.getElementById("cardSheet"), det = nw && nw.querySelector(".cdet");
+    if (!det || nw === sh || openCard !== card || (again && (nw !== mine || gen !== spotGen))) return; // (not drawn again, drawn again since, or touched since)
+    mine = nw; nw.style.height = h + "px"; det.style.marginTop = ""; nw.style.paddingBottom = ""; nw.scrollTop = st;
+    const o = key ? [...nw.querySelectorAll(tag)].filter(x => holdKeyOf(x) === key)[nth] : null; if (!o) return;
+    const want = nw.scrollTop + o.getBoundingClientRect().top - at, most = nw.scrollHeight - nw.clientHeight;
+    if (want < 0) { det.style.marginTop = -want + "px"; nw.scrollTop = 0; }
+    else { if (want > most) nw.style.paddingBottom = parseFloat(getComputedStyle(nw).paddingBottom) + want - most + "px"; nw.scrollTop = want; }
+  };
 }
 // Keeps what's on screen in place across a redraw: the first card in view stays where it was.
 const cardShown = x => !!(x && x.offsetParent && !x.closest("details:not([open]), .picksfold:not(.open) .anchorlist, .sorthold")); // closed folds still lay out in Chrome; so does the list held back while it is sorted (R-28, Nov 28: a held card was kept "in place", and the shown ones flew off)

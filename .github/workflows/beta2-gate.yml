@@ -920,9 +920,9 @@ jobs:
           if-no-files-found: ignore
 
   choose:
-    name: "14b Choose sights is the Day plan, in the built app (13 planted bugs caught)"
+    name: "14b Choose sights is the Day plan, in the built app, and the open card's panel keeps its place (20 planted bugs caught)"
     runs-on: ubuntu-latest
-    timeout-minutes: 75  # Dec 27 (E164): moved out of part 14; it took 37.7 min on run 52042256917 and 45.1 on run 51661079594, and a runner 1.35 times slower needs 62
+    timeout-minutes: 75  # Jan 1 (E227, E228): the panel check it gains took 250 s (4.2 min) in a 4-core container beside another check: 45.1 + 4.2 = 49.3 min x 1.35 + 0.7 = 67.3, under 75. Dec 27 (E164): moved out of part 14; it took 37.7 min on run 52042256917 and 45.1 on run 51661079594, and a runner 1.35 times slower needs 62
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -931,6 +931,9 @@ jobs:
       - run: sh build-beta2.sh
       - name: In the built app the ticks are the plan, a card that says it fits says what the tap does, a card and its box say what the planner says, a "Needs" tap is only a look, a one-tap way in the box does what it says, and no box plans the trip over and over; 13 planted bugs caught (R-21, R-25, R-28)
         run: node tools/ui/sights-plan-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
+      - name: The open card's panel keeps its place through a redraw, a part ticked in it, its words changing and its card picked, at three sizes, and a card whose panel was put away shows it again when tapped; 7 planted bugs caught (R-28, R-42, E227, E228)
+        if: always()
+        run: node tools/ui/sheet-keep-check.cjs beta2-site/index.html 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Keep this part's failing lines for the release report
         if: always()
         run: |
