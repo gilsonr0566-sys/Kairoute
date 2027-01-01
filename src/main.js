@@ -5523,7 +5523,7 @@ let renderSpotted = false;
 // closes it or leaves the screen (tripNote): it never goes away as a side effect of a tap elsewhere.
 let touchEl = null, touchRef = null, touchWas = null, touchText = "", touchListy = false, touchNear = [], touchNearUp = 0, holdOn = "", tripNote = false, holdRoom = { key: "", pane: "", top: 0, end: 0 }, holdOff = -1;
 const holdKeyOf = el => { const ds = Object.keys(el.dataset).filter(k => !/^press/.test(k)).sort().map(k => k + "=" + el.dataset[k]).join(","); return el.tagName + "|" + (el.id || "") + "|" + ds + "|" + (el.getAttribute("name") || "") + (el.id || ds ? "" : "|" + (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)); };
-const holdAll = key => [...document.querySelectorAll("#view " + key.split("|")[0])].filter(o => holdKeyOf(o) === key);
+const holdAll = key => key[0] === "@" ? [...document.querySelectorAll("#view " + key.slice(1))] : [...document.querySelectorAll("#view " + key.split("|")[0])].filter(o => holdKeyOf(o) === key); // "@": a box known by its look (E220)
 const holdScroller = nx => { let p = nx.parentElement; while (p && p !== document.body && !(p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement; return p && p !== document.body && p !== document.documentElement ? p : null; };
 const holdAt = p => (p ? p.scrollTop : window.scrollY);
 function touchMark(t, press) {
@@ -5535,7 +5535,17 @@ function touchMark(t, press) {
   // Where it was under the finger, for a press that changes the page before the redraw (text size, a setting).
   try { touchWas = { top: el.getBoundingClientRect().top, at: holdAt(holdScroller(el)), t: performance.now() }; } catch (e) { touchWas = null; }
   touchEl = el; touchRef = null; touchText = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
-  try { const chain = []; for (let a = el; a && a.id !== "view" && chain.length < 5; a = a.parentElement) if (a === el || a.id || Object.keys(a.dataset).some(k => !/^press/.test(k))) { const key = holdKeyOf(a); chain.push([key, holdAll(key).indexOf(a)]); } touchRef = chain; } catch (e) {}
+  try { const chain = []; for (let a = el; a && a.id !== "view" && chain.length < 5; a = a.parentElement) if (a === el || a.id || Object.keys(a.dataset).some(k => !/^press/.test(k))) { const key = holdKeyOf(a); chain.push([key, holdAll(key).indexOf(a)]); }
+    // The box the finger is in, when it has no name of its own but is the only one of its look on the page (a page's
+    // head), comes before the things next to the finger: when the thing pressed goes away, the box stays where it was,
+    // not the page held on something that moved for a reason of its own (Jan 1, E220: with the storybook's Try again on
+    // the Journal, the head's Make my storybook was one of two alike, so Memory video held still a card below the
+    // finger, and its own card, opening above that card, ran the page 142 px up under the finger; on a tablet, with
+    // nothing above the finger on the screen, the page was held the same way on a thing below it: 73 px).
+    const v = document.getElementById("view"); let b = el; while (v && b.parentElement && b.parentElement !== v && !b.parentElement.matches(".pane") && v.contains(b.parentElement)) b = b.parentElement;
+    if (v && b !== el && b.parentElement && b.classList.length && !b.id && !Object.keys(b.dataset).some(k => !/^press/.test(k))) { const key = "@" + b.tagName.toLowerCase() + [...b.classList].map(c => "." + CSS.escape(c)).join(""), r = b.getBoundingClientRect(); let pin = false; for (let a = b; a && a !== v; a = a.parentElement) if (/sticky|fixed/.test(getComputedStyle(a).position)) pin = true;
+      if (!pin && r.height && r.height <= innerHeight * 0.4 && holdAll(key).length === 1) chain.push([key, 0]); }
+    touchRef = chain; } catch (e) {}
 }
 // When the thing touched is gone after the redraw (a menu that closes, a choice that is taken, a card that shuts),
 // what was on the screen next to the finger stays where it was instead: the named things in sight, nearest first,
@@ -5609,9 +5619,17 @@ function touchSpot(pkey) {
       if (Math.abs(left) >= 1) {
         if (holdRoom.key !== pkey) holdRoom = { key: pkey, pane: "", top: 0, end: 0 };
         holdRoom.pane = p ? p.dataset.pane || "view" : "";
-        if (left < 0) holdRoom.top += Math.ceil(-left); else holdRoom.end += Math.ceil(left);
-        placeHoldRoom(); if (left > 0) { if (p) p.scrollTop += left; else window.scrollBy(0, left); }
-        left = nx.getBoundingClientRect().top - top;
+        // Room put at the top to hold a thing down is taken back first when it must go up again (a head that shrank as
+        // its button went away, and grew back as it came back): a page shorter than the screen cannot be scrolled, and
+        // the room would have kept the thing where it put it (Jan 1, E220: on an upright tablet, the storybook's Try
+        // again came back 28 px lower after a tap).
+        const back = left > 0 ? Math.min(holdRoom.top, Math.round(left)) : 0;
+        if (back) { holdRoom.top -= back; placeHoldRoom(); left = nx.getBoundingClientRect().top - top; }
+        if (Math.abs(left) >= 1) {
+          if (left < 0) holdRoom.top += Math.ceil(-left); else holdRoom.end += Math.ceil(left);
+          placeHoldRoom(); if (left > 0) { if (p) p.scrollTop += left; else window.scrollBy(0, left); }
+          left = nx.getBoundingClientRect().top - top;
+        }
       }
       after = at(p); return left;
     }
