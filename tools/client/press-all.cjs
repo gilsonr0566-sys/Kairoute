@@ -198,7 +198,7 @@ const PROBE = ([seed, first, plant]) => {
   P.namedNow = () => { let best = null; for (const [k, top] of P.namedKeys || []) { const [tag, dk] = k.split('|'); const same = [...document.querySelectorAll('#view ' + tag)].filter(o => data(o) === dk); if (same.length !== 1 || !vis(same[0])) continue; const d = Math.round(same[0].getBoundingClientRect().top - top); if (best == null || Math.abs(d) < Math.abs(best)) best = d; } return best; };
   // The same thing after a redraw replaced it: found again by what it is and says.
   P.anchorNow = () => { let a = document.querySelector('[data-press-anchor]'); if (a && a.isConnected) return a; if (!P.anchorKey) return null; const same = [...document.querySelectorAll(P.anchorKey[0].split('|')[0])].filter(o => o.tagName + '|' + norm(o.textContent).slice(0, 80) === P.anchorKey[0]); return same.length === P.anchorKey[2] ? same[P.anchorKey[1]] || null : null; }; // one of several alike is the same one only while there are as many of them as before
-  P.where = (sig, n) => { let e = document.querySelector('[data-press-me]'); if (!e || !e.isConnected) e = null; const same = !!e; if (!e) e = P.find(sig, n); if (!e && P.meKey) { const [tag, dk, k] = P.meKey; e = [...document.querySelectorAll(tag)].filter(o => data(o) === dk)[k] || null; } if (!e) { const a = P.anchorNow(); return a && vis(a) ? { top: 0, left: 0, same: false, shown: false, sy: P.sy(), anchor: a.getBoundingClientRect().top, named: P.namedNow() } : null; } const r = e.getBoundingClientRect(); const a = P.anchorNow(); return { top: r.top, left: r.left, same, shown: vis(e), sy: P.sy(), anchor: a && vis(a) ? a.getBoundingClientRect().top : null, vh: innerHeight }; };
+  P.where = (sig, n) => { let e = document.querySelector('[data-press-me]'); if (!e || !e.isConnected) e = null; const same = !!e; if (!e) e = P.find(sig, n); if (!e && P.meKey) { const [tag, dk, k] = P.meKey; e = [...document.querySelectorAll(tag)].filter(o => data(o) === dk)[k] || null; } if (!e) { const a = P.anchorNow(); return a && vis(a) ? { gone: true, top: 0, left: 0, same: false, shown: false, sy: P.sy(), anchor: a.getBoundingClientRect().top, named: P.namedNow() } : null; } const r = e.getBoundingClientRect(); const a = P.anchorNow(); return { top: r.top, left: r.left, same, shown: vis(e), sy: P.sy(), anchor: a && vis(a) ? a.getBoundingClientRect().top : null, vh: innerHeight }; };
   // How far the part of the screen the traveler scrolls is scrolled (the page on a phone, the list pane on a tablet).
   P.sy = () => { const ps = [...document.querySelectorAll('.pane, main, #view, dialog[open], .sheet')].filter(x => x.scrollHeight > x.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(x).overflowY)); return Math.round(scrollY + ps.reduce((a, x) => a + x.scrollTop, 0)); };
   P.hash = () => { let h = 2166136261, n = 0; try { const keys = []; for (let i = 0; i < ls.length; i++) keys.push(ls.key(i)); keys.sort(); for (const k of keys) { const v = ls.getItem(k) || ''; n += v.length; const step = v.length > 20000 ? 97 : 1; for (let i = 0; i < v.length; i += step) h = Math.imul(h ^ v.charCodeAt(i), 16777619); h = Math.imul(h ^ k.length, 16777619); } } catch (e) {} return (h >>> 0) + ':' + n; };
@@ -321,7 +321,13 @@ async function doPress(lane, c, value, quietMax, enter, fill) { const p = lane.p
   if (aim.gone) return { gone: true };
   if (aim.covered) return { covered: aim.covered };
   await sleep(120);
-  const aim2 = await p.evaluate(([s, n]) => { const w = window.__press.where(s, n); return w; }, [c.sig, c.n]); const top0 = aim2 ? aim2.top : aim.top, anchor0 = aim2 ? aim2.anchor : null, sy0 = aim2 ? aim2.sy : 0;
+  const aim2 = await p.evaluate(([s, n]) => { const w = window.__press.where(s, n); return w; }, [c.sig, c.n]);
+  // Gone by the time of the press (drawn again with other words, as the Journal's trip cost is while it adds up: "adding
+  // up your days…", then a sum): the finger lands where it was aimed, as a traveler's does, never where the control is
+  // not (Jan 1 2027, E225: the walk, finding the trip cost's fold no more by its words, tapped 262 px above it, at the top
+  // of the screen, and said the fold did nothing; on a busy machine only, 1 press in 4 or 5).
+  const gone2 = !!(aim2 && aim2.gone);
+  const top0 = aim2 && !gone2 ? aim2.top : aim.top, anchor0 = aim2 ? aim2.anchor : null, sy0 = aim2 ? aim2.sy : 0;
   const y = aim.y + (top0 - aim.top);
   const before = await p.evaluate(() => { const P = window.__press; P.keep(); P.scrolls.length = 0; P.fx.length = 0; P.errs.length = 0; P.t0 = performance.now(); return P.look(); });
   lane.popups = []; lane.dialogs = []; lane.downloads = 0; lane.pageerrs = []; const url0 = p.url(); const t0 = Date.now();
