@@ -212,7 +212,7 @@ jobs:
         run: node tools/beta2/hours-said-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - if: always()
         run: PLACES_DIR=tools/places/data node tools/beta2/lunch-during-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
-      - name: Lunch by 2:30 pm unless the traveler's own picks keep it later, and then said (rules registry R-13, E83)
+      - name: Lunch by 2:30 pm unless the traveler's own picks keep it later, and then said, the words tried as a traveler would (saved and 300 odd trips; 4 planted bugs caught; rules registry R-13, E83, E232)
         if: always()
         run: node tools/beta2/late-lunch-check.cjs 2>&1 | tee -a "$RUNNER_TEMP/out.log"
       - name: Everything on screen in the traveler's language, from every source (rules registry R-11)

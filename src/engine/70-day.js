@@ -828,7 +828,9 @@
     let cur = quickFirst || arrange(keep, win, ctx), guard = 0;
     // For a late lunch, a stop the guide only suggested (the traveler ticked nothing) gives way too: it is not their choice.
     const appStop = s => !s.wish || !!s.guideWish;
-    const needsLunchRoom = () => (cur.noLunch === "time" && keep.some(s => !s.wish)) || (!cur.noLunch && E.lunchLateBy(cur) > 0 && keep.some(appStop));
+    // (lunch late with such a stop on the day: it gives way, in the loop below and once visits are shortened for a quick lunch)
+    const lateForApp = () => !cur.noLunch && E.lunchLateBy(cur) > 0 && keep.some(appStop);
+    const needsLunchRoom = () => (cur.noLunch === "time" && keep.some(s => !s.wish)) || lateForApp();
     while ((cur.r.over || cur.r.late || needsLunchRoom()) && keep.length && guard++ < 40) {
       const why = cur.r.over ? "over" : cur.r.late ? "late" : "lunch";
       // A town visited for the day has no fixed length: before giving up a pick, its time there shrinks (to half at most).
@@ -914,7 +916,26 @@
       // 2 h 12 min free at its end; with it in any order a cathedral was reached 2 min after its last entry).
       else if (c.r.late && !c.r.over && x.why === "didn't fit in the time") { const say = lateSay(c, x.stop, ctx); if (say) { x.why = say; x.needs = null; x.timeTold = true; } }
     }
-    if (cur.noLunch === "time" && lunchWanted(win)) { const t = trimForLunch(keep, win, ctx, cur.r.end); if (t) { keep = t.keep; cur = t.cur; } }
+    if (cur.noLunch === "time" && lunchWanted(win)) { const before = keep, t = trimForLunch(keep, win, ctx, cur.r.end); if (t) { keep = t.keep; cur = t.cur; }
+      // The quick lunch that shortened visits make room for can still start after 2:30 pm. Then, as in the loop above, a stop
+      // the traveler didn't choose gives way: the least worth of those whose loss brings lunch on time, the other visits as
+      // long as before they were shortened when the day fits so, and only when the day without it, timed in full, has lunch
+      // on time and runs neither over nor late; it is said given up for lunch (Jan 2 2027, odd trips, E232: two afternoon
+      // port calls planned from the guide's suggestions, the traveler ticking none, had lunch at 2:31 pm and 2:52 pm and
+      // asked the traveler to leave out a sight the app had chosen itself).
+      if (t && lateForApp()) {
+        const was = E.lunchLateBy(cur), onTime = c => !c.noLunch && !c.r.over && !c.r.late && E.lunchLateBy(c) === 0;
+        const outs = keep.filter(s => appStop(s) && (!s.far || !E.has(s, "day-trip"))).sort((a, b) => (a.worth || 0) - (b.worth || 0) || E.byId(a, b));
+        for (const s of outs) { let hit = null;
+          for (const next of [before.filter(k => String(k.id) !== String(s.id)), keep.filter(k => k !== s)]) {
+            if (!onTime(arrange(next, win, ctx, true))) continue; const c = arrange(next, win, ctx); if (onTime(c)) { hit = { next, c }; break; } }
+          if (!hit) continue;
+          keep = hit.next; cur = hit.c; const s0 = before.find(k => String(k.id) === String(s.id)) || s;
+          dropped.push({ id: s.id, name: s.name, wish: !!s.wish, wanted: wanted(s), stop: s0, shut: false, why: "would make lunch start at " + E.clock(E.LUNCH_LATEST + was) + ", after " + E.clock(E.LUNCH_LATEST), needs: null });
+          break;
+        }
+      }
+    }
     // R-52, no dead time: a stop the traveler didn't pick never holds the day up at its door. When the best order still
     // has them wait E.IDLE_MAX minutes or more for a sight the app chose itself to open (a museum that opens at 4 pm, two
     // hours after the day's other stops end), that sight gives way and is offered with what fits the free time; the wait
