@@ -176,6 +176,39 @@ chk('Franciscan Monastery and Old Pharmacy Museum', 'Dubrovnik', '2026-12-25', '
   let P; try { P = require('./engine.cjs'); } finally { if (was == null) delete process.env.ENGINE_SRC; else process.env.ENGINE_SRC = was; require.cache[key] = keep; fs.rmSync(dir, { recursive: true, force: true }); }
   const pc = P.checkedHoursFor({ name: 'Tierpark Hagenbeck' }, 'Hamburg'), pr = pc && P.readCheckedHours(pc, '2027-01-12', { holiday: false });
   ok(pr && pr.known && pr.last === 16 * 60 && pr.last !== 15 * 60 + 30, `PLANTED: the reader that reads only the first time gives the winter day's last entry as 4:00 pm, which the check above would catch (got ${pr && pr.last != null ? C(pr.last) : 'none'})`); }
+// E226 (Jan 1 2027): a last entry written in words the reader doesn't read is dropped, and the visit is then kept only to
+// its closing. Written again in a form the reader reads only where the entry's own times are the same on every date
+// (Pompeii's "17:30 summer; 15:30 winter" is 90 min before closing in both seasons); each read on dates of each of its
+// seasons as its old words give.
+{ const LE = [['Naples', 'Pompeii', '2027-07-12', '5:30 pm'], ['Naples', 'Pompeii', '2027-01-12', '3:30 pm'],
+    ['Naples', 'Herculaneum', '2027-07-12', '6:00 pm'], ['Naples', 'Herculaneum', '2027-01-12', '3:30 pm'],
+    ['Kusadasi', 'Ephesus Museum', '2027-07-12', '7:30 pm'], ['Kusadasi', 'Ephesus Museum', '2027-01-12', '5:00 pm'],
+    ['Prague', 'St Vitus Cathedral', '2027-07-12', '4:40 pm'], ['Prague', 'St Vitus Cathedral', '2027-01-12', '3:40 pm'], ['Prague', 'St Vitus Cathedral', '2027-07-11', '4:40 pm'],
+    ['Istanbul', 'Topkapı Palace', '2027-07-12', '5:00 pm'], ['Istanbul', 'Dolmabahçe Palace', '2027-07-11', '5:00 pm'],
+    ['Jerusalem', 'Tower of David Museum', '2027-07-11', '3:00 pm'], ['Jerusalem', 'Tower of David Museum', '2027-07-10', '1:00 pm'],
+    ['Rome', 'Borghese Gallery', '2027-07-11', '5:45 pm'], ['Paris', 'Panthéon', '2027-07-12', '5:45 pm'], ['Paris', 'Panthéon', '2027-01-12', '5:15 pm'],
+    ['Kyoto', 'Nijo Castle', '2027-07-12', '4:00 pm'], ['Edinburgh', 'Royal Yacht Britannia', '2027-07-12', '4:00 pm'],
+    ['Edinburgh', 'Royal Yacht Britannia', '2027-01-12', '3:00 pm'], ['Edinburgh', 'Royal Yacht Britannia', '2026-12-24', '2:30 pm']];
+  for (const [city, name, iso, want] of LE) { const c = at(name, null, null, city), r = c && E.readCheckedHours(c, iso, { holiday: false });
+    ok(r && r.known && r.last != null && C(r.last) === want, `${name} on ${iso}: last entry ${want}, as its own times give (got ${r && r.known && r.last != null ? C(r.last) : 'none'})`); }
+  // Every checked place's last entry that gives a time is read on the dates tried when the place is open, or is one of
+  // these, still to be written again from its own page (the list may only get shorter): a new entry whose last entry
+  // gives a time the reader drops fails, and so does a listed one now read (take it off the list).
+  const STILL = new Set(['Athens | Temple of Poseidon at Sounion', 'Kusadasi | Ancient Ephesus', 'Kusadasi | Ephesus Terrace Houses', 'Kusadasi | House of the Virgin Mary',
+    'Kusadasi | Basilica of Saint John', 'Messina | Messina Cathedral and astronomical clock', 'Messina | MuMe Regional Museum of Messina', 'Rome | Vatican Museums and Sistine Chapel',
+    "Rome | St Peter's Basilica", 'Barcelona | Park Güell', 'Barcelona | Palau de la Música Catalana', 'Dubrovnik | City Walls', "Dubrovnik | Rector's Palace",
+    'Istanbul | Istanbul Archaeology Museums', 'Istanbul | Galata Tower', "Vienna | St. Stephen's Cathedral", 'Vienna | Kunsthistorisches Museum', 'Edinburgh | Palace of Holyroodhouse',
+    'Paris | Eiffel Tower', 'Paris | Les Invalides', 'Paris | Sacré-Cœur Basilica', 'Salisbury | Salisbury Cathedral & Magna Carta', 'Reykjavik | Hallgrímskirkja',
+    'Reykjavik | Harpa Concert Hall', 'Prague | Prague Castle', 'Hamburg | St. Michaelis – church, tower, crypt', 'Dubai | Jumeirah Mosque', 'Dubai | Dubai Frame', 'Nassau | Fort Fincastle']);
+  const gives = t => /\d{1,2}[:.]\d{2}|\d+\s*(min|h|hour)/i.test(t);
+  const dates = Array.from({ length: 12 }, (_, m) => `2027-${String(m + 1).padStart(2, '0')}-12`).concat(['2027-07-05', '2027-07-06', '2027-07-07', '2027-07-08', '2027-07-09', '2027-07-10', '2027-07-11']);
+  const unread = list => list.filter(c => c.last && gives(c.last)).filter(c => { const rs = dates.map(iso => E.readCheckedHours(c, iso, { holiday: false, offset: c.lng != null ? Math.round(c.lng / 15) * 60 : 0 })).filter(r => r.known && !r.closed && !r.allDay);
+    return !rs.length || rs.every(r => r.last == null); }).map(c => c.city + ' | ' + c.name);
+  const now = unread(L), extra = now.filter(k => !STILL.has(k)), gone = [...STILL].filter(k => !now.includes(k));
+  ok(!extra.length, `every checked last entry that gives a time is read (E226; not read and not on the list: ${extra.join('; ') || 'none'})`);
+  ok(!gone.length, `the list of last entries still to be written again holds only ones still not read (${STILL.size}; read now, to take off the list: ${gone.join('; ') || 'none'})`);
+  const plant = L.map(c => c.name === 'Pompeii' ? Object.assign({}, c, { last: '17:30 summer; 15:30 winter' }) : c);
+  ok(unread(plant).includes('Naples | Pompeii'), 'PLANTED: Pompeii\'s last entry in its old words, which the reader does not read, is caught'); }
 { const c = L.find(c => c.checked); const r = E.readCheckedHours(c, '2028-02-01', { holiday: false }); ok(!r.known && r.stale && /more than a year/.test(r.why), 'checked hours older than a year are not confirmed, and say why'); }
 { const newest = L.map(c => c.checked).sort().pop(), age = (Date.now() - Date.parse(newest)) / 864e5; ok(age < 330, `the checked hours are rechecked within 11 months (newest check ${newest}, ${Math.round(age)} days ago)`); }
 
