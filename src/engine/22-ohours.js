@@ -490,8 +490,20 @@
   // that ends an hour before closing): each read for the date and the earlier kept; a set hour at or after the date's
   // closing doesn't bind that date (a short day). Either part in other words, and the last entry is not read at all.
   // (R-14, Jan 1 2027: read as "16:00" alone, the last entry came 30 min after the real one on days closing at 4:30 pm.)
-  const lastFrom = (text, spans) => {
+  // A last entry that changes by date or weekday, "Apr 01-Sep 30: 17:30; Oct 01-Mar 31: 17:00" or "Mo-Sa: 15:45; Su:
+  // 15:00": each part's date rule is written as the hours write theirs and read by the same reader, and the last part
+  // whose rule takes in the date decides it, as with the hours. A part that says "unknown", or gives its time in words
+  // the reader doesn't read, leaves its dates without a last entry; a date rule the reader doesn't read, every date.
+  // (R-14, E226, Jan 2 2027: "summer 17:30; winter 17:00" and "15:45 Mon-Sat, 15:00 Sun" were read on no date.)
+  const topParts = s => { const out = []; let d = 0, cur = ""; for (const ch of s) { if (ch === "(") d++; else if (ch === ")") d = Math.max(0, d - 1);
+    if (ch === ";" && !d) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
+  const DATED = /^((?:\d{4}\s+)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mo|Tu|We|Th|Fr|Sa|Su|PH)\b[^:]*?):\s+(.+)$/;
+  const lastFrom = (text, spans, iso, ctx) => {
     const t = String(text || "").trim(), close = spans.length ? spans[spans.length - 1][1] : null; if (close == null) return null;
+    const parts = topParts(t), dated = parts.map(x => DATED.exec(x));
+    if (parts.length && dated.every(Boolean)) { if (!iso) return null; let v = null;
+      for (const m of dated) { const r = E.readOsm(m[1].trim() + " 00:00-24:00", iso, ctx); if (!r.known) return null; if (!r.closed) v = m[2].trim(); }
+      return v == null ? null : lastFrom(v, spans); }
     const two = /^(.+?)\s+or\s+(.+?),?\s+whichever is earlier\b/i.exec(t);
     if (two) { const a = two[1].trim(), b = two[2].trim(), reads = s => /^\d{1,3}\s*(min|minutes?|h|hours?)\b[^;(]*?before\s+clos/i.test(s) || /^\d{1,2}:\d{2}$/.test(s);
       if (!reads(a) || !reads(b)) return null; const x = lastFrom(a, spans), y = lastFrom(b, spans); return x == null ? y : y == null ? x : Math.min(x, y); }
@@ -504,10 +516,10 @@
   E.readCheckedHours = (c, iso, ctx) => {
     const when = MON[+c.checked.slice(5, 7) - 1] + " " + c.checked.slice(0, 4), official = c.by === "official";
     const src = (official ? "official website" : "checked source (not the official site)") + ", checked " + when;
-    let r = E.readOsm(c.oh, iso, Object.assign({}, ctx, { lat: c.lat != null ? c.lat : ctx.lat, lng: c.lng != null ? c.lng : ctx.lng }));
+    const cx = Object.assign({}, ctx, { lat: c.lat != null ? c.lat : ctx.lat, lng: c.lng != null ? c.lng : ctx.lng }); let r = E.readOsm(c.oh, iso, cx);
     // hol: the check found what the place does on public holidays, so its hours decide those days too.
     r = Object.assign({}, r, { src, checkedUrl: c.url || undefined }, c.hol || /\bPH\b/.test(c.oh) ? { phSaid: true } : {});
-    if (r.known && !r.closed && !r.allDay) { const l = lastFrom(c.last, r.spans); if (l != null) r.last = l; }
+    if (r.known && !r.closed && !r.allDay) { const l = lastFrom(c.last, r.spans, iso, cx); if (l != null) r.last = l; }
     if (r.known && !official && !r.closed) r.secondHand = true;
     if (r.known && ageDays(c.checked, iso) > 365) r = Object.assign({}, r, { known: false, stale: true, why: "hours were checked " + when + ", more than a year before this date" });
     return r;

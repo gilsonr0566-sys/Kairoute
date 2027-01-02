@@ -2222,30 +2222,29 @@ day 2 2027-05-16 land venice italy | 09:00 to 13:38
   says: Free time: about 4 h 22 min left after the last stop, before the day ends (6:00 pm). Linger where you like. Mestre (about 4 h 20 min there and back with the visit) is a trip of its own: pick it for a day to plan it. Also a trip of its own: Padua, about 4 h 54 min.
 
 ## g20-dubai
-day 1 2027-07-20 land dubai uae | 09:00 to 16:39
+day 1 2027-07-20 land dubai uae | 09:00 to 16:53
   09:00 start: Hotel in central Dubai, UAE
   walk 11 min
   09:11 stop: Grand Mosque 30 min (hours not confirmed)
   walk 3 min
   10:00 stop: Dubai Museum 90 min
-  walk 6 min
-  11:36 stop: Al Bastakiya 40 min (hours not confirmed)
-  Taxi or car 22 min
-  12:38 stop: Dubai Frame 40 min
-  Taxi or car 20 min
-  13:38 stop: Emirates Towers 40 min (hours not confirmed)
+  walk 4 min
+  11:45 meal Lunch: Make 60 min
+  walk 2 min
+  12:47 stop: Al Bastakiya 40 min (hours not confirmed)
+  Taxi or car 28 min
+  14:00 stop: Jumeirah Mosque 30 min
   Taxi or car 19 min
-  14:37 stop: Jumeirah Mosque 30 min
-  walk 3 min
-  15:10 meal Lunch: Saladicious 60 min
-  Taxi or car 29 min
-  16:39 end: Hotel in central Dubai, UAE 0 min
+  14:49 stop: Emirates Towers 40 min (hours not confirmed)
+  Taxi or car 20 min
+  15:49 stop: Dubai Frame 40 min
+  Taxi or car 24 min
+  16:53 end: Hotel in central Dubai, UAE 0 min
   18:30 evening Dinner: Souk Parking 75 min
-  suggested: Iranian Mosque, Bur Dubai; Zabeel Park; Etihad Museum; Crossroad of Civilization Museum; Heritage Village
+  suggested: Zabeel Park; Etihad Museum; Crossroad of Civilization Museum; Heritage Village
   says: Museum of the Future is closed on this date.
-  says: Lunch is at 3:10 pm, later than usual, to fit in the sights before it. Leaving out Al Bastakiya would let lunch start by 2:30 pm.
   says: Opening hours not confirmed for Grand Mosque, Al Bastakiya and Emirates Towers on this date: planned between 9:00 am and 5:00 pm. Check before you go.
-  says: Free time: about 1 h 21 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
+  says: Free time: about 1 h 7 min left after the last stop, before the day ends (6:00 pm). Linger where you like.
 day 2 2027-07-21 land dubai uae | 09:00 to 15:21
   11:05 start: Hotel in central Dubai, UAE
   Taxi or car 38 min
@@ -2969,7 +2968,7 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd046-multicity 9c5ea6f72b f7c75ae2bd 2fc325ff38 0fe3dc4d8a c83cfac356 ec57258b0c f2fa0a7ef0 41cc23497f
 #odd odd047-hop 591c3f81c6
 #odd odd048-stay fca9457443 78ba628b75 c50efc5f14
-#odd odd049-cruise 2a4a8654f6 ca3996b6c2 9883a4f0ca f367d3831d 18573d238d 250a7906bd 3e58281fc2 f95da71956
+#odd odd049-cruise 2a4a8654f6 ca3996b6c2 9883a4f0ca f367d3831d 18573d238d 250a7906bd cc55fe99c6 f95da71956
 #odd odd050-multicity 1f76c429fc 073f9f96d1 ef6cf22c2e 9554d88b00 ab25a98e3f 820586257f
 #odd odd051-hop 353ec0b699
 #odd odd052-stay 3974852dd7 22e4c71109 310d72548f 83410f5851
@@ -3130,10 +3129,10 @@ day 22 2027-07-20 departure madrid | 09:00 to 12:43 | leave by --:--
 #odd odd207-hop a1bfc59fa4
 #odd odd208-stay de42e9ea54 dbb9907dfa d045b489f1
 #odd odd209-cruise d46fe62ff2 95d783438d 996e3eeee9 7fc43292d5 0ca098861c 3077720a5b
-#odd odd210-multicity b4329815d3 9bad7062eb 0ac500020b 562d8c807d ed8993a2e8 4199647ed8 9a764a19ec 780289ef3f
+#odd odd210-multicity b4329815d3 9bad7062eb 0ac500020b 562d8c807d 31e61d6b07 4199647ed8 9a764a19ec 780289ef3f
 #odd odd211-hop 77fb4cfee1
 #odd odd212-stay cd435f399b ef73199d04 d77d2866e9
-#odd odd213-cruise 660d254995 19ced40c3f f268c88a86 250869e82a da832c1763 576125505d
+#odd odd213-cruise 660d254995 19ced40c3f f268c88a86 250869e82a 657480491f 576125505d
 #odd odd214-multicity f63a3c0761 698d3e9a84 9da2894e22 752ed96df7 e381ce19d8 c6ad6e21c5 9d215f94ad dd10eb86a3 7746d2a467 a863a29f3f 666518ed02 708e8f4e1f
 #odd odd215-hop 101c42cb96
 #odd odd216-stay 179edb961b de96903622 83113bd498 2654292a40
