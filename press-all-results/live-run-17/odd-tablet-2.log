@@ -1,0 +1,22 @@
+
+== odd tablet: Odd and empty input: no place, no date, sea day alone, very long and marked-up names, impossible times
+   5 screens: trip, tour:land, tour:sea, tour:port, tour:arrival by flight
+NOTE UNSTEADY [odd tablet / Trip] "Build the guides for all 5 places": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 172 px down under the finger once the screen settled: "Build the guides for A very long name that goes on" (169 px) came in above it
+FAIL DEAD [odd tablet / Trip / Build the guides for all 5 places] "Build the guides for A very long name that goes on and on A ": nothing a traveler can see, hear or get happened
+FAIL JUMP [odd tablet / Trip / Mar 3 〰 At sea At sea · No stops] "Remove this day": things on the screen moved 445 px down under the finger at once
+FAIL DEAD [odd tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL JUMP [odd tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus] "About today's plan5 notes": things on the screen moved 68 px down under the finger at once: "1.2 miwalking" (55 px) came in above it
+FAIL DEAD [odd tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [odd tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [odd tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Mar 7 · Vienna] "Build the Vienna guide": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 58 px down under the finger at once
+FAIL DEAD [odd tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Mar 1 · New day] "Build the guide": nothing a traveler can see, hear or get happened
+   odd tablet Trip: 380 presses, 9 with a failure, 931 s
+FAIL DEAD [odd tablet / Tour, land day (no place)] "Build the guide": nothing a traveler can see, hear or get happened
+   odd tablet Tour, land day (no place): 12 presses, 1 with a failure, 17 s
+FAIL DEAD [odd tablet / Tour, sea day (At sea) / Lock this day > Download for offline > Build the guides for all 5 places] "Build the guides for A very long name that goes on and on A ": nothing a traveler can see, hear or get happened
+   odd tablet Tour, sea day (At sea): 150 presses, 1 with a failure, 266 s
+   odd tablet Tour, port day (A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on A very long name that goes on and on): 10 presses, 0 with a failure, 10 s
+   odd tablet Tour, arrival by flight day (Vienna): 10 presses, 0 with a failure, 11 s
+   links the app offered: 16 asked for, 0 do not exist
+
+Every button pressed: 524 presses on 5 screens; 9 with a failure; 0 greyed out; 0 screens cut short

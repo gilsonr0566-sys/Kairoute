@@ -1,0 +1,17 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: guide:arrival by flight, plan:port, tour:arrival by ship
+NOTE UNSTEADY [group tablet / Guide, arrival by flight day (Athens)] "Clara (Woman, American, warm) Maya (Woman, American, bright)" (choose "daniel"): on the first try only (not on a second, freshly opened app): ERROR, the press itself failed: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')
+FAIL DEAD [group tablet / Guide, arrival by flight day (Athens) / Jul 2 · Athens] "3 Classical Athens": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   group tablet Guide, arrival by flight day (Athens): 700 presses, 4 with a failure, 3791 s
+NOTE UNSTEADY [group tablet / Day plan, port day (Heraklion) / Jul 18 · Barcelona] "Taxi or car · about 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 148 px up under the finger at once: "Walk 6 min to Barcelona - Plaça Catalunya, runs ab" (169 px) went away above it
+FAIL STUCK [group tablet / Day plan, port day (Heraklion) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL JUMP [group tablet / Day plan, port day (Heraklion) / Trip > ✕ Remove this day] "Remove the day": things on the screen moved 229 px down under the finger at once: "Still needed for your plan: 2 Each day is planned " (205 px) came in above it
+FAIL JUMP [group tablet / Day plan, port day (Heraklion) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 13 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+   group tablet Day plan, port day (Heraklion): 700 presses, 4 with a failure, 4667 s
+NOT PRESSED [group tablet / Tour, arrival by ship day (Barcelona)] the time allowed for the run was used up
+   links the app offered: 50 asked for, 0 do not exist
+
+Every button pressed: 1240 presses on 3 screens; 6 with a failure; 3 greyed out; 3 screens cut short

@@ -1,0 +1,23 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   4 screens: plan:arrival by flight, tour:embark, guide:arrival by ship, settings
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / Jul 1 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, arrival by flight day (Athens) / Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": things on the screen moved 84 px up under the finger once the screen settled: "What we checked for this day 2 things to double-ch" (83 px) went away above it
+FAIL JUMP [group tablet / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Mark booked": the app scrolled the screen by itself, 89 px down under the finger once the screen settled (scrollTop in https < render; scrollTop in run < render < https; scrollTop in run < https)
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / Jul 1 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Find official tickets ↗": the app scrolled the screen by itself, 137 px down under the finger once the screen settled (scrollTop in https < render; scrollTop in run < render < https; scrollTop in https < render < apply; scrollTop in run < render < apply)
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / Jul 19 · Madrid > Train C10 · 48 min] "Taxi or car · about 13 min": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R4 + 2 changes · 2 h 15 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+FAIL DEAD [group tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Day plan, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Taxi or car · about 21 min": things on the screen moved 63 px up under the finger at once: "Walk 8 min to Brasile / Imbarchi Caronte. Tram Lin" (63 px) went away above it
+NOT PRESSED [group tablet / Day plan, arrival by flight day (Athens)] 367 presses: the time allowed for the run was used up
+   group tablet Day plan, arrival by flight day (Athens): 607 presses, 12 with a failure, 8989 s
+NOT PRESSED [group tablet / Tour, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Guide, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [group tablet / Settings] the time allowed for the run was used up
+   links the app offered: 41 asked for, 0 do not exist
+
+Every button pressed: 409 presses on 4 screens; 12 with a failure; 13 greyed out; 4 screens cut short

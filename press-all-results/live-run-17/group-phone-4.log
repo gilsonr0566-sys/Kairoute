@@ -1,0 +1,28 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:arrival by flight, guide:port, plan:departure
+   group phone Tour, arrival by flight day (Athens): 45 presses, 0 with a failure, 378 s
+FAIL DEAD [group phone / Guide, port day (Heraklion) / Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL STUCK [group phone / Guide, port day (Heraklion) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+FAIL DEAD [group phone / Guide, port day (Heraklion) / Jul 3 · Athens] "The story": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, port day (Heraklion) / Jul 4 · Athens] "3 Lycabettus Hill": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, port day (Heraklion) / Jul 13 · Rome] "6 St Peter's Basilica": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, port day (Heraklion) / Journal] "Memory video": the app scrolled the screen by itself, 120 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL WIDE [group phone / Guide, port day (Heraklion) / Trip > + Add a port day] "Port name, e.g. Kotor" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1691 px wider than the screen
+FAIL JUMP [group phone / Guide, port day (Heraklion) / Trip > Sightseeing from my hotel Arriving (flight, train or ship) L = departure] "Jul 5 ↗ Heraklion Leaving · Flight leaves: time not given ye" (tap, with the field beside it filled in ("10:30")): things on the screen moved 116 px up under the finger at once
+FAIL WIDE [group phone / Guide, port day (Heraklion) / Home > Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1174 px wider than the screen
+   group phone Guide, port day (Heraklion): 700 presses, 9 with a failure, 2939 s
+NOTE UNSTEADY [group phone / Day plan, departure day (Barcelona) / Jul 2 · Athens] "Taxi or car · about 12 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 61 px up under the finger at once: "3.3 miwalking" (60 px) went away above it
+FAIL DEAD [group phone / Day plan, departure day (Barcelona) / Jul 2 · Athens] "Taxi or car · about 14 min": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, departure day (Barcelona) / Jul 2 · Athens] "Walk · 11 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 64 px up under the finger at once
+NOTE UNSTEADY [group phone / Day plan, departure day (Barcelona) / Jul 2 · Athens] "National Garden": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 225 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+NOTE UNSTEADY [group phone / Day plan, departure day (Barcelona) / Jul 2 · Athens] "Walking route in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 2402 px up under the finger at once
+FAIL DEAD [group phone / Day plan, departure day (Barcelona) / Journal] "Estimated cost: ≈ $2,063 (€1,951) (still adding up) · for 2 ": nothing a traveler can see, hear or get happened
+FAIL STUCK [group phone / Day plan, departure day (Barcelona) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+NOTE UNSTEADY [group phone / Day plan, departure day (Barcelona) / Jul 13 · Rome] "Bus AA960D + 1 change · 2 h 32 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 2033 px up under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL DEAD [group phone / Day plan, departure day (Barcelona) / Mark booked] "Ticket site ↗": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, departure day (Barcelona) / kairoute > Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1174 px wider than the screen
+   group phone Day plan, departure day (Barcelona): 700 presses, 10 with a failure, 5500 s
+   links the app offered: 42 asked for, 0 do not exist
+
+Every button pressed: 1258 presses on 3 screens; 13 with a failure; 10 greyed out; 2 screens cut short

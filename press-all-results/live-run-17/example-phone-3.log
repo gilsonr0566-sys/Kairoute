@@ -1,0 +1,26 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: plan:arrival by flight, plan:embark, plan:sea, plan:departure, journal
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens)] "Departure times in Google Maps": things on the screen moved 66 px up under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens)] "Walking route in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 99 px down under the finger at once
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "National Archaeological Museum": things on the screen moved 568 px down under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Piazza del Plebiscito and the Royal Palace": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 12 · Naples] "Piazza del Plebiscito and the Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 217 px up under the finger at once (the control itself moved)
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 2 · Athens] "Book tickets ↗": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1645 px up under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 4 · Athens] "Taxi or car · about 54 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 1385 px up under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome] "Taxi or car · about 1 h 23 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 13 · Rome] "Taxi or car · about 1 h 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 91 px down under the finger at once
+NOTE UNSTEADY [example phone / Day plan, arrival by flight day (Athens) / Jul 20 · Madrid] "Taxi or car · about 1 h 2 min · leave by 11:58 am": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 229 px down under the finger at once: "Walk · 19 min · 0.7 miUphill: about 30 m of climb," (246 px) came in above it
+FAIL DEAD [example phone / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+NOT PRESSED [example phone / Day plan, arrival by flight day (Athens)] 228 presses: the time allowed for the run was used up
+   example phone Day plan, arrival by flight day (Athens): 638 presses, 12 with a failure, 9003 s
+NOT PRESSED [example phone / Day plan, embark day (Athens)] the time allowed for the run was used up
+NOT PRESSED [example phone / Day plan, sea day (At sea)] the time allowed for the run was used up
+NOT PRESSED [example phone / Day plan, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example phone / Journal] the time allowed for the run was used up
+   links the app offered: 42 asked for, 0 do not exist
+
+Every button pressed: 440 presses on 5 screens; 6 with a failure; 13 greyed out; 6 screens cut short

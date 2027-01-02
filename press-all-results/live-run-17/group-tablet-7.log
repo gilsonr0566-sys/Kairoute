@@ -1,0 +1,15 @@
+
+== group tablet: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:land, guide:sea, plan:arrival by train
+   group tablet Tour, land day (Athens): 85 presses, 0 with a failure, 1293 s
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group tablet / Guide, sea day (At sea) / Jul 12 Naples > Open the day plan] "Mark booked": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 291 px down under the finger at once: "Getting around todayWalk: 7 legs · Taxi or car: 3 " (266 px) came in above it
+NOTE UNSTEADY [group tablet / Guide, sea day (At sea) / Jul 12 Naples > Open the day plan] "Piazza del Plebiscito and the Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 729 px down under the finger at once
+FAIL DEAD [group tablet / Guide, sea day (At sea) / Jun 30 · Athens > Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [group tablet / Guide, sea day (At sea) / Jul 12 Naples > Open the day plan] "Walking route in Google Maps": things on the screen moved 201 px down under the finger at once
+   group tablet Guide, sea day (At sea): 700 presses, 6 with a failure, 7279 s
+NOT PRESSED [group tablet / Day plan, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 21 asked for, 0 do not exist
+
+Every button pressed: 602 presses on 3 screens; 4 with a failure; 38 greyed out; 2 screens cut short

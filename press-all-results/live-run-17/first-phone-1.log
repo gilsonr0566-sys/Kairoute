@@ -1,0 +1,16 @@
+
+== first phone: First open, no trip yet (intro, new trip steps, example offer)
+   1 screens: lobby
+FAIL DEAD [first phone / First open / Skip > Open the example trip] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [first phone / First open / Skip > Open the example trip] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL STUCK [first phone / First open / Skip > Settings > Journal] "Make my storybook": still waiting 15 s later: Day 2 of 22: Athens
+NOTE UNSTEADY [first phone / First open / Skip > Settings > Journal] "Make my storybook": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 81 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL DEAD [first phone / First open / Skip > Plan a new trip > Build my trip] "How you leave Lisbon to go home": nothing a traveler can see, hear or get happened
+FAIL JUMP [first phone / First open / Skip > Plan a new trip > Build my trip] "How you leave Lisbon to go home": the app scrolled the screen by itself, 910 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL DEAD [first phone / First open / Skip > Plan a new trip > Build my trip] "How you get to Lisbon": nothing a traveler can see, hear or get happened
+FAIL JUMP [first phone / First open / Skip > Plan a new trip > Build my trip] "How you get to Lisbon": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [first phone / First open / Skip > Plan a new trip > Build my trip] "Fill them in": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   first phone First open: 700 presses, 6 with a failure, 4849 s
+   links the app offered: 21 asked for, 0 do not exist
+
+Every button pressed: 674 presses on 1 screens; 6 with a failure; 0 greyed out; 1 screens cut short

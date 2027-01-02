@@ -1,0 +1,30 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: tour:land, guide:sea, plan:arrival by train
+   group phone Tour, land day (Athens): 84 presses, 0 with a failure, 570 s
+FAIL DEAD [group phone / Guide, sea day (At sea) / Jul 13 · Rome] "6 Trevi Fountain": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Jun 30 · Athens > Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Jun 30 · Athens > How we know] "Athenian Agora | American School of Classical Studies at Ath": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, sea day (At sea) / Jun 30 · Athens > Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+   group phone Guide, sea day (At sea): 700 presses, 7 with a failure, 3368 s
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, arrival by train day (Madrid) / Jul 13 · Rome] "Taxi or car · about 1 h 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 359 px up under the finger once the screen settled: "The line and stops at your time may differ from th" (380 px) went away above it
+NOTE UNSTEADY [group phone / Day plan, arrival by train day (Madrid) / Jul 3 · Athens] "Walk · 51 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 450 px up under the finger at once (scrollBy in window. < run < render)
+NOTE UNSTEADY [group phone / Day plan, arrival by train day (Madrid) / Jul 18 · Barcelona] "Taxi or car · about 23 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 274 px up under the finger at once: "Walk 6 min to Barcelona - Plaça Catalunya, runs ab" (274 px) went away above it
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Day plan, arrival by train day (Madrid) / Jul 19 · Madrid] "Metro L2, Sol to Ópera · about 15 min": things on the screen moved 181 px down under the finger once the screen settled: "9:00 am–6:00 pm9 h ✎ 5sights 2.3 miwalking Choose " (187 px) came in above it
+NOTE UNSTEADY [group phone / Day plan, arrival by train day (Madrid) / Jul 2 · Athens] "Taxi or car · about 14 min": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 201 px down under the finger once the screen settled (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL JUMP [group phone / Day plan, arrival by train day (Madrid) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Taxi or car · about 1 h 20 min": things on the screen moved 230 px up under the finger at once: "Use Ctrl + scroll to zoom the mapUse two fingers t" (260 px) went away above it
+FAIL JUMP [group phone / Day plan, arrival by train day (Madrid) / Jul 17 · Barcelona > Train R5 + 2 changes · 2 h 10 min] "Bus · 1 h 55 min": things on the screen moved 1046 px up under the finger at once
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / More > ⠿ Change the order (drag the stops)] "Move Gran Vía: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / More > ⠿ Change the order (drag the stops)] "Move Plaza Mayor and Puerta del Sol: drag, or use the up and": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, arrival by train day (Madrid) / More > ⠿ Change the order (drag the stops)] "Move Chocolatería San Ginés: drag, or use the up and down ar": nothing a traveler can see, hear or get happened
+FAIL WIDE [group phone / Day plan, arrival by train day (Madrid) / Jul 4 · Athens > Save > Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1691 px wider than the screen
+NOT PRESSED [group phone / Day plan, arrival by train day (Madrid)] 59 presses: the time allowed for the run was used up
+   group phone Day plan, arrival by train day (Madrid): 641 presses, 13 with a failure, 5047 s
+   links the app offered: 56 asked for, 0 do not exist
+
+Every button pressed: 1207 presses on 3 screens; 16 with a failure; 11 greyed out; 3 screens cut short

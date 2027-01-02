@@ -1,0 +1,24 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: trip, tour:land, tour:port, tour:arrival by ship, tour:arrival by train
+NOTE UNSTEADY [example tablet / Trip] "e.g. Rome, Nashville, Juneau" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 1628 px wider than the screen
+FAIL JUMP [example tablet / Trip / ✕ Remove this day] "Remove the day": things on the screen moved 216 px down under the finger at once: "Still needed for your plan: 1 Each day is planned " (157 px) came in above it
+FAIL DEAD [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 12 · Naples] "Castel Nuovo": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 218 px up under the finger at once: "Getting back on time is up to you Kairoute's leave" (208 px) went away above it
+FAIL DEAD [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 15 · Barcelona] "Book tickets ↗": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 20 · Madrid] "Taxi or car · about 13 min": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 20 · Madrid] "Taxi or car · about 13 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 102 px up under the finger at once
+NOTE UNSTEADY [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 12 · Naples] "Piazza del Plebiscito and the Royal Palace": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 81 px down under the finger once the screen settled: "Port agent's phone (it's in your cruise documents " (81 px) came in above it
+FAIL JUMP [example tablet / Trip / + Add a port day > Port name, e.g. Kotor = Piraeus > Jul 11 · Messina] "Taxi or car · about 21 min": things on the screen moved 63 px up under the finger at once: "Walk 8 min to Brasile / Imbarchi Caronte. Tram Lin" (63 px) went away above it
+   example tablet Trip: 633 presses, 10 with a failure, 7696 s
+FAIL DEAD [example tablet / Tour, land day (Athens) / Let's go > I'm here] "How we know": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Tour, land day (Athens) / Let's go > I'm here] "How we know": things on the screen moved 362 px down under the finger at once
+   example tablet Tour, land day (Athens): 82 presses, 1 with a failure, 748 s
+NOT PRESSED [example tablet / Tour, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Tour, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Tour, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 31 asked for, 0 do not exist
+
+Every button pressed: 637 presses on 5 screens; 7 with a failure; 0 greyed out; 3 screens cut short

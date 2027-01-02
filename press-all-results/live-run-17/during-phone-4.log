@@ -1,0 +1,14 @@
+
+== during phone: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   1 screens: guide:port (today)
+FAIL DEAD [during phone / Guide, port (today) day (Heraklion) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+FAIL DEAD [during phone / Guide, port (today) day (Heraklion) / Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [during phone / Guide, port (today) day (Heraklion) / Journal] "Memory video": the app scrolled the screen by itself, 128 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL STUCK [during phone / Guide, port (today) day (Heraklion) / Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+NOTE UNSTEADY [during phone / Guide, port (today) day (Heraklion) / Journal] "Make my storybook": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 73 px up under the finger at once (scrollBy in window. < run < render; scrollBy in window. < run < https)
+FAIL JUMP [during phone / Guide, port (today) day (Heraklion) / Trip > + Add a day] "Your hotel in Heraklion": things on the screen moved 60 px down under the finger at once
+FAIL WIDE [during phone / Guide, port (today) day (Heraklion) / kairoute > Plan a new trip] "e.g. Athens, Lisbon, Nashville" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 1174 px wider than the screen
+   during phone Guide, port (today) day (Heraklion): 700 presses, 6 with a failure, 2550 s
+   links the app offered: 9 asked for, 0 do not exist
+
+Every button pressed: 596 presses on 1 screens; 6 with a failure; 0 greyed out; 1 screens cut short

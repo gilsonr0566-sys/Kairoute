@@ -1,0 +1,26 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: guide:land, plan:sea, tour:departure
+FAIL DEAD [group phone / Guide, land day (Athens) / Jul 13 · Rome] "6 St Peter's Basilica": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 177 px down under the finger at once
+NOTE UNSTEADY [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+NOTE UNSTEADY [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL JUMP [group phone / Guide, land day (Athens) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 177 px down under the finger at once
+FAIL DEAD [group phone / Guide, land day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   group phone Guide, land day (Athens): 700 presses, 7 with a failure, 4631 s
+FAIL DEAD [group phone / Day plan, sea day (At sea) / Jun 30 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, sea day (At sea) / Jun 30 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Day plan, sea day (At sea) / Jul 2 · Athens] "Lyceum": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 249 px up under the finger at once: "Arrive10:57 amLeave11:42 am2 Philopappos Hill45 mi" (202 px) went away above it
+NOTE UNSTEADY [group phone / Day plan, sea day (At sea) / Jul 2 · Athens] "Taxi or car · about 12 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 99 px down under the finger at once: "Walk · 18 minTaxi, then a 4-min walk · about 18 mi" (95 px) came in above it
+FAIL DEAD [group phone / Day plan, sea day (At sea) / Jun 30 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, sea day (At sea) / Jul 18 · Barcelona > Mark booked] "Ticket site ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [group phone / Day plan, sea day (At sea) / Jul 19 · Madrid > Train C10 · 48 min] "Walk · 25 min": things on the screen moved 338 px up under the finger once the screen settled: "S1234L5 0.25 mi N Use Ctrl + scroll to zoom the ma" (355 px) went away above it
+NOT PRESSED [group phone / Day plan, sea day (At sea)] 328 presses: the time allowed for the run was used up
+   group phone Day plan, sea day (At sea): 531 presses, 7 with a failure, 4358 s
+NOT PRESSED [group phone / Tour, departure day (Barcelona)] the time allowed for the run was used up
+   links the app offered: 41 asked for, 0 do not exist
+
+Every button pressed: 1006 presses on 3 screens; 12 with a failure; 9 greyed out; 3 screens cut short

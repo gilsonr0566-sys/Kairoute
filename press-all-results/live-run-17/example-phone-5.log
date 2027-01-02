@@ -1,0 +1,27 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: guide:arrival by flight, guide:embark, guide:sea, guide:departure
+FAIL DEAD [example phone / Guide, arrival by flight day (Athens) / Jul 2 · Athens] "2 Classical Athens": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, arrival by flight day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, arrival by flight day (Athens) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 176 px down under the finger at once
+   example phone Guide, arrival by flight day (Athens): 700 presses, 4 with a failure, 3859 s
+   example phone Guide, embark day (Athens): 33 presses, 0 with a failure, 154 s
+FAIL DEAD [example phone / Guide, sea day (At sea) / Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, sea day (At sea) / Choose sights > Just this day > Needs 40 min] "Add Santa Maria Alemanna": nothing a traveler can see, hear or get happened
+   example phone Guide, sea day (At sea): 558 presses, 4 with a failure, 3515 s
+FAIL DEAD [example phone / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "Book tickets ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [example phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [example phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [example phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [example phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★★★★★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [example phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 185 px down under the finger at once
+   example phone Guide, departure day (Barcelona): 84 presses, 8 with a failure, 366 s
+FAIL LINK [example phone / Guide, arrival by flight day (Athens)] "Church of Panagia Kapnikarea": the page it opens does not exist (404): https://en.wikipedia.org/wiki/Church_of_the_Panagia_Kapnikarea
+   links the app offered: 44 asked for, 1 do not exist
+
+Every button pressed: 1157 presses on 4 screens; 17 with a failure; 11 greyed out; 1 screens cut short

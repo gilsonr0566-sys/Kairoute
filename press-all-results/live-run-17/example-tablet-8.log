@@ -1,0 +1,13 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: sites:land, sites:port, sites:arrival by ship, sites:arrival by train
+NOTE UNSTEADY [example tablet / Choose sights, land day (Athens) / Jul 10 · At sea] "Local words · Italian": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 369 px down under the finger at once
+NOTE UNSTEADY [example tablet / Choose sights, land day (Athens) / Jul 10 · At sea > Open the day plan] "Taxi or car · about 17 min": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 63 px up under the finger at once: "Walk 8 min to Brasile / Imbarchi Caronte. Tram Lin" (63 px) went away above it
+NOT PRESSED [example tablet / Choose sights, land day (Athens)] 203 presses: the time allowed for the run was used up
+   example tablet Choose sights, land day (Athens): 699 presses, 2 with a failure, 8994 s
+NOT PRESSED [example tablet / Choose sights, port day (Heraklion)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Choose sights, arrival by ship day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Choose sights, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 7 asked for, 0 do not exist
+
+Every button pressed: 533 presses on 4 screens; 0 with a failure; 99 greyed out; 5 screens cut short

@@ -1,0 +1,11 @@
+
+== first tablet: First open, no trip yet (intro, new trip steps, example offer)
+   1 screens: lobby
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [first tablet / First open / Skip > Open the example trip] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL JUMP [first tablet / First open / Skip > Edit itinerary > ✕ Remove this day] "Remove the day": things on the screen moved 330 px down under the finger at once
+   first tablet First open: 700 presses, 4 with a failure, 4407 s
+   links the app offered: 21 asked for, 0 do not exist
+
+Every button pressed: 686 presses on 1 screens; 4 with a failure; 0 greyed out; 1 screens cut short

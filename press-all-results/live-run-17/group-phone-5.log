@@ -1,0 +1,34 @@
+
+== group phone: Group trip: the example trip shared as a group (owner)
+   3 screens: plan:land, tour:port, guide:departure
+FAIL DEAD [group phone / Day plan, land day (Athens) / Jul 1 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / Jul 1 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / Jul 1 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis promenade (Dionysiou Areopagitou and Apostolo": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Areopagus (Mars Hill): drag, or use the up and down arr": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Agia Ekaterini (St Catherine's Church): drag, or use th": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Plaka and Anafiotika: drag, or use the up and down arro": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Athens Cathedral and the Little Metropolis: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Day plan, land day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Acropolis and Parthenon: drag, or use the up and down a": nothing a traveler can see, hear or get happened
+   group phone Day plan, land day (Athens): 700 presses, 10 with a failure, 4745 s
+FAIL JUMP [group phone / Tour, port day (Heraklion) / Home > Plan a new trip > Build my trip] "How you get to Lisbon": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [group phone / Tour, port day (Heraklion) / Home > Plan a new trip > Build my trip] "Fill them in": the app scrolled the screen by itself, 654 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [group phone / Tour, port day (Heraklion) / Home > Plan a new trip > Build my trip] "How you leave Lisbon to go home": the app scrolled the screen by itself, 910 px up under the finger at once (scrollIntoView in H.; focus in H.)
+   group phone Tour, port day (Heraklion): 307 presses, 3 with a failure, 1666 s
+FAIL DEAD [group phone / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "Official site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "Book tickets ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, departure day (Barcelona) / Hours, tickets and photo tips] "See photos": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Guide, departure day (Barcelona) / Journal] "Make my storybook": on the first try only (not on a second, freshly opened app): STUCK, still waiting 15 s later: Day 1 of 22: Athens
+FAIL DEAD [group phone / Guide, departure day (Barcelona) / kairoute > Continue trip] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [group phone / Guide, departure day (Barcelona) / kairoute > Continue trip] "Zoom out": nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Guide, departure day (Barcelona) / 🧭 Get there > Park Güell On today's plan, 9:54 am] "🗺 Directions in Google Maps": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [group phone / Guide, departure day (Barcelona) / 🧭 Get there > Park Güell On today's plan, 9:54 am] "🗺 Directions in Google Maps": on the first try only (not on a second, freshly opened app): JUMP, the app scrolled the screen by itself, 130 px down under the finger once the screen settled (the control itself moved)
+FAIL JUMP [group phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★★★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [group phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★★★★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [group phone / Guide, departure day (Barcelona) / Your journal > ★] "Your journal · ★": the app scrolled the screen by itself, 185 px down under the finger at once
+FAIL JUMP [group phone / Guide, departure day (Barcelona) / kairoute > Continue trip] "Taxi or car · about 23 min": things on the screen moved 269 px up under the finger at once: "Walk 2 min to Catalunya, runs about every 5 min (f" (253 px) went away above it
+   group phone Guide, departure day (Barcelona): 700 presses, 11 with a failure, 2206 s
+   links the app offered: 49 asked for, 0 do not exist
+
+Every button pressed: 1565 presses on 3 screens; 22 with a failure; 3 greyed out; 2 screens cut short

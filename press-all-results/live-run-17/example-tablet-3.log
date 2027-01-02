@@ -1,0 +1,28 @@
+
+== example tablet: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   5 screens: plan:arrival by flight, plan:embark, plan:sea, plan:departure, journal
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jul 1 · Athens] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jul 15 · Barcelona] "Book tickets ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jul 1 · Athens] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jul 1 · Athens] "Show where I am on the map": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Temple of Olympian Zeus and Hadrian's Arch: drag, or us": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Lunch: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Jul 18 · Barcelona > Mark booked] "Ticket site ↗": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Monastiraki and the flea market: drag, or use the up an": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / More > ⠿ Change the order (drag the stops)] "Move Ancient Agora: drag, or use the up and down arrow keys": nothing a traveler can see, hear or get happened
+FAIL JUMP [example tablet / Day plan, arrival by flight day (Athens) / Jul 17 · Barcelona > Train R4 + 2 changes · 2 h 15 min] "Taxi or car · about 1 h 20 min": things on the screen moved 83 px up under the finger at once: "Getting around, costs and local words Getting arou" (79 px) went away above it
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Change lunch > 12:30 pm > Taxi or car · about 13 min] "Mirch Indian · 0.1 mi from Monastiraki and the flea market": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, arrival by flight day (Athens) / Change lunch > 12:30 pm > Taxi or car · about 13 min] "Diporto Old Athens taverna · 0.3 mi from Monastiraki and the": nothing a traveler can see, hear or get happened
+   example tablet Day plan, arrival by flight day (Athens): 700 presses, 12 with a failure, 5189 s
+FAIL DEAD [example tablet / Day plan, embark day (Athens)] "Zoom in": nothing a traveler can see, hear or get happened
+   example tablet Day plan, embark day (Athens): 360 presses, 1 with a failure, 2765 s
+FAIL DEAD [example tablet / Day plan, sea day (At sea) / Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, sea day (At sea) / Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example tablet / Day plan, sea day (At sea) / Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+NOT PRESSED [example tablet / Day plan, sea day (At sea)] 245 presses: the time allowed for the run was used up
+   example tablet Day plan, sea day (At sea): 203 presses, 3 with a failure, 1034 s
+NOT PRESSED [example tablet / Day plan, departure day (Barcelona)] the time allowed for the run was used up
+NOT PRESSED [example tablet / Journal] the time allowed for the run was used up
+   links the app offered: 56 asked for, 0 do not exist
+
+Every button pressed: 1016 presses on 5 screens; 16 with a failure; 5 greyed out; 4 screens cut short

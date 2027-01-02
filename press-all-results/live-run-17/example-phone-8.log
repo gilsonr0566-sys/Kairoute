@@ -1,0 +1,26 @@
+
+== example phone: The example trip: 21 days, cruise port days, a train day, flights (before the trip)
+   4 screens: sites:land, sites:port, sites:arrival by ship, sites:arrival by train
+FAIL COVERED [example phone / Choose sights, land day (Athens)] "kairoute": a finger cannot reach it: button.daychip "Jun 30 · Athens" lies over it
+FAIL COVERED [example phone / Choose sights, land day (Athens)] "All": a finger cannot reach it: div.meter "Visits 4 h 40 min · Lunch 1 h · Walking " lies over it
+FAIL COVERED [example phone / Choose sights, land day (Athens)] "Famous": a finger cannot reach it: div.meter "Visits 4 h 40 min · Lunch 1 h · Walking " lies over it
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens)] "Must-sees": on the first try only (not on a second, freshly opened app): COVERED, a finger cannot reach it: div.meter "Visits 5 h · Lunch 1 h · Walking and rid" lies over it
+FAIL COVERED [example phone / Choose sights, land day (Athens)] "Local favorites": a finger cannot reach it: div.meter "Visits 5 h · Lunch 1 h · Walking and rid" lies over it
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens) / Jul 10 · At sea] "Local words · Italian": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 123 px down under the finger once the screen settled: "This former church built early 13th century is a r" (127 px) came in above it
+NOTE UNSTEADY [example phone / Choose sights, land day (Athens) / Jul 10 · At sea > Local words · Italian] "Sì / No see / noh Yes / No": on the first try only (not on a second, freshly opened app): JUMP, things on the screen moved 123 px down under the finger once the screen settled: "This former church built early 13th century is a r" (127 px) came in above it
+FAIL DEAD [example phone / Choose sights, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom in": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Choose sights, land day (Athens) / Jul 10 · At sea > Open the day plan] "Zoom out": nothing a traveler can see, hear or get happened
+FAIL DEAD [example phone / Choose sights, land day (Athens) / Jul 10 · At sea > Open the day plan] "Show where I am on the map": nothing a traveler can see, hear or get happened
+   example phone Choose sights, land day (Athens): 700 presses, 10 with a failure, 7318 s
+FAIL COVERED [example phone / Choose sights, port day (Heraklion)] "Must-sees": a finger cannot reach it: div.meter.near "Visits 5 h 20 min · Lunch 35 min · Walki" lies over it
+FAIL COVERED [example phone / Choose sights, port day (Heraklion)] "Famous": a finger cannot reach it: div.meter.near "Visits 5 h 20 min · Lunch 35 min · Walki" lies over it
+FAIL COVERED [example phone / Choose sights, port day (Heraklion)] "Local favorites": a finger cannot reach it: div.meter.near "Visits 5 h 20 min · Lunch 35 min · Walki" lies over it
+   example phone Choose sights, port day (Heraklion): 62 presses, 3 with a failure, 406 s
+FAIL COVERED [example phone / Choose sights, arrival by ship day (Barcelona)] "Famous": a finger cannot reach it: div.meter "Visits 4 h 50 min · Lunch 1 h · Walking " lies over it
+FAIL COVERED [example phone / Choose sights, arrival by ship day (Barcelona)] "Local favorites": a finger cannot reach it: div.meter "Visits 4 h 50 min · Lunch 1 h · Walking " lies over it
+NOT PRESSED [example phone / Choose sights, arrival by ship day (Barcelona)] 88 presses: the time allowed for the run was used up
+   example phone Choose sights, arrival by ship day (Barcelona): 132 presses, 2 with a failure, 1270 s
+NOT PRESSED [example phone / Choose sights, arrival by train day (Madrid)] the time allowed for the run was used up
+   links the app offered: 7 asked for, 0 do not exist
+
+Every button pressed: 650 presses on 4 screens; 12 with a failure; 114 greyed out; 3 screens cut short

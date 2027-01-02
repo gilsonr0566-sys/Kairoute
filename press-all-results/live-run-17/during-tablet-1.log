@@ -1,0 +1,26 @@
+
+== during tablet: The example trip on a port day, 10:40 am, ashore in Heraklion (countdown, live controls)
+   2 screens: lobby, tour:port (today)
+FAIL DEAD [during tablet / Home / Continue trip > Jul 15 · Barcelona] "Book tickets ↗": nothing a traveler can see, hear or get happened
+FAIL JUMP [during tablet / Home / Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Home / Plan a new trip > Personalize first] "How you get to Lisbon": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+FAIL DEAD [during tablet / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": nothing a traveler can see, hear or get happened
+FAIL JUMP [during tablet / Home / Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 584 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL DEAD [during tablet / Home / Plan a new trip > Personalize first] "Fill them in": nothing a traveler can see, hear or get happened
+FAIL JUMP [during tablet / Home / Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [during tablet / Home / Continue trip > Jul 3 · Athens] "Walk · 55 min": the app scrolled the screen by itself, 373 px up under the finger at once (scrollTop in https < render < redrawStill; scrollTop in run < render < redrawStill)
+NOTE UNSTEADY [during tablet / Home / Plan a new trip > + Add a cruise] "e.g. Piraeus (Athens)" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+FAIL STUCK [during tablet / Home / Continue trip > Trip] "e.g. Rome, Nashville, Juneau" (type "Lisbon", then the keyboard's Enter (Go) key): still waiting 15 s later: Finding Lisbon in travel guides and maps…
+FAIL STUCK [during tablet / Home / Continue trip > Journal] "Make my storybook": still waiting 15 s later: Day 1 of 22: Athens
+   during tablet Home: 700 presses, 8 with a failure, 2571 s
+FAIL JUMP [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "How you leave Lisbon to go home": the app scrolled the screen by itself, 584 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "How you leave Lisbon to go home": on the second try only: DEAD, nothing a traveler can see, hear or get happened
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > + Add a cruise] "e.g. Piraeus (Athens)" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): on the first try only (not on a second, freshly opened app): WIDE, the page became 306 px wider than the screen
+FAIL WIDE [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > + Add a cruise] "e.g. Barcelona" (type "<b>\"Zürich\" & 東京 مرحبا 🚢</b> xxxxxxx…"): the page became 306 px wider than the screen
+FAIL JUMP [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "How you get to Lisbon": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+FAIL JUMP [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "Fill them in": the app scrolled the screen by itself, 324 px up under the finger at once (scrollIntoView in H.; focus in H.)
+NOTE UNSTEADY [during tablet / Tour, port (today) day (Heraklion) / Home > Plan a new trip > Personalize first] "Fill them in": on the first try only (not on a second, freshly opened app): DEAD, nothing a traveler can see, hear or get happened
+   during tablet Tour, port (today) day (Heraklion): 359 presses, 5 with a failure, 2074 s
+   links the app offered: 24 asked for, 0 do not exist
+
+Every button pressed: 964 presses on 2 screens; 11 with a failure; 2 greyed out; 1 screens cut short
